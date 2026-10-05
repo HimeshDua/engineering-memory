@@ -1,0 +1,16 @@
+{
+    "companyId": "zikrainfotech",
+    "projectId": "summit-ehr",
+    "displayName": "Summit EHR (Medplum migration)",
+    "status": "active",
+    "provider": "github",
+    "remoteName": "origin",
+    "repositoryKey": "github.com/summit-ehr/summit-ehr",
+    "localAliases": [
+        "/home/hems/projects/summit-ehr"
+    ],
+    "taskIdPattern": null,
+    "vaultRelativePath": "companies/zikrainfotech/projects/summit-ehr",
+    "createdAt": "2026-09-14T19:45:03.2886412+05:00",
+    "updatedAt": "2026-09-14T19:45:03.2886412+05:00"
+}

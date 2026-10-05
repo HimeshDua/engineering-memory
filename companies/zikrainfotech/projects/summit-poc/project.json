@@ -1,0 +1,16 @@
+{
+    "companyId": "zikrainfotech",
+    "projectId": "summit-poc",
+    "displayName": "Summit POC (existing client production project)",
+    "status": "active",
+    "provider": "github",
+    "remoteName": "origin",
+    "repositoryKey": "github.com/summit-ehr/summit-poc",
+    "localAliases": [
+        "/home/hems/projects/summit-poc"
+    ],
+    "taskIdPattern": null,
+    "vaultRelativePath": "companies/zikrainfotech/projects/summit-poc",
+    "createdAt": "2026-08-18T17:17:41.926025+05:00",
+    "updatedAt": "2026-09-13T00:13:10.3531386+05:00"
+}

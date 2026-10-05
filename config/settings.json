@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "defaultRemote": "origin",
+  "lockTimeoutSeconds": 10,
+  "queryRemoteHeadsBeforeCheck": true,
+  "personalLearningRequiresApproval": true,
+  "activeStatuses": ["in_progress", "change_open", "needs_review"],
+  "terminalStatuses": ["completed", "cancelled", "superseded"],
+  "supportedProviders": ["github", "local"]
+}
