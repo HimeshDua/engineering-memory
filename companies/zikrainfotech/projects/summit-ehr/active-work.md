@@ -10,24 +10,14 @@
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/ui/notification-frontend`
 - Change request: Not opened
 - Fixes recorded: 2
-- Updated: 2026-10-05T19:53:53.8652133+05:00
+- Updated: 2026-10-05T21:06:27.3139607+05:00
 
 ## SDEV-333: Summit Frontend Improvements
 
-- Status: In Progress
+- Status: Change Open
 - Related tasks: None
 - Branch: `sdev-333-frontend-improvements`
 - Worktree: `\\wsl.localhost\Ubuntu\home\hems\projects\summit-ehr\.worktrees\sdev-333-frontend-improvements`
-- Change request: Not opened
-- Fixes recorded: 11
-- Updated: 2026-10-05T19:51:59.7284844+05:00
-
-## SDEV-330: Kiosk frontend: home cards and scheduling through the existing booker
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `ui/kiosk-frontend`
-- Worktree: `\\wsl.localhost\Ubuntu\home\hems\projects\summit-ehr\.worktrees\ui\kiosk-frontend`
-- Change request: github #241 (open): https://github.com/Summit-EHR/summit-ehr/pull/241
-- Fixes recorded: 10
-- Updated: 2026-10-05T13:59:37Z
+- Change request: github #242 (open): https://github.com/Summit-EHR/summit-ehr/pull/242
+- Fixes recorded: 13
+- Updated: 2026-10-05T15:54:05Z

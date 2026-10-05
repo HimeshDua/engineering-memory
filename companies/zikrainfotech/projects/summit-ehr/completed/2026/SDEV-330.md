@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-330",
   "title": "Kiosk frontend: home cards and scheduling through the existing booker",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "ui/kiosk-frontend",
   "worktree": "\\\\wsl.localhost\\Ubuntu\\home\\hems\\projects\\summit-ehr\\.worktrees\\ui\\kiosk-frontend",
   "claimId": "9560f4d9-a548-4fe7-becd-b8a28b40d452",
   "startedAt": "2026-10-02T19:06:40.9311507+05:00",
-  "updatedAt": "2026-10-05T13:59:37Z",
-  "completedAt": null,
+  "updatedAt": "2026-10-05T15:54:53Z",
+  "completedAt": "2026-10-05T15:54:53Z",
   "fixCount": 10,
   "relatedTaskIds": [],
   "overlapDecision": "Distinct: kiosk settings and intake work is already merged into dev; SDEV-330 only wires the kiosk home cards to the existing booker. User directed not to review other PRs.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "241",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/241",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "ui/kiosk-frontend",
     "title": "Schedule from the kiosk and polish the kiosk and its settings (SDEV-330)",
-    "updatedAt": "2026-10-05T13:59:37Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-10-05T15:54:56Z",
+    "mergedAt": "2026-10-05T15:54:53Z",
+    "closedAt": "2026-10-05T15:54:53Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -107,10 +107,18 @@ Not established yet.
 - 2026-10-05T18:53:08.3508392+05:00 — Public-booking stack 234-237 merged into dev; rebuilt kiosk work as one commit b0738f95 on latest dev and force-pushed ui/kiosk-frontend (user approved). PR 241 now 18 files +1056/-294. Full typecheck, lint, test:unit pass (2450/0). Old tip kept as local branch kiosk-backup-c1b6b318.
 - 2026-10-05T18:59:47.6733666+05:00 — Pushed c047da37: removed 17 descriptive comments (kept 3 why-comments) and shared one SwitchRow in kiosk settings; PR 241 now 18 files +1041/-282. Lint, web typecheck, 78 kiosk/scheduling/ui-policy tests pass.
 - 2026-10-05T19:01:25.5163825+05:00 — Handed off for lead review: reviewer is reviewing PR 241 (head c047da37). Status stays change_open until the PR merges.
+- 2026-10-05T15:54:53Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
+My wording: Updated booker component, Now the kiosk booker's timezone is based on the organization (not on the user's browser time), added skeletons/error handling on kiosk settings, imrpove responsiveness of header and footer of kiosk with imrpovement of UI. added basic SEO info like title and favicon.
+
+https://www.loom.com/share/f98066b7e91d42b2b8b16df57bebca58
+
+
+Claude's Wording:
+
 ### What changes for users
 
 **Patients at the kiosk**

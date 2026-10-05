@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/ui/notification-frontend",
   "claimId": "7d7f0a7a-6bc1-4bdb-8847-acaf098e6b44",
   "startedAt": "2026-10-05T19:05:26.4025613+05:00",
-  "updatedAt": "2026-10-05T19:53:53.8652133+05:00",
+  "updatedAt": "2026-10-05T21:06:27.3139607+05:00",
   "completedAt": null,
   "fixCount": 2,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Branch ui/notification-frontend pushed (2 commits: feature + nativeButton prop-order fix). No PR yet.
+Branch ui/notification-frontend pushed at f1afc34c (popover redesign, tooltips, single notification test file). No PR yet. History has two change+revert pairs the user may want squashed.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -40,6 +40,7 @@ Not established yet.
 ## Decisions
 <!-- engineering-memory:decisions:start -->
 - Bell moved to the app header just left of quick navigation; sheet now opens from the right to match.,Optimistic read/unread/dismiss/mark-all with rollback; per-row pending via useMutationState; errors as toasts, load errors inline by cause.,Dismiss asks first (no undo API exists), per design.md destructive rule.,Settings use flat sections and rows, toast save outcomes, Discard for unsaved edits.
+- Panel became a popover anchored to the header bell (user reference), fixed 40rem height, text tabs, footer Settings and Mark all read; row actions float with app tooltips.,Kept the original Patient delivery needs attention chip after two tried alternatives were reverted at the users request.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
