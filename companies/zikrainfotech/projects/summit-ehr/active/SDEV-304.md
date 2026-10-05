@@ -5,18 +5,29 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-304",
   "title": "Notification frontend",
-  "status": "in_progress",
+  "status": "change_open",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "ui/notification-frontend",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/ui/notification-frontend",
   "claimId": "7d7f0a7a-6bc1-4bdb-8847-acaf098e6b44",
   "startedAt": "2026-10-05T19:05:26.4025613+05:00",
-  "updatedAt": "2026-10-05T21:06:27.3139607+05:00",
+  "updatedAt": "2026-10-05T16:11:36Z",
   "completedAt": null,
   "fixCount": 2,
   "relatedTaskIds": [],
   "overlapDecision": "Staff notification center UI (bell, panel, rows). Other open branches are kiosk, public booking and scheduling; only sdev-314-scheduling-ui touches delivery-history.tsx, which this task leaves alone.",
-  "changeRequest": null
+  "changeRequest": {
+    "provider": "github",
+    "id": "243",
+    "url": "https://github.com/Summit-EHR/summit-ehr/pull/243",
+    "state": "open",
+    "isDraft": false,
+    "sourceBranch": "ui/notification-frontend",
+    "title": "Open notifications from the header bell and polish the panel and settings (SDEV-304)",
+    "updatedAt": "2026-10-05T16:11:36Z",
+    "mergedAt": null,
+    "closedAt": null
+  }
 }
 engineering-memory:metadata:end -->
 
@@ -68,5 +79,53 @@ Not established yet.
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
-Not created yet.
+My wording:
+
+<!-- Loom link -->
+
+
+Claude's Wording:
+
+### What changes for users
+
+**The bell**
+- **Placement:** the bell moved from the sidebar to the header, just left of quick navigation (☰), as on the landing page preview.
+- **Badge:** the unread count scales in and out. An incomplete count shows as a plain dot.
+
+**The notification popover**
+- **Opens under the bell** as a popover (about 420px wide, 40rem tall, fits phones), in place of the side sheet.
+- **Header:** "Notifications" with light text tabs, *All* and *Unread*, and the unread count.
+- **Rows:** event and age on the first line ("Appointment confirmed · 4 min ago"), what happened on the second, an unread dot, and an icon tile per event.
+- **Row actions:** Mark read / Mark unread and Dismiss float over the row on hover or focus, with tooltips. On touch screens they are always shown.
+- **Dismiss asks first**, because it hides the notification for the whole clinic and cannot be undone.
+- **Footer:** Settings, and Mark all read when something is unread.
+- **States:** a loading skeleton, "You're all caught up" with *View all*, "No notifications yet", and load errors that say whether retrying can help.
+
+**Notification settings**
+- **Layout:** flat sections and rows, no cards. Tabs are *Patient messages* and *Clinic activity*.
+- **Feedback:** saves and failures show as toasts. Unsaved edits show *Discard*. If someone else saved first, a notice with *Load latest* stays on the page.
+- **Mobile:** the Email and SMS switches stack under each event.
+
+### Key decisions
+- **Instant updates:** read, unread and dismiss change the screen at once and roll back with a toast if the server refuses. The cached version is bumped too, so an immediate undo does not fail with 409.
+- **Clinic switches** never show the previous clinic's list or badge.
+- **The header** takes a generic actions slot, so layout code has no notification logic.
+
+### Verification
+- `bun run typecheck`: pass.
+- `bun run lint`: 0 errors (143 existing warnings, none in this branch's files).
+- `bun run test`: 2450 pass, 0 fail (full suite, before the last UI rounds).
+- After the latest changes and merging `dev`: `tsc` on `apps/web`, plus `bun test --isolate` on the notification, layout, `ui-foundation` and `ui-policy` tests: 42 pass.
+- Browser checks on the local stack with mocked data: popover in light and dark, mark read, Unread tab, dismiss confirm keeps the popover open, 409 rollback, empty, error, loading, 375px phone, and the settings page on desktop and mobile.
+
+### Not covered
+- No real-device touch check, and no 200% zoom or right-to-left check.
+
+<!-- codesmith:footer -->
+---
+<a href="https://app.blacksmith.sh/Summit-EHR/codesmith/summit-ehr/pr/243?autoLogin=true&ref=codesmith_pr_footer"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-dark-v2.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-light-v2.svg"><img alt="View with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-dark-v2.svg"></picture></a> <a href="https://backend.blacksmith.sh/track/enable-autofix?expires=1793808695&installation_model_id=432349&pr_number=243&ref=codesmith_pr_footer&repository=Summit-EHR%2Fsummit-ehr&return_to=https%3A%2F%2Fgithub.com%2FSummit-EHR%2Fsummit-ehr%2Fpull%2F243&signature=62fbed239c095ffd88f32aaf4323ffa0b7def210404679074890479d71366efe"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-light.svg"><img alt="Autofix with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark.svg"></picture></a>
+<sup>Need help on this PR? Tag <code>@codesmith</code> with what you need. Autofix is disabled.</sup>
+
+<!-- codesmith:autofix:disabled -->
+<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->

@@ -4,13 +4,13 @@
 
 ## SDEV-304: Notification frontend
 
-- Status: In Progress
+- Status: Change Open
 - Related tasks: None
 - Branch: `ui/notification-frontend`
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/ui/notification-frontend`
-- Change request: Not opened
+- Change request: github #243 (open): https://github.com/Summit-EHR/summit-ehr/pull/243
 - Fixes recorded: 2
-- Updated: 2026-10-05T21:06:27.3139607+05:00
+- Updated: 2026-10-05T16:11:36Z
 
 ## SDEV-333: Summit Frontend Improvements
 
