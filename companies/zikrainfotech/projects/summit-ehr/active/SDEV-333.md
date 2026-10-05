@@ -11,9 +11,9 @@
   "worktree": "\\\\wsl.localhost\\Ubuntu\\home\\hems\\projects\\summit-ehr\\.worktrees\\sdev-333-frontend-improvements",
   "claimId": "43ac488a-f4b2-4a43-ab63-819fc06eb0b3",
   "startedAt": "2026-10-05T16:56:48.5333632+05:00",
-  "updatedAt": "2026-10-05T18:15:22.1447796+05:00",
+  "updatedAt": "2026-10-05T19:00:38.3561376+05:00",
   "completedAt": null,
-  "fixCount": 6,
+  "fixCount": 9,
   "relatedTaskIds": [],
   "overlapDecision": "Distinct ticket on a new branch from origin/dev. SDEV-285 (navigation journey), SDEV-339 (public booking), historical SDEV-314 and SDEV-260, and PRs 7 (docs foundation) and 9 (local environment setup) are unrelated keyword hits.",
   "changeRequest": null
@@ -53,6 +53,9 @@ Not established yet.
 4. Token-role fixes per design.md: 14 opacity-made text/icon colours replaced with text-foreground/text-muted-foreground/text-background; ring used as static selection in template editors and consent designer replaced with primary; border-input on a colour swatch replaced with border-border; composer shine uses --primary instead of --chart-5.
 5. Theme rebuilt on the logo hue 242.926 from a user-supplied 9-step OKLCH ramp (500 = #1B97E2): primary exact in both modes with ramp-950 dark text (4.99:1); neutrals keep Mist L/C at the logo hue; ring 700 light / 500 dark; charts 300-900 light, reversed 100-700 dark; light muted/muted-foreground/canvas adjusted in L only; light destructive-foreground now var(--background). No new variables; ui-tokens, design-theme, ui-policy, mira tests pass.
 6. text-primary as text (3.19:1 on white with the logo primary) replaced: links and the button link variant are underlined text-foreground; labels and eyebrows use foreground or muted-foreground; tinted number/icon tiles, drag ghosts, patient-field tones and merge chips use info-bg/info-fg/info-border; calendar today markers use a primary underline; icons and the large intake heading keep text-primary. Button manifest hash re-recorded.
+7. Light primary and sidebar-primary moved to logo ramp 700 oklch(0.55 0.127 242.926) with near-white text (WCAG 4.62, APCA -74.8); dark keeps #1B97E2 with ramp-950 text. Reason: dark text on #1B97E2 measured APCA Lc 42 (muddy, user-observed) despite WCAG 4.99. Links restored to text-primary with underline (4.80:1 on white). Verified with light/dark screenshots of sign-in, patients and the Edit location dialog.
+8. text-primary rule added to design.md and the summit-ui skill (links underlined and icons only; on background/card/popover/sidebar; tinted tiles use info-*; fix new installs), enforced by a new ui-policy test that flags text-primary on canvas/muted, bg-primary/N tiles, and typed text without underline.
+9. Clinic mark fallback gradient no longer fades primary to transparent over bg-muted (initials measured 2.92:1 light, APCA 26.8 dark); now a solid in-oklab gradient from primary to color-mix(primary 80%, foreground), reversed in dark mode, keeping initials 4.62-6.52:1 light and 4.99-6.45:1 dark. oklch(from ...) relative colour was rejected by the summit/no-raw-colours stylelint rule.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
