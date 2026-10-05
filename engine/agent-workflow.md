@@ -24,4 +24,6 @@ Before a change request exists, record its proposed description through CLI `set
 
 The store is a git repository. Commit and push it only as `Himesh Dua <himeshdua22@gmail.com>`, and push only to the `github-personal` SSH remote. Hooks in `.githooks` refuse any other identity, `Co-Authored-By` trailers, or any other remote; never bypass them with `--no-verify`, and never use the work account here.
 
+At the end of each task (handoff, completion, or close), commit and push the store without asking: `git -C ~/.engineering-memory add -A && git -C ~/.engineering-memory commit -m "<task id>: <what changed>" && git -C ~/.engineering-memory push`. This is an exception to the usual "ask before push" rule. Another session may have uncommitted record changes in the store; including them in your commit is fine. If the push is rejected because the remote moved, run `git -C ~/.engineering-memory pull --rebase` and push again.
+
 Portable personal learning requires a company-isolated proposal and explicit user approval. Never copy company task content directly into personal memory.

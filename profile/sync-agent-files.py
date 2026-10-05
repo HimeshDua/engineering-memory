@@ -1,0 +1,51 @@
+#!/usr/bin/env python3
+"""Copy profile/agent-profile.md into every global agent instruction file.
+
+Edit agent-profile.md, then run this script. It replaces only the block between the
+agent-profile markers in each file (adding it at the top if missing), so other sections
+such as the engineering-memory block stay untouched.
+"""
+import os
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SOURCE = os.path.join(HERE, 'agent-profile.md')
+TARGETS = [
+    '/home/hems/.claude/CLAUDE.md',               # Claude Code in WSL
+    '/home/hems/.codex/AGENTS.md',                # Codex in WSL
+    '/mnt/c/Users/User/.claude/CLAUDE.md',        # Claude on Windows
+    '/mnt/c/Users/User/.codex/AGENTS.md',         # Codex on Windows
+]
+START = '<!-- agent-profile:start -->'
+END = '<!-- agent-profile:end -->'
+NOTE = ('<!-- Generated from ~/.engineering-memory/profile/agent-profile.md. '
+        'Edit that file and run profile/sync-agent-files.py; edits here are overwritten. -->')
+OLD_BLOCKS = [('<!-- how-to-work-with-me:start -->', '<!-- how-to-work-with-me:end -->')]
+
+
+def main():
+    body = open(SOURCE, encoding='utf-8').read().strip('\n')
+    block = f'{START}\n{NOTE}\n\n{body}\n{END}'
+    for path in TARGETS:
+        if not os.path.exists(path):
+            print(f'skip (missing): {path}')
+            continue
+        raw = open(path, 'rb').read()
+        crlf = b'\r\n' in raw
+        text = raw.decode('utf-8-sig').replace('\r\n', '\n')
+        for old_start, old_end in OLD_BLOCKS:
+            if old_start in text:
+                i, j = text.index(old_start), text.index(old_end) + len(old_end)
+                text = (text[:i] + text[j:]).lstrip('\n')
+        if START in text:
+            i, j = text.index(START), text.index(END) + len(END)
+            text = text[:i] + block + text[j:]
+        else:
+            text = block + '\n\n' + text.lstrip('\n')
+        if crlf:
+            text = text.replace('\n', '\r\n')
+        open(path, 'wb').write(text.encode('utf-8'))
+        print(f'synced: {path}')
+
+
+if __name__ == '__main__':
+    main()

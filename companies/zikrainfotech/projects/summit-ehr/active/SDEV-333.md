@@ -11,9 +11,9 @@
   "worktree": "\\\\wsl.localhost\\Ubuntu\\home\\hems\\projects\\summit-ehr\\.worktrees\\sdev-333-frontend-improvements",
   "claimId": "43ac488a-f4b2-4a43-ab63-819fc06eb0b3",
   "startedAt": "2026-10-05T16:56:48.5333632+05:00",
-  "updatedAt": "2026-10-05T18:07:06.9637115+05:00",
+  "updatedAt": "2026-10-05T18:15:22.1447796+05:00",
   "completedAt": null,
-  "fixCount": 5,
+  "fixCount": 6,
   "relatedTaskIds": [],
   "overlapDecision": "Distinct ticket on a new branch from origin/dev. SDEV-285 (navigation journey), SDEV-339 (public booking), historical SDEV-314 and SDEV-260, and PRs 7 (docs foundation) and 9 (local environment setup) are unrelated keyword hits.",
   "changeRequest": null
@@ -52,6 +52,7 @@ Not established yet.
 3. Primary set to logo blue #1B97E2 (oklch 0.65 0.15 242.926) in both modes; white primary-foreground is 2.93:1 on it, decision pending (dark foreground vs darker fill).
 4. Token-role fixes per design.md: 14 opacity-made text/icon colours replaced with text-foreground/text-muted-foreground/text-background; ring used as static selection in template editors and consent designer replaced with primary; border-input on a colour swatch replaced with border-border; composer shine uses --primary instead of --chart-5.
 5. Theme rebuilt on the logo hue 242.926 from a user-supplied 9-step OKLCH ramp (500 = #1B97E2): primary exact in both modes with ramp-950 dark text (4.99:1); neutrals keep Mist L/C at the logo hue; ring 700 light / 500 dark; charts 300-900 light, reversed 100-700 dark; light muted/muted-foreground/canvas adjusted in L only; light destructive-foreground now var(--background). No new variables; ui-tokens, design-theme, ui-policy, mira tests pass.
+6. text-primary as text (3.19:1 on white with the logo primary) replaced: links and the button link variant are underlined text-foreground; labels and eyebrows use foreground or muted-foreground; tinted number/icon tiles, drag ghosts, patient-field tones and merge chips use info-bg/info-fg/info-border; calendar today markers use a primary underline; icons and the large intake heading keep text-primary. Button manifest hash re-recorded.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files

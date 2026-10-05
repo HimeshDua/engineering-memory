@@ -9,8 +9,8 @@
 - Branch: `sdev-333-frontend-improvements`
 - Worktree: `\\wsl.localhost\Ubuntu\home\hems\projects\summit-ehr\.worktrees\sdev-333-frontend-improvements`
 - Change request: Not opened
-- Fixes recorded: 5
-- Updated: 2026-10-05T18:07:06.9637115+05:00
+- Fixes recorded: 6
+- Updated: 2026-10-05T18:15:22.1447796+05:00
 
 ## SDEV-330: Kiosk frontend: home cards and scheduling through the existing booker
 
