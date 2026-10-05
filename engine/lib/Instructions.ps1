@@ -233,14 +233,20 @@ function Invoke-EngineeringHealthProjectRecordValidation {
     if ($null -ne $script:EngineeringHealthProjectRecordValidationInjector) { & $script:EngineeringHealthProjectRecordValidationInjector $Project }
 
     try {
+        # Task-identity uniqueness is checked once for the whole project below. Checking it per record
+        # re-read every other record each time, so the health check grew with the square of the record count.
+        $formatValidRecords = New-Object 'System.Collections.Generic.List[object]'
         foreach ($file in @(Get-EngineeringTaskRecordFiles -Project $Project)) {
             try {
                 $record = Read-EngineeringTaskRecord -Path $file.FullName -Project $Project
-                $recordErrors = @(Test-EngineeringTaskRecord -Record $record -Project $Project)
+                $recordErrors = @(Test-EngineeringTaskRecord -Record $record -Project $Project -SkipProjectIdentityUsage)
                 if ($recordErrors.Count -gt 0) { throw ($recordErrors -join '; ') }
+                $formatValidRecords.Add($record)
                 Assert-EngineeringLifecycleTaskSemantics -Record $record -Project $Project
             } catch { Add-EngineeringHealthError -Errors $Errors -Message "task $($file.Name): $($_.Exception.Message)" }
         }
+        try { [void](Get-EngineeringTaskIdentityUsage -Project $Project -Records $formatValidRecords.ToArray()) }
+        catch { Add-EngineeringHealthError -Errors $Errors -Message "task identities $([string]$Project.Project.projectId): $($_.Exception.Message)" }
     } catch { Add-EngineeringHealthError -Errors $Errors -Message "task layout $([string]$Project.Project.projectId): $($_.Exception.Message)" }
     try {
         $proposalLayout = Get-EngineeringLifecycleFlatMarkdownLayout -Path (Join-Path $Project.VaultPath 'learning-proposals') -Description "Learning proposal directory for '$([string]$Project.Project.projectId)'"
