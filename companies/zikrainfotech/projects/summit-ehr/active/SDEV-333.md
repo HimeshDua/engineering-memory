@@ -11,9 +11,9 @@
   "worktree": "\\\\wsl.localhost\\Ubuntu\\home\\hems\\projects\\summit-ehr\\.worktrees\\sdev-333-frontend-improvements",
   "claimId": "43ac488a-f4b2-4a43-ab63-819fc06eb0b3",
   "startedAt": "2026-10-05T16:56:48.5333632+05:00",
-  "updatedAt": "2026-10-05T19:00:38.3561376+05:00",
+  "updatedAt": "2026-10-05T19:10:30.7569452+05:00",
   "completedAt": null,
-  "fixCount": 9,
+  "fixCount": 10,
   "relatedTaskIds": [],
   "overlapDecision": "Distinct ticket on a new branch from origin/dev. SDEV-285 (navigation journey), SDEV-339 (public booking), historical SDEV-314 and SDEV-260, and PRs 7 (docs foundation) and 9 (local environment setup) are unrelated keyword hits.",
   "changeRequest": null
@@ -56,6 +56,7 @@ Not established yet.
 7. Light primary and sidebar-primary moved to logo ramp 700 oklch(0.55 0.127 242.926) with near-white text (WCAG 4.62, APCA -74.8); dark keeps #1B97E2 with ramp-950 text. Reason: dark text on #1B97E2 measured APCA Lc 42 (muddy, user-observed) despite WCAG 4.99. Links restored to text-primary with underline (4.80:1 on white). Verified with light/dark screenshots of sign-in, patients and the Edit location dialog.
 8. text-primary rule added to design.md and the summit-ui skill (links underlined and icons only; on background/card/popover/sidebar; tinted tiles use info-*; fix new installs), enforced by a new ui-policy test that flags text-primary on canvas/muted, bg-primary/N tiles, and typed text without underline.
 9. Clinic mark fallback gradient no longer fades primary to transparent over bg-muted (initials measured 2.92:1 light, APCA 26.8 dark); now a solid in-oklab gradient from primary to color-mix(primary 80%, foreground), reversed in dark mode, keeping initials 4.62-6.52:1 light and 4.99-6.45:1 dark. oklch(from ...) relative colour was rejected by the summit/no-raw-colours stylelint rule.
+10. Audited the Summit Color System Guide v1.0 (colours only) with the oklch skill: its Sky ramp drifts up to 17 degrees and steps 400/500 are not monotonic, so our constant-hue ramp stays; its primary/label choices already match ours; its status colours were already ours except warning, whose hue 43 collides with danger. Adopted: guide Slate chroma on all neutral tokens (L and hue unchanged); primary button hover mixes 15% toward foreground (was primary/80, label fell to 3.27/3.61:1); light --destructive takes the guide danger #B42318 (stock red was out of sRGB and 3.99:1 on its tint); out-of-gamut dark destructive, warning-fg, dark info-fg and two section tokens clamped in chroma.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -71,6 +72,7 @@ Not established yet.
 ## Progress and handoff
 <!-- engineering-memory:progress:start -->
 - 2026-10-05T16:56:48.5333632+05:00 — Task claimed.
+- 2026-10-05T19:01:42.6141887+05:00 — Committed a1622471 on local branch ui/fix-summit-colors (53 files): logo-hue theme, stock Mira borders/rings, token-role fixes, text-primary rule and policy test, clinic mark gradient. Not pushed; no PR yet.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
