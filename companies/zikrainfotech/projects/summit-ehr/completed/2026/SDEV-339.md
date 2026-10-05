@@ -1,24 +1,22 @@
 <!-- engineering-memory:metadata:start
 {
-    "schemaVersion":  1,
-    "companyId":  "zikrainfotech",
-    "projectId":  "summit-ehr",
-    "taskId":  "SDEV-339",
-    "title":  "Public Booking Flow Frontend",
-    "status":  "in_progress",
-    "repositoryKey":  "github.com/summit-ehr/summit-ehr",
-    "branch":  "sdev-339-public-booking-flow-frontend",
-    "worktree":  "\\\\wsl.localhost\\Ubuntu\\home\\hems\\projects\\summit-ehr\\.worktrees\\sdev-339-public-booking-flow-frontend",
-    "claimId":  "09c0ac47-7c7f-4e95-9040-138ccf5ec74f",
-    "startedAt":  "2026-10-01T19:01:36.2138172+05:00",
-    "updatedAt":  "2026-10-02T23:18:41.9137787+05:00",
-    "completedAt":  null,
-    "fixCount":  2,
-    "relatedTaskIds":  [
-
-                       ],
-    "overlapDecision":  "Distinct ticket that builds on SDEV-314: branched from origin/sdev-314-scheduling-ui; PRs 186-192 are the SDEV-314 split, not this task; other matches (SDEV-285, PRs 50, 82, 149) are unrelated keyword hits.",
-    "changeRequest":  null
+  "schemaVersion": 1,
+  "companyId": "zikrainfotech",
+  "projectId": "summit-ehr",
+  "taskId": "SDEV-339",
+  "title": "Public Booking Flow Frontend",
+  "status": "completed",
+  "repositoryKey": "github.com/summit-ehr/summit-ehr",
+  "branch": "sdev-339-public-booking-flow-frontend",
+  "worktree": "\\\\wsl.localhost\\Ubuntu\\home\\hems\\projects\\summit-ehr\\.worktrees\\sdev-339-public-booking-flow-frontend",
+  "claimId": "09c0ac47-7c7f-4e95-9040-138ccf5ec74f",
+  "startedAt": "2026-10-01T19:01:36.2138172+05:00",
+  "updatedAt": "2026-10-05T19:51:05.7236802+05:00",
+  "completedAt": "2026-10-05T19:51:05.7236802+05:00",
+  "fixCount": 2,
+  "relatedTaskIds": [],
+  "overlapDecision": "Distinct ticket that builds on SDEV-314: branched from origin/sdev-314-scheduling-ui; PRs 186-192 are the SDEV-314 split, not this task; other matches (SDEV-285, PRs 50, 82, 149) are unrelated keyword hits.",
+  "changeRequest": null
 }
 engineering-memory:metadata:end -->
 
@@ -99,6 +97,8 @@ Not established yet.
 - 2026-10-02T18:28:34.5689514+05:00 — Merged origin/dev 0a7a07b1 (SDEV-314 split 186-192, chart visits, kiosk intake 227) as 30e4cd47 and pushed; 82 conflicts resolved with dev as base plus SDEV-339 hunks; kept public-flow files dev deleted; restored regressions (template publish guard, core export, booking Redis env). Security fix: public rate limit now keys on the server-verified client address instead of client X-Forwarded-For. test:unit 2295 pass 0 fail. Also committed earlier: phone redesign pieces (centred clinician list, smooth height), straight-to-appointments after booking, session resume and Your appointments button.
 - 2026-10-02T20:09:05.9166434+05:00 — Split into a 6-PR stack from 7621cedc, all CI green: 232 core+shared identity/registration (+TZ test fix), 233 public read API + write guards, 234 identity/session API, 235 booking API, 236 booking page desktop+phone, 237 Settings public links. Branches feat/public-booking-1..6, worktree .worktrees/sdev-339-stack. Next: per-PR redundancy and test trim starting with 232, sharing each with the user when merge-ready.
 - 2026-10-02T23:18:41.9137787+05:00 — Resolved all review feedback (abdullahz360) on 232-237, all threads resolved, CI green: registration lock moved into the shared module and Retry-After on intake/kiosk and the registration limit; catalog omits non-bookable providers, 60 s per-clinic cache, photos served from cache via their own route, address-only rate limit, exactly-one-schedule rule; per-address code limit (10/h); public reschedule keeps the visit type and refuses started visits, new-patient booking prechecks before registering; web: sign out, Welcome back only for existing patients, real Retry-After wait; Public links status decided by the public catalog. PR 236 rebuilt on the staff BookingForm (+3625/-243).
+- 2026-10-05T19:51:01.6661123+05:00 — Review feedback resolved on PRs 233 (16 KB public body limit), 234 (US-only SMS codes) and 235 (new patient saved in the booking transaction); all six split PRs 232-237 merged into dev on 2026-10-05.
+- 2026-10-05T19:51:05.7236802+05:00 — Task closed as completed: All split PRs 232-237 merged into dev
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
