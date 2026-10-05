@@ -11,7 +11,7 @@
   "worktree": "\\\\wsl.localhost\\Ubuntu\\home\\hems\\projects\\summit-ehr\\.worktrees\\sdev-333-frontend-improvements",
   "claimId": "43ac488a-f4b2-4a43-ab63-819fc06eb0b3",
   "startedAt": "2026-10-05T16:56:48.5333632+05:00",
-  "updatedAt": "2026-10-05T19:49:29.3799100+05:00",
+  "updatedAt": "2026-10-05T19:51:59.7284844+05:00",
   "completedAt": null,
   "fixCount": 11,
   "relatedTaskIds": [],
@@ -43,6 +43,7 @@ Not established yet.
 - Logo primary is #1B97E2 (about oklch 0.65 0.15 243); theme primary blue-700 sits about 21 degrees of hue away.
 - Field borders: all seven field primitives use border-field-border (oklch 0.61) and full-strength rings instead of stock Mira border-input and ring/30 (commit e3acf40f); user finds them heavy; revisit with the Mist change.
 - Colour work moved to branch ui/fix-summit-colors (from dev at bf65b948) in the same SDEV-333 worktree; the claimed branch sdev-333-frontend-improvements is unused. When the PR is opened, set-change needs -AllowBranchMismatch with this reason.
+- User: the summit-poc Color System Guide HTML is reference only, not a source; follow the oklch skill. Reverted the guide-only Slate chroma on neutrals; light --destructive redone the skill way (hue 27.325 kept, chroma clamped to sRGB, L lowered to 0.452 so text clears APCA Lc 60 on its hover tint) instead of the guide's #B42318. Kept skill-driven changes: primary hover mix, gamut clamps, dark APCA fixes.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
