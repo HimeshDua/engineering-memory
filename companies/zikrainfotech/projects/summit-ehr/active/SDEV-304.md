@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/ui/notification-frontend",
   "claimId": "7d7f0a7a-6bc1-4bdb-8847-acaf098e6b44",
   "startedAt": "2026-10-05T19:05:26.4025613+05:00",
-  "updatedAt": "2026-10-06T10:18:15Z",
+  "updatedAt": "2026-10-06T15:37:56.7981641+05:00",
   "completedAt": null,
   "fixCount": 2,
   "relatedTaskIds": [],
@@ -77,6 +77,7 @@ Not established yet.
 - 2026-10-05T19:05:26.4025613+05:00 — Task claimed.
 - 2026-10-06T15:01:07.6515730+05:00 — Trimmed PR tests to one row-permission test and removed a stale sidebar assertion; audit found no dedicated backend notification tests to cut. Pushed to PR #243.
 - 2026-10-06T15:18:04.7208216+05:00 — Follow-up 1: patient Appointment update page (/appointment-update, opened from email/SMS links) is plain and unbranded; needs layout, loading, error and next-step UX.,Follow-up 2: Patient messages delivery history in the Schedule appointment sheet shows raw codes (EMAIL, blocked, NO_CONTACT, "1 attempts") and offers Resend when it cannot help; sdev-314-scheduling-ui also edits delivery-history.tsx.,Follow-up 3: SMS opt-out (STOP via Telnyx) has no staff-facing UI; opt-out only appears as a raw SMS_OPT_OUT code.,Follow-up 4: patient email templates (apps/api/src/notifications/templates) not reviewed; check rendering in Mailpit. Also confirm staging email provider (likely AWS SES via Medplum) and SMS (Telnyx only, no AWS SMS adapter).
+- 2026-10-06T15:37:56.7981641+05:00 — Built the four follow-ups on the same branch: patient appointment-update page, plain-language Patient messages, opt-out notice, Summit-palette patient email; merged dev (colour PR #242) first. Public appointment route now 503 on outage, 404 on bad link. Review findings fixed. Not pushed yet.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
