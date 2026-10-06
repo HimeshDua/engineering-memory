@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/summit-poc/.worktrees/sdev-362-system-default-access",
   "claimId": "574b9b84-58c0-412c-9475-8e0dfd910682",
   "startedAt": "2026-10-06T16:25:08.2292468+05:00",
-  "updatedAt": "2026-10-06T12:49:20Z",
+  "updatedAt": "2026-10-06T18:41:19.3692100+05:00",
   "completedAt": null,
-  "fixCount": 0,
+  "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "Open PRs and active records touch packets/consents for other reasons; none changes the system-default archive/delete guards",
   "changeRequest": {
@@ -56,7 +56,7 @@ Each archive/remove mutation and the UI action policies refused any row with a s
 
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
-No fixes recorded yet.
+1. Review feedback: seeded packets with no form are created as drafts and not bound to appointment types (1a9741e0).
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files

@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-365",
   "title": "Command Search UX fix",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "ui/command-search-ux",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-365-command-search",
   "claimId": "23620544-c99d-422e-8995-171a72397bae",
   "startedAt": "2026-10-06T17:49:10.5315087+05:00",
-  "updatedAt": "2026-10-06T12:57:59Z",
-  "completedAt": null,
+  "updatedAt": "2026-10-06T14:06:14Z",
+  "completedAt": "2026-10-06T14:06:14Z",
   "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "Command menu (command-menu-02.tsx) fix only. PR 245 (SDEV-304 notification patient screens) does not touch the command menu files; PR 182 is a dependabot bump, PR 7 docs drafts, PR 82 the ignored ai-chat umbrella; UI-MIRA-REVIEW and SDEV-314 are completed history.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "247",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/247",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "ui/command-search-ux",
     "title": "Command Search UX fix: close, filter and navigate reliably",
-    "updatedAt": "2026-10-06T12:57:59Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-10-06T14:06:17Z",
+    "mergedAt": "2026-10-06T14:06:14Z",
+    "closedAt": "2026-10-06T14:06:14Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -50,7 +50,7 @@ Ctrl+K command menu: clicking a page navigated but left the menu open; Enter, se
 
 ## Decisions
 <!-- engineering-memory:decisions:start -->
-- None recorded.
+- User asked to remove command-menu-interaction.test.tsx; removed in 5d6ff1eb and pushed. The menu's behaviour fixes now have no dedicated regression test.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -71,11 +71,16 @@ Ctrl+K command menu: clicking a page navigated but left the menu open; Enter, se
 ## Progress and handoff
 <!-- engineering-memory:progress:start -->
 - 2026-10-06T17:49:10.5315087+05:00 — Task claimed.
+- 2026-10-06T14:06:14Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
-## Blueprint milestone
+My wording: Fixed Command Component
+
+https://www.loom.com/share/81b3273b23074ce4bf8cffd549d828b2
+
+Claude's Wording:
 
 SDEV-365 Command Search UX fix: the Ctrl+K menu closes after you pick a page, and search, arrow keys and Enter work every time.
 
@@ -84,31 +89,5 @@ SDEV-365 Command Search UX fix: the Ctrl+K menu closes after you pick a page, an
 - **The search could reset itself.** Every open-state report from the dialog or combobox cleared the query. It now resets only when the menu actually opens; Ctrl+K toggling is unchanged.
 - **Highlight.** The first match is highlighted while typing (Base UI `autoHighlight`). Right after opening nothing is highlighted until you type or press an arrow; Base UI's public `Combobox.Root` type does not offer highlight-on-open.
 
-## Verification
 
-- [x] Tests were added or updated first: `command-menu-interaction.test.tsx` covers filtering, Enter, clicks, modified clicks and arrow keys; 3 of its 4 tests fail on the previous component
-- [x] Narrow test command and result are listed below
-- [ ] Fresh `make check` passes: not run
-- [x] Review findings are resolved or explicitly deferred
-- [x] Documentation reflects command, configuration, or architecture changes
-- [x] No secrets, PHI, production identifiers, or unredacted logs are included
-- [x] Lifted code has provenance headers, an immutable source revision, a ledger row, and direct tests
-
-- `bun test --isolate apps/web/src/components/universal/layouts tests/stack/ui-policy.test.ts tests/stack/ui-shell.test.ts`: 46 pass, 0 fail
-- `tsc -p apps/web/tsconfig.json --noEmit`: passes
-- `biome lint` on the edited files: clean
-- No browser check was run; behaviour was reproduced and verified in DOM tests.
-
-## Architecture and security impact
-
-- Client-side menu behaviour only. Destinations still come from the permission-filtered navigation, so the menu shows nothing new.
-- No API, tenancy, authorization, clinical-data or deployment change.
-
-<!-- codesmith:footer -->
----
-<a href="https://app.blacksmith.sh/Summit-EHR/codesmith/summit-ehr/pr/247?autoLogin=true&ref=codesmith_pr_footer"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-dark-v2.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-light-v2.svg"><img alt="View with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-dark-v2.svg"></picture></a> <a href="https://backend.blacksmith.sh/track/enable-autofix?expires=1793883479&installation_model_id=432349&pr_number=247&ref=codesmith_pr_footer&repository=Summit-EHR%2Fsummit-ehr&return_to=https%3A%2F%2Fgithub.com%2FSummit-EHR%2Fsummit-ehr%2Fpull%2F247&signature=74cdaffc8619d120830bafc757a8bbadca0802635b291c5fcabbfb018fd969f6"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-light.svg"><img alt="Autofix with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark.svg"></picture></a>
-<sup>Need help on this PR? Tag <code>@codesmith</code> with what you need. Autofix is disabled.</sup>
-
-<!-- codesmith:autofix:disabled -->
-<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->
