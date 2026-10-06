@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-304",
   "title": "Notification frontend",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "ui/notification-frontend",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/ui/notification-frontend",
   "claimId": "7d7f0a7a-6bc1-4bdb-8847-acaf098e6b44",
   "startedAt": "2026-10-05T19:05:26.4025613+05:00",
-  "updatedAt": "2026-10-06T16:50:47.9072949+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-10-06T10:26:55Z",
+  "completedAt": "2026-10-06T10:26:55Z",
   "fixCount": 2,
   "relatedTaskIds": [],
   "overlapDecision": "Staff notification center UI (bell, panel, rows). Other open branches are kiosk, public booking and scheduling; only sdev-314-scheduling-ui touches delivery-history.tsx, which this task leaves alone.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "243",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/243",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "ui/notification-frontend",
     "title": "Open notifications from the header bell and polish the panel and settings (SDEV-304)",
-    "updatedAt": "2026-10-06T10:18:15Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-10-06T10:46:27Z",
+    "mergedAt": "2026-10-06T10:26:55Z",
+    "closedAt": "2026-10-06T10:26:55Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -80,6 +80,7 @@ Not established yet.
 - 2026-10-06T15:37:56.7981641+05:00 — Built the four follow-ups on the same branch: patient appointment-update page, plain-language Patient messages, opt-out notice, Summit-palette patient email; merged dev (colour PR #242) first. Public appointment route now 503 on outage, 404 on bad link. Review findings fixed. Not pushed yet.
 - 2026-10-06T15:48:43.6540885+05:00 — PR #243 was merged at e0a9a7bb before the follow-up commits; moved them to new branch ui/notification-patient-screens from dev, restored #243 description after a mistaken edit. Self-review: lighter skeletons, bounded delivery polling, cancelled-tab default, comment trim. Not pushed; no PR yet.
 - 2026-10-06T16:50:47.9072949+05:00 — Follow-up PR #245 opened from ui/notification-patient-screens: patient page, patient messages, emails (per-event subjects, Summit mark), popover spacing and unread-first. Email-template skill installed into the worktree, untracked and kept out of commits.
+- 2026-10-06T10:26:55Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -125,5 +126,6 @@ Out of scope for this PR. The backend for each is in place.
 2. **Patient messages in the Schedule appointment sheet** (delivery history and Resend). Shows raw codes (`EMAIL`, `blocked`, `NO_CONTACT`, "1 attempts") and offers Resend even when it can't help. `sdev-314-scheduling-ui` also edits this file.
 3. **SMS opt-out** (patient replies STOP, via Telnyx). No staff-facing UI. It only shows up as a raw `SMS_OPT_OUT` code.
 4. **Patient email templates** (`apps/api/src/notifications/templates`). Not reviewed yet; check how they render in Mailpit. Also confirm the staging email provider (likely AWS SES through Medplum) and SMS (Telnyx only, no AWS SMS adapter).
+
 
 <!-- engineering-memory:change-description:end -->

@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-333",
   "title": "Summit Frontend Improvements",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "sdev-333-frontend-improvements",
   "worktree": "\\\\wsl.localhost\\Ubuntu\\home\\hems\\projects\\summit-ehr\\.worktrees\\sdev-333-frontend-improvements",
   "claimId": "43ac488a-f4b2-4a43-ab63-819fc06eb0b3",
   "startedAt": "2026-10-05T16:56:48.5333632+05:00",
-  "updatedAt": "2026-10-06T09:57:53Z",
-  "completedAt": null,
+  "updatedAt": "2026-10-06T10:17:29Z",
+  "completedAt": "2026-10-06T10:17:29Z",
   "fixCount": 14,
   "relatedTaskIds": [],
   "overlapDecision": "Distinct ticket on a new branch from origin/dev. SDEV-285 (navigation journey), SDEV-339 (public booking), historical SDEV-314 and SDEV-260, and PRs 7 (docs foundation) and 9 (local environment setup) are unrelated keyword hits.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "242",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/242",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "ui/fix-summit-colors",
     "title": "Summit colours from the logo blue, route progress bar, and colour-token fixes",
-    "updatedAt": "2026-10-06T09:57:53Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-10-06T10:17:32Z",
+    "mergedAt": "2026-10-06T10:17:29Z",
+    "closedAt": "2026-10-06T10:17:29Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -97,6 +97,8 @@ Not established yet.
 - 2026-10-05T20:29:45.0058950+05:00 — Amended the post-rebase audit fixes into the token-fix commit, now ee511783. Branch ui/fix-summit-colors: 8bca568a colours, 9dc3d0b9 route progress bar, ee511783 page token fixes, on origin/dev b214cf5d. Not pushed.
 - 2026-10-05T20:45:39.1690533+05:00 — Pushed ui/fix-summit-colors to origin (new branch, upstream set) at 6fc441c2: 8bca568a colours, 9dc3d0b9 route progress bar, 6fc441c2 page token fixes and guard. No PR opened.
 - 2026-10-05T20:52:11.5270220+05:00 — Change-request branch mismatch accepted: SDEV-333 was claimed as sdev-333-frontend-improvements; the user asked to do the colour work on ui/fix-summit-colors in the same worktree, which carries this PR.
+- 2026-10-06T16:55:11.1886225+05:00 — PR 242 merged into dev by abdullahz360 as 40cc6b31 (head b9a0d0a4, includes the field-border review fix).
+- 2026-10-06T10:17:29Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
