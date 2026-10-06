@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/ui/notification-frontend",
   "claimId": "7d7f0a7a-6bc1-4bdb-8847-acaf098e6b44",
   "startedAt": "2026-10-05T19:05:26.4025613+05:00",
-  "updatedAt": "2026-10-06T10:00:53Z",
+  "updatedAt": "2026-10-06T10:18:15Z",
   "completedAt": null,
   "fixCount": 2,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "ui/notification-frontend",
     "title": "Open notifications from the header bell and polish the panel and settings (SDEV-304)",
-    "updatedAt": "2026-10-06T10:00:53Z",
+    "updatedAt": "2026-10-06T10:18:15Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -76,12 +76,14 @@ Not established yet.
 <!-- engineering-memory:progress:start -->
 - 2026-10-05T19:05:26.4025613+05:00 — Task claimed.
 - 2026-10-06T15:01:07.6515730+05:00 — Trimmed PR tests to one row-permission test and removed a stale sidebar assertion; audit found no dedicated backend notification tests to cut. Pushed to PR #243.
+- 2026-10-06T15:18:04.7208216+05:00 — Follow-up 1: patient Appointment update page (/appointment-update, opened from email/SMS links) is plain and unbranded; needs layout, loading, error and next-step UX.,Follow-up 2: Patient messages delivery history in the Schedule appointment sheet shows raw codes (EMAIL, blocked, NO_CONTACT, "1 attempts") and offers Resend when it cannot help; sdev-314-scheduling-ui also edits delivery-history.tsx.,Follow-up 3: SMS opt-out (STOP via Telnyx) has no staff-facing UI; opt-out only appears as a raw SMS_OPT_OUT code.,Follow-up 4: patient email templates (apps/api/src/notifications/templates) not reviewed; check rendering in Mailpit. Also confirm staging email provider (likely AWS SES via Medplum) and SMS (Telnyx only, no AWS SMS adapter).
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
-My wording:
+My wording: Frontend for notifiaction
 
+https://www.loom.com/share/92255f77d1fd4cd99bba949382bb4be2
 <!-- Loom link -->
 
 
@@ -112,21 +114,13 @@ Claude's Wording:
 - **Clinic switches** never show the previous clinic's list or badge.
 - **The header** takes a generic actions slot, so layout code has no notification logic.
 
-### Verification
-- `bun run typecheck`: pass.
-- `bun run lint`: 0 errors (143 existing warnings, none in this branch's files).
-- `bun run test`: 2450 pass, 0 fail (full suite, before the last UI rounds).
-- After the latest changes and merging `dev`: `tsc` on `apps/web`, plus `bun test --isolate` on the notification, layout, `ui-foundation` and `ui-policy` tests: 42 pass.
-- Browser checks on the local stack with mocked data: popover in light and dark, mark read, Unread tab, dismiss confirm keeps the popover open, 409 rollback, empty, error, loading, 375px phone, and the settings page on desktop and mobile.
 
-### Not covered
-- No real-device touch check, and no 200% zoom or right-to-left check.
+### Follow-up: notification features that still need UI/UX work
+Out of scope for this PR. The backend for each is in place.
 
-<!-- codesmith:footer -->
----
-<a href="https://app.blacksmith.sh/Summit-EHR/codesmith/summit-ehr/pr/243?autoLogin=true&ref=codesmith_pr_footer"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-dark-v2.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-light-v2.svg"><img alt="View with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-dark-v2.svg"></picture></a> <a href="https://backend.blacksmith.sh/track/enable-autofix?expires=1793808695&installation_model_id=432349&pr_number=243&ref=codesmith_pr_footer&repository=Summit-EHR%2Fsummit-ehr&return_to=https%3A%2F%2Fgithub.com%2FSummit-EHR%2Fsummit-ehr%2Fpull%2F243&signature=62fbed239c095ffd88f32aaf4323ffa0b7def210404679074890479d71366efe"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-light.svg"><img alt="Autofix with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark.svg"></picture></a>
-<sup>Need help on this PR? Tag <code>@codesmith</code> with what you need. Autofix is disabled.</sup>
+1. **Patient "Appointment update" page** (`/appointment-update`, opened from the link in email and SMS). Plain and unbranded, with bare loading and error text and no next step. It's the only notification screen patients see.
+2. **Patient messages in the Schedule appointment sheet** (delivery history and Resend). Shows raw codes (`EMAIL`, `blocked`, `NO_CONTACT`, "1 attempts") and offers Resend even when it can't help. `sdev-314-scheduling-ui` also edits this file.
+3. **SMS opt-out** (patient replies STOP, via Telnyx). No staff-facing UI. It only shows up as a raw `SMS_OPT_OUT` code.
+4. **Patient email templates** (`apps/api/src/notifications/templates`). Not reviewed yet; check how they render in Mailpit. Also confirm the staging email provider (likely AWS SES through Medplum) and SMS (Telnyx only, no AWS SMS adapter).
 
-<!-- codesmith:autofix:disabled -->
-<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->
