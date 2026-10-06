@@ -11,9 +11,9 @@
   "worktree": "\\\\wsl.localhost\\Ubuntu\\home\\hems\\projects\\summit-ehr\\.worktrees\\sdev-333-frontend-improvements",
   "claimId": "43ac488a-f4b2-4a43-ab63-819fc06eb0b3",
   "startedAt": "2026-10-05T16:56:48.5333632+05:00",
-  "updatedAt": "2026-10-05T15:54:05Z",
+  "updatedAt": "2026-10-06T09:57:53Z",
   "completedAt": null,
-  "fixCount": 13,
+  "fixCount": 14,
   "relatedTaskIds": [],
   "overlapDecision": "Distinct ticket on a new branch from origin/dev. SDEV-285 (navigation journey), SDEV-339 (public booking), historical SDEV-314 and SDEV-260, and PRs 7 (docs foundation) and 9 (local environment setup) are unrelated keyword hits.",
   "changeRequest": {
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "ui/fix-summit-colors",
     "title": "Summit colours from the logo blue, route progress bar, and colour-token fixes",
-    "updatedAt": "2026-10-05T15:54:05Z",
+    "updatedAt": "2026-10-06T09:57:53Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -74,6 +74,7 @@ Not established yet.
 11. Dark mode tuned to APCA Lc 60 on every text pair: --primary and --sidebar-primary oklch(0.765 0.13 242.926) (was exact logo blue, label Lc 42, links Lc 43), --muted-foreground L 0.78 (was 0.723, Lc ~51), --destructive oklch(0.785 0.123 22.216) (was Lc 47). Logo blue #1B97E2 now anchors the hue only (logo image, dark ring, ramp step 500). design.md and PROVENANCE updated.
 12. Post-rebase audit fixes: patient-appointments 'Just booked' text-primary -> text-success-fg (policy test passes again); request-changes-dialog invalid bg-primary/10/50 -> bg-accent; consent page-rail patient field tint -> info-border/info-bg, matching the editor. Uncommitted.
 13. Repo-wide banned-class sweep: app code now clean; month-view today cell drops its static bg-primary/3; @changes headers added to 8 lifted files edited for colour (4 AI chat, 4 event-calendar). New ui-policy guard rejects removed field-border, invalid double opacity, bg/text/border chart classes and nonexistent chart-N; webComponents takes extensions so this guard and the text-primary rule also scan .ts helpers (the avatar chart-6 bug lived in a .ts file and was invisible to .tsx-only checks). Marketing (hash-pinned landing lift) still has raw amber, 40 hex colours, text-muted: reported, not changed. Uncommitted.
+14. Merged origin/dev (22 commits) into the pushed branch; audit found --motion-fast (removed in 987dd23b) still used by 4 transitions with no fallback, replaced with duration-150, and var(--color-sky-500) for calendar appointments, replaced with var(--color-primary); new ui-policy guards for undefined no-fallback CSS variables and raw palette variables (30212733).,Review feedback on PR 242 (field outlines 1.25:1): restored --field-border for outlines only at oklch(0.645 0.011 242.926) light and white 34% dark, 3:1 on background/canvas/card/popover; 7 field primitives use it, --input stays the fill, focus rings stay Mira; token test requires it again (b9a0d0a4). Pushed.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -100,6 +101,12 @@ Not established yet.
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
+my wordings: Used the artifect which Eshar and Atika shared - remove banned/non exisiting classes and colors
+
+
+https://www.loom.com/share/0df19955f66d4cf38e6164ad00f2afe6
+
+Claude's wordings:
 ## Blueprint milestone
 
 SDEV-333 Summit frontend improvements: the app's colours follow the Summit logo, a progress bar shows while signed-in pages load, and pages stop borrowing or misusing colour tokens.
@@ -110,37 +117,4 @@ SDEV-333 Summit frontend improvements: the app's colours follow the Summit logo,
 - **Route progress bar.** `nextjs-toploader` 3.9.17 (pinned, MIT) draws a 2px primary bar while the next page loads. Only the staff and admin layouts render it, inside `AuthGuard`, so sign-in, public, kiosk and marketing pages never load it. Navigations through `next/navigation`'s router do not show it yet.
 - **Rules that hold.** `apps/web/design.md` and the `summit-ui` skill record the `text-primary` rule. `tests/stack/ui-policy.test.ts` enforces it and rejects removed tokens, doubled opacities, chart colours outside chart marks and chart tokens the theme lacks. These checks now also read `.ts` helpers, where the avatar palette had hidden from the `.tsx`-only checks.
 - **Untouched.** The marketing landing keeps its colours; no file under `marketing/` or `(marketing)` changes.
-
-## Verification
-
-- [x] Tests were added or updated first: policy guards for `text-primary`, colour roles and the progress bar's placement, each shown to fail on a planted violation
-- [x] Narrow test command and result are listed below
-- [ ] Fresh `make check` passes: not run, the local Docker stack was kept stopped
-- [x] Review findings are resolved or explicitly deferred
-- [x] Documentation reflects command, configuration, or architecture changes
-- [x] No secrets, PHI, production identifiers, or unredacted logs are included
-- [x] Lifted code has provenance headers, an immutable source revision, a ledger row, and direct tests
-
-- `bun run lint`: 0 errors (warnings only), stylelint clean
-- `bun run test:unit`: 2451 pass, 29 skip, 0 fail across 403 files
-- `bun run typecheck`: passes
-- `bun run build`: passes
-
-- Token audit over every theme pair: 0 text pairs under WCAG 4.5:1 or APCA Lc 60 in either theme; every colour inside sRGB. Remaining flags are decorative section and tool-surface borders and the light `chart-1` series, left as they are.
-- Light and dark screenshots of sign-in, patients, scheduling settings, the Edit location dialog and the clinic mark were checked during the work; not re-shot after the final dark-mode tuning.
-
-## Architecture and security impact
-
-- New dependency `nextjs-toploader` with `nprogress` and `prop-types`, recorded in `PROVENANCE.md` with owner and purpose. It renders only after `AuthGuard` resolves an authenticated session.
-- No API, tenancy, authorization, clinical-data or deployment change.
-- `.agents/skills/summit-ui/SKILL.md` gains the `text-primary` rule, as requested.
-- Deferred: the marketing landing's own colours (preserved lift, exempt from app policy), decorative section borders, and switching programmatic navigations to the toploader's router.
-
-<!-- codesmith:footer -->
----
-<a href="https://app.blacksmith.sh/Summit-EHR/codesmith/summit-ehr/pr/242?autoLogin=true&ref=codesmith_pr_footer"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-dark-v2.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-light-v2.svg"><img alt="View with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-dark-v2.svg"></picture></a> <a href="https://backend.blacksmith.sh/track/enable-autofix?expires=1793807645&installation_model_id=432349&pr_number=242&ref=codesmith_pr_footer&repository=Summit-EHR%2Fsummit-ehr&return_to=https%3A%2F%2Fgithub.com%2FSummit-EHR%2Fsummit-ehr%2Fpull%2F242&signature=9b376a8e6940a2481d1dc28b32c4ae85322e69cfff83ed5cd605f727bac6c0fb"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-light.svg"><img alt="Autofix with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark.svg"></picture></a>
-<sup>Need help on this PR? Tag <code>@codesmith</code> with what you need. Autofix is disabled.</sup>
-
-<!-- codesmith:autofix:disabled -->
-<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->

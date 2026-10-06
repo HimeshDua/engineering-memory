@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/ui/notification-frontend",
   "claimId": "7d7f0a7a-6bc1-4bdb-8847-acaf098e6b44",
   "startedAt": "2026-10-05T19:05:26.4025613+05:00",
-  "updatedAt": "2026-10-05T16:11:36Z",
+  "updatedAt": "2026-10-06T10:00:53Z",
   "completedAt": null,
   "fixCount": 2,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "ui/notification-frontend",
     "title": "Open notifications from the header bell and polish the panel and settings (SDEV-304)",
-    "updatedAt": "2026-10-05T16:11:36Z",
+    "updatedAt": "2026-10-06T10:00:53Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -75,6 +75,7 @@ Not established yet.
 ## Progress and handoff
 <!-- engineering-memory:progress:start -->
 - 2026-10-05T19:05:26.4025613+05:00 — Task claimed.
+- 2026-10-06T15:01:07.6515730+05:00 — Trimmed PR tests to one row-permission test and removed a stale sidebar assertion; audit found no dedicated backend notification tests to cut. Pushed to PR #243.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
