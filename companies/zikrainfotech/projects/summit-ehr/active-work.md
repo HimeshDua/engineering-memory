@@ -4,10 +4,10 @@
 
 ## SDEV-365: Command Search UX fix
 
-- Status: In Progress
+- Status: Change Open
 - Related tasks: None
 - Branch: `ui/command-search-ux`
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-365-command-search`
-- Change request: Not opened
-- Fixes recorded: 0
-- Updated: 2026-10-06T17:49:10.5315087+05:00
+- Change request: github #247 (open): https://github.com/Summit-EHR/summit-ehr/pull/247
+- Fixes recorded: 1
+- Updated: 2026-10-06T12:57:59Z
