@@ -5,18 +5,29 @@
   "projectId": "summit-poc",
   "taskId": "SDEV-362",
   "title": "System Default Access to Super admin",
-  "status": "in_progress",
+  "status": "change_open",
   "repositoryKey": "github.com/summit-ehr/summit-poc",
   "branch": "feature/sdev-362-system-default-access",
   "worktree": "/home/hems/projects/summit-poc/.worktrees/sdev-362-system-default-access",
   "claimId": "574b9b84-58c0-412c-9475-8e0dfd910682",
   "startedAt": "2026-10-06T16:25:08.2292468+05:00",
-  "updatedAt": "2026-10-06T16:43:26.0427428+05:00",
+  "updatedAt": "2026-10-06T12:49:20Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Open PRs and active records touch packets/consents for other reasons; none changes the system-default archive/delete guards",
-  "changeRequest": null
+  "changeRequest": {
+    "provider": "github",
+    "id": "112",
+    "url": "https://github.com/Summit-EHR/summit-poc/pull/112",
+    "state": "open",
+    "isDraft": false,
+    "sourceBranch": "feature/sdev-362-system-default-access",
+    "title": "feat(template-library): let admins archive and delete system defaults (SDEV-362)",
+    "updatedAt": "2026-10-06T12:49:20Z",
+    "mergedAt": null,
+    "closedAt": null
+  }
 }
 engineering-memory:metadata:end -->
 
@@ -67,5 +78,17 @@ No fixes recorded yet.
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
-Let admins and super admins archive and delete system default forms, consents, intake packets, and encounter templates, reusing the custom-row safety checks; block packet archive/delete while an appointment type uses it; keep archived defaults out of re-seeded packets.
+https://www.loom.com/share/961040b8a4cb463d83c000ffe1079683
+
+
+## Summary
+SDEV-362: admins and super admins can now archive and delete **system default** forms, consents, intake packets, and encounter templates.
+
+- Removed the `seedSlug` guards in the archive/remove mutations and UI action policies. `template-library.manage` (admin + super_admin only) still gates both.
+- Defaults now go through the same safety checks as custom rows: an item used by active packets, intake sessions, or signed evidence can't be deleted. Published clinical templates can only be archived.
+- Packet archive/delete is blocked while an appointment type uses the packet as its default, so bookings never silently skip intake. Packet delete also removes the packet from the kiosk list.
+- Re-running "Seed default templates" keeps archived defaults out of seeded packets and never leaves a seeded packet with no form. Dev seed reactivates defaults before rebuilding packets.
+- Packet action errors now show the plain server message.
+- User guide updated.
+
 <!-- engineering-memory:change-description:end -->
