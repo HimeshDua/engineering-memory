@@ -1,0 +1,71 @@
+<!-- engineering-memory:metadata:start
+{
+  "schemaVersion": 1,
+  "companyId": "zikrainfotech",
+  "projectId": "summit-poc",
+  "taskId": "SDEV-362",
+  "title": "System Default Access to Super admin",
+  "status": "in_progress",
+  "repositoryKey": "github.com/summit-ehr/summit-poc",
+  "branch": "feature/sdev-362-system-default-access",
+  "worktree": "/home/hems/projects/summit-poc/.worktrees/sdev-362-system-default-access",
+  "claimId": "574b9b84-58c0-412c-9475-8e0dfd910682",
+  "startedAt": "2026-10-06T16:25:08.2292468+05:00",
+  "updatedAt": "2026-10-06T16:43:26.0427428+05:00",
+  "completedAt": null,
+  "fixCount": 0,
+  "relatedTaskIds": [],
+  "overlapDecision": "Open PRs and active records touch packets/consents for other reasons; none changes the system-default archive/delete guards",
+  "changeRequest": null
+}
+engineering-memory:metadata:end -->
+
+# SDEV-362: System Default Access to Super admin
+
+## Summary
+<!-- engineering-memory:summary:start -->
+Not recorded yet.
+<!-- engineering-memory:summary:end -->
+
+## Problem
+<!-- engineering-memory:problem:start -->
+Admins and super admins could not archive or delete system default (seeded) forms, consents, intake packets, or encounter templates.
+<!-- engineering-memory:problem:end -->
+
+## Root cause
+<!-- engineering-memory:root-cause:start -->
+Each archive/remove mutation and the UI action policies refused any row with a seedSlug, on top of the template-library.manage capability check.
+<!-- engineering-memory:root-cause:end -->
+
+## Decisions
+<!-- engineering-memory:decisions:start -->
+- Drop the seedSlug guards and reuse the custom-row safety checks; template-library.manage already limits this to admin and super_admin.,Packet delete now blocks when an appointment type uses the packet as its default, and strips it from the kiosk packet list.,Published clinical templates still cannot be hard-deleted; they can be archived.
+- Packet archive is also blocked while an appointment type uses the packet as its default (review finding).,Seed re-run leaves archived defaults out of seeded packets and never rewrites a packet to zero forms; dev seed reactivates defaults before seeding.
+<!-- engineering-memory:decisions:end -->
+
+## Fixes delivered
+<!-- engineering-memory:fixes:start -->
+No fixes recorded yet.
+<!-- engineering-memory:fixes:end -->
+
+## Affected behavior and files
+<!-- engineering-memory:affected:start -->
+- convex/forms.ts, convex/intakePackets.ts, convex/templates.ts, convex/model/settings/clinical/templates/consentTemplates.ts,src/components/settings/template-library action policies and tests,content/guides/forms-templates/preview-duplicate-archive-templates.mdx
+<!-- engineering-memory:affected:end -->
+
+## Verification performed
+<!-- engineering-memory:verification:start -->
+- bun test: systemDefaultLifecycle, templates, templateReferenceLifecycle, intakePackets, forms, consentTemplates, template-library UI suites all pass,bun run typecheck passes; biome check clean on changed files
+- Two review passes by subagents; all findings fixed. 428 backend tests and template-library UI suites pass; typecheck exit 0.
+<!-- engineering-memory:verification:end -->
+
+## Progress and handoff
+<!-- engineering-memory:progress:start -->
+- 2026-10-06T16:25:08.2292468+05:00 — Task claimed.
+- 2026-10-06T16:43:21.8173388+05:00 — Committed 1661a900 on feature/sdev-362-system-default-access (local only, not pushed). Next: user approval to push and open PR to dev.
+<!-- engineering-memory:progress:end -->
+
+## Change-request description
+<!-- engineering-memory:change-description:start -->
+Let admins and super admins archive and delete system default forms, consents, intake packets, and encounter templates, reusing the custom-row safety checks; block packet archive/delete while an appointment type uses it; keep archived defaults out of re-seeded packets.
+<!-- engineering-memory:change-description:end -->

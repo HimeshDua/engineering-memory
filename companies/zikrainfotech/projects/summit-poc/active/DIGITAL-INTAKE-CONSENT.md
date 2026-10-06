@@ -1,35 +1,33 @@
 <!-- engineering-memory:metadata:start
 {
-    "schemaVersion":  1,
-    "companyId":  "zikrainfotech",
-    "projectId":  "summit-poc",
-    "taskId":  "DIGITAL-INTAKE-CONSENT",
-    "title":  "Digital intake consent forms",
-    "status":  "change_open",
-    "repositoryKey":  "github.com/summit-ehr/summit-poc",
-    "branch":  "feat/digital-intake-consents",
-    "worktree":  "\\\\wsl.localhost\\Ubuntu\\home\\hems\\projects\\summit-poc\\.worktrees\\digital-intake-consents",
-    "claimId":  "89c090fc-10c2-4d18-a85d-67b53ef997ef",
-    "startedAt":  "2026-09-22T23:43:00.7085107+05:00",
-    "updatedAt":  "2026-10-05T15:05:32.2319043+05:00",
-    "completedAt":  null,
-    "fixCount":  19,
-    "relatedTaskIds":  [
-
-                       ],
-    "overlapDecision":  "New all-template digital consent scope; existing SDEV-227 and intake feedback work remains distinct.",
-    "changeRequest":  {
-                          "provider":  "github",
-                          "id":  "90",
-                          "url":  "https://github.com/Summit-EHR/summit-poc/pull/90",
-                          "state":  "open",
-                          "isDraft":  false,
-                          "sourceBranch":  "feat/digital-intake-consents",
-                          "title":  "Replace PDF consent templates with digital page signing (ignore)",
-                          "updatedAt":  "2026-09-25T16:32:33Z",
-                          "mergedAt":  null,
-                          "closedAt":  null
-                      }
+  "schemaVersion": 1,
+  "companyId": "zikrainfotech",
+  "projectId": "summit-poc",
+  "taskId": "DIGITAL-INTAKE-CONSENT",
+  "title": "Digital intake consent forms",
+  "status": "change_open",
+  "repositoryKey": "github.com/summit-ehr/summit-poc",
+  "branch": "feat/digital-intake-consents",
+  "worktree": "\\\\wsl.localhost\\Ubuntu\\home\\hems\\projects\\summit-poc\\.worktrees\\digital-intake-consents",
+  "claimId": "89c090fc-10c2-4d18-a85d-67b53ef997ef",
+  "startedAt": "2026-09-22T23:43:00.7085107+05:00",
+  "updatedAt": "2026-09-25T16:32:33Z",
+  "completedAt": null,
+  "fixCount": 19,
+  "relatedTaskIds": [],
+  "overlapDecision": "New all-template digital consent scope; existing SDEV-227 and intake feedback work remains distinct.",
+  "changeRequest": {
+    "provider": "github",
+    "id": "90",
+    "url": "https://github.com/Summit-EHR/summit-poc/pull/90",
+    "state": "open",
+    "isDraft": false,
+    "sourceBranch": "feat/digital-intake-consents",
+    "title": "Replace PDF consent templates with digital page signing (ignore)",
+    "updatedAt": "2026-09-25T16:32:33Z",
+    "mergedAt": null,
+    "closedAt": null
+  }
 }
 engineering-memory:metadata:end -->
 
