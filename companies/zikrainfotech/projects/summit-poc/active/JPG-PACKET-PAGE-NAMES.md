@@ -1,0 +1,104 @@
+<!-- engineering-memory:metadata:start
+{
+  "schemaVersion": 1,
+  "companyId": "zikrainfotech",
+  "projectId": "summit-poc",
+  "taskId": "JPG-PACKET-PAGE-NAMES",
+  "title": "Name packet JPG consent pages from packet structure, not first-line guesses",
+  "status": "change_open",
+  "repositoryKey": "github.com/summit-ehr/summit-poc",
+  "branch": "fix/jpg-packet-page-names",
+  "worktree": "/home/hems/projects/summit-poc/.worktrees/jpg-packet-page-names",
+  "claimId": "d08fbb3f-d4b1-4c92-8eaf-a89065d9d70b",
+  "startedAt": "2026-10-06T19:43:50.2480088+05:00",
+  "updatedAt": "2026-10-06T14:52:15Z",
+  "completedAt": null,
+  "fixCount": 0,
+  "relatedTaskIds": [],
+  "overlapDecision": "Follow-up to CONSENT-SIGNATURE-PAGE-BREAKS (PR 113); stacked on that branch; touches only JPG naming and packet metadata.",
+  "changeRequest": {
+    "provider": "github",
+    "id": "114",
+    "url": "https://github.com/Summit-EHR/summit-poc/pull/114",
+    "state": "open",
+    "isDraft": false,
+    "sourceBranch": "fix/jpg-packet-page-names",
+    "title": "fix(packet): name JPG consent pages from the packet, not first-line guesses",
+    "updatedAt": "2026-10-06T14:52:15Z",
+    "mergedAt": null,
+    "closedAt": null
+  }
+}
+engineering-memory:metadata:end -->
+
+# JPG-PACKET-PAGE-NAMES: Name packet JPG consent pages from packet structure, not first-line guesses
+
+## Summary
+<!-- engineering-memory:summary:start -->
+Not recorded yet.
+<!-- engineering-memory:summary:end -->
+
+## Problem
+<!-- engineering-memory:problem:start -->
+Packet JPG export named consent pages by first-line heading guesses; a consent section title like 'Insurance information' became 'Insurance card' and later consent pages fell back to Page N.
+<!-- engineering-memory:problem:end -->
+
+## Root cause
+<!-- engineering-memory:root-cause:start -->
+packetPageImageFilenames had no structural knowledge of which pages were consents; it only matched text prefixes.
+<!-- engineering-memory:root-cause:end -->
+
+## Decisions
+<!-- engineering-memory:decisions:start -->
+- mergePacket writes SummitConsentPages into the PDF info dict; pdf.js reads it via info.Custom; marked pages are named as consent pages first.,Old packets without the key keep text-based naming; no producer bump needed.
+<!-- engineering-memory:decisions:end -->
+
+## Fixes delivered
+<!-- engineering-memory:fixes:start -->
+No fixes recorded yet.
+<!-- engineering-memory:fixes:end -->
+
+## Affected behavior and files
+<!-- engineering-memory:affected:start -->
+- None recorded.
+<!-- engineering-memory:affected:end -->
+
+## Verification performed
+<!-- engineering-memory:verification:start -->
+- End-to-end merge test reads the list back with pdf.js; naming test with misleading title; 57 related tests pass; Biome and typecheck clean.
+<!-- engineering-memory:verification:end -->
+
+## Progress and handoff
+<!-- engineering-memory:progress:start -->
+- 2026-10-06T19:43:50.2480088+05:00 — Task claimed.
+<!-- engineering-memory:progress:end -->
+
+## Change-request description
+<!-- engineering-memory:change-description:start -->
+Stacked on #113 (consent signature page breaks). Merge #113 first.
+
+## Problem
+
+The intake packet JPG export (ZIP of page images) names each page by matching the page's first line of text against known packet headings ("Patient registration", "Document details", "Insurance information", "…insurance card", "Eligibility verification", "Uploaded documents").
+
+A consent page that opens with a section title such as "Insurance information release" was named `Insurance card.jpg`. Worse, it reset the consent run, so every later consent page fell back to `Intake - <patient> - Page N.jpg`. #113 moves whole sections to new pages, so section titles open pages more often.
+
+| Page | Before | After |
+|---|---|---|
+| Consent page opening "Insurance information release" | `Insurance card.jpg` | `Consent (Consent Form) - Page 2.jpg` |
+| The consent page after it | `… - Page 4.jpg` | `Consent (Consent Form) - Page 3.jpg` |
+
+## Fix
+
+- `mergePacket` already knows which packet pages show a consent. It now records them in the PDF info dictionary as `SummitConsentPages` (e.g. `2,3,4`). Shared key and parser: `src/lib/pdf/packet-page-kinds.ts`.
+- `renderPdfPages` reads that list (pdf.js exposes custom info keys under `info.Custom`) alongside the page text.
+- `packetPageImageFilenames` names a marked page as a consent page before trying any other heading. Unmarked pages (forms, photo ID, uploaded documents, eligibility) keep their heading-based names.
+- Packets made before this change have no list and keep the old text-based naming.
+
+## Verification
+
+- New end-to-end test: build a real packet, read the list back with pdf.js, and check it covers exactly the consent pages (flowed and whole-page), not paperwork or uploaded documents.
+- New naming test with a misleading consent page title and an uploaded-documents page after the consents.
+- 57 related tests pass; Biome and `tsc` clean.
+
+<!-- engineering-memory:change-description:end -->

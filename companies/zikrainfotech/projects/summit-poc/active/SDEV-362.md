@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-poc/.worktrees/sdev-362-system-default-access",
   "claimId": "574b9b84-58c0-412c-9475-8e0dfd910682",
   "startedAt": "2026-10-06T16:25:08.2292468+05:00",
-  "updatedAt": "2026-10-06T18:41:19.3692100+05:00",
+  "updatedAt": "2026-10-06T14:11:07Z",
   "completedAt": null,
   "fixCount": 1,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feature/sdev-362-system-default-access",
     "title": "feat(template-library): let admins archive and delete system defaults (SDEV-362)",
-    "updatedAt": "2026-10-06T12:49:20Z",
+    "updatedAt": "2026-10-06T14:11:07Z",
     "mergedAt": null,
     "closedAt": null
   }

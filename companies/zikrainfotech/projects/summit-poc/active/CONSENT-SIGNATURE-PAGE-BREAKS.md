@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-poc/.worktrees/consent-signature-page-breaks",
   "claimId": "1235affa-e99d-4e2f-a793-388734835784",
   "startedAt": "2026-10-06T16:43:01.8953145+05:00",
-  "updatedAt": "2026-10-06T17:56:04.1814183+05:00",
+  "updatedAt": "2026-10-06T14:53:19Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "fix/consent-signature-page-breaks",
     "title": "[SDEV-366] Consent Form Spacing Feedback from Frisco",
-    "updatedAt": "2026-10-06T12:55:26Z",
+    "updatedAt": "2026-10-06T14:53:19Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -95,35 +95,6 @@ Frisco ER reported that in the downloaded intake packet PDF, consent signatures 
 - **Visible fallback** (`intakePacketPreparation.ts`). When a redraw falls back to the stored copy, log the session id and an error code (never the message, which can name the patient).
 - **Packet producer v16**, so stored packets regenerate on the next download.
 
-## Results (Frisco-like 18-section consent)
 
-| | Pages | Signatures away from their heading | Biggest gap at page bottom |
-|---|---|---|---|
-| Before, stored-copy path (what Frisco got) | 10 | 4 | 48pt |
-| Before, v15 redraw path | 20 | 1 | 483pt |
-| **After, both paths** | **11** | **0** | **183pt** |
 
-## Note on the base branch
-
-`stage` does not yet have the v15 consent fix that went straight to `main` in #110. This branch is cut from `main`, so this PR also carries #110's commits into `stage`.
-
-## Verification
-
-- New tests fail on the old code (11 sweep cases with a signature away from its heading) and pass now.
-- 80 related tests pass across 8 files; Biome and `tsc` are clean.
-- Signed consent copies compared against `main`: identical content streams and bytes.
-- Two independent reviews (placement logic; merge/renderer/logging), including a 303-packet probe: nothing drawn outside the page frame, every signature under its heading or a continued label, no empty pages, correct footer signers.
-
-## Known follow-ups
-
-- JPG export names pages by guessing from each page's first line; a consent section titled like "Insurance information…" can be misnamed. Pre-existing; tracked separately.
-- Optional: a guard so a short section never leaves only its heading and one line at a page bottom before continuing.
-
-<!-- codesmith:footer -->
----
-<a href="https://app.blacksmith.sh/Summit-EHR/codesmith/summit-poc/pr/113?autoLogin=true&ref=codesmith_pr_footer"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-dark-v2.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-light-v2.svg"><img alt="View with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-dark-v2.svg"></picture></a> <a href="https://backend.blacksmith.sh/track/enable-autofix?expires=1793883325&installation_model_id=432349&pr_number=113&ref=codesmith_pr_footer&repository=Summit-EHR%2Fsummit-poc&return_to=https%3A%2F%2Fgithub.com%2FSummit-EHR%2Fsummit-poc%2Fpull%2F113&signature=c05278184128e07416d5a23e5a1027eb86998683e3e21d24a2b464a748e6cce3"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-light.svg"><img alt="Autofix with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark.svg"></picture></a>
-<sup>Need help on this PR? Tag <code>@codesmith</code> with what you need. Autofix is disabled.</sup>
-
-<!-- codesmith:autofix:disabled -->
-<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->
