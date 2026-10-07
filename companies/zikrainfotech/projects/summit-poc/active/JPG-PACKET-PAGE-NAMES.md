@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-poc/.worktrees/jpg-packet-page-names",
   "claimId": "d08fbb3f-d4b1-4c92-8eaf-a89065d9d70b",
   "startedAt": "2026-10-06T19:43:50.2480088+05:00",
-  "updatedAt": "2026-10-06T14:52:15Z",
+  "updatedAt": "2026-10-07T15:17:15.3458558+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "fix/jpg-packet-page-names",
     "title": "fix(packet): name JPG consent pages from the packet, not first-line guesses",
-    "updatedAt": "2026-10-06T14:52:15Z",
+    "updatedAt": "2026-10-07T10:16:46Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -71,11 +71,13 @@ No fixes recorded yet.
 ## Progress and handoff
 <!-- engineering-memory:progress:start -->
 - 2026-10-06T19:43:50.2480088+05:00 — Task claimed.
+- 2026-10-07T15:16:21.8988047+05:00 — Task resumed.
+- 2026-10-07T15:17:15.3458558+05:00 — PR description notes branch lacks last #113 commit (internal retry access); needs a merge-forward.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
-Stacked on #113 (consent signature page breaks). Merge #113 first.
+Stacked on #113 (consent signature page breaks). Merge #113 first. This branch does not yet include #113's last commit (redraw with internal retry access); it merges cleanly, and the branch will be updated so CI runs on the final code.
 
 ## Problem
 
@@ -100,5 +102,13 @@ A consent page that opens with a section title such as "Insurance information re
 - New end-to-end test: build a real packet, read the list back with pdf.js, and check it covers exactly the consent pages (flowed and whole-page), not paperwork or uploaded documents.
 - New naming test with a misleading consent page title and an uploaded-documents page after the consents.
 - 57 related tests pass; Biome and `tsc` clean.
+
+<!-- codesmith:footer -->
+---
+<a href="https://app.blacksmith.sh/Summit-EHR/codesmith/summit-poc/pr/114?autoLogin=true&ref=codesmith_pr_footer"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-dark-v2.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-light-v2.svg"><img alt="View with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-dark-v2.svg"></picture></a> <a href="https://backend.blacksmith.sh/track/enable-autofix?expires=1793890483&installation_model_id=432349&pr_number=114&ref=codesmith_pr_footer&repository=Summit-EHR%2Fsummit-poc&return_to=https%3A%2F%2Fgithub.com%2FSummit-EHR%2Fsummit-poc%2Fpull%2F114&signature=7a44fa7038eace80a527ff9631596031f1a3b8240b7bb67c6ace4f7745db5108"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-light.svg"><img alt="Autofix with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark.svg"></picture></a>
+<sup>Need help on this PR? Tag <code>@codesmith</code> with what you need. Autofix is disabled.</sup>
+
+<!-- codesmith:autofix:disabled -->
+<!-- /codesmith:footer -->
 
 <!-- engineering-memory:change-description:end -->

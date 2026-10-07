@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-poc/.worktrees/consent-signature-page-breaks",
   "claimId": "1235affa-e99d-4e2f-a793-388734835784",
   "startedAt": "2026-10-06T16:43:01.8953145+05:00",
-  "updatedAt": "2026-10-06T14:53:19Z",
+  "updatedAt": "2026-10-07T15:17:06.3645857+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "fix/consent-signature-page-breaks",
     "title": "[SDEV-366] Consent Form Spacing Feedback from Frisco",
-    "updatedAt": "2026-10-06T14:53:19Z",
+    "updatedAt": "2026-10-07T10:16:43Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -72,6 +72,8 @@ No fixes recorded yet.
 <!-- engineering-memory:progress:start -->
 - 2026-10-06T16:43:01.8953145+05:00 — Task claimed.
 - 2026-10-06T17:56:04.1814183+05:00 — Ticket SDEV-366 'Consent Form Spacing Feedback from Frisco'. PR 113 opened against stage; it also carries #110 (v15) because stage lacks it. Before/after PDFs left in Windows Downloads/summit-consent-pdf-check for the user.
+- 2026-10-07T15:16:10.1996588+05:00 — Task resumed.
+- 2026-10-07T15:17:06.3645857+05:00 — PR description updated: retry-access fix stated, stale UNAUTHENTICATED claim removed, reviewer note that diff vs dev carries hotfix #110.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -83,7 +85,7 @@ Frisco ER reported that in the downloaded intake packet PDF, consent signatures 
 ## Root cause
 
 - The packet flows consents onto pages one line at a time. A heading stays with the line below it, but nothing tied a signer block (`Patient confirmation by …` + signature/initials) to the wording above it. When the signer block missed the space left on a page, it moved to the next page alone.
-- Production (v15) tries to redraw each consent from its signing data, but that path failed silently for this session and fell back to the stored copy, which used the line-by-line flow above. Had the redraw worked, it would have started every section on a new page (about 20 pages for this consent, most of them half empty).
+- Production (v15) tries to redraw each consent from its signing data, but that redraw failed on every packet: preparation runs as a scheduled action with no signed-in user, and loading the consent's signing data needed staff access (`UNAUTHENTICATED`). It fell back silently to the stored copy, which used the line-by-line flow above.
 
 ## Fix
 
@@ -91,10 +93,24 @@ Frisco ER reported that in the downloaded intake packet PDF, consent signatures 
   - If it fits the space left, it stays on the page.
   - If not, it starts on the next page when at most a quarter of the page stays empty.
   - Otherwise it splits in place, keeps its last 3 lines of wording with its signers, and the next page opens with a grey "*Title* (continued)" label.
-- **One path for both sources** (`merge.ts`). Consents redrawn from signing data now flow exactly like stored signed copies. The unused frame-layout option in `renderPdf.ts` is removed. Signed copies are byte-identical, so no consent artifact version bump.
-- **Visible fallback** (`intakePacketPreparation.ts`). When a redraw falls back to the stored copy, log the session id and an error code (never the message, which can name the patient).
+- **One path for both sources** (`merge.ts`). Consents redrawn from signing data now flow exactly like stored signed copies. The frame-layout option in `renderPdf.ts` is no longer needed and is removed.
+- **Redraw works without a signed-in user** (`intakePacketPreparation.ts`, `currentAcceptance.ts`). Preparation now uses the internal retry access path, held to the session being prepared. A retry that names a different session is rejected with `STALE_ACCEPTANCE`.
+- **Visible fallback** (`intakePacketPreparation.ts`). If a redraw still fails, the packet uses the stored copy and logs the session id and an error code (never the message, which can name the patient).
 - **Packet producer v16**, so stored packets regenerate on the next download.
 
+## Note for reviewers: this diff also carries #110
 
+#110 was a hotfix merged into `main`, but it was never merged back into `dev`. This branch is built on `main`, so the diff against `dev` also shows #110's changes. These are already reviewed and live in production:
+
+- Consent redraw inside the packet (`intakeSessions.ts`, `generateArtifact.ts`, `merge.ts`).
+- Italic removed from the consent editor (`plate-editor.tsx`).
+- Pasted line breaks normalised in consent wording (`consent-wording.ts`).
+- Italic slant fix in signed copies and consent artifact version 3 (`renderPdf.ts`, `artifactVersion.ts`).
+
+Merging this PR brings `dev` level with `main` for this area.
+
+## Related
+
+- #114 is stacked on this PR: the JPG export names consent pages from the packet instead of guessing from each page's first line. Merge this PR first.
 
 <!-- engineering-memory:change-description:end -->

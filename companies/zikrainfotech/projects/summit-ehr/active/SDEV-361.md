@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-361-org-logo",
   "claimId": "a863b0c7-18c3-42e4-a3be-fe9409864670",
   "startedAt": "2026-10-06T19:32:46.1275330+05:00",
-  "updatedAt": "2026-10-06T20:40:07.8025102+05:00",
+  "updatedAt": "2026-10-07T14:39:27.3878195+05:00",
   "completedAt": null,
   "fixCount": 2,
   "relatedTaskIds": [],
@@ -58,11 +58,13 @@ Not established yet.
 <!-- engineering-memory:verification:start -->
 - Typecheck (tsc --build) clean; biome lint/format clean on edited files; targeted tests pass (core logo, api management/app/scheduling/consent/intake, web settings/layout: 360 pass). Local stack rebuilt on the branch, all services READY. Browser upload not yet checked.
 - Self-review fixed non-atomic profile save and blank-field validation. Typecheck and lint clean; targeted tests 121 pass. Stack: API was unhealthy (new file created mid-rebuild not synced); synced and restarted summit-api, now healthy.
+- Stack restarted with make up; compose watch had stopped so summit-api ran pre-branch code; touched branch files to resync, api/web now match HEAD and all services READY.,origin/dev is 25 commits ahead with no merge conflicts and adds no new Organization writers, so organizationForWrite coverage holds.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
 <!-- engineering-memory:progress:start -->
 - 2026-10-06T19:32:46.1275330+05:00 — Task claimed.
+- 2026-10-07T14:36:46.3770567+05:00 — Task resumed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
