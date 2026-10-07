@@ -12,16 +12,6 @@
 - Fixes recorded: 5
 - Updated: 2026-10-07T17:12:31Z
 
-## SUMMIT-SEEDED-FRONTEND-LOGIC-20260902: Fix seeded encounter feature and schedule UI gating
-
-- Status: In Progress
-- Related tasks: None
-- Branch: `fix/seeded-frontend-logic`
-- Worktree: `\\wsl.localhost\Ubuntu\home\hems\projects\summit-poc\.worktrees\seeded-frontend-logic`
-- Change request: Not opened
-- Fixes recorded: 7
-- Updated: 2026-10-05T15:05:59.8264465+05:00
-
 ## LANDING-PAGE-NAVBAR: Keep landing navbar visible with shadcn navigation
 
 - Status: In Progress

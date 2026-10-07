@@ -1,24 +1,22 @@
 <!-- engineering-memory:metadata:start
 {
-    "schemaVersion":  1,
-    "companyId":  "zikrainfotech",
-    "projectId":  "summit-poc",
-    "taskId":  "SUMMIT-SEEDED-FRONTEND-LOGIC-20260902",
-    "title":  "Fix seeded encounter feature and schedule UI gating",
-    "status":  "in_progress",
-    "repositoryKey":  "github.com/summit-ehr/summit-poc",
-    "branch":  "fix/seeded-frontend-logic",
-    "worktree":  "\\\\wsl.localhost\\Ubuntu\\home\\hems\\projects\\summit-poc\\.worktrees\\seeded-frontend-logic",
-    "claimId":  "ed3a39c5-fa7d-4279-877d-d605df070446",
-    "startedAt":  "2026-09-02T19:10:02.6069277+05:00",
-    "updatedAt":  "2026-10-05T15:05:59.8264465+05:00",
-    "completedAt":  null,
-    "fixCount":  7,
-    "relatedTaskIds":  [
-
-                       ],
-    "overlapDecision":  "Reviewed PR #54; it is an unrelated Dependabot transformers update. This task branches from PR #55 because it depends on the compact dev seeder.",
-    "changeRequest":  null
+  "schemaVersion": 1,
+  "companyId": "zikrainfotech",
+  "projectId": "summit-poc",
+  "taskId": "SUMMIT-SEEDED-FRONTEND-LOGIC-20260902",
+  "title": "Fix seeded encounter feature and schedule UI gating",
+  "status": "completed",
+  "repositoryKey": "github.com/summit-ehr/summit-poc",
+  "branch": "fix/seeded-frontend-logic",
+  "worktree": "\\\\wsl.localhost\\Ubuntu\\home\\hems\\projects\\summit-poc\\.worktrees\\seeded-frontend-logic",
+  "claimId": "ed3a39c5-fa7d-4279-877d-d605df070446",
+  "startedAt": "2026-09-02T19:10:02.6069277+05:00",
+  "updatedAt": "2026-10-07T22:22:48.9551789+05:00",
+  "completedAt": "2026-10-07T22:22:48.9551789+05:00",
+  "fixCount": 7,
+  "relatedTaskIds": [],
+  "overlapDecision": "Reviewed PR #54; it is an unrelated Dependabot transformers update. This task branches from PR #55 because it depends on the compact dev seeder.",
+  "changeRequest": null
 }
 engineering-memory:metadata:end -->
 
@@ -90,6 +88,8 @@ The base dev seeder created encounter and pre-visit workflows without enabling t
 - 2026-09-02T21:58:05.4242359+05:00 — Latest state: fix/dev-seeder-hardening is pushed at 0a23875c without login UI styling; fix/seeded-frontend-logic is pushed at fa938e24 with no seeder files, plus one local uncommitted intake-link gradient contrast adjustment. The local server is running on HTTPS port 3003.
 - 2026-09-02T21:59:34.3559188+05:00 — The local Next development server previously running for the frontend worktree on HTTPS port 3003 has been stopped.
 - 2026-10-05T15:05:59.8264465+05:00 — Task rebound: summit-poc moved from the Windows checkout to WSL on 2026-10-05; same branch, worktree recreated at the same commit with its uncommitted changes re-applied
+- 2026-10-07T22:22:39.4416015+05:00 — PR #57 https://github.com/Summit-EHR/summit-poc/pull/57 (fix/seeded-frontend-logic at fa938e24) verified merged into dev on 2026-09-07. The leftover uncommitted intake-link gradient tweak is obsolete: that panel no longer exists on dev.
+- 2026-10-07T22:22:48.9551789+05:00 — Task closed as completed: PR #57 merged into dev on 2026-09-07; verified live on GitHub.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
