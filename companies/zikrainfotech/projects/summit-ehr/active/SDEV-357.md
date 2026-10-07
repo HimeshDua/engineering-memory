@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-357-agent-chat-qa",
   "claimId": "5dedfa5d-5b1b-4d2e-bfad-4f1de055f778",
   "startedAt": "2026-10-07T16:12:12.1624108+05:00",
-  "updatedAt": "2026-10-07T18:10:46.7983778+05:00",
+  "updatedAt": "2026-10-07T18:26:12.2393531+05:00",
   "completedAt": null,
   "fixCount": 4,
   "relatedTaskIds": [],
@@ -53,6 +53,7 @@ Aegra closes an idle thread event stream after 30 s (session.py _IDLE_GRACE_SECO
 - Fix idle-stream error in the client hook, not vendored Aegra: hide stream errors that arrive while no run and no history load is active; next submit clears the SDK error and reopens the stream.,Reconnect banner shows only while a run is active.
 - Stop fix keeps per-thread submission tokens in memory; never cancels runs without this tab's token, so a colleague's run on a shared thread stays safe.,Reload support (sessionStorage token) deferred: it needs auth-provider sign-out cleanup changes.
 - User asked for all fixes on one branch: fix/sdev-357-agent-chat-qa; Stop commit cherry-picked from fix/sdev-357-agent-stop (that branch kept, not deleted).
+- UI polish on stacked branch ui/sdev-357-ai-chat-polish (same worktree), separate PR from #250: light delayed skeleton, rail skeleton instead of full-screen loader, all notices above composer, Dismiss instead of Give up, calmer composer, ShineBorder removed.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -86,6 +87,8 @@ Aegra closes an idle thread event stream after 30 s (session.py _IDLE_GRACE_SECO
 - 2026-10-07T17:41:28.3193573+05:00 — Three-agent review done and fixed (commits ab360e74a, 1a1477da4). Local stack moved from sdev-367 worktree to this branch with staging web env (agent via svc.staging); rebuild running.
 - 2026-10-07T18:07:11.0965032+05:00 — PR #250 opened against dev (7 commits). Local stack runs this branch against staging; staging test login works. Browser QA steps listed in the PR; old branch fix/sdev-357-agent-stop kept pending user OK to delete.
 - 2026-10-07T18:10:46.7983778+05:00 — Deleted local branch fix/sdev-357-agent-stop and its worktree (never pushed; commit 11c12282d already on PR #250 as d53d68bde).
+- 2026-10-07T18:21:34.6190695+05:00 — dev merged into fix branch locally (a2cfbf45a, not pushed). UI polish committed 7c1cad77b on ui/sdev-357-ai-chat-polish; 300 chat tests, ui-policy, lint:css, tsc, biome clean; awaiting user browser review; not pushed.
+- 2026-10-07T18:26:12.2393531+05:00 — UI branch: landing/new-thread skeletons (82889ef73) and smoother streaming with word reveal, 1px block-in, real shimmer utility, fading caret (a55e167b7); 309 chat tests, ui-policy, lint:css, tsc, biome clean; not pushed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
