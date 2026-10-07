@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-367",
   "title": "Quick Menu Modal",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "feat/sdev-367-quick-menu",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-367-quick-menu",
   "claimId": "249ee3e4-b4bf-40a1-8705-e9baa5d54f16",
   "startedAt": "2026-10-07T17:03:37.2462219+05:00",
-  "updatedAt": "2026-10-07T12:33:14Z",
-  "completedAt": null,
+  "updatedAt": "2026-10-07T12:40:57Z",
+  "completedAt": "2026-10-07T12:40:57Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Header quick menu restyle only; other PRs and SDEV-361 do not touch quick-navigation-menu",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "249",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/249",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "feat/sdev-367-quick-menu",
     "title": "Compact quick menu with email header and one theme toggle (SDEV-367)",
-    "updatedAt": "2026-10-07T12:33:14Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-10-07T12:40:59Z",
+    "mergedAt": "2026-10-07T12:40:57Z",
+    "closedAt": "2026-10-07T12:40:57Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -76,6 +76,7 @@ No fixes recorded yet.
 - 2026-10-07T17:15:18.5620620+05:00 — Account menu trigger now shows the profile photo via ProfileAvatar (authenticated Medplum download), initials as fallback; ProfileAvatar gained an optional fallback prop (commit 8d9f2a6f7)
 - 2026-10-07T17:16:38.4906078+05:00 — User chose to undo the avatar/photo trigger and the link removal: back to the hamburger trigger with Assistant and Organization settings; compact menu kept; ui-review-regressions updated (53 tests pass)
 - 2026-10-07T17:39:43.8576792+05:00 — Handed off for lead review: PR #249 against dev (head df56d40a), CI green (check, validate), merges cleanly. Status stays change_open until the PR merges.
+- 2026-10-07T12:40:57Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

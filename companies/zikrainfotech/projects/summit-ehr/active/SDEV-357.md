@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-357-agent-chat-qa",
   "claimId": "5dedfa5d-5b1b-4d2e-bfad-4f1de055f778",
   "startedAt": "2026-10-07T16:12:12.1624108+05:00",
-  "updatedAt": "2026-10-07T17:33:23.0582426+05:00",
+  "updatedAt": "2026-10-07T17:41:28.3193573+05:00",
   "completedAt": null,
-  "fixCount": 3,
+  "fixCount": 4,
   "relatedTaskIds": [],
   "overlapDecision": "QA bug hunt on the merged AI chat in dev; #82 is the kept umbrella review PR, other PRs are deps/tests/docs",
   "changeRequest": null
@@ -49,6 +49,7 @@ Aegra closes an idle thread event stream after 30 s (session.py _IDLE_GRACE_SECO
 1. Idle chat no longer shows Reconnecting every 30 s or Answer interrupted after ~4 min (use-aegra-chat.ts).
 2. Stop cancels the first run of a new chat and a run revisited after a thread switch (use-agent-stop.ts, branch fix/sdev-357-agent-stop).
 3. Gateway passes upstream 401 on thread lookup as 401; 403 stays 404 (proxy.ts loadOwnedThread).,Double-send guard, Give up leaves unreadable link, per-thread stop pending, retry rejoins via controller.hydrate on connection errors, maxReconnectAttempts 10, rail drops deleted threads, New chat pushes history, background run banner with 5 s status poll.,Stop after reload: submission token in sessionStorage, cleared at sign-out and clinic switch (clearAegraThreadKeys).
+4. Harness staging auth answers 503 (not 401) when Summit cannot verify a session, so outages no longer sign users out.,Review fixes: idle-error rule limited to connection errors with no send in flight; leave-disconnect keeps Stop record; New chat push via push-next-publish flag; background banner title from rail and cleared on delete or clinic switch; stop errors stay in their thread; rail keeps threads created after the refresh read.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -61,6 +62,7 @@ Aegra closes an idle thread event stream after 30 s (session.py _IDLE_GRACE_SECO
 <!-- engineering-memory:verification:start -->
 - bun test use-aegra-chat + run-status: 33 pass; new idle test fails without the fix; tsc --noEmit apps/web clean; biome check on edited files clean.
 - Stop fix: use-aegra-chat + use-agent-stop tests 37 pass; both new tests fail on old hooks; tsc apps/web and biome on edited files clean.
+- All AI chat, storage and auth web tests 302 pass; proxy tests 67 pass; harness test_staging_auth 22 pass; tsc web+api, biome, ruff clean.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -70,6 +72,7 @@ Aegra closes an idle thread event stream after 30 s (session.py _IDLE_GRACE_SECO
 - 2026-10-07T17:06:47.6316279+05:00 — Idle-stream fix committed b2c91e1e5 on fix/sdev-357-agent-chat-qa; not pushed; browser check on staging still owed.
 - 2026-10-07T17:17:24.5333908+05:00 — Stop fix committed on fix/sdev-357-agent-stop (worktree .worktrees/sdev-357-agent-stop); not pushed; browser check owed.
 - 2026-10-07T17:33:23.0582426+05:00 — All 11 QA bugs committed on fix/sdev-357-agent-chat-qa (5 commits); three-agent review running; not pushed.
+- 2026-10-07T17:41:28.3193573+05:00 — Three-agent review done and fixed (commits ab360e74a, 1a1477da4). Local stack moved from sdev-367 worktree to this branch with staging web env (agent via svc.staging); rebuild running.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

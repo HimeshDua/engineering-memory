@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-304-PATIENT-SCREENS",
   "title": "PR 245 review fixes: patient appointment page and messages",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "ui/notification-patient-screens",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/ui/notification-frontend",
   "claimId": "b462be08-b0ef-4c06-9ec4-5de0985a72fe",
   "startedAt": "2026-10-07T17:11:36.1684011+05:00",
-  "updatedAt": "2026-10-07T12:15:29Z",
-  "completedAt": null,
+  "updatedAt": "2026-10-07T12:40:41Z",
+  "completedAt": "2026-10-07T12:40:41Z",
   "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "Review feedback on PR 245, which had no record; SDEV-304 covered merged PR 243 on another branch.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "245",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/245",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "ui/notification-patient-screens",
     "title": "Patient appointment page, plain-language patient messages and clearer emails (SDEV-304)",
-    "updatedAt": "2026-10-07T12:15:29Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-10-07T12:40:43Z",
+    "mergedAt": "2026-10-07T12:40:41Z",
+    "closedAt": "2026-10-07T12:40:41Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -71,6 +71,7 @@ Not established yet.
 ## Progress and handoff
 <!-- engineering-memory:progress:start -->
 - 2026-10-07T17:11:36.1684011+05:00 — Task claimed.
+- 2026-10-07T12:40:41Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
