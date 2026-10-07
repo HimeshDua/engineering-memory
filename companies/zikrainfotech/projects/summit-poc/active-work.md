@@ -4,13 +4,13 @@
 
 ## SDEV-368: Feedback Given by Frisco 2
 
-- Status: In Progress
+- Status: Change Open
 - Related tasks: None
 - Branch: `feature/sdev-368-frisco-feedback-2`
 - Worktree: `/home/hems/projects/summit-poc/.worktrees/sdev-368-frisco-feedback-2`
-- Change request: Not opened
+- Change request: github #118 (open): https://github.com/Summit-EHR/summit-poc/pull/118
 - Fixes recorded: 0
-- Updated: 2026-10-07T18:06:34.9548943+05:00
+- Updated: 2026-10-07T13:07:53Z
 
 ## SUMMIT-SEEDED-FRONTEND-LOGIC-20260902: Fix seeded encounter feature and schedule UI gating
 
