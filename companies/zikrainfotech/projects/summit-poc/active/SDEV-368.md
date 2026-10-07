@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/summit-poc/.worktrees/sdev-368-frisco-feedback-2",
   "claimId": "c1dc132f-2d53-45e5-8a57-e485f20932a5",
   "startedAt": "2026-10-07T17:07:26.3448368+05:00",
-  "updatedAt": "2026-10-07T16:33:32Z",
+  "updatedAt": "2026-10-07T17:01:11Z",
   "completedAt": null,
-  "fixCount": 3,
+  "fixCount": 4,
   "relatedTaskIds": [],
   "overlapDecision": "Second Frisco feedback round (11 registration, consent, mobile, insurance fixes). Prior consent PRs 91-93 merged; PR 90 is a superseded umbrella; PR 99 covers eligibility settings, not payer search.",
   "changeRequest": {
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feature/sdev-368-frisco-feedback-2",
     "title": "[SDEV-368] Feedback Given by Frisco 2",
-    "updatedAt": "2026-10-07T16:33:32Z",
+    "updatedAt": "2026-10-07T17:01:11Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -61,6 +61,7 @@ Not established yet.
 1. Self-review: Patient Pulse AI prompt received raw SSN via getPatientInternal and listByPatientInternal; both internal queries now strip it.,Self-review: optional demographics now sent only when edited (shared changedOptionalDemographics), so the list dialog can clear them and saves stop audit-logging untouched fields.,Self-review: prefill keeps unmatched free-text gender, race and ethnicity for clinics still on the old form.
 2. Middle name carried through staff Add patient dialog and patients.create (length-checked on create and update), EPD ADT payload, and insurance subscriber prefill. Public kiosk, QR and booking creation left unchanged: the intake demographics form collects it.
 3. Item 6 committed 229b3a20: emergency contact cannot be the patient (name-only match), no self prefill, completion guard, relationship dropdown, staff dialog check.,Item 7 committed db45609b: consent-roi rewritten as Medical records release with required recipient name/phone/fax/address, signature and date; added to PCP new-patient packet; consent editor preserves seed text/phone questions. Seeded consents only exist where DEV_SEED_ENABLED (ZQA-008), so production clinics need their own template.,Item 11 committed bee46d2b: payer search re-ranked by insurer + state using Stedi operatingStates with name fallback; grouped results with state badges; patient state passed in intake and staff screens.
+4. Release recipient fields validated (094426ef): shared rules on screen and server for name, 10-digit NANP phone and fax via the app PhoneInput (digits only), street address, city, state dropdown, ZIP, with max lengths; errors show on blur.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
