@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-357-agent-chat-qa",
   "claimId": "5dedfa5d-5b1b-4d2e-bfad-4f1de055f778",
   "startedAt": "2026-10-07T16:12:12.1624108+05:00",
-  "updatedAt": "2026-10-07T21:57:15.4627502+05:00",
+  "updatedAt": "2026-10-07T22:05:23.5334313+05:00",
   "completedAt": null,
   "fixCount": 4,
   "relatedTaskIds": [],
@@ -98,6 +98,7 @@ Aegra closes an idle thread event stream after 30 s (session.py _IDLE_GRACE_SECO
 - 2026-10-07T19:49:09.7979207+05:00 — PR review pass (3 reviewers): #250 token/sessionStorage and leavingRef removed, Stop matches by context.summit_membership (b029fcb10); #251 fresh-thread prune, hidden-conversation notice dedupe, dead Loader/TextShimmer removed, class/copy tests trimmed, lost tests restored (b11661d58); #252 prompt rewritten as one ordered flow, tests consolidated (98402722f). All pushed, PR bodies updated.
 - 2026-10-07T21:28:28.9762500+05:00 — Final browser review round 2: cancel cut off by Bun 10s idle timeout -> exempt cancel route (e2f5e96cc, #250); streaming perf (rail memo, cached formatters, stable retry; p95 frame 333->50ms) and per-word 2px blur-in (78e326ce5), task drawer slide-in (045b7c719), New chat push race during load (47aa9a483) on #251. All pushed.
 - 2026-10-07T21:57:15.4627502+05:00 — Staging agent is openai.gpt-oss-120b (agent-services.ts); its tool-call preambles leaked as answer text. UI folds text that arrives with a tool call into collapsed reasoning (fc67c4184, #251); prompt tells it to write nothing before/between tool calls (e10bc7782, #252). Registered-patient box links the chart (91e6d0d34). Thread switching verified loading correctly; empty threads are stopped/failed runs. GitHub push returning 500 at 16:56Z; retrying.
+- 2026-10-07T22:05:23.5334313+05:00 — No-answer line added (889220dea, #251). 'Answer missing until I sent ?' traced: a second view of a running conversation doesn't rejoin live on local next-dev builds, including plain dev code; production build on app.staging rejoins live. Not a regression; no change. GitHub 500s cleared; all three branches pushed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
