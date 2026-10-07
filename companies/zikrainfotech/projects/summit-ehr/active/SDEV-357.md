@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-357-agent-chat-qa",
   "claimId": "5dedfa5d-5b1b-4d2e-bfad-4f1de055f778",
   "startedAt": "2026-10-07T16:12:12.1624108+05:00",
-  "updatedAt": "2026-10-07T14:33:08Z",
+  "updatedAt": "2026-10-07T14:48:40Z",
   "completedAt": null,
   "fixCount": 4,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "fix/sdev-357-agent-chat-qa",
     "title": "fix(ai-chat): SDEV-357 QA fixes for idle errors, Stop and recovery",
-    "updatedAt": "2026-10-07T14:33:08Z",
+    "updatedAt": "2026-10-07T14:48:40Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -95,6 +95,7 @@ Aegra closes an idle thread event stream after 30 s (session.py _IDLE_GRACE_SECO
 - 2026-10-07T19:11:57.9070991+05:00 — PRs #251 (UI, stacked on #250) and #252 (prompt, into dev) opened. Local stack runs local/sdev-357-all-prs (merge of all 3 PRs, not pushed) with web on staging env; local agent cannot run (no AWS credentials on machine), so gateway/prompt changes only verifiable after staging deploy.
 - 2026-10-07T19:19:49.9049037+05:00 — Pushed: #251 links only tool-returned patient refs and wraps tables (3a3d86aec); #252 staff audience, decline untooled requests, no example refs (fb58d1f00); PR bodies updated; combined local branch refreshed, web synced.
 - 2026-10-07T19:33:14.7760778+05:00 — Final browser review (staging Provider test account): fixed early Stop never cancelling on Aegra (match by context.summit_membership, bb7042043 on #250), duplicate gateway-down notice (150307f7a) and send ignored while rail loads (#251); verified cancel sent and no busy error. SDK unhandled ConnectionError on gateway-down left as SDK issue.
+- 2026-10-07T19:49:09.7979207+05:00 — PR review pass (3 reviewers): #250 token/sessionStorage and leavingRef removed, Stop matches by context.summit_membership (b029fcb10); #251 fresh-thread prune, hidden-conversation notice dedupe, dead Loader/TextShimmer removed, class/copy tests trimmed, lost tests restored (b11661d58); #252 prompt rewritten as one ordered flow, tests consolidated (98402722f). All pushed, PR bodies updated.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -109,9 +110,9 @@ SDEV-357: Q/A of the staff AI chat. This PR fixes the reported bug, where an ope
 
 **Stop**
 - Stop now cancels the first answer of a new chat. It also cancels a run you come back to after a thread switch, a Back press or a reload.
-- Each thread keeps its own submission token, in memory and in sessionStorage. A run id is trusted only while its thread stays open. Without one, Stop lists the thread's running runs and cancels only the run that carries this tab's token, so a colleague's run on a shared thread is never touched.
+- A run id is kept per thread only while that thread stays open. Without one, Stop lists the thread's running and pending runs and cancels the clinician's own, matched by the membership the gateway stamps into each run's context (Aegra's runs carry no metadata, so a submission token never comes back). A colleague's run on a shared thread is never touched.
 - A stop still settling in one thread no longer blocks sending, or stopping, in another. A stop that fails later is not reported in a different thread.
-- Aegra's runs carry no metadata, so the submission token never came back from a run listing, and an early Stop never cancelled anything. A listed run now also counts as this clinician's when its context carries their membership, which the gateway stamps on every run. A colleague's run is still left alone. Found and verified in a browser against staging: Stop pressed at once now sends the cancel, and the answer stops.
+- Found in a browser review against staging: an early Stop never cancelled because the original token match could not work on Aegra. Verified after the fix: Stop pressed at once sends the cancel, and the answer stops.
 
 **Thread rail and navigation**
 - Pressing send twice opens one thread and one run, not two.
@@ -134,7 +135,7 @@ SDEV-357: Q/A of the staff AI chat. This PR fixes the reported bug, where an ope
 - [x] No secrets, PHI, production identifiers, or unredacted logs are included
 - [x] Lifted code has provenance headers, an immutable source revision, a ledger row, and direct tests (`@changes` updated on the lifted hooks)
 
-- `bun test "apps/web/src/app/(staff)/ai/tests/" apps/web/src/lib/__tests__/aegra-storage.test.ts`: 302 pass, 0 fail
+- `bun test "apps/web/src/app/(staff)/ai/tests/"`: 297 pass, 0 fail
 - `bun test apps/api/tests/agent/proxy.test.ts`: 67 pass, 0 fail
 - `uv run --extra dev pytest tests/test_staging_auth.py` (agents/harness): 22 pass
 - `bunx tsc --noEmit -p .` in apps/web and apps/api: clean
@@ -149,8 +150,7 @@ Review: three review passes (React state and races, auth and security, SDK behav
 
 - Gateway (`proxy.ts` `loadOwnedThread`): only an upstream 401 passes through. Aegra's 401 depends only on the bearer token, the clinic header and `/v1/session`, never on the thread, so it reveals nothing about a thread.
 - Harness (`staging_auth.py`): 401 only when `/v1/session` itself returns 401 or 403. Every other failure is a 503, which the gateway maps to 502.
-- Web storage: the new `summit:aegra:submission:v1:` sessionStorage keys use the same scope as drafts (project, profile, clinic, endpoint, thread). They are cleared with the drafts at sign-out and clinic switch. `clearAegraDrafts` is renamed `clearAegraThreadKeys`.
-- The submission-token filter on Stop is a courtesy, not an access control. Run listing and cancel still go through the gateway's thread scope check.
+- Stop's membership match is a courtesy, not an access control. Run listing and cancel still go through the gateway's thread scope check, and Aegra only lists runs for the caller's own identity.
 
 <!-- codesmith:footer -->
 ---
@@ -159,5 +159,6 @@ Review: three review passes (React state and races, auth and security, SDK behav
 
 <!-- codesmith:autofix:disabled -->
 <!-- /codesmith:footer -->
+
 
 <!-- engineering-memory:change-description:end -->
