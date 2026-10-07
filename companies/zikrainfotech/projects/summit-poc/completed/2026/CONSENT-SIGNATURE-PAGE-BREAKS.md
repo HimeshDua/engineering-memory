@@ -5,14 +5,14 @@
   "projectId": "summit-poc",
   "taskId": "CONSENT-SIGNATURE-PAGE-BREAKS",
   "title": "Keep consent signatures with their section in intake packet PDFs",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-poc",
   "branch": "fix/consent-signature-page-breaks",
   "worktree": "/home/hems/projects/summit-poc/.worktrees/consent-signature-page-breaks",
   "claimId": "1235affa-e99d-4e2f-a793-388734835784",
   "startedAt": "2026-10-06T16:43:01.8953145+05:00",
-  "updatedAt": "2026-10-07T15:17:06.3645857+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-10-07T16:27:03.1652812+05:00",
+  "completedAt": "2026-10-07T16:27:03.1652812+05:00",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Keyword matches only. Open PRs 111 (accident payment paths) and 90 (digital consents feature, ignored) do not change consent flow page breaking; this hotfix targets consent-slices/consent-flow-placement/merge page-break rules on main.",
@@ -74,6 +74,8 @@ No fixes recorded yet.
 - 2026-10-06T17:56:04.1814183+05:00 — Ticket SDEV-366 'Consent Form Spacing Feedback from Frisco'. PR 113 opened against stage; it also carries #110 (v15) because stage lacks it. Before/after PDFs left in Windows Downloads/summit-consent-pdf-check for the user.
 - 2026-10-07T15:16:10.1996588+05:00 — Task resumed.
 - 2026-10-07T15:17:06.3645857+05:00 — PR description updated: retry-access fix stated, stale UNAUTHENTICATED claim removed, reviewer note that diff vs dev carries hotfix #110.
+- 2026-10-07T16:26:59.8322738+05:00 — Handed off for lead review: AnsarUllahAnasZ360 reviewed PR 113.
+- 2026-10-07T16:27:03.1652812+05:00 — Task closed as completed: PR 113 merged into dev on 2026-10-07 after lead review; verified live on GitHub.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

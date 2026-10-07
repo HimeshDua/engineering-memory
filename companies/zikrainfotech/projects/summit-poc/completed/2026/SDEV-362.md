@@ -5,14 +5,14 @@
   "projectId": "summit-poc",
   "taskId": "SDEV-362",
   "title": "System Default Access to Super admin",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-poc",
   "branch": "feature/sdev-362-system-default-access",
   "worktree": "/home/hems/projects/summit-poc/.worktrees/sdev-362-system-default-access",
   "claimId": "574b9b84-58c0-412c-9475-8e0dfd910682",
   "startedAt": "2026-10-06T16:25:08.2292468+05:00",
-  "updatedAt": "2026-10-06T15:23:26Z",
-  "completedAt": null,
+  "updatedAt": "2026-10-07T10:43:37Z",
+  "completedAt": "2026-10-07T10:43:37Z",
   "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "Open PRs and active records touch packets/consents for other reasons; none changes the system-default archive/delete guards",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "112",
     "url": "https://github.com/Summit-EHR/summit-poc/pull/112",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "feature/sdev-362-system-default-access",
     "title": "feat(template-library): let admins archive and delete system defaults (SDEV-362)",
-    "updatedAt": "2026-10-06T15:23:26Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-10-07T10:43:37Z",
+    "mergedAt": "2026-10-07T10:43:37Z",
+    "closedAt": "2026-10-07T10:43:37Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -74,6 +74,7 @@ Each archive/remove mutation and the UI action policies refused any row with a s
 <!-- engineering-memory:progress:start -->
 - 2026-10-06T16:25:08.2292468+05:00 — Task claimed.
 - 2026-10-06T16:43:21.8173388+05:00 — Committed 1661a900 on feature/sdev-362-system-default-access (local only, not pushed). Next: user approval to push and open PR to dev.
+- 2026-10-07T10:43:37Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

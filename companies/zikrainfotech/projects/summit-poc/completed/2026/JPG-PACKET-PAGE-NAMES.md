@@ -5,14 +5,14 @@
   "projectId": "summit-poc",
   "taskId": "JPG-PACKET-PAGE-NAMES",
   "title": "Name packet JPG consent pages from packet structure, not first-line guesses",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-poc",
   "branch": "fix/jpg-packet-page-names",
   "worktree": "/home/hems/projects/summit-poc/.worktrees/jpg-packet-page-names",
   "claimId": "d08fbb3f-d4b1-4c92-8eaf-a89065d9d70b",
   "startedAt": "2026-10-06T19:43:50.2480088+05:00",
-  "updatedAt": "2026-10-07T15:17:15.3458558+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-10-07T16:27:08.4121263+05:00",
+  "completedAt": "2026-10-07T16:27:08.4121263+05:00",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Follow-up to CONSENT-SIGNATURE-PAGE-BREAKS (PR 113); stacked on that branch; touches only JPG naming and packet metadata.",
@@ -73,6 +73,8 @@ No fixes recorded yet.
 - 2026-10-06T19:43:50.2480088+05:00 — Task claimed.
 - 2026-10-07T15:16:21.8988047+05:00 — Task resumed.
 - 2026-10-07T15:17:15.3458558+05:00 — PR description notes branch lacks last #113 commit (internal retry access); needs a merge-forward.
+- 2026-10-07T16:27:05.3663551+05:00 — Handed off for lead review: AnsarUllahAnasZ360 reviewed PR 114.
+- 2026-10-07T16:27:08.4121263+05:00 — Task closed as completed: PR 114 merged after PR 113 on 2026-10-07 after lead review; verified live on GitHub.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
