@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-poc/.worktrees/sdev-368-frisco-feedback-2",
   "claimId": "c1dc132f-2d53-45e5-8a57-e485f20932a5",
   "startedAt": "2026-10-07T17:07:26.3448368+05:00",
-  "updatedAt": "2026-10-07T17:34:48.7063270+05:00",
+  "updatedAt": "2026-10-07T18:06:34.9548943+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -41,6 +41,7 @@ Not established yet.
 <!-- engineering-memory:decisions:start -->
 - Scope: items 1,2,3,4,5,8,9,10; user excluded 6 (emergency contact), 7 (records release), 11 (Stedi search).,Existing orgs get new default forms via the admin Update button (new canonical fields trigger it); no migration.,SSN stored on patient record, gated by patient.sensitive-identifiers.read, masked in chart, excluded from CSV export; not encrypted (no precedent).,Language priority order (English, Spanish, Chinese, Tagalog, Vietnamese) applies to patient-facing pickers only; staff translation menus stay alphabetical.,Implementation split across three parallel agents by file ownership: registration, consent layout, insurance processing.
 - Extract route maxDuration 120s confirmed by user (Vercel Pro); model work self-aborts at 110s; client timer 120s.
+- User dropped item 8 (consent signature placement): already covered by merged PR 113 (SDEV-366). Item 8 changes backed up on local branch backup/sdev-368-wip-before-item8-removal (8d20a500) and removed. Item 9 (mobile consent layout) kept.,SSN never returned raw to any client: patients.get returns server-computed ssnMasked; intake answers masked in get/list/getByToken/PDF-by-token; follow-up prefill strips it; resent masks restored server-side on save.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -55,12 +56,13 @@ No fixes recorded yet.
 
 ## Verification performed
 <!-- engineering-memory:verification:start -->
-- None performed yet.
+- bun run typecheck clean; biome clean on 49 changed files; 784 targeted tests pass, 0 fail (touched tests plus pdf, signing, intake, sessions folders). Not browser-verified.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
 <!-- engineering-memory:progress:start -->
 - 2026-10-07T17:07:26.3448368+05:00 — Task claimed.
+- 2026-10-07T18:06:34.9548943+05:00 — Committed on feature/sdev-368-frisco-feedback-2: 3a3cc0fc insurance processing, fe5b8f4b mobile consents, 70628d76 registration fields; three changesets. Not pushed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

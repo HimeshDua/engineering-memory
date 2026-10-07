@@ -5,18 +5,29 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-357",
   "title": "Q/A Agent Chat",
-  "status": "in_progress",
+  "status": "change_open",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "fix/sdev-357-agent-chat-qa",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-357-agent-chat-qa",
   "claimId": "5dedfa5d-5b1b-4d2e-bfad-4f1de055f778",
   "startedAt": "2026-10-07T16:12:12.1624108+05:00",
-  "updatedAt": "2026-10-07T17:41:28.3193573+05:00",
+  "updatedAt": "2026-10-07T18:07:11.0965032+05:00",
   "completedAt": null,
   "fixCount": 4,
   "relatedTaskIds": [],
   "overlapDecision": "QA bug hunt on the merged AI chat in dev; #82 is the kept umbrella review PR, other PRs are deps/tests/docs",
-  "changeRequest": null
+  "changeRequest": {
+    "provider": "github",
+    "id": "250",
+    "url": "https://github.com/Summit-EHR/summit-ehr/pull/250",
+    "state": "open",
+    "isDraft": false,
+    "sourceBranch": "fix/sdev-357-agent-chat-qa",
+    "title": "fix(ai-chat): SDEV-357 QA fixes for idle errors, Stop and recovery",
+    "updatedAt": "2026-10-07T13:06:59Z",
+    "mergedAt": null,
+    "closedAt": null
+  }
 }
 engineering-memory:metadata:end -->
 
@@ -73,9 +84,68 @@ Aegra closes an idle thread event stream after 30 s (session.py _IDLE_GRACE_SECO
 - 2026-10-07T17:17:24.5333908+05:00 — Stop fix committed on fix/sdev-357-agent-stop (worktree .worktrees/sdev-357-agent-stop); not pushed; browser check owed.
 - 2026-10-07T17:33:23.0582426+05:00 — All 11 QA bugs committed on fix/sdev-357-agent-chat-qa (5 commits); three-agent review running; not pushed.
 - 2026-10-07T17:41:28.3193573+05:00 — Three-agent review done and fixed (commits ab360e74a, 1a1477da4). Local stack moved from sdev-367 worktree to this branch with staging web env (agent via svc.staging); rebuild running.
+- 2026-10-07T18:07:11.0965032+05:00 — PR #250 opened against dev (7 commits). Local stack runs this branch against staging; staging test login works. Browser QA steps listed in the PR; old branch fix/sdev-357-agent-stop kept pending user OK to delete.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
-Not created yet.
+## Blueprint milestone
+
+SDEV-357: Q/A of the staff AI chat. This PR fixes the reported bug, where an open chat showed an error after a few idle minutes. It also fixes ten more bugs found in the same QA pass.
+
+**Idle and connection errors**
+- An idle chat no longer flashes "Reconnecting" every 30 s or shows "Answer interrupted" after about 4 minutes. The cause: Aegra closes an idle thread stream after 30 s, and the SDK counts each empty reopen as a failure. A stream error is now hidden only when it is a connection error and no send is in flight, so a real run failure still shows.
+- "Try again" after a dropped connection rejoins the thread (`hydrate`) instead of asking the question again, which the server refused as busy. The stream retries 10 times before giving up, not 5.
+
+**Stop**
+- Stop now cancels the first answer of a new chat. It also cancels a run you come back to after a thread switch, a Back press or a reload.
+- Each thread keeps its own submission token, in memory and in sessionStorage. A run id is trusted only while its thread stays open. Without one, Stop lists the thread's running runs and cancels only the run that carries this tab's token, so a colleague's run on a shared thread is never touched.
+- A stop still settling in one thread no longer blocks sending, or stopping, in another. A stop that fails later is not reported in a different thread.
+
+**Thread rail and navigation**
+- Pressing send twice opens one thread and one run, not two.
+- "Give up" on an unreadable conversation link now leaves the link.
+- The rail drops conversations deleted or made private elsewhere. It keeps the open conversation, and any created after the refreshed page was read.
+- "New chat" pushes a history entry, so Back returns to the previous conversation.
+- A run left behind in another thread is named in the composer and marked in the rail until the server says it has finished. Its status is polled every 5 s with `GET /threads/:id`, which is not rate-limited.
+
+**Auth**
+- The gateway passes an upstream 401 on a thread lookup through as 401, so the browser refreshes its token. Before, it returned 404 "Conversation unavailable". A 403 still reads as 404, so no thread outside the caller's scope is confirmed to exist.
+- Aegra's staging auth now answers 503, not 401, when Summit cannot verify a session (timeout, network error, 5xx, bad config). Without this, a short Summit outage would sign users out through the 401 above.
+
+## Verification
+
+- [x] Tests were added or updated first. Each new test was seen failing on the old code, except the reload-Stop and deleted-thread tests.
+- [x] Narrow test command and result are listed below
+- [ ] Fresh `make check` passes (not run locally; CI runs it)
+- [x] Review findings are resolved or explicitly deferred
+- [x] Documentation reflects command, configuration, or architecture changes (no doc change needed)
+- [x] No secrets, PHI, production identifiers, or unredacted logs are included
+- [x] Lifted code has provenance headers, an immutable source revision, a ledger row, and direct tests (`@changes` updated on the lifted hooks)
+
+- `bun test "apps/web/src/app/(staff)/ai/tests/" apps/web/src/lib/__tests__/aegra-storage.test.ts`: 302 pass, 0 fail
+- `bun test apps/api/tests/agent/proxy.test.ts`: 67 pass, 0 fail
+- `uv run --extra dev pytest tests/test_staging_auth.py` (agents/harness): 22 pass
+- `bunx tsc --noEmit -p .` in apps/web and apps/api: clean
+- `bunx biome check` on the changed TS files: clean. `ruff check` on the changed Python files: clean.
+- Manual: a local web container on this branch, pointed at the staging API and agent, signed in with a staging test account. The browser steps below have not all been run yet.
+
+Review: three review passes (React state and races, auth and security, SDK behaviour). Their findings are fixed in the last two commits. One is deferred because it was there before this PR: a late `onCreated` can attach a run id to the wrong thread, if you send in one thread, switch, and send in another before the first run id arrives.
+
+**To check in a browser:** stay idle 5 minutes on an answered chat. Press Stop right after starting a new chat, then send again. Leave a long answer running, switch threads, come back, and press Stop (and again after a reload). Click New chat, then press Back.
+
+## Architecture and security impact
+
+- Gateway (`proxy.ts` `loadOwnedThread`): only an upstream 401 passes through. Aegra's 401 depends only on the bearer token, the clinic header and `/v1/session`, never on the thread, so it reveals nothing about a thread.
+- Harness (`staging_auth.py`): 401 only when `/v1/session` itself returns 401 or 403. Every other failure is a 503, which the gateway maps to 502.
+- Web storage: the new `summit:aegra:submission:v1:` sessionStorage keys use the same scope as drafts (project, profile, clinic, endpoint, thread). They are cleared with the drafts at sign-out and clinic switch. `clearAegraDrafts` is renamed `clearAegraThreadKeys`.
+- The submission-token filter on Stop is a courtesy, not an access control. Run listing and cancel still go through the gateway's thread scope check.
+
+<!-- codesmith:footer -->
+---
+<a href="https://app.blacksmith.sh/Summit-EHR/codesmith/summit-ehr/pr/250?autoLogin=true&ref=codesmith_pr_footer"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-dark-v2.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-light-v2.svg"><img alt="View with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-dark-v2.svg"></picture></a> <a href="https://backend.blacksmith.sh/track/enable-autofix?expires=1793970418&installation_model_id=432349&pr_number=250&ref=codesmith_pr_footer&repository=Summit-EHR%2Fsummit-ehr&return_to=https%3A%2F%2Fgithub.com%2FSummit-EHR%2Fsummit-ehr%2Fpull%2F250&signature=0d240ebccf1506ffed85163bf4d891171e9de3701b39b418cdd9763c7e245d57"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-light.svg"><img alt="Autofix with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark.svg"></picture></a>
+<sup>Need help on this PR? Tag <code>@codesmith</code> with what you need. Autofix is disabled.</sup>
+
+<!-- codesmith:autofix:disabled -->
+<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->
