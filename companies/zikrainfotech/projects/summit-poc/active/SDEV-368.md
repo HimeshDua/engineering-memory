@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-poc/.worktrees/sdev-368-frisco-feedback-2",
   "claimId": "c1dc132f-2d53-45e5-8a57-e485f20932a5",
   "startedAt": "2026-10-07T17:07:26.3448368+05:00",
-  "updatedAt": "2026-10-07T15:16:51Z",
+  "updatedAt": "2026-10-07T20:53:47.8948526+05:00",
   "completedAt": null,
   "fixCount": 2,
   "relatedTaskIds": [],
@@ -53,6 +53,7 @@ Not established yet.
 - Scope: items 1,2,3,4,5,8,9,10; user excluded 6 (emergency contact), 7 (records release), 11 (Stedi search).,Existing orgs get new default forms via the admin Update button (new canonical fields trigger it); no migration.,SSN stored on patient record, gated by patient.sensitive-identifiers.read, masked in chart, excluded from CSV export; not encrypted (no precedent).,Language priority order (English, Spanish, Chinese, Tagalog, Vietnamese) applies to patient-facing pickers only; staff translation menus stay alphabetical.,Implementation split across three parallel agents by file ownership: registration, consent layout, insurance processing.
 - Extract route maxDuration 120s confirmed by user (Vercel Pro); model work self-aborts at 110s; client timer 120s.
 - User dropped item 8 (consent signature placement): already covered by merged PR 113 (SDEV-366). Item 8 changes backed up on local branch backup/sdev-368-wip-before-item8-removal (8d20a500) and removed. Item 9 (mobile consent layout) kept.,SSN never returned raw to any client: patients.get returns server-computed ssnMasked; intake answers masked in get/list/getByToken/PDF-by-token; follow-up prefill strips it; resent masks restored server-side on save.
+- Items 6, 7 and 11 added to scope on 2026-10-07 at user request.,Item 6 emergency contact: self-check blocks on name only (families share phones), Unicode-aware names, applied by field name so un-updated clinic forms are covered; completion guard never saves patient as own contact.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered

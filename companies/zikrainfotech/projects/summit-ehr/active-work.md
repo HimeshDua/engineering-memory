@@ -10,14 +10,4 @@
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-357-agent-chat-qa`
 - Change request: github #250 (open): https://github.com/Summit-EHR/summit-ehr/pull/250
 - Fixes recorded: 4
-- Updated: 2026-10-07T14:48:40Z
-
-## SDEV-361: Org Icon Change
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `feat/sdev-361-org-logo`
-- Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-361-org-logo`
-- Change request: github #248 (open): https://github.com/Summit-EHR/summit-ehr/pull/248
-- Fixes recorded: 5
-- Updated: 2026-10-07T14:10:09Z
+- Updated: 2026-10-07T16:28:21Z

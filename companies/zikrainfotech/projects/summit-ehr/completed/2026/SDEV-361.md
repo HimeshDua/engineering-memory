@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-361",
   "title": "Org Icon Change",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "feat/sdev-361-org-logo",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-361-org-logo",
   "claimId": "a863b0c7-18c3-42e4-a3be-fe9409864670",
   "startedAt": "2026-10-06T19:32:46.1275330+05:00",
-  "updatedAt": "2026-10-07T14:10:09Z",
-  "completedAt": null,
+  "updatedAt": "2026-10-07T15:39:45Z",
+  "completedAt": "2026-10-07T15:39:45Z",
   "fixCount": 5,
   "relatedTaskIds": [],
   "overlapDecision": "Flagged PRs/branches cover intake, chart and sidebar nav; none touch the clinic logo or OrganizationMark",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "248",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/248",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "feat/sdev-361-org-logo",
     "title": "feat: clinic logo and clinic details in Settings (SDEV-361)",
-    "updatedAt": "2026-10-07T14:10:09Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-10-07T15:39:48Z",
+    "mergedAt": "2026-10-07T15:39:45Z",
+    "closedAt": "2026-10-07T15:39:45Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -86,6 +86,7 @@ Not established yet.
 - 2026-10-07T15:31:34.6837191+05:00 — Merged origin/dev (clean), tsc and targeted tests pass, pushed, opened PR #248 against dev; telecom-drop and orphaned logo files deferred as follow-ups.
 - 2026-10-07T17:02:19.8596212+05:00 — Handed off for lead review: PR #248 against dev, CI green (check, validate), merges cleanly; logo limit 2 MB; /ai shows the clinic logo with Summit fallback.
 - 2026-10-07T17:46:54.2537124+05:00 — Merged origin/dev (20 commits); resolved nav.ts conflict by keeping settingsItems from groups and dev assistantNavigationItem; typecheck and 853 affected tests pass; pushed, PR mergeable.
+- 2026-10-07T15:39:45Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

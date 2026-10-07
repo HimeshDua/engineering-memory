@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-357-agent-chat-qa",
   "claimId": "5dedfa5d-5b1b-4d2e-bfad-4f1de055f778",
   "startedAt": "2026-10-07T16:12:12.1624108+05:00",
-  "updatedAt": "2026-10-07T14:48:40Z",
+  "updatedAt": "2026-10-07T16:28:21Z",
   "completedAt": null,
   "fixCount": 4,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "fix/sdev-357-agent-chat-qa",
     "title": "fix(ai-chat): SDEV-357 QA fixes for idle errors, Stop and recovery",
-    "updatedAt": "2026-10-07T14:48:40Z",
+    "updatedAt": "2026-10-07T16:28:21Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -96,6 +96,7 @@ Aegra closes an idle thread event stream after 30 s (session.py _IDLE_GRACE_SECO
 - 2026-10-07T19:19:49.9049037+05:00 — Pushed: #251 links only tool-returned patient refs and wraps tables (3a3d86aec); #252 staff audience, decline untooled requests, no example refs (fb58d1f00); PR bodies updated; combined local branch refreshed, web synced.
 - 2026-10-07T19:33:14.7760778+05:00 — Final browser review (staging Provider test account): fixed early Stop never cancelling on Aegra (match by context.summit_membership, bb7042043 on #250), duplicate gateway-down notice (150307f7a) and send ignored while rail loads (#251); verified cancel sent and no busy error. SDK unhandled ConnectionError on gateway-down left as SDK issue.
 - 2026-10-07T19:49:09.7979207+05:00 — PR review pass (3 reviewers): #250 token/sessionStorage and leavingRef removed, Stop matches by context.summit_membership (b029fcb10); #251 fresh-thread prune, hidden-conversation notice dedupe, dead Loader/TextShimmer removed, class/copy tests trimmed, lost tests restored (b11661d58); #252 prompt rewritten as one ordered flow, tests consolidated (98402722f). All pushed, PR bodies updated.
+- 2026-10-07T21:28:28.9762500+05:00 — Final browser review round 2: cancel cut off by Bun 10s idle timeout -> exempt cancel route (e2f5e96cc, #250); streaming perf (rail memo, cached formatters, stable retry; p95 frame 333->50ms) and per-word 2px blur-in (78e326ce5), task drawer slide-in (045b7c719), New chat push race during load (47aa9a483) on #251. All pushed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -122,6 +123,7 @@ SDEV-357: Q/A of the staff AI chat. This PR fixes the reported bug, where an ope
 - A run left behind in another thread is named in the composer and marked in the rail until the server says it has finished. Its status is polled every 5 s with `GET /threads/:id`, which is not rate-limited.
 
 **Auth**
+- Stop's cancel (`POST …/runs/{id}/cancel?wait=1`) waits for the run to stop and could outlast Bun's ten-second idle timeout, which cut it off with no CORS headers. A browser check timed one failure at 9.3 s. The cancel route now shares the stream routes' timeout exemption.
 - The gateway passes an upstream 401 on a thread lookup through as 401, so the browser refreshes its token. Before, it returned 404 "Conversation unavailable". A 403 still reads as 404, so no thread outside the caller's scope is confirmed to exist.
 - Aegra's staging auth now answers 503, not 401, when Summit cannot verify a session (timeout, network error, 5xx, bad config). Without this, a short Summit outage would sign users out through the 401 above.
 
@@ -136,7 +138,7 @@ SDEV-357: Q/A of the staff AI chat. This PR fixes the reported bug, where an ope
 - [x] Lifted code has provenance headers, an immutable source revision, a ledger row, and direct tests (`@changes` updated on the lifted hooks)
 
 - `bun test "apps/web/src/app/(staff)/ai/tests/"`: 297 pass, 0 fail
-- `bun test apps/api/tests/agent/proxy.test.ts`: 67 pass, 0 fail
+- `bun test apps/api/tests/agent/proxy.test.ts apps/api/tests/agent/stream-timeout.test.ts`: 72 pass, 0 fail
 - `uv run --extra dev pytest tests/test_staging_auth.py` (agents/harness): 22 pass
 - `bunx tsc --noEmit -p .` in apps/web and apps/api: clean
 - `bunx biome check` on the changed TS files: clean. `ruff check` on the changed Python files: clean.
@@ -159,6 +161,7 @@ Review: three review passes (React state and races, auth and security, SDK behav
 
 <!-- codesmith:autofix:disabled -->
 <!-- /codesmith:footer -->
+
 
 
 <!-- engineering-memory:change-description:end -->
