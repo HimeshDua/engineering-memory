@@ -5,14 +5,14 @@
   "projectId": "summit-poc",
   "taskId": "DIGITAL-INTAKE-CONSENT",
   "title": "Digital intake consent forms",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-poc",
   "branch": "feat/digital-intake-consents",
   "worktree": "\\\\wsl.localhost\\Ubuntu\\home\\hems\\projects\\summit-poc\\.worktrees\\digital-intake-consents",
   "claimId": "89c090fc-10c2-4d18-a85d-67b53ef997ef",
   "startedAt": "2026-09-22T23:43:00.7085107+05:00",
-  "updatedAt": "2026-09-25T16:32:33Z",
-  "completedAt": null,
+  "updatedAt": "2026-10-07T22:27:20.7794219+05:00",
+  "completedAt": "2026-10-07T22:27:20.7794219+05:00",
   "fixCount": 19,
   "relatedTaskIds": [],
   "overlapDecision": "New all-template digital consent scope; existing SDEV-227 and intake feedback work remains distinct.",
@@ -148,6 +148,7 @@ The first digital editor used mutable draft content as the intake-ready source a
 - 2026-09-25T23:04:14.3728040+05:00 — 2026-09-25 handoff. (1) PR 94 merged into feat/remove-legacy-pdf-consents, NOT stage: PR 93 merged first and GitHub did not retarget PR 94. The 5 doc files (both consent guides, intake-wizard.md, intake-management.md, CLAUDE.md) are missing from stage and need a new docs PR into stage. (2) Close PR 90. (3) Follow-ups: an explicit signing-date flag in the consent editor instead of label matching; a retention decision on whether removing a single intake from a patient should delete its consent data. (4) Local cleanup: backup branch backup/digital-intake-consents-pre-split; worktrees digital-consents, remove-legacy-pdf-consents, digital-consent-docs, bundle-worktree-fonts; the dev server still runs from the digital-intake-consents worktree.
 - 2026-09-25T23:13:48.9068354+05:00 — 2026-09-25 correction to earlier handoff: do not close or update PR 90; the user explicitly said to ignore it. GitHub confirms PRs 91-94 merged. PR 94 targeted feat/remove-legacy-pdf-consents, and current stage has different content in all five PR 94 files, so documentation still needs delivery to stage.
 - 2026-10-05T15:05:32.2319043+05:00 — Task rebound: summit-poc moved from the Windows checkout to WSL on 2026-10-05; same branch, worktree recreated at the same commit with its uncommitted changes re-applied
+- 2026-10-07T22:27:20.7794219+05:00 — Task closed as completed: Closed on user request 2026-10-07: PR #90 is titled ignore and is not a delivery PR; no further work planned.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
