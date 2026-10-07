@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-372",
   "title": "Clinic Permission issue",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "fix/sdev-372-clinic-permission",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-372-clinic-permission",
   "claimId": "28fb200e-6a00-4eb4-9361-496b9bcbe0f2",
   "startedAt": "2026-10-07T22:42:54.5418784+05:00",
-  "updatedAt": "2026-10-07T22:46:37.0176805+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-10-07T22:49:54.4592541+05:00",
+  "completedAt": "2026-10-07T22:49:54.4592541+05:00",
   "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "PRs #250/#252 are SDEV-357 AI-chat fixes and do not touch apps/api app.ts, auth middleware or organization routes",
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Not recorded yet.
+Platform admins got 403 on /v1/organizations/* in unassigned clinics; registered validateManagementClinic for those routes. PR #253 against dev.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -71,6 +71,8 @@ Platform admin acting in an unassigned clinic got 403 from /v1/organizations/* (
 ## Progress and handoff
 <!-- engineering-memory:progress:start -->
 - 2026-10-07T22:42:54.5418784+05:00 — Task claimed.
+- 2026-10-07T22:49:50.1300295+05:00 — Marked completed by the user with PR #253 open against dev (not yet merged).
+- 2026-10-07T22:49:54.4592541+05:00 — Task closed as completed: Fix delivered in PR #253; user marked the task complete.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
