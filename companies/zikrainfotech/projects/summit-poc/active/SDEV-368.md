@@ -1,0 +1,68 @@
+<!-- engineering-memory:metadata:start
+{
+  "schemaVersion": 1,
+  "companyId": "zikrainfotech",
+  "projectId": "summit-poc",
+  "taskId": "SDEV-368",
+  "title": "Feedback Given by Frisco 2",
+  "status": "in_progress",
+  "repositoryKey": "github.com/summit-ehr/summit-poc",
+  "branch": "feature/sdev-368-frisco-feedback-2",
+  "worktree": "/home/hems/projects/summit-poc/.worktrees/sdev-368-frisco-feedback-2",
+  "claimId": "c1dc132f-2d53-45e5-8a57-e485f20932a5",
+  "startedAt": "2026-10-07T17:07:26.3448368+05:00",
+  "updatedAt": "2026-10-07T17:07:50.6037758+05:00",
+  "completedAt": null,
+  "fixCount": 0,
+  "relatedTaskIds": [],
+  "overlapDecision": "Second Frisco feedback round (11 registration, consent, mobile, insurance fixes). Prior consent PRs 91-93 merged; PR 90 is a superseded umbrella; PR 99 covers eligibility settings, not payer search.",
+  "changeRequest": null
+}
+engineering-memory:metadata:end -->
+
+# SDEV-368: Feedback Given by Frisco 2
+
+## Summary
+<!-- engineering-memory:summary:start -->
+Not recorded yet.
+<!-- engineering-memory:summary:end -->
+
+## Problem
+<!-- engineering-memory:problem:start -->
+Frisco clinic feedback round 2: 11 fixes across registration fields (language order, Address Line 2, no profile picture, middle name, no pronouns, Gender dropdown, separate Race and Ethnicity, SSN, optional employer and PCP, emergency contact not self), a standalone medical records release form with recipient details, consent signature placement and mobile readability, a 2-minute insurance card processing state, and Stedi payer search ranking by insurer and state.
+<!-- engineering-memory:problem:end -->
+
+## Root cause
+<!-- engineering-memory:root-cause:start -->
+Not established yet.
+<!-- engineering-memory:root-cause:end -->
+
+## Decisions
+<!-- engineering-memory:decisions:start -->
+- None recorded.
+<!-- engineering-memory:decisions:end -->
+
+## Fixes delivered
+<!-- engineering-memory:fixes:start -->
+No fixes recorded yet.
+<!-- engineering-memory:fixes:end -->
+
+## Affected behavior and files
+<!-- engineering-memory:affected:start -->
+- None recorded.
+<!-- engineering-memory:affected:end -->
+
+## Verification performed
+<!-- engineering-memory:verification:start -->
+- None performed yet.
+<!-- engineering-memory:verification:end -->
+
+## Progress and handoff
+<!-- engineering-memory:progress:start -->
+- 2026-10-07T17:07:26.3448368+05:00 — Task claimed.
+<!-- engineering-memory:progress:end -->
+
+## Change-request description
+<!-- engineering-memory:change-description:start -->
+Not created yet.
+<!-- engineering-memory:change-description:end -->
