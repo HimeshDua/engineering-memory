@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/summit-poc/.worktrees/sdev-368-frisco-feedback-2",
   "claimId": "c1dc132f-2d53-45e5-8a57-e485f20932a5",
   "startedAt": "2026-10-07T17:07:26.3448368+05:00",
-  "updatedAt": "2026-10-07T13:24:54Z",
+  "updatedAt": "2026-10-07T13:39:10Z",
   "completedAt": null,
-  "fixCount": 0,
+  "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "Second Frisco feedback round (11 registration, consent, mobile, insurance fixes). Prior consent PRs 91-93 merged; PR 90 is a superseded umbrella; PR 99 covers eligibility settings, not payer search.",
   "changeRequest": {
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feature/sdev-368-frisco-feedback-2",
     "title": "[SDEV-368] Feedback Given by Frisco 2",
-    "updatedAt": "2026-10-07T13:24:54Z",
+    "updatedAt": "2026-10-07T13:39:10Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -57,7 +57,7 @@ Not established yet.
 
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
-No fixes recorded yet.
+1. Self-review: Patient Pulse AI prompt received raw SSN via getPatientInternal and listByPatientInternal; both internal queries now strip it.,Self-review: optional demographics now sent only when edited (shared changedOptionalDemographics), so the list dialog can clear them and saves stop audit-logging untouched fields.,Self-review: prefill keeps unmatched free-text gender, race and ethnicity for clinics still on the old form.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
