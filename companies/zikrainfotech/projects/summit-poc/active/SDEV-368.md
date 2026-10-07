@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-poc/.worktrees/sdev-368-frisco-feedback-2",
   "claimId": "c1dc132f-2d53-45e5-8a57-e485f20932a5",
   "startedAt": "2026-10-07T17:07:26.3448368+05:00",
-  "updatedAt": "2026-10-07T17:12:31Z",
+  "updatedAt": "2026-10-07T17:26:37Z",
   "completedAt": null,
   "fixCount": 5,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feature/sdev-368-frisco-feedback-2",
     "title": "[SDEV-368] Feedback Given by Frisco 2",
-    "updatedAt": "2026-10-07T17:12:31Z",
+    "updatedAt": "2026-10-07T17:26:37Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -86,67 +86,100 @@ Not established yet.
 <!-- engineering-memory:change-description:start -->
 ## Summary
 
-Second round of Frisco clinic feedback (Patient Registration and Consent Corrections). This PR covers items 1–5, 9 and 10.
+Second round of Frisco clinic feedback (Patient Registration and Consent Corrections). This PR covers items 1–7 and 9–11.
 
-Out of scope:
-- Items 6, 7 and 11 (emergency contact, records release, payer search) are deferred.
-- Item 8 (consent signature placement) is already covered by #113.
+Item 8 (consent signature placement) is not here. It was already handled in #113.
 
 ## Changes
 
-### Registration fields (items 1–5) — `70628d76`
-- **Languages:** patient language pickers list English, Spanish, Chinese, Tagalog and Vietnamese first. Staff translation pickers are unchanged. The packet prints the language name instead of the code.
+### Registration fields (items 1–5)
+`70628d76`, `40801d54`, `309b6fcb`
+- **Languages:** patient language pickers list English, Spanish, Chinese, Tagalog and Vietnamese first. Staff translation pickers are unchanged. The packet prints the language name, not the code.
 - **Default registration form:**
-  - Adds Middle name or initial between first and last name.
-  - Replaces free-text gender identity with a Gender dropdown.
-  - Adds separate Race and Ethnicity dropdowns.
-  - Adds SSN.
-  - Adds optional Employer name/phone and Primary care physician name/phone.
-  - Removes Profile picture and Pronouns.
-- **Patient record:** each answer is saved as its own field on the patient.
-- **Staff chart:** staff can view and edit the new fields and Address line 2. Race and Ethnicity can be cleared.
-- **Existing clinics** get the new form through the template library **Update** action. Answers to retired questions still print in regenerated packets under "Earlier answers".
+  - Middle name or initial between first and last name.
+  - A Gender dropdown replaces free-text gender identity.
+  - Separate Race and Ethnicity dropdowns.
+  - An SSN field.
+  - Optional Employer name/phone and Primary care physician name/phone.
+  - Profile picture and Pronouns removed.
+- **Patient record:** each answer is saved as its own field. Staff can view and edit the new fields and Address line 2 in the chart.
+- **Middle name everywhere a patient is created:** the staff Add patient dialog and `patients.create` accept it. It is also sent in the EPD ADT payload and copied into the insurance subscriber when the patient is the policy holder.
+- Kiosk, QR and booking sign-ups are unchanged. The intake form that follows them asks for the middle name.
 
 ### SSN handling
-- The full SSN never reaches a client:
+- The full SSN never reaches a client.
   - `patients.get` returns only a server-computed `ssnMasked`.
   - Intake answers are masked in `get`, `list`, `getByToken` and the PDF-by-token queries.
-  - Follow-up intake prefill strips the SSN.
-- On save, a resent mask is swapped back to the stored value server-side, so a mask never overwrites the real number.
+  - Follow-up prefill strips it.
+- A mask echoed back on save is restored to the stored value on the server.
+- It is kept out of every AI path: Patient Pulse, chat tools and the encounter briefing.
+- The packet PDF prints the last four digits only.
 - Reads and writes are gated by `patient.sensitive-identifiers.read`.
-- The SSN is kept out of AI tools, encounter answers and CSV export.
 
-### Mobile consents (item 9) — `fe5b8f4b`
+### Emergency contact (item 6)
+`229b3a20`
+- Continue is blocked with a clear message when the emergency contact's **name** matches the patient.
+- **Names only, not phone numbers.** Families often share a phone, so a phone match would block real contacts.
+- Name matching handles non-Latin scripts.
+- The check also applies by field name, so clinic copies that never ran Update are covered.
+- A stored self contact is never prefilled, and a completed intake never saves one.
+- Relationship is a dropdown with no "Self" option. Older free-text values map to an option, or the patient must choose one.
+- The staff edit dialog runs the same check and opens the section that holds the error.
+
+### Medical records release (item 7)
+`db45609b`, `094426ef`, `a5561b35`
+- The default release consent becomes a dedicated "Medical records release". It holds the authorization wording, the recipient fields, and the patient's signature and date in one form. It is added to the New Patient packet.
+- **Required recipient fields:**
+  - clinic or physician name
+  - phone and fax (digits-only input, valid 10-digit US numbers)
+  - street address
+  - ZIP, city and state (state is a dropdown)
+- **Validation and layout:**
+  - One shared rule set runs on screen and on the server, with maximum lengths.
+  - Errors show when the patient leaves a field.
+  - A complete ZIP fills in city and state, using the same lookup as the intake address form.
+  - The recipient fields sit in a boxed grid with single-line inputs.
+- In the PDF, the recipient prints under its own heading, separate from the patient block.
+- The consent editor keeps these questions when staff edit the wording.
+
+### Mobile consents (item 9)
+`fe5b8f4b`
 - The action bar stays in the page flow, so it never covers the last signature.
 - Long words wrap instead of widening the page.
 - Headings use a consistent scale.
-- Each signature field shows which consent it belongs to.
+- Each signature names its consent.
 
-### Insurance card reading (item 10) — `3a3cc0fc`
-- **Processing screen:** "We are reading your insurance card. This may take up to two minutes." Skip and manual entry are hidden while it runs.
-- **Success:** the review opens as soon as the data arrives.
-- **Failure or timeout (120s):** the patient sees which card couldn't be read, and manual entry opens.
-- **Back during reading** can't leave the patient on a loading screen.
-- **Extract route:**
-  - `maxDuration = 120` (Vercel Pro).
-  - The model call stops after 110s.
-  - Retries come from one layer only, at most 3 calls.
+### Insurance card reading (item 10)
+`3a3cc0fc`
+- A processing screen shows while the card is read, for up to two minutes. Skip and manual entry are hidden while it runs.
+- On success, the review opens as soon as the data arrives.
+- On failure or after 120 seconds, the patient sees which card couldn't be read and can enter it manually.
+- Back during reading can't leave the patient stuck on the loading screen.
+- The extract route uses `maxDuration = 120` (Vercel Pro) and stops the model call after 110 seconds. Retries come from one layer only.
 
-## Review notes
-- Each commit is one area, so the PR can be reviewed commit by commit or split.
-- Follow-up: `getSessionDataForPdfByToken` is a public query nothing calls. It is masked now and can be removed separately.
+### Insurance search (item 11)
+`bee46d2b`
+- Stedi results are re-ranked using each payer's `operatingStates`. When a payer has none, its state is read from the name, with guards against false matches such as Kansas City, Washington DC and VA.
+- Results are grouped as **Best match** (the named insurer in the target state, then its national plans), **Same insurer, other states**, then **Other results**. Each row shows a state badge.
+- The target state is the one in the query. Otherwise it is the patient's address state, in intake and on staff screens.
+- Card-scan auto-pick only chooses a single in-state plan.
+- "Use '…'" manual entry stays available.
+
+## Rollout notes
+- **Existing clinics** get the new Demographics, Contact information and Emergency contact forms when an admin presses **Update** in the template library. There is no migration, so clinics' own edits to default forms are not overwritten.
+- **Item 7 in production:** seeded consent templates only exist where `DEV_SEED_ENABLED` is set (ZQA-008), so production clinics such as Frisco use their own release template, which this PR does not change. A follow-up should let staff add text and phone questions in the consent editor.
+- `getSessionDataForPdfByToken` is a public query that nothing calls. It is masked now and can be removed separately.
+
+## Open questions
+- Should the packet show the full SSN, or only the last four digits (current)?
+- Should the `read_only` role lose SSN access? Today every standard role holds the sensitive-identifiers capability.
+- Should the recipient fax be optional?
 
 ## Checks
 - `bun run typecheck`: clean.
 - Biome: clean on all changed files.
-- Targeted tests: 784 pass, 0 fail (touched tests plus the pdf, signing, intake and sessions folders).
-- Not verified in a browser yet.
+- Full test suite: 8024 pass, 0 fail, including after merging the latest `dev`.
+- Every pushed commit passed CI.
+- Not verified in a browser beyond local manual checks.
 
-<!-- codesmith:footer -->
----
-<a href="https://app.blacksmith.sh/Summit-EHR/codesmith/summit-poc/pr/118?autoLogin=true&ref=codesmith_pr_footer"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-dark-v2.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-light-v2.svg"><img alt="View with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-dark-v2.svg"></picture></a> <a href="https://backend.blacksmith.sh/track/enable-autofix?expires=1793970471&installation_model_id=432349&pr_number=118&ref=codesmith_pr_footer&repository=Summit-EHR%2Fsummit-poc&return_to=https%3A%2F%2Fgithub.com%2FSummit-EHR%2Fsummit-poc%2Fpull%2F118&signature=4542a206a81b800f94abc25bbafdeed0fff34d8d8aaec3d6649a8371117ea591"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-light.svg"><img alt="Autofix with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark.svg"></picture></a>
-<sup>Need help on this PR? Tag <code>@codesmith</code> with what you need. Autofix is disabled.</sup>
-
-<!-- codesmith:autofix:disabled -->
-<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->
