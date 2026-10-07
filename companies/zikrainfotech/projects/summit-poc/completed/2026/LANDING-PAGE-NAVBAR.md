@@ -1,24 +1,22 @@
 <!-- engineering-memory:metadata:start
 {
-    "schemaVersion":  1,
-    "companyId":  "zikrainfotech",
-    "projectId":  "summit-poc",
-    "taskId":  "LANDING-PAGE-NAVBAR",
-    "title":  "Keep landing navbar visible with shadcn navigation",
-    "status":  "in_progress",
-    "repositoryKey":  "github.com/summit-ehr/summit-poc",
-    "branch":  "feat/landing-page-improvements",
-    "worktree":  "\\\\wsl.localhost\\Ubuntu\\home\\hems\\projects\\summit-poc\\.worktrees\\landing-page-improvements",
-    "claimId":  "83b93406-d771-49f3-89d3-4496b9b2b9fb",
-    "startedAt":  "2026-09-10T19:14:01.1860251+05:00",
-    "updatedAt":  "2026-10-05T15:05:46.2793317+05:00",
-    "completedAt":  null,
-    "fixCount":  47,
-    "relatedTaskIds":  [
-
-                       ],
-    "overlapDecision":  "User explicitly requested registration of the existing branch and worktree created in this conversation. Exact Git overlaps are this unclaimed checkout, not an existing task. SDEV-223 is unrelated intake work; previous landing redesign is historical. Live provider evidence was unavailable.",
-    "changeRequest":  null
+  "schemaVersion": 1,
+  "companyId": "zikrainfotech",
+  "projectId": "summit-poc",
+  "taskId": "LANDING-PAGE-NAVBAR",
+  "title": "Keep landing navbar visible with shadcn navigation",
+  "status": "completed",
+  "repositoryKey": "github.com/summit-ehr/summit-poc",
+  "branch": "feat/landing-page-improvements",
+  "worktree": "\\\\wsl.localhost\\Ubuntu\\home\\hems\\projects\\summit-poc\\.worktrees\\landing-page-improvements",
+  "claimId": "83b93406-d771-49f3-89d3-4496b9b2b9fb",
+  "startedAt": "2026-09-10T19:14:01.1860251+05:00",
+  "updatedAt": "2026-10-07T22:26:14.3675991+05:00",
+  "completedAt": "2026-10-07T22:26:14.3675991+05:00",
+  "fixCount": 47,
+  "relatedTaskIds": [],
+  "overlapDecision": "User explicitly requested registration of the existing branch and worktree created in this conversation. Exact Git overlaps are this unclaimed checkout, not an existing task. SDEV-223 is unrelated intake work; previous landing redesign is historical. Live provider evidence was unavailable.",
+  "changeRequest": null
 }
 engineering-memory:metadata:end -->
 
@@ -156,6 +154,7 @@ Not established yet.
 - 2026-09-11T15:58:35.6329291+05:00 — Replaced the animated integrations carousel with a static horizontal technology strip using local brand SVGs and removed its client state and marquee CSS.
 - 2026-09-11T16:02:13.0182412+05:00 — Changed the centered technology row to a seamless two-track infinite loop without an animation control and restored each logo original brand color.
 - 2026-10-05T15:05:46.2793317+05:00 — Task rebound: summit-poc moved from the Windows checkout to WSL on 2026-10-05; same branch, worktree recreated at the same commit with its uncommitted changes re-applied
+- 2026-10-07T22:26:14.3675991+05:00 — Task closed as completed: Closed on user request 2026-10-07: old task with no PR on its branch; no further work planned.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

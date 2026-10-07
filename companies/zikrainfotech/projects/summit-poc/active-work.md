@@ -12,16 +12,6 @@
 - Fixes recorded: 5
 - Updated: 2026-10-07T17:12:31Z
 
-## LANDING-PAGE-NAVBAR: Keep landing navbar visible with shadcn navigation
-
-- Status: In Progress
-- Related tasks: None
-- Branch: `feat/landing-page-improvements`
-- Worktree: `\\wsl.localhost\Ubuntu\home\hems\projects\summit-poc\.worktrees\landing-page-improvements`
-- Change request: Not opened
-- Fixes recorded: 47
-- Updated: 2026-10-05T15:05:46.2793317+05:00
-
 ## DIGITAL-INTAKE-CONSENT: Digital intake consent forms
 
 - Status: Change Open
@@ -31,13 +21,3 @@
 - Change request: github #90 (open): https://github.com/Summit-EHR/summit-poc/pull/90
 - Fixes recorded: 19
 - Updated: 2026-09-25T16:32:33Z
-
-## SUMMIT-REPUTATION-REQUEST-FUNNEL-20260831: Add feedback request lifecycle funnel to reputation dashboard
-
-- Status: In Progress
-- Related tasks: None
-- Branch: `memory/reputation-request-funnel-20260831`
-- Worktree: `C:\Users\User\.engineering-memory\historical\summit-ehr\reputation-request-funnel-20260831`
-- Change request: Not opened
-- Fixes recorded: 0
-- Updated: 2026-09-07T23:15:44.7955715+05:00

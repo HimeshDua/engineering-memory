@@ -5,14 +5,14 @@
   "projectId": "summit-poc",
   "taskId": "SUMMIT-REPUTATION-REQUEST-FUNNEL-20260831",
   "title": "Add feedback request lifecycle funnel to reputation dashboard",
-  "status": "in_progress",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-poc",
   "branch": "memory/reputation-request-funnel-20260831",
   "worktree": "C:\\Users\\User\\.engineering-memory\\historical\\summit-ehr\\reputation-request-funnel-20260831",
   "claimId": "03404989-cf45-4e4a-a284-4b6d3db30858",
   "startedAt": "2026-08-31T23:14:44.0309856+05:00",
-  "updatedAt": "2026-09-07T23:15:44.7955715+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-10-07T22:26:19.8562328+05:00",
+  "completedAt": "2026-10-07T22:26:19.8562328+05:00",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Planned follow-up on the open review-stack PR 51. This memory-only handoff does not claim the existing branch or committed layout-header work; it records the unfinished user-requested funnel implementation.",
@@ -66,6 +66,7 @@ No fixes recorded yet.
 <!-- engineering-memory:progress:start -->
 - 2026-08-31T23:14:44.0309856+05:00 — Task claimed.
 - 2026-09-01T12:36:41.4204744+05:00 — User explicitly requested implementation after choosing bottom-most placement; the prior task ended before any funnel code or verification was completed. Resume as planned work, not as delivered work.
+- 2026-10-07T22:26:19.8562328+05:00 — Task closed as completed: Closed on user request 2026-10-07: old task with no PR on its branch; no further work planned.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
