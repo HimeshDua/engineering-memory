@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-361-org-logo",
   "claimId": "a863b0c7-18c3-42e4-a3be-fe9409864670",
   "startedAt": "2026-10-06T19:32:46.1275330+05:00",
-  "updatedAt": "2026-10-07T12:46:39Z",
+  "updatedAt": "2026-10-07T14:10:09Z",
   "completedAt": null,
-  "fixCount": 4,
+  "fixCount": 5,
   "relatedTaskIds": [],
   "overlapDecision": "Flagged PRs/branches cover intake, chart and sidebar nav; none touch the clinic logo or OrganizationMark",
   "changeRequest": {
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/sdev-361-org-logo",
     "title": "feat: clinic logo and clinic details in Settings (SDEV-361)",
-    "updatedAt": "2026-10-07T12:46:39Z",
+    "updatedAt": "2026-10-07T14:10:09Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -62,6 +62,7 @@ Not established yet.
 2. Settings nav grouped (Clinic / Booking / Patients); Clinic page uses ClinicIcon and was slimmed after user feedback.,Added PUT /v1/organizations/:id/profile (version check, atomic transaction with audit, service identity) and the Details/Address/Identifiers form reusing PhoneInput and ZIP autofill.
 3. 3. Raw-bytes logo upload with 2 MB limit and cleanup on refused transaction; clinic email placeholder now contact@yourclinic.com.
 4. 4. Clinic details save edits only the first phone/email/website and keeps the rest; removed non-working Binary delete/rollback code; updated 3 stale stack tests for grouped settings; trimmed restating comments.
+5. 5. Review fixes (abdullahz360): logo hook retries a failed load on the next read and clears/revokes cached logos on sign-out; failed clinic re-read keeps the last good list; doc notes refused-upload files are kept (delete is Forbidden for the management identity).
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
