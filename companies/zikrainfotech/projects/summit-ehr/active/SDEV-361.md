@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-361-org-logo",
   "claimId": "a863b0c7-18c3-42e4-a3be-fe9409864670",
   "startedAt": "2026-10-06T19:32:46.1275330+05:00",
-  "updatedAt": "2026-10-07T11:02:54Z",
+  "updatedAt": "2026-10-07T11:15:17Z",
   "completedAt": null,
   "fixCount": 4,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/sdev-361-org-logo",
     "title": "feat: clinic logo and clinic details in Settings (SDEV-361)",
-    "updatedAt": "2026-10-07T11:02:54Z",
+    "updatedAt": "2026-10-07T11:15:17Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -91,7 +91,7 @@ Not established yet.
 
 SDEV-361: clinic administrators can set their clinic's logo and edit its details.
 
-- **Clinic logo.** Settings > Clinic uploads or removes a PNG/JPEG logo of up to 2 MB. The sidebar and clinic switcher show it in place of the initials.
+- **Clinic logo.** Settings > Clinic uploads or removes a PNG/JPEG logo of up to 2 MB. The sidebar and clinic switcher show it in place of the initials, and the assistant page (`/ai`) shows it in place of Summit's mark, which stays as the fallback.
 - **Clinic details.** The same page edits name, phone, email, website, address, NPI and EIN, with a version check so a save never overwrites a newer change. Only the first phone, email and website are edited; any others are kept.
 - **Settings overview** is grouped into Clinic, Booking and Patients.
 - Archiving or restoring a clinic now needs a platform administrator. Before this, clinic administrators could archive their own clinic.
@@ -122,5 +122,6 @@ Not done: a browser check of the Settings > Clinic page.
 - **Old logo files are kept.** The management identity's access policy allows Binary create and read, not delete, and this PR does not widen it. A replaced logo, or a file left by a refused write, stays stored and is readable only by people who can read that clinic. Even Medplum's own delete would keep the bytes as history.
 - **Writes through the service identity.** Clinic administrators can only read their Organization, so `PUT /v1/organizations/:id/logo`, `DELETE /v1/organizations/:id/logo` and `PUT /v1/organizations/:id/profile` check the caller's clinic scope, then write as the management identity.
 - **No expiring links stored.** Reads return the logo as a signed link that expires. `organizationForWrite` puts back the plain `Binary/<id>` at all five places the API writes an Organization.
+
 
 <!-- engineering-memory:change-description:end -->
