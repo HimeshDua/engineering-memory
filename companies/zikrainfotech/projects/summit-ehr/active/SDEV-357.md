@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-357-agent-chat-qa",
   "claimId": "5dedfa5d-5b1b-4d2e-bfad-4f1de055f778",
   "startedAt": "2026-10-07T16:12:12.1624108+05:00",
-  "updatedAt": "2026-10-07T18:26:12.2393531+05:00",
+  "updatedAt": "2026-10-07T18:29:45.7110145+05:00",
   "completedAt": null,
   "fixCount": 4,
   "relatedTaskIds": [],
@@ -89,6 +89,7 @@ Aegra closes an idle thread event stream after 30 s (session.py _IDLE_GRACE_SECO
 - 2026-10-07T18:10:46.7983778+05:00 — Deleted local branch fix/sdev-357-agent-stop and its worktree (never pushed; commit 11c12282d already on PR #250 as d53d68bde).
 - 2026-10-07T18:21:34.6190695+05:00 — dev merged into fix branch locally (a2cfbf45a, not pushed). UI polish committed 7c1cad77b on ui/sdev-357-ai-chat-polish; 300 chat tests, ui-policy, lint:css, tsc, biome clean; awaiting user browser review; not pushed.
 - 2026-10-07T18:26:12.2393531+05:00 — UI branch: landing/new-thread skeletons (82889ef73) and smoother streaming with word reveal, 1px block-in, real shimmer utility, fading caret (a55e167b7); 309 chat tests, ui-policy, lint:css, tsc, biome clean; not pushed.
+- 2026-10-07T18:29:45.7110145+05:00 — Agent prompt fix on separate branch fix/sdev-357-agent-patient-prompt (worktree .worktrees/sdev-357-agent-prompt, commit 5b0b8fd9d): no invented patient fields, confirm before patient_add, success only from tool results, plain-action todos closed before turn ends; harness 71 tests pass, ruff clean; not pushed.,UI branch: todo drawer fits its list, solid, no blur (5cbd5703c).
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
