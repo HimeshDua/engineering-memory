@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-poc/.worktrees/sdev-368-frisco-feedback-2",
   "claimId": "c1dc132f-2d53-45e5-8a57-e485f20932a5",
   "startedAt": "2026-10-07T17:07:26.3448368+05:00",
-  "updatedAt": "2026-10-07T17:19:36.4776001+05:00",
+  "updatedAt": "2026-10-07T17:34:48.7063270+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -40,6 +40,7 @@ Not established yet.
 ## Decisions
 <!-- engineering-memory:decisions:start -->
 - Scope: items 1,2,3,4,5,8,9,10; user excluded 6 (emergency contact), 7 (records release), 11 (Stedi search).,Existing orgs get new default forms via the admin Update button (new canonical fields trigger it); no migration.,SSN stored on patient record, gated by patient.sensitive-identifiers.read, masked in chart, excluded from CSV export; not encrypted (no precedent).,Language priority order (English, Spanish, Chinese, Tagalog, Vietnamese) applies to patient-facing pickers only; staff translation menus stay alphabetical.,Implementation split across three parallel agents by file ownership: registration, consent layout, insurance processing.
+- Extract route maxDuration 120s confirmed by user (Vercel Pro); model work self-aborts at 110s; client timer 120s.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered

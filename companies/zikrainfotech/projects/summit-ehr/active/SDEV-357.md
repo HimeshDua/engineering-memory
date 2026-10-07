@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-357-agent-chat-qa",
   "claimId": "5dedfa5d-5b1b-4d2e-bfad-4f1de055f778",
   "startedAt": "2026-10-07T16:12:12.1624108+05:00",
-  "updatedAt": "2026-10-07T17:17:24.5333908+05:00",
+  "updatedAt": "2026-10-07T17:33:23.0582426+05:00",
   "completedAt": null,
-  "fixCount": 2,
+  "fixCount": 3,
   "relatedTaskIds": [],
   "overlapDecision": "QA bug hunt on the merged AI chat in dev; #82 is the kept umbrella review PR, other PRs are deps/tests/docs",
   "changeRequest": null
@@ -41,12 +41,14 @@ Aegra closes an idle thread event stream after 30 s (session.py _IDLE_GRACE_SECO
 <!-- engineering-memory:decisions:start -->
 - Fix idle-stream error in the client hook, not vendored Aegra: hide stream errors that arrive while no run and no history load is active; next submit clears the SDK error and reopens the stream.,Reconnect banner shows only while a run is active.
 - Stop fix keeps per-thread submission tokens in memory; never cancels runs without this tab's token, so a colleague's run on a shared thread stays safe.,Reload support (sessionStorage token) deferred: it needs auth-provider sign-out cleanup changes.
+- User asked for all fixes on one branch: fix/sdev-357-agent-chat-qa; Stop commit cherry-picked from fix/sdev-357-agent-stop (that branch kept, not deleted).
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
 1. Idle chat no longer shows Reconnecting every 30 s or Answer interrupted after ~4 min (use-aegra-chat.ts).
 2. Stop cancels the first run of a new chat and a run revisited after a thread switch (use-agent-stop.ts, branch fix/sdev-357-agent-stop).
+3. Gateway passes upstream 401 on thread lookup as 401; 403 stays 404 (proxy.ts loadOwnedThread).,Double-send guard, Give up leaves unreadable link, per-thread stop pending, retry rejoins via controller.hydrate on connection errors, maxReconnectAttempts 10, rail drops deleted threads, New chat pushes history, background run banner with 5 s status poll.,Stop after reload: submission token in sessionStorage, cleared at sign-out and clinic switch (clearAegraThreadKeys).
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -67,6 +69,7 @@ Aegra closes an idle thread event stream after 30 s (session.py _IDLE_GRACE_SECO
 - 2026-10-07T16:20:31.8674613+05:00 — Bug hunt done (read-only): idle-stream error confirmed in code; also found stop not cancelling on new or rejoined threads, double-Enter double thread, Give up no-op on unavailable link, retry re-asks answered question, stale thread list, gateway 401 to 404, minor history and banner bugs.,Handoff: report given to user; no code changed; awaiting choice of fixes.
 - 2026-10-07T17:06:47.6316279+05:00 — Idle-stream fix committed b2c91e1e5 on fix/sdev-357-agent-chat-qa; not pushed; browser check on staging still owed.
 - 2026-10-07T17:17:24.5333908+05:00 — Stop fix committed on fix/sdev-357-agent-stop (worktree .worktrees/sdev-357-agent-stop); not pushed; browser check owed.
+- 2026-10-07T17:33:23.0582426+05:00 — All 11 QA bugs committed on fix/sdev-357-agent-chat-qa (5 commits); three-agent review running; not pushed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
