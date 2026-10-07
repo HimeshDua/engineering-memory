@@ -4,10 +4,10 @@
 
 ## SDEV-361: Org Icon Change
 
-- Status: In Progress
+- Status: Change Open
 - Related tasks: None
 - Branch: `feat/sdev-361-org-logo`
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-361-org-logo`
-- Change request: Not opened
-- Fixes recorded: 2
-- Updated: 2026-10-07T14:39:27.3878195+05:00
+- Change request: github #248 (open): https://github.com/Summit-EHR/summit-ehr/pull/248
+- Fixes recorded: 3
+- Updated: 2026-10-07T15:31:34.6837191+05:00
