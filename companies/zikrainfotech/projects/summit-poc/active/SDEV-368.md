@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/summit-poc/.worktrees/sdev-368-frisco-feedback-2",
   "claimId": "c1dc132f-2d53-45e5-8a57-e485f20932a5",
   "startedAt": "2026-10-07T17:07:26.3448368+05:00",
-  "updatedAt": "2026-10-07T17:26:37Z",
+  "updatedAt": "2026-10-07T17:47:02Z",
   "completedAt": null,
-  "fixCount": 5,
+  "fixCount": 6,
   "relatedTaskIds": [],
   "overlapDecision": "Second Frisco feedback round (11 registration, consent, mobile, insurance fixes). Prior consent PRs 91-93 merged; PR 90 is a superseded umbrella; PR 99 covers eligibility settings, not payer search.",
   "changeRequest": {
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feature/sdev-368-frisco-feedback-2",
     "title": "[SDEV-368] Feedback Given by Frisco 2",
-    "updatedAt": "2026-10-07T17:26:37Z",
+    "updatedAt": "2026-10-07T17:47:02Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -63,6 +63,7 @@ Not established yet.
 3. Item 6 committed 229b3a20: emergency contact cannot be the patient (name-only match), no self prefill, completion guard, relationship dropdown, staff dialog check.,Item 7 committed db45609b: consent-roi rewritten as Medical records release with required recipient name/phone/fax/address, signature and date; added to PCP new-patient packet; consent editor preserves seed text/phone questions. Seeded consents only exist where DEV_SEED_ENABLED (ZQA-008), so production clinics need their own template.,Item 11 committed bee46d2b: payer search re-ranked by insurer + state using Stedi operatingStates with name fallback; grouped results with state badges; patient state passed in intake and staff screens.
 4. Release recipient fields validated (094426ef): shared rules on screen and server for name, 10-digit NANP phone and fax via the app PhoneInput (digits only), street address, city, state dropdown, ZIP, with max lengths; errors show on blur.
 5. Release form UX (a5561b35): consent text answers are single-line inputs; recipient fields in a boxed 6-column grid; ZIP autofills city and state via the existing useZipCityState lookup; ZIP ordered before city and state.
+6. Self-review 2 (0442b0f0): ZIP autofill only after the patient changes the ZIP (saved ZIP on load never overwrites a corrected city or voids a signed page); ZIP+4 looked up by first five digits; server format check skips questions hidden by visibleWhen.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
