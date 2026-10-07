@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-372-clinic-permission",
   "claimId": "28fb200e-6a00-4eb4-9361-496b9bcbe0f2",
   "startedAt": "2026-10-07T22:42:54.5418784+05:00",
-  "updatedAt": "2026-10-07T17:45:30Z",
+  "updatedAt": "2026-10-07T22:46:37.0176805+05:00",
   "completedAt": null,
   "fixCount": 1,
   "relatedTaskIds": [],
@@ -40,12 +40,12 @@ Not recorded yet.
 
 ## Problem
 <!-- engineering-memory:problem:start -->
-Not recorded yet.
+Platform admin acting in an unassigned clinic got 403 from /v1/organizations/* (Clinic settings page failed to load).
 <!-- engineering-memory:problem:end -->
 
 ## Root cause
 <!-- engineering-memory:root-cause:start -->
-Not established yet.
+/v1/organizations/* was not registered with validateManagementClinic, so the generic validateActingClinic refused any clinic outside allowedClinics.
 <!-- engineering-memory:root-cause:end -->
 
 ## Decisions
