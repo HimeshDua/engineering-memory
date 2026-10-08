@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-357-agent-chat-qa",
   "claimId": "5dedfa5d-5b1b-4d2e-bfad-4f1de055f778",
   "startedAt": "2026-10-07T16:12:12.1624108+05:00",
-  "updatedAt": "2026-10-08T10:44:16Z",
+  "updatedAt": "2026-10-08T15:57:05.1691580+05:00",
   "completedAt": null,
   "fixCount": 4,
   "relatedTaskIds": [],
@@ -100,6 +100,7 @@ Aegra closes an idle thread event stream after 30 s (session.py _IDLE_GRACE_SECO
 - 2026-10-07T21:57:15.4627502+05:00 — Staging agent is openai.gpt-oss-120b (agent-services.ts); its tool-call preambles leaked as answer text. UI folds text that arrives with a tool call into collapsed reasoning (fc67c4184, #251); prompt tells it to write nothing before/between tool calls (e10bc7782, #252). Registered-patient box links the chart (91e6d0d34). Thread switching verified loading correctly; empty threads are stopped/failed runs. GitHub push returning 500 at 16:56Z; retrying.
 - 2026-10-07T22:05:23.5334313+05:00 — No-answer line added (889220dea, #251). 'Answer missing until I sent ?' traced: a second view of a running conversation doesn't rejoin live on local next-dev builds, including plain dev code; production build on app.staging rejoins live. Not a regression; no change. GitHub 500s cleared; all three branches pushed.
 - 2026-10-08T15:45:54.2289413+05:00 — PR #250 review (abdullahz360) resolved in a8d892708: retry re-reads only when a run was created, idle verdict inherited only by connection errors, Stop reads membership from config.configurable with context fallback, @internal hydrate note, staging auth treats OSError/HTTPException as unavailable; replied on all 5 threads, PR body corrected. Merged into ui branch locally (791a47393), #251 push pending user OK.
+- 2026-10-08T15:57:05.1691580+05:00 — Handed off for lead review: PR #250 against dev (head a8d892708), PR #251 stacked on #250 (head 791a47393), PR #252 against dev (head e10bc7782); CI green (check, validate) and merging cleanly on all three. Merge #250 then #251 (regular merge, no squash); #252 independent. Prompt behaviour (#252) still to verify on staging after deploy. Status stays change_open until the PRs merge.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

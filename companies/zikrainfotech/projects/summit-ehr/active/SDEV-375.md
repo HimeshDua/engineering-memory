@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-375-toast-feedback",
   "claimId": "7f992c61-a649-4c72-a5b1-6fc2787efd7e",
   "startedAt": "2026-10-08T14:20:33.0120609+05:00",
-  "updatedAt": "2026-10-08T10:45:50Z",
+  "updatedAt": "2026-10-08T10:51:02Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/sdev-375-toast-feedback",
     "title": "feat(web): report action results with toasts instead of banners",
-    "updatedAt": "2026-10-08T10:45:50Z",
+    "updatedAt": "2026-10-08T10:51:02Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -80,6 +80,15 @@ No fixes recorded yet.
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
+My wording: Replaced Toaster with Banner on places where it make sense. 
+I intentionality didn't removed banner on the inline errors of fields/form-edits - so that user easily recognize where the error is.
+
+
+https://www.loom.com/share/39b36ee2ad454ec0935fbeec46e4d8d3
+
+
+Claude's Wording:
+
 ## Blueprint milestone
 
 SDEV-375: use toasts instead of banners for action results.
