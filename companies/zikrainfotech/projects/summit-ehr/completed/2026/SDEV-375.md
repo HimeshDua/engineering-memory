@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-375",
   "title": "Use Toast instead of Banners",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "feat/sdev-375-toast-feedback",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-375-toast-feedback",
   "claimId": "7f992c61-a649-4c72-a5b1-6fc2787efd7e",
   "startedAt": "2026-10-08T14:20:33.0120609+05:00",
-  "updatedAt": "2026-10-08T10:51:02Z",
-  "completedAt": null,
+  "updatedAt": "2026-10-08T11:01:59Z",
+  "completedAt": "2026-10-08T11:01:59Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Open PRs 250 (ai-chat QA) and 182 (python deps) do not touch action-feedback banners",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "257",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/257",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "feat/sdev-375-toast-feedback",
     "title": "feat(web): report action results with toasts instead of banners",
-    "updatedAt": "2026-10-08T10:51:02Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-10-08T11:02:01Z",
+    "mergedAt": "2026-10-08T11:01:59Z",
+    "closedAt": "2026-10-08T11:01:59Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -76,6 +76,7 @@ No fixes recorded yet.
 - 2026-10-08T14:31:26.8068604+05:00 — Committed d8de4e1ad on feat/sdev-375-toast-feedback; not pushed, no PR. Follow-ups: template library action errors; calendar done toast says Appointment saved after cancel.
 - 2026-10-08T14:40:01.6964063+05:00 — Amended to 2a99936ff with template library and calendar title follow-ups; local dev fast-forwarded to origin/dev. Not pushed, no PR.
 - 2026-10-08T14:53:22.7679051+05:00 — Toast layer raised to z-60 above dialogs; commit 9 pushed and PR 257 opened against dev. Browser check of z-60 still owed.
+- 2026-10-08T11:01:59Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

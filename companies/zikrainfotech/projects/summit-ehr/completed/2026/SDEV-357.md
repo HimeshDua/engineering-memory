@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-357",
   "title": "Q/A Agent Chat",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "fix/sdev-357-agent-chat-qa",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-357-agent-chat-qa",
   "claimId": "5dedfa5d-5b1b-4d2e-bfad-4f1de055f778",
   "startedAt": "2026-10-07T16:12:12.1624108+05:00",
-  "updatedAt": "2026-10-08T15:57:05.1691580+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-10-08T11:12:21Z",
+  "completedAt": "2026-10-08T11:12:21Z",
   "fixCount": 4,
   "relatedTaskIds": [],
   "overlapDecision": "QA bug hunt on the merged AI chat in dev; #82 is the kept umbrella review PR, other PRs are deps/tests/docs",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "250",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/250",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "fix/sdev-357-agent-chat-qa",
     "title": "fix(ai-chat): SDEV-357 QA fixes for idle errors, Stop and recovery",
-    "updatedAt": "2026-10-08T10:44:16Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-10-08T11:12:25Z",
+    "mergedAt": "2026-10-08T11:12:21Z",
+    "closedAt": "2026-10-08T11:12:21Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -101,6 +101,8 @@ Aegra closes an idle thread event stream after 30 s (session.py _IDLE_GRACE_SECO
 - 2026-10-07T22:05:23.5334313+05:00 — No-answer line added (889220dea, #251). 'Answer missing until I sent ?' traced: a second view of a running conversation doesn't rejoin live on local next-dev builds, including plain dev code; production build on app.staging rejoins live. Not a regression; no change. GitHub 500s cleared; all three branches pushed.
 - 2026-10-08T15:45:54.2289413+05:00 — PR #250 review (abdullahz360) resolved in a8d892708: retry re-reads only when a run was created, idle verdict inherited only by connection errors, Stop reads membership from config.configurable with context fallback, @internal hydrate note, staging auth treats OSError/HTTPException as unavailable; replied on all 5 threads, PR body corrected. Merged into ui branch locally (791a47393), #251 push pending user OK.
 - 2026-10-08T15:57:05.1691580+05:00 — Handed off for lead review: PR #250 against dev (head a8d892708), PR #251 stacked on #250 (head 791a47393), PR #252 against dev (head e10bc7782); CI green (check, validate) and merging cleanly on all three. Merge #250 then #251 (regular merge, no squash); #252 independent. Prompt behaviour (#252) still to verify on staging after deploy. Status stays change_open until the PRs merge.
+- 2026-10-08T16:12:29.9038130+05:00 — PR #251 review (abdullahz360) resolved: 401 offers Sign in again, no-answer line hidden while thread busy, one patientIdFromRef, memo(ThreadList) with stable handlers (0e26ac1e1); useStreamReveal moved to _hooks (85fa81eae); replied on all 5 threads, PR body updated. Browser perf recheck not run: local stack now serves sdev-375-toast-feedback.
+- 2026-10-08T11:12:21Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
