@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-369-sidebar-colors",
   "claimId": "4492cfe9-97a3-4707-870d-57c2bbdb0cdf",
   "startedAt": "2026-10-08T16:44:29.3674139+05:00",
-  "updatedAt": "2026-10-08T20:31:08.3184668+05:00",
+  "updatedAt": "2026-10-08T20:41:16.5293475+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -76,6 +76,7 @@ No fixes recorded yet.
 - 2026-10-08T20:01:47.3266224+05:00 — Manual-effort cuts: provider custom hours start from clinic hours; kiosk idle presets; notifications per-section all on/off; pushed 141e5c6cb
 - 2026-10-08T20:18:03.3903055+05:00 — Notifications all on/off control moved under each section heading as a text action; pushed 5f2d72801
 - 2026-10-08T20:31:08.3184668+05:00 — Public links: Copy both links action and kiosk QR popover with PNG download; QrImage lifted to components/universal/data/qr-image.tsx (packet card reuses it); pushed 5f32f1631
+- 2026-10-08T20:41:16.5293475+05:00 — Merged origin/dev (8 template commits) as 37fbf0953; one conflict in template-library.tsx resolved by dropping now-unused HEADING and KIND_ICONS; pushed and rebuilt web
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
