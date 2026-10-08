@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-369-sidebar-colors",
   "claimId": "4492cfe9-97a3-4707-870d-57c2bbdb0cdf",
   "startedAt": "2026-10-08T16:44:29.3674139+05:00",
-  "updatedAt": "2026-10-08T20:18:03.3903055+05:00",
+  "updatedAt": "2026-10-08T20:31:08.3184668+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -75,6 +75,7 @@ No fixes recorded yet.
 - 2026-10-08T19:53:55.2166274+05:00 — Settings frame centred (bar, menu, page share one max-w-6xl container; bar reads Summit / Settings with an outlined Back link); kiosk packets chosen via a chips combobox with auto-pick of a lone packet; pushed 786aebac2
 - 2026-10-08T20:01:47.3266224+05:00 — Manual-effort cuts: provider custom hours start from clinic hours; kiosk idle presets; notifications per-section all on/off; pushed 141e5c6cb
 - 2026-10-08T20:18:03.3903055+05:00 — Notifications all on/off control moved under each section heading as a text action; pushed 5f2d72801
+- 2026-10-08T20:31:08.3184668+05:00 — Public links: Copy both links action and kiosk QR popover with PNG download; QrImage lifted to components/universal/data/qr-image.tsx (packet card reuses it); pushed 5f32f1631
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
