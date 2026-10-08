@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-369-sidebar-colors",
   "claimId": "4492cfe9-97a3-4707-870d-57c2bbdb0cdf",
   "startedAt": "2026-10-08T16:44:29.3674139+05:00",
-  "updatedAt": "2026-10-08T21:12:28.1970084+05:00",
+  "updatedAt": "2026-10-08T21:28:19.3276043+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -80,6 +80,7 @@ No fixes recorded yet.
 - 2026-10-08T20:45:25.0188700+05:00 — Public links: status as a coloured sentence instead of a badge, raw URLs hidden (shown only when copy fails), Copy both links removed
 - 2026-10-08T20:59:56.9770728+05:00 — Settings sections now hold rows in one card each (7fd8e6d77); page title and description moved into the top bar (Settings / Page + description), body starts at the first section; pushed
 - 2026-10-08T21:12:28.1970084+05:00 — Settings back inside the app shell (header + sidebar); app header shows the settings page h1 and its description; settings bar removed; pushed
+- 2026-10-08T21:28:19.3276043+05:00 — Settings menu beside app sidebar, page max-w-6xl, General group label, header title only; Scheduling: merged hour runs, exception-only badges, section notes; pushed
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
