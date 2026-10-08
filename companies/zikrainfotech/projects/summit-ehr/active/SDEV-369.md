@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-369-sidebar-colors",
   "claimId": "4492cfe9-97a3-4707-870d-57c2bbdb0cdf",
   "startedAt": "2026-10-08T16:44:29.3674139+05:00",
-  "updatedAt": "2026-10-08T22:18:38.9801778+05:00",
+  "updatedAt": "2026-10-08T22:41:07.5356685+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -84,6 +84,7 @@ No fixes recorded yet.
 - 2026-10-08T21:42:35.8286359+05:00 — Scheduling rebuilt as trays (new SettingsSection variant=tray): types, hours (clinic hours + holidays), locations, providers; compact Edit buttons; booking rules skipped (no backend settings); pushed
 - 2026-10-08T22:06:07.6091892+05:00 — Every settings page now uses the scheduling tray sections; SettingsSection is tray-only (variant prop removed), skeletons match, section stacks gap-5
 - 2026-10-08T22:18:38.9801778+05:00 — Team table: initials avatar with name and email in one cell, Inactive chip, no dot on Invite pending, hidden Actions header, member count in description; DataTable gains hideHeader and showCount, muted headers,Kiosk: Copy link removed (Public links keeps it), Open kiosk moved to the Access tray header; idle timeout is one Base UI Autocomplete field (type a number or pick 2/5/10/15),Fixed stale ui-foundation assertion for sidebarNavigation(context, pathname)
+- 2026-10-08T22:41:07.5356685+05:00 — Idle timeout field narrowed to w-20 with the min unit outside it; its list sizes to its labels; merged origin/dev (harness prompt, platform-admin paperwork) with no conflicts; pushed at 4c34090fe
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
