@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/summit-poc/.worktrees/sdev-368-frisco-feedback-2",
   "claimId": "c1dc132f-2d53-45e5-8a57-e485f20932a5",
   "startedAt": "2026-10-07T17:07:26.3448368+05:00",
-  "updatedAt": "2026-10-08T19:33:37.9686875+05:00",
+  "updatedAt": "2026-10-08T19:52:03.2267615+05:00",
   "completedAt": null,
-  "fixCount": 9,
+  "fixCount": 10,
   "relatedTaskIds": [],
   "overlapDecision": "Second Frisco feedback round (11 registration, consent, mobile, insurance fixes). Prior consent PRs 91-93 merged; PR 90 is a superseded umbrella; PR 99 covers eligibility settings, not payer search.",
   "changeRequest": {
@@ -71,6 +71,7 @@ Not established yet.
 7. Item 8 gap closed (5796cbcf): no patient/clinic signature footer on registration, ID, insurance and other non-consent packet pages; packet producer v17.,Address line 2 in staff Add patient dialog (9a490593).,Consents (2c814a9b): editor answer boxes with formats and Add recipient fields; default consents seed as drafts in production (no DEV_SEED_ENABLED dependency), updates land as drafts, edited drafts need explicit replace confirm, names unchanged until publish.
 8. PR 122 e59c4ffa (mirrored in umbrella 011fbea9): ConsentWording memoized to stop per-keystroke markdown re-parsing; default consent Update now offered when a seed question kept its id but has older settings (clinics on the first release version get zip/city/state formats).
 9. PR 121 review feedback fixed (38ca541b, mirrored to umbrella be3d0baa): staff PDF grant masks SSN; emergency contact rule enforced in submit and patients.update; isSameAsPatient matches middle initial, reversed order and preferred name (not bare first initial); patient-list Edit saves address; First|Middle|Last in Edit dialog; SSN normalize-or-drop on save; no SSN answer without sensitive capability; dropdown re-pick rule limited to default fields. Pronouns kept in staff chart; Arabic stays outside top-5 languages.
+10. PR 123 review feedback fixed (ba71a75e, mirrored to umbrella a21e3972): trailing 2-letter state code counts as the state; UnitedHealthcare/UHC and BlueCrossBlueShield aliases; separate group for insurer plans with no known state; clearer waiting copy. maxDuration kept (Vercel Pro); extract rate limiting left for a separate ticket.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
