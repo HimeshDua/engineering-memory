@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-poc/.worktrees/sdev-368-frisco-feedback-2",
   "claimId": "c1dc132f-2d53-45e5-8a57-e485f20932a5",
   "startedAt": "2026-10-07T17:07:26.3448368+05:00",
-  "updatedAt": "2026-10-08T10:59:53Z",
+  "updatedAt": "2026-10-08T16:35:13.3194284+05:00",
   "completedAt": null,
   "fixCount": 7,
   "relatedTaskIds": [],
@@ -57,6 +57,7 @@ Not established yet.
 - Item 7 for production: user chose consent editor support so staff can add answer-box questions (text with name/phone/address/city/state/zip formats) and an Add recipient fields action; ships in the umbrella and the consents split PR.,Gap found: item 8 generic patient/clinic signature footer still drawn on registration/insurance/ID pages in dev (merge.ts addPage(false, packetSigners)); fix exists on local backup/sdev-368-wip-before-item8-removal. Awaiting user decision.
 - Default consent templates no longer depend on DEV_SEED_ENABLED (user chose Option A): in production they seed as drafts an admin reviews and publishes; the Update option works in production without changing what patients see until publish. Keeps ZQA-008 safety.
 - Middle name standard everywhere (lookups, displays, integrations) agreed as a separate follow-up PR, not PR 118: one shared name formatter (full / initial / short), legal and clinical surfaces show First Middle Last, search matches middle name with a one-time backfill, busy screens keep First Last or First M. Last, duplicate matching stays on first+last+DOB with middle name only as a tie-breaker.
+- Middle name everywhere follow-up dropped by user: PRs 121-123 already meet feedback item 4; revisit only on a concrete need such as Stedi eligibility.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
