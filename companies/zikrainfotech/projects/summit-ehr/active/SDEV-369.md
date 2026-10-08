@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-369-sidebar-colors",
   "claimId": "4492cfe9-97a3-4707-870d-57c2bbdb0cdf",
   "startedAt": "2026-10-08T16:44:29.3674139+05:00",
-  "updatedAt": "2026-10-08T19:07:15.0510112+05:00",
+  "updatedAt": "2026-10-08T19:31:22.5286725+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -42,6 +42,7 @@ Not established yet.
 - Sidebar oklch(0.98 0.003 242.926): closest to ChatGPT #f7f7f7 while primary links keep 4.5:1 (0.975 fails at 4.46); Summit's faint blue tint kept,Sidebar-accent oklch(0.945 0.008 242.926), matching ChatGPT's #ededed selected row,Dark mode and Mira item sizes left unchanged; reference shows light mode only,Current item = deepest matching sidebar href; a closed section holding it starts open
 - New sidebar-nested token for second-level sidebars (settings nav, AI inbox and conversation list, chart rail): light 0.99/0.002, dark 0.183/0.013, halfway between app sidebar and page like Codex's #f7f7f7/#fcfcfc/#fff
 - Scope grew (user, 2026-10-08): whole settings area rebuilt after the ChatGPT desktop app settings, kept on SDEV-369 for now; title to be renamed later,Settings: app sidebar collapses to its rail inside /settings and restores on exit; a Settings panel with search; /settings redirects to the first permitted page (no overview cards); shell owns one visible h1 per page,Rows sit in one rounded bordered group per section (user chose this over the older flat-rows preference); shared SettingsSection/SettingsRow in components/settings/settings-section.tsx
+- User rejected the ChatGPT-style outlined groups (too boxy, too empty) and chose a flat Linear-like page: section heading + one-line note over a hairline, flat rows, page description from nav.ts, and an "On this page" column (settings-outline.tsx) that lists sections registered while they have a size; the settings panel stays as committed
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -68,6 +69,8 @@ No fixes recorded yet.
 - 2026-10-08T17:02:33.9070009+05:00 — Committed 2a6e0858d (nested sidebar tone); compose watch synced it into the running stack
 - 2026-10-08T18:40:20.4864376+05:00 — Frame committed (3db6c207f, 1d9d8df16); page migrations running in four parallel groups
 - 2026-10-08T19:07:15.0510112+05:00 — All eight settings pages moved onto shared SettingsSection/SettingsRow; consistency pass added SettingsActionBar (sticky save bar), SettingsRowIcon, a row status slot and shared Notice; clinic fields became a stacked FormField grid,Pushed branch ui/sdev-369-sidebar-colors (12 commits, head 97b82002c) at the user request; no PR yet
+- 2026-10-08T19:28:39.7369232+05:00 — Flat layout committed b3983cd56 (not pushed); every settings test file passes alone, web tsc clean
+- 2026-10-08T19:31:22.5286725+05:00 — Pushed b3983cd56 (flat settings pages) to origin at the user request; still no PR
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
