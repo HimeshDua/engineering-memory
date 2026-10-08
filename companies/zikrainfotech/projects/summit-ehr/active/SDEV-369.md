@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-369-sidebar-colors",
   "claimId": "4492cfe9-97a3-4707-870d-57c2bbdb0cdf",
   "startedAt": "2026-10-08T16:44:29.3674139+05:00",
-  "updatedAt": "2026-10-08T21:42:35.8286359+05:00",
+  "updatedAt": "2026-10-08T22:06:07.6091892+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -82,6 +82,7 @@ No fixes recorded yet.
 - 2026-10-08T21:12:28.1970084+05:00 — Settings back inside the app shell (header + sidebar); app header shows the settings page h1 and its description; settings bar removed; pushed
 - 2026-10-08T21:28:19.3276043+05:00 — Settings menu beside app sidebar, page max-w-6xl, General group label, header title only; Scheduling: merged hour runs, exception-only badges, section notes; pushed
 - 2026-10-08T21:42:35.8286359+05:00 — Scheduling rebuilt as trays (new SettingsSection variant=tray): types, hours (clinic hours + holidays), locations, providers; compact Edit buttons; booking rules skipped (no backend settings); pushed
+- 2026-10-08T22:06:07.6091892+05:00 — Every settings page now uses the scheduling tray sections; SettingsSection is tray-only (variant prop removed), skeletons match, section stacks gap-5
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
