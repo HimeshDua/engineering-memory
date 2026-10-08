@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-poc/.worktrees/sdev-368-frisco-feedback-2",
   "claimId": "c1dc132f-2d53-45e5-8a57-e485f20932a5",
   "startedAt": "2026-10-07T17:07:26.3448368+05:00",
-  "updatedAt": "2026-10-08T09:58:39Z",
+  "updatedAt": "2026-10-08T10:26:57Z",
   "completedAt": null,
   "fixCount": 7,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feature/sdev-368-frisco-feedback-2",
     "title": "[SDEV-368] Feedback Given by Frisco 2",
-    "updatedAt": "2026-10-08T09:58:39Z",
+    "updatedAt": "2026-10-08T10:26:57Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -56,6 +56,7 @@ Not established yet.
 - Items 6, 7 and 11 added to scope on 2026-10-07 at user request.,Item 6 emergency contact: self-check blocks on name only (families share phones), Unicode-aware names, applied by field name so un-updated clinic forms are covered; completion guard never saves patient as own contact.
 - Item 7 for production: user chose consent editor support so staff can add answer-box questions (text with name/phone/address/city/state/zip formats) and an Add recipient fields action; ships in the umbrella and the consents split PR.,Gap found: item 8 generic patient/clinic signature footer still drawn on registration/insurance/ID pages in dev (merge.ts addPage(false, packetSigners)); fix exists on local backup/sdev-368-wip-before-item8-removal. Awaiting user decision.
 - Default consent templates no longer depend on DEV_SEED_ENABLED (user chose Option A): in production they seed as drafts an admin reviews and publishes; the Update option works in production without changing what patients see until publish. Keeps ZQA-008 safety.
+- Middle name standard everywhere (lookups, displays, integrations) agreed as a separate follow-up PR, not PR 118: one shared name formatter (full / initial / short), legal and clinical surfaces show First Middle Last, search matches middle name with a one-time backfill, busy screens keep First Last or First M. Last, duplicate matching stays on first+last+DOB with middle name only as a tie-breaker.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -84,6 +85,7 @@ Not established yet.
 - 2026-10-07T17:07:26.3448368+05:00 — Task claimed.
 - 2026-10-07T18:06:34.9548943+05:00 — Committed on feature/sdev-368-frisco-feedback-2: 3a3cc0fc insurance processing, fe5b8f4b mobile consents, 70628d76 registration fields; three changesets. Not pushed.
 - 2026-10-07T18:28:08.7831077+05:00 — Fixed CI (portal source-text test followed shared GENDER_OPTIONS); trimmed added tests 1004 to 523 lines and comments 213 to 62. Full suite 7949 pass 0 fail locally; PR 118 Checks green.
+- 2026-10-08T15:33:12.8961504+05:00 — Split umbrella PR 118 into three independent PRs to dev: 121 registration (items 1-6, ~2.25k lines), 122 consents and packet (items 7-9 + editor + draft defaults + item 8 footer, ~2.8k), 123 insurance (items 10-11, ~1.6k). All 6 merge orders clean; union identical to umbrella 6bc9d052. Umbrella 118 stays open.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
