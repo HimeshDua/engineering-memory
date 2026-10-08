@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-369-sidebar-colors",
   "claimId": "4492cfe9-97a3-4707-870d-57c2bbdb0cdf",
   "startedAt": "2026-10-08T16:44:29.3674139+05:00",
-  "updatedAt": "2026-10-09T00:12:09.8572435+05:00",
+  "updatedAt": "2026-10-09T01:17:07.4748665+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "ui/sdev-369-sidebar-colors",
     "title": "Settings redesign: tray sections, clearer tables, kiosk and scheduling polish (SDEV-369)",
-    "updatedAt": "2026-10-08T19:09:17Z",
+    "updatedAt": "2026-10-08T20:14:34Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -98,6 +98,7 @@ No fixes recorded yet.
 - 2026-10-08T22:41:07.5356685+05:00 — Idle timeout field narrowed to w-20 with the min unit outside it; its list sizes to its labels; merged origin/dev (harness prompt, platform-admin paperwork) with no conflicts; pushed at 4c34090fe
 - 2026-10-09T00:02:36.6032161+05:00 — Handed off for lead review: PR #277 against dev (head 1c7440766), CI green (check, validate), merges cleanly. Status stays change_open until the PR merges.
 - 2026-10-09T00:12:09.8572435+05:00 — Fixed the deferred items on PR #277: phone settings menu as a sideways row, h1 on template loading/error states, DOM test for the paperwork toggle; still with lead for review
+- 2026-10-09T01:17:07.4748665+05:00 — Pushed to PR #277 at 02fdb0a45: intake toolbar (status menu, no type filter), 12 audit events per page, direct Settings links, one skeleton style for every settings page, public links spacing/QR, team Name column, packets preloaded in the type dialog; make check green on 8ad970de6
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
