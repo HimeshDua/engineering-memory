@@ -4,13 +4,13 @@
 
 ## SDEV-375: Use Toast instead of Banners
 
-- Status: In Progress
+- Status: Change Open
 - Related tasks: None
 - Branch: `feat/sdev-375-toast-feedback`
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-375-toast-feedback`
-- Change request: Not opened
+- Change request: github #257 (open): https://github.com/Summit-EHR/summit-ehr/pull/257
 - Fixes recorded: 0
-- Updated: 2026-10-08T14:40:01.6964063+05:00
+- Updated: 2026-10-08T14:53:22.7679051+05:00
 
 ## SDEV-357: Q/A Agent Chat
 
@@ -20,4 +20,4 @@
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-357-agent-chat-qa`
 - Change request: github #250 (open): https://github.com/Summit-EHR/summit-ehr/pull/250
 - Fixes recorded: 4
-- Updated: 2026-10-07T22:05:23.5334313+05:00
+- Updated: 2026-10-08T09:43:25Z

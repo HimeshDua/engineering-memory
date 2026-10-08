@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-357-agent-chat-qa",
   "claimId": "5dedfa5d-5b1b-4d2e-bfad-4f1de055f778",
   "startedAt": "2026-10-07T16:12:12.1624108+05:00",
-  "updatedAt": "2026-10-07T22:05:23.5334313+05:00",
+  "updatedAt": "2026-10-08T09:43:25Z",
   "completedAt": null,
   "fixCount": 4,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "fix/sdev-357-agent-chat-qa",
     "title": "fix(ai-chat): SDEV-357 QA fixes for idle errors, Stop and recovery",
-    "updatedAt": "2026-10-07T16:28:21Z",
+    "updatedAt": "2026-10-08T09:43:25Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -103,6 +103,9 @@ Aegra closes an idle thread event stream after 30 s (session.py _IDLE_GRACE_SECO
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
+https://www.loom.com/share/331d69d7fe8b40d4937449f4dab9d83c
+
+
 ## Blueprint milestone
 
 SDEV-357: Q/A of the staff AI chat. This PR fixes the reported bug, where an open chat showed an error after a few idle minutes. It also fixes ten more bugs found in the same QA pass.
@@ -128,42 +131,5 @@ SDEV-357: Q/A of the staff AI chat. This PR fixes the reported bug, where an ope
 - Stop's cancel (`POST …/runs/{id}/cancel?wait=1`) waits for the run to stop and could outlast Bun's ten-second idle timeout, which cut it off with no CORS headers. A browser check timed one failure at 9.3 s. The cancel route now shares the stream routes' timeout exemption.
 - The gateway passes an upstream 401 on a thread lookup through as 401, so the browser refreshes its token. Before, it returned 404 "Conversation unavailable". A 403 still reads as 404, so no thread outside the caller's scope is confirmed to exist.
 - Aegra's staging auth now answers 503, not 401, when Summit cannot verify a session (timeout, network error, 5xx, bad config). Without this, a short Summit outage would sign users out through the 401 above.
-
-## Verification
-
-- [x] Tests were added or updated first. Each new test was seen failing on the old code, except the reload-Stop and deleted-thread tests.
-- [x] Narrow test command and result are listed below
-- [ ] Fresh `make check` passes (not run locally; CI runs it)
-- [x] Review findings are resolved or explicitly deferred
-- [x] Documentation reflects command, configuration, or architecture changes (no doc change needed)
-- [x] No secrets, PHI, production identifiers, or unredacted logs are included
-- [x] Lifted code has provenance headers, an immutable source revision, a ledger row, and direct tests (`@changes` updated on the lifted hooks)
-
-- `bun test "apps/web/src/app/(staff)/ai/tests/"`: 297 pass, 0 fail
-- `bun test apps/api/tests/agent/proxy.test.ts apps/api/tests/agent/stream-timeout.test.ts`: 72 pass, 0 fail
-- `uv run --extra dev pytest tests/test_staging_auth.py` (agents/harness): 22 pass
-- `bunx tsc --noEmit -p .` in apps/web and apps/api: clean
-- `bunx biome check` on the changed TS files: clean. `ruff check` on the changed Python files: clean.
-- Manual: a local web container on this branch, pointed at the staging API and agent, signed in with a staging test account. The browser steps below have not all been run yet.
-
-Review: three review passes (React state and races, auth and security, SDK behaviour). Their findings are fixed in the last two commits. One is deferred because it was there before this PR: a late `onCreated` can attach a run id to the wrong thread, if you send in one thread, switch, and send in another before the first run id arrives.
-
-**To check in a browser:** stay idle 5 minutes on an answered chat. Press Stop right after starting a new chat, then send again. Leave a long answer running, switch threads, come back, and press Stop (and again after a reload). Click New chat, then press Back.
-
-## Architecture and security impact
-
-- Gateway (`proxy.ts` `loadOwnedThread`): only an upstream 401 passes through. Aegra's 401 depends only on the bearer token, the clinic header and `/v1/session`, never on the thread, so it reveals nothing about a thread.
-- Harness (`staging_auth.py`): 401 only when `/v1/session` itself returns 401 or 403. Every other failure is a 503, which the gateway maps to 502.
-- Stop's membership match is a courtesy, not an access control. Run listing and cancel still go through the gateway's thread scope check, and Aegra only lists runs for the caller's own identity.
-
-<!-- codesmith:footer -->
----
-<a href="https://app.blacksmith.sh/Summit-EHR/codesmith/summit-ehr/pr/250?autoLogin=true&ref=codesmith_pr_footer"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-dark-v2.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-light-v2.svg"><img alt="View with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-dark-v2.svg"></picture></a> <a href="https://backend.blacksmith.sh/track/enable-autofix?expires=1793970418&installation_model_id=432349&pr_number=250&ref=codesmith_pr_footer&repository=Summit-EHR%2Fsummit-ehr&return_to=https%3A%2F%2Fgithub.com%2FSummit-EHR%2Fsummit-ehr%2Fpull%2F250&signature=0d240ebccf1506ffed85163bf4d891171e9de3701b39b418cdd9763c7e245d57"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-light.svg"><img alt="Autofix with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark.svg"></picture></a>
-<sup>Need help on this PR? Tag <code>@codesmith</code> with what you need. Autofix is disabled.</sup>
-
-<!-- codesmith:autofix:disabled -->
-<!-- /codesmith:footer -->
-
-
 
 <!-- engineering-memory:change-description:end -->
