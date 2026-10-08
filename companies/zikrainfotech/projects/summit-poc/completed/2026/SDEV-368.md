@@ -5,14 +5,14 @@
   "projectId": "summit-poc",
   "taskId": "SDEV-368",
   "title": "Feedback Given by Frisco 2",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-poc",
   "branch": "feature/sdev-368-frisco-feedback-2",
   "worktree": "/home/hems/projects/summit-poc/.worktrees/sdev-368-frisco-feedback-2",
   "claimId": "c1dc132f-2d53-45e5-8a57-e485f20932a5",
   "startedAt": "2026-10-07T17:07:26.3448368+05:00",
-  "updatedAt": "2026-10-08T22:58:09.2515550+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-10-08T23:17:09.8566759+05:00",
+  "completedAt": "2026-10-08T23:17:09.8566759+05:00",
   "fixCount": 12,
   "relatedTaskIds": [],
   "overlapDecision": "Second Frisco feedback round (11 registration, consent, mobile, insurance fixes). Prior consent PRs 91-93 merged; PR 90 is a superseded umbrella; PR 99 covers eligibility settings, not payer search.",
@@ -94,6 +94,7 @@ Not established yet.
 - 2026-10-08T15:33:12.8961504+05:00 — Split umbrella PR 118 into three independent PRs to dev: 121 registration (items 1-6, ~2.25k lines), 122 consents and packet (items 7-9 + editor + draft defaults + item 8 footer, ~2.8k), 123 insurance (items 10-11, ~1.6k). All 6 merge orders clean; union identical to umbrella 6bc9d052. Umbrella 118 stays open.
 - 2026-10-08T16:00:11.3194563+05:00 — Split PRs trimmed: changesets removed from 121/122/123 and umbrella, tests reduced to key cases, duplication removed (121 c533c685, 122 c3a34757, 123 d415cbdc); umbrella 537eb6a1 equals their union; all six merge orders clean; each branch passes the full suite alone (7955, 7959, 7949).
 - 2026-10-08T22:58:09.2515550+05:00 — PR 125 merged into dev and stage on 2026-10-08; staging consent editor save fix shipped. Umbrella PR 118 stays open per process. Open decisions for the user: full SSN vs last 4 on the packet, SSN access for read_only, fax optional, rate limiting /api/ai/extract as a separate ticket.
+- 2026-10-08T23:17:09.8566759+05:00 — Task closed as completed: Split PRs 121, 122, 123 and fix PR 125 verified merged into dev on GitHub; umbrella PR 118 stays open per process.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
