@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-poc/.worktrees/sdev-368-frisco-feedback-2",
   "claimId": "c1dc132f-2d53-45e5-8a57-e485f20932a5",
   "startedAt": "2026-10-07T17:07:26.3448368+05:00",
-  "updatedAt": "2026-10-07T17:47:02Z",
+  "updatedAt": "2026-10-08T14:22:05.9099402+05:00",
   "completedAt": null,
   "fixCount": 6,
   "relatedTaskIds": [],
@@ -54,6 +54,8 @@ Not established yet.
 - Extract route maxDuration 120s confirmed by user (Vercel Pro); model work self-aborts at 110s; client timer 120s.
 - User dropped item 8 (consent signature placement): already covered by merged PR 113 (SDEV-366). Item 8 changes backed up on local branch backup/sdev-368-wip-before-item8-removal (8d20a500) and removed. Item 9 (mobile consent layout) kept.,SSN never returned raw to any client: patients.get returns server-computed ssnMasked; intake answers masked in get/list/getByToken/PDF-by-token; follow-up prefill strips it; resent masks restored server-side on save.
 - Items 6, 7 and 11 added to scope on 2026-10-07 at user request.,Item 6 emergency contact: self-check blocks on name only (families share phones), Unicode-aware names, applied by field name so un-updated clinic forms are covered; completion guard never saves patient as own contact.
+- Item 7 for production: user chose consent editor support so staff can add answer-box questions (text with name/phone/address/city/state/zip formats) and an Add recipient fields action; ships in the umbrella and the consents split PR.,Gap found: item 8 generic patient/clinic signature footer still drawn on registration/insurance/ID pages in dev (merge.ts addPage(false, packetSigners)); fix exists on local backup/sdev-368-wip-before-item8-removal. Awaiting user decision.
+- Default consent templates no longer depend on DEV_SEED_ENABLED (user chose Option A): in production they seed as drafts an admin reviews and publishes; the Update option works in production without changing what patients see until publish. Keeps ZQA-008 safety.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
