@@ -4,10 +4,10 @@
 
 ## SDEV-369: Summit Sidebar Colors - ref ChatGPT app
 
-- Status: In Progress
+- Status: Change Open
 - Related tasks: None
 - Branch: `ui/sdev-369-sidebar-colors`
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-369-sidebar-colors`
-- Change request: Not opened
+- Change request: github #277 (open): https://github.com/Summit-EHR/summit-ehr/pull/277
 - Fixes recorded: 0
-- Updated: 2026-10-08T22:41:07.5356685+05:00
+- Updated: 2026-10-09T00:02:36.6032161+05:00

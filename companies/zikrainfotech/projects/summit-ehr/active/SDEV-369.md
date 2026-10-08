@@ -5,18 +5,29 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-369",
   "title": "Summit Sidebar Colors - ref ChatGPT app",
-  "status": "in_progress",
+  "status": "change_open",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "ui/sdev-369-sidebar-colors",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-369-sidebar-colors",
   "claimId": "4492cfe9-97a3-4707-870d-57c2bbdb0cdf",
   "startedAt": "2026-10-08T16:44:29.3674139+05:00",
-  "updatedAt": "2026-10-08T22:41:07.5356685+05:00",
+  "updatedAt": "2026-10-09T00:02:36.6032161+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Earlier colour/sidebar work (SDEV-333 #242, SDEV-285) is merged into dev; this restyles the sidebar after the ChatGPT/Codex app on top of it",
-  "changeRequest": null
+  "changeRequest": {
+    "provider": "github",
+    "id": "277",
+    "url": "https://github.com/Summit-EHR/summit-ehr/pull/277",
+    "state": "open",
+    "isDraft": false,
+    "sourceBranch": "ui/sdev-369-sidebar-colors",
+    "title": "Settings redesign: tray sections, clearer tables, kiosk and scheduling polish (SDEV-369)",
+    "updatedAt": "2026-10-08T19:00:45Z",
+    "mergedAt": null,
+    "closedAt": null
+  }
 }
 engineering-memory:metadata:end -->
 
@@ -85,9 +96,107 @@ No fixes recorded yet.
 - 2026-10-08T22:06:07.6091892+05:00 — Every settings page now uses the scheduling tray sections; SettingsSection is tray-only (variant prop removed), skeletons match, section stacks gap-5
 - 2026-10-08T22:18:38.9801778+05:00 — Team table: initials avatar with name and email in one cell, Inactive chip, no dot on Invite pending, hidden Actions header, member count in description; DataTable gains hideHeader and showCount, muted headers,Kiosk: Copy link removed (Public links keeps it), Open kiosk moved to the Access tray header; idle timeout is one Base UI Autocomplete field (type a number or pick 2/5/10/15),Fixed stale ui-foundation assertion for sidebarNavigation(context, pathname)
 - 2026-10-08T22:41:07.5356685+05:00 — Idle timeout field narrowed to w-20 with the min unit outside it; its list sizes to its labels; merged origin/dev (harness prompt, platform-admin paperwork) with no conflicts; pushed at 4c34090fe
+- 2026-10-09T00:02:36.6032161+05:00 — Handed off for lead review: PR #277 against dev (head 1c7440766), CI green (check, validate), merges cleanly. Status stays change_open until the PR merges.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
-Not created yet.
+My Wording:
+
+Claude's Wording:
+
+## Blueprint milestone
+
+SDEV-369: the settings area redesign. Every settings page now shares one layout and one section style, and several pages need fewer clicks.
+
+**Layout**
+- Settings sits inside the normal app shell (app sidebar and header). The header shows only the page title, as the page's `h1`.
+- A settings menu sits beside the app sidebar. Groups are General, Booking and Patients. The current page is marked by a grey pill only.
+- `/settings` opens the first page you are allowed to see.
+- The page column is `max-w-6xl`, centred in the space beside the menu.
+
+**Sections ("trays")**
+- `SettingsSection` is now a tray: a grey panel holding the title, note and main action, over a white card of rows split by hairlines.
+- `SettingsRow` and `SettingsActionBar` (a sticky save bar) give every page the same row and save pattern.
+- Clinic, Team, Audit logs, Scheduling, Public links, Kiosk, Intake and Notifications all use them. Loading skeletons match.
+
+**Scheduling**
+- Trays for Appointment types, Hours (Clinic hours, Holidays and closures), Locations and Providers.
+- Clinic hours read in one line, e.g. "Mon – Fri 09:00–17:00 · Sat – Sun closed".
+- The closures line shows only upcoming dates.
+- Rows are edited from a pencil icon. First-time set-up keeps a text button.
+- Clinic hours and Holidays and closures open their own dialogs: time zone and weekly hours in one, date exceptions in the other. Both still save the whole clinic schedule; if a save fails on the other part, that part appears so the error is never hidden.
+- The read-only organization slug is no longer shown in the Clinic hours dialog.
+- The dialogs drop the boxes around days and date exceptions.
+
+**Kiosk**
+- Intake packets are a searchable chips picker. A lone published packet is picked when paperwork is turned on.
+- "Open" (with its arrow icon) sits in the Access header. The kiosk address and Copy link are gone (Public links has Copy).
+- The idle timeout is one field: type any minutes, or pick 2, 5, 10 or 15 from its list.
+- Both lists open and close with Select's small fade and zoom (100 ms), and stay still under reduced motion.
+
+**Public links**
+- No raw URLs. Copy, QR code (with a PNG download) and Open carry the link.
+- A row speaks only when a setting turned the page off (with the link to fix it), or when the status check failed (with Try again).
+- An archived clinic shows one notice above the links.
+
+**Team**
+- Each member is one cell: initials, name, any exception badge (Invite pending, Inactive), and email beneath.
+- Quieter, smaller badges; a smaller Invite member button; no clinic name in the section or its dialogs.
+
+**Audit logs**
+- Columns are When, Action, Record and By. Each action has an icon, and record types use staff words ("Clinic", "Staff member", "Connected app"). Resource ids and names stay hidden.
+
+**Notifications**
+- The two tabs name each event for its audience: Patient messages read "The patient gets: “…”", Clinic activity rows are named by the staff alert ("Patient booked an appointment").
+- The "Turn on/off all" buttons are gone.
+- While "Send patient notifications" is off, the patient switches show off and are disabled. Saved per-event choices are kept, and come back when it is turned on. (The server already sends nothing while it is off.)
+
+**Shared changes other pages get**
+- `DataTable`: muted header text and a smaller footer (count and page buttons) for every table. New optional `hideHeader` (per column) and `showCount`; both default to the old behaviour.
+- `SettingsSection`: its note now has the id `${id}-note`, so a control can point at it.
+- `components/ui/combobox.tsx` is unchanged; the kiosk picker renders its own named chip-remove button.
+- `QrImage` moved to `components/universal/data/qr-image.tsx`, unchanged.
+- Theme: the `--sidebar` and `--sidebar-accent` tokens were adjusted, and a `sidebar-nested` token was added for second-level sidebars (AI inbox, chart sections).
+
+Trade-offs:
+- Kiosk no longer shows its address or a Copy link on its own page.
+- Below `lg`, the settings menu stacks above the page as a vertical list. A compact phone menu is a follow-up.
+
+## Verification
+
+- [x] Tests were added or updated first
+- [x] Narrow test command and result are listed below
+- [ ] Fresh `make check` passes (left to CI)
+- [x] Review findings are resolved or explicitly deferred
+- [x] Documentation reflects command, configuration, or architecture changes (none needed)
+- [x] No secrets, PHI, production identifiers, or unredacted logs are included
+- [x] Lifted code has provenance headers, an immutable source revision, a ledger row, and direct tests (no lifted file is changed)
+
+Commands run, from the repo root:
+- `bunx tsc --noEmit -p apps/web`: passes.
+- `bunx biome check` on every changed web file (from `apps/web`): passes.
+- `bun test --isolate` on every changed test file plus the scheduling, universal, settings, notifications, kiosk, public-links and `app/(staff)/settings` folders: 314 pass, 0 fail.
+- `bun test tests/stack/{settings-ui,ui-policy,ui-review-regressions,ui-foundation,ui-tokens}.test.ts`: all pass.
+- Screenshots of every settings page in light and dark at 1440px, and of both schedule dialogs.
+- Browser check of the kiosk list motion: `enter 0.1s` / `exit 0.1s`, and none under reduced motion.
+
+Review: four agent reviews (behaviour; accessibility and layout; the fixes; the later changes). Fixed: packet picker names, paperwork toggle leaving the form dirty, double `h1` on template pages, the silent archived and failed states on Public links, past closures leading the summary, the Open kiosk label, fields vanishing while you fix an error in the other schedule part, the paused switches' screen-reader reason, and formatting.
+
+Deferred:
+- The compact settings menu on phones.
+- On template editor pages, the loading and error states have no `h1` (the header now uses a `<p>` there, to avoid two `h1`s once the page loads).
+- A DOM test for the paperwork toggle undo.
+
+## Architecture and security impact
+
+Web UI only. No API, data, tenancy or authorization changes. Settings menu visibility still comes from the same permission context.
+
+<!-- codesmith:footer -->
+---
+<a href="https://app.blacksmith.sh/Summit-EHR/codesmith/summit-ehr/pr/277?autoLogin=true&ref=codesmith_pr_footer"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-dark-v3.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-light-v3.svg"><img alt="View with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-dark-v3.svg"></picture></a> <a href="https://backend.blacksmith.sh/track/enable-autofix?expires=1794078045&installation_model_id=432349&pr_number=277&ref=codesmith_pr_footer&repository=Summit-EHR%2Fsummit-ehr&return_to=https%3A%2F%2Fgithub.com%2FSummit-EHR%2Fsummit-ehr%2Fpull%2F277&signature=365fc3545493f09e1bdd2d41f307c8c21e5f3a3939801f9e2f2b4778d9b3cacd"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-light.svg"><img alt="Autofix with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark.svg"></picture></a>
+<sup>Need help on this PR? Tag <code>@codesmith</code> with what you need. Autofix is disabled.</sup>
+
+<!-- codesmith:autofix:disabled -->
+<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->
