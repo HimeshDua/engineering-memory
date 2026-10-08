@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-poc/.worktrees/sdev-368-frisco-feedback-2",
   "claimId": "c1dc132f-2d53-45e5-8a57-e485f20932a5",
   "startedAt": "2026-10-07T17:07:26.3448368+05:00",
-  "updatedAt": "2026-10-08T10:26:57Z",
+  "updatedAt": "2026-10-08T10:59:53Z",
   "completedAt": null,
   "fixCount": 7,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feature/sdev-368-frisco-feedback-2",
     "title": "[SDEV-368] Feedback Given by Frisco 2",
-    "updatedAt": "2026-10-08T10:26:57Z",
+    "updatedAt": "2026-10-08T10:59:53Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -86,6 +86,7 @@ Not established yet.
 - 2026-10-07T18:06:34.9548943+05:00 — Committed on feature/sdev-368-frisco-feedback-2: 3a3cc0fc insurance processing, fe5b8f4b mobile consents, 70628d76 registration fields; three changesets. Not pushed.
 - 2026-10-07T18:28:08.7831077+05:00 — Fixed CI (portal source-text test followed shared GENDER_OPTIONS); trimmed added tests 1004 to 523 lines and comments 213 to 62. Full suite 7949 pass 0 fail locally; PR 118 Checks green.
 - 2026-10-08T15:33:12.8961504+05:00 — Split umbrella PR 118 into three independent PRs to dev: 121 registration (items 1-6, ~2.25k lines), 122 consents and packet (items 7-9 + editor + draft defaults + item 8 footer, ~2.8k), 123 insurance (items 10-11, ~1.6k). All 6 merge orders clean; union identical to umbrella 6bc9d052. Umbrella 118 stays open.
+- 2026-10-08T16:00:11.3194563+05:00 — Split PRs trimmed: changesets removed from 121/122/123 and umbrella, tests reduced to key cases, duplication removed (121 c533c685, 122 c3a34757, 123 d415cbdc); umbrella 537eb6a1 equals their union; all six merge orders clean; each branch passes the full suite alone (7955, 7959, 7949).
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
