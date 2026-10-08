@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-369-sidebar-colors",
   "claimId": "4492cfe9-97a3-4707-870d-57c2bbdb0cdf",
   "startedAt": "2026-10-08T16:44:29.3674139+05:00",
-  "updatedAt": "2026-10-08T19:31:22.5286725+05:00",
+  "updatedAt": "2026-10-08T19:47:04.7153109+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -71,6 +71,7 @@ No fixes recorded yet.
 - 2026-10-08T19:07:15.0510112+05:00 — All eight settings pages moved onto shared SettingsSection/SettingsRow; consistency pass added SettingsActionBar (sticky save bar), SettingsRowIcon, a row status slot and shared Notice; clinic fields became a stacked FormField grid,Pushed branch ui/sdev-369-sidebar-colors (12 commits, head 97b82002c) at the user request; no PR yet
 - 2026-10-08T19:28:39.7369232+05:00 — Flat layout committed b3983cd56 (not pushed); every settings test file passes alone, web tsc clean
 - 2026-10-08T19:31:22.5286725+05:00 — Pushed b3983cd56 (flat settings pages) to origin at the user request; still no PR
+- 2026-10-08T19:47:04.7153109+05:00 — Settings now a full-screen Clerk-style frame (app header and rail hidden, slim bar with Back to Summit, menu inset on the page, brand blue on the current icon); on-this-page map removed at user request; pushed 80a2017f8
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
