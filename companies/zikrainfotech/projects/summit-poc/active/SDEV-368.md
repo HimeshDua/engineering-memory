@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/summit-poc/.worktrees/sdev-368-frisco-feedback-2",
   "claimId": "c1dc132f-2d53-45e5-8a57-e485f20932a5",
   "startedAt": "2026-10-07T17:07:26.3448368+05:00",
-  "updatedAt": "2026-10-08T16:35:13.3194284+05:00",
+  "updatedAt": "2026-10-08T12:22:29Z",
   "completedAt": null,
-  "fixCount": 7,
+  "fixCount": 8,
   "relatedTaskIds": [],
   "overlapDecision": "Second Frisco feedback round (11 registration, consent, mobile, insurance fixes). Prior consent PRs 91-93 merged; PR 90 is a superseded umbrella; PR 99 covers eligibility settings, not payer search.",
   "changeRequest": {
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feature/sdev-368-frisco-feedback-2",
     "title": "[SDEV-368] Feedback Given by Frisco 2",
-    "updatedAt": "2026-10-08T10:59:53Z",
+    "updatedAt": "2026-10-08T12:22:29Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -69,6 +69,7 @@ Not established yet.
 5. Release form UX (a5561b35): consent text answers are single-line inputs; recipient fields in a boxed 6-column grid; ZIP autofills city and state via the existing useZipCityState lookup; ZIP ordered before city and state.
 6. Self-review 2 (0442b0f0): ZIP autofill only after the patient changes the ZIP (saved ZIP on load never overwrites a corrected city or voids a signed page); ZIP+4 looked up by first five digits; server format check skips questions hidden by visibleWhen.
 7. Item 8 gap closed (5796cbcf): no patient/clinic signature footer on registration, ID, insurance and other non-consent packet pages; packet producer v17.,Address line 2 in staff Add patient dialog (9a490593).,Consents (2c814a9b): editor answer boxes with formats and Add recipient fields; default consents seed as drafts in production (no DEV_SEED_ENABLED dependency), updates land as drafts, edited drafts need explicit replace confirm, names unchanged until publish.
+8. PR 122 e59c4ffa (mirrored in umbrella 011fbea9): ConsentWording memoized to stop per-keystroke markdown re-parsing; default consent Update now offered when a seed question kept its id but has older settings (clinics on the first release version get zip/city/state formats).
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
