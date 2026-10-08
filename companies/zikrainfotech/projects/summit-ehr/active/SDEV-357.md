@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-357-agent-chat-qa",
   "claimId": "5dedfa5d-5b1b-4d2e-bfad-4f1de055f778",
   "startedAt": "2026-10-07T16:12:12.1624108+05:00",
-  "updatedAt": "2026-10-08T09:43:25Z",
+  "updatedAt": "2026-10-08T10:44:16Z",
   "completedAt": null,
   "fixCount": 4,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "fix/sdev-357-agent-chat-qa",
     "title": "fix(ai-chat): SDEV-357 QA fixes for idle errors, Stop and recovery",
-    "updatedAt": "2026-10-08T09:43:25Z",
+    "updatedAt": "2026-10-08T10:44:16Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -99,6 +99,7 @@ Aegra closes an idle thread event stream after 30 s (session.py _IDLE_GRACE_SECO
 - 2026-10-07T21:28:28.9762500+05:00 — Final browser review round 2: cancel cut off by Bun 10s idle timeout -> exempt cancel route (e2f5e96cc, #250); streaming perf (rail memo, cached formatters, stable retry; p95 frame 333->50ms) and per-word 2px blur-in (78e326ce5), task drawer slide-in (045b7c719), New chat push race during load (47aa9a483) on #251. All pushed.
 - 2026-10-07T21:57:15.4627502+05:00 — Staging agent is openai.gpt-oss-120b (agent-services.ts); its tool-call preambles leaked as answer text. UI folds text that arrives with a tool call into collapsed reasoning (fc67c4184, #251); prompt tells it to write nothing before/between tool calls (e10bc7782, #252). Registered-patient box links the chart (91e6d0d34). Thread switching verified loading correctly; empty threads are stopped/failed runs. GitHub push returning 500 at 16:56Z; retrying.
 - 2026-10-07T22:05:23.5334313+05:00 — No-answer line added (889220dea, #251). 'Answer missing until I sent ?' traced: a second view of a running conversation doesn't rejoin live on local next-dev builds, including plain dev code; production build on app.staging rejoins live. Not a regression; no change. GitHub 500s cleared; all three branches pushed.
+- 2026-10-08T15:45:54.2289413+05:00 — PR #250 review (abdullahz360) resolved in a8d892708: retry re-reads only when a run was created, idle verdict inherited only by connection errors, Stop reads membership from config.configurable with context fallback, @internal hydrate note, staging auth treats OSError/HTTPException as unavailable; replied on all 5 threads, PR body corrected. Merged into ui branch locally (791a47393), #251 push pending user OK.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -116,7 +117,7 @@ SDEV-357: Q/A of the staff AI chat. This PR fixes the reported bug, where an ope
 
 **Stop**
 - Stop now cancels the first answer of a new chat. It also cancels a run you come back to after a thread switch, a Back press or a reload.
-- A run id is kept per thread only while that thread stays open. Without one, Stop lists the thread's running and pending runs and cancels the clinician's own, matched by the membership the gateway stamps into each run's context (Aegra's runs carry no metadata, so a submission token never comes back). A colleague's run on a shared thread is never touched.
+- A run id is kept per thread only while that thread stays open. Without one, Stop lists the thread's running and pending runs and cancels the clinician's own, matched by the membership the gateway stamps into each run's `config.configurable` (read from `context` as a fallback; Aegra's runs carry no metadata, so a submission token never comes back). A colleague's run on a shared thread is never touched.
 - A stop still settling in one thread no longer blocks sending, or stopping, in another. A stop that fails later is not reported in a different thread.
 - Found in a browser review against staging: an early Stop never cancelled because the original token match could not work on Aegra. Verified after the fix: Stop pressed at once sends the cancel, and the answer stops.
 
@@ -129,7 +130,9 @@ SDEV-357: Q/A of the staff AI chat. This PR fixes the reported bug, where an ope
 
 **Auth**
 - Stop's cancel (`POST …/runs/{id}/cancel?wait=1`) waits for the run to stop and could outlast Bun's ten-second idle timeout, which cut it off with no CORS headers. A browser check timed one failure at 9.3 s. The cancel route now shares the stream routes' timeout exemption.
+- "Try again" after a connection error re-reads the thread only when the failed send had created a run; a send that failed before any run existed asks the question again.
 - The gateway passes an upstream 401 on a thread lookup through as 401, so the browser refreshes its token. Before, it returned 404 "Conversation unavailable". A 403 still reads as 404, so no thread outside the caller's scope is confirmed to exist.
-- Aegra's staging auth now answers 503, not 401, when Summit cannot verify a session (timeout, network error, 5xx, bad config). Without this, a short Summit outage would sign users out through the 401 above.
+- Aegra's staging auth now answers 503, not 401, when Summit cannot verify a session (timeout, network error, 5xx, bad config). Without this, a short Summit outage would sign users out through the 401 above. A dropped or half-read Summit response (RemoteDisconnected, ConnectionResetError, IncompleteRead) counts as unavailable too.
+
 
 <!-- engineering-memory:change-description:end -->

@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-375-toast-feedback",
   "claimId": "7f992c61-a649-4c72-a5b1-6fc2787efd7e",
   "startedAt": "2026-10-08T14:20:33.0120609+05:00",
-  "updatedAt": "2026-10-08T14:53:22.7679051+05:00",
+  "updatedAt": "2026-10-08T10:45:50Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/sdev-375-toast-feedback",
     "title": "feat(web): report action results with toasts instead of banners",
-    "updatedAt": "2026-10-08T09:53:04Z",
+    "updatedAt": "2026-10-08T10:45:50Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -111,23 +111,4 @@ SDEV-375: use toasts instead of banners for action results.
   - load errors, access-denied and archived-clinic notices;
   - intake autosave status, sign-in "code sent", and the calendar's "Appointment unavailable" link message.
 
-## Verification
-
-- `bun test --isolate` on organization-status-update, navigation-journey, schedule-load.dom, the new use-template-library hook test, template-library, library-filters, ui-policy, settings-ui and ui-shell: all pass.
-- `tsc -p apps/web/tsconfig.json --noEmit`: clean.
-- `biome lint` and `biome format` on the edited files: clean. `bun run lint:css`: clean.
-- Not run locally: e2e specs and `make check`; CI runs them. `admin-default-templates.spec.ts` only drops the trailing period from two expected strings.
-- No browser check yet. The `z-60` change should be checked by opening a dialog that raises an error toast, such as Add patient.
-
-## Architecture and security impact
-
-- Web only. No API, tenancy, authorization or clinical-data change.
-
-<!-- codesmith:footer -->
----
-<a href="https://app.blacksmith.sh/Summit-EHR/codesmith/summit-ehr/pr/257?autoLogin=true&ref=codesmith_pr_footer"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-dark-v3.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-light-v3.svg"><img alt="View with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-dark-v3.svg"></picture></a> <a href="https://backend.blacksmith.sh/track/enable-autofix?expires=1794045183&installation_model_id=432349&pr_number=257&ref=codesmith_pr_footer&repository=Summit-EHR%2Fsummit-ehr&return_to=https%3A%2F%2Fgithub.com%2FSummit-EHR%2Fsummit-ehr%2Fpull%2F257&signature=0d406d0667e7f69e8a181f85f2fa921d77c59e8c3ed64a3b1c6baa434d53a01c"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-light.svg"><img alt="Autofix with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark.svg"></picture></a>
-<sup>Need help on this PR? Tag <code>@codesmith</code> with what you need. Autofix is disabled.</sup>
-
-<!-- codesmith:autofix:disabled -->
-<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->
