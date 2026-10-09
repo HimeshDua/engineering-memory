@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-373-appointment-card",
   "claimId": "84f821a5-e277-45cd-91f0-85e19dc95a73",
   "startedAt": "2026-10-09T17:17:26.0624004+05:00",
-  "updatedAt": "2026-10-09T22:33:07.0600704+05:00",
+  "updatedAt": "2026-10-09T22:38:06.5614000+05:00",
   "completedAt": null,
   "fixCount": 4,
   "relatedTaskIds": [],
@@ -86,6 +86,7 @@ Not established yet.
 - 2026-10-09T22:20:48.4520126+05:00 — After screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-10-05\SDEV-373-after.png
 - 2026-10-09T22:20:51.1723110+05:00 — Unused-code sweep: nothing left unused by the PR; sheet path stays for /book; deliveryReason un-exported (6cac1a881, pushed to PR #293).
 - 2026-10-09T22:33:07.0600704+05:00 — Handed off for lead review: PR #293 open, CI green (check, validate), reviewers requested; after screenshot filed.
+- 2026-10-09T22:38:06.5614000+05:00 — Handed off for lead review: PR #293 against dev (head 6cac1a881), CI green (check, validate), merges cleanly. Status stays change_open until the PR merges.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
