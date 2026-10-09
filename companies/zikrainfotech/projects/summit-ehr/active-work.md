@@ -4,13 +4,13 @@
 
 ## SDEV-373: Schedule appointment card in place of the sheet
 
-- Status: In Progress
+- Status: Change Open
 - Related tasks: None
 - Branch: `feat/sdev-373-appointment-card`
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-373-appointment-card`
-- Change request: Not opened
+- Change request: github #293 (open): https://github.com/Summit-EHR/summit-ehr/pull/293
 - Fixes recorded: 4
-- Updated: 2026-10-09T21:54:33.8640042+05:00
+- Updated: 2026-10-09T21:57:16.3191599+05:00
 
 ## SDEV-381: Team Member can be on Schedule
 
