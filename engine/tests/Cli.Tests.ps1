@@ -536,6 +536,10 @@ Describe 'Portable engineering-memory CLI' {
         if ($successor.ExitCode -ne 0) { throw "successor adoption failed: $($successor.Output)" }
         $successor.ExitCode | Should Be 0
         @(Get-ChildItem -LiteralPath (Join-Path $fixture.Root 'companies\acme\projects\portable\active') -Filter '*.md').Count | Should Be 1
+
+        $setChange = Invoke-Cli -Fixture $fixture -Arguments @('-Command','set-change','-MemoryRoot',$fixture.Root,'-AllowTestRoot','-RepositoryPath',$worktree,'-TaskId','CLI-71','-ChangeId','381')
+        if ($setChange.ExitCode -ne 0) { throw "successor set-change failed: $($setChange.Output)" }
+        $setChange.ExitCode | Should Be 0
     }
 
     It 'maps an atomic claim collision after precheck to exact-overlap exit two' {

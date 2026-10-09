@@ -10,4 +10,14 @@
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-379-settings-ui`
 - Change request: github #280 (open): https://github.com/Summit-EHR/summit-ehr/pull/280
 - Fixes recorded: 0
-- Updated: 2026-10-09T16:49:22.8823262+05:00
+- Updated: 2026-10-09T17:24:51.6809629+05:00
+
+## SDEV-373: Schedule appointment card in place of the sheet
+
+- Status: In Progress
+- Related tasks: None
+- Branch: `feat/sdev-373-appointment-card`
+- Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-373-appointment-card`
+- Change request: Not opened
+- Fixes recorded: 0
+- Updated: 2026-10-09T17:17:26.0624004+05:00

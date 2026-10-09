@@ -137,6 +137,8 @@ function Assert-EngineeringChangeIdAvailableUnlocked {
 
     foreach ($record in @(Get-EngineeringTasksUnlocked -Project $Project -Location all)) {
         if (-not [string]::IsNullOrWhiteSpace($ExcludedTaskId) -and [string]$record.Metadata.taskId -ieq $ExcludedTaskId) { continue }
+        # A superseded record handed its change to the task that replaced it.
+        if ([string]$record.Metadata.status -ieq 'superseded') { continue }
         if ($null -ne $record.Metadata.changeRequest -and [string]$record.Metadata.changeRequest.id -ieq $ChangeId) {
             throw "Change request '$ChangeId' is already bound to task '$([string]$record.Metadata.taskId)'."
         }
