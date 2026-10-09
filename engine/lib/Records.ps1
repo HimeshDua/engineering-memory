@@ -772,6 +772,33 @@ function Get-EngineeringTasks {
     }
 }
 
+function Test-EngineeringSupersededWorktreeTakeover {
+    # True when a successor that adopts ChangeId may take over EvidenceWorktree:
+    # it is the requested worktree and a superseded record that held the same
+    # change recorded it. Any other existing worktree still blocks the claim.
+    param(
+        [Parameter(Mandatory = $true)][pscustomobject] $Project,
+        [Parameter(Mandatory = $true)][string] $ChangeId,
+        [Parameter(Mandatory = $true)][string] $RequestedWorktree,
+        [Parameter(Mandatory = $true)][string] $EvidenceWorktree
+    )
+
+    try {
+        $requested = ConvertTo-EngineeringTaskWorktree -Worktree $RequestedWorktree
+        $evidence = ConvertTo-EngineeringTaskWorktree -Worktree $EvidenceWorktree
+    } catch {
+        return $false
+    }
+    if ($requested -ine $evidence) { return $false }
+    foreach ($record in @(Get-EngineeringTasks -Project $Project -Location closed)) {
+        if ($null -eq $record -or [string]$record.Metadata.status -ine 'superseded') { continue }
+        if ($null -eq $record.Metadata.changeRequest -or [string]$record.Metadata.changeRequest.id -ine $ChangeId.Trim()) { continue }
+        try { $recorded = ConvertTo-EngineeringTaskWorktree -Worktree ([string]$record.Metadata.worktree) } catch { continue }
+        if ($recorded -ieq $requested) { return $true }
+    }
+    return $false
+}
+
 function ConvertTo-EngineeringStatusDisplay {
     param([Parameter(Mandatory = $true)][string] $Status)
 
@@ -1115,7 +1142,8 @@ function New-EngineeringTaskClaim {
         }
         if ($null -ne $adoptedChange) {
             foreach ($existingRecord in $existingRecords) {
-                if ($null -ne $existingRecord.Metadata.changeRequest -and [string]$existingRecord.Metadata.changeRequest.id -ieq [string]$adoptedChange.Metadata.id) {
+                if ($null -ne $existingRecord.Metadata.changeRequest -and [string]$existingRecord.Metadata.changeRequest.id -ieq [string]$adoptedChange.Metadata.id -and
+                    [string]$existingRecord.Metadata.status -ine 'superseded') {
                     throw (New-EngineeringTaskClaimConflictException -Message "Change request '$([string]$adoptedChange.Metadata.id)' is already bound to task '$([string]$existingRecord.Metadata.taskId)'.")
                 }
             }

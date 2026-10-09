@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-369",
   "title": "Summit Sidebar Colors - ref ChatGPT app",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "ui/sdev-369-sidebar-colors",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-369-sidebar-colors",
   "claimId": "4492cfe9-97a3-4707-870d-57c2bbdb0cdf",
   "startedAt": "2026-10-08T16:44:29.3674139+05:00",
-  "updatedAt": "2026-10-09T15:47:05.3769943+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-10-09T11:29:15Z",
+  "completedAt": "2026-10-09T11:29:15Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Earlier colour/sidebar work (SDEV-333 #242, SDEV-285) is merged into dev; this restyles the sidebar after the ChatGPT/Codex app on top of it",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "277",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/277",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "ui/sdev-369-sidebar-colors",
     "title": "Summit sidebar colours (SDEV-369)",
-    "updatedAt": "2026-10-09T10:43:46Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-10-09T11:29:17Z",
+    "mergedAt": "2026-10-09T11:29:15Z",
+    "closedAt": "2026-10-09T11:29:15Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -101,11 +101,16 @@ No fixes recorded yet.
 - 2026-10-09T01:17:07.4748665+05:00 — Pushed to PR #277 at 02fdb0a45: intake toolbar (status menu, no type filter), 12 audit events per page, direct Settings links, one skeleton style for every settings page, public links spacing/QR, team Name column, packets preloaded in the type dialog; make check green on 8ad970de6
 - 2026-10-09T15:44:17.7913380+05:00 — Scoped PR 277 back to the sidebar colours only (one commit setting the tree to dev plus the two sidebar commits and the ui-foundation fix; no history rewrite); retitled Summit sidebar colours (SDEV-369); settings work moved to SDEV-379 / PR 280; lint, typecheck and 908 tests pass
 - 2026-10-09T15:47:05.3769943+05:00 — Handed off for lead review: PR #277 against dev (head 11bad8a1b), CI green (check, validate), merges cleanly; sidebar colours only. Status stays change_open until the PR merges.
+- 2026-10-09T11:29:15Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
 My Wording:
+
+Added new color variable for nested sidebar by the name of --sidebar-nested-
+
+https://www.loom.com/share/524f2e1a05074037b9bf5817fdd8e2c1
 
 Claude's Wording:
 
@@ -115,36 +120,7 @@ SDEV-369: Summit's sidebar colours, after the ChatGPT app's sidebar. The setting
 
 - **App sidebar:** a soft grey frame around the white workspace (`--sidebar` 0.987 → 0.98 L), still light enough that primary links and icons keep 4.5:1 on it.
 - **Current page:** hover and the current page sit one clear step darker (`--sidebar-accent` 0.95 → 0.945 L), and the sidebar now marks the current page, collapsed or expanded, with `aria-current="page"`. The deepest match wins, so `/settings/team` marks Settings.
-- **Second-level sidebars:** a new `--sidebar-nested` token sits between the frame and the page, so the AI inbox, chart sections and the settings menu belong to the navigation without matching either side. Light and dark values both added.
+- **Second-level sidebars:** a new `--sidebar-nested` token sits between the frame and the page, so the AI inbox and chart sections belong to the navigation without matching either side. Light and dark values both added.
 - `design.md` and the theme fixture describe the new tokens.
-
-## Verification
-
-- [x] Tests were added or updated first
-- [x] Narrow test command and result are listed below
-- [ ] Fresh `make check` passes (left to CI)
-- [x] Review findings are resolved or explicitly deferred
-- [x] Documentation reflects command, configuration, or architecture changes (`apps/web/design.md`)
-- [x] No secrets, PHI, production identifiers, or unredacted logs are included
-- [x] Lifted code has provenance headers, an immutable source revision, a ledger row, and direct tests (no lifted file is changed)
-
-Commands run, from the repo root:
-- `bun scripts/workspace-bin.mjs biome lint . --diagnostic-level=error`: no errors.
-- `bunx tsc --noEmit -p apps/web`: passes.
-- `bun test --isolate apps/web/src/components/universal apps/web/src/components/settings "apps/web/src/app/(staff)/settings" "apps/web/src/app/(staff)/ai" tests/stack`: 908 pass, 0 fail.
-- `tests/stack/ui-tokens.test.ts` checks the new token's contrast and that a nested sidebar sits between the sidebar and the page, in light and dark.
-
-## Architecture and security impact
-
-Web UI only: theme tokens and the sidebar's current-page marking. No API, data, tenancy or authorization changes.
-
-<!-- codesmith:footer -->
----
-<a href="https://app.blacksmith.sh/Summit-EHR/codesmith/summit-ehr/pr/277?autoLogin=true&ref=codesmith_pr_footer"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-dark-v3.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-light-v3.svg"><img alt="View with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-dark-v3.svg"></picture></a> <a href="https://backend.blacksmith.sh/track/enable-autofix?expires=1794078045&installation_model_id=432349&pr_number=277&ref=codesmith_pr_footer&repository=Summit-EHR%2Fsummit-ehr&return_to=https%3A%2F%2Fgithub.com%2FSummit-EHR%2Fsummit-ehr%2Fpull%2F277&signature=365fc3545493f09e1bdd2d41f307c8c21e5f3a3939801f9e2f2b4778d9b3cacd"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-light.svg"><img alt="Autofix with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark.svg"></picture></a>
-<sup>Need help on this PR? Tag <code>@codesmith</code> with what you need. Autofix is disabled.</sup>
-
-<!-- codesmith:autofix:disabled -->
-<!-- /codesmith:footer -->
-
 
 <!-- engineering-memory:change-description:end -->

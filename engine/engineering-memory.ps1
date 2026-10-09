@@ -466,6 +466,12 @@ function Invoke-EngineeringCliCheck {
             [string]$item.Location -ieq $excludedAdoptedBranch.Trim()) {
             continue
         }
+        # A successor may take over the worktree of the superseded record that held this change.
+        if ($null -ne $adoptedChange -and -not [string]::IsNullOrWhiteSpace($Worktree) -and
+            [string]$item.Source -ceq 'git-worktree' -and
+            (Invoke-EngineeringCliOperation -Action { Test-EngineeringSupersededWorktreeTakeover -Project $Project -ChangeId ([string]$adoptedChange.id) -RequestedWorktree $Worktree -EvidenceWorktree ([string]$item.Location) })) {
+            continue
+        }
         [void]$evaluatedEvidence.Add($item)
         $identity = if (-not [string]::IsNullOrWhiteSpace([string]$item.TaskId)) { " task=$([string]$item.TaskId)" } elseif (-not [string]::IsNullOrWhiteSpace([string]$item.ChangeId)) { " change=$([string]$item.ChangeId)" } else { '' }
         [Console]::Out.WriteLine(("Overlap {0} from {1}{2}." -f [string]$item.Kind, [string]$item.Source, $identity))

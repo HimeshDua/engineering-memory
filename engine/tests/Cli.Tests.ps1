@@ -509,6 +509,35 @@ Describe 'Portable engineering-memory CLI' {
         @(Get-ChildItem -LiteralPath (Join-Path $fixture.Root 'companies\acme\projects\portable\active') -Filter '*.md').Count | Should Be 1
     }
 
+    It 'lets a successor adopt the change and worktree of a superseded record and nothing more' {
+        $fixture = New-CliFixture
+        (Invoke-TestInit $fixture).ExitCode | Should Be 0
+        (Register-TestProject $fixture).ExitCode | Should Be 0
+        [IO.File]::WriteAllText($fixture.GhState, 'listed', (New-Object Text.UTF8Encoding($false)))
+        [IO.File]::WriteAllText($fixture.GhBranch, 'feature/cli-12', (New-Object Text.UTF8Encoding($false)))
+        [IO.File]::WriteAllText($fixture.GitHeads, "1111111111111111111111111111111111111111`trefs/heads/feature/cli-12`r`n", (New-Object Text.UTF8Encoding($false)))
+        [IO.File]::WriteAllText($fixture.GitBranches, "origin/feature/cli-12`r`n", (New-Object Text.UTF8Encoding($false)))
+
+        $worktree = Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString())
+        $original = Invoke-Cli -Fixture $fixture -Arguments @('-Command','claim','-MemoryRoot',$fixture.Root,'-AllowTestRoot','-RepositoryPath',$fixture.Repository,'-TaskId','CLI-70','-Title','Original record','-Branch','feature/cli-12','-Worktree',$worktree,'-AdoptExistingChange','-ChangeId','381')
+        $original.ExitCode | Should Be 0
+        (Invoke-Cli -Fixture $fixture -Arguments @('-Command','close','-MemoryRoot',$fixture.Root,'-AllowTestRoot','-RepositoryPath',$fixture.Repository,'-TaskId','CLI-70','-Outcome','superseded','-Reason','Renamed to CLI-71')).ExitCode | Should Be 0
+
+        & git.exe -C $fixture.Repository -c user.name=Fixture -c user.email=fixture@example.com commit --quiet --allow-empty -m init | Out-Null
+        $LASTEXITCODE | Should Be 0
+        & git.exe -C $fixture.Repository worktree add --quiet -b feature/cli-12 $worktree | Out-Null
+        $LASTEXITCODE | Should Be 0
+
+        $otherWorktree = Invoke-Cli -Fixture $fixture -Arguments @('-Command','claim','-MemoryRoot',$fixture.Root,'-AllowTestRoot','-RepositoryPath',$fixture.Repository,'-TaskId','CLI-72','-Title','Different worktree','-Branch','feature/cli-12','-Worktree',(Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString())),'-AdoptExistingChange','-ChangeId','381')
+        $otherWorktree.ExitCode | Should Be 2
+        $otherWorktree.Output | Should Match 'Overlap exact from git-worktree'
+
+        $successor = Invoke-Cli -Fixture $fixture -Arguments @('-Command','claim','-MemoryRoot',$fixture.Root,'-AllowTestRoot','-RepositoryPath',$fixture.Repository,'-TaskId','CLI-71','-Title','Successor record','-Branch','feature/cli-12','-Worktree',$worktree,'-AdoptExistingChange','-ChangeId','381')
+        if ($successor.ExitCode -ne 0) { throw "successor adoption failed: $($successor.Output)" }
+        $successor.ExitCode | Should Be 0
+        @(Get-ChildItem -LiteralPath (Join-Path $fixture.Root 'companies\acme\projects\portable\active') -Filter '*.md').Count | Should Be 1
+    }
+
     It 'maps an atomic claim collision after precheck to exact-overlap exit two' {
         $fixture = New-CliFixture
         (Invoke-TestInit $fixture).ExitCode | Should Be 0

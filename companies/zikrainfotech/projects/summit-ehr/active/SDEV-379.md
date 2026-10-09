@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-379-settings-ui",
   "claimId": "aa14c9ed-5b94-4ba0-8183-0bcc9d1cf9be",
   "startedAt": "2026-10-09T15:39:54.5856650+05:00",
-  "updatedAt": "2026-10-09T15:47:10.1901855+05:00",
+  "updatedAt": "2026-10-09T16:49:22.8823262+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "ui/sdev-379-settings-ui",
     "title": "Improve Settings UI/UX (SDEV-379)",
-    "updatedAt": "2026-10-09T10:43:58Z",
+    "updatedAt": "2026-10-09T11:45:28Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -73,11 +73,15 @@ No fixes recorded yet.
 - 2026-10-09T15:39:54.5856650+05:00 — Task claimed.
 - 2026-10-09T15:44:10.5022411+05:00 — Took over the settings redesign from PR 277: branch ui/sdev-379-settings-ui from 369 plus latest dev, sidebar-colour files reset to dev (app-sidebar/app-shell keep only the settings link lines); lint, typecheck and 702 affected tests pass; opened PR 280 against dev
 - 2026-10-09T15:47:10.1901855+05:00 — Handed off for lead review: PR #280 against dev (head 7e1ac9f58), CI green (check, validate), merges cleanly. Status stays change_open until the PR merges.
+- 2026-10-09T16:49:22.8823262+05:00 — Merged dev after PR 277 landed, keeping every settings file and joining app-sidebar/app-shell (highlight plus direct Settings link); trimmed tests and leftover code; public links message kept as before. Handed off for lead review: PR #280 against dev (head a13714747), CI green (check, validate), merges cleanly.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
 My Wording:
+ Improve Settings UI/UX
+
+https://www.loom.com/share/d6eaa231da294071843f327de402352d
 
 Claude's Wording:
 
@@ -141,39 +145,4 @@ Trade-offs:
 - Kiosk no longer shows its address or a Copy link on its own page.
 - Below desktop width, switching settings pages takes two taps (open the picker, choose), in return for every page being visible.
 
-## Verification
-
-- [x] Tests were added or updated first
-- [x] Narrow test command and result are listed below
-- [ ] Fresh `make check` passes (left to CI)
-- [x] Review findings are resolved or explicitly deferred
-- [x] Documentation reflects command, configuration, or architecture changes (none needed)
-- [x] No secrets, PHI, production identifiers, or unredacted logs are included
-- [x] Lifted code has provenance headers, an immutable source revision, a ledger row, and direct tests (no lifted file is changed)
-
-Commands run, from the repo root:
-- `bunx tsc --noEmit -p apps/web`: passes.
-- `bun scripts/workspace-bin.mjs biome lint . --diagnostic-level=error`: no errors.
-- `bun test --isolate` on the universal, settings, scheduling, kiosk, notifications and public-links folders, `app/(staff)/settings` and `tests/stack`: 702 pass, 0 fail.
-- `make check` (lint, unit tests, typecheck, build) passed on this work before the split, while it was on #277.
-- Screenshots of every settings page in light and dark at 1440px, and of both schedule dialogs.
-- Browser check of the kiosk list motion: `enter 0.1s` / `exit 0.1s`, and none under reduced motion.
-
-Review: four agent reviews (behaviour; accessibility and layout; the fixes; the later changes). Fixed: packet picker names, paperwork toggle leaving the form dirty, double `h1` on template pages, the silent archived and failed states on Public links, past closures leading the summary, the Open kiosk label, fields vanishing while you fix an error in the other schedule part, the paused switches' screen-reader reason, and formatting.
-
-Earlier deferred items, now done: the menu on smaller screens (checked at 375, 768, 1000 and 1024px: no overflow), an `h1` on template pages while loading or on error, and a DOM test for the paperwork toggle undo (`kiosk/__tests__/paperwork-toggle.dom.test.tsx`).
-
-Known overlap: #272 (patient self check-in) also edits `components/kiosk/settings-form.tsx`, so whichever merges second may need a small conflict fix.
-
-## Architecture and security impact
-
-Web UI only. No API, data, tenancy or authorization changes. Settings menu visibility still comes from the same permission context.
-
-<!-- codesmith:footer -->
----
-<a href="https://app.blacksmith.sh/Summit-EHR/codesmith/summit-ehr/pr/280?autoLogin=true&ref=codesmith_pr_footer"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-dark-v3.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-light-v3.svg"><img alt="View with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-dark-v3.svg"></picture></a> <a href="https://backend.blacksmith.sh/track/enable-autofix?expires=1794134637&installation_model_id=432349&pr_number=280&ref=codesmith_pr_footer&repository=Summit-EHR%2Fsummit-ehr&return_to=https%3A%2F%2Fgithub.com%2FSummit-EHR%2Fsummit-ehr%2Fpull%2F280&signature=c65d9f41742178a95dedcade06d667cf6c437e9c191cddfae82515f76f3daabe"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-light.svg"><img alt="Autofix with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark.svg"></picture></a>
-<sup>Need help on this PR? Tag <code>@codesmith</code> with what you need. Autofix is disabled.</sup>
-
-<!-- codesmith:autofix:disabled -->
-<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->
