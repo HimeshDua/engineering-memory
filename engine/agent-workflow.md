@@ -70,7 +70,7 @@ When the user asks for the weekly demo:
 - Copy `~/.engineering-memory/profile/weekly-demo-template.html` to `demo.html` in that week's screenshot folder. Replace only its `demo-data` block.
 - Take the work from that week's merged and open PRs in every repository the user worked in, and from the task records.
 - Give each repository its own entry in `projects`, with its own numbers.
-- For a product that real customers use, show their feedback as a table: where, feedback, what was done, status. Add a note when a fix needs one more step before the customer sees it.
+- For a product that real customers use, show their feedback in detail. Give one row per item they raised (where, raised, what we did), list the specific changes as `changes` tags, and add a note when a fix needs one more step before the customer sees it. Show one table per feedback round, and keep earlier rounds that are not fully shipped.
 - When a repository deploys from branches, check which branch each merged PR has reached (for example `stage` is Staging and `main` is Production). Show that as its status, and show the counts in `pipeline`.
 - Set each repository's usual status as `defaultStatus`. A status chip then shows only where a row differs, and the pipeline states the usual status once.
 - For other work, pick 2–3 highlights to show live. Group the rest by theme: functionality, experience, consistency, and reliability and safety.

@@ -11,7 +11,8 @@ Data shape (every field optional unless noted):
   projects[]: name (required), repo "owner/name", tone "teal"|"blue", kicker, defaultStatus,
     stats[], pipeline[{label,branch,count}], pipelineNote,
     highlights[]: title, outcome, status, ticket, prs[], loom, notes[], before, after, compare "side", images[{src,label}]
-    feedback: title, source, ticket, items[{where, item, ticket, prs[], raised, did, status, note}]
+    feedback: title, source, rounds[{title, hint, ticket, items[{where, item, ticket, prs[], loom, raised, did, changes[], status, note}]}]
+      (or a single round's ticket and items directly on feedback)
     groupsTitle, groups[{group, about, items[{title, outcome, status, ticket, prs[], loom, before, after, compare, images[]}]}]
     inProgress[]: same fields as a group item
 Status words: Production (green), Staging (blue), In review / In progress (amber), Merged or anything else (grey).
@@ -182,6 +183,13 @@ body.show-notes .notes { display: block; }
 .fb-status { justify-self: start; }
 .fb-note { grid-column: 2 / -1; display: flex; gap: 10px; margin-top: 6px; font-size: 14px; color: var(--review-ink); }
 .fb-note::before { content: ""; flex: none; width: 6px; height: 6px; margin-top: 8px; border-radius: 50%; background: currentColor; }
+.fb-watch { margin-top: 10px; }
+.tokens { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.tokens span { font-size: 13px; line-height: 1.4; padding: 3px 8px; border-radius: 6px; background: var(--tray); color: var(--fg); }
+.round + .round { margin-top: 56px; }
+.round-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.round-head h4 { font-size: 17px; font-weight: 600; margin: 0; }
+.round-head span { color: var(--muted); font-size: 14px; }
 .fb .label { display: none; }
 @media (max-width: 760px) {
   .fb-head { display: none; }
@@ -404,6 +412,7 @@ footer { margin: clamp(96px, 14vw, 152px) 0 0; padding: 28px 0 64px; border-top:
     }));
   }
 
+  // One table per feedback round. The status column appears only when a row differs from the usual status.
   function feedbackTable(fb, p) {
     var withStatus = fb.items.some(function (it) { return it.status && it.status !== p.defaultStatus; });
     var head = el("div", { cls: "fb-head" }, [el("span", { text: "Where" }), el("span", { text: "Raised" }), el("span", { text: "What we did" }), withStatus ? el("span", { text: "Status" }) : null]);
@@ -411,16 +420,32 @@ footer { margin: clamp(96px, 14vw, 152px) 0 0; padding: 28px 0 64px; border-top:
       var ticket = it.ticket && it.ticket !== fb.ticket ? it.ticket : null;
       var meta = [it.item, ticket].filter(Boolean).join(" · ");
       var prs = prLinks(it.prs, p.repo);
-      var where = el("div", { cls: "fb-where" }, [el("b", { text: it.where }), meta || prs ? el("span", null, [meta ? meta + (prs ? " · " : "") : "", prs]) : null]);
+      var where = el("div", { cls: "fb-where" }, [
+        el("b", { text: it.where }),
+        meta || prs ? el("span", null, [meta ? meta + (prs ? " · " : "") : "", prs]) : null,
+        it.loom ? el("div", { cls: "fb-watch" }, [watch(it.loom)]) : null
+      ]);
       return el("div", { cls: "fb-row" }, [
         where,
         el("div", { cls: "fb-said" }, [el("span", { cls: "label", text: "Raised" }), it.raised]),
-        el("div", { cls: "fb-did" }, [el("span", { cls: "label", text: "What we did" }), it.did]),
+        el("div", { cls: "fb-did" }, [
+          el("span", { cls: "label", text: "What we did" }), it.did,
+          has(it.changes) ? el("div", { cls: "tokens" }, it.changes.map(function (c) { return el("span", { text: c }); })) : null
+        ]),
         withStatus ? el("div", { cls: "fb-status" }, [chip(it.status, p.defaultStatus)]) : null,
         it.note ? el("div", { cls: "fb-note", text: it.note }) : null
       ]);
     });
     return el("div", { cls: "fb" + (withStatus ? "" : " nostatus") }, [head].concat(rows));
+  }
+  function feedbackRounds(fb, p) {
+    var rounds = has(fb.rounds) ? fb.rounds : [fb];
+    return el("div", null, rounds.map(function (r) {
+      return el("div", { cls: "round" }, [
+        r.title ? el("div", { cls: "round-head" }, [el("h4", { text: r.title }), r.hint ? el("span", { text: r.hint }) : null]) : null,
+        feedbackTable(r, p)
+      ]);
+    }));
   }
 
   function pipeline(stops, note) {
@@ -478,7 +503,7 @@ footer { margin: clamp(96px, 14vw, 152px) 0 0; padding: 28px 0 64px; border-top:
     if (row1) s.appendChild(row1);
     if (has(p.pipeline)) s.appendChild(sub("Where it is now", null, pipeline(p.pipeline, p.pipelineNote)));
     if (has(p.highlights)) s.appendChild(sub("Highlights", "Shown live in the app", highlightCards(p.highlights, p)));
-    if (p.feedback && has(p.feedback.items)) s.appendChild(sub(p.feedback.title || "Feedback", p.feedback.source, feedbackTable(p.feedback, p)));
+    if (p.feedback && (has(p.feedback.items) || has(p.feedback.rounds))) s.appendChild(sub(p.feedback.title || "Feedback", p.feedback.source, feedbackRounds(p.feedback, p)));
     if (has(p.groups)) s.appendChild(sub(p.groupsTitle || "What improved", p.groupsHint, groups(p.groups, p)));
     if (has(p.inProgress)) s.appendChild(sub("In progress", "Not merged yet", el("div", { cls: "tray rows" }, p.inProgress.map(function (it) { return row(it, p); }))));
     app.appendChild(s);
