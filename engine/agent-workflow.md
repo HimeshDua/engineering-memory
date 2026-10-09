@@ -62,7 +62,20 @@ The user shows before/after screenshots in a weekly demo, so that small UI work 
 - Never put screenshots in the store or in any repository. They can show personal or customer data.
 - If the user says skip, or nothing visible changed, ask for nothing.
 - For every task, make sure the record's `summary` says in one plain sentence what changed for users, or which risk it removed.
-- When the user asks for the weekly demo, copy `~/.engineering-memory/profile/weekly-demo-template.html` to `demo.html` in that week's screenshot folder, and replace only its `demo-data` block. Take the work from that week's merged and open PRs and task records, and the images from that folder (file names only, because the page sits beside them). For an image saved in an earlier week, use a relative path such as `../week-of-<date>/<file>`. Sort it into 2–3 highlights shown live, also shipped, behind the scenes, and next week. Keep the page local; publish it only if the user asks.
+
+## Weekly demo page
+
+When the user asks for the weekly demo:
+
+- Copy `~/.engineering-memory/profile/weekly-demo-template.html` to `demo.html` in that week's screenshot folder. Replace only its `demo-data` block.
+- Take the work from that week's merged and open PRs in every repository the user worked in, and from the task records.
+- Give each repository its own entry in `projects`, with its own numbers.
+- For a product that real customers use, show their feedback as a table: where, feedback, what was done, status. Add a note when a fix needs one more step before the customer sees it.
+- When a repository deploys from branches, check which branch each merged PR has reached (for example `stage` is Staging and `main` is Production). Show that as its status, and show the counts in `pipeline`.
+- For other work, pick 2–3 highlights to show live. Group the rest by theme: functionality, experience, consistency, and reliability and safety.
+- End with next week's plan and the decisions needed. Open questions from PR descriptions are good decisions to list.
+- Use image file names only, because the page sits beside them. For an image saved in an earlier week, use a relative path such as `../week-of-<date>/<file>`.
+- Keep the page local. Publish it only if the user asks.
 
 ## Store git rules
 
