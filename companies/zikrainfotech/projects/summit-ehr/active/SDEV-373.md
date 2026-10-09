@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-373-appointment-card",
   "claimId": "84f821a5-e277-45cd-91f0-85e19dc95a73",
   "startedAt": "2026-10-09T17:17:26.0624004+05:00",
-  "updatedAt": "2026-10-09T17:50:46.3497155+05:00",
+  "updatedAt": "2026-10-09T18:15:01.8197805+05:00",
   "completedAt": null,
   "fixCount": 1,
   "relatedTaskIds": [],
@@ -63,6 +63,7 @@ Not established yet.
 - 2026-10-09T17:17:26.0624004+05:00 — Task claimed.
 - 2026-10-09T17:31:29.2931415+05:00 — Before screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-10-05\SDEV-373-before.png,Implemented on feat/sdev-373-appointment-card (local commit, not pushed); Opus review running.
 - 2026-10-09T17:50:46.3497155+05:00 — Review fixes amended into one local commit 084a9d074; not pushed; waiting for the after screenshot and the go-ahead to push and open a PR.
+- 2026-10-09T18:15:01.8197805+05:00 — Pushed feat/sdev-373-appointment-card (084a9d074, 1 commit on dev); no PR yet; after screenshot still owed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
