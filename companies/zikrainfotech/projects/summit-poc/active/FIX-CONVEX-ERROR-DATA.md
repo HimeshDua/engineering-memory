@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-poc/.worktrees/convex-error-data-messages",
   "claimId": "b988081e-d756-4ead-a373-dd692aa97871",
   "startedAt": "2026-10-09T14:31:48.2140535+05:00",
-  "updatedAt": "2026-10-09T09:35:24Z",
+  "updatedAt": "2026-10-09T09:58:18Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -23,8 +23,8 @@
     "state": "open",
     "isDraft": false,
     "sourceBranch": "fix/convex-error-data-messages",
-    "title": "fix(errors): show ConvexError data messages in production toasts",
-    "updatedAt": "2026-10-09T09:35:24Z",
+    "title": "fix(errors): stop hiding and leaking Convex errors in production",
+    "updatedAt": "2026-10-09T09:58:18Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -72,37 +72,42 @@ No fixes recorded yet.
 <!-- engineering-memory:progress:start -->
 - 2026-10-09T14:31:48.2140535+05:00 — Task claimed.
 - 2026-10-09T14:34:13.7921594+05:00 — Root cause: Convex prod redacts ConvexError message to Server Error; extractErrorMessage read only message, never error.data,Fix: extractErrorMessage reads error.data (string or .message) first; test in src/lib/errors.test.ts,Checks: bun test errors.test.ts, biome, tsc pass; pushed fix/convex-error-data-messages, no PR yet
+- 2026-10-09T14:58:22.6031150+05:00 — Widened: ~200 UI raw err.message spots routed through extractErrorMessage; local parsers replaced; forgot/reset password use extractErrorCode,Backend: 21 user-facing plain Error throws converted to ConvexError (billing, public booking reveal, referrals, membership, review range),Checks: typecheck pass, biome clean on 130 files, 402 related tests pass; pushed 058e2cf1 to PR 131
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
 ## Problem
 
-On production, deleting an intake packet that is still in use showed only "Failed to delete packet". The real reason (for example, "Intake packet is the default for 2 appointment type(s)") was hidden.
+In production, Convex replaces every error message with `Server Error`. Only a `ConvexError` payload reaches the browser, and only on `error.data`.
 
-## Root cause
+Our UI read `error.message` almost everywhere. So in production:
 
-- In production, Convex redacts the `message` of every error to `Server Error`.
-- For a `ConvexError`, the real payload survives only on `error.data`.
-- `extractErrorMessage` read only `error.message`, so it fell back to the generic text.
-- Locally the message keeps the full payload, so the bug never showed in dev.
+- Toasts showed generic fallbacks, such as "Failed to delete packet", when the server had a clear reason.
+- About 200 spots showed raw text like `[CONVEX M(...)] [Request ID: …] Server Error` to users.
+- Checks such as `message.includes("RATE_LIMITED")` never matched.
+- Some user-facing backend checks threw a plain `Error`. Production hides those completely.
+
+Locally, Convex keeps the full message, so none of this shows in dev.
 
 ## Fix
 
-`extractErrorMessage` (`src/lib/errors.ts`) now reads `error.data` first: a string payload, or `data.message`. If there's nothing there, it falls back to the old message parsing.
-
-This fixes every toast that uses `extractErrorMessage` or `describeErrorMessage`, not only packet delete.
+1. `extractErrorMessage` (`src/lib/errors.ts`) reads `error.data` first: a string payload, or `data.message`. If there's nothing there, it uses the old parsing.
+2. Client toasts and error helpers now call `extractErrorMessage` instead of `err instanceof Error ? err.message : "…"`. This covers 110+ files and was done with a careful script. Spots that use the raw text for logic, such as `raw.includes(...)`, were left alone.
+3. Forgot password and reset password read `RATE_LIMITED` with `extractErrorCode`.
+4. Local copies of the parser were replaced with the shared helper: booking OTP, portal profile request, new intake, patients page and telehealth join.
+5. Backend checks that users can hit now throw `ConvexError` with a code, so the reason reaches the client:
+   - billing checkout, manual charge and discount;
+   - public patient reveal;
+   - referral targets and generation;
+   - membership plan sync;
+   - review summary date range.
+   - Two were left as plain errors on purpose. `createKioskPatient` already maps its errors. The AI letter error is caught inside a `try` and recorded.
 
 ## Checks
 
-- `bun test src/lib/errors.test.ts`: 11 pass, including a new test for a redacted production error.
-- Biome and typecheck clean for the changed files.
+- `bun run typecheck`: pass.
+- Biome on all changed files: clean.
+- `bun test` on related tests: 402 pass across 28 files. One portal test now checks for the shared helper instead of the old regex.
 
-<!-- codesmith:footer -->
----
-<a href="https://app.blacksmith.sh/Summit-EHR/codesmith/summit-poc/pr/131?autoLogin=true&ref=codesmith_pr_footer"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-dark-v3.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-light-v3.svg"><img alt="View with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-dark-v3.svg"></picture></a> <a href="https://backend.blacksmith.sh/track/enable-autofix?expires=1794130522&installation_model_id=432349&pr_number=131&ref=codesmith_pr_footer&repository=Summit-EHR%2Fsummit-poc&return_to=https%3A%2F%2Fgithub.com%2FSummit-EHR%2Fsummit-poc%2Fpull%2F131&signature=af404818c9dcc9225d896166a1b1e160940ba2a5c669a9fe621733df9406226d"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-light.svg"><img alt="Autofix with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark.svg"></picture></a>
-<sup>Need help on this PR? Tag <code>@codesmith</code> with what you need. Autofix is disabled.</sup>
-
-<!-- codesmith:autofix:disabled -->
-<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->
