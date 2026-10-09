@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-381-pending-invite-schedule",
   "claimId": "19cccbc2-12c0-404f-b4c6-8ae81331cd6d",
   "startedAt": "2026-10-09T17:33:11.2432109+05:00",
-  "updatedAt": "2026-10-09T20:43:25.4508396+05:00",
+  "updatedAt": "2026-10-09T21:24:49.0169044+05:00",
   "completedAt": null,
-  "fixCount": 8,
+  "fixCount": 9,
   "relatedTaskIds": [],
   "overlapDecision": "Gates scheduling on invite status. #280 (SDEV-379) restyles the same settings provider row but does not change who can be scheduled; #271 is notifications; SDEV-373 is the appointment card UI.",
   "changeRequest": null
@@ -46,6 +46,7 @@ Scheduling decides eligibility from role and person type only (member + provider
 - One bookable-provider rule on the web (scheduleCatalog): active, invite accepted, hours set, offering an active type; scheduleSetup reuses it.
 - View calendar dismiss only for type/provider gaps, because Team keeps a removed provider future appointments and staff must still move or cancel them.
 - User: fix all 9 /schedule gaps on this SDEV-381 branch, one commit per gap; gaps 3, 4 and 8 fixed in shared booking code (also /book, kiosk, patient reschedule) with patient-path tests.
+- Known limit kept: a visit in the extra hour of a 25-hour DST day can still fall past the grid 24-hour cap.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -58,6 +59,7 @@ Scheduling decides eligibility from role and person type only (member + provider
 6. Review round 1: 409 for pending saves, neutral public wording, invitePending on settings providers, booking dialog filter, seed forbidden fallback, docs moved, staging test now exercises the call.
 7. Schedule page: Finish schedule setup overlay also lists an active appointment type and a provider with availability; booking stays off until both exist; View calendar dismisses it for type/provider gaps.
 8. Gaps 1-9 fixed, one commit each: f30002544 grid hours, eb95a4eda patient names, 4a6a66ec7 deep-link dismiss, 05f678c8c read wording, 157b0a49e settings reload + unknown 409, 60780c930 past/empty days, 72ae7ceab deliverable types, 334ad028d any-provider limit, 2f8aaa833 reschedule shows former choices.
+9. Review round on gaps: cached Intl formatters, DST-safe grid hours, names refresh on focus, honest quiet-reload error + quiet Retry, overlay dismissal reset, focus and always-mounted live region, past drag only when whole slot passed, read 409 wording, pastTime/tooManyOccupied wording, patient Reschedule only when deliverable, extra availability tests.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -78,6 +80,8 @@ Scheduling decides eligibility from role and person type only (member + provider
 - Schedule fix: web scheduling tests 68 pass (new schedule-setup DOM test, adapter tests); biome lint/format clean; tsc --build clean.
 - After rebase: API 240 pass; web scheduling+settings 123 pass with --isolate (as CI); DOM fixtures 10+3+2 pass; seed+staging 19 pass; biome lint/format clean; tsc --build clean.
 - Combined branch: API scheduling+management+kiosk 241 pass; web scheduling+settings+kiosk+public-links 163 pass (--isolate); stack seed/staging/ui-policy 31 pass; biome clean; tsc clean; final tree identical to the tested tip after history rewrite.
+- After review round: API 242 pass; web scheduling+settings+kiosk+public-links 172 pass (--isolate); stack 31 pass; biome lint+format clean; tsc clean; final history 11 commits on 036e87287, tree identical to tested tip b242aec6c (plus one format-only fixup).
+- Final: 11 commits on origin/dev 036e87287, each typechecks alone; API 242, web 172 (--isolate), stack 31 pass; biome lint+format clean on 51 files; final Opus review found no material bugs (2 wording fixes applied).
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -97,6 +101,7 @@ Scheduling decides eligibility from role and person type only (member + provider
 - 2026-10-09T19:24:03.2015704+05:00 — Re-checked the 9 /schedule gaps on latest dev: all still present (dev did not touch those files). Fixed the knock-on in this branch: booking dialog lists only types a bookable provider offers. Overlay commit now 2nd on branch.
 - 2026-10-09T20:12:19.2476829+05:00 — Gap 2 API part committed 872ca573b (any-provider cap counts only active providers offering the type/location; shared narrowProvider message). Two Opus agents working in .worktrees/sdev-381-gaps-calendar (gaps 1, 5a, 6, 7a, 9) and .worktrees/sdev-381-gaps-booking (gaps 2 web, 3, 4, 5b, 7b/c, 8).
 - 2026-10-09T20:43:25.4508396+05:00 — Integrated both agent branches; history rewritten to 11 commits on 036e87287 (backup tip c1370dd99 in reflog). Temporary worktrees .worktrees/sdev-381-gaps-{calendar,booking} and branches wip/sdev-381-gaps-* to delete after user approval. Final Opus review round running.
+- 2026-10-09T21:24:49.0169044+05:00 — Handoff: branch fix/sdev-381-pending-invite-schedule at f59f10ff6, not pushed, no PR yet. Waiting on user browser test and after screenshots. Temp worktrees/branches wip/sdev-381-gaps-* and wip/sdev-381-review-* await delete approval. Staging needs setup-staging-auth --apply --test-accounts after deploy.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
