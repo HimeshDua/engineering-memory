@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-379-settings-ui",
   "claimId": "aa14c9ed-5b94-4ba0-8183-0bcc9d1cf9be",
   "startedAt": "2026-10-09T15:39:54.5856650+05:00",
-  "updatedAt": "2026-10-09T15:44:10.5022411+05:00",
+  "updatedAt": "2026-10-09T15:47:10.1901855+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -72,6 +72,7 @@ No fixes recorded yet.
 <!-- engineering-memory:progress:start -->
 - 2026-10-09T15:39:54.5856650+05:00 — Task claimed.
 - 2026-10-09T15:44:10.5022411+05:00 — Took over the settings redesign from PR 277: branch ui/sdev-379-settings-ui from 369 plus latest dev, sidebar-colour files reset to dev (app-sidebar/app-shell keep only the settings link lines); lint, typecheck and 702 affected tests pass; opened PR 280 against dev
+- 2026-10-09T15:47:10.1901855+05:00 — Handed off for lead review: PR #280 against dev (head 7e1ac9f58), CI green (check, validate), merges cleanly. Status stays change_open until the PR merges.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
