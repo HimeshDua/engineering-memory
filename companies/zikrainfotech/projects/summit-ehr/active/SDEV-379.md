@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-379-settings-ui",
   "claimId": "aa14c9ed-5b94-4ba0-8183-0bcc9d1cf9be",
   "startedAt": "2026-10-09T15:39:54.5856650+05:00",
-  "updatedAt": "2026-10-09T17:24:51.6809629+05:00",
+  "updatedAt": "2026-10-09T17:59:24.0460199+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "ui/sdev-379-settings-ui",
     "title": "Improve Settings UI/UX (SDEV-379)",
-    "updatedAt": "2026-10-09T12:02:41Z",
+    "updatedAt": "2026-10-09T12:59:00Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -75,6 +75,7 @@ No fixes recorded yet.
 - 2026-10-09T15:47:10.1901855+05:00 — Handed off for lead review: PR #280 against dev (head 7e1ac9f58), CI green (check, validate), merges cleanly. Status stays change_open until the PR merges.
 - 2026-10-09T16:49:22.8823262+05:00 — Merged dev after PR 277 landed, keeping every settings file and joining app-sidebar/app-shell (highlight plus direct Settings link); trimmed tests and leftover code; public links message kept as before. Handed off for lead review: PR #280 against dev (head a13714747), CI green (check, validate), merges cleanly.
 - 2026-10-09T17:24:51.6809629+05:00 — Task resumed.
+- 2026-10-09T17:59:24.0460199+05:00 — Resolved 14 review comments on PR 280 (abdullahz360): one navigation context and current page, configurable landing page (receptionist to Scheduling), clinic named on Team only for another clinic, inert loading wrapper, shared section metadata, shared save bar and switch row, initials and QR helpers, one link style, DataTable edge padding/size/actions; kept the settings menu design and replied why; design.md updated; an Opus bug hunt found 4 LOW issues, all fixed; 1871 web and repo tests, lint and full typecheck pass; replied on every comment; pushed 5d2a63759
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -99,7 +100,8 @@ SDEV-379: Improve Settings UI/UX. This work started in SDEV-369 (#277), which no
 
 **Sections ("trays")**
 - `SettingsSection` is now a tray: a grey panel holding the title, note and main action, over a white card of rows split by hairlines.
-- `SettingsRow` and `SettingsActionBar` (a sticky save bar) give every page the same row and save pattern.
+- `SettingsRow`, `SettingsSwitchRow` and `SettingsActionBar` give every page the same rows and save pattern. The save bar takes `saving`, `dirty` and `onDiscard` and owns its wording, Discard and Save.
+- One `useNavigationContext()` decides what the app sidebar, settings menu and Settings links may show; `SettingsShell` works out the current page once.
 - Clinic, Team, Audit logs, Scheduling, Public links, Kiosk, Intake and Notifications all use them.
 - Every page loads the same way: its real section titles and notes at once, with shared `SettingsRowSkeleton` rows standing in for the rows.
 
@@ -137,13 +139,15 @@ SDEV-379: Improve Settings UI/UX. This work started in SDEV-369 (#277), which no
 - While "Send patient notifications" is off, the patient switches show off and are disabled. Saved per-event choices are kept, and come back when it is turned on. (The server already sends nothing while it is off.)
 
 **Shared changes other pages get**
-- `DataTable`: muted header text and a smaller footer (count and page buttons) for every table. New optional `hideHeader` (per column), `showCount` and `pageSize`; all default to the old behaviour.
+- `DataTable`: muted header text, a smaller footer, and the table pads its own first and last columns. New optional `size` ("sm" rows), column `kind: "actions"`, `showCount` and `pageSize`; all default to the old behaviour.
 - `SettingsSection`: its note now has the id `${id}-note`, so a control can point at it.
 - `components/ui/combobox.tsx` is unchanged; the kiosk picker renders its own named chip-remove button.
-- `QrImage` moved to `components/universal/data/qr-image.tsx`, unchanged.
+- `QrImage` moved to `components/universal/data/qr-image.tsx`, with `qrFileName`, `qrSvg`, `downloadQrSvg` and `downloadQrPng` beside it; the packet QR card and public links both use them.
+- `lib/initials.ts` serves clinic marks and team avatars; settings links share `settingsLinkClass` (`text-primary`, underlined).
 
 Trade-offs:
 - Kiosk no longer shows its address or a Copy link on its own page.
 - Below desktop width, switching settings pages takes two taps (open the picker, choose), in return for every page being visible.
+
 
 <!-- engineering-memory:change-description:end -->

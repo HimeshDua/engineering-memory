@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-381-pending-invite-schedule",
   "claimId": "19cccbc2-12c0-404f-b4c6-8ae81331cd6d",
   "startedAt": "2026-10-09T17:33:11.2432109+05:00",
-  "updatedAt": "2026-10-09T17:37:24.1620822+05:00",
+  "updatedAt": "2026-10-09T17:54:04.4307184+05:00",
   "completedAt": null,
-  "fixCount": 0,
+  "fixCount": 5,
   "relatedTaskIds": [],
   "overlapDecision": "Gates scheduling on invite status. #280 (SDEV-379) restyles the same settings provider row but does not change who can be scheduled; #271 is notifications; SDEV-373 is the appointment card UI.",
   "changeRequest": null
@@ -24,7 +24,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Not recorded yet.
+Admins can no longer schedule, and nobody can book, a team member who has not accepted their invite; seeded and staging test accounts stop showing a false Invite pending.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -44,17 +44,26 @@ Scheduling decides eligibility from role and person type only (member + provider
 
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
-No fixes recorded yet.
+1. API: invitationPending helper beside the Team page invite check (management/service.ts).
+2. API: save-provider refuses to turn on or change a pending member; an unchanged turn-off is still allowed.
+3. API: providerMembership throws 409 for a pending provider, so booking refuses them and the catalogs drop them.
+4. Web: Scheduling settings shows Invite pending, hides Set availability, and offers only Turn off for an earlier schedule.
+5. Seed and staging-auth: acceptSyntheticInvitation marks the synthetic accounts invite requests used.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
 <!-- engineering-memory:affected:start -->
-- None recorded.
+- API: management/service.ts; scheduling/actions/save-provider.ts; scheduling/booking-shared.ts; scheduling/settings.ts.
+- Web: scheduling/settings/settings-workspace.tsx; scheduling/contracts.ts. Core: scheduling/messages.ts.
+- Scripts and docs: seed-medplum.mjs; setup-staging-auth.mjs; docs/roles-and-administration.md.
 <!-- engineering-memory:affected:end -->
 
 ## Verification performed
 <!-- engineering-memory:verification:start -->
-- None performed yet.
+- bun test apps/api tests/scheduling and tests/management: 236 pass.
+- bun test apps/web scheduling __tests__: 66 pass; tests/stack seed-medplum and staging-auth: 18 pass.
+- biome lint and format on edited files clean; tsc --build clean.
+- Live local check: the helper with the super-admin client marked the 5 seeded invites used; the real demo@demo.com invite was untouched.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
