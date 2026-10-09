@@ -167,8 +167,8 @@ Describe 'Portable engineering-memory instructions and health' {
         $workflow = [IO.File]::ReadAllText((Join-Path $script:root 'engine\agent-workflow.md'), [Text.Encoding]::UTF8)
         $codex = [IO.File]::ReadAllText($script:codexPath, [Text.Encoding]::UTF8)
 
-        $workflow | Should Match 'unregistered scratch, experimental, or third-party'
-        $workflow | Should Match 'Never guess the employer or inspect other company namespaces'
+        $workflow | Should Match ([regex]::Escape('ignored or unregistered repository (scratch, experiment, third-party)'))
+        $workflow | Should Match ([regex]::Escape("Never guess the employer, and never inspect another company's records"))
         $workflow | Should Not Match 'SDEV|ACME|z360|ZScribe'
         $codex | Should Not Match 'SDEV|ACME|z360|ZScribe'
         $codex | Should Match ([regex]::Escape((Join-Path $script:root 'engine\agent-workflow.md')))
