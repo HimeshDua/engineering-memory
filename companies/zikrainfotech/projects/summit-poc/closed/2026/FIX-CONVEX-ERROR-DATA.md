@@ -5,14 +5,14 @@
   "projectId": "summit-poc",
   "taskId": "FIX-CONVEX-ERROR-DATA",
   "title": "Show ConvexError data messages in production toasts",
-  "status": "change_open",
+  "status": "superseded",
   "repositoryKey": "github.com/summit-ehr/summit-poc",
   "branch": "fix/convex-error-data-messages",
   "worktree": "/home/hems/projects/summit-poc/.worktrees/convex-error-data-messages",
   "claimId": "b988081e-d756-4ead-a373-dd692aa97871",
   "startedAt": "2026-10-09T14:31:48.2140535+05:00",
-  "updatedAt": "2026-10-09T09:58:18Z",
-  "completedAt": null,
+  "updatedAt": "2026-10-09T15:00:16.6955929+05:00",
+  "completedAt": "2026-10-09T15:00:16.6955929+05:00",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Only src/lib/errors.ts; PR 62 edits clinical record dialogs, not the shared error helper",
@@ -73,6 +73,7 @@ No fixes recorded yet.
 - 2026-10-09T14:31:48.2140535+05:00 — Task claimed.
 - 2026-10-09T14:34:13.7921594+05:00 — Root cause: Convex prod redacts ConvexError message to Server Error; extractErrorMessage read only message, never error.data,Fix: extractErrorMessage reads error.data (string or .message) first; test in src/lib/errors.test.ts,Checks: bun test errors.test.ts, biome, tsc pass; pushed fix/convex-error-data-messages, no PR yet
 - 2026-10-09T14:58:22.6031150+05:00 — Widened: ~200 UI raw err.message spots routed through extractErrorMessage; local parsers replaced; forgot/reset password use extractErrorCode,Backend: 21 user-facing plain Error throws converted to ConvexError (billing, public booking reveal, referrals, membership, review range),Checks: typecheck pass, biome clean on 130 files, 402 related tests pass; pushed 058e2cf1 to PR 131
+- 2026-10-09T15:00:16.6955929+05:00 — Task closed as superseded: Renamed to tracker task SDEV-378; same PR 131
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
