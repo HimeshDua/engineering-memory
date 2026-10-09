@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-373-appointment-card",
   "claimId": "84f821a5-e277-45cd-91f0-85e19dc95a73",
   "startedAt": "2026-10-09T17:17:26.0624004+05:00",
-  "updatedAt": "2026-10-09T20:17:14.3557540+05:00",
+  "updatedAt": "2026-10-09T21:54:33.8640042+05:00",
   "completedAt": null,
-  "fixCount": 3,
+  "fixCount": 4,
   "relatedTaskIds": [],
   "overlapDecision": "Encounter stack #261-#267 and #276 (shahzebumerzkr) add rows and actions inside the appointment sheet; SDEV-373 only replaces the sheet surface with an anchored card and compacts its layout. Based on dev; expect textual conflicts and agree merge order before merging.",
   "changeRequest": null
@@ -48,6 +48,7 @@ Not established yet.
 1. Card footer groups ending and forward actions so Check in never wraps under Cancel appointment.,Chip anchor keeps the click-time position when the chip leaves the page (month view overflow list).,Schedule keeps the visit selected during a reschedule, so the card reopens focused on Reschedule (pre-existing refocus bug).,Card returns focus to the current visit on close unless focus already moved on; keeps the last visit while it fades; Close disabled while confirming.,Status announced in the card description; Patient messages heading demoted to h3; long titles wrap.
 2. Card text trimmed: no year in this year, am/pm once, clinic zone only for a viewer in another zone, place without in-person mode or country, empty messages line without repeating messages.
 3. Schedule booking dialog closes on an outside click through the same unsaved-choices guard as Escape (closeOnOutsideClick prop, off for /book).
+4. Card polish from live review: borderless status chips, step forward spans the footer, message tabs sized like buttons, card closes mid-question through the guard, open chip keeps its card, message rows trimmed and aligned, resend reason opens under its message.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -69,6 +70,7 @@ Not established yet.
 - 2026-10-09T18:15:01.8197805+05:00 — Pushed feat/sdev-373-appointment-card (084a9d074, 1 commit on dev); no PR yet; after screenshot still owed.
 - 2026-10-09T20:15:29.5638219+05:00 — Merged origin/dev into the branch (7412d54c4) and committed wording plus outside-click fix (24fb761d8); web container runs the branch; push pending.
 - 2026-10-09T20:17:14.3557540+05:00 — Pushed 24fb761d8 (wording, outside-click close, dev merge); no PR yet; after screenshot still owed.
+- 2026-10-09T21:54:33.8640042+05:00 — Pushed 4fa7379c5 with six live-review fixes; no PR yet; after screenshot still owed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
