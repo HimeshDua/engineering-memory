@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-373-appointment-card",
   "claimId": "84f821a5-e277-45cd-91f0-85e19dc95a73",
   "startedAt": "2026-10-09T17:17:26.0624004+05:00",
-  "updatedAt": "2026-10-09T18:00:04Z",
+  "updatedAt": "2026-10-09T23:01:38.4077283+05:00",
   "completedAt": null,
   "fixCount": 5,
   "relatedTaskIds": [],
@@ -91,6 +91,7 @@ Not established yet.
 - 2026-10-09T22:38:06.5614000+05:00 — Handed off for lead review: PR #293 against dev (head 6cac1a881), CI green (check, validate), merges cleanly. Status stays change_open until the PR merges.
 - 2026-10-09T22:51:24.5608921+05:00 — Task resumed.
 - 2026-10-09T23:00:20.8616472+05:00 — Review fixes pushed (79f9c28de); replied in all 12 threads; PR description updated below Claude wording; phone touch-scroll check still owed before merge.
+- 2026-10-09T23:01:38.4077283+05:00 — Handed off for lead review again after the review fixes: PR #293 against dev (head 79f9c28de), CI green (check, validate), merges cleanly. Status stays change_open until the PR merges.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
