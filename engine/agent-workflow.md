@@ -62,7 +62,7 @@ The user shows before/after screenshots in a weekly demo, so that small UI work 
 - Never put screenshots in the store or in any repository. They can show personal or customer data.
 - If the user says skip, or nothing visible changed, ask for nothing.
 - For every task, make sure the record's `summary` says in one plain sentence what changed for users, or which risk it removed.
-- When the user asks for the weekly demo, build it from that week's records and that week's screenshot folder.
+- When the user asks for the weekly demo, copy `~/.engineering-memory/profile/weekly-demo-template.html` to `demo.html` in that week's screenshot folder, and replace only its `demo-data` block. Take the work from that week's merged and open PRs and task records, and the images from that folder (file names only, because the page sits beside them). Sort it into 2–3 highlights shown live, also shipped, behind the scenes, and next week. Keep the page local; publish it only if the user asks.
 
 ## Store git rules
 
