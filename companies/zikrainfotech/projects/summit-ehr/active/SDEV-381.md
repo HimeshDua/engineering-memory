@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-381-pending-invite-schedule",
   "claimId": "19cccbc2-12c0-404f-b4c6-8ae81331cd6d",
   "startedAt": "2026-10-09T17:33:11.2432109+05:00",
-  "updatedAt": "2026-10-09T18:09:52.6403335+05:00",
+  "updatedAt": "2026-10-09T20:12:19.2476829+05:00",
   "completedAt": null,
-  "fixCount": 6,
+  "fixCount": 7,
   "relatedTaskIds": [],
   "overlapDecision": "Gates scheduling on invite status. #280 (SDEV-379) restyles the same settings provider row but does not change who can be scheduled; #271 is notifications; SDEV-373 is the appointment card UI.",
   "changeRequest": null
@@ -43,6 +43,9 @@ Scheduling decides eligibility from role and person type only (member + provider
 - Pending refusals in save-provider are 409, because the web client rewrites any 403 to a generic no-permission message.
 - Patients on the public page get the neutral 409 Provider is no longer eligible for booking; only staff see the invite reason.
 - Settings flags each provider invitePending for every reader (reception too); the booking dialog drops them, the calendar filter keeps them so existing appointments stay visible.
+- One bookable-provider rule on the web (scheduleCatalog): active, invite accepted, hours set, offering an active type; scheduleSetup reuses it.
+- View calendar dismiss only for type/provider gaps, because Team keeps a removed provider future appointments and staff must still move or cancel them.
+- User: fix all 9 /schedule gaps on this SDEV-381 branch, one commit per gap; gaps 3, 4 and 8 fixed in shared booking code (also /book, kiosk, patient reschedule) with patient-path tests.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -53,6 +56,7 @@ Scheduling decides eligibility from role and person type only (member + provider
 4. Web: Scheduling settings shows Invite pending, hides Set availability, and offers only Turn off for an earlier schedule.
 5. Seed and staging-auth: acceptSyntheticInvitation marks the synthetic accounts invite requests used.
 6. Review round 1: 409 for pending saves, neutral public wording, invitePending on settings providers, booking dialog filter, seed forbidden fallback, docs moved, staging test now exercises the call.
+7. Schedule page: Finish schedule setup overlay also lists an active appointment type and a provider with availability; booking stays off until both exist; View calendar dismisses it for type/provider gaps.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -70,6 +74,8 @@ Scheduling decides eligibility from role and person type only (member + provider
 - Live local check: the helper with the super-admin client marked the 5 seeded invites used; the real demo@demo.com invite was untouched.
 - After review fixes: API scheduling+management 240 pass; web scheduling 66 + provider-row fixture 8 pass; seed+staging 19 pass; biome lint/format clean; tsc --build clean.
 - Live local check: Medplum accepts ProjectMembership search by a comma list of profiles.
+- Schedule fix: web scheduling tests 68 pass (new schedule-setup DOM test, adapter tests); biome lint/format clean; tsc --build clean.
+- After rebase: API 240 pass; web scheduling+settings 123 pass with --isolate (as CI); DOM fixtures 10+3+2 pass; seed+staging 19 pass; biome lint/format clean; tsc --build clean.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -77,6 +83,17 @@ Scheduling decides eligibility from role and person type only (member + provider
 - 2026-10-09T17:33:11.2432109+05:00 — Task claimed.
 - 2026-10-09T17:33:57.2190546+05:00 — Before screenshot (Team page): C:\Users\User\Pictures\demo-shots\week-of-2026-10-05\SDEV-381-before.png,Before screenshot (Scheduling providers): C:\Users\User\Pictures\demo-shots\week-of-2026-10-05\SDEV-381-before-2.png,Seeded test accounts are created via the Medplum invite endpoint with a password, so each keeps an unused invite request and shows Invite pending although it can log in.
 - 2026-10-09T18:09:52.6403335+05:00 — Committed 00222ce34 on fix/sdev-381-pending-invite-schedule (amended after review round 1); second review round running.
+- 2026-10-09T18:17:33.1993357+05:00 — Review round 2 found nothing material (minor: duplicate searches for managers on settings load, project-filter test gap, own-row Change availability for password-made pending users). Local stack rebuilt from this worktree for user testing.
+- 2026-10-09T18:32:35.5551843+05:00 — Before screenshot (schedule booking dialog with no open times): C:\Users\User\Pictures\demo-shots\week-of-2026-10-05\SDEV-381-before-3.png
+- 2026-10-09T18:32:38.2583064+05:00 — Before screenshot (settings with the only provider inactive): C:\Users\User\Pictures\demo-shots\week-of-2026-10-05\SDEV-381-before-4.png
+- 2026-10-09T18:32:40.9183906+05:00 — User added scope: /schedule must show the Finish schedule setup overlay when nobody can be booked; audit /schedule for other weak states.
+- 2026-10-09T18:37:17.8008446+05:00 — Committed a8ec63a7f (schedule setup overlay). /schedule audit agent running.
+- 2026-10-09T18:41:27.4840778+05:00 — /schedule audit (not fixed yet): HIGH grid fixed to 09-18 hides earlier/later appointments; HIGH/MED any-provider search 400s past 20 roles (counts inactive/pending); MED types nobody can deliver dead-end at Choose a location; MED reschedule silently swaps provider/type/location; MED stale settings and generic 409s.
+- 2026-10-09T18:41:31.8753443+05:00 — /schedule audit lows: patient names only for first 100 patients and silent lookup failure; past/closed drag drops day silently; read failures use booking-write wording; deep-link error not dismissable.
+- 2026-10-09T18:41:36.1677645+05:00 — Overlay commit amended to 2465aff38: provider users see Your availability instead of clinic-wide wording.
+- 2026-10-09T19:22:26.4648328+05:00 — Rebased onto origin/dev 036e87287 (includes #280 settings UI): commits now 68061c19f and c9abb4546; one conflict in ProviderRow status resolved so Invite pending always shows a StatusNote.
+- 2026-10-09T19:24:03.2015704+05:00 — Re-checked the 9 /schedule gaps on latest dev: all still present (dev did not touch those files). Fixed the knock-on in this branch: booking dialog lists only types a bookable provider offers. Overlay commit now 2nd on branch.
+- 2026-10-09T20:12:19.2476829+05:00 — Gap 2 API part committed 872ca573b (any-provider cap counts only active providers offering the type/location; shared narrowProvider message). Two Opus agents working in .worktrees/sdev-381-gaps-calendar (gaps 1, 5a, 6, 7a, 9) and .worktrees/sdev-381-gaps-booking (gaps 2 web, 3, 4, 5b, 7b/c, 8).
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

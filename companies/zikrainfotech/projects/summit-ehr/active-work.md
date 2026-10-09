@@ -9,8 +9,8 @@
 - Branch: `feat/sdev-373-appointment-card`
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-373-appointment-card`
 - Change request: Not opened
-- Fixes recorded: 1
-- Updated: 2026-10-09T18:15:01.8197805+05:00
+- Fixes recorded: 3
+- Updated: 2026-10-09T20:17:14.3557540+05:00
 
 ## SDEV-381: Team Member can be on Schedule
 
@@ -19,15 +19,5 @@
 - Branch: `fix/sdev-381-pending-invite-schedule`
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-381-pending-invite-schedule`
 - Change request: Not opened
-- Fixes recorded: 6
-- Updated: 2026-10-09T18:09:52.6403335+05:00
-
-## SDEV-379: Improve Settings UI/UX
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `ui/sdev-379-settings-ui`
-- Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-379-settings-ui`
-- Change request: github #280 (open): https://github.com/Summit-EHR/summit-ehr/pull/280
-- Fixes recorded: 0
-- Updated: 2026-10-09T18:05:10.2209711+05:00
+- Fixes recorded: 7
+- Updated: 2026-10-09T20:12:19.2476829+05:00

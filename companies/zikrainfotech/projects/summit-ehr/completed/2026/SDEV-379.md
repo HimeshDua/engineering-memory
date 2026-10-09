@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-379",
   "title": "Improve Settings UI/UX",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "ui/sdev-379-settings-ui",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-379-settings-ui",
   "claimId": "aa14c9ed-5b94-4ba0-8183-0bcc9d1cf9be",
   "startedAt": "2026-10-09T15:39:54.5856650+05:00",
-  "updatedAt": "2026-10-09T18:05:10.2209711+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-10-09T13:55:35Z",
+  "completedAt": "2026-10-09T13:55:35Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Takes over the settings redesign from PR 277 (SDEV-369 keeps only the sidebar colours); PR 82 is the ignored ai-chat umbrella; PR 272 is patient self check-in and only shares the kiosk settings form file",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "280",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/280",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "ui/sdev-379-settings-ui",
     "title": "Improve Settings UI/UX (SDEV-379)",
-    "updatedAt": "2026-10-09T12:59:00Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-10-09T13:55:39Z",
+    "mergedAt": "2026-10-09T13:55:35Z",
+    "closedAt": "2026-10-09T13:55:35Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -78,6 +78,7 @@ No fixes recorded yet.
 - 2026-10-09T17:59:24.0460199+05:00 — Resolved 14 review comments on PR 280 (abdullahz360): one navigation context and current page, configurable landing page (receptionist to Scheduling), clinic named on Team only for another clinic, inert loading wrapper, shared section metadata, shared save bar and switch row, initials and QR helpers, one link style, DataTable edge padding/size/actions; kept the settings menu design and replied why; design.md updated; an Opus bug hunt found 4 LOW issues, all fixed; 1871 web and repo tests, lint and full typecheck pass; replied on every comment; pushed 5d2a63759
 - 2026-10-09T18:02:41.5926356+05:00 — Handed off for lead review again after the review fixes: PR #280 against dev (head 5d2a63759), CI green (check, validate), merges cleanly, every review comment answered. Status stays change_open until the PR merges.
 - 2026-10-09T18:04:26.7466783+05:00 — After screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-10-05\SDEV-379-after.png
+- 2026-10-09T13:55:35Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

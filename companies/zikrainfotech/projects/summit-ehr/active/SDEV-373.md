@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-373-appointment-card",
   "claimId": "84f821a5-e277-45cd-91f0-85e19dc95a73",
   "startedAt": "2026-10-09T17:17:26.0624004+05:00",
-  "updatedAt": "2026-10-09T18:15:01.8197805+05:00",
+  "updatedAt": "2026-10-09T20:17:14.3557540+05:00",
   "completedAt": null,
-  "fixCount": 1,
+  "fixCount": 3,
   "relatedTaskIds": [],
   "overlapDecision": "Encounter stack #261-#267 and #276 (shahzebumerzkr) add rows and actions inside the appointment sheet; SDEV-373 only replaces the sheet surface with an anchored card and compacts its layout. Based on dev; expect textual conflicts and agree merge order before merging.",
   "changeRequest": null
@@ -40,11 +40,14 @@ Not established yet.
 ## Decisions
 <!-- engineering-memory:decisions:start -->
 - Anchored popover card over a docked side panel: keeps the calendar visible without squeezing the 5-day grid; user approved the mockup (artifact Bb6v9bbuJGifRY4X58JPWz).,Patient booking page (/book) keeps its sheet and layout exactly as before, per the user; only the schedule uses the card.,Card is modal="trap-focus" (calendar clickable, keyboard stays in card) and switches to modal=true while a change is confirmed, so a typed cancel reason cannot be left behind by a calendar click.,Patient messages start closed in the card and the polling window restarts when they are opened.,Did not reformat popover.tsx, delivery-history.tsx or schedule-calendar.tsx: their biome format drift exists on dev and CI runs lint only.
+- User rule: the same words in one view is bad UX. Card says each thing once: cancel reason field labelled Reason replaces the visible question (still announced), one-line confirmations use Confirm, Back is the safe choice; /book wording unchanged.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
 1. Card footer groups ending and forward actions so Check in never wraps under Cancel appointment.,Chip anchor keeps the click-time position when the chip leaves the page (month view overflow list).,Schedule keeps the visit selected during a reschedule, so the card reopens focused on Reschedule (pre-existing refocus bug).,Card returns focus to the current visit on close unless focus already moved on; keeps the last visit while it fades; Close disabled while confirming.,Status announced in the card description; Patient messages heading demoted to h3; long titles wrap.
+2. Card text trimmed: no year in this year, am/pm once, clinic zone only for a viewer in another zone, place without in-person mode or country, empty messages line without repeating messages.
+3. Schedule booking dialog closes on an outside click through the same unsaved-choices guard as Escape (closeOnOutsideClick prop, off for /book).
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -64,6 +67,8 @@ Not established yet.
 - 2026-10-09T17:31:29.2931415+05:00 — Before screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-10-05\SDEV-373-before.png,Implemented on feat/sdev-373-appointment-card (local commit, not pushed); Opus review running.
 - 2026-10-09T17:50:46.3497155+05:00 — Review fixes amended into one local commit 084a9d074; not pushed; waiting for the after screenshot and the go-ahead to push and open a PR.
 - 2026-10-09T18:15:01.8197805+05:00 — Pushed feat/sdev-373-appointment-card (084a9d074, 1 commit on dev); no PR yet; after screenshot still owed.
+- 2026-10-09T20:15:29.5638219+05:00 — Merged origin/dev into the branch (7412d54c4) and committed wording plus outside-click fix (24fb761d8); web container runs the branch; push pending.
+- 2026-10-09T20:17:14.3557540+05:00 — Pushed 24fb761d8 (wording, outside-click close, dev merge); no PR yet; after screenshot still owed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
