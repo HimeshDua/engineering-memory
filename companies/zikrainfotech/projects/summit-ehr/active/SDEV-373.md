@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-373-appointment-card",
   "claimId": "84f821a5-e277-45cd-91f0-85e19dc95a73",
   "startedAt": "2026-10-09T17:17:26.0624004+05:00",
-  "updatedAt": "2026-10-09T21:57:16.3191599+05:00",
+  "updatedAt": "2026-10-09T17:20:52Z",
   "completedAt": null,
   "fixCount": 4,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/sdev-373-appointment-card",
     "title": "Open schedule appointments in a card beside the visit (SDEV-373)",
-    "updatedAt": "2026-10-09T16:57:07Z",
+    "updatedAt": "2026-10-09T17:20:52Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -83,12 +83,20 @@ Not established yet.
 - 2026-10-09T20:17:14.3557540+05:00 — Pushed 24fb761d8 (wording, outside-click close, dev merge); no PR yet; after screenshot still owed.
 - 2026-10-09T21:54:33.8640042+05:00 — Pushed 4fa7379c5 with six live-review fixes; no PR yet; after screenshot still owed.
 - 2026-10-09T21:57:16.3191599+05:00 — Opened PR #293 to dev; CI pending; merge order with encounter stack to agree; after screenshot still owed.
+- 2026-10-09T22:20:48.4520126+05:00 — After screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-10-05\SDEV-373-after.png
+- 2026-10-09T22:20:51.1723110+05:00 — Unused-code sweep: nothing left unused by the PR; sheet path stays for /book; deliveryReason un-exported (6cac1a881, pushed to PR #293).
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
-My Wording:
+My Wording: Removed Sheet of schedule and used modal for it, Now user can easily close the modal by clicking outside of it
 
+<img width="1919" height="1033" alt="image" src="https://github.com/user-attachments/assets/f8f8ccd8-6d20-43ac-a594-2b0559074804" />
+
+
+
+
+https://www.loom.com/share/4f64ed30f1c847b5ac674750df105b28
 
 Claude's Wording:
 
@@ -119,29 +127,4 @@ SDEV-373: on the staff schedule, clicking an appointment opens a card beside it 
 - `AppointmentDetails` takes `surface="card"` and `anchor`; `AppointmentAction` takes `surface` and `leave`; `BookerDialog` takes `closeOnOutsideClick`.
 - `format.ts` gains `streetAddress` and `weekdayDate`; `time-format.ts` gains `shortTimeRange`.
 
-## Verification
-
-- [x] Tests were added first: `apps/web/src/components/scheduling/__tests__/appointment-card.dom.test.tsx` (14 cases: layout and wording, each way to close, the typed-reason guard, reschedule refocus, a detached chip, a linked visit, the announced status, `/book` keeping its sheet) and a booking-dialog outside-click case in `refresh.dom.tsx`. Each behaviour test was run against the code without its fix and failed.
-- [x] Narrow tests pass: `bun test` for the appointment-card, public-booking, refresh and schedule-load DOM suites, `tests/stack/ui-policy.test.ts` and `apps/web/src/components/notifications/__tests__/notifications.test.tsx`.
-- [x] `bun run typecheck`, root Biome lint on the edited files with `--diagnostic-level=error`, and `bun run lint:css` pass.
-- [ ] Fresh `make check` was not run locally; CI runs it.
-- [x] Two Opus reviews (behaviour; UI policy and accessibility) of the first version; every real finding was fixed. Later fixes from live testing were checked with the tests above, not re-reviewed.
-- [x] No secrets, PHI or production identifiers.
-- [x] The popover change has its header and ledger row updated.
-
-## Architecture and security impact
-
-Web only: no API, data or permission changes. The card offers exactly the actions `allowedActions` already permits, and authorization stays on the server.
-
-## Merge order
-
-The open encounter stack #261–#267 and #276 edits `appointment-details.tsx`, `schedule-calendar.tsx`, `appointment-actions.tsx` and `delivery-history.tsx`. Its new rows and buttons (Insurance, Paperwork, Open visit, Mark entered in error, the video link) need to go into the card, or they will show only on `/book`'s sheet. Whichever lands second resolves the conflicts; agree the order before merging.
-
-<!-- codesmith:footer -->
----
-<a href="https://app.blacksmith.sh/Summit-EHR/codesmith/summit-ehr/pr/293?autoLogin=true&ref=codesmith_pr_footer"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-dark-v3.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-light-v3.svg"><img alt="View with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-dark-v3.svg"></picture></a> <a href="https://backend.blacksmith.sh/track/enable-autofix?expires=1794157026&installation_model_id=432349&pr_number=293&ref=codesmith_pr_footer&repository=Summit-EHR%2Fsummit-ehr&return_to=https%3A%2F%2Fgithub.com%2FSummit-EHR%2Fsummit-ehr%2Fpull%2F293&signature=c579be8791abab509054f554f5178a10559dbb2e620da673fc26b0ca18790f58"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-light.svg"><img alt="Autofix with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark.svg"></picture></a>
-<sup>Need help on this PR? Tag <code>@codesmith</code> with what you need. Autofix is disabled.</sup>
-
-<!-- codesmith:autofix:disabled -->
-<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->

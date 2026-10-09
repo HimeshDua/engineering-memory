@@ -10,7 +10,7 @@
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-373-appointment-card`
 - Change request: github #293 (open): https://github.com/Summit-EHR/summit-ehr/pull/293
 - Fixes recorded: 4
-- Updated: 2026-10-09T21:57:16.3191599+05:00
+- Updated: 2026-10-09T17:20:52Z
 
 ## SDEV-381: Team Member can be on Schedule
 
