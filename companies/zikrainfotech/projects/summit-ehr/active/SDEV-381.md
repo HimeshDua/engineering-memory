@@ -5,18 +5,29 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-381",
   "title": "Team Member can be on Schedule",
-  "status": "in_progress",
+  "status": "change_open",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "fix/sdev-381-pending-invite-schedule",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-381-pending-invite-schedule",
   "claimId": "19cccbc2-12c0-404f-b4c6-8ae81331cd6d",
   "startedAt": "2026-10-09T17:33:11.2432109+05:00",
-  "updatedAt": "2026-10-09T21:24:49.0169044+05:00",
+  "updatedAt": "2026-10-09T22:43:10.0387264+05:00",
   "completedAt": null,
   "fixCount": 9,
   "relatedTaskIds": [],
   "overlapDecision": "Gates scheduling on invite status. #280 (SDEV-379) restyles the same settings provider row but does not change who can be scheduled; #271 is notifications; SDEV-373 is the appointment card UI.",
-  "changeRequest": null
+  "changeRequest": {
+    "provider": "github",
+    "id": "299",
+    "url": "https://github.com/Summit-EHR/summit-ehr/pull/299",
+    "state": "open",
+    "isDraft": false,
+    "sourceBranch": "fix/sdev-381-pending-invite-schedule",
+    "title": "SDEV-381 umbrella: pending invites off the schedule and /schedule hardening (review only, do not merge)",
+    "updatedAt": "2026-10-09T17:42:43Z",
+    "mergedAt": null,
+    "closedAt": null
+  }
 }
 engineering-memory:metadata:end -->
 
@@ -102,9 +113,46 @@ Scheduling decides eligibility from role and person type only (member + provider
 - 2026-10-09T20:12:19.2476829+05:00 — Gap 2 API part committed 872ca573b (any-provider cap counts only active providers offering the type/location; shared narrowProvider message). Two Opus agents working in .worktrees/sdev-381-gaps-calendar (gaps 1, 5a, 6, 7a, 9) and .worktrees/sdev-381-gaps-booking (gaps 2 web, 3, 4, 5b, 7b/c, 8).
 - 2026-10-09T20:43:25.4508396+05:00 — Integrated both agent branches; history rewritten to 11 commits on 036e87287 (backup tip c1370dd99 in reflog). Temporary worktrees .worktrees/sdev-381-gaps-{calendar,booking} and branches wip/sdev-381-gaps-* to delete after user approval. Final Opus review round running.
 - 2026-10-09T21:24:49.0169044+05:00 — Handoff: branch fix/sdev-381-pending-invite-schedule at f59f10ff6, not pushed, no PR yet. Waiting on user browser test and after screenshots. Temp worktrees/branches wip/sdev-381-gaps-* and wip/sdev-381-review-* await delete approval. Staging needs setup-staging-auth --apply --test-accounts after deploy.
+- 2026-10-09T22:43:10.0387264+05:00 — Pushed and opened: umbrella #299 (review only, do not merge) and stacked split PRs #295 A invite rule + setup overlay, #296 B schedule page, #297 C messages + fresh data, #298 D booking choices. Merge #295 to #298 in order, no squash. B-D titled SDEV-381 follow-up until tickets exist.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
-Not created yet.
+My Wording:
+
+<!-- Add your summary and Loom link here. -->
+
+Claude's Wording:
+
+## Blueprint milestone
+
+**Umbrella for review only: do not merge.** This PR holds the whole SDEV-381 change in one diff, for reviewing in the browser. The split PRs below are the ones that merge, in order.
+
+**SDEV-381** keeps a team member whose invite is still pending off the schedule. While testing it, an audit of the staff /schedule page found nine more gaps; they are fixed here too, one commit each.
+
+| Split PR | What | Commits |
+|---|---|---|
+| #295 | Pending invites off the schedule; "Finish schedule setup" when nobody can be booked (the ticket) | 2 |
+| #296 | /schedule: early/late hours on the grid, every patient named, dismissible link error | 3 |
+| #297 | Clear load and conflict messages, fresh settings, past and empty days | 3 |
+| #298 | Booking: deliverable types only, any-provider limit, honest reschedule (shared with /book, kiosk, patient reschedule) | 3 |
+
+Merge #295 → #296 → #297 → #298 in order, with a merge commit or "rebase and merge", not squash. Each commit typechecks on its own, and each split branch was checked on its own (see each PR).
+
+## Verification
+
+Each split branch was checked on its own tip; see each split PR for its exact commands and counts. At this umbrella's tip (`f59f10ff6`): API 242, web 172 and stack 31 tests pass (`bun test --isolate`); biome lint and format are clean; `tsc --build` is clean on every commit. Not run locally: the full `bun run test:unit`, `bun run build` and `make check` (CI runs them). Browser check: still to do.
+
+## Architecture and security impact
+
+See each split PR. In short: new server-side scheduling gates on invite status (no new permissions); seed and staging scripts mark their own test accounts' invites used (super admin); shared booking code changes behaviour on /book, the kiosk and patient reschedule. **Staging follow-up after deploy:** `bun scripts/setup-staging-auth.mjs --apply --test-accounts`.
+
+<!-- codesmith:footer -->
+---
+<a href="https://app.blacksmith.sh/Summit-EHR/codesmith/summit-ehr/pr/299?autoLogin=true&ref=codesmith_pr_footer"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-dark-v3.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-light-v3.svg"><img alt="View with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-dark-v3.svg"></picture></a> <a href="https://backend.blacksmith.sh/track/enable-autofix?expires=1794159734&installation_model_id=432349&pr_number=299&ref=codesmith_pr_footer&repository=Summit-EHR%2Fsummit-ehr&return_to=https%3A%2F%2Fgithub.com%2FSummit-EHR%2Fsummit-ehr%2Fpull%2F299&signature=d4531467d250ffb4efac1055d3578055695ec8cb31c8edd9503cecabc0ce23fb"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-light.svg"><img alt="Autofix with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark.svg"></picture></a>
+<sup>Need help on this PR? Tag <code>@codesmith</code> with what you need. Autofix is disabled.</sup>
+
+<!-- codesmith:autofix:disabled -->
+<!-- /codesmith:footer -->
+
 <!-- engineering-memory:change-description:end -->
