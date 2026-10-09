@@ -72,7 +72,11 @@ When the user asks for the weekly demo:
 - Give each repository its own entry in `projects`, with its own numbers.
 - For a product that real customers use, show their feedback as a table: where, feedback, what was done, status. Add a note when a fix needs one more step before the customer sees it.
 - When a repository deploys from branches, check which branch each merged PR has reached (for example `stage` is Staging and `main` is Production). Show that as its status, and show the counts in `pipeline`.
+- Set each repository's usual status as `defaultStatus`. A status chip then shows only where a row differs, and the pipeline states the usual status once.
 - For other work, pick 2–3 highlights to show live. Group the rest by theme: functionality, experience, consistency, and reliability and safety.
+- Show unmerged work from active task records under `inProgress`, with its screenshots.
+- Look at every screenshot in the week's folder and use each one where it fits. A "before" saved for one task can also be the "before" of another task that changed the same page.
+- Set `updated` to the time you build the page.
 - End with next week's plan and the decisions needed. Open questions from PR descriptions are good decisions to list.
 - Use image file names only, because the page sits beside them. For an image saved in an earlier week, use a relative path such as `../week-of-<date>/<file>`.
 - Keep the page local. Publish it only if the user asks.
