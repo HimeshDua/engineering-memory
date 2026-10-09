@@ -42,13 +42,27 @@ Once per task, not before every edit:
 
 ## End of a task
 
-At handoff, completion, or close, do all three, without asking:
+At handoff or completion, first ask for the "after" screenshot (see the next section). Then, at handoff, completion, or close, do all three, without asking:
 
 1. Run `reconcile` for the repository.
 2. Commit the store: `git -C ~/.engineering-memory add -A && git -C ~/.engineering-memory commit -m "<task id>: <what changed>"`.
 3. Push it: `git -C ~/.engineering-memory push`. If the push is rejected because the remote moved, run `git -C ~/.engineering-memory pull --rebase` and push again.
 
 This push is an exception to the usual "ask before push" rule. Another session may have uncommitted record changes in the store; including them in your commit is fine.
+
+## Screenshots for the weekly demo
+
+The user shows before/after screenshots in a weekly demo, so that small UI work is visible. Ask only when a task changes what users see. Paths below are Windows paths; in WSL, `C:\Users\User` is `/mnt/c/Users/User`.
+
+- At the start of such a task, ask for one "before" screenshot.
+- At handoff for lead review, or at completion, ask for one "after" screenshot of the same view. Skip it if the task already has one and the view has not changed since.
+- The user presses Win+Shift+S and says "done". Take the newest image from `C:\Users\User\Pictures\Screenshots`, and look at it to confirm it shows the change.
+- Move it to `C:\Users\User\Pictures\demo-shots\week-of-<Monday's date>\<task-id>-before.png` (or `-after.png`). If the name is taken, add `-2`, `-3`.
+- `append` the Windows path to the record's `progress`, for example `After screenshot: C:\Users\User\Pictures\demo-shots\week-of-<date>\<task-id>-after.png`.
+- Never put screenshots in the store or in any repository. They can show personal or customer data.
+- If the user says skip, or nothing visible changed, ask for nothing.
+- For every task, make sure the record's `summary` says in one plain sentence what changed for users, or which risk it removed.
+- When the user asks for the weekly demo, build it from that week's records and that week's screenshot folder.
 
 ## Store git rules
 
