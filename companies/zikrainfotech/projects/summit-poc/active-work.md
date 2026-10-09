@@ -4,10 +4,10 @@
 
 ## FIX-CONVEX-ERROR-DATA: Show ConvexError data messages in production toasts
 
-- Status: In Progress
+- Status: Change Open
 - Related tasks: None
 - Branch: `fix/convex-error-data-messages`
 - Worktree: `/home/hems/projects/summit-poc/.worktrees/convex-error-data-messages`
-- Change request: Not opened
+- Change request: github #131 (open): https://github.com/Summit-EHR/summit-poc/pull/131
 - Fixes recorded: 0
-- Updated: 2026-10-09T14:34:13.7921594+05:00
+- Updated: 2026-10-09T09:35:24Z
