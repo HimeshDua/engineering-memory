@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-373-appointment-card",
   "claimId": "84f821a5-e277-45cd-91f0-85e19dc95a73",
   "startedAt": "2026-10-09T17:17:26.0624004+05:00",
-  "updatedAt": "2026-10-09T22:38:06.5614000+05:00",
+  "updatedAt": "2026-10-09T18:00:04Z",
   "completedAt": null,
-  "fixCount": 4,
+  "fixCount": 5,
   "relatedTaskIds": [],
   "overlapDecision": "Encounter stack #261-#267 and #276 (shahzebumerzkr) add rows and actions inside the appointment sheet; SDEV-373 only replaces the sheet surface with an anchored card and compacts its layout. Based on dev; expect textual conflicts and agree merge order before merging.",
   "changeRequest": {
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/sdev-373-appointment-card",
     "title": "Open schedule appointments in a card beside the visit (SDEV-373)",
-    "updatedAt": "2026-10-09T17:20:52Z",
+    "updatedAt": "2026-10-09T18:00:04Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -52,6 +52,7 @@ Not established yet.
 <!-- engineering-memory:decisions:start -->
 - Anchored popover card over a docked side panel: keeps the calendar visible without squeezing the 5-day grid; user approved the mockup (artifact Bb6v9bbuJGifRY4X58JPWz).,Patient booking page (/book) keeps its sheet and layout exactly as before, per the user; only the schedule uses the card.,Card is modal="trap-focus" (calendar clickable, keyboard stays in card) and switches to modal=true while a change is confirmed, so a typed cancel reason cannot be left behind by a calendar click.,Patient messages start closed in the card and the polling window restarts when they are opened.,Did not reformat popover.tsx, delivery-history.tsx or schedule-calendar.tsx: their biome format drift exists on dev and CI runs lint only.
 - User rule: the same words in one view is bad UX. Card says each thing once: cancel reason field labelled Reason replaces the visible question (still announced), one-line confirmations use Confirm, Back is the safe choice; /book wording unchanged.
+- Kept the trimmed patient-message wording (user choice) but fixed what the review showed lost meaning; kept outside-click close for new bookings (user asked) and added its test.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -60,6 +61,7 @@ Not established yet.
 2. Card text trimmed: no year in this year, am/pm once, clinic zone only for a viewer in another zone, place without in-person mode or country, empty messages line without repeating messages.
 3. Schedule booking dialog closes on an outside click through the same unsaved-choices guard as Escape (closeOnOutsideClick prop, off for /book).
 4. Card polish from live review: borderless status chips, step forward spans the footer, message tabs sized like buttons, card closes mid-question through the guard, open chip keeps its card, message rows trimmed and aligned, resend reason opens under its message.
+5. Review round 1 (abdullahz360): shared provider/place lines and rows for sheet and card via MetaRow; one date/address/time helper each; TabsList size and StatusChip bordered options; card asks every form inside it (useUnsaved via UnsavedGuards context); chip found again by appointment id; sheet dead paths removed; Withdrawn and texting-service wording.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -87,6 +89,8 @@ Not established yet.
 - 2026-10-09T22:20:51.1723110+05:00 — Unused-code sweep: nothing left unused by the PR; sheet path stays for /book; deliveryReason un-exported (6cac1a881, pushed to PR #293).
 - 2026-10-09T22:33:07.0600704+05:00 — Handed off for lead review: PR #293 open, CI green (check, validate), reviewers requested; after screenshot filed.
 - 2026-10-09T22:38:06.5614000+05:00 — Handed off for lead review: PR #293 against dev (head 6cac1a881), CI green (check, validate), merges cleanly. Status stays change_open until the PR merges.
+- 2026-10-09T22:51:24.5608921+05:00 — Task resumed.
+- 2026-10-09T23:00:20.8616472+05:00 — Review fixes pushed (79f9c28de); replied in all 12 threads; PR description updated below Claude wording; phone touch-scroll check still owed before merge.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -111,22 +115,24 @@ SDEV-373: on the staff schedule, clicking an appointment opens a card beside it 
 - The patient's name leads, with the visit type beneath. A status other than booked shows as a borderless chip and is announced in the card's description.
 - When, Provider and Where are icon rows with screen-reader labels. Each thing is said once: no year in the current year, am or pm once, the clinic's zone only for a viewer in another zone, the place without its mode or country.
 - The step forward (Check in, Begin visit, Complete visit) spans the footer; the other actions share the row above.
-- Patient messages start folded, and polling counts from when they open. Rows line up with the card's icons; a message a newer update replaced reads "Replaced"; reasons leave out the channel their row names; the resend reason opens under its message.
+- Patient messages start folded, and polling counts from when they open. Rows line up with the card's icons; a message a newer update replaced reads "Replaced" and a withdrawn one "Withdrawn"; reasons leave out the channel their row names; the resend reason opens under its message.
 
 **Confirming a change in the card**
 - Cancelling asks for a Reason, beside Back and Cancel appointment; one-line confirmations name the action once and confirm with Confirm.
-- A click outside, Escape or Close closes the card through the question's own guard: at once with nothing typed, after "Leave without saving?" with a reason typed, and never while a request is pending. While a question is open, that click never acts on the calendar behind.
+- A click outside, Escape or Close asks every form in the card first (the question and a resend): it closes at once with nothing typed, asks "Leave without saving?" with a reason typed, and stays open while a request is pending or unconfirmed. While a question is open, that click never acts on the calendar behind.
 
 **Other behaviour**
 - Clicking the open visit keeps its card open; clicking another moves the card there.
-- A chip that leaves the page (the month view's overflow list) leaves the card where it was; a visit opened from a link opens near the top of the screen.
+- A chip a refresh replaces is found again by its appointment id; a chip that leaves the page (the month view's overflow list) leaves the card where it was; a visit opened from a link opens near the top of the screen.
 - Closing returns focus to the visit unless focus has already moved on, and the card keeps its content while it fades.
 - Back from a reschedule left unbooked, the card reopens on Reschedule. The schedule now keeps the visit selected during a reschedule, which fixes an older refocus bug.
-- The schedule's booking dialog closes on a click outside, through the same unsaved-choices guard as Escape.
+- The schedule's booking dialog, for a new booking or a reschedule, closes on a click outside, through the same unsaved-choices guard as Escape.
 
-**Shared code** (all new props default to today's behaviour)
-- `ui/popover.tsx`: content passes `anchor` and `collisionPadding` to its positioner and `PopoverClose` is exported; header and PROVENANCE row updated.
-- `AppointmentDetails` takes `surface="card"` and `anchor`; `AppointmentAction` takes `surface` and `leave`; `BookerDialog` takes `closeOnOutsideClick`.
-- `format.ts` gains `streetAddress` and `weekdayDate`; `time-format.ts` gains `shortTimeRange`.
+**Shared code** (all new props and options default to today's behaviour)
+- `ui/popover.tsx`: content passes `anchor` and `collisionPadding` to its positioner and `PopoverClose` is exported. `ui/tabs.tsx`: `TabsList` takes `size="sm"`. Headers and PROVENANCE rows updated.
+- `StatusChip` takes `bordered`; `MetaRow` takes `className`; `BookerDialog` takes `closeOnOutsideClick`.
+- `AppointmentDetails` takes `surface="card"` and `anchor`; the sheet and the card share one provider line and one set of place lines. `AppointmentAction` takes `surface`.
+- `useUnsaved` registers with an `UnsavedGuards` context when a surface provides one, so the card asks every form inside it before closing.
+- `formatAddress` takes `{ short }`, `slotTimeRange` takes `{ shareHalf }`, and `weekdayDate(date, today)` adds the year only for another year; message times use intake's `dateTime()`.
 
 <!-- engineering-memory:change-description:end -->
