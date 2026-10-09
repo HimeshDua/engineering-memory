@@ -242,24 +242,26 @@ footer { margin: clamp(96px, 14vw, 152px) 0 0; padding: 28px 0 64px; border-top:
   function media(item) {
     var b = item.before, a = item.after;
     if (!b && !a) return null;
-    var hide = function (fig) { return function () { fig.remove(); }; };
-    if (b && a) {
-      var fig = el("figure", { cls: "ba" });
-      var after = el("img", { src: a, alt: "After: " + item.title });
-      var before = el("img", { cls: "before", src: b, alt: "Before: " + item.title });
-      var range = el("input", { type: "range", min: "0", max: "100", value: "50", "aria-label": "Compare before and after" });
-      range.addEventListener("input", function () { fig.style.setProperty("--pos", range.value + "%"); });
-      after.addEventListener("error", hide(fig));
-      [after, before, el("div", { cls: "line" }), el("span", { cls: "tag l", text: "Before" }), el("span", { cls: "tag r", text: "After" }), range]
-        .forEach(function (n) { fig.appendChild(n); });
-      return el("div", { cls: "media" }, [fig]);
+    // A missing file never shows a broken image: a pair falls back to the image that loads, and a lone image hides.
+    function single(src, isAfter) {
+      var shot = el("figure", { cls: "shot" });
+      var img = el("img", { src: src, alt: (isAfter ? "After: " : "Before: ") + item.title });
+      img.addEventListener("error", function () { shot.remove(); });
+      shot.appendChild(img);
+      shot.appendChild(el("span", { cls: "tag l", text: isAfter ? "After" : "Before" }));
+      return shot;
     }
-    var shot = el("figure", { cls: "shot" });
-    var img = el("img", { src: a || b, alt: (a ? "After: " : "Before: ") + item.title });
-    img.addEventListener("error", hide(shot));
-    shot.appendChild(img);
-    shot.appendChild(el("span", { cls: "tag l", text: a ? "After" : "Before" }));
-    return el("div", { cls: "media" }, [shot]);
+    if (!(b && a)) return el("div", { cls: "media" }, [single(a || b, !!a)]);
+    var fig = el("figure", { cls: "ba" });
+    var after = el("img", { src: a, alt: "After: " + item.title });
+    var before = el("img", { cls: "before", src: b, alt: "Before: " + item.title });
+    var range = el("input", { type: "range", min: "0", max: "100", value: "50", "aria-label": "Compare before and after" });
+    range.addEventListener("input", function () { fig.style.setProperty("--pos", range.value + "%"); });
+    after.addEventListener("error", function () { fig.replaceWith(single(b, false)); });
+    before.addEventListener("error", function () { fig.replaceWith(single(a, true)); });
+    [after, before, el("div", { cls: "line" }), el("span", { cls: "tag l", text: "Before" }), el("span", { cls: "tag r", text: "After" }), range]
+      .forEach(function (n) { fig.appendChild(n); });
+    return el("div", { cls: "media" }, [fig]);
   }
 
   function row(item, detailKey) {
