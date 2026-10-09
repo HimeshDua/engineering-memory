@@ -10,4 +10,14 @@
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-369-sidebar-colors`
 - Change request: github #277 (open): https://github.com/Summit-EHR/summit-ehr/pull/277
 - Fixes recorded: 0
-- Updated: 2026-10-09T01:17:07.4748665+05:00
+- Updated: 2026-10-09T15:44:17.7913380+05:00
+
+## SDEV-379: Improve Settings UI/UX
+
+- Status: Change Open
+- Related tasks: None
+- Branch: `ui/sdev-379-settings-ui`
+- Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-379-settings-ui`
+- Change request: github #280 (open): https://github.com/Summit-EHR/summit-ehr/pull/280
+- Fixes recorded: 0
+- Updated: 2026-10-09T15:44:10.5022411+05:00
