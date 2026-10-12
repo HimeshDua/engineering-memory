@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-381-pending-invite-schedule",
   "claimId": "19cccbc2-12c0-404f-b4c6-8ae81331cd6d",
   "startedAt": "2026-10-09T17:33:11.2432109+05:00",
-  "updatedAt": "2026-10-09T22:43:10.0387264+05:00",
+  "updatedAt": "2026-10-12T15:32:38.4309114+05:00",
   "completedAt": null,
   "fixCount": 9,
   "relatedTaskIds": [],
@@ -114,6 +114,7 @@ Scheduling decides eligibility from role and person type only (member + provider
 - 2026-10-09T20:43:25.4508396+05:00 — Integrated both agent branches; history rewritten to 11 commits on 036e87287 (backup tip c1370dd99 in reflog). Temporary worktrees .worktrees/sdev-381-gaps-{calendar,booking} and branches wip/sdev-381-gaps-* to delete after user approval. Final Opus review round running.
 - 2026-10-09T21:24:49.0169044+05:00 — Handoff: branch fix/sdev-381-pending-invite-schedule at f59f10ff6, not pushed, no PR yet. Waiting on user browser test and after screenshots. Temp worktrees/branches wip/sdev-381-gaps-* and wip/sdev-381-review-* await delete approval. Staging needs setup-staging-auth --apply --test-accounts after deploy.
 - 2026-10-09T22:43:10.0387264+05:00 — Pushed and opened: umbrella #299 (review only, do not merge) and stacked split PRs #295 A invite rule + setup overlay, #296 B schedule page, #297 C messages + fresh data, #298 D booking choices. Merge #295 to #298 in order, no squash. B-D titled SDEV-381 follow-up until tickets exist.
+- 2026-10-12T15:32:38.4309114+05:00 — Merged origin/dev (with the SDEV-373 appointment card) into the umbrella locally (2e925f07f, not pushed): kept selectSlot and the patient name field, took the card wiring, moved the unreadable-name test to the card title; 116 scheduling tests, typecheck and lint pass. Stack rebuilt on the umbrella.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
