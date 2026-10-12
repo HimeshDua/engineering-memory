@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-387-date-picker",
   "claimId": "e858a009-ecdc-492b-a13e-7909d2351724",
   "startedAt": "2026-10-12T20:06:29.1745034+05:00",
-  "updatedAt": "2026-10-12T20:33:47.7307088+05:00",
+  "updatedAt": "2026-10-12T22:05:22.2093203+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -66,6 +66,8 @@ No fixes recorded yet.
 - 2026-10-12T20:33:36.4008508+05:00 — Commit 2: scheduling date/hours, birth dates (6 sites), intake date questions, vitals and labs times moved onto the family.
 - 2026-10-12T20:33:39.9510322+05:00 — Two Opus reviews: fixed drill-down month under limits, typed range ends, preset clamping, wheel Save race, key direction, focus, slide direction, live reduced-motion, aria-required on buttons.
 - 2026-10-12T20:33:44.3988471+05:00 — Open: no browser or visual check run yet; button-variant required with name is not natively enforced; future time today is caught by the form schema, not the wheel; Firefox shows its own date icon too.
+- 2026-10-12T22:05:18.8834533+05:00 — Commit 4: PartialDatePicker on 11 chart history fields, intake dateTime/time questions, schedule title jumps to a date (clinic zone); 951 targeted tests pass.
+- 2026-10-12T22:05:22.2093203+05:00 — Temporary /date-time-demo page committed separately; must be deleted before merge. Local stack now runs from this worktree.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
