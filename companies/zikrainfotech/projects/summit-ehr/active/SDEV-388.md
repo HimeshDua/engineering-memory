@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-388",
   "claimId": "85398a27-4194-4a3d-934f-6210eb59cea9",
   "startedAt": "2026-10-12T18:57:26.8260122+05:00",
-  "updatedAt": "2026-10-12T19:00:33.4602690+05:00",
+  "updatedAt": "2026-10-12T19:00:50.0689973+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Not recorded yet.
+The AI chat composer no longer shows the privacy and patient-identifier small print under the input.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
