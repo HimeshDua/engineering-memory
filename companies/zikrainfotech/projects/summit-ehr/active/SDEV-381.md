@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-381-pending-invite-schedule",
   "claimId": "19cccbc2-12c0-404f-b4c6-8ae81331cd6d",
   "startedAt": "2026-10-09T17:33:11.2432109+05:00",
-  "updatedAt": "2026-10-12T13:53:22Z",
+  "updatedAt": "2026-10-12T19:01:53.7093494+05:00",
   "completedAt": null,
   "fixCount": 12,
   "relatedTaskIds": [],
@@ -130,6 +130,7 @@ Scheduling decides eligibility from role and person type only (member + provider
 - 2026-10-12T17:54:28.0094234+05:00 — Cleanup pushed on every PR, one commit each, merged forward and into umbrella 299 (2bd214cb9): 295 -92 lines, 296 -156, 297 -58, 298 -121 (dead appointmentSelection gone, typeSites shared, directory built once), 302 -71 (visitsAhead builds its actor list, shared VISIT_AHEAD_STATUSES), 303 (one grid clock), 304 (canLoadCalendar and dead footnote gone). CI vendor-name failure on 296+ fixed; CI green on 295-303. Four Opus bug reviews running (seeder, cleanup commits, API, web).
 - 2026-10-12T18:11:56.7007427+05:00 — Bug review (4 Opus agents) done. Seeder/staging in 295: no bug. Fixed and pushed: 296 grid-hours test used defaults; 297 restored patient booking-cap message check; 302 Team counts batched via shared lib/in-batches with failed counts left out, refused save says why when no count, guard query checks restored; 304 failed quiet refresh no longer disables every settings change. Open for the user: setup card blocks a running clinic's calendar when a type or provider goes missing after visits are booked (conflicts with user's no-skip decision); low: guard counts proposed/pending visits Summit cannot cancel, grid jumps on hour change, patient conflict copy.
 - 2026-10-12T18:53:58.7304704+05:00 — User decisions applied after review: setup card locks only when time zone or opening hours are missing (banner over a usable calendar otherwise); new API guard refuses turning off an appointment type with visits ahead (paged search, booked/arrived/checked-in); provider guard counts booked/arrived/checked-in only; grid keeps hours until new dates load; patient unnamed-conflict copy asks to try again. Second Opus review findings fixed. CI green on 295-304; PR bodies 296, 297, 302 (retitled), 304 and umbrella 299 updated below Claude's wording.
+- 2026-10-12T19:01:53.7093494+05:00 — Handed off for lead review: split PRs 295 (4994bc126), 296 (eb81a741a), 297 (2d5107028), 298 (44ba2d8e8), 302 (7f90e658a), 303 (8d6906812), 304 (5ecf17d60) stacked on dev, each CI green (check, validate) and mergeable; merge in order with a merge commit or rebase-and-merge, not squash. Umbrella 299 (a64dfc5af) is review only. Status stays change_open until the splits merge. Before merging 295: check staging for real providers with an active schedule and an unaccepted invite; run setup-staging-auth --apply --test-accounts only from the deployed dev commit (it resets staging test-account roles).
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
