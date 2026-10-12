@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-381-pending-invite-schedule",
   "claimId": "19cccbc2-12c0-404f-b4c6-8ae81331cd6d",
   "startedAt": "2026-10-09T17:33:11.2432109+05:00",
-  "updatedAt": "2026-10-12T16:23:21.3098870+05:00",
+  "updatedAt": "2026-10-12T13:53:22Z",
   "completedAt": null,
   "fixCount": 12,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "fix/sdev-381-pending-invite-schedule",
     "title": "SDEV-381 umbrella: pending invites off the schedule and /schedule hardening (review only, do not merge)",
-    "updatedAt": "2026-10-12T10:35:07Z",
+    "updatedAt": "2026-10-12T13:53:22Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -123,6 +123,13 @@ Scheduling decides eligibility from role and person type only (member + provider
 - 2026-10-12T15:40:03.5380414+05:00 — Synced the split stack with dev by merges (a 48f415202, b a028c82e0, c 8c4da10e3, d a40dfe961) and pushed the umbrella (2e925f07f); conflicts were the schedule card wiring and selectSlot, resolved as on the umbrella; d matches the umbrella tree exactly; each branch typechecks and passes the scheduling tests.
 - 2026-10-12T15:55:46.8771978+05:00 — Task resumed.
 - 2026-10-12T16:23:21.3098870+05:00 — Six local commits on the umbrella (c8e7169a8..7ac1b5139), not pushed; live on the local stack; settings hash scroll does not yet move focus (noted).
+- 2026-10-12T17:07:38.6937400+05:00 — Umbrella PR 299 pushed at 546e837f0: provider role/deactivate blocked while visits are booked, schedule setup card is a non-skippable checklist over the blurred calendar, past time shaded on the grid, scheduling settings reload on tab focus; latest dev (PR 301) merged in. Split PRs 295-298 not yet synced with these.
+- 2026-10-12T17:21:33.7562566+05:00 — Splits e, f, g built locally by cherry-pick, stacked on d: e fix/sdev-381-e-provider-guard (Team provider guard, API + Team page), f fix/sdev-381-f-past-time (past time shaded on the ReUI grid), g fix/sdev-381-g-setup-card (setup card checklist + settings reload on focus). Tip matches umbrella except dev PR 301 files. Each branch passed typecheck, lint on its files and its targeted tests. Not pushed; no PRs yet.
+- 2026-10-12T17:23:59.6009319+05:00 — Splits pushed and opened as stacked PRs: 302 provider guard (base 298), 303 past time on the grid (base 302), 304 setup card + settings reload on focus (base 303). Bodies follow the 295-298 format; stack lines in 295-298 and umbrella 299 do not list them yet.
+- 2026-10-12T17:32:33.2052535+05:00 — Started cleanup across the stack (user request): remove duplicated code and trim tests to the important ones, one PR at a time in stack order (295, 296, 297, 298, 302, 303, 304), each committed, pushed and merged forward. CI on 296+ fails on the ui-foundation vendor-name rule (fixture error text says Medplum); fix goes in 296.
+- 2026-10-12T17:54:28.0094234+05:00 — Cleanup pushed on every PR, one commit each, merged forward and into umbrella 299 (2bd214cb9): 295 -92 lines, 296 -156, 297 -58, 298 -121 (dead appointmentSelection gone, typeSites shared, directory built once), 302 -71 (visitsAhead builds its actor list, shared VISIT_AHEAD_STATUSES), 303 (one grid clock), 304 (canLoadCalendar and dead footnote gone). CI vendor-name failure on 296+ fixed; CI green on 295-303. Four Opus bug reviews running (seeder, cleanup commits, API, web).
+- 2026-10-12T18:11:56.7007427+05:00 — Bug review (4 Opus agents) done. Seeder/staging in 295: no bug. Fixed and pushed: 296 grid-hours test used defaults; 297 restored patient booking-cap message check; 302 Team counts batched via shared lib/in-batches with failed counts left out, refused save says why when no count, guard query checks restored; 304 failed quiet refresh no longer disables every settings change. Open for the user: setup card blocks a running clinic's calendar when a type or provider goes missing after visits are booked (conflicts with user's no-skip decision); low: guard counts proposed/pending visits Summit cannot cancel, grid jumps on hour change, patient conflict copy.
+- 2026-10-12T18:53:58.7304704+05:00 — User decisions applied after review: setup card locks only when time zone or opening hours are missing (banner over a usable calendar otherwise); new API guard refuses turning off an appointment type with visits ahead (paged search, booked/arrived/checked-in); provider guard counts booked/arrived/checked-in only; grid keeps hours until new dates load; patient unnamed-conflict copy asks to try again. Second Opus review findings fixed. CI green on 295-304; PR bodies 296, 297, 302 (retitled), 304 and umbrella 299 updated below Claude's wording.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -141,12 +148,15 @@ Claude's Wording:
 
 | Split PR | What | Commits |
 |---|---|---|
-| #295 | Pending invites off the schedule; "Finish schedule setup" when nobody can be booked (the ticket) | 2 |
-| #296 | /schedule: early/late hours on the grid, every patient named, dismissible link error | 3 |
-| #297 | Clear load and conflict messages, fresh settings, past and empty days | 3 |
-| #298 | Booking: deliverable types only, any-provider limit, honest reschedule (shared with /book, kiosk, patient reschedule) | 3 |
+| #295 | Pending invites off the schedule; "Finish schedule setup" when nobody can be booked (the ticket) | 3 |
+| #296 | /schedule: early/late hours on the grid, every patient named, dismissible link error | 6 |
+| #297 | Clear load and conflict messages, fresh settings, past and empty days | 7 |
+| #298 | Booking: deliverable types only, any-provider limit, honest reschedule (shared with /book, kiosk, patient reschedule) | 4 |
+| #302 | A provider with booked visits can't have their role changed or be deactivated, and a type with booked visits can't be turned off (API rules + Team page) | 6 |
+| #303 | /schedule: time already gone is shaded and can't be dragged | 3 |
+| #304 | /schedule: setup checklist that locks only a new clinic, a banner otherwise; Scheduling settings reload on tab focus | 10 |
 
-Merge #295 → #296 → #297 → #298 in order, with a merge commit or "rebase and merge", not squash. Each commit typechecks on its own, and each split branch was checked on its own (see each PR).
+Merge #295 → #296 → #297 → #298 → #302 → #303 → #304 in order, with a merge commit or "rebase and merge", not squash. Each commit typechecks on its own, and each split branch was checked on its own (see each PR).
 
 ## Verification
 
@@ -163,5 +173,8 @@ See each split PR. In short: new server-side scheduling gates on invite status (
 
 <!-- codesmith:autofix:disabled -->
 <!-- /codesmith:footer -->
+
+
+
 
 <!-- engineering-memory:change-description:end -->

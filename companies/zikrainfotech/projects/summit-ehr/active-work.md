@@ -10,7 +10,7 @@
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-381-pending-invite-schedule`
 - Change request: github #299 (open): https://github.com/Summit-EHR/summit-ehr/pull/299
 - Fixes recorded: 12
-- Updated: 2026-10-12T16:23:21.3098870+05:00
+- Updated: 2026-10-12T13:53:22Z
 
 ## SDEV-371: Bulk delete patients and intake packets
 
