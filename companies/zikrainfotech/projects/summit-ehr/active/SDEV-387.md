@@ -5,18 +5,29 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-387",
   "title": "Date picker UI",
-  "status": "in_progress",
+  "status": "change_open",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "feat/sdev-387-date-picker",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-387-date-picker",
   "claimId": "e858a009-ecdc-492b-a13e-7909d2351724",
   "startedAt": "2026-10-12T20:06:29.1745034+05:00",
-  "updatedAt": "2026-10-12T22:05:22.2093203+05:00",
+  "updatedAt": "2026-10-12T22:59:10.9616908+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "No open PR or record builds a date/time picker; only #274/#281/#292 touch DOB/template-preview files, handled at rebase",
-  "changeRequest": null
+  "changeRequest": {
+    "provider": "github",
+    "id": "309",
+    "url": "https://github.com/Summit-EHR/summit-ehr/pull/309",
+    "state": "open",
+    "isDraft": false,
+    "sourceBranch": "feat/sdev-387-3-chart-schedule-pickers",
+    "title": "Date and time pickers, part 3: chart history dates and schedule go-to-date (SDEV-387)",
+    "updatedAt": "2026-10-12T17:57:01Z",
+    "mergedAt": null,
+    "closedAt": null
+  }
 }
 engineering-memory:metadata:end -->
 
@@ -57,6 +68,7 @@ No fixes recorded yet.
 ## Verification performed
 <!-- engineering-memory:verification:start -->
 - tsc web, biome lint repo, stylelint, ui-policy, 359 targeted tests across patient-chart, intake, scheduling, universal, video-visit, patients: all pass.
+- Each split branch verified on its own: tsc --build 0 errors, biome lint clean, stylelint clean, 1,021 tests pass (ui-policy, universal, scheduling, patient-intake, patient-chart, video-visit, lib, patients); CI check and validate green on #307, #308, #309.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -68,9 +80,36 @@ No fixes recorded yet.
 - 2026-10-12T20:33:44.3988471+05:00 — Open: no browser or visual check run yet; button-variant required with name is not natively enforced; future time today is caught by the form schema, not the wheel; Firefox shows its own date icon too.
 - 2026-10-12T22:05:18.8834533+05:00 — Commit 4: PartialDatePicker on 11 chart history fields, intake dateTime/time questions, schedule title jumps to a date (clinic zone); 951 targeted tests pass.
 - 2026-10-12T22:05:22.2093203+05:00 — Temporary /date-time-demo page committed separately; must be deleted before merge. Local stack now runs from this worktree.
+- 2026-10-12T22:57:21.8928024+05:00 — Change-request branch mismatch accepted: Split PR of umbrella feat/sdev-387-date-picker (kept local, no umbrella PR)
+- 2026-10-12T22:59:04.4807052+05:00 — Handed off for lead review: stacked PRs #307 (picker family, on dev, head 1a871d41c) -> #308 (scheduling, birth dates, intake, vitals, head a39e0ad9a) -> #309 (chart history dates, schedule go-to-date, head 2a8dc3d2a); CI green (check, validate) on all three, all mergeable. Merge in order, no squash until #309. No umbrella PR (user asked); umbrella branch kept local. Status stays change_open until the PRs merge.
+- 2026-10-12T22:59:07.6615341+05:00 — Demo page /date-time-demo kept local only: untracked and listed in git info/exclude; backup branch backup/sdev-387-with-demo holds the commits that had it.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
-Not created yet.
+My Wording:
+
+<!-- Add your summary and Loom link here. -->
+
+Claude's Wording:
+
+## Blueprint milestone
+
+SDEV-387, part 3 of 3: chart history dates and the schedule.
+
+- **Chart history dates** in problems (onset, resolved), allergies (onset, last reaction), medications (start, end), immunizations, procedures, screenings and care plans use `PartialDatePicker`. People still type `2019`, `2019-03` or `2019-03-15`; the calendar picks at the chosen precision.
+- **Schedule:** the week title opens a calendar to jump to any day. The pick lands on the clinic's day whatever zone the browser is in. `event-calendar-nav` now exports its parts so scheduling composes its own nav; header updated.
+
+**Stack:** #307 → #308 → **#309**. This is the last; it may be squashed.
+
+**Checks run on this branch:** `tsc --build` (0 errors), `biome lint` (no errors), stylelint, and 1,021 tests across `tests/stack/ui-policy`, `components/{universal,scheduling,patient-intake,patient-chart,video-visit}`, `lib` and `app/(staff)/patients`: all pass. Not run: browser or end-to-end checks.
+
+<!-- codesmith:footer -->
+---
+<a href="https://app.blacksmith.sh/Summit-EHR/codesmith/summit-ehr/pr/309?autoLogin=true&ref=codesmith_pr_footer"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-dark-v3.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-light-v3.svg"><img alt="View with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-dark-v3.svg"></picture></a> <a href="https://backend.blacksmith.sh/track/enable-autofix?expires=1794419805&installation_model_id=432349&pr_number=309&ref=codesmith_pr_footer&repository=Summit-EHR%2Fsummit-ehr&return_to=https%3A%2F%2Fgithub.com%2FSummit-EHR%2Fsummit-ehr%2Fpull%2F309&signature=ec1dd21e4e54722bd1f1a3fb7b5831a758e2233fc354c105c91b06bc0913f2c9"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-light.svg"><img alt="Autofix with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark.svg"></picture></a>
+<sup>Need help on this PR? Tag <code>@codesmith</code> with what you need. Autofix is disabled.</sup>
+
+<!-- codesmith:autofix:disabled -->
+<!-- /codesmith:footer -->
+
 <!-- engineering-memory:change-description:end -->

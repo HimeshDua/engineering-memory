@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-381-pending-invite-schedule",
   "claimId": "19cccbc2-12c0-404f-b4c6-8ae81331cd6d",
   "startedAt": "2026-10-09T17:33:11.2432109+05:00",
-  "updatedAt": "2026-10-12T15:52:46Z",
+  "updatedAt": "2026-10-12T16:52:51Z",
   "completedAt": null,
   "fixCount": 12,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "fix/sdev-381-pending-invite-schedule",
     "title": "SDEV-381 umbrella: pending invites off the schedule and /schedule hardening (review only, do not merge)",
-    "updatedAt": "2026-10-12T15:52:46Z",
+    "updatedAt": "2026-10-12T16:52:51Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -142,6 +142,8 @@ Scheduling decides eligibility from role and person type only (member + provider
 <!-- engineering-memory:change-description:start -->
 My Wording:
 
+https://www.loom.com/share/6189d1ac66244df89349cd76b9bff608
+
 <!-- Add your summary and Loom link here. -->
 
 Claude's Wording:
@@ -179,6 +181,7 @@ See each split PR. In short: new server-side scheduling gates on invite status (
 
 <!-- codesmith:autofix:disabled -->
 <!-- /codesmith:footer -->
+
 
 
 
