@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-371-bulk-delete",
   "claimId": "19b43942-1d24-428d-a611-72e9ad8f10f4",
   "startedAt": "2026-10-09T20:23:41.7378340+05:00",
-  "updatedAt": "2026-10-09T21:09:46.1855206+05:00",
+  "updatedAt": "2026-10-12T14:42:11.8073096+05:00",
   "completedAt": null,
   "fixCount": 3,
   "relatedTaskIds": [],
@@ -44,6 +44,7 @@ Not established yet.
 - Patients cap at 100 per run (the largest page size); packets select only the clinic own rows, never default copies, and only rows the current filter shows.
 - DataTable gains optional row selection and SelectionBar becomes shared, with two real consumers (patients list, packet library).
 - Run loops stop on page leave rather than finishing in the background: each delete is atomic and the remaining rows stay visible, which is safer than surprise deletions after navigation.
+- User chose a minimal patients bulk dialog: count-only question, no patient list; only patients not deleted are named, with reasons. Packets dialog keeps its list (it splits deletable from kept).
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -71,6 +72,8 @@ Not established yet.
 - 2026-10-09T20:38:45.4161343+05:00 — Implemented both bulk deletes on feat/sdev-371-bulk-delete (commit 4b4906b74); tsc, root biome lint, and 100 related unit and stack tests pass; Opus review round started.
 - 2026-10-09T21:00:41.7971170+05:00 — Two Opus reviews applied in fix commit 4bdf9a0de; a third Opus review of the fixes is running.
 - 2026-10-09T21:09:46.1855206+05:00 — Third Opus review applied in d9712fa72 (focus after single delete from a selection, stopped-run and archive copy). Branch has 3 local commits, not pushed; awaiting user OK to squash and push, plus before/after screenshots.
+- 2026-10-12T14:29:30.0113841+05:00 — Local stack rebuilt from feat/sdev-371-bulk-delete at the user request (was sdev-381-pending-invite-schedule); all services healthy, web serves the branch code.
+- 2026-10-12T14:42:11.8073096+05:00 — User approved the dialog UX after two copy rounds (commits 6d1ce0a02, 144553928); 5 local commits, not pushed; awaiting OK to squash, push and open the PR.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

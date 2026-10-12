@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-373",
   "title": "Schedule appointment card in place of the sheet",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "feat/sdev-373-appointment-card",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-373-appointment-card",
   "claimId": "84f821a5-e277-45cd-91f0-85e19dc95a73",
   "startedAt": "2026-10-09T17:17:26.0624004+05:00",
-  "updatedAt": "2026-10-09T23:01:38.4077283+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-10-12T09:35:45Z",
+  "completedAt": "2026-10-12T09:35:45Z",
   "fixCount": 5,
   "relatedTaskIds": [],
   "overlapDecision": "Encounter stack #261-#267 and #276 (shahzebumerzkr) add rows and actions inside the appointment sheet; SDEV-373 only replaces the sheet surface with an anchored card and compacts its layout. Based on dev; expect textual conflicts and agree merge order before merging.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "293",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/293",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "feat/sdev-373-appointment-card",
     "title": "Open schedule appointments in a card beside the visit (SDEV-373)",
-    "updatedAt": "2026-10-09T18:00:04Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-10-12T09:35:48Z",
+    "mergedAt": "2026-10-12T09:35:45Z",
+    "closedAt": "2026-10-12T09:35:45Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -92,6 +92,7 @@ Not established yet.
 - 2026-10-09T22:51:24.5608921+05:00 — Task resumed.
 - 2026-10-09T23:00:20.8616472+05:00 — Review fixes pushed (79f9c28de); replied in all 12 threads; PR description updated below Claude wording; phone touch-scroll check still owed before merge.
 - 2026-10-09T23:01:38.4077283+05:00 — Handed off for lead review again after the review fixes: PR #293 against dev (head 79f9c28de), CI green (check, validate), merges cleanly. Status stays change_open until the PR merges.
+- 2026-10-12T09:35:45Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
