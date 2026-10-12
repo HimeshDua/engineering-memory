@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-381-pending-invite-schedule",
   "claimId": "19cccbc2-12c0-404f-b4c6-8ae81331cd6d",
   "startedAt": "2026-10-09T17:33:11.2432109+05:00",
-  "updatedAt": "2026-10-12T20:18:01.6983430+05:00",
+  "updatedAt": "2026-10-12T15:17:31Z",
   "completedAt": null,
   "fixCount": 12,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "fix/sdev-381-pending-invite-schedule",
     "title": "SDEV-381 umbrella: pending invites off the schedule and /schedule hardening (review only, do not merge)",
-    "updatedAt": "2026-10-12T15:08:37Z",
+    "updatedAt": "2026-10-12T15:17:31Z",
     "mergedAt": null,
     "closedAt": null
   }
