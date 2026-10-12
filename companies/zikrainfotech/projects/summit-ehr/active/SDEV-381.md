@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-381-pending-invite-schedule",
   "claimId": "19cccbc2-12c0-404f-b4c6-8ae81331cd6d",
   "startedAt": "2026-10-09T17:33:11.2432109+05:00",
-  "updatedAt": "2026-10-12T10:35:07Z",
+  "updatedAt": "2026-10-12T16:23:21.3098870+05:00",
   "completedAt": null,
-  "fixCount": 9,
+  "fixCount": 12,
   "relatedTaskIds": [],
   "overlapDecision": "Gates scheduling on invite status. #280 (SDEV-379) restyles the same settings provider row but does not change who can be scheduled; #271 is notifications; SDEV-373 is the appointment card UI.",
   "changeRequest": {
@@ -58,6 +58,7 @@ Scheduling decides eligibility from role and person type only (member + provider
 - View calendar dismiss only for type/provider gaps, because Team keeps a removed provider future appointments and staff must still move or cancel them.
 - User: fix all 9 /schedule gaps on this SDEV-381 branch, one commit per gap; gaps 3, 4 and 8 fixed in shared booking code (also /book, kiosk, patient reschedule) with patient-path tests.
 - Known limit kept: a visit in the extra hour of a 25-hour DST day can still fall past the grid 24-hour cap.
+- User chose: block role change/deactivation while visits are booked (warn otherwise); keep the centered setup card but fix it; do all fixes on the umbrella branch and split later.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -71,6 +72,9 @@ Scheduling decides eligibility from role and person type only (member + provider
 7. Schedule page: Finish schedule setup overlay also lists an active appointment type and a provider with availability; booking stays off until both exist; View calendar dismisses it for type/provider gaps.
 8. Gaps 1-9 fixed, one commit each: f30002544 grid hours, eb95a4eda patient names, 4a6a66ec7 deep-link dismiss, 05f678c8c read wording, 157b0a49e settings reload + unknown 409, 60780c930 past/empty days, 72ae7ceab deliverable types, 334ad028d any-provider limit, 2f8aaa833 reschedule shows former choices.
 9. Review round on gaps: cached Intl formatters, DST-safe grid hours, names refresh on focus, honest quiet-reload error + quiet Retry, overlay dismissal reset, focus and always-mounted live region, past drag only when whole slot passed, read 409 wording, pastTime/tooManyOccupied wording, patient Reschedule only when deliverable, extra availability tests.
+10. A provider with visits ahead keeps their role and stays active: API 409 in schedulingRevocations, team list carries upcomingVisits, member editor explains and holds Save and Deactivate (c8e7169a8).
+11. Setup prompt names the missing parts accurately and links each to its settings section; settings scroll to a linked section after load (872a70979).
+12. Schedule grid shades past time via an opt-in ReUI selectPast interaction so a past time cannot be picked; a drag pulled into the past gets a toast (441be6f54).
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -93,6 +97,7 @@ Scheduling decides eligibility from role and person type only (member + provider
 - Combined branch: API scheduling+management+kiosk 241 pass; web scheduling+settings+kiosk+public-links 163 pass (--isolate); stack seed/staging/ui-policy 31 pass; biome clean; tsc clean; final tree identical to the tested tip after history rewrite.
 - After review round: API 242 pass; web scheduling+settings+kiosk+public-links 172 pass (--isolate); stack 31 pass; biome lint+format clean; tsc clean; final history 11 commits on 036e87287, tree identical to tested tip b242aec6c (plus one format-only fixup).
 - Final: 11 commits on origin/dev 036e87287, each typechecks alone; API 242, web 172 (--isolate), stack 31 pass; biome lint+format clean on 51 files; final Opus review found no material bugs (2 wording fixes applied).
+- Opus review of the provider guard, setup prompt and past shade: no tenancy leak or guard bypass; fixed per-provider server counts, in-progress visits, direct Practitioner refs, inactive-member saves, opt-in counting, provider setup rule, row links, one grid clock and past drags (63b5b7bc9, e0f7b6172, 7ac1b5139). 269 API, 117 web scheduling, 7 team, 15 stack tests, typecheck and lint pass.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -116,6 +121,8 @@ Scheduling decides eligibility from role and person type only (member + provider
 - 2026-10-09T22:43:10.0387264+05:00 — Pushed and opened: umbrella #299 (review only, do not merge) and stacked split PRs #295 A invite rule + setup overlay, #296 B schedule page, #297 C messages + fresh data, #298 D booking choices. Merge #295 to #298 in order, no squash. B-D titled SDEV-381 follow-up until tickets exist.
 - 2026-10-12T15:32:38.4309114+05:00 — Merged origin/dev (with the SDEV-373 appointment card) into the umbrella locally (2e925f07f, not pushed): kept selectSlot and the patient name field, took the card wiring, moved the unreadable-name test to the card title; 116 scheduling tests, typecheck and lint pass. Stack rebuilt on the umbrella.
 - 2026-10-12T15:40:03.5380414+05:00 — Synced the split stack with dev by merges (a 48f415202, b a028c82e0, c 8c4da10e3, d a40dfe961) and pushed the umbrella (2e925f07f); conflicts were the schedule card wiring and selectSlot, resolved as on the umbrella; d matches the umbrella tree exactly; each branch typechecks and passes the scheduling tests.
+- 2026-10-12T15:55:46.8771978+05:00 — Task resumed.
+- 2026-10-12T16:23:21.3098870+05:00 — Six local commits on the umbrella (c8e7169a8..7ac1b5139), not pushed; live on the local stack; settings hash scroll does not yet move focus (noted).
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
