@@ -10,7 +10,17 @@
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-381-pending-invite-schedule`
 - Change request: github #299 (open): https://github.com/Summit-EHR/summit-ehr/pull/299
 - Fixes recorded: 12
-- Updated: 2026-10-12T19:01:53.7093494+05:00
+- Updated: 2026-10-12T15:08:37Z
+
+## SDEV-387: Date picker UI
+
+- Status: In Progress
+- Related tasks: None
+- Branch: `feat/sdev-387-date-picker`
+- Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-387-date-picker`
+- Change request: Not opened
+- Fixes recorded: 0
+- Updated: 2026-10-12T20:06:29.1745034+05:00
 
 ## SDEV-371: Bulk delete patients and intake packets
 

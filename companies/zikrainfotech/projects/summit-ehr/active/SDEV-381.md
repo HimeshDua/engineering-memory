@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-381-pending-invite-schedule",
   "claimId": "19cccbc2-12c0-404f-b4c6-8ae81331cd6d",
   "startedAt": "2026-10-09T17:33:11.2432109+05:00",
-  "updatedAt": "2026-10-12T19:01:53.7093494+05:00",
+  "updatedAt": "2026-10-12T15:08:37Z",
   "completedAt": null,
   "fixCount": 12,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "fix/sdev-381-pending-invite-schedule",
     "title": "SDEV-381 umbrella: pending invites off the schedule and /schedule hardening (review only, do not merge)",
-    "updatedAt": "2026-10-12T13:53:22Z",
+    "updatedAt": "2026-10-12T15:08:37Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -131,6 +131,8 @@ Scheduling decides eligibility from role and person type only (member + provider
 - 2026-10-12T18:11:56.7007427+05:00 — Bug review (4 Opus agents) done. Seeder/staging in 295: no bug. Fixed and pushed: 296 grid-hours test used defaults; 297 restored patient booking-cap message check; 302 Team counts batched via shared lib/in-batches with failed counts left out, refused save says why when no count, guard query checks restored; 304 failed quiet refresh no longer disables every settings change. Open for the user: setup card blocks a running clinic's calendar when a type or provider goes missing after visits are booked (conflicts with user's no-skip decision); low: guard counts proposed/pending visits Summit cannot cancel, grid jumps on hour change, patient conflict copy.
 - 2026-10-12T18:53:58.7304704+05:00 — User decisions applied after review: setup card locks only when time zone or opening hours are missing (banner over a usable calendar otherwise); new API guard refuses turning off an appointment type with visits ahead (paged search, booked/arrived/checked-in); provider guard counts booked/arrived/checked-in only; grid keeps hours until new dates load; patient unnamed-conflict copy asks to try again. Second Opus review findings fixed. CI green on 295-304; PR bodies 296, 297, 302 (retitled), 304 and umbrella 299 updated below Claude's wording.
 - 2026-10-12T19:01:53.7093494+05:00 — Handed off for lead review: split PRs 295 (4994bc126), 296 (eb81a741a), 297 (2d5107028), 298 (44ba2d8e8), 302 (7f90e658a), 303 (8d6906812), 304 (5ecf17d60) stacked on dev, each CI green (check, validate) and mergeable; merge in order with a merge commit or rebase-and-merge, not squash. Umbrella 299 (a64dfc5af) is review only. Status stays change_open until the splits merge. Before merging 295: check staging for real providers with an active schedule and an unaccepted invite; run setup-staging-auth --apply --test-accounts only from the deployed dev commit (it resets staging test-account roles).
+- 2026-10-12T20:08:48.8046083+05:00 — Merged dev (front desk 261, encounters 262-268) through the stack: 295 66f454894, 296 f2de0ad82, 297 01d9eed42, 298 fd673a7ea, 302 9b2876e1b, 303 f0121d189, 304 45a5bb59f; conflicts resolved (canBookVisits plus setup check; readLinked keeps dropping a bad link; follow-up booking starts from formerVisit since appointmentSelection was removed; import unions). Each branch typechecked and tested. Umbrella also took dev 269 and 305 (video tools, migrations 0021-0024) at a250f3276; splits merge cleanly without them. Rebuilding local stack on the umbrella.
+- 2026-10-12T20:14:32.9279265+05:00 — Handed off for lead review again after merging dev: 295 (66f454894), 296 (f2de0ad82), 297 (01d9eed42), 298 (fd673a7ea), 302 (9b2876e1b), 303 (f0121d189), 304 (45a5bb59f), all mergeable; CI green on all but 303's validate, still running. Umbrella 299 (a250f3276, review only) has latest dev incl. 269 and 305, CI green; local stack rebuilt on it. Status stays change_open until the splits merge.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
