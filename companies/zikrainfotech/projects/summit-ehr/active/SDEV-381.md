@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-381-pending-invite-schedule",
   "claimId": "19cccbc2-12c0-404f-b4c6-8ae81331cd6d",
   "startedAt": "2026-10-09T17:33:11.2432109+05:00",
-  "updatedAt": "2026-10-12T15:32:38.4309114+05:00",
+  "updatedAt": "2026-10-12T10:35:07Z",
   "completedAt": null,
   "fixCount": 9,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "fix/sdev-381-pending-invite-schedule",
     "title": "SDEV-381 umbrella: pending invites off the schedule and /schedule hardening (review only, do not merge)",
-    "updatedAt": "2026-10-09T17:42:43Z",
+    "updatedAt": "2026-10-12T10:35:07Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -115,6 +115,7 @@ Scheduling decides eligibility from role and person type only (member + provider
 - 2026-10-09T21:24:49.0169044+05:00 — Handoff: branch fix/sdev-381-pending-invite-schedule at f59f10ff6, not pushed, no PR yet. Waiting on user browser test and after screenshots. Temp worktrees/branches wip/sdev-381-gaps-* and wip/sdev-381-review-* await delete approval. Staging needs setup-staging-auth --apply --test-accounts after deploy.
 - 2026-10-09T22:43:10.0387264+05:00 — Pushed and opened: umbrella #299 (review only, do not merge) and stacked split PRs #295 A invite rule + setup overlay, #296 B schedule page, #297 C messages + fresh data, #298 D booking choices. Merge #295 to #298 in order, no squash. B-D titled SDEV-381 follow-up until tickets exist.
 - 2026-10-12T15:32:38.4309114+05:00 — Merged origin/dev (with the SDEV-373 appointment card) into the umbrella locally (2e925f07f, not pushed): kept selectSlot and the patient name field, took the card wiring, moved the unreadable-name test to the card title; 116 scheduling tests, typecheck and lint pass. Stack rebuilt on the umbrella.
+- 2026-10-12T15:40:03.5380414+05:00 — Synced the split stack with dev by merges (a 48f415202, b a028c82e0, c 8c4da10e3, d a40dfe961) and pushed the umbrella (2e925f07f); conflicts were the schedule card wiring and selectSlot, resolved as on the umbrella; d matches the umbrella tree exactly; each branch typechecks and passes the scheduling tests.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
