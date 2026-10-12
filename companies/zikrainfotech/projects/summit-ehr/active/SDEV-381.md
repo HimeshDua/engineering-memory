@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-381-pending-invite-schedule",
   "claimId": "19cccbc2-12c0-404f-b4c6-8ae81331cd6d",
   "startedAt": "2026-10-09T17:33:11.2432109+05:00",
-  "updatedAt": "2026-10-12T20:53:33.5341422+05:00",
+  "updatedAt": "2026-10-12T15:52:46Z",
   "completedAt": null,
   "fixCount": 12,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "fix/sdev-381-pending-invite-schedule",
     "title": "SDEV-381 umbrella: pending invites off the schedule and /schedule hardening (review only, do not merge)",
-    "updatedAt": "2026-10-12T15:17:31Z",
+    "updatedAt": "2026-10-12T15:52:46Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -135,6 +135,7 @@ Scheduling decides eligibility from role and person type only (member + provider
 - 2026-10-12T20:14:32.9279265+05:00 — Handed off for lead review again after merging dev: 295 (66f454894), 296 (f2de0ad82), 297 (01d9eed42), 298 (fd673a7ea), 302 (9b2876e1b), 303 (f0121d189), 304 (45a5bb59f), all mergeable; CI green on all but 303's validate, still running. Umbrella 299 (a250f3276, review only) has latest dev incl. 269 and 305, CI green; local stack rebuilt on it. Status stays change_open until the splits merge.
 - 2026-10-12T20:18:01.6983430+05:00 — Dev 269 and 305 merged into every split too (conflict-free, typecheck on each): 295 038018f06, 296 314936e37, 297 9d02025cf, 298 51fcfef8a, 302 d660a220a, 303 41d9e3100, 304 61bb6d9c2; umbrella now equals the stack tip. None behind dev.
 - 2026-10-12T20:53:33.5341422+05:00 — 302 40fa8b3e5: visits-ahead note shows only on a role change away from provider or a Deactivate press (Deactivate no longer greyed). 304 88a92df99: late arrival limit (dev 261 field) laid out as a described settings row. Stack synced: every split 0 behind dev and its base, umbrella 41c31764c equals the tip, all mergeable; CI green on 295-298, running on 302-304 and 299.
+- 2026-10-12T20:57:11.3106953+05:00 — Handed off for lead review again after the Team note and late-arrival changes: split PRs 295 (038018f06), 296 (314936e37), 297 (9d02025cf), 298 (51fcfef8a), 302 (40fa8b3e5), 303 (bb0a848f4), 304 (88a92df99) stacked on dev, each CI green and mergeable, 0 behind dev and base; merge in order with a merge commit or rebase-and-merge, not squash. Umbrella 299 (41c31764c) equals the stack tip, review only. Status stays change_open until the splits merge.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
