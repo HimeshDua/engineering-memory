@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-387-date-picker",
   "claimId": "e858a009-ecdc-492b-a13e-7909d2351724",
   "startedAt": "2026-10-12T20:06:29.1745034+05:00",
-  "updatedAt": "2026-10-13T15:43:51Z",
+  "updatedAt": "2026-10-13T15:51:37Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/sdev-387-3-chart-schedule-pickers",
     "title": "Date and time pickers, part 3: chart history dates and schedule go-to-date (SDEV-387)",
-    "updatedAt": "2026-10-13T15:43:51Z",
+    "updatedAt": "2026-10-13T15:51:37Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -109,6 +109,7 @@ SDEV-387, part 3 of 3: chart history dates and the schedule.
 
 - **Chart history dates** in problems (onset, resolved), allergies (onset, last reaction), medications (start, end), immunizations, procedures, screenings and care plans use one `PartialDateField` (`PatientField` + `PartialDatePicker`). People still type `2019`, `2019-03` or `2019-03-15`; the calendar picks at the chosen precision.
 - **Schedule:** the week title opens a calendar to jump to any day. The pick lands on the clinic's day whatever zone the browser is in. `event-calendar-nav` now exports its parts so scheduling composes its own nav; header updated.
+- **Kiosk check-in** (new on `dev`): its birth date uses `DatePicker typeable` too.
 - **Guard:** the `summit-ui` skill names the pickers, and the UI policy fails on native date or time inputs outside `universal/date-time`.
 
 **Stack:** #307 → #308 → **#309**. This is the last; it may be squashed.
@@ -122,6 +123,7 @@ SDEV-387, part 3 of 3: chart history dates and the schedule.
 
 <!-- codesmith:autofix:disabled -->
 <!-- /codesmith:footer -->
+
 
 
 

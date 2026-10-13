@@ -5,13 +5,13 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-381",
   "title": "Team Member can be on Schedule",
-  "status": "change_open",
+  "status": "needs_review",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "fix/sdev-381-pending-invite-schedule",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-381-pending-invite-schedule",
   "claimId": "19cccbc2-12c0-404f-b4c6-8ae81331cd6d",
   "startedAt": "2026-10-09T17:33:11.2432109+05:00",
-  "updatedAt": "2026-10-13T15:07:52Z",
+  "updatedAt": "2026-10-13T15:39:52Z",
   "completedAt": null,
   "fixCount": 12,
   "relatedTaskIds": [],
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "299",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/299",
-    "state": "open",
+    "state": "closed",
     "isDraft": false,
     "sourceBranch": "fix/sdev-381-pending-invite-schedule",
     "title": "SDEV-381 umbrella: pending invites off the schedule and /schedule hardening (review only, do not merge)",
-    "updatedAt": "2026-10-13T15:07:52Z",
+    "updatedAt": "2026-10-13T15:39:52Z",
     "mergedAt": null,
-    "closedAt": null
+    "closedAt": "2026-10-13T15:39:52Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -138,6 +138,7 @@ Scheduling decides eligibility from role and person type only (member + provider
 - 2026-10-12T20:57:11.3106953+05:00 — Handed off for lead review again after the Team note and late-arrival changes: split PRs 295 (038018f06), 296 (314936e37), 297 (9d02025cf), 298 (51fcfef8a), 302 (40fa8b3e5), 303 (bb0a848f4), 304 (88a92df99) stacked on dev, each CI green and mergeable, 0 behind dev and base; merge in order with a merge commit or rebase-and-merge, not squash. Umbrella 299 (41c31764c) equals the stack tip, review only. Status stays change_open until the splits merge.
 - 2026-10-13T15:24:32.0543102+05:00 — Review feedback on #295-#304 fixed, pushed and answered per thread; descriptions updated; #302 CI fix 68f72e480 replaced a stale list-count test. Open: #302 deactivation question for the lead.
 - 2026-10-13T20:08:28.9375614+05:00 — Lead decision on #302: deactivation/role removal always allowed (409 removed); editor confirms with visits-ahead count; schedule marks visits needing a new provider (c4c2194bf), merged into #303/#304/#299.
+- 2026-10-13T15:39:52Z — Change request closed without merge.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
