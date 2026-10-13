@@ -4,10 +4,10 @@
 
 ## SDEV-389: Frisco ReTest
 
-- Status: In Progress
+- Status: Change Open
 - Related tasks: None
 - Branch: `fix/sdev-389-frisco-retest`
 - Worktree: `/home/hems/projects/summit-poc/.worktrees/sdev-389-frisco-retest`
-- Change request: Not opened
+- Change request: github #134 (open): https://github.com/Summit-EHR/summit-poc/pull/134
 - Fixes recorded: 0
-- Updated: 2026-10-13T16:59:09.0259460+05:00
+- Updated: 2026-10-13T17:36:58.7402590+05:00
