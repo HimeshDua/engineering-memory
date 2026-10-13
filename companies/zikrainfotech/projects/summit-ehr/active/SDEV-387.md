@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-387-date-picker",
   "claimId": "e858a009-ecdc-492b-a13e-7909d2351724",
   "startedAt": "2026-10-12T20:06:29.1745034+05:00",
-  "updatedAt": "2026-10-13T15:24:06.2644720+05:00",
+  "updatedAt": "2026-10-13T10:27:51Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/sdev-387-3-chart-schedule-pickers",
     "title": "Date and time pickers, part 3: chart history dates and schedule go-to-date (SDEV-387)",
-    "updatedAt": "2026-10-12T17:57:01Z",
+    "updatedAt": "2026-10-13T10:27:51Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -87,6 +87,7 @@ No fixes recorded yet.
 - 2026-10-13T14:52:14.9917854+05:00 — After screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-10-12\SDEV-387-after.png
 - 2026-10-13T15:07:07.9023199+05:00 — Task resumed.
 - 2026-10-13T15:23:54.3091936+05:00 — Dedupe pass on all 3 PRs: shared PickerTrigger/PickerInputGroup/PickerFooter, reuse shortDate/mediumDate/slotTime and date-fns presets, civil-date trimmed, month-grid civilDate duplicate removed, PartialDateField wrapper for 8 chart dialogs, comments and tests trimmed (14 to 5 DOM tests). Rebuilt branches locally; force-push pending approval.
+- 2026-10-13T15:28:50.8270970+05:00 — Dedupe pass force-pushed with lease to #307/#308/#309 (841b08eed, 5859664cc, e4f33b95b); old heads kept as backup/sdev-387-*-before-dedupe; Claude wording updated.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -101,12 +102,12 @@ Claude's Wording:
 
 SDEV-387, part 3 of 3: chart history dates and the schedule.
 
-- **Chart history dates** in problems (onset, resolved), allergies (onset, last reaction), medications (start, end), immunizations, procedures, screenings and care plans use `PartialDatePicker`. People still type `2019`, `2019-03` or `2019-03-15`; the calendar picks at the chosen precision.
+- **Chart history dates** in problems (onset, resolved), allergies (onset, last reaction), medications (start, end), immunizations, procedures, screenings and care plans use one `PartialDateField` (`PatientField` + `PartialDatePicker`). People still type `2019`, `2019-03` or `2019-03-15`; the calendar picks at the chosen precision.
 - **Schedule:** the week title opens a calendar to jump to any day. The pick lands on the clinic's day whatever zone the browser is in. `event-calendar-nav` now exports its parts so scheduling composes its own nav; header updated.
 
 **Stack:** #307 → #308 → **#309**. This is the last; it may be squashed.
 
-**Checks run on this branch:** `tsc --build` (0 errors), `biome lint` (no errors), stylelint, and 1,021 tests across `tests/stack/ui-policy`, `components/{universal,scheduling,patient-intake,patient-chart,video-visit}`, `lib` and `app/(staff)/patients`: all pass. Not run: browser or end-to-end checks.
+**Checks run on this branch:** `tsc --noEmit` (0 errors), repo `biome lint` on the changed files (no errors or warnings), stylelint on `globals.css`, and 102 tests across `components/{universal/date-time,scheduling,patient-intake,video-visit}`, `lib/civil-date` and `app/(staff)/patients/[patientId]`: all pass. Not run: browser or end-to-end checks.
 
 <!-- codesmith:footer -->
 ---
@@ -115,5 +116,6 @@ SDEV-387, part 3 of 3: chart history dates and the schedule.
 
 <!-- codesmith:autofix:disabled -->
 <!-- /codesmith:footer -->
+
 
 <!-- engineering-memory:change-description:end -->
