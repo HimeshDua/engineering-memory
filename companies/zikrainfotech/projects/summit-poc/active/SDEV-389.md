@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-poc/.worktrees/sdev-389-frisco-retest",
   "claimId": "90a528e4-d4e8-4ac8-b7a7-b9459c40b42a",
   "startedAt": "2026-10-13T16:42:37.3632513+05:00",
-  "updatedAt": "2026-10-13T13:35:08Z",
+  "updatedAt": "2026-10-13T13:44:16Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "fix/sdev-389-frisco-retest",
     "title": "SDEV-389: Frisco ReTest – keep edited default forms linked, confirm Update, optional patient labels",
-    "updatedAt": "2026-10-13T13:35:08Z",
+    "updatedAt": "2026-10-13T13:44:16Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -75,6 +75,7 @@ No fixes recorded yet.
 - 2026-10-13T16:59:09.0259460+05:00 — Opus review: moving seedSlug off the archived parent would break pinned intake sessions (patient sync, prefill, PDF). Switched to copying the slug.,Seeding now picks newest non-archived row per slug; legalSex cleanup guards missing pages/elements.,Replaced regex source test with behaviour tests in templateReferenceLifecycle.test.ts (fails on old oldest-row lookup).,Known gap: existing edited defaults (e.g. Frisco Demographics) stay Custom without a backfill; deleteRetiredSeededForms still deletes one row per run (older behaviour).,Committed 2cddd57d on fix/sdev-389-frisco-retest. Not pushed; awaiting user approval for push and PR to dev.
 - 2026-10-13T17:36:58.7402590+05:00 — Pushed branch and opened PR 134 to dev.
 - 2026-10-13T18:35:11.9736903+05:00 — User test: clearing optional PCP phone showed a validation error; PhoneInput reports bare +1 when cleared. optionalPhoneSchema now treats +1 as empty and saves empty string. Pushed 8910af97.
+- 2026-10-13T18:44:19.5686218+05:00 — Patient record facesheet now formats all five phone rows with shared formatPhone; tel links stay E.164. Pushed 669ac4e2.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -90,11 +91,13 @@ Fixes from the Frisco ER retest (SDEV-389).
 3. **Update asks first.** **Update system fields** replaces the whole form schema in place. Both entry points (actions menu and forms list) now show a confirm dialog, so a clinic's edits are not wiped by one click.
 4. **Edit patient labels.** Employer name, Employer phone, Primary care physician and PCP phone now say "(optional)" (retest item #5).
 5. **Clearing an optional phone works.** The phone box cannot be fully emptied; a cleared field reports "+1", which failed validation ("Enter a valid 10-digit US phone number"). `optionalPhoneSchema` now treats a bare "+1" as empty and saves "". This covers every optional phone using the shared schema (Edit/Add patient, guardian, booking, locations, workspace profile).
-6. Small hardening: the legacy `legalSex` cleanup no longer throws on schemas without `pages`/`elements`; the list Update dialog stays open on error, like the menu dialog.
+6. **Phones are readable on the patient record.** The facesheet showed stored E.164 numbers raw (`+14534664565`). Patient, employer, PCP, emergency contact and pharmacy phones now show as `(453) 466-4565`, using the shared `formatPhone`. Tap-to-call still dials E.164.
+7. Small hardening: the legacy `legalSex` cleanup no longer throws on schemas without `pages`/`elements`; the list Update dialog stays open on error, like the menu dialog.
 
 ### Tests
 - Behaviour tests in `convex/templateReferenceLifecycle.test.ts`: publishing keeps `seedSlug` on both rows and seeding picks the live one (fails on the old lookup); custom forms stay without a slug.
 - `src/lib/optional-phone-schema.test.ts` for the cleared-phone case.
+- Source test that every facesheet phone row goes through the formatter.
 - happy-dom test for the confirm flow; source tests for the forms-list dialog and the four labels.
 - Ran locally: targeted `bun test` (forms, seeding, lifecycle, template library, dev seed, labels), Biome, typecheck. All pass.
 
@@ -110,5 +113,6 @@ Fixes from the Frisco ER retest (SDEV-389).
 
 <!-- codesmith:autofix:disabled -->
 <!-- /codesmith:footer -->
+
 
 <!-- engineering-memory:change-description:end -->
