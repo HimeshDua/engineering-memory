@@ -88,6 +88,7 @@ No fixes recorded yet.
 - 2026-10-13T15:07:07.9023199+05:00 — Task resumed.
 - 2026-10-13T15:23:54.3091936+05:00 — Dedupe pass on all 3 PRs: shared PickerTrigger/PickerInputGroup/PickerFooter, reuse shortDate/mediumDate/slotTime and date-fns presets, civil-date trimmed, month-grid civilDate duplicate removed, PartialDateField wrapper for 8 chart dialogs, comments and tests trimmed (14 to 5 DOM tests). Rebuilt branches locally; force-push pending approval.
 - 2026-10-13T15:28:50.8270970+05:00 — Dedupe pass force-pushed with lease to #307/#308/#309 (841b08eed, 5859664cc, e4f33b95b); old heads kept as backup/sdev-387-*-before-dedupe; Claude wording updated.
+- 2026-10-13T15:30:15.0197023+05:00 — Change-request branch mismatch accepted: Stacked split PR from the local umbrella branch feat/sdev-387-date-picker
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
