@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-387-date-picker",
   "claimId": "e858a009-ecdc-492b-a13e-7909d2351724",
   "startedAt": "2026-10-12T20:06:29.1745034+05:00",
-  "updatedAt": "2026-10-13T11:10:59Z",
+  "updatedAt": "2026-10-13T16:14:54.9669516+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -91,6 +91,7 @@ No fixes recorded yet.
 - 2026-10-13T15:30:15.0197023+05:00 — Change-request branch mismatch accepted: Stacked split PR from the local umbrella branch feat/sdev-387-date-picker
 - 2026-10-13T15:41:07.2994328+05:00 — Handed off for lead review after the dedupe pass: #307, #308, #309 open, CI green, mergeable; merge in order with merge commit or rebase until the last.
 - 2026-10-13T16:11:03.3098104+05:00 — Added to #309: summit-ui skill line naming the pickers, and a UI policy rule rejecting native date/time inputs outside universal/date-time.
+- 2026-10-13T16:14:54.9669516+05:00 — Handed off for lead review with the picker guard on #309 (9bd338f9a): #307, #308, #309 ready to review in order.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
