@@ -93,6 +93,7 @@ No fixes recorded yet.
 - 2026-10-13T16:11:03.3098104+05:00 — Added to #309: summit-ui skill line naming the pickers, and a UI policy rule rejecting native date/time inputs outside universal/date-time.
 - 2026-10-13T16:14:54.9669516+05:00 — Handed off for lead review with the picker guard on #309 (9bd338f9a): #307, #308, #309 ready to review in order.
 - 2026-10-13T20:44:24.5931656+05:00 — Review round 1 (abdullahz360): 12 comments addressed in e73d0edc8 (#307), 27f8a88ba (#308), 43a359da8 (#309), merged down the stack, no force-push; DateRangePicker and MonthPicker kept with EHR use cases in replies.
+- 2026-10-13T20:56:01.6870456+05:00 — Merged dev into #307 (conflict in available-date-picker imports resolved) and down the stack; moved the new kiosk check-in birth date onto DatePicker (#309, caught by the new policy rule). All three CI green and mergeable.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
