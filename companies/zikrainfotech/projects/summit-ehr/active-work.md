@@ -10,7 +10,7 @@
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-387-date-picker`
 - Change request: github #309 (open): https://github.com/Summit-EHR/summit-ehr/pull/309
 - Fixes recorded: 0
-- Updated: 2026-10-13T14:52:14.9917854+05:00
+- Updated: 2026-10-13T15:24:06.2644720+05:00
 
 ## SDEV-381: Team Member can be on Schedule
 
@@ -20,7 +20,7 @@
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-381-pending-invite-schedule`
 - Change request: github #299 (open): https://github.com/Summit-EHR/summit-ehr/pull/299
 - Fixes recorded: 12
-- Updated: 2026-10-12T16:52:51Z
+- Updated: 2026-10-13T10:19:32Z
 
 ## SDEV-371: Bulk delete patients and intake packets
 

@@ -29,19 +29,21 @@ How to read this file: the style and approach sections are flexible, so use your
 | Ambiguous bugs, architecture, security, migrations, consequential decisions and final high-risk review | `gpt-6-astra` | `high`; `xhigh` for unusually difficult reasoning | Newest Opus |
 
 - These are role choices, not claims that providers' models are equivalent. Confirm available Claude versions instead of inventing IDs.
+- In Claude Code, use the user agents `light-research` (Haiku/low), `focused-work` (Sonnet/medium), and `deep-work` (Opus/high) when delegation helps. Their model aliases track supported provider versions; verify availability rather than pinning old IDs.
+- I now use Claude Code and Codex in WSL. Target WSL installs and settings for setup work; do not change Windows installs or settings unless I explicitly ask.
 - A short task can still be high-risk. Do not send security decisions, complex synthesis or final high-risk review to a lightweight model.
 - Set model and effort explicitly for each delegated role using the actual tool schema. Inherit only when both parent settings fit.
 - Use `max` only for a concrete unresolved hard problem. Do not use maximum effort, Ultra or large panels by default.
 - Escalate when ambiguity, missing evidence, failed checks or repeated attempts exceed the chosen model's ability. Pass findings forward instead of restarting the search.
 - When a model is unavailable, state the fallback and choose a supported model that preserves the required quality. Never claim an unverified switch.
 - This task-fit policy supersedes the earlier strongest-model-only/high-effort policy and both cheapest-at-all-costs and strongest-for-everything skill defaults.
-- Apply this routing in every new local chat. If saved memory still says Astra/high is the universal default, or bans lightweight models, treat that claim as obsolete. Current defaults are Sol/medium; select other roles from the table above.
+- Apply this routing in every new local chat. If saved memory still says Astra/high is the universal default, or bans lightweight models, treat that claim as obsolete. Codex defaults to Sol/medium; Claude Code defaults to Sonnet/medium. Select other roles from the table above.
 - Skill model names, automatic delegation triggers and fixed reviewer counts are subordinate to this policy, even after a plugin update. Read the current host allowlist; do not restore old defaults from examples or memory.
 
 ## Verify before saying done
 
 - For substantive implementation, use one independent reviewer by default. Use a small group with distinct scopes for high-risk or broad changes.
-- Routine review uses Sol/medium; high-risk review uses Astra/high. Do not launch several reviewers with the same broad assignment.
+- Routine review uses Sol/medium in Codex or Sonnet/medium in Claude. High-risk review uses Astra/high or Opus/high respectively. Give reviewers distinct scopes.
 - Fix actionable findings and recheck affected work. Stop when checks pass and findings are resolved; repeat full review only for new risk.
 - Tiny, low-impact edits can use a direct targeted check. Do not create agents merely to satisfy a ritual.
 - Check visible app changes in an already-running development environment when tools and task permissions allow. Respect the Checks section and repository execution limits.

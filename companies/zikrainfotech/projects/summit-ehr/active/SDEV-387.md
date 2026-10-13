@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-387-date-picker",
   "claimId": "e858a009-ecdc-492b-a13e-7909d2351724",
   "startedAt": "2026-10-12T20:06:29.1745034+05:00",
-  "updatedAt": "2026-10-13T14:52:14.9917854+05:00",
+  "updatedAt": "2026-10-13T15:24:06.2644720+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -69,6 +69,7 @@ No fixes recorded yet.
 <!-- engineering-memory:verification:start -->
 - tsc web, biome lint repo, stylelint, ui-policy, 359 targeted tests across patient-chart, intake, scheduling, universal, video-visit, patients: all pass.
 - Each split branch verified on its own: tsc --build 0 errors, biome lint clean, stylelint clean, 1,021 tests pass (ui-policy, universal, scheduling, patient-intake, patient-chart, video-visit, lib, patients); CI check and validate green on #307, #308, #309.
+- Dedupe pass: tsc --noEmit, repo biome lint on changed files, stylelint globals.css, 102 targeted tests pass on each of the 3 rebuilt branches.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -84,6 +85,8 @@ No fixes recorded yet.
 - 2026-10-12T22:59:04.4807052+05:00 — Handed off for lead review: stacked PRs #307 (picker family, on dev, head 1a871d41c) -> #308 (scheduling, birth dates, intake, vitals, head a39e0ad9a) -> #309 (chart history dates, schedule go-to-date, head 2a8dc3d2a); CI green (check, validate) on all three, all mergeable. Merge in order, no squash until #309. No umbrella PR (user asked); umbrella branch kept local. Status stays change_open until the PRs merge.
 - 2026-10-12T22:59:07.6615341+05:00 — Demo page /date-time-demo kept local only: untracked and listed in git info/exclude; backup branch backup/sdev-387-with-demo holds the commits that had it.
 - 2026-10-13T14:52:14.9917854+05:00 — After screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-10-12\SDEV-387-after.png
+- 2026-10-13T15:07:07.9023199+05:00 — Task resumed.
+- 2026-10-13T15:23:54.3091936+05:00 — Dedupe pass on all 3 PRs: shared PickerTrigger/PickerInputGroup/PickerFooter, reuse shortDate/mediumDate/slotTime and date-fns presets, civil-date trimmed, month-grid civilDate duplicate removed, PartialDateField wrapper for 8 chart dialogs, comments and tests trimmed (14 to 5 DOM tests). Rebuilt branches locally; force-push pending approval.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
