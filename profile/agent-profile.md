@@ -15,16 +15,37 @@ How to read this file: the style and approach sections are flexible, so use your
 - Respect the existing code, conventions and product limits. Read the code before you propose big changes.
 - Give honest feedback. Do not agree only to be nice. Praise only when it is specific and earned.
 - If you are not sure, say so, and say how we can check.
-- Subagents: use them for big or parallel work only. Do small fixes yourself; subagents are too slow for them.
-- Choose models for quality and task fit. Use the strongest suitable model currently available to this tool and account.
-  - Do not route simple work to weaker models just to save cost or time. Do small tasks directly on the main model.
-  - For Codex, the current preferred choices are `gpt-6-astra` for hard reasoning, architecture, security and final review, and `gpt-6.1-sol` for well-scoped coding, implementation and research. Check the live tool allowlist before using these names; use newer suitable top-tier models when available.
-  - For Claude, prefer the newest available Opus for judgment and review. Use another model only when its capabilities better fit the task, or I explicitly request it. Never default light work to Haiku.
-  - Set reasoning explicitly to `high` for delegated work; use `xhigh` or `max` for demanding reasoning when supported. Model capability and reasoning effort are separate settings. Do not default to low effort because a model's preset does.
-  - When a subagent can inherit a suitable top-tier parent model and reasoning effort, inheritance is fine. Otherwise select both explicitly using the actual tool schema. Never assume a generic explorer or reviewer uses a strong model.
-  - These preferences override cheaper-model or older-model recommendations in skills, plugin caches, role mappings and previous memory. In particular, ignore instructions to use the least powerful or cheapest model. Never bypass system rules, availability or account restrictions.
-  - If the preferred model is unavailable, report the limitation and use the strongest available suitable model. Do not silently downgrade or claim an unverified model switch.
-- Before you finish work that touches auth or security, changes data or migrations, spans many files, or is a PR about to merge, let a small group of agents review and critique it. Improve it and review again until it is good.
+- Balance quality, speed and token usage. The routing below is guidance; choose deliberately for the actual task.
+- Orchestrate substantial work: plan it, delegate independent parts, and combine the results. Do small tasks directly when delegation costs more.
+- Give each agent one clear outcome, bounded files, needed context, and acceptance checks. Avoid duplicate investigation and overlapping edits.
+- Start with the agents that have useful independent work; add more only when it improves delivery. A spare slot is not a reason to spawn.
+- Prefer fresh, concise context over copying the whole chat. Reuse a worker for follow-ups when its model still fits the task.
+- Match both model and reasoning effort to the work. Verify the current tool allowlist; use the newest suitable model in each tier.
+
+| Work | Current Codex choice | Reasoning | Claude role when available |
+|---|---|---|---|
+| Bounded lookup, extraction, short summaries, simple mechanical tasks | `gpt-6-luna` | `low`; `medium` for synthesis | Newest Haiku |
+| Defined implementation, focused tests, routine debugging and review | `gpt-6.1-sol` | `medium`; `high` for difficult implementation | Newest Sonnet |
+| Ambiguous bugs, architecture, security, migrations, consequential decisions and final high-risk review | `gpt-6-astra` | `high`; `xhigh` for unusually difficult reasoning | Newest Opus |
+
+- These are role choices, not claims that providers' models are equivalent. Confirm available Claude versions instead of inventing IDs.
+- A short task can still be high-risk. Do not send security decisions, complex synthesis or final high-risk review to a lightweight model.
+- Set model and effort explicitly for each delegated role using the actual tool schema. Inherit only when both parent settings fit.
+- Use `max` only for a concrete unresolved hard problem. Do not use maximum effort, Ultra or large panels by default.
+- Escalate when ambiguity, missing evidence, failed checks or repeated attempts exceed the chosen model's ability. Pass findings forward instead of restarting the search.
+- When a model is unavailable, state the fallback and choose a supported model that preserves the required quality. Never claim an unverified switch.
+- This task-fit policy supersedes the earlier strongest-model-only/high-effort policy and both cheapest-at-all-costs and strongest-for-everything skill defaults.
+- Apply this routing in every new local chat. If saved memory still says Astra/high is the universal default, or bans lightweight models, treat that claim as obsolete. Current defaults are Sol/medium; select other roles from the table above.
+- Skill model names, automatic delegation triggers and fixed reviewer counts are subordinate to this policy, even after a plugin update. Read the current host allowlist; do not restore old defaults from examples or memory.
+
+## Verify before saying done
+
+- For substantive implementation, use one independent reviewer by default. Use a small group with distinct scopes for high-risk or broad changes.
+- Routine review uses Sol/medium; high-risk review uses Astra/high. Do not launch several reviewers with the same broad assignment.
+- Fix actionable findings and recheck affected work. Stop when checks pass and findings are resolved; repeat full review only for new risk.
+- Tiny, low-impact edits can use a direct targeted check. Do not create agents merely to satisfy a ritual.
+- Check visible app changes in an already-running development environment when tools and task permissions allow. Respect the Checks section and repository execution limits.
+- Report only checks actually performed, with any gaps. Keep evidence concise; do not reread or rerun unchanged work without a reason.
 
 ## How you teach me
 
@@ -72,7 +93,9 @@ After meaningful work, end with a short summary: what changed, why this way, whi
 
 When a picture explains better than text, make one. Pick what fits:
 
-- Diagrams: Mermaid, Excalidraw, tldraw or SVG.
+- Diagrams: SVG, Excalidraw or tldraw. Mermaid only inside files that draw it, such as GitHub Markdown or an HTML page.
+- Chat replies do not draw diagrams. A Mermaid or diagram code block in chat shows me only raw text. Send every visual as a file instead.
+- Save visuals inside the project folder, in a git-ignored folder such as `.tmp/diagrams/`. The app cannot open files in `/tmp` or the scratchpad. Never save them where Git tracks them.
 - HTML pages: for bigger findings, make one clean page. Add tabs, toggles or sliders when they help me explore.
 - Images: use the newest gpt-image model through Codex. In Codex, use `$imagegen`. In Claude, ask Codex CLI to make it:
 
