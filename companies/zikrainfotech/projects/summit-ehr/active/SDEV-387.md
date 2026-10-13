@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-387-date-picker",
   "claimId": "e858a009-ecdc-492b-a13e-7909d2351724",
   "startedAt": "2026-10-12T20:06:29.1745034+05:00",
-  "updatedAt": "2026-10-13T10:27:51Z",
+  "updatedAt": "2026-10-13T15:41:07.2994328+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -89,6 +89,7 @@ No fixes recorded yet.
 - 2026-10-13T15:23:54.3091936+05:00 — Dedupe pass on all 3 PRs: shared PickerTrigger/PickerInputGroup/PickerFooter, reuse shortDate/mediumDate/slotTime and date-fns presets, civil-date trimmed, month-grid civilDate duplicate removed, PartialDateField wrapper for 8 chart dialogs, comments and tests trimmed (14 to 5 DOM tests). Rebuilt branches locally; force-push pending approval.
 - 2026-10-13T15:28:50.8270970+05:00 — Dedupe pass force-pushed with lease to #307/#308/#309 (841b08eed, 5859664cc, e4f33b95b); old heads kept as backup/sdev-387-*-before-dedupe; Claude wording updated.
 - 2026-10-13T15:30:15.0197023+05:00 — Change-request branch mismatch accepted: Stacked split PR from the local umbrella branch feat/sdev-387-date-picker
+- 2026-10-13T15:41:07.2994328+05:00 — Handed off for lead review after the dedupe pass: #307, #308, #309 open, CI green, mergeable; merge in order with merge commit or rebase until the last.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
