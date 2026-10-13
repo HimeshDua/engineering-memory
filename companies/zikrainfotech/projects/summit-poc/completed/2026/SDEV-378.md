@@ -5,14 +5,14 @@
   "projectId": "summit-poc",
   "taskId": "SDEV-378",
   "title": "Fix Error Message on Intake Delete of Summit-POC",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-poc",
   "branch": "fix/convex-error-data-messages",
   "worktree": "/home/hems/projects/summit-poc/.worktrees/convex-error-data-messages",
   "claimId": "bf7be9c7-1e04-4c79-a98f-7d5d01b2fcca",
   "startedAt": "2026-10-09T16:56:09.8611389+05:00",
-  "updatedAt": "2026-10-09T17:22:06.1021965+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-10-09T12:34:27Z",
+  "completedAt": "2026-10-09T12:34:27Z",
   "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "SDEV-378 is PR 131 itself; PRs 60, 79 and 81 are a timezone fix, an audit-test chore and a Next bump; FIX-CONVEX-ERROR-DATA was this PR's earlier record, closed as superseded by SDEV-378",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "131",
     "url": "https://github.com/Summit-EHR/summit-poc/pull/131",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "fix/convex-error-data-messages",
     "title": "[SDEV-378] Fix Error Message on Intake Delete of Summit-POC",
-    "updatedAt": "2026-10-09T12:17:46Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-10-09T12:34:28Z",
+    "mergedAt": "2026-10-09T12:34:27Z",
+    "closedAt": "2026-10-09T12:34:27Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -72,6 +72,7 @@ Only the ConvexError payload on error.data reaches the browser in production; th
 <!-- engineering-memory:progress:start -->
 - 2026-10-09T16:56:09.8611389+05:00 — Task claimed.
 - 2026-10-09T17:22:06.1021965+05:00 — Review feedback from abdullahz360 addressed in 50390b11; all 8 threads answered and a summary comment posted.,Handed off for lead review: PR #131 against dev (head 50390b11), CI green, merges cleanly. Status stays change_open until the PR merges.
+- 2026-10-09T12:34:27Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
