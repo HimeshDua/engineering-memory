@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-387-date-picker",
   "claimId": "e858a009-ecdc-492b-a13e-7909d2351724",
   "startedAt": "2026-10-12T20:06:29.1745034+05:00",
-  "updatedAt": "2026-10-13T14:58:51Z",
+  "updatedAt": "2026-10-13T15:43:51Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/sdev-387-3-chart-schedule-pickers",
     "title": "Date and time pickers, part 3: chart history dates and schedule go-to-date (SDEV-387)",
-    "updatedAt": "2026-10-13T14:58:51Z",
+    "updatedAt": "2026-10-13T15:43:51Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -92,6 +92,7 @@ No fixes recorded yet.
 - 2026-10-13T15:41:07.2994328+05:00 — Handed off for lead review after the dedupe pass: #307, #308, #309 open, CI green, mergeable; merge in order with merge commit or rebase until the last.
 - 2026-10-13T16:11:03.3098104+05:00 — Added to #309: summit-ui skill line naming the pickers, and a UI policy rule rejecting native date/time inputs outside universal/date-time.
 - 2026-10-13T16:14:54.9669516+05:00 — Handed off for lead review with the picker guard on #309 (9bd338f9a): #307, #308, #309 ready to review in order.
+- 2026-10-13T20:44:24.5931656+05:00 — Review round 1 (abdullahz360): 12 comments addressed in e73d0edc8 (#307), 27f8a88ba (#308), 43a359da8 (#309), merged down the stack, no force-push; DateRangePicker and MonthPicker kept with EHR use cases in replies.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
