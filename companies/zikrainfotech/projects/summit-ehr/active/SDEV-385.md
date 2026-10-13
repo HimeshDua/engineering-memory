@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-385-fax-referrals",
   "claimId": "4a16188e-3397-4e67-9650-0651bfec663d",
   "startedAt": "2026-10-13T20:53:20.7237780+05:00",
-  "updatedAt": "2026-10-13T20:53:20.7237780+05:00",
+  "updatedAt": "2026-10-13T21:05:52.0903691+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Not recorded yet.
+Staff can try a clickable fax inbox and referral tracker built from Summit components, on sample data.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -60,6 +60,9 @@ No fixes recorded yet.
 ## Progress and handoff
 <!-- engineering-memory:progress:start -->
 - 2026-10-13T20:53:20.7237780+05:00 — Task claimed.
+- 2026-10-13T21:05:32.5874460+05:00 — Prototype committed 288f43d0b on feat/sdev-385-fax-referrals-prototype: /fax and /referrals pages, shared in-memory store, nav items
+- 2026-10-13T21:05:36.1591273+05:00 — Checks: tsc apps/web, biome on edited files, ui-policy/ui-shell/ui-foundation/ui-review-regressions tests (39 pass), store tests (5 pass), lint:css
+- 2026-10-13T21:05:40.2001221+05:00 — Not pushed; no browser check run
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
