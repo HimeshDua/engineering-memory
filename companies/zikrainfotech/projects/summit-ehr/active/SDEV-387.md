@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-387-date-picker",
   "claimId": "e858a009-ecdc-492b-a13e-7909d2351724",
   "startedAt": "2026-10-12T20:06:29.1745034+05:00",
-  "updatedAt": "2026-10-12T22:59:10.9616908+05:00",
+  "updatedAt": "2026-10-13T14:52:14.9917854+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -83,6 +83,7 @@ No fixes recorded yet.
 - 2026-10-12T22:57:21.8928024+05:00 — Change-request branch mismatch accepted: Split PR of umbrella feat/sdev-387-date-picker (kept local, no umbrella PR)
 - 2026-10-12T22:59:04.4807052+05:00 — Handed off for lead review: stacked PRs #307 (picker family, on dev, head 1a871d41c) -> #308 (scheduling, birth dates, intake, vitals, head a39e0ad9a) -> #309 (chart history dates, schedule go-to-date, head 2a8dc3d2a); CI green (check, validate) on all three, all mergeable. Merge in order, no squash until #309. No umbrella PR (user asked); umbrella branch kept local. Status stays change_open until the PRs merge.
 - 2026-10-12T22:59:07.6615341+05:00 — Demo page /date-time-demo kept local only: untracked and listed in git info/exclude; backup branch backup/sdev-387-with-demo holds the commits that had it.
+- 2026-10-13T14:52:14.9917854+05:00 — After screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-10-12\SDEV-387-after.png
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

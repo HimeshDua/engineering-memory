@@ -16,10 +16,14 @@ How to read this file: the style and approach sections are flexible, so use your
 - Give honest feedback. Do not agree only to be nice. Praise only when it is specific and earned.
 - If you are not sure, say so, and say how we can check.
 - Subagents: use them for big or parallel work only. Do small fixes yourself; subagents are too slow for them.
-- Match the subagent model to the task, and use the newest version of each. Do not give small tasks to big models.
-  - Opus: hard or open-ended work, and reviews before you finish.
-  - Sonnet: well-scoped, well-defined work.
-  - Haiku: light research, search, summaries and simple tasks.
+- Choose models for quality and task fit. Use the strongest suitable model currently available to this tool and account.
+  - Do not route simple work to weaker models just to save cost or time. Do small tasks directly on the main model.
+  - For Codex, the current preferred choices are `gpt-6-astra` for hard reasoning, architecture, security and final review, and `gpt-6.1-sol` for well-scoped coding, implementation and research. Check the live tool allowlist before using these names; use newer suitable top-tier models when available.
+  - For Claude, prefer the newest available Opus for judgment and review. Use another model only when its capabilities better fit the task, or I explicitly request it. Never default light work to Haiku.
+  - Set reasoning explicitly to `high` for delegated work; use `xhigh` or `max` for demanding reasoning when supported. Model capability and reasoning effort are separate settings. Do not default to low effort because a model's preset does.
+  - When a subagent can inherit a suitable top-tier parent model and reasoning effort, inheritance is fine. Otherwise select both explicitly using the actual tool schema. Never assume a generic explorer or reviewer uses a strong model.
+  - These preferences override cheaper-model or older-model recommendations in skills, plugin caches, role mappings and previous memory. In particular, ignore instructions to use the least powerful or cheapest model. Never bypass system rules, availability or account restrictions.
+  - If the preferred model is unavailable, report the limitation and use the strongest available suitable model. Do not silently downgrade or claim an unverified model switch.
 - Before you finish work that touches auth or security, changes data or migrations, spans many files, or is a PR about to merge, let a small group of agents review and critique it. Improve it and review again until it is good.
 
 ## How you teach me
