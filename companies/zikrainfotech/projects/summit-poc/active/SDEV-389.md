@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-poc/.worktrees/sdev-389-frisco-retest",
   "claimId": "90a528e4-d4e8-4ac8-b7a7-b9459c40b42a",
   "startedAt": "2026-10-13T16:42:37.3632513+05:00",
-  "updatedAt": "2026-10-13T15:52:55Z",
+  "updatedAt": "2026-10-13T15:54:27Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "fix/sdev-389-frisco-retest",
     "title": "SDEV-389: Frisco ReTest – keep edited default forms linked, confirm Update, optional patient labels",
-    "updatedAt": "2026-10-13T15:52:55Z",
+    "updatedAt": "2026-10-13T15:54:27Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -79,6 +79,7 @@ No fixes recorded yet.
 - 2026-10-13T18:45:49.1109881+05:00 — Handed off for lead review: requested abdullahz360 on PR 134.
 - 2026-10-13T18:50:34.1598686+05:00 — User asked for simple validation: Employer name and PCP name now reject number-only values (shared optionalNameSchema in src/lib/utils.ts). Pushed.
 - 2026-10-13T20:53:07.2776765+05:00 — Lead review (abdullahz360): backfill needed in this PR; name check should not block unchanged stored values.,Added migrations/backfillFormVersionSeedSlugs (dry run/apply, paged by org) following form.archive superseded edges from slugged forms to all descendants incl. forks; reports liveSlugConflicts and truncatedOrgs. Runbook in deployment.md.,Name check moved to editedNumberOnlyNames (only edited values); object-level checks now continue so all errors show.,Opus review of fixes: fork bug, log cap, read cost, abort issue fixed. Checks: 216 tests pass, biome clean, typecheck ok. Pushed 3c1942c2, replied to both threads.,Follow-up: after deploy, run backfill dry run then apply on prod; completed intakes are not re-synced.
+- 2026-10-13T20:54:36.8750663+05:00 — Re-requested lead review from abdullahz360 after review fixes.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
