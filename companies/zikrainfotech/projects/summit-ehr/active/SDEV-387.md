@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-387-date-picker",
   "claimId": "e858a009-ecdc-492b-a13e-7909d2351724",
   "startedAt": "2026-10-12T20:06:29.1745034+05:00",
-  "updatedAt": "2026-10-13T15:41:07.2994328+05:00",
+  "updatedAt": "2026-10-13T11:10:59Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/sdev-387-3-chart-schedule-pickers",
     "title": "Date and time pickers, part 3: chart history dates and schedule go-to-date (SDEV-387)",
-    "updatedAt": "2026-10-13T10:27:51Z",
+    "updatedAt": "2026-10-13T11:10:59Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -90,6 +90,7 @@ No fixes recorded yet.
 - 2026-10-13T15:28:50.8270970+05:00 — Dedupe pass force-pushed with lease to #307/#308/#309 (841b08eed, 5859664cc, e4f33b95b); old heads kept as backup/sdev-387-*-before-dedupe; Claude wording updated.
 - 2026-10-13T15:30:15.0197023+05:00 — Change-request branch mismatch accepted: Stacked split PR from the local umbrella branch feat/sdev-387-date-picker
 - 2026-10-13T15:41:07.2994328+05:00 — Handed off for lead review after the dedupe pass: #307, #308, #309 open, CI green, mergeable; merge in order with merge commit or rebase until the last.
+- 2026-10-13T16:11:03.3098104+05:00 — Added to #309: summit-ui skill line naming the pickers, and a UI policy rule rejecting native date/time inputs outside universal/date-time.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -106,6 +107,7 @@ SDEV-387, part 3 of 3: chart history dates and the schedule.
 
 - **Chart history dates** in problems (onset, resolved), allergies (onset, last reaction), medications (start, end), immunizations, procedures, screenings and care plans use one `PartialDateField` (`PatientField` + `PartialDatePicker`). People still type `2019`, `2019-03` or `2019-03-15`; the calendar picks at the chosen precision.
 - **Schedule:** the week title opens a calendar to jump to any day. The pick lands on the clinic's day whatever zone the browser is in. `event-calendar-nav` now exports its parts so scheduling composes its own nav; header updated.
+- **Guard:** the `summit-ui` skill names the pickers, and the UI policy fails on native date or time inputs outside `universal/date-time`.
 
 **Stack:** #307 → #308 → **#309**. This is the last; it may be squashed.
 
@@ -118,6 +120,7 @@ SDEV-387, part 3 of 3: chart history dates and the schedule.
 
 <!-- codesmith:autofix:disabled -->
 <!-- /codesmith:footer -->
+
 
 
 <!-- engineering-memory:change-description:end -->
