@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-387-date-picker",
   "claimId": "e858a009-ecdc-492b-a13e-7909d2351724",
   "startedAt": "2026-10-12T20:06:29.1745034+05:00",
-  "updatedAt": "2026-10-13T16:14:54.9669516+05:00",
+  "updatedAt": "2026-10-13T14:58:51Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/sdev-387-3-chart-schedule-pickers",
     "title": "Date and time pickers, part 3: chart history dates and schedule go-to-date (SDEV-387)",
-    "updatedAt": "2026-10-13T11:10:59Z",
+    "updatedAt": "2026-10-13T14:58:51Z",
     "mergedAt": null,
     "closedAt": null
   }
