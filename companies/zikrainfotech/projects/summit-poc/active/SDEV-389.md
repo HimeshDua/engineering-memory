@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-poc/.worktrees/sdev-389-frisco-retest",
   "claimId": "90a528e4-d4e8-4ac8-b7a7-b9459c40b42a",
   "startedAt": "2026-10-13T16:42:37.3632513+05:00",
-  "updatedAt": "2026-10-13T13:50:30Z",
+  "updatedAt": "2026-10-13T13:53:17Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "fix/sdev-389-frisco-retest",
     "title": "SDEV-389: Frisco ReTest – keep edited default forms linked, confirm Update, optional patient labels",
-    "updatedAt": "2026-10-13T13:50:30Z",
+    "updatedAt": "2026-10-13T13:53:17Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -84,29 +84,48 @@ No fixes recorded yet.
 <!-- engineering-memory:change-description:start -->
 ## Claude's wording:
 
-Fixes from the Frisco ER retest (SDEV-389).
+Fixes from the Frisco ER retest (SDEV-389), plus issues found while testing them.
 
-### What changed
-1. **Edited default forms stay "System default".** Publishing a new version of a default form used to drop its `seedSlug`. The form then showed as "Custom" and never offered **Update system fields**. The new version now gets the slug.
-   - The archived parent keeps its slug too. Intake sessions stay pinned to the form version they started with, and patient sync, contact/consent prefill and the PDF legacy-demographics fallback read `seedSlug` from that row.
-2. **Seeding picks the live version.** Versions now share a slug, so `seedForms` takes the newest non-archived row instead of the oldest row (`.first()`).
-3. **Update asks first.** **Update system fields** replaces the whole form schema in place. Both entry points (actions menu and forms list) now show a confirm dialog, so a clinic's edits are not wiped by one click.
-4. **Edit patient labels.** Employer name, Employer phone, Primary care physician and PCP phone now say "(optional)" (retest item #5).
-   - Employer name and Primary care physician must contain a letter when filled ("Enter a name, not a number"), so a phone number can't be typed into a name box. Blank stays valid.
-5. **Clearing an optional phone works.** The phone box cannot be fully emptied; a cleared field reports "+1", which failed validation ("Enter a valid 10-digit US phone number"). `optionalPhoneSchema` now treats a bare "+1" as empty and saves "". This covers every optional phone using the shared schema (Edit/Add patient, guardian, booking, locations, workspace profile).
-6. **Phones are readable on the patient record.** The facesheet showed stored E.164 numbers raw (`+14534664565`). Patient, employer, PCP, emergency contact and pharmacy phones now show as `(453) 466-4565`, using the shared `formatPhone`. Tap-to-call still dials E.164.
-7. Small hardening: the legacy `legalSex` cleanup no longer throws on schemas without `pages`/`elements`; the list Update dialog stays open on error, like the menu dialog.
+## Summary of changes
 
-### Tests
-- Behaviour tests in `convex/templateReferenceLifecycle.test.ts`: publishing keeps `seedSlug` on both rows and seeding picks the live one (fails on the old lookup); custom forms stay without a slug.
-- `src/lib/optional-phone-schema.test.ts` for the cleared-phone case; `src/lib/optional-name-schema.test.ts` for the name check.
-- Source test that every facesheet phone row goes through the formatter.
-- happy-dom test for the confirm flow; source tests for the forms-list dialog and the four labels.
-- Ran locally: targeted `bun test` (forms, seeding, lifecycle, template library, dev seed, labels), Biome, typecheck. All pass.
+| # | Area | What changed | Why |
+|---|---|---|---|
+| 1 | Template library → Forms | An edited default form stays **System default** and keeps **Update system fields**. | Publishing a new version dropped the form's default link (`seedSlug`), so it turned "Custom" and lost updates. This is the root cause of the Demographics retest items. |
+| 2 | Seeding | Seeding picks the newest live version of a default form. | Versions now share the link. The old lookup took the oldest row, which is the archived one. |
+| 3 | Template library → Forms | **Update system fields** asks for confirmation first, in the actions menu and the forms list. | Update replaces the whole form in place. With fix 1, edited forms show Update again, so one click could wipe a clinic's edits. |
+| 4 | Edit patient | Employer name, Employer phone, Primary care physician and PCP phone say **"(optional)"**. | Retest item #5: staff could not tell these fields were optional. |
+| 5 | Edit patient | Employer name and Primary care physician reject a number-only value ("Enter a name, not a number"). | Testing showed a phone number could be typed into a name box. Blank is still valid. |
+| 6 | All optional phone fields | Clearing an optional phone now saves it as empty. | The phone box can't be fully emptied: a cleared field holds "+1", which failed the phone check. Fixed in the shared `optionalPhoneSchema`, so it also covers Add patient, guardian, booking, locations and workspace profile. |
+| 7 | Patient record | Phones show as `(453) 466-4565`, not `+14534664565`. Tap-to-call still dials the full number. | Raw stored numbers were hard to read. Uses the shared `formatPhone`, so the format matches the rest of the app. |
 
-### Known gaps / open questions
-- **Existing data is not repaired.** Forms already edited before this fix (e.g. Frisco's Demographics) stay "Custom". They need a separate backfill.
-- If someone restores an old version while a newer one is live, both can show "System default". Nothing breaks.
+## Details
+
+### 1–2. Default form link on publish (`convex/forms.ts`, `convex/seedTemplatePacks.ts`)
+- On publish, the new version gets `seedSlug: parentForm.seedSlug`.
+- The archived parent **keeps** its slug. Intake sessions stay pinned to the form version they started with. Patient sync, contact/consent prefill and the PDF legacy-demographics fallback read `seedSlug` from that pinned row. Removing it would break intakes still open when a form is republished.
+- `seedForms` reads all rows for a slug and prefers the newest non-archived one. If all are archived, it still treats the default as archived by an admin, as before.
+- Hardening: the legacy `legalSex` cleanup no longer throws on a clinic-edited schema without `pages` or `elements`.
+
+### 3. Confirm before Update (`intake-template-actions.tsx`, `forms-section.tsx`)
+- Dialog: "Replace this form with the latest system default? Any changes your clinic made to it will be lost. The update is live right away."
+- Consent updates are unchanged.
+- The list dialog stays open if the update fails, like the menu dialog.
+
+### 5–6. Validation (`src/lib/utils.ts`)
+- New shared `optionalNameSchema`: blank, or text with at least one letter. Accented names (`José`) and names with digits (`Acme Corp 2`) pass.
+- `optionalPhoneSchema` treats a bare "+1" as empty and outputs `""`, so the stored value is cleared, not saved as "+1". Partial numbers still fail.
+
+## Tests
+- `convex/templateReferenceLifecycle.test.ts`: publishing keeps `seedSlug` on both rows and seeding picks the live one. This test fails on the old lookup. Custom forms stay without a slug.
+- `src/lib/optional-phone-schema.test.ts` and `src/lib/optional-name-schema.test.ts`: valid, blank and invalid cases.
+- happy-dom test for the Update confirm flow; source tests for the forms-list dialog, the four labels and the facesheet phone rows.
+- Ran locally: targeted `bun test` for forms, seeding, lifecycle, template library, dev seed, patients and phone utils; Biome; typecheck. All pass. No full build or browser run from my side; manual checks were done on the local dev server.
+
+## Known gaps / open questions
+- **Existing data is not repaired.** Forms edited before this fix (e.g. Frisco's Demographics) stay "Custom". They need a separate backfill.
+- In the Forms **All** tab, an archived old version looks like a second form with the same name. A "Previous version" label could help; not in this PR.
+- If someone restores an old version while a newer one is live, both show "System default". Nothing breaks.
+- An existing patient with a number saved in Employer or PCP name must fix it before Save works.
 - Fax on consent recipient fields is still required. Should it be optional?
 
 <!-- codesmith:footer -->
@@ -116,6 +135,7 @@ Fixes from the Frisco ER retest (SDEV-389).
 
 <!-- codesmith:autofix:disabled -->
 <!-- /codesmith:footer -->
+
 
 
 
