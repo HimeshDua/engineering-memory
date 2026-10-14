@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-371-bulk-delete",
   "claimId": "19b43942-1d24-428d-a611-72e9ad8f10f4",
   "startedAt": "2026-10-09T20:23:41.7378340+05:00",
-  "updatedAt": "2026-10-14T15:54:52Z",
+  "updatedAt": "2026-10-14T16:34:58Z",
   "completedAt": null,
   "fixCount": 3,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/sdev-371-bulk-delete",
     "title": "Delete several patients or packets at once (SDEV-371)",
-    "updatedAt": "2026-10-14T15:54:52Z",
+    "updatedAt": "2026-10-14T16:34:58Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -89,6 +89,7 @@ Not established yet.
 - 2026-10-14T18:05:33.4388105+05:00 — Self-review (Opus bugs, Sonnet redundancy): fixed dark indeterminate checkbox, packet run stops on 401/403, stopped dialog copy, focus target on empty page, hidden-filter selection; shared useFocusAfterDelete and DOM test window; 189 targeted tests pass
 - 2026-10-14T18:18:32.6970105+05:00 — Handed off for lead review on PR #327
 - 2026-10-14T18:28:38.8213191+05:00 — After screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-10-12\SDEV-371-after.png
+- 2026-10-14T21:35:02.7863664+05:00 — Second self-review (Opus): fixed search-term mismatch, clinic switch mid-lookup, silent no-match delete, untried packets after 403; merged packet-deletion modules; ~344 lines cut incl. duplicate tests; 184 targeted tests pass
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -131,7 +132,7 @@ SDEV-371: staff can tick several patients on `/patients`, or several packets und
 
 **Merged with dev**: dev moved default packets to the Library, so this page lists only the clinic's own packets, and bulk delete selects from that one list.
 
-**Checks run**: `tsc --build`, `biome lint` on changed files, and `bun test --isolate` on the UI policy, Mira, provenance and UI shell guards, data table, patient list, patients and templates tests: 189 pass. A self-review (one bug pass, one duplication pass) was fixed in e2181ce0f. Recorded local browser checks were run after the fixes below; the Tester Army harness stays local.
+**Checks run**: `tsc --build`, `biome lint` on changed files, and `bun test --isolate` on the UI policy, Mira, provenance and UI shell guards, data table, patient list, patients and templates tests: 184 pass. Two self-review rounds fixed small edge cases and cut repeated code, tests and comments (latest: 0352a6c92). No browser check yet; the e2e spec text was updated but not run.
 
 ## Review fixes (a6633b669)
 - Patient deletion now intersects selected IDs with the current clinic, search, and age filter. Rows hidden by filters remain selected and undeleted; matching rows on other pages still participate. A changed filter during lookup cancels the confirmation.
@@ -151,5 +152,6 @@ SDEV-371: staff can tick several patients on `/patients`, or several packets und
 
 <!-- codesmith:autofix:disabled -->
 <!-- /codesmith:footer -->
+
 
 <!-- engineering-memory:change-description:end -->
