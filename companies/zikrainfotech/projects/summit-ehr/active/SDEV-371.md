@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-371-bulk-delete",
   "claimId": "19b43942-1d24-428d-a611-72e9ad8f10f4",
   "startedAt": "2026-10-09T20:23:41.7378340+05:00",
-  "updatedAt": "2026-10-14T18:28:38.8213191+05:00",
+  "updatedAt": "2026-10-14T15:39:50Z",
   "completedAt": null,
   "fixCount": 3,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/sdev-371-bulk-delete",
     "title": "Delete several patients or packets at once (SDEV-371)",
-    "updatedAt": "2026-10-14T13:16:13Z",
+    "updatedAt": "2026-10-14T15:39:50Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -125,7 +125,13 @@ SDEV-371: staff can tick several patients on `/patients`, or several packets und
 
 **Merged with dev**: dev moved default packets to the Library, so this page lists only the clinic's own packets, and bulk delete selects from that one list.
 
-**Checks run**: `tsc --build`, `biome lint` on changed files, and `bun test --isolate` on the UI policy, Mira, provenance and UI shell guards, data table, patient list, patients and templates tests: 189 pass. A self-review (one bug pass, one duplication pass) was fixed in e2181ce0f. No browser check yet; the e2e spec text was updated but not run.
+**Checks run**: `tsc --build`, `biome lint` on changed files, and `bun test --isolate` on the UI policy, Mira, provenance and UI shell guards, data table, patient list, patients and templates tests: 189 pass. A self-review (one bug pass, one duplication pass) was fixed in e2181ce0f. Recorded local browser checks were run after the fixes below; the Tester Army harness stays local.
+
+## Review fixes (a6633b669)
+- Patient deletion now intersects selected IDs with the current clinic, search, and age filter. Rows hidden by filters remain selected and undeleted; matching rows on other pages still participate. A changed filter during lookup cancels the confirmation.
+- Packet deletion checks persisted, clinic-scoped Tasks before confirmation, across pages and packet versions. Assigned/completed packets are kept with their reason. Failed reads or changed filters/selection do not open confirmation. The server remains the final guard.
+- Verification: 47 focused tests passed, targeted Biome checks passed, and independent review findings were resolved. Five recorded local Tester Army E2E scenarios passed against exact commit a6633b669 using freshly created synthetic patients, packets, and a real assignment, verified through actual API readback and UI. The harness, fixtures, MCP configuration, and videos remain local and are absent from the PR.
+- Local E2E scope: exact PR frontend with the existing synthetic API/Medplum through loopback CORS bridges. Patient visit-summary link revocation is excluded because the shared backend is older.
 
 **Follow-ups, not in this PR**
 - The single patient dialog still offers a retry after a 404.

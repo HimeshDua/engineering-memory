@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-385-fax-referrals",
   "claimId": "4a16188e-3397-4e67-9650-0651bfec663d",
   "startedAt": "2026-10-13T20:53:20.7237780+05:00",
-  "updatedAt": "2026-10-13T21:05:52.0903691+05:00",
+  "updatedAt": "2026-10-14T20:43:20.5441061+05:00",
   "completedAt": null,
-  "fixCount": 0,
+  "fixCount": 2,
   "relatedTaskIds": [],
   "overlapDecision": "Possible overlaps are unrelated visit-agent and intake PRs; this is a new fax/referral prototype",
   "changeRequest": null
@@ -24,12 +24,12 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Staff can try a clickable fax inbox and referral tracker built from Summit components, on sample data.
+Staff get Settings → Fax (numbers, cover sheet, directory) and a Fax menu item shown only with a fax line, on dummy data until the fax backend merges.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
 <!-- engineering-memory:problem:start -->
-Not recorded yet.
+Clinics cannot send, receive or file faxes or track fax referrals in Summit; the frontend half (Himesh) must be built against a shared contract while Maryam builds the backend.
 <!-- engineering-memory:problem:end -->
 
 ## Root cause
@@ -39,22 +39,26 @@ Not established yet.
 
 ## Decisions
 <!-- engineering-memory:decisions:start -->
-- None recorded.
+- Shared zod contract in packages/core/src/fax drafted by Himesh per plan v3 section 5; tests in packages/core/tests/fax.
+- Frontend uses apps/web/src/lib/fax/dummy-api.ts with the same shapes and error codes as the planned API; each part is deleted when its backend PR merges.
+- Session fax.enabled is optional; the nav falls back to the dummy store until the API sends it.
+- Second web container summit-fax on :3002 with a Caddy proxy (:4311 API, :8104 Medplum) rewriting Origin, so the running stack on :3000 is untouched.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
-No fixes recorded yet.
+1. Shared fax contract in packages/core/src/fax (a080d64b8).
+2. Settings → Fax page, dummy fax API, nav gating and Fax/Referrals page guards (e3dae76dd).
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
 <!-- engineering-memory:affected:start -->
-- None recorded.
+- packages/core/src/fax, contracts/documents.ts, contracts/session.ts; apps/web settings/fax, lib/fax, nav.ts, use-navigation-context.ts, fax and referrals pages.
 <!-- engineering-memory:affected:end -->
 
 ## Verification performed
 <!-- engineering-memory:verification:start -->
-- None performed yet.
+- tsc --build clean; biome lint (error level) clean on edited files; bun tests: core fax 21, dummy API 5, settings fax 6, ui-shell 10 pass; :3002 serves /settings/fax, /fax, /referrals with 200; Sonnet review fixed (draft key, copy, trimmed save, error text).
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -63,6 +67,9 @@ No fixes recorded yet.
 - 2026-10-13T21:05:32.5874460+05:00 — Prototype committed 288f43d0b on feat/sdev-385-fax-referrals-prototype: /fax and /referrals pages, shared in-memory store, nav items
 - 2026-10-13T21:05:36.1591273+05:00 — Checks: tsc apps/web, biome on edited files, ui-policy/ui-shell/ui-foundation/ui-review-regressions tests (39 pass), store tests (5 pass), lint:css
 - 2026-10-13T21:05:40.2001221+05:00 — Not pushed; no browser check run
+- 2026-10-14T20:22:27.7371708+05:00 — Task resumed.
+- 2026-10-14T20:38:44.8303365+05:00 — Contract committed; F1 Settings → Fax page, nav gating and page guards built on dummy data; independent review running.
+- 2026-10-14T20:43:20.5441061+05:00 — Next F2: rebuild the fax inbox on the contract with role gating (reception: no Filed tab, no referral controls, own sends only) — review finding deferred from F1.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
