@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-371-bulk-delete",
   "claimId": "19b43942-1d24-428d-a611-72e9ad8f10f4",
   "startedAt": "2026-10-09T20:23:41.7378340+05:00",
-  "updatedAt": "2026-10-14T16:34:58Z",
+  "updatedAt": "2026-10-14T17:13:09Z",
   "completedAt": null,
   "fixCount": 3,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/sdev-371-bulk-delete",
     "title": "Delete several patients or packets at once (SDEV-371)",
-    "updatedAt": "2026-10-14T16:34:58Z",
+    "updatedAt": "2026-10-14T17:13:09Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -98,11 +98,15 @@ My wording:
 
 Claude's wording:
 
-## Recorded E2E review
+<!-- summit-pr-e2e:start -->
+### PR acceptance review
+<!-- Review SHA256: 148ee28bd9d7c626d212e4a5492cceab58ec28441b0cce782f2ccc704823c626 -->
+PR head: 27188a85ae06a0f22f43af3a6b70ef16cbe2a635
+Result: **PASSED** · 5 selected scenarios · 50.4 seconds
+Scope: managed web checkout; Bulk-delete web acceptance at the exact PR revision using the existing synthetic API/Medplum. Recent dev-merge backend/auth/visit-agent changes, migrations, registration, consent workflows, and patient visit-summary link revocation are excluded. This does not attest the complete merged backend.
 
-Commit `a6633b669`: all five scenarios passed using fresh synthetic data verified through the real API and UI.
-
-https://github.com/user-attachments/assets/18f1c074-f53b-4378-b307-3bb709e49550
+https://github.com/user-attachments/assets/6e79a189-1248-4061-932f-e0de03f7d1e3
+<!-- summit-pr-e2e:end -->
 
 ## Blueprint milestone
 
@@ -152,6 +156,8 @@ SDEV-371: staff can tick several patients on `/patients`, or several packets und
 
 <!-- codesmith:autofix:disabled -->
 <!-- /codesmith:footer -->
+
+
 
 
 <!-- engineering-memory:change-description:end -->

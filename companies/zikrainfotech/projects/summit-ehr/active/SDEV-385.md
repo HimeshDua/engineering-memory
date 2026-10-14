@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-385-fax-referrals",
   "claimId": "4a16188e-3397-4e67-9650-0651bfec663d",
   "startedAt": "2026-10-13T20:53:20.7237780+05:00",
-  "updatedAt": "2026-10-14T21:45:46.9917897+05:00",
+  "updatedAt": "2026-10-14T22:32:43.3783648+05:00",
   "completedAt": null,
   "fixCount": 3,
   "relatedTaskIds": [],
@@ -44,6 +44,8 @@ Not established yet.
 - Session fax.enabled is optional; the nav falls back to the dummy store until the API sends it.
 - Second web container summit-fax on :3002 with a Caddy proxy (:4311 API, :8104 Medplum) rewriting Origin, so the running stack on :3000 is untouched.
 - Prototype Sent filter uses a placeholder sender label (use-fax-viewer.ts); the real API filters reception's sends server-side.
+- No fax or referral list shape in packages/core: plan reads go browser to Medplum, so list views are web-only view models.
+- Open for Maryam: per-page title and printed name (auto-select, cover skip) have no source in the planned records; needs OCR/page index or the helpers go.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -63,6 +65,7 @@ Not established yet.
 - tsc --build clean; biome lint (error level) clean on edited files; bun tests: core fax 21, dummy API 5, settings fax 6, ui-shell 10 pass; :3002 serves /settings/fax, /fax, /referrals with 200; Sonnet review fixed (draft key, copy, trimmed save, error text).
 - Interface review (6 better-* domains, Sonnet) at 320/390/1024/1440, light and dark: 2 HIGH + 9 others fixed; tsc clean, biome clean, settings fax dom tests 7 pass, ui-policy 12 pass; rendered check on :3002.
 - Fax pass: tsc build, biome lint on edited files, fax-referrals + ui-policy + ui-shell tests (29 pass); screenshots at 1440/390/320 as clinic-admin and receptionist on :3002.
+- Dummy API pass: tsc build, biome lint on 19 files, 89 fax/referral/core/ui-policy/ui-shell/settings tests pass; browser on :3002: resend on Fax and Fax again on Referrals, reception Sent, first-patient page selection, bar in light/dark/390.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -76,6 +79,9 @@ Not established yet.
 - 2026-10-14T20:43:20.5441061+05:00 — Next F2: rebuild the fax inbox on the contract with role gating (reception: no Filed tab, no referral controls, own sends only) — review finding deferred from F1.
 - 2026-10-14T21:45:03.0323507+05:00 — Referrals page interface pass committed (d9098ec9b): exception-only chips, late-report title, toasts, per-tab empty states, mobile scroll.
 - 2026-10-14T21:45:09.0890843+05:00 — Fax page review fixes committed (fc2831822): stacked layout below lg, reception gating (no Filed, no referrals, own sends, intake-only attachments), null patient start, cover preview from settings, resend form, formatting and copy.
+- 2026-10-14T22:07:18.0764818+05:00 — Before screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-10-12\SDEV-385-referrals-before.png (and -before-panel.png)
+- 2026-10-14T22:07:20.7765436+05:00 — Referral detail redesign committed (cfae1f68b): connected progress steps with dates, tray panels for Details/Activity/Faxes/Attachments, Activity timeline.
+- 2026-10-14T22:32:35.4747878+05:00 — Fax and Referrals moved onto the dummy fax API (a6c1f0119): reads mimic planned Medplum searches into web-only view models, writes mimic apps/api routes and codes; prototype banner, reset and demo button removed; progress bar is one connected bar.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

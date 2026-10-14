@@ -10,7 +10,7 @@
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-385-fax-referrals`
 - Change request: Not opened
 - Fixes recorded: 3
-- Updated: 2026-10-14T21:45:46.9917897+05:00
+- Updated: 2026-10-14T22:32:43.3783648+05:00
 
 ## SDEV-371: Bulk delete patients and intake packets
 
@@ -20,7 +20,7 @@
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-371-bulk-delete`
 - Change request: github #327 (open): https://github.com/Summit-EHR/summit-ehr/pull/327
 - Fixes recorded: 3
-- Updated: 2026-10-14T16:34:58Z
+- Updated: 2026-10-14T17:13:09Z
 
 ## SDEV-391: Badge without Borders
 
