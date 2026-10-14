@@ -5,14 +5,14 @@
   "projectId": "summit-poc",
   "taskId": "SDEV-389",
   "title": "Frisco ReTest",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-poc",
   "branch": "fix/sdev-389-frisco-retest",
   "worktree": "/home/hems/projects/summit-poc/.worktrees/sdev-389-frisco-retest",
   "claimId": "90a528e4-d4e8-4ac8-b7a7-b9459c40b42a",
   "startedAt": "2026-10-13T16:42:37.3632513+05:00",
-  "updatedAt": "2026-10-13T15:54:27Z",
-  "completedAt": null,
+  "updatedAt": "2026-10-14T23:05:10.0064720+05:00",
+  "completedAt": "2026-10-14T23:05:10.0064720+05:00",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "PR 118 is the merged-and-kept SDEV-368 umbrella; this is the new retest follow-up (labels, seedSlug on form versions). PR 99 is unrelated eligibility settings.",
@@ -80,6 +80,7 @@ No fixes recorded yet.
 - 2026-10-13T18:50:34.1598686+05:00 — User asked for simple validation: Employer name and PCP name now reject number-only values (shared optionalNameSchema in src/lib/utils.ts). Pushed.
 - 2026-10-13T20:53:07.2776765+05:00 — Lead review (abdullahz360): backfill needed in this PR; name check should not block unchanged stored values.,Added migrations/backfillFormVersionSeedSlugs (dry run/apply, paged by org) following form.archive superseded edges from slugged forms to all descendants incl. forks; reports liveSlugConflicts and truncatedOrgs. Runbook in deployment.md.,Name check moved to editedNumberOnlyNames (only edited values); object-level checks now continue so all errors show.,Opus review of fixes: fork bug, log cap, read cost, abort issue fixed. Checks: 216 tests pass, biome clean, typecheck ok. Pushed 3c1942c2, replied to both threads.,Follow-up: after deploy, run backfill dry run then apply on prod; completed intakes are not re-synced.
 - 2026-10-13T20:54:36.8750663+05:00 — Re-requested lead review from abdullahz360 after review fixes.
+- 2026-10-14T23:05:10.0064720+05:00 — Task closed as completed: PR 134 verified merged into dev on GitHub on 2026-10-13.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

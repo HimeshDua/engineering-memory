@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-381",
   "title": "Team Member can be on Schedule",
-  "status": "needs_review",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "fix/sdev-381-pending-invite-schedule",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-381-pending-invite-schedule",
   "claimId": "19cccbc2-12c0-404f-b4c6-8ae81331cd6d",
   "startedAt": "2026-10-09T17:33:11.2432109+05:00",
-  "updatedAt": "2026-10-13T15:39:52Z",
-  "completedAt": null,
+  "updatedAt": "2026-10-14T23:05:04.2137381+05:00",
+  "completedAt": "2026-10-14T23:05:04.2137381+05:00",
   "fixCount": 12,
   "relatedTaskIds": [],
   "overlapDecision": "Gates scheduling on invite status. #280 (SDEV-379) restyles the same settings provider row but does not change who can be scheduled; #271 is notifications; SDEV-373 is the appointment card UI.",
@@ -139,6 +139,7 @@ Scheduling decides eligibility from role and person type only (member + provider
 - 2026-10-13T15:24:32.0543102+05:00 — Review feedback on #295-#304 fixed, pushed and answered per thread; descriptions updated; #302 CI fix 68f72e480 replaced a stale list-count test. Open: #302 deactivation question for the lead.
 - 2026-10-13T20:08:28.9375614+05:00 — Lead decision on #302: deactivation/role removal always allowed (409 removed); editor confirms with visits-ahead count; schedule marks visits needing a new provider (c4c2194bf), merged into #303/#304/#299.
 - 2026-10-13T15:39:52Z — Change request closed without merge.
+- 2026-10-14T23:05:04.2137381+05:00 — Task closed as completed: Split PRs 295, 296, 297, 298, 302, 303 and 304 verified merged into dev on GitHub (2026-10-13 and 2026-10-14); umbrella 299 was review-only.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
