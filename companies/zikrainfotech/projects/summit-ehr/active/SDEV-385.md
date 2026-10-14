@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-385-fax-referrals",
   "claimId": "4a16188e-3397-4e67-9650-0651bfec663d",
   "startedAt": "2026-10-13T20:53:20.7237780+05:00",
-  "updatedAt": "2026-10-14T23:14:02.7830181+05:00",
+  "updatedAt": "2026-10-14T23:18:43.4393004+05:00",
   "completedAt": null,
   "fixCount": 3,
   "relatedTaskIds": [],
@@ -46,6 +46,7 @@ Not established yet.
 - Prototype Sent filter uses a placeholder sender label (use-fax-viewer.ts); the real API filters reception's sends server-side.
 - No fax or referral list shape in packages/core: plan reads go browser to Medplum, so list views are web-only view models.
 - Open for Maryam: per-page title and printed name (auto-select, cover skip) have no source in the planned records; needs OCR/page index or the helpers go.
+- Fax page minimal restyle (5e69e09a7) reverted in 3536e70dc: user preferred the previous layout.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
