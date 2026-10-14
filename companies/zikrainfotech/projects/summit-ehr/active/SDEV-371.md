@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-371-bulk-delete",
   "claimId": "19b43942-1d24-428d-a611-72e9ad8f10f4",
   "startedAt": "2026-10-09T20:23:41.7378340+05:00",
-  "updatedAt": "2026-10-14T18:05:33.4388105+05:00",
+  "updatedAt": "2026-10-14T13:13:26Z",
   "completedAt": null,
   "fixCount": 3,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/sdev-371-bulk-delete",
     "title": "Delete several patients or packets at once (SDEV-371)",
-    "updatedAt": "2026-10-14T12:48:14Z",
+    "updatedAt": "2026-10-14T13:13:26Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -103,24 +103,27 @@ SDEV-371: staff can tick several patients on `/patients`, or several packets und
 - No new bulk API. The page calls the existing audited per-item endpoint once per row, one after another: `DELETE /v1/patients/:id`, and the packet `remove` lifecycle action with its expected version.
 - The server still checks each item: role, version, and what depends on it.
 - Patients: at most 100 at a time. A refused role or an ended session stops the run at once. A patient already gone (404) counts as done. Others that fail stay in the dialog with their reason, and a second try goes only to them.
-- Packets: before asking, the page splits the selection into packets it can delete and packets it keeps, with the reason (a system default, sent to patients, completed by patients, or used in another packet). Kept packets stay selected, and archiving is offered only for those not archived yet.
+- Packets: a refused role or an ended session also stops the run. Before asking, the page splits the selection into packets it can delete and packets it keeps, with the reason (a system default, sent to patients, completed by patients, or used in another packet). Kept packets stay selected, and archiving is offered only for those not archived yet.
 
 **What staff see**
 - A checkbox column. The header box ticks the current page only. Some ticked shows a filled dash.
 - Patients: a selection bar with Delete. The dialog asks by count ("Delete 3 patients?") and names only patients that were not deleted.
 - Packets: Delete sits beside the "Your packets" heading. The count shows only when packets span more than one page, and the clear button only when more than one is ticked. One ticked packet uses the row menu's existing dialog.
-- A row hidden by a filter leaves the selection, so nothing unseen is deleted.
-- Focus returns to the table after a delete removes the button that opened the dialog.
+- A row hidden by a filter is never deleted. It stays ticked for when it shows again.
+- Focus returns to the list after a delete removes the button that opened the dialog, even when the page empties.
+- Deleting one patient uses the same short text as the bulk dialog.
 
-**Shared code** (new props are optional and default to today's behaviour)
+**Shared code** (new props on shared components are optional and default to today's behaviour)
 - `DataTable` takes `selection` (`selected`, `onChange`, `label`).
 - New `SelectionBar` for both pages.
-- `ui/checkbox.tsx`: an indeterminate box is filled and shows a dash. Its shadcn manifest hash is re-recorded.
-- `DeleteDialog` and `DeletePatientDialog` take `finalFocus`. `TemplateLibrary` gains `removePackets(urls)`.
+- `ui/checkbox.tsx`: an indeterminate box is filled and shows a dash, in light and dark mode. Its shadcn manifest hash is re-recorded.
+- New `useFocusAfterDelete` hook, used by both pages.
+- New `components/__tests__/dom-window.ts`: one happy-dom setup for the new DOM tests.
+- The four delete dialogs take a required `finalFocus`. `TemplateLibrary` gains `removePackets(urls)`.
 
 **Merged with dev**: dev moved default packets to the Library, so this page lists only the clinic's own packets, and bulk delete selects from that one list.
 
-**Checks run**: `tsc --build`, `biome lint` on changed files, and `bun test --isolate` on the UI policy, Mira, provenance guards, data table, patient list and templates tests (86 pass after the merge). No browser check yet.
+**Checks run**: `tsc --build`, `biome lint` on changed files, and `bun test --isolate` on the UI policy, Mira, provenance and UI shell guards, data table, patient list, patients and templates tests: 189 pass. A self-review (one bug pass, one duplication pass) was fixed in e2181ce0f. No browser check yet; the e2e spec text was updated but not run.
 
 **Follow-ups, not in this PR**
 - The single patient dialog still offers a retry after a 404.
@@ -134,4 +137,5 @@ SDEV-371: staff can tick several patients on `/patients`, or several packets und
 
 <!-- codesmith:autofix:disabled -->
 <!-- /codesmith:footer -->
+
 <!-- engineering-memory:change-description:end -->
