@@ -10,7 +10,7 @@
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-385-fax-referrals`
 - Change request: Not opened
 - Fixes recorded: 3
-- Updated: 2026-10-14T23:18:43.4393004+05:00
+- Updated: 2026-10-14T23:40:02.0678427+05:00
 
 ## SDEV-371: Bulk delete patients and intake packets
 
