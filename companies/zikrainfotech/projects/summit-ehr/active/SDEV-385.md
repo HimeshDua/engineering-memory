@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-385-fax-referrals",
   "claimId": "4a16188e-3397-4e67-9650-0651bfec663d",
   "startedAt": "2026-10-13T20:53:20.7237780+05:00",
-  "updatedAt": "2026-10-14T22:37:35.9492124+05:00",
+  "updatedAt": "2026-10-14T22:50:37.1846801+05:00",
   "completedAt": null,
   "fixCount": 3,
   "relatedTaskIds": [],
@@ -83,6 +83,7 @@ Not established yet.
 - 2026-10-14T22:07:20.7765436+05:00 — Referral detail redesign committed (cfae1f68b): connected progress steps with dates, tray panels for Details/Activity/Faxes/Attachments, Activity timeline.
 - 2026-10-14T22:32:35.4747878+05:00 — Fax and Referrals moved onto the dummy fax API (a6c1f0119): reads mimic planned Medplum searches into web-only view models, writes mimic apps/api routes and codes; prototype banner, reset and demo button removed; progress bar is one connected bar.
 - 2026-10-14T22:37:35.9492124+05:00 — Fax filing explained on the page (cover sheet apart, steps line, filed-to stamps, patient on the button). Before screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-10-12\SDEV-385-fax-before.png
+- 2026-10-14T22:50:37.1846801+05:00 — Send fax dialog fits the screen (fixed height, one document list, note in the cover card). Before screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-10-12\SDEV-385-send-fax-before.png
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
