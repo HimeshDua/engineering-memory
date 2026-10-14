@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-371-bulk-delete",
   "claimId": "19b43942-1d24-428d-a611-72e9ad8f10f4",
   "startedAt": "2026-10-09T20:23:41.7378340+05:00",
-  "updatedAt": "2026-10-14T15:39:50Z",
+  "updatedAt": "2026-10-14T15:54:52Z",
   "completedAt": null,
   "fixCount": 3,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/sdev-371-bulk-delete",
     "title": "Delete several patients or packets at once (SDEV-371)",
-    "updatedAt": "2026-10-14T15:39:50Z",
+    "updatedAt": "2026-10-14T15:54:52Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -96,6 +96,12 @@ Not established yet.
 My wording:
 
 Claude's wording:
+
+## Recorded E2E review
+
+Commit `a6633b669`: all five scenarios passed using fresh synthetic data verified through the real API and UI.
+
+https://github.com/user-attachments/assets/18f1c074-f53b-4378-b307-3bb709e49550
 
 ## Blueprint milestone
 
