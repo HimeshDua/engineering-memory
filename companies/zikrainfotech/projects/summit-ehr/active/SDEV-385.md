@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-385-fax-referrals",
   "claimId": "4a16188e-3397-4e67-9650-0651bfec663d",
   "startedAt": "2026-10-13T20:53:20.7237780+05:00",
-  "updatedAt": "2026-10-14T20:59:14.6422121+05:00",
+  "updatedAt": "2026-10-14T21:45:20.0455973+05:00",
   "completedAt": null,
   "fixCount": 3,
   "relatedTaskIds": [],
@@ -43,6 +43,7 @@ Not established yet.
 - Frontend uses apps/web/src/lib/fax/dummy-api.ts with the same shapes and error codes as the planned API; each part is deleted when its backend PR merges.
 - Session fax.enabled is optional; the nav falls back to the dummy store until the API sends it.
 - Second web container summit-fax on :3002 with a Caddy proxy (:4311 API, :8104 Medplum) rewriting Origin, so the running stack on :3000 is untouched.
+- Prototype Sent filter uses a placeholder sender label (use-fax-viewer.ts); the real API filters reception's sends server-side.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -72,6 +73,8 @@ Not established yet.
 - 2026-10-14T20:22:27.7371708+05:00 — Task resumed.
 - 2026-10-14T20:38:44.8303365+05:00 — Contract committed; F1 Settings → Fax page, nav gating and page guards built on dummy data; independent review running.
 - 2026-10-14T20:43:20.5441061+05:00 — Next F2: rebuild the fax inbox on the contract with role gating (reception: no Filed tab, no referral controls, own sends only) — review finding deferred from F1.
+- 2026-10-14T21:45:03.0323507+05:00 — Referrals page interface pass committed (d9098ec9b): exception-only chips, late-report title, toasts, per-tab empty states, mobile scroll.
+- 2026-10-14T21:45:09.0890843+05:00 — Fax page review fixes committed (fc2831822): stacked layout below lg, reception gating (no Filed, no referrals, own sends, intake-only attachments), null patient start, cover preview from settings, resend form, formatting and copy.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
