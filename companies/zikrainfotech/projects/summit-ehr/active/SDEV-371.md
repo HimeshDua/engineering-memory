@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-371-bulk-delete",
   "claimId": "19b43942-1d24-428d-a611-72e9ad8f10f4",
   "startedAt": "2026-10-09T20:23:41.7378340+05:00",
-  "updatedAt": "2026-10-14T13:13:26Z",
+  "updatedAt": "2026-10-14T13:16:13Z",
   "completedAt": null,
   "fixCount": 3,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/sdev-371-bulk-delete",
     "title": "Delete several patients or packets at once (SDEV-371)",
-    "updatedAt": "2026-10-14T13:13:26Z",
+    "updatedAt": "2026-10-14T13:16:13Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -87,6 +87,7 @@ Not established yet.
 - 2026-10-12T14:42:11.8073096+05:00 — User approved the dialog UX after two copy rounds (commits 6d1ce0a02, 144553928); 5 local commits, not pushed; awaiting OK to squash, push and open the PR.
 - 2026-10-14T17:49:08.4558064+05:00 — Merged dev (defaults moved to the Library; packets list now only clinic-owned), checkbox dash fix, opened PR #327 to dev; 86 targeted tests, tsc and biome lint pass
 - 2026-10-14T18:05:33.4388105+05:00 — Self-review (Opus bugs, Sonnet redundancy): fixed dark indeterminate checkbox, packet run stops on 401/403, stopped dialog copy, focus target on empty page, hidden-filter selection; shared useFocusAfterDelete and DOM test window; 189 targeted tests pass
+- 2026-10-14T18:18:32.6970105+05:00 — Handed off for lead review on PR #327
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
