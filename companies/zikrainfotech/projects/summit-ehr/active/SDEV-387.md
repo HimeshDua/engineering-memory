@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-387-date-picker",
   "claimId": "e858a009-ecdc-492b-a13e-7909d2351724",
   "startedAt": "2026-10-12T20:06:29.1745034+05:00",
-  "updatedAt": "2026-10-14T10:10:12Z",
+  "updatedAt": "2026-10-14T10:40:20Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/sdev-387-3-chart-schedule-pickers",
     "title": "Date and time pickers, part 3: chart history dates and schedule go-to-date (SDEV-387)",
-    "updatedAt": "2026-10-14T10:10:12Z",
+    "updatedAt": "2026-10-14T10:40:20Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -96,6 +96,7 @@ No fixes recorded yet.
 - 2026-10-13T20:56:01.6870456+05:00 — Merged dev into #307 (conflict in available-date-picker imports resolved) and down the stack; moved the new kiosk check-in birth date onto DatePicker (#309, caught by the new policy rule). All three CI green and mergeable.
 - 2026-10-13T20:57:54.0221776+05:00 — Handed off for lead review after review round 1: #307 (7580db6a6), #308 (52d6d2277), #309 (48783b850) CI green and mergeable; all 12 comments replied.
 - 2026-10-14T15:13:23.7988968+05:00 — Merged latest dev (59 commits) into the stack: one PROVENANCE row conflict resolved by keeping both edits; #307 c82a96a47, #308 aa51c0404, #309 6333820ed pushed, CI green and mergeable.
+- 2026-10-14T15:40:34.4098307+05:00 — Review round 2 (10 comments) fixed in #307 ae5af35f7, merged to #308 85e04bb63 and #309 c1e2ead37; all replied; back on lead review
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
