@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-385-fax-referrals",
   "claimId": "4a16188e-3397-4e67-9650-0651bfec663d",
   "startedAt": "2026-10-13T20:53:20.7237780+05:00",
-  "updatedAt": "2026-10-14T21:45:20.0455973+05:00",
+  "updatedAt": "2026-10-14T21:45:46.9917897+05:00",
   "completedAt": null,
   "fixCount": 3,
   "relatedTaskIds": [],
@@ -62,6 +62,7 @@ Not established yet.
 <!-- engineering-memory:verification:start -->
 - tsc --build clean; biome lint (error level) clean on edited files; bun tests: core fax 21, dummy API 5, settings fax 6, ui-shell 10 pass; :3002 serves /settings/fax, /fax, /referrals with 200; Sonnet review fixed (draft key, copy, trimmed save, error text).
 - Interface review (6 better-* domains, Sonnet) at 320/390/1024/1440, light and dark: 2 HIGH + 9 others fixed; tsc clean, biome clean, settings fax dom tests 7 pass, ui-policy 12 pass; rendered check on :3002.
+- Fax pass: tsc build, biome lint on edited files, fax-referrals + ui-policy + ui-shell tests (29 pass); screenshots at 1440/390/320 as clinic-admin and receptionist on :3002.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
