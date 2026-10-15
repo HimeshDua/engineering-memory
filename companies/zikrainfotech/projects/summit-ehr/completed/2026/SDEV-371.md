@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-371",
   "title": "Bulk delete patients and intake packets",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "feat/sdev-371-bulk-delete",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-371-bulk-delete",
   "claimId": "19b43942-1d24-428d-a611-72e9ad8f10f4",
   "startedAt": "2026-10-09T20:23:41.7378340+05:00",
-  "updatedAt": "2026-10-14T18:04:47Z",
-  "completedAt": null,
+  "updatedAt": "2026-10-15T11:56:18Z",
+  "completedAt": "2026-10-15T11:56:18Z",
   "fixCount": 3,
   "relatedTaskIds": [],
   "overlapDecision": "Matches are keyword noise: open PRs 262-287 cover encounters, registration, packet PDF and consents; SDEV-373 is the appointment card. None add multi-select delete to the patient list or the packet library.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "327",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/327",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "feat/sdev-371-bulk-delete",
     "title": "Delete several patients or packets at once (SDEV-371)",
-    "updatedAt": "2026-10-14T18:04:47Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-10-15T11:56:21Z",
+    "mergedAt": "2026-10-15T11:56:18Z",
+    "closedAt": "2026-10-15T11:56:18Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -90,6 +90,7 @@ Not established yet.
 - 2026-10-14T18:18:32.6970105+05:00 — Handed off for lead review on PR #327
 - 2026-10-14T18:28:38.8213191+05:00 — After screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-10-12\SDEV-371-after.png
 - 2026-10-14T21:35:02.7863664+05:00 — Second self-review (Opus): fixed search-term mismatch, clinic switch mid-lookup, silent no-match delete, untried packets after 403; merged packet-deletion modules; ~344 lines cut incl. duplicate tests; 184 targeted tests pass
+- 2026-10-15T11:56:18Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
