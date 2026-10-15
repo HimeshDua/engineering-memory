@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-385-fax-referrals",
   "claimId": "4a16188e-3397-4e67-9650-0651bfec663d",
   "startedAt": "2026-10-13T20:53:20.7237780+05:00",
-  "updatedAt": "2026-10-15T22:51:03.5516503+05:00",
+  "updatedAt": "2026-10-15T22:53:34.1543006+05:00",
   "completedAt": null,
   "fixCount": 3,
   "relatedTaskIds": [],
@@ -111,6 +111,7 @@ Not established yet.
 - 2026-10-15T22:41:19.3876378+05:00 — Reverted the Fax page layout experiments (one column, page list, viewer, chip, declutter) to the page-grid layout at the user's request; kept the name-mismatch save guard
 - 2026-10-15T22:48:16.2267218+05:00 — Fax page grid: soft cropped page previews (PagePreview) with title and printed name as text, full-size PageDialog with prev/next; faxPageInfoSchema.image is the seam for rendered PDF pages (pdf.js or server thumbnails)
 - 2026-10-15T22:51:03.5516503+05:00 — Fax page previews: back to page proportions (8.5x11), whole page scaled to fit, two per row on phones
+- 2026-10-15T22:53:34.1543006+05:00 — Removed repeated help text on Fax and Referrals (tab hints, tick instruction, 'fax doesn't change', 'matches the page', pages info tip, outgoing/incoming tip, 'patient has been seen', New referral description); kept warnings, due-date rule, next steps
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
