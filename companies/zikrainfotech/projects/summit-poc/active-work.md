@@ -4,10 +4,10 @@
 
 ## SDEV-393: Frisco UI Bug
 
-- Status: In Progress
+- Status: Change Open
 - Related tasks: None
 - Branch: `fix/sdev-393-frisco-ui-bug`
 - Worktree: `/home/hems/projects/summit-poc/.worktrees/sdev-393-frisco-ui-bug`
-- Change request: Not opened
+- Change request: github #137 (open): https://github.com/Summit-EHR/summit-poc/pull/137
 - Fixes recorded: 0
-- Updated: 2026-10-15T16:47:03.5946847+05:00
+- Updated: 2026-10-15T12:15:08Z
