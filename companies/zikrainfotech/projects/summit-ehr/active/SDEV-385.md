@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-385-fax-referrals",
   "claimId": "4a16188e-3397-4e67-9650-0651bfec663d",
   "startedAt": "2026-10-13T20:53:20.7237780+05:00",
-  "updatedAt": "2026-10-15T21:47:05.6357769+05:00",
+  "updatedAt": "2026-10-15T22:06:16.9413385+05:00",
   "completedAt": null,
   "fixCount": 3,
   "relatedTaskIds": [],
@@ -104,6 +104,7 @@ Not established yet.
 - 2026-10-15T21:40:14.2069432+05:00 — Fax page: inbox ticks pages in a list with Save under it; sticky large page viewer on lg+ (prev/next, eye moves it), dialog on narrow screens
 - 2026-10-15T21:45:57.1678573+05:00 — Fax page: removed the page viewer at the user's request; pages list left, Save/Details/Saved right, eye opens the page dialog
 - 2026-10-15T21:47:05.6357769+05:00 — Fax page: right side shows one card (Save to a chart while pages wait, else Saved to charts or sent Details)
+- 2026-10-15T22:06:16.9413385+05:00 — Fax page: one column (sent: status, details, pages; inbox: cover, pages, save; saved: saved to charts, pages)
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
