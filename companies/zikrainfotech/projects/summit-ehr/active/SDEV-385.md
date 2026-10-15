@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-385-fax-referrals",
   "claimId": "4a16188e-3397-4e67-9650-0651bfec663d",
   "startedAt": "2026-10-13T20:53:20.7237780+05:00",
-  "updatedAt": "2026-10-15T16:57:45.1690518+05:00",
+  "updatedAt": "2026-10-15T17:44:47.1266865+05:00",
   "completedAt": null,
   "fixCount": 3,
   "relatedTaskIds": [],
@@ -92,6 +92,7 @@ Not established yet.
 - 2026-10-14T23:39:59.4298593+05:00 — Fax page rebuilt on the Referrals layout (icon-tile rows, header with one quiet action, trays on the right); both pages trimmed of repeated wording; shared fade and sticky side column.
 - 2026-10-15T14:34:10.5117410+05:00 — Fax and Referrals show only usable buttons per step; hints name the missing step (Send fax empty state, File/Resend/Save draft hidden until ready, Select all/Clear toggle, single next step is primary).
 - 2026-10-15T16:57:45.1690518+05:00 — Fax and Referrals trays use the intake editor pastels by purpose (build=act, patient=paper out/in, record=on file); Send fax cover preview is read-only, note is a field under it.
+- 2026-10-15T17:44:47.1266865+05:00 — Fax page explained in place: Explain toggle with numbered plain-English notes (page and Send fax dialog); always-visible page breakdown, info tips on Answers a referral and Not confirmed; first folder renamed Inbox with a per-folder line. Referrals guide next, once Fax is approved.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

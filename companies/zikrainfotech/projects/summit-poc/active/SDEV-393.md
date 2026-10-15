@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-poc/.worktrees/sdev-393-frisco-ui-bug",
   "claimId": "3fc26b93-a6e2-4cc8-9d7c-fb1047fe1988",
   "startedAt": "2026-10-15T14:26:02.9474785+05:00",
-  "updatedAt": "2026-10-15T12:15:08Z",
+  "updatedAt": "2026-10-15T12:20:15Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "fix/sdev-393-frisco-ui-bug",
     "title": "fix(ui): date picker and auto-slash for ID dates; stop Race/Ethnicity overlap (SDEV-393)",
-    "updatedAt": "2026-10-15T12:15:08Z",
+    "updatedAt": "2026-10-15T12:20:15Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -75,6 +75,7 @@ No fixes recorded yet.
 - 2026-10-15T14:36:20.1895126+05:00 — Before screenshots: C:\Users\User\Pictures\demo-shots\week-of-2026-10-12\SDEV-393-before.jpg (DOB) and SDEV-393-before-2.jpg (Race and Ethnicity overlap)
 - 2026-10-15T16:47:03.5946847+05:00 — Fix 2b: Race/Ethnicity trigger also needs min-w-0, because FormItem is a one-column grid that grows to fit nowrap text; verified in browser at 1280, 640 and 390px.,Fix 3: shared src/components/ui/date-input.tsx (ShadCN date picker with input: Input + Button + Popover + Calendar) for ID review DOB and Expiration; RHF validate rejects impossible dates and future DOB; 44px tap area.,Review fix: middle-of-field edits are no longer reflowed (07/15/19 could become 03/7/1519); parseTypedDate requires year 1900 or later.,Checks: date helper, DateInput happy-dom and race-ethnicity tests pass; typecheck 0 errors; biome clean; Sonnet browser checks passed for overlap, auto-slash, calendar, validation and mobile.
 - 2026-10-15T17:15:24.6931070+05:00 — PR 137 opened to dev; CI Checks pass; lead review requested from abdullahz360. Waiting for after screenshots and item 7 decision (re-seed Frisco or add-missing-defaults PR).
+- 2026-10-15T17:20:25.5842568+05:00 — Trimmed PR 137: removed the source-string Race/Ethnicity test, merged overlapping date tests, and DateInput now shares DatePickerCalendar with DatePicker. PR now 463 added / 42 removed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -100,6 +101,7 @@ Fixes two UI bugs from the Frisco ER retest (SDEV-393).
 - Slashes are added only while typing at the end of the field. An edit in the middle stays as typed: reflowing it would shift digits between month, day and year (`07/15/19` → `03/7/1519`, a wrong but valid date). Validation then catches anything that is not a real date.
 - Dates are still saved as `MM/DD/YYYY` strings, so the data shape sent on Continue is unchanged.
 - The calendar button has a 44px tap area for phones.
+- `DateInput` and the existing `DatePicker` share one `DatePickerCalendar` (month/year dropdowns, min/max bounds), so the calendar setup lives in one place.
 
 ### 4. Race and Ethnicity (`edit-patient-dialog.tsx`)
 - Cause: the shared ShadCN `SelectTrigger` is `w-fit` and never wraps, and `FormItem` is a one-column grid that grows to fit it. So the long Race value pushed past its column.
@@ -107,8 +109,8 @@ Fixes two UI bugs from the Frisco ER retest (SDEV-393).
 
 ## Testing
 - Unit tests for the date helpers: formatting, middle-edit behaviour, real-date parsing.
-- happy-dom component test for `DateInput`: typing, calendar button label, picking a day, `maxDate`.
-- Source test for the Race/Ethnicity classes.
+- happy-dom component test for `DateInput`: typing, picking a day with the labelled calendar button, `maxDate`.
+- The Race/Ethnicity layout is checked in the browser only; a class-name test cannot prove layout.
 - `bun run lint` and `bun run typecheck` pass.
 - Browser checks on a local dev server:
   - Race/Ethnicity: a 12px gap between the two boxes at 1280px and 640px; stacked at 390px.
@@ -118,11 +120,4 @@ Fixes two UI bugs from the Frisco ER retest (SDEV-393).
 ## Not in this PR
 - Retest item #7 (separate records-release form). The form is already built, but Frisco was set up before it existed, so they have no default consents. It needs a super-admin re-seed of Frisco (checked read-only: safe; it would also add Demographics back to two default packets) or a new "Add missing defaults" action. Tracked separately.
 
-<!-- codesmith:footer -->
----
-<a href="https://app.blacksmith.sh/Summit-EHR/codesmith/summit-poc/pr/137?autoLogin=true&ref=codesmith_pr_footer"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-dark-v3.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-light-v3.svg"><img alt="View with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-dark-v3.svg"></picture></a> <a href="https://backend.blacksmith.sh/track/enable-autofix?expires=1794657880&installation_model_id=432349&pr_number=137&ref=codesmith_pr_footer&repository=Summit-EHR%2Fsummit-poc&return_to=https%3A%2F%2Fgithub.com%2FSummit-EHR%2Fsummit-poc%2Fpull%2F137&signature=bcf17637769516b722371709995e0dd9bf4c3dc95e39491c447ef17804c1c03e"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-light.svg"><img alt="Autofix with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark.svg"></picture></a>
-<sup>Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
-
-<!-- codesmith:autofix:disabled -->
-<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->
