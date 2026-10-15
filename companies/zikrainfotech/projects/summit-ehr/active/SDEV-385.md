@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-385-fax-referrals",
   "claimId": "4a16188e-3397-4e67-9650-0651bfec663d",
   "startedAt": "2026-10-13T20:53:20.7237780+05:00",
-  "updatedAt": "2026-10-15T22:15:23.3983368+05:00",
+  "updatedAt": "2026-10-15T22:21:10.5442231+05:00",
   "completedAt": null,
   "fixCount": 3,
   "relatedTaskIds": [],
@@ -106,6 +106,7 @@ Not established yet.
 - 2026-10-15T21:47:05.6357769+05:00 — Fax page: right side shows one card (Save to a chart while pages wait, else Saved to charts or sent Details)
 - 2026-10-15T22:06:16.9413385+05:00 — Fax page: one column (sent: status, details, pages; inbox: cover, pages, save; saved: saved to charts, pages)
 - 2026-10-15T22:15:23.3983368+05:00 — Fax page: header and cards share one centred max-w-3xl column; tighter card gaps
+- 2026-10-15T22:21:10.5442231+05:00 — Fax page declutter: Delivered chip in header; one-line header; cover sheet as a page-list line; Tick all in tray header (Tray gained an action slot); folder hints and repeated help lines removed; full-width Save
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
