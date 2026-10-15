@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-385-fax-referrals",
   "claimId": "4a16188e-3397-4e67-9650-0651bfec663d",
   "startedAt": "2026-10-13T20:53:20.7237780+05:00",
-  "updatedAt": "2026-10-15T18:36:57.2558850+05:00",
+  "updatedAt": "2026-10-15T19:35:09.5864474+05:00",
   "completedAt": null,
   "fixCount": 3,
   "relatedTaskIds": [],
@@ -95,6 +95,7 @@ Not established yet.
 - 2026-10-15T17:44:47.1266865+05:00 — Fax page explained in place: Explain toggle with numbered plain-English notes (page and Send fax dialog); always-visible page breakdown, info tips on Answers a referral and Not confirmed; first folder renamed Inbox with a per-folder line. Referrals guide next, once Fax is approved.
 - 2026-10-15T17:55:38.7258125+05:00 — Referrals explained in place (guide notes, list hints, info buttons); fax page previews now look like real faxed documents; New referral dialog has a fixed header and footer; info icons stay beside their text on phones. Uncommitted.
 - 2026-10-15T18:36:57.2558850+05:00 — Committed e15c07ce4 (failed referral faxes now show under Needs action, with a test) and 9bc0ce08e (Referrals guide, realistic fax pages, cover preview drawn as paper, fixed dialog header and footer). Not pushed.
+- 2026-10-15T19:35:09.5864474+05:00 — Committed 11a3c753d: two bug hunts (Fax 15, Referrals 15) fixed, independent review found 8 more (incl. next patient's page filed to the previous patient), all fixed; shared cover sheet drawing; directory dialog specialty pick list. 65 targeted tests pass. Not pushed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
