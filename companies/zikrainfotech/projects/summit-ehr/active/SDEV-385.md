@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-385-fax-referrals",
   "claimId": "4a16188e-3397-4e67-9650-0651bfec663d",
   "startedAt": "2026-10-13T20:53:20.7237780+05:00",
-  "updatedAt": "2026-10-14T23:40:02.0678427+05:00",
+  "updatedAt": "2026-10-15T14:34:29.5261311+05:00",
   "completedAt": null,
   "fixCount": 3,
   "relatedTaskIds": [],
@@ -69,6 +69,7 @@ Not established yet.
 - Dummy API pass: tsc build, biome lint on 19 files, 89 fax/referral/core/ui-policy/ui-shell/settings tests pass; browser on :3002: resend on Fax and Fax again on Referrals, reception Sent, first-patient page selection, bar in light/dark/390.
 - Fax page redesign: tsc build, biome lint (errors) on fax-inbox.tsx, ui-policy test 12 pass; playwright shots at 1440 light/dark and 390, no horizontal scroll.
 - Fax/Referrals layout match: tsc build, biome lint on 3 edited files, ui-policy + ui-shell + lib/fax tests 54 pass; playwright 1440 light/dark and 390, no horizontal scroll.
+- Button cleanup: tsc OK, biome lint clean on 4 files, ui-policy/ui-shell/lib-fax 54 pass, screenshots of Send fax empty and picked, inbox, New referral, Referrals waiting on :3002.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -89,6 +90,7 @@ Not established yet.
 - 2026-10-14T22:50:37.1846801+05:00 — Send fax dialog fits the screen (fixed height, one document list, note in the cover card). Before screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-10-12\SDEV-385-send-fax-before.png
 - 2026-10-14T23:14:00.0427494+05:00 — Fax page made quieter: underline tabs plus Send fax in one bar, two-line rows with coloured status text, pastel sent-status blocks; checked 1440 light/dark and 390.
 - 2026-10-14T23:39:59.4298593+05:00 — Fax page rebuilt on the Referrals layout (icon-tile rows, header with one quiet action, trays on the right); both pages trimmed of repeated wording; shared fade and sticky side column.
+- 2026-10-15T14:34:10.5117410+05:00 — Fax and Referrals show only usable buttons per step; hints name the missing step (Send fax empty state, File/Resend/Save draft hidden until ready, Select all/Clear toggle, single next step is primary).
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
