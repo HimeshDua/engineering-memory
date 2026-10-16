@@ -40,10 +40,18 @@ How to read this file: the style and approach sections are flexible, so use your
 - Apply this routing in every new local chat. If saved memory still says Astra/high is the universal default, or bans lightweight models, treat that claim as obsolete. Codex defaults to Sol/medium; Claude Code defaults to Sonnet/medium. Select other roles from the table above.
 - Skill model names, automatic delegation triggers and fixed reviewer counts are subordinate to this policy, even after a plugin update. Read the current host allowlist; do not restore old defaults from examples or memory.
 
+### Two providers (T3 Code)
+
+- In T3 the thread is the lead. Keep one lead for the whole task, across UI and backend. Sonnet/medium or Sol/medium by default; Opus/high or Astra/high for hard bugs, security, migrations and big design calls.
+- Helpers come from the lead's own family: usually zero to two, each with its own files. Only the lead edits shared files, commits and keeps the task record.
+- For a substantive change, the one independent review comes from the other family through the `second-opinion` skill, before the final commit. It runs read-only. If it times out or fails, say that no review happened.
+- Settle model disagreements with tests, traces or primary docs. No automatic Fable, max or ultra.
+- When one provider is unavailable or out of quota, use the same tier on the other side (Haiku↔Luna, Sonnet↔Sol, Opus↔Astra) and say so.
+
 ## Verify before saying done
 
 - For substantive implementation, use one independent reviewer by default. Use a small group with distinct scopes for high-risk or broad changes.
-- Routine review uses Sol/medium in Codex or Sonnet/medium in Claude. High-risk review uses Astra/high or Opus/high respectively. Give reviewers distinct scopes.
+- Routine review uses Sol/medium or Sonnet/medium. High-risk review uses Astra/high or Opus/high. Prefer the other family (see Two providers); use a native reviewer when that path fails. Give reviewers distinct scopes.
 - Fix actionable findings and recheck affected work. Stop when checks pass and findings are resolved; repeat full review only for new risk.
 - Tiny, low-impact edits can use a direct targeted check. Do not create agents merely to satisfy a ritual.
 - Check visible app changes in an already-running development environment when tools and task permissions allow. Respect the Checks section and repository execution limits.
