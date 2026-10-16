@@ -5,18 +5,29 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-390-TEAM-INACTIVE-FILTER",
   "title": "SDEV-390 team page inactive members filter",
-  "status": "in_progress",
+  "status": "change_open",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "feat/sdev-390-team-inactive-filter",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-390-team-inactive-filter",
   "claimId": "21e68a68-b667-4184-ad6f-b8fec2ca79b1",
   "startedAt": "2026-10-16T18:21:10.0258910+05:00",
-  "updatedAt": "2026-10-16T21:15:07.8268735+05:00",
+  "updatedAt": "2026-10-16T21:25:19.2798190+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Only historical, merged tasks touch the team page; this adds an inactive-members filter",
-  "changeRequest": null
+  "changeRequest": {
+    "provider": "github",
+    "id": "361",
+    "url": "https://github.com/Summit-EHR/summit-ehr/pull/361",
+    "state": "open",
+    "isDraft": false,
+    "sourceBranch": "feat/sdev-390-team-inactive-filter",
+    "title": "feat(web): filter the team list between active and inactive members",
+    "updatedAt": "2026-10-16T16:24:55Z",
+    "mergedAt": null,
+    "closedAt": null
+  }
 }
 engineering-memory:metadata:end -->
 
@@ -54,7 +65,7 @@ No fixes recorded yet.
 
 ## Verification performed
 <!-- engineering-memory:verification:start -->
-- None performed yet.
+- Typecheck web, root biome lint on team dirs, 28 team tests (incl. 2 DOM) pass after review fixes
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -67,9 +78,34 @@ No fixes recorded yet.
 - 2026-10-16T21:10:57.4089817+05:00 — After screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-10-12\sdev-390-team-inactive-filter-after-2.png
 - 2026-10-16T21:15:00.7043056+05:00 — Deactivate and role-change confirm now opens inside the member dialog instead of a second dialog on top; only the pressed button shows a busy label (28054541e). Visits-ahead count verified working (API returns 1 for Hashir); the generic note only shows before it loads.
 - 2026-10-16T21:15:07.8268735+05:00 — Needs review: subagent review of the branch running; branch not pushed yet, no PR.
+- 2026-10-16T21:22:10.2077838+05:00 — Opus subagent review found 6 real issues (wrong toast on inactive saves, focus loss, platform admin counted as peer admin, missing last-admin role note); all fixed in 31f806d54 with tests
+- 2026-10-16T21:25:19.2798190+05:00 — Squashed to c5a36b035 (backup branch backup/sdev-390-team-inactive-filter-5commits), pushed, PR #361 opened against dev
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
-Not created yet.
+## Summary
+SDEV-390, part 1 of 2. Admins can now see inactive team members on their own, and the member dialog says up front what it cannot change. Part 2 (Remove, with checks for visits and sessions) follows in its own PR.
+
+## Changes
+- **Inactive filter**: an icon toggle beside "Invite member" shows only inactive members, with a count. It appears only while someone is inactive. The view is kept in the URL as `?view=inactive`.
+- **Auto reset**: when the last inactive member is reactivated, the list returns to all members and the toggle hides.
+- **Clear limits**: the dialog hides Deactivate and says why for your own account, the clinic's only admin, and shared members. Removing the last admin's role turns Save off with a note. Platform admin rows offer no edit.
+- **One dialog**: the deactivate and leave-schedule questions replace the form inside the same dialog, with the visits left behind, instead of a second dialog on top.
+- **Feedback and focus**: toasts say "deactivated", "reactivated" or "updated", and a deactivation offers "View inactive". Focus goes back to the toggle, Invite, or the button that opened a question.
+
+The API guards (no self-deactivation, keep one active admin, platform admins refused) are unchanged. The UI now matches them before a request is sent.
+
+## Checks
+- Web typecheck, root Biome lint on the team folders.
+- 28 team tests, including 2 DOM tests for the filter reset, URL, in-place confirm and focus.
+- Browser check on the local stack during development.
+
+<!-- codesmith:footer -->
+---
+<a href="https://app.blacksmith.sh/Summit-EHR/codesmith/summit-ehr/pr/361?autoLogin=true&ref=codesmith_pr_footer"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-dark-v3.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-light-v3.svg"><img alt="View with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-dark-v3.svg"></picture></a> <a href="https://backend.blacksmith.sh/track/enable-autofix?expires=1794759895&installation_model_id=432349&pr_number=361&ref=codesmith_pr_footer&repository=Summit-EHR%2Fsummit-ehr&return_to=https%3A%2F%2Fgithub.com%2FSummit-EHR%2Fsummit-ehr%2Fpull%2F361&signature=e55ba95544e5a45038c63de43cc2d5983e95453bc1721fd1f8a6be1d75ae35ed"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-light.svg"><img alt="Autofix with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark.svg"></picture></a>
+<sup>Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
+
+<!-- codesmith:autofix:disabled -->
+<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->

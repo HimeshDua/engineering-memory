@@ -4,13 +4,13 @@
 
 ## SDEV-390-TEAM-INACTIVE-FILTER: SDEV-390 team page inactive members filter
 
-- Status: In Progress
+- Status: Change Open
 - Related tasks: None
 - Branch: `feat/sdev-390-team-inactive-filter`
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-390-team-inactive-filter`
-- Change request: Not opened
+- Change request: github #361 (open): https://github.com/Summit-EHR/summit-ehr/pull/361
 - Fixes recorded: 0
-- Updated: 2026-10-16T21:15:07.8268735+05:00
+- Updated: 2026-10-16T21:25:19.2798190+05:00
 
 ## PR-VIDEO-KIT: Review needed: local PR video tooling
 
