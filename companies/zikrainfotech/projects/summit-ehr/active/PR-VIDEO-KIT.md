@@ -1,0 +1,136 @@
+<!-- engineering-memory:metadata:start
+{
+  "schemaVersion": 1,
+  "companyId": "zikrainfotech",
+  "projectId": "summit-ehr",
+  "taskId": "PR-VIDEO-KIT",
+  "title": "Review needed: local PR video tooling",
+  "status": "change_open",
+  "repositoryKey": "github.com/summit-ehr/summit-ehr",
+  "branch": "codex/pr-video-tooling",
+  "worktree": "/home/hems/projects/summit-ehr/.worktrees/pr-video-teammate",
+  "claimId": "e5b55e87-404d-454a-bc29-6a11ba39831d",
+  "startedAt": "2026-10-16T20:53:04.2591187+05:00",
+  "updatedAt": "2026-10-16T20:53:45.5779902+05:00",
+  "completedAt": null,
+  "fixCount": 0,
+  "relatedTaskIds": [],
+  "overlapDecision": "Adopt the existing PR video implementation into one review handoff from the registered primary checkout. PRs 355-359 are its intentional split; PRs 360 and 254 and SDEV-285 are unrelated work. The recording clone and split checkout have no uncommitted changes, and no existing PR video task record was found.",
+  "changeRequest": {
+    "provider": "github",
+    "id": "349",
+    "url": "https://github.com/Summit-EHR/summit-ehr/pull/349",
+    "state": "open",
+    "isDraft": false,
+    "sourceBranch": "codex/pr-video-tooling",
+    "title": "[Umbrella — do not merge] Add one-command local PR video tooling",
+    "updatedAt": "2026-10-16T15:09:23Z",
+    "mergedAt": null,
+    "closedAt": null
+  }
+}
+engineering-memory:metadata:end -->
+
+# PR-VIDEO-KIT: Review needed: local PR video tooling
+
+## Summary
+<!-- engineering-memory:summary:start -->
+Review needed: developers with Summit EHR running can prepare local PR tests, record and caption a short video, and upload it while keeping test data and recordings out of product PRs.
+<!-- engineering-memory:summary:end -->
+
+## Problem
+<!-- engineering-memory:problem:start -->
+Not recorded yet.
+<!-- engineering-memory:problem:end -->
+
+## Root cause
+<!-- engineering-memory:root-cause:start -->
+Not established yet.
+<!-- engineering-memory:root-cause:end -->
+
+## Decisions
+<!-- engineering-memory:decisions:start -->
+- Review the five ownership areas separately. The first four PRs require regular merge commits while downstream branches depend on them; only the final setup PR may be squashed.
+- Keep PR-specific tests, synthetic data, credentials, generated videos and client state local and ignored. Testing and product fixes stay separate. No merge is authorized.
+- Review gaps before wider team rollout: a reliable six-minute run, physical macOS and ARM checks, and desktop-client pilots remain unproven. The earlier successful PR 327 cycle took 8 minutes 56 seconds.
+<!-- engineering-memory:decisions:end -->
+
+## Fixes delivered
+<!-- engineering-memory:fixes:start -->
+No fixes recorded yet.
+<!-- engineering-memory:fixes:end -->
+
+## Affected behavior and files
+<!-- engineering-memory:affected:start -->
+- None recorded.
+<!-- engineering-memory:affected:end -->
+
+## Verification performed
+<!-- engineering-memory:verification:start -->
+- The split verification passed 100 targeted Node tests, three local-command contract tests, targeted lint, shell syntax and whitespace checks. Independent review found no actionable findings. No browser tests or video recordings were rerun for the mechanical split.
+- All 37 tooling file contents and modes match umbrella efe4fb9f07f4b7e3c6ba93668e578cc8ccf9f539. Other files match dev 52708f765ffaa1b9ee1a02acb5998cec76068564. The split preserves Summit blue video bands and the reduced header/footer height.
+- Live GitHub verification at handoff confirmed PRs 349 and 355-359 are open and unmerged, and both validate and check jobs succeeded on each current head. Each split PR has one commit and only its assigned files.
+<!-- engineering-memory:verification:end -->
+
+## Progress and handoff
+<!-- engineering-memory:progress:start -->
+- 2026-10-16T20:53:04.2591187+05:00 — Task claimed.
+- 2026-10-16T20:53:39.2249613+05:00 — Ready for lead review. Review in order: recorder https://github.com/Summit-EHR/summit-ehr/pull/355; sessions https://github.com/Summit-EHR/summit-ehr/pull/356; data and evidence https://github.com/Summit-EHR/summit-ehr/pull/357; video and upload https://github.com/Summit-EHR/summit-ehr/pull/358; setup and skills https://github.com/Summit-EHR/summit-ehr/pull/359.
+- 2026-10-16T20:53:39.8269706+05:00 — Umbrella https://github.com/Summit-EHR/summit-ehr/pull/349 remains open for whole-diff reference and must not merge. All five split PRs remain open and unmerged.
+- 2026-10-16T20:53:40.5486342+05:00 — Shared visual guide: /home/hems/projects/summit-ehr/.tmp/diagrams/pr-video-team-guide.html. This is the earlier packaged-kit guide, before the repository setup and PR split; review its accuracy against current setup before sharing it as current installation guidance.
+<!-- engineering-memory:progress:end -->
+
+## Change-request description
+<!-- engineering-memory:change-description:start -->
+## Umbrella review only — do not merge
+
+The implementation is split into the following reviewable PRs. Review and merge them in this order when approved:
+
+1. [#355 — Recorder foundation](https://github.com/Summit-EHR/summit-ehr/pull/355)
+2. [#356 — Isolated review sessions](https://github.com/Summit-EHR/summit-ehr/pull/356)
+3. [#357 — PR data and test evidence](https://github.com/Summit-EHR/summit-ehr/pull/357)
+4. [#358 — Captioned video export and upload](https://github.com/Summit-EHR/summit-ehr/pull/358)
+5. [#359 — One-command setup and assistant clients](https://github.com/Summit-EHR/summit-ehr/pull/359)
+
+Use **regular merge commits for steps 1–4**, because each following PR depends on the preceding branch. Only step 5 may be squashed. Keep this umbrella open for whole-diff reference.
+
+The complete stack preserves all 37 tooling files and modes from this PR at `efe4fb9f`, on current `dev` (`52708f76`). No product-code changes were added. Nothing has been merged.
+
+---
+
+Developers with Summit already running can prepare local PR recording with one command:
+
+```sh
+make pr-video-setup
+```
+
+Then ask the existing assistant: “Use $summit-pr-video to test, record and upload this PR.” The kit reuses Summit’s local configuration and synthetic backend. It adds project-local Codex/Claude skill and MCP settings, plus a locally built recording image. No API key or separate recorder model login is needed.
+
+## Workflow
+
+- Start an isolated web container at the exact PR head. Reuse the installed recorder image and pause shared-backend changes for the session.
+- Write PR-specific scenarios and data adapters in ignored local folders. Require fresh API readback and UI readiness assertions before recording.
+- Run scripted tests with one worker and no retries. The assistant can separately inspect live UI through e2e MCP.
+- Export a short video with FFmpeg titles and captions anchored to actual recorded steps. Title and caption backgrounds use Summit primary blue (`#1278B5`) with white text. Both bands are 56 px high, with vertically centered text and unchanged app footage size. Preserve raw evidence and failure endings.
+- Upload to the named PR description with revision/verdict, preserving older recordings and protected human wording. Export/upload retries reuse saved evidence.
+
+Testing and product fixes remain separate. PR-specific tests, fixtures, credentials, recordings, runtime files and client settings stay out of product commits. Normal Summit setup and product package boundaries are unchanged. Blueprint milestone: repository foundation and opt-in developer tooling.
+
+## Verification
+
+- 98 focused tooling regressions passed; three Summit local-command contract tests passed. Biome, shell syntax and whitespace checks passed.
+- Independent clean kit installation on WSL2/Linux x64 passed twice with prepared tools/image: 7.46 seconds initially, 8.01 seconds on repeat. Installed client files were unchanged on repeat, ignored by Git, and primary-clone configuration remained unchanged.
+- Real Chromium/backend doctor passed. Actual stdio MCP initialize/open/observe/screenshot/close passed without model credentials.
+- Exact-head isolated Summit startup and synthetic Clinic Admin login passed: real `/v1/session` HTTP 200 and authenticated `/ai`, with full source/dependency checks before and after. Warm startup took 76.86 seconds; login proof took 101.48 seconds. Owned containers stopped; shared backend identity and existing configuration stayed unchanged.
+- Real synthetic-page scripted readiness, recording, evidence freeze and FFmpeg export passed. The 4.35-second H.264 review was visually checked. This proves recording mechanics, not Summit product acceptance.
+- Independent review findings were fixed: installed web-image availability, streaming proxy behavior and the live doctor. Focused follow-up approved. The attempted other-provider review timed out without a result.
+
+- Follow-up PR #327 pilot: fresh synthetic API data, UI readiness, and all four patient/packet deletion scenarios passed at `27188a85`. An 83.9-second captioned video was uploaded and verified byte-for-byte. All four older recordings and the complete previous description were preserved; tests and data stayed local.
+- Full pilot: **64m 43s** including troubleshooting and retries; final successful cycle: **8m 56s** including startup and final checks. The six-minute target was not met. Route warming and recording pauses were local pilot inputs, not automatic kit behavior.
+- Added safe bridge failure diagnostics and allowed-origin CORS error responses. Follow-up targeted checks: **27/27** session/publication tests, Biome, and whitespace checks passed. Independent review found no actionable issues. The intermittent upstream failure cause remains unresolved.
+
+- Video styling follow-up: 11 media/publication tests, targeted Biome, and whitespace checks passed. The slimmer 1600 × 992 layout was rendered from saved footage and visually checked; white text on primary blue has 4.8:1 contrast.
+
+Physical macOS/ARM and desktop-client pilots remain pending. T3 depends on its underlying MCP client. Six minutes is a prepared warm-run target; cold installation and scenario authoring take longer. Shared-backend evidence covers explicitly scoped web behavior, not complete backend acceptance.
+
+<!-- engineering-memory:change-description:end -->
