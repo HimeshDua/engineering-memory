@@ -5,18 +5,29 @@
   "projectId": "summit-poc",
   "taskId": "SDEV-397",
   "title": "Frisco Feedback Phone Field Bug",
-  "status": "in_progress",
+  "status": "change_open",
   "repositoryKey": "github.com/summit-ehr/summit-poc",
   "branch": "fix/sdev-397-frisco-date-field",
   "worktree": "/home/hems/projects/summit-poc/.worktrees/sdev-397-frisco-date-field",
   "claimId": "487cc1ce-fca8-4031-82bc-74729a32963d",
   "startedAt": "2026-10-16T17:43:09.2806731+05:00",
-  "updatedAt": "2026-10-16T18:53:22.6866709+05:00",
+  "updatedAt": "2026-10-16T13:54:45Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "New ticket SDEV-397 (date field bug); listed items are other tickets or generic branches/PRs, none about this date field",
-  "changeRequest": null
+  "changeRequest": {
+    "provider": "github",
+    "id": "140",
+    "url": "https://github.com/Summit-EHR/summit-poc/pull/140",
+    "state": "open",
+    "isDraft": false,
+    "sourceBranch": "fix/sdev-397-frisco-date-field",
+    "title": "fix(intake): phone typing and intake field hardening (SDEV-397)",
+    "updatedAt": "2026-10-16T13:54:45Z",
+    "mergedAt": null,
+    "closedAt": null
+  }
 }
 engineering-memory:metadata:end -->
 
@@ -65,5 +76,48 @@ No fixes recorded yet.
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
-Not created yet.
+## Summary
+
+Patients could not type a full phone number in the intake form: at the 9th digit the number rewrote itself (`+1 (512) 555-018` became `+1 (151) 255-5018`). This PR fixes that, and fixes other problems found in the intake fields while auditing them.
+
+Ticket: SDEV-397 (Frisco Feedback Phone Field Bug)
+
+## Root cause
+
+`toE164` read a half-typed `+1512555018` (10 digits, including the country code) as a complete national number. It added `+1` again, and the phone input then shifted every digit.
+
+## Changes
+
+| # | Fix | Where |
+|---|---|---|
+| 0 | Phone typing: a number that starts with `+` must be `+1` plus 10 digits | `convex/lib/phone.ts` |
+| 1 | Enter and Escape no longer fire on buttons, the calendar or popovers | `src/components/intake/typeform-keyboard.ts`, `typeform-renderer.tsx` |
+| 2 | Whitespace-only text no longer passes "required" | `src/lib/intake/not-applicable.ts` |
+| 3 | Dates must be real and 1900 or later. Date of birth cannot be in the future. Local-time parsing | `src/lib/intake/field-rules.ts`, `typeform-renderer.tsx`, `src/lib/date-input-value.ts` |
+| 4 | Server checks phone, email and dates on submit. Autosave stays lenient | `convex/lib/intakeAnswerValidation.ts`, `convex/intakeSessions.ts`, `convex/lib/requiredFormAnswers.ts` |
+| 5 | ZIP fills only the city and state of its own address group. Retyping the same ZIP refills cleared fields | `src/lib/intake/zip-address-prefill.ts`, `field-rules.ts`, `typeform-renderer.tsx`, `src/components/signing/digital-consent-flow.tsx` |
+| 8 | Mobile keyboards and autofill hints. Number fields block `e`, `+`, `-` and wheel changes | `src/lib/intake/field-rules.ts`, `typeform-renderer.tsx` |
+| 9 | Email and regex checks ignore surrounding whitespace | `typeform-renderer.tsx` |
+
+## Checks run
+
+- Biome: clean on edited files
+- Targeted tests: 278 pass (phone, field rules, ZIP, keyboard, save navigation, server validation, consent flow)
+- Typecheck: passes
+- Independent review (Codex): 4 findings, all fixed. They were ZIP autofill ownership, a forged age hiding server checks, optional forms blocking submit, and cross-pairing of home/mailing ZIPs
+- Not done: no real-browser click-through
+
+## Notes for review
+
+- The server checks run at submit, not autosave. Half-typed values still save.
+- Regex validators are not run on the server, to avoid ReDoS from form-author patterns.
+- A text-type date of birth field (not the date picker) is not validated in the browser.
+
+<!-- codesmith:footer -->
+---
+<a href="https://app.blacksmith.sh/Summit-EHR/codesmith/summit-poc/pr/140?autoLogin=true&ref=codesmith_pr_footer"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-dark-v3.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-light-v3.svg"><img alt="View with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-dark-v3.svg"></picture></a> <a href="https://backend.blacksmith.sh/track/enable-autofix?expires=1794750885&installation_model_id=432349&pr_number=140&ref=codesmith_pr_footer&repository=Summit-EHR%2Fsummit-poc&return_to=https%3A%2F%2Fgithub.com%2FSummit-EHR%2Fsummit-poc%2Fpull%2F140&signature=1677a9547d915a55f5678b8f804d3a59bca987f55999330873604af4e1899bb5"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-light.svg"><img alt="Autofix with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark.svg"></picture></a>
+<sup>Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
+
+<!-- codesmith:autofix:disabled -->
+<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->
