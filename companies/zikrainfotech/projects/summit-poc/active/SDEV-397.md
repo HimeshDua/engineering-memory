@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/summit-poc/.worktrees/sdev-397-frisco-date-field",
   "claimId": "487cc1ce-fca8-4031-82bc-74729a32963d",
   "startedAt": "2026-10-16T17:43:09.2806731+05:00",
-  "updatedAt": "2026-10-16T19:20:05.2075717+05:00",
+  "updatedAt": "2026-10-16T19:21:57.8461538+05:00",
   "completedAt": null,
-  "fixCount": 0,
+  "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "New ticket SDEV-397 (date field bug); listed items are other tickets or generic branches/PRs, none about this date field",
   "changeRequest": {
@@ -55,7 +55,7 @@ toE164 read a half-typed +1 number with 10 digits as a national number, doubling
 
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
-No fixes recorded yet.
+1. PR 142 follow-up commit 67a8db4e requests a decimal keyboard and removes the conflicting 10,000-character autosave cap. Form-specific browser length validation, structural response checks and submit-time phone/email/date checks remain. Unrelated PDF edits and all umbrella branches were left untouched.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -66,6 +66,7 @@ No fixes recorded yet.
 ## Verification performed
 <!-- engineering-memory:verification:start -->
 - Biome clean; 278 targeted tests pass; typecheck exit 0; no browser check,Second opinion (Codex Sol/medium) found 4 real issues, all fixed
+- PR 142 follow-up: decimal keyboard and long-answer regressions failed before the fix and passed afterward. Nine targeted intake, ZIP, date, phone, navigation, consent and backend test files passed. Biome passed for all seven changed files. Native Sol review found no defects after external Claude review was blocked by automatic approval. No browser, full build or full typecheck ran.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
