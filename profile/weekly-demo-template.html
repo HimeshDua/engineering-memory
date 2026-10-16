@@ -257,6 +257,24 @@ body.show-notes .notes { display: block; }
 .ba:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
 .tag { position: absolute; top: 12px; font-size: 12px; font-weight: 600; padding: 4px 9px; border-radius: 999px; background: oklch(0.148 0.011 242.926 / 72%); color: #fff; pointer-events: none; max-width: calc(100% - 24px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tag.l { left: 12px; } .tag.r { right: 12px; }
+.shot img { cursor: zoom-in; }
+.shot img:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.zoom { position: absolute; right: 10px; bottom: 10px; z-index: 1; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 999px; background: oklch(0.148 0.011 242.926 / 72%); color: #fff; cursor: zoom-in; }
+.zoom:hover { background: oklch(0.148 0.011 242.926 / 88%); }
+.zoom svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+
+/* Full-size preview */
+.lightbox { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: transparent; color: #fff; }
+.lightbox::backdrop { background: oklch(0.1 0.01 242.926 / 92%); }
+.lightbox[open] { display: grid; grid-template-rows: 1fr auto; place-items: center; }
+.lightbox img { max-width: calc(100vw - 32px); max-height: calc(100dvh - 96px); width: auto; height: auto; border-radius: 10px; background: #fff; }
+.lb-cap { margin: 0; padding: 14px 16px 22px; font-size: 14px; color: oklch(0.85 0.01 242.926); text-align: center; }
+.lb-btn { position: fixed; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 999px; background: oklch(1 0 0 / 12%); color: #fff; font: 22px/1 Inter, system-ui, sans-serif; cursor: pointer; }
+.lb-btn:hover, .lb-btn:focus-visible { background: oklch(1 0 0 / 24%); outline: none; }
+.lb-btn[hidden] { display: none; }
+.lb-close { top: 16px; right: 16px; }
+.lb-prev { left: 16px; top: 50%; margin-top: -22px; }
+.lb-next { right: 16px; top: 50%; margin-top: -22px; }
 
 /* Next week */
 .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px 56px; }
@@ -340,11 +358,61 @@ footer { margin: clamp(96px, 14vw, 152px) 0 0; padding: 28px 0 64px; border-top:
     return a;
   }
 
+  // Full-size preview: a native dialog, so Escape and focus return work for free.
+  var box, boxImg, boxCap, boxPrev, boxNext, boxList = [], boxAt = 0;
+  function lbButton(cls, label, text, onClick) {
+    var b = el("button", { cls: "lb-btn " + cls, type: "button", "aria-label": label, text: text });
+    b.addEventListener("click", onClick);
+    return b;
+  }
+  function showPreview(i) {
+    boxAt = (i + boxList.length) % boxList.length;
+    var it = boxList[boxAt];
+    boxImg.src = it.src;
+    boxImg.alt = it.alt;
+    boxCap.textContent = [it.label, boxList.length > 1 ? (boxAt + 1) + " of " + boxList.length : ""].filter(Boolean).join(" · ");
+    boxPrev.hidden = boxNext.hidden = boxList.length < 2;
+  }
+  function openPreview(list, i) {
+    if (!box) {
+      boxImg = el("img");
+      boxCap = el("p", { cls: "lb-cap" });
+      box = el("dialog", { cls: "lightbox", "aria-label": "Screenshot preview" }, [
+        boxImg, boxCap,
+        lbButton("lb-close", "Close preview", "×", function () { box.close(); }),
+        boxPrev = lbButton("lb-prev", "Previous screenshot", "‹", function () { showPreview(boxAt - 1); }),
+        boxNext = lbButton("lb-next", "Next screenshot", "›", function () { showPreview(boxAt + 1); })
+      ]);
+      // A click on the dark backdrop closes it; a click on the picture does not.
+      box.addEventListener("click", function (e) { if (e.target === box) box.close(); });
+      box.addEventListener("keydown", function (e) {
+        if (boxList.length < 2 || (e.key !== "ArrowLeft" && e.key !== "ArrowRight")) return;
+        e.preventDefault();
+        showPreview(boxAt + (e.key === "ArrowRight" ? 1 : -1));
+      });
+      document.body.appendChild(box);
+    }
+    boxList = list;
+    showPreview(i || 0);
+    box.showModal();
+  }
+
   // Screenshots. A missing file never shows a broken image: it hides, and a pair keeps the image that loads.
   function shot(src, label, title) {
     var fig = el("figure", { cls: "shot" });
-    var img = el("img", { src: src, alt: label + ": " + title, loading: "lazy" });
+    var img = el("img", { src: src, alt: label + ": " + title, loading: "lazy", tabindex: "0", role: "button" });
     img.addEventListener("error", function () { fig.remove(); });
+    // Click or Enter opens the full-size preview. Shots in one pair page through together.
+    function open() {
+      var pair = fig.closest(".pair");
+      var imgs = pair ? [].slice.call(pair.querySelectorAll(".shot img")) : [img];
+      openPreview(imgs.map(function (i) {
+        var tag = i.parentNode.querySelector(".tag");
+        return { src: i.getAttribute("src"), alt: i.alt, label: tag ? tag.textContent : "" };
+      }), imgs.indexOf(img));
+    }
+    img.addEventListener("click", open);
+    img.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
     fig.appendChild(img);
     if (label) fig.appendChild(el("span", { cls: "tag l", text: label }));
     return fig;
@@ -375,7 +443,13 @@ footer { margin: clamp(96px, 14vw, 152px) 0 0; padding: 28px 0 64px; border-top:
     }
     after.addEventListener("load", check);
     before.addEventListener("load", check);
-    [after, before, el("div", { cls: "line" }), el("span", { cls: "tag l", text: "Before" }), el("span", { cls: "tag r", text: "After" }), range]
+    // The slider takes every drag, so a corner button opens the full-size preview.
+    var zoom = el("button", { cls: "zoom", type: "button", "aria-label": "Open before and after full size" });
+    zoom.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5 9 7M2.5 13.5 7 9"/></svg>';
+    zoom.addEventListener("click", function () {
+      openPreview([{ src: b, alt: "Before: " + title, label: "Before" }, { src: a, alt: "After: " + title, label: "After" }], 1);
+    });
+    [after, before, el("div", { cls: "line" }), el("span", { cls: "tag l", text: "Before" }), el("span", { cls: "tag r", text: "After" }), range, zoom]
       .forEach(function (n) { fig.appendChild(n); });
     return el("div", { cls: "media" }, [fig]);
   }
@@ -575,7 +649,7 @@ footer { margin: clamp(96px, 14vw, 152px) 0 0; padding: 28px 0 64px; border-top:
     return a && (a.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName));
   }
   document.addEventListener("keydown", function (e) {
-    if (typing() || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (typing() || e.metaKey || e.ctrlKey || e.altKey || (box && box.open)) return;
     if ((e.key === "n" || e.key === "N") && anyNotes) { toggleNotes(); return; }
     if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
     var y = window.scrollY + 100, i = 0;
