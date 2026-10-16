@@ -7,11 +7,11 @@
   "title": "Review needed: local PR video tooling",
   "status": "change_open",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
-  "branch": "codex/pr-video-tooling",
-  "worktree": "/home/hems/projects/summit-ehr/.worktrees/pr-video-teammate",
+  "branch": "dev",
+  "worktree": "/home/hems/projects/summit-ehr",
   "claimId": "e5b55e87-404d-454a-bc29-6a11ba39831d",
   "startedAt": "2026-10-16T20:53:04.2591187+05:00",
-  "updatedAt": "2026-10-16T20:53:45.5779902+05:00",
+  "updatedAt": "2026-10-16T20:59:47.9722134+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -78,6 +78,7 @@ No fixes recorded yet.
 - 2026-10-16T20:53:39.2249613+05:00 — Ready for lead review. Review in order: recorder https://github.com/Summit-EHR/summit-ehr/pull/355; sessions https://github.com/Summit-EHR/summit-ehr/pull/356; data and evidence https://github.com/Summit-EHR/summit-ehr/pull/357; video and upload https://github.com/Summit-EHR/summit-ehr/pull/358; setup and skills https://github.com/Summit-EHR/summit-ehr/pull/359.
 - 2026-10-16T20:53:39.8269706+05:00 — Umbrella https://github.com/Summit-EHR/summit-ehr/pull/349 remains open for whole-diff reference and must not merge. All five split PRs remain open and unmerged.
 - 2026-10-16T20:53:40.5486342+05:00 — Shared visual guide: /home/hems/projects/summit-ehr/.tmp/diagrams/pr-video-team-guide.html. This is the earlier packaged-kit guide, before the repository setup and PR split; review its accuracy against current setup before sharing it as current installation guidance.
+- 2026-10-16T20:59:47.9722134+05:00 — Task rebound: User requested fixes, commits, pushes and re-review of existing PR video stack 355 through 359.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
