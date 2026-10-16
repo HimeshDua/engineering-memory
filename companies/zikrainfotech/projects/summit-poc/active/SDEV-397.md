@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-poc/.worktrees/sdev-397-frisco-date-field",
   "claimId": "487cc1ce-fca8-4031-82bc-74729a32963d",
   "startedAt": "2026-10-16T17:43:09.2806731+05:00",
-  "updatedAt": "2026-10-16T13:54:45Z",
+  "updatedAt": "2026-10-16T18:58:07.4560723+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -72,6 +72,7 @@ No fixes recorded yet.
 <!-- engineering-memory:progress:start -->
 - 2026-10-16T17:43:09.2806731+05:00 — Task claimed.
 - 2026-10-16T18:53:04.7785774+05:00 — Committed ea1c9bb7 (phone fix) and 53a9ae65 (intake hardening + ZIP refill); not pushed
+- 2026-10-16T18:58:07.4560723+05:00 — Split umbrella PR 140 into PR 141 (phone typing fix) and PR 142 (intake field audit fixes); 140 kept open as umbrella
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
