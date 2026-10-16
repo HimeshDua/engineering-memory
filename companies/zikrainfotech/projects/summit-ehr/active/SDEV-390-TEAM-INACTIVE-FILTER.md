@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-390-team-inactive-filter",
   "claimId": "21e68a68-b667-4184-ad6f-b8fec2ca79b1",
   "startedAt": "2026-10-16T18:21:10.0258910+05:00",
-  "updatedAt": "2026-10-16T18:34:58.1019390+05:00",
+  "updatedAt": "2026-10-16T20:02:07.6685961+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -62,6 +62,7 @@ No fixes recorded yet.
 - 2026-10-16T18:21:10.0258910+05:00 — Task claimed.
 - 2026-10-16T18:25:09.3905360+05:00 — Filter toggle committed on feat/sdev-390-team-inactive-filter; typecheck, root lint and 13 targeted tests pass. Remove action and footprint checks are the next PR.
 - 2026-10-16T18:34:58.1019390+05:00 — Self-review fixes: toggle matches Invite height, shows only when an inactive member exists, inactive rows drop the repeated chip and the caption names the list. Tests, typecheck and lint pass. Browser check pending; user asked not to run containers for now.
+- 2026-10-16T20:02:07.6685961+05:00 — Audit fixes: self and last-admin rows hide Deactivate and block losing the admin role with a reason; platform-admin rows have no edit; toggle shows a count, a blue on-state and keeps ?view=inactive; filter resets after the last reactivation and after an invite; toasts say reactivated and offer View inactive; dialog names the person. Team tests, typecheck, lint pass; headless Chromium run as Clinic Admin confirmed the flow.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
