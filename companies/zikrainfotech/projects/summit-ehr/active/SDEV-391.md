@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-391-badge-without-borders",
   "claimId": "e7bdab49-db2d-4893-870e-9c1b8bacd8c8",
   "startedAt": "2026-10-14T20:46:26.7661859+05:00",
-  "updatedAt": "2026-10-14T20:54:31.8947099+05:00",
+  "updatedAt": "2026-10-16T11:06:27Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/sdev-391-badge-without-borders",
     "title": "Show status badges without borders (SDEV-391)",
-    "updatedAt": "2026-10-14T15:48:16Z",
+    "updatedAt": "2026-10-16T11:06:27Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -76,6 +76,25 @@ No fixes recorded yet.
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
+<!-- summit-pr330-video:start -->
+<!-- PR330 recording evidence: f1161903c2482d1b9a1de3e376893a2479147a0d973e89ff18e5fe8388299799 -->
+### Recording · captioned version — `473983ef`
+
+https://github.com/user-attachments/assets/e2936847-4e1a-41e9-bb56-35ff3b388c5d
+
+**Passed:** 4 focused browser scenarios · 54.6 seconds · synthetic data verified through API and UI.
+
+Coverage: inactive/deceased status, adult/minor age, primary insurance, and paperwork status/count. Card borders were also checked.
+
+<details><summary>Verification scope</summary>
+
+Tester Army recorded the actual PR head in a separate local web container. Captions and titles were added from saved test steps. Login footage is excluded. One worker, no retries, and zero framework model calls.
+
+This is web-only evidence against the shared local backend. Scheduling details, notification delivery, team chips, flagged intake-step counts, and chart-update counts were outside these four scenarios. Backend/core differences caused by the branch lagging current dev are excluded.
+
+</details>
+<!-- summit-pr330-video:end -->
+
 My Wording:
 
 
