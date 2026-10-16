@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-391",
   "title": "Badge without Borders",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "feat/sdev-391-badge-without-borders",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-391-badge-without-borders",
   "claimId": "e7bdab49-db2d-4893-870e-9c1b8bacd8c8",
   "startedAt": "2026-10-14T20:46:26.7661859+05:00",
-  "updatedAt": "2026-10-16T11:06:27Z",
-  "completedAt": null,
+  "updatedAt": "2026-10-16T12:44:01Z",
+  "completedAt": "2026-10-16T12:44:01Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Earlier tasks touched the same chip files for other features; this one only removes chip borders",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "330",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/330",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "feat/sdev-391-badge-without-borders",
     "title": "Show status badges without borders (SDEV-391)",
-    "updatedAt": "2026-10-16T11:06:27Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-10-16T12:44:04Z",
+    "mergedAt": "2026-10-16T12:44:01Z",
+    "closedAt": "2026-10-16T12:44:01Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -72,6 +72,7 @@ No fixes recorded yet.
 <!-- engineering-memory:progress:start -->
 - 2026-10-14T20:46:26.7661859+05:00 — Task claimed.
 - 2026-10-14T20:54:31.8947099+05:00 — In review: PR #330 handed to the team for review; branch preview runs on localhost:3003 (summit-badges compose project).
+- 2026-10-16T12:44:01Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
