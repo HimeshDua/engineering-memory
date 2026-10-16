@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/summit-ehr",
   "claimId": "e5b55e87-404d-454a-bc29-6a11ba39831d",
   "startedAt": "2026-10-16T20:53:04.2591187+05:00",
-  "updatedAt": "2026-10-16T20:59:47.9722134+05:00",
+  "updatedAt": "2026-10-16T21:15:05.9541409+05:00",
   "completedAt": null,
-  "fixCount": 0,
+  "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "Adopt the existing PR video implementation into one review handoff from the registered primary checkout. PRs 355-359 are its intentional split; PRs 360 and 254 and SDEV-285 are unrelated work. The recording clone and split checkout have no uncommitted changes, and no existing PR video task record was found.",
   "changeRequest": {
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Review needed: developers with Summit EHR running can prepare local PR tests, record and caption a short video, and upload it while keeping test data and recordings out of product PRs.
+PR video tooling now preserves signed local downloads, requires scenario assertions, and protects description edits made during video upload.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -57,7 +57,7 @@ Not established yet.
 
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
-No fixes recorded yet.
+1. Review fixes pushed to PRs 356-359: signed-URL bridging with original Host and bytes; passed assertions required per final scenario attempt; separate upload with retry receipts and fresh description reads; documented remaining limits.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -70,6 +70,7 @@ No fixes recorded yet.
 - The split verification passed 100 targeted Node tests, three local-command contract tests, targeted lint, shell syntax and whitespace checks. Independent review found no actionable findings. No browser tests or video recordings were rerun for the mechanical split.
 - All 37 tooling file contents and modes match umbrella efe4fb9f07f4b7e3c6ba93668e578cc8ccf9f539. Other files match dev 52708f765ffaa1b9ee1a02acb5998cec76068564. The split preserves Summit blue video bands and the reduced header/footer height.
 - Live GitHub verification at handoff confirmed PRs 349 and 355-359 are open and unmerged, and both validate and check jobs succeeded on each current head. Each split PR has one commit and only its assigned files.
+- Review-fix verification: 109 targeted PR-video Node tests and 3 local-command Bun tests passed. Targeted Biome and whitespace checks passed. Independent Claude Sonnet review and final lead rereview found no actionable bugs. No real Docker/browser or live upload was run. CI was still running on updated branches at handoff.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -79,6 +80,8 @@ No fixes recorded yet.
 - 2026-10-16T20:53:39.8269706+05:00 — Umbrella https://github.com/Summit-EHR/summit-ehr/pull/349 remains open for whole-diff reference and must not merge. All five split PRs remain open and unmerged.
 - 2026-10-16T20:53:40.5486342+05:00 — Shared visual guide: /home/hems/projects/summit-ehr/.tmp/diagrams/pr-video-team-guide.html. This is the earlier packaged-kit guide, before the repository setup and PR split; review its accuracy against current setup before sharing it as current installation guidance.
 - 2026-10-16T20:59:47.9722134+05:00 — Task rebound: User requested fixes, commits, pushes and re-review of existing PR video stack 355 through 359.
+- 2026-10-16T21:10:19.5529978+05:00 — Fixed review findings across stack 355-359: signed storage bridge, per-scenario assertions, and upload-before-description update with retry receipts. User chose description publication and accepted documented final read/write race. Targeted regressions pass; independent Claude review is running before commits.
+- 2026-10-16T21:15:05.9541409+05:00 — Committed and pushed without rewriting history: PR356 be88db33d, PR357 19ae33bf9, PR358 36e235799, PR359 6780f51e9. PR355 unchanged. All five heads confirmed on GitHub and mergeable. Umbrella PR349 preserved. Final description read/write race remains by explicit user choice; JSON above 10MiB is not rewritten.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
