@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-390-TEAM-INACTIVE-FILTER",
   "title": "SDEV-390 team page inactive members filter",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "feat/sdev-390-team-inactive-filter",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-390-team-inactive-filter",
   "claimId": "21e68a68-b667-4184-ad6f-b8fec2ca79b1",
   "startedAt": "2026-10-16T18:21:10.0258910+05:00",
-  "updatedAt": "2026-10-19T16:22:06.9441489+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-10-19T11:31:50Z",
+  "completedAt": "2026-10-19T11:31:50Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Only historical, merged tasks touch the team page; this adds an inactive-members filter",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "361",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/361",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "feat/sdev-390-team-inactive-filter",
     "title": "feat(web): filter the team list between active and inactive members",
-    "updatedAt": "2026-10-19T10:32:53Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-10-19T11:31:53Z",
+    "mergedAt": "2026-10-19T11:31:50Z",
+    "closedAt": "2026-10-19T11:31:50Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -82,6 +82,7 @@ No fixes recorded yet.
 - 2026-10-16T21:25:19.2798190+05:00 — Squashed to c5a36b035 (backup branch backup/sdev-390-team-inactive-filter-5commits), pushed, PR #361 opened against dev
 - 2026-10-19T14:58:50.2235101+05:00 — CI ui-policy failed on primary text in the pressed toggle; switched to info colours, squashed onto latest dev as b87d39d59 and force-pushed with lease
 - 2026-10-19T16:22:06.9441489+05:00 — Needs review: PR #361 at b87d39d59 is on latest dev with CI green (check, validate); waiting for a reviewer to be assigned. Next: PR 2, Remove with visit and session checks.
+- 2026-10-19T11:31:50Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

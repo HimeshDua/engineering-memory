@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-390-visits-need-provider",
   "claimId": "fc7dda67-98d6-4d13-861d-331550351a02",
   "startedAt": "2026-10-16T20:07:57.5812547+05:00",
-  "updatedAt": "2026-10-19T16:22:08.9082816+05:00",
+  "updatedAt": "2026-10-19T12:03:17Z",
   "completedAt": null,
-  "fixCount": 0,
+  "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "Follow-up to the team filter task; adds a schedule banner and API list for visits whose provider was deactivated",
   "changeRequest": {
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/sdev-390-visits-need-provider",
     "title": "feat(scheduling): list the visits that need a new provider above the schedule",
-    "updatedAt": "2026-10-19T10:57:59Z",
+    "updatedAt": "2026-10-19T12:03:17Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -55,7 +55,7 @@ Not established yet.
 
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
-No fixes recorded yet.
+1. Review fix: needsNewProvider and VISIT_AHEAD_STATUSES moved to packages/core so the schedule marks and the needs-provider list share one rule (3b745b493).
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -65,7 +65,7 @@ No fixes recorded yet.
 
 ## Verification performed
 <!-- engineering-memory:verification:start -->
-- None performed yet.
+- After review fix: tsc build, Biome lint and format on edited files, core rule test, web adapter and notice tests, API visits-needing-provider, save-type and membership tests pass.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -75,6 +75,7 @@ No fixes recorded yet.
 - 2026-10-16T20:18:32.4369068+05:00 — Checks: API 6 new tests plus calendar and settings pass, web 5 new tests plus schedule fixture pass, typecheck and root lint clean. Browser check not run.
 - 2026-10-16T20:18:35.1632903+05:00 — Handed off for lead review on PR #360 (head 6f0f1ac30).
 - 2026-10-19T16:22:08.9082816+05:00 — Needs review: PR #360 at 6f0f1ac30 waits for lead review; branch is behind latest dev and may need a rebase before merge.
+- 2026-10-19T17:03:36.5396694+05:00 — Needs review: resolved abdullahz360 comment (shared rule in core), pushed 3b745b493 and replied on the thread; waiting for re-review.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

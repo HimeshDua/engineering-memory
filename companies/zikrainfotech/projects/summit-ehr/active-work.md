@@ -9,18 +9,8 @@
 - Branch: `feat/sdev-390-visits-need-provider`
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-390-visits-need-provider`
 - Change request: github #360 (open): https://github.com/Summit-EHR/summit-ehr/pull/360
-- Fixes recorded: 0
-- Updated: 2026-10-19T16:22:08.9082816+05:00
-
-## SDEV-390-TEAM-INACTIVE-FILTER: SDEV-390 team page inactive members filter
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `feat/sdev-390-team-inactive-filter`
-- Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-390-team-inactive-filter`
-- Change request: github #361 (open): https://github.com/Summit-EHR/summit-ehr/pull/361
-- Fixes recorded: 0
-- Updated: 2026-10-19T16:22:06.9441489+05:00
+- Fixes recorded: 1
+- Updated: 2026-10-19T12:03:17Z
 
 ## PR-VIDEO-KIT: Review needed: local PR video tooling
 
@@ -29,8 +19,8 @@
 - Branch: `dev`
 - Worktree: `/home/hems/projects/summit-ehr`
 - Change request: github #349 (open): https://github.com/Summit-EHR/summit-ehr/pull/349
-- Fixes recorded: 1
-- Updated: 2026-10-16T21:15:05.9541409+05:00
+- Fixes recorded: 5
+- Updated: 2026-10-19T17:00:25.8509007+05:00
 
 ## SDEV-385: Faxes and referrals prototype
 
