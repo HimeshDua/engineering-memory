@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr",
   "claimId": "e5b55e87-404d-454a-bc29-6a11ba39831d",
   "startedAt": "2026-10-16T20:53:04.2591187+05:00",
-  "updatedAt": "2026-10-19T17:00:25.8509007+05:00",
+  "updatedAt": "2026-10-19T17:07:55.4813676+05:00",
   "completedAt": null,
   "fixCount": 5,
   "relatedTaskIds": [],
@@ -79,6 +79,7 @@ Not established yet.
 - Live GitHub verification at handoff confirmed PRs 349 and 355-359 are open and unmerged, and both validate and check jobs succeeded on each current head. Each split PR has one commit and only its assigned files.
 - Review-fix verification: 109 targeted PR-video Node tests and 3 local-command Bun tests passed. Targeted Biome and whitespace checks passed. Independent Claude Sonnet review and final lead rereview found no actionable bugs. No real Docker/browser or live upload was run. CI was still running on updated branches at handoff.
 - Kit tests 46/46 under node --test and bun test; stack tests for compose, Medplum bootstrap and Makefile pass; biome lint clean on edited files. Not run live yet.
+- Kit tests 48/48 under node --test and bun test; biome lint clean on scripts/pr-video; git diff --check clean; no live serve/record/publish run
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -92,6 +93,8 @@ Not established yet.
 - 2026-10-16T21:15:05.9541409+05:00 — Committed and pushed without rewriting history: PR356 be88db33d, PR357 19ae33bf9, PR358 36e235799, PR359 6780f51e9. PR355 unchanged. All five heads confirmed on GitHub and mergeable. Umbrella PR349 preserved. Final description read/write race remains by explicit user choice; JSON above 10MiB is not rewritten.
 - 2026-10-19T16:43:08.2432570+05:00 — Resumed after cross-family review: simplify the kit (fixed local origin, mistake-only checks, prepare/record/publish flow).
 - 2026-10-19T17:00:25.8509007+05:00 — Simplification committed on codex/pr-video-tooling (657df293d, cc6fea9e5, 290d055c2); not pushed; stack PRs 355-359 need re-splitting.
+- 2026-10-19T17:07:34.5913081+05:00 — Fixed 4 Codex review findings on the umbrella (commit 1562205e8): stopped or dead sessions fail verify, re-renders get a new upload, Ctrl+C removes containers, JSON tokens and web logs are redacted
+- 2026-10-19T17:07:55.4813676+05:00 — Handoff: umbrella codex/pr-video-tooling has 5 unpushed commits; stack PRs 355-359 need re-splitting; live run needs make setup then make down && make up for port 3100
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
