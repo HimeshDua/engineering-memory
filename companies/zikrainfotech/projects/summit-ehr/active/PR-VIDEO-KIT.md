@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr",
   "claimId": "e5b55e87-404d-454a-bc29-6a11ba39831d",
   "startedAt": "2026-10-16T20:53:04.2591187+05:00",
-  "updatedAt": "2026-10-19T17:37:24.5727398+05:00",
+  "updatedAt": "2026-10-19T19:25:06.6258108+05:00",
   "completedAt": null,
   "fixCount": 5,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "codex/pr-video-tooling",
     "title": "[Umbrella — do not merge] Add one-command local PR video tooling",
-    "updatedAt": "2026-10-19T12:28:22Z",
+    "updatedAt": "2026-10-19T12:40:05Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -98,59 +98,70 @@ Not established yet.
 - 2026-10-19T17:07:55.4813676+05:00 — Handoff: umbrella codex/pr-video-tooling has 5 unpushed commits; stack PRs 355-359 need re-splitting; live run needs make setup then make down && make up for port 3100
 - 2026-10-19T17:29:06.0574805+05:00 — Merged the 2026-10-16 remote umbrella commits (already covered by the rewrite), ported the placement test, pushed umbrella codex/pr-video-tooling at 2430b71b0; no PR merged; stack PRs 355-359 still need re-splitting
 - 2026-10-19T17:37:12.2930474+05:00 — Re-split the umbrella into stack PRs 355-359 by dependency (recorder; sessions + port 3100; evidence + media; workflow + publish + clients; setup + skill + CI) with merge-forward commits, no force-push; tip kit equals umbrella; a misplaced layer-5 commit on 04 was reverted (d8d82d50f)
+- 2026-10-19T19:07:07.0299570+05:00 — Task resumed.
+- 2026-10-19T19:12:14.5465821+05:00 — PR 361 first live record: 6 runs to a clean 27s video; causes were a blocked login origin, cold /ai compile, toast repeating names, mid-clip reload, too-fast pacing, raw regex captions
+- 2026-10-19T19:12:17.8576403+05:00 — Kit improvements (uncommitted on codex/pr-video-05-setup): port check + run ports, warm-up, session source cleanup, stack-root backend check, clip start at first step end, caption overlap and wording, contact sheet per export, templates and skill rules
+- 2026-10-19T19:12:21.2698007+05:00 — Checks: scripts/pr-video node --test 61/61 and bun test 61/61; biome clean; live run ports matched the stack; real export produced the contact sheet
+- 2026-10-19T19:18:30.8798533+05:00 — Codex review of kit improvements found 5 real issues (trusted record.dir, warmPages backslash host, prune race, failed-first-step trim, login probe fail-open); all fixed, plus clip-start rounding from the recheck. 65/65 node and bun tests, lint clean.
+- 2026-10-19T19:25:06.6258108+05:00 — Kit improvements committed as 80532606f on codex/pr-video-05-setup (not pushed); journey page extended with 8 technical tabs in .tmp/diagrams. Awaiting user on push target, PR 361 publish, global skill update.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
 ## Umbrella review only — do not merge
 
-The implementation is split into the following reviewable PRs. Review and merge them in this order when approved:
+Review and merge the split PRs in this order:
 
-1. [#355 — Recorder foundation](https://github.com/Summit-EHR/summit-ehr/pull/355)
-2. [#356 — Isolated review sessions](https://github.com/Summit-EHR/summit-ehr/pull/356)
-3. [#357 — PR data and test evidence](https://github.com/Summit-EHR/summit-ehr/pull/357)
-4. [#358 — Captioned video export and upload](https://github.com/Summit-EHR/summit-ehr/pull/358)
-5. [#359 — One-command setup and assistant clients](https://github.com/Summit-EHR/summit-ehr/pull/359)
+1. [#355 — Recorder and shared helpers](https://github.com/Summit-EHR/summit-ehr/pull/355)
+2. [#356 — PR sessions at a fixed local origin](https://github.com/Summit-EHR/summit-ehr/pull/356)
+3. [#357 — Frozen evidence and video export](https://github.com/Summit-EHR/summit-ehr/pull/357)
+4. [#358 — One-command record and publish](https://github.com/Summit-EHR/summit-ehr/pull/358)
+5. [#359 — Setup, skill and CI](https://github.com/Summit-EHR/summit-ehr/pull/359)
 
-Use **regular merge commits for steps 1–4**, because each following PR depends on the preceding branch. Only step 5 may be squashed. Keep this umbrella open for whole-diff reference.
-
-The complete stack preserves all 37 tooling files and modes from this PR at `efe4fb9f`, on current `dev` (`52708f76`). No product-code changes were added. Nothing has been merged.
+Use **regular merge commits for steps 1–4**, because each PR depends on the one before. Only step 5 may be squashed. Keep this umbrella open for whole-diff reference. Nothing has been merged.
 
 ---
 
-Developers with Summit already running can prepare local PR recording with one command:
+Test one PR at its exact GitHub head and publish a short captioned video of it. After normal Summit setup:
 
 ```sh
 make pr-video-setup
 ```
 
-Then ask the existing assistant: “Use $summit-pr-video to test, record and upload this PR.” The kit reuses Summit’s local configuration and synthetic backend. It adds project-local Codex/Claude skill and MCP settings, plus a locally built recording image. No API key or separate recorder model login is needed.
+Then ask the assistant: "Use the summit-pr-video skill to make a video for PR 349."
 
-## Workflow
+## Flow
 
-- Start an isolated web container at the exact PR head. Reuse the installed recorder image and pause shared-backend changes for the session.
-- Write PR-specific scenarios and data adapters in ignored local folders. Require fresh API readback and UI readiness assertions before recording.
-- Run scripted tests with one worker and no retries. The assistant can separately inspect live UI through e2e MCP.
-- Export a short video with FFmpeg titles and captions anchored to actual recorded steps. Title and caption backgrounds use Summit primary blue (`#1278B5`) with white text. Both bands are 56 px high, with vertically centered text and unchanged app footage size. Preserve raw evidence and failure endings.
-- Upload to the named PR description with revision/verdict, preserving older recordings and protected human wording. Export/upload retries reuse saved evidence.
+1. `prepare --pr N`: writes the review folder (profile, synthetic data adapter, tests).
+2. Optional: `serve` plus the MCP tools to explore the PR live.
+3. `record`: starts the PR web at `http://localhost:3100`, seeds and reads back synthetic data, runs the scripted tests, freezes the evidence and exports the video.
+4. The assistant watches the video. `video --plan` changes captions or trims.
+5. `publish`, only when asked: uploads the video into the PR description, below any "My wording:" section.
 
-Testing and product fixes remain separate. PR-specific tests, fixtures, credentials, recordings, runtime files and client settings stay out of product commits. Normal Summit setup and product package boundaries are unchanged. Blueprint milestone: repository foundation and opt-in developer tooling.
+## What it checks
+
+The checks catch honest mistakes, not attackers:
+
+- The PR head does not change during a run.
+- The shared backend does not change during a run (code under `apps/api/src`, `packages/core/src`, `bun.lock`, and the API and Medplum containers).
+- Test inputs and the report do not change after the run; the video plan matches them.
+
+## Simplified in this revision
+
+- Three commands in place of many steps; the fixed origin replaces the CORS and storage bridges.
+- Removed the `bin/` shims, the hosted re-download, version strings, dependency hashing and nonce checks.
+- One tracked skill copy; real, redacted errors; hardlink installs (warm install 15.5 s → 2.4 s).
+- Kit source ~3,450 → ~1,900 lines; tests 2,555 → ~1,130 lines. CI now runs the kit tests.
 
 ## Verification
 
-- 98 focused tooling regressions passed; three Summit local-command contract tests passed. Biome, shell syntax and whitespace checks passed.
-- Independent clean kit installation on WSL2/Linux x64 passed twice with prepared tools/image: 7.46 seconds initially, 8.01 seconds on repeat. Installed client files were unchanged on repeat, ignored by Git, and primary-clone configuration remained unchanged.
-- Real Chromium/backend doctor passed. Actual stdio MCP initialize/open/observe/screenshot/close passed without model credentials.
-- Exact-head isolated Summit startup and synthetic Clinic Admin login passed: real `/v1/session` HTTP 200 and authenticated `/ai`, with full source/dependency checks before and after. Warm startup took 76.86 seconds; login proof took 101.48 seconds. Owned containers stopped; shared backend identity and existing configuration stayed unchanged.
-- Real synthetic-page scripted readiness, recording, evidence freeze and FFmpeg export passed. The 4.35-second H.264 review was visually checked. This proves recording mechanics, not Summit product acceptance.
-- Independent review findings were fixed: installed web-image availability, streaming proxy behavior and the live doctor. Focused follow-up approved. The attempted other-provider review timed out without a result.
+- 49 kit tests passed under `node --test` and `bun test`; Biome lint clean. Each split branch was checked on its own.
+- Stack tests for compose, Medplum bootstrap and Make commands passed.
+- An independent Codex review found 4 issues (stopped sessions passing checks, stale uploads after a re-render, containers left after Ctrl+C, missed token redaction). All are fixed and tested.
+- **Not yet run on this design:** a live `record` and `publish`. The earlier PR #327 pilot used the old design (final cycle 8m 56s).
 
-- Follow-up PR #327 pilot: fresh synthetic API data, UI readiness, and all four patient/packet deletion scenarios passed at `27188a85`. An 83.9-second captioned video was uploaded and verified byte-for-byte. All four older recordings and the complete previous description were preserved; tests and data stayed local.
-- Full pilot: **64m 43s** including troubleshooting and retries; final successful cycle: **8m 56s** including startup and final checks. The six-minute target was not met. Route warming and recording pauses were local pilot inputs, not automatic kit behavior.
-- Added safe bridge failure diagnostics and allowed-origin CORS error responses. Follow-up targeted checks: **27/27** session/publication tests, Biome, and whitespace checks passed. Independent review found no actionable issues. The intermittent upstream failure cause remains unresolved.
+## Before the first live run
 
-- Video styling follow-up: 11 media/publication tests, targeted Biome, and whitespace checks passed. The slimmer 1600 × 992 layout was rendered from saved footage and visually checked; white text on primary blue has 4.8:1 contrast.
-
-Physical macOS/ARM and desktop-client pilots remain pending. T3 depends on its underlying MCP client. Six minutes is a prepared warm-run target; cold installation and scenario authoring take longer. Shared-backend evidence covers explicitly scoped web behavior, not complete backend acceptance.
+Existing local stacks need `make setup`, then `make down && make up`, to allow port 3100. `make setup` re-seeds, which resets seeded roles. macOS/ARM is still unproven.
 
 <!-- engineering-memory:change-description:end -->
