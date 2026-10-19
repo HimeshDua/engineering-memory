@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-390-VISITS-NEED-PROVIDER",
   "title": "SDEV-390 schedule lists visits that need a new provider",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "feat/sdev-390-visits-need-provider",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-390-visits-need-provider",
   "claimId": "fc7dda67-98d6-4d13-861d-331550351a02",
   "startedAt": "2026-10-16T20:07:57.5812547+05:00",
-  "updatedAt": "2026-10-19T12:03:17Z",
-  "completedAt": null,
+  "updatedAt": "2026-10-19T12:13:11Z",
+  "completedAt": "2026-10-19T12:13:11Z",
   "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "Follow-up to the team filter task; adds a schedule banner and API list for visits whose provider was deactivated",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "360",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/360",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "feat/sdev-390-visits-need-provider",
     "title": "feat(scheduling): list the visits that need a new provider above the schedule",
-    "updatedAt": "2026-10-19T12:03:17Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-10-19T12:13:13Z",
+    "mergedAt": "2026-10-19T12:13:11Z",
+    "closedAt": "2026-10-19T12:13:11Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -76,6 +76,7 @@ Not established yet.
 - 2026-10-16T20:18:35.1632903+05:00 — Handed off for lead review on PR #360 (head 6f0f1ac30).
 - 2026-10-19T16:22:08.9082816+05:00 — Needs review: PR #360 at 6f0f1ac30 waits for lead review; branch is behind latest dev and may need a rebase before merge.
 - 2026-10-19T17:03:36.5396694+05:00 — Needs review: resolved abdullahz360 comment (shared rule in core), pushed 3b745b493 and replied on the thread; waiting for re-review.
+- 2026-10-19T12:13:11Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

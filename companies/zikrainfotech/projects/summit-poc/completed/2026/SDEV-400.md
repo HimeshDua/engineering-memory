@@ -5,14 +5,14 @@
   "projectId": "summit-poc",
   "taskId": "SDEV-400",
   "title": "Frisco consent layout: drop duplicate body signature in packet",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-poc",
   "branch": "fix/sdev-400-consent-signature-layout",
   "worktree": "/home/hems/projects/summit-poc/.worktrees/sdev-400-consent-signature-layout",
   "claimId": "f2e18e87-e451-4d2f-87d0-c91cf706fe7a",
   "startedAt": "2026-10-16T21:07:44.8753991+05:00",
-  "updatedAt": "2026-10-19T11:01:00Z",
-  "completedAt": null,
+  "updatedAt": "2026-10-19T11:18:01Z",
+  "completedAt": "2026-10-19T11:18:01Z",
   "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "Different scope: removes duplicate body signature from packet consent pages; earlier consent tasks are historical/merged",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "143",
     "url": "https://github.com/Summit-EHR/summit-poc/pull/143",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "fix/sdev-400-consent-signature-layout",
     "title": "fix(consents): show signatures once in intake packet consent pages (SDEV-400)",
-    "updatedAt": "2026-10-19T11:01:00Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-10-19T11:18:01Z",
+    "mergedAt": "2026-10-19T11:18:01Z",
+    "closedAt": "2026-10-19T11:18:01Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -84,6 +84,7 @@ Not established yet.
 - 2026-10-19T15:43:26.8672718+05:00 — Task resumed.
 - 2026-10-19T16:01:25.6692594+05:00 — Codex gpt-6-astra/high second opinion on review fixes: no real issues found
 - 2026-10-19T16:01:28.7353724+05:00 — Pushed review fixes to PR 143 and updated the PR description; stray 'test' line in decisions came from a CLI probe
+- 2026-10-19T11:18:01Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

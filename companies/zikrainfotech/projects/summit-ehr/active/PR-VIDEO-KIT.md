@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr",
   "claimId": "e5b55e87-404d-454a-bc29-6a11ba39831d",
   "startedAt": "2026-10-16T20:53:04.2591187+05:00",
-  "updatedAt": "2026-10-19T17:08:05.7113530+05:00",
+  "updatedAt": "2026-10-19T12:28:22Z",
   "completedAt": null,
   "fixCount": 5,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "codex/pr-video-tooling",
     "title": "[Umbrella — do not merge] Add one-command local PR video tooling",
-    "updatedAt": "2026-10-16T15:09:23Z",
+    "updatedAt": "2026-10-19T12:28:22Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -95,6 +95,7 @@ Not established yet.
 - 2026-10-19T17:00:25.8509007+05:00 — Simplification committed on codex/pr-video-tooling (657df293d, cc6fea9e5, 290d055c2); not pushed; stack PRs 355-359 need re-splitting.
 - 2026-10-19T17:07:34.5913081+05:00 — Fixed 4 Codex review findings on the umbrella (commit 1562205e8): stopped or dead sessions fail verify, re-renders get a new upload, Ctrl+C removes containers, JSON tokens and web logs are redacted
 - 2026-10-19T17:07:55.4813676+05:00 — Handoff: umbrella codex/pr-video-tooling has 5 unpushed commits; stack PRs 355-359 need re-splitting; live run needs make setup then make down && make up for port 3100
+- 2026-10-19T17:29:06.0574805+05:00 — Merged the 2026-10-16 remote umbrella commits (already covered by the rewrite), ported the placement test, pushed umbrella codex/pr-video-tooling at 2430b71b0; no PR merged; stack PRs 355-359 still need re-splitting
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
