@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/summit-poc/.worktrees/activity-notification-recipient",
   "claimId": "6eb637ca-dd00-4155-8740-cf4b32d3dfa5",
   "startedAt": "2026-10-19T17:37:07.5949902+05:00",
-  "updatedAt": "2026-10-19T18:31:48.9485880+05:00",
+  "updatedAt": "2026-10-19T13:51:39Z",
   "completedAt": null,
-  "fixCount": 2,
+  "fixCount": 3,
   "relatedTaskIds": [],
   "overlapDecision": "Stage review: patient and clinic completion emails look duplicated; UI-only label change",
   "changeRequest": {
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "fix/activity-notification-recipient",
     "title": "fix(intakes): name the recipient on Activity notification entries",
-    "updatedAt": "2026-10-19T12:57:02Z",
+    "updatedAt": "2026-10-19T13:51:39Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -58,6 +58,7 @@ Completion sends one email to the patient and one to the clinic (convex/model/no
 <!-- engineering-memory:fixes:start -->
 1. 1. describeNotificationDetail helper names the recipient and formats SMS numbers.
 2. 2. Intake detail page Activity tab uses it.
+3. Channel typed as email/sms/fax with a label map; fax rows no longer read 'SMS'. Commit faddd821.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -71,6 +72,7 @@ Completion sends one email to the patient and one to the clinic (convex/model/no
 - Helper tests pass; Biome and typecheck pass.
 - Codex gpt-6.1-sol review: no findings.
 - Not checked in a browser.
+- External AI review: SMS label for fax - fixed (schema channel includes fax). Rejected relative convex import: @/ alias maps only to src, and answer-rules.ts uses the same import. 3 tests + typecheck pass.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff

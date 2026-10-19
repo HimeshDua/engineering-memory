@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/summit-poc/.worktrees/consent-psychotherapy-questions",
   "claimId": "55dca4e5-cb71-4f13-9620-3b047b8ab39c",
   "startedAt": "2026-10-19T18:04:02.2385529+05:00",
-  "updatedAt": "2026-10-19T18:32:06.8442682+05:00",
+  "updatedAt": "2026-10-19T13:49:04Z",
   "completedAt": null,
-  "fixCount": 5,
+  "fixCount": 6,
   "relatedTaskIds": [],
   "overlapDecision": "Follow-up to PR 148; adds seed questions to consent-psychotherapy-notes only; no open PR touches it",
   "changeRequest": {
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "fix/consent-psychotherapy-questions",
     "title": "fix(consents): ask psychotherapy notes release details as questions",
-    "updatedAt": "2026-10-19T13:25:22Z",
+    "updatedAt": "2026-10-19T13:49:04Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -54,6 +54,8 @@ The seed had no questions; only consent-roi had been converted from paper blanks
 - Question ids use disclosure-* because recipient-* forces the 'Recipient (clinic or physician)' PDF heading.
 - New optional minDate today on date questions; server allows one day of slack (UTC today minus one).
 - Stacked on fix/consent-seed-signature-lines (PR 148) to avoid conflicts in the same seed body.
+- Kept server slack of UTC today minus one day: checked it is one day for US time zones (down to UTC-12), not two as one review claimed.
+- Rejected 'no backfill for existing orgs': the update-default-consent offer is the path.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -63,6 +65,7 @@ The seed had no questions; only consent-roi had been converted from paper blanks
 3. 3. minDate today validated on signing screen and at page acceptance.
 4. 4. Consent editor keeps minDate when it rebuilds date questions.
 5. 5. Stricter guard: no ____ blanks in any seed.
+6. Consent editor locks the signer role on date questions with minDate (setConsentDateQuestionSignerRole); expiry input sets min to today and shows its error on blur. Commit b00d4b2f.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -77,6 +80,7 @@ The seed had no questions; only consent-roi had been converted from paper blanks
 - Biome and typecheck pass; rendered a sample signed PDF and checked it by eye.
 - Codex gpt-6-astra/high and gpt-6.1-sol reviews: found missing legal statements, past expiry accepted, editor dropping minDate - all fixed.
 - Not checked in a browser.
+- External AI review (Opus 5.5 + Sol 6.1) verified: signer-role change turned the expiry into a plain date field auto-filled with today - confirmed in code and fixed with a model test; 111 consent/signing tests + typecheck pass.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff

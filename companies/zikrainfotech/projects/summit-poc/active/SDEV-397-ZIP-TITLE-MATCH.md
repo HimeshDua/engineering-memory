@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/summit-poc/.worktrees/sdev-397-zip-title-match",
   "claimId": "c0ab26f1-fbad-4822-a65a-0f7de8366fac",
   "startedAt": "2026-10-19T17:19:40.5966777+05:00",
-  "updatedAt": "2026-10-19T18:31:27.7082037+05:00",
+  "updatedAt": "2026-10-19T13:49:53Z",
   "completedAt": null,
-  "fixCount": 2,
+  "fixCount": 3,
   "relatedTaskIds": [],
   "overlapDecision": "Follow-up to merged PR 142: regression found in stage review; no open PR touches field-rules title matching",
   "changeRequest": {
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "fix/sdev-397-zip-title-match",
     "title": "fix(intake): match ZIP, city and state titles by words again (SDEV-397)",
-    "updatedAt": "2026-10-19T12:56:53Z",
+    "updatedAt": "2026-10-19T13:49:53Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -60,6 +60,7 @@ PR 142 replaced substring title matching with exact compact titles (TITLE_ROLES)
 <!-- engineering-memory:fixes:start -->
 1. 1. getTitleRole in src/lib/intake/field-rules.ts replaces exact TITLE_ROLES matching.
 2. 2. Tests for builder titles, group separation, sentences and 'Post code'.
+3. Title role words looked up in a Map so 'constructor' or 'toString' cannot match via Object.prototype. Commit 87a6e7a9.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -73,6 +74,7 @@ PR 142 replaced substring title matching with exact compact titles (TITLE_ROLES)
 - field-rules + zip-address-prefill tests: 25 pass.
 - Biome and typecheck pass.
 - Codex gpt-6.1-sol review found 'Post code' regression; fixed and retested.
+- External AI review: 'Constructor ZIP' returned no binding - reproduced and fixed; 26 tests + typecheck pass. Rejected: 'State code' and 'City code' mis-binding (correct or harmless).
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff

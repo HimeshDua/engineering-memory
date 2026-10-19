@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-poc/.worktrees/consent-seed-signature-lines",
   "claimId": "30cab153-c90b-4623-9dbb-867843759371",
   "startedAt": "2026-10-19T17:36:19.9693466+05:00",
-  "updatedAt": "2026-10-19T18:31:41.2335367+05:00",
+  "updatedAt": "2026-10-19T18:52:17.9766084+05:00",
   "completedAt": null,
   "fixCount": 2,
   "relatedTaskIds": [],
@@ -52,6 +52,7 @@ Seeded consent wording in convex/lib/defaultLibrary.ts was written for paper; th
 <!-- engineering-memory:decisions:start -->
 - User chose to edit seed wording only, not hide lines at render time (no silent edits to clinic-owned legal text).
 - Existing clinics on old wording get the standard update-default-consent offer; signed snapshots keep their saved wording.
+- HIPAA NPP staff 'declined to sign' lines removed: the digital flow never captured them (staff none, no decline flow, no blank print). Documenting a declined acknowledgement (45 CFR 164.520(c)(2)(ii)) is an open product question for the product owner.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
