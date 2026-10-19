@@ -5,14 +5,14 @@
   "projectId": "summit-poc",
   "taskId": "CONSENT-SEED-SIGNATURE-LINES",
   "title": "Remove blank signature/date/witness lines from seeded consent wording",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-poc",
   "branch": "fix/consent-seed-signature-lines",
   "worktree": "/home/hems/projects/summit-poc/.worktrees/consent-seed-signature-lines",
   "claimId": "30cab153-c90b-4623-9dbb-867843759371",
   "startedAt": "2026-10-19T17:36:19.9693466+05:00",
-  "updatedAt": "2026-10-19T14:01:13Z",
-  "completedAt": null,
+  "updatedAt": "2026-10-19T17:10:01Z",
+  "completedAt": "2026-10-19T17:10:01Z",
   "fixCount": 2,
   "relatedTaskIds": [],
   "overlapDecision": "Stage review finding; user chose to edit seed wording only; no open PR edits seeded consent wording",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "148",
     "url": "https://github.com/Summit-EHR/summit-poc/pull/148",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "fix/consent-seed-signature-lines",
     "title": "fix(consents): drop paper signature lines from seeded consent wording",
-    "updatedAt": "2026-10-19T14:01:13Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-10-19T17:10:01Z",
+    "mergedAt": "2026-10-19T17:10:01Z",
+    "closedAt": "2026-10-19T17:10:01Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -81,10 +81,13 @@ Seeded consent wording in convex/lib/defaultLibrary.ts was written for paper; th
 - 2026-10-19T17:46:15.8182514+05:00 — Codex Sol review f88c7f59: no findings (ROI unchanged, update offer intact, signed snapshots keep saved wording).
 - 2026-10-19T18:31:40.7690178+05:00 — Handoff: PR 148 open into dev; PR 150 is stacked on it, so merge 148 first.
 - 2026-10-19T18:31:41.2335367+05:00 — Pending: after screenshot of a signed Financial responsibility PDF once on staging.
+- 2026-10-19T17:10:01Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
+https://docs.google.com/videos/d/16XkbT8Ny5mWyK8EkRRjG0vCTUj410sQhPNDIapdjF88/play?usp=sharing
+
 ## Summary
 
 Found on staging. The signed **Financial responsibility** PDF showed empty paper lines ("Patient or legal representative signature: ____", "Date: ____", "Staff / witness signature: ____") **above** the real digital signature. So a signed form looked unsigned. Seeded consents are signed digitally: the PDF footer already prints the signature, the signing time and the representative's relationship. This PR removes the paper lines from all 7 seeded consents.

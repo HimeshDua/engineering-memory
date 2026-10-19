@@ -5,14 +5,14 @@
   "projectId": "summit-poc",
   "taskId": "CONSENT-PHONE-RULE",
   "title": "Align consent phone validation with intake and clarify the error; format phones in consent PDF",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-poc",
   "branch": "fix/consent-phone-rule",
   "worktree": "/home/hems/projects/summit-poc/.worktrees/consent-phone-rule",
   "claimId": "db05519d-7f65-4787-931c-22fbff360764",
   "startedAt": "2026-10-19T17:19:52.2684277+05:00",
-  "updatedAt": "2026-10-19T14:01:10Z",
-  "completedAt": null,
+  "updatedAt": "2026-10-19T17:08:10Z",
+  "completedAt": "2026-10-19T17:08:10Z",
   "fixCount": 2,
   "relatedTaskIds": [],
   "overlapDecision": "New finding from stage review: consent phone rule differs from intake; no open PR changes digital-consent-questions phone rule",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "147",
     "url": "https://github.com/Summit-EHR/summit-poc/pull/147",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "fix/consent-phone-rule",
     "title": "fix(consents): explain invalid recipient phone numbers; print them formatted",
-    "updatedAt": "2026-10-19T14:01:10Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-10-19T17:08:10Z",
+    "mergedAt": "2026-10-19T17:08:10Z",
+    "closedAt": "2026-10-19T17:08:10Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -80,10 +80,13 @@ consentAnswerFormatError applies the NANP rule (area code and exchange start 2-9
 - 2026-10-19T17:29:46.2039783+05:00 — Tester saw 'Enter a 10-digit US phone number' for (555) 019-0199 on staging; it has 10 digits but exchange 019 fails NANP.,Decision: keep strict NANP for consent (deliberate, tested; consent numbers go on a legal release); only clarify the message. Intake wizard still uses looser toE164 - noted as follow-up.,PDF printed stored +15555550199; renderPdf now uses formatPhone for phone-format answers. Commit 9063a53d.,Checks: digital-consent-questions, digital-consent-artifact, digitalConsent tests 71 pass; biome; typecheck pass.
 - 2026-10-19T17:45:23.5412012+05:00 — Codex Sol review (commit 9063a53d): no findings; 103 targeted tests plus legacy/N-A/boolean PDF checks passed.
 - 2026-10-19T18:29:01.3157871+05:00 — Handoff: PR 147 open into dev, awaiting review.
+- 2026-10-19T17:08:10Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
+https://docs.google.com/videos/d/16XkbT8Ny5mWyK8EkRRjG0vCTUj410sQhPNDIapdjF88/play?usp=sharing
+
 ## Summary
 
 Found on staging. In the **Medical records release** consent, a tester typed the recipient phone `(555) 019-0199` and saw "Enter a 10-digit US phone number". The number *has* 10 digits, so it looked like a bug. The real reason is the US numbering rule: the area code and the next 3 digits (the exchange) can't start with 0 or 1. Here the exchange is `019`. This PR says that clearly. It also prints phone numbers in the signed PDF as `(555) 555-0199`, not the stored `+15555550199`.

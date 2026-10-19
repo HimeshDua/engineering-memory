@@ -5,14 +5,14 @@
   "projectId": "summit-poc",
   "taskId": "ACTIVITY-NOTIFICATION-RECIPIENT",
   "title": "Show the recipient on intake Activity notification entries",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-poc",
   "branch": "fix/activity-notification-recipient",
   "worktree": "/home/hems/projects/summit-poc/.worktrees/activity-notification-recipient",
   "claimId": "6eb637ca-dd00-4155-8740-cf4b32d3dfa5",
   "startedAt": "2026-10-19T17:37:07.5949902+05:00",
-  "updatedAt": "2026-10-19T14:01:16Z",
-  "completedAt": null,
+  "updatedAt": "2026-10-19T17:10:36Z",
+  "completedAt": "2026-10-19T17:10:36Z",
   "fixCount": 3,
   "relatedTaskIds": [],
   "overlapDecision": "Stage review: patient and clinic completion emails look duplicated; UI-only label change",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "149",
     "url": "https://github.com/Summit-EHR/summit-poc/pull/149",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "fix/activity-notification-recipient",
     "title": "fix(intakes): name the recipient on Activity notification entries",
-    "updatedAt": "2026-10-19T14:01:16Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-10-19T17:10:36Z",
+    "mergedAt": "2026-10-19T17:10:36Z",
+    "closedAt": "2026-10-19T17:10:36Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -82,10 +82,13 @@ Completion sends one email to the patient and one to the clinic (convex/model/no
 - 2026-10-19T17:46:18.6260765+05:00 — Codex Sol review bf5dc937: no findings; roles with intake.read already see patient email/phone via patients.get.
 - 2026-10-19T18:31:48.4237753+05:00 — Handoff: PR 149 open into dev, awaiting review.
 - 2026-10-19T18:31:48.9485880+05:00 — Pending: after screenshot of the Activity tab once on staging.
+- 2026-10-19T17:10:36Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
+https://docs.google.com/videos/d/16XkbT8Ny5mWyK8EkRRjG0vCTUj410sQhPNDIapdjF88/play?usp=sharing
+
 ## Summary
 
 Found on staging. The intake **Activity** tab showed two identical entries: "Completion confirmation – Email – Failed" at the same minute. It looked like a double send. **It is not one.** When an intake completes, Summit sends one email to the **patient** and one to the **clinic** (`convex/model/notifications/intake/completion.ts`). Both are logged as type `completion`, and Activity never showed who each one went to. This PR adds the recipient to each line.
@@ -104,6 +107,27 @@ A practice manager checks why a patient says they got no confirmation email.
   - Completion confirmation – Email to front-desk@sunrise.example – Failed
 
   The manager sees right away that both sends failed, and which address to check. SMS lines read "SMS to (214) 555-0110".
+
+## Before / after (Activity tab)
+
+Real lines from the browser. The patient's email is masked.
+
+**Before** (staging, without this PR): two lines you can't tell apart.
+
+| Event | Status | Detail |
+|---|---|---|
+| Completion confirmation | Failed | Email - Email delivery disabled while development seed mode is enabled |
+| Completion confirmation | Failed | Email - Email delivery disabled while development seed mode is enabled |
+
+**After** (local, with this PR): each line names its recipient.
+
+| Event | Status | Detail |
+|---|---|---|
+| Completion confirmation | Failed | Email **to hello@sunrisefamilyclinic.example** - Email delivery disabled while development seed mode is enabled |
+| Completion confirmation | Failed | Email **to h•••••@gmail.com** - Email delivery disabled while development seed mode is enabled |
+| Initial notification | Sent | SMS **to (325) 755-5131** |
+
+> The first line is the clinic's copy. The second is the patient's copy. SMS numbers use the `(xxx) xxx-xxxx` format.
 
 ## What changed
 
@@ -130,6 +154,8 @@ A practice manager checks why a patient says they got no confirmation email.
 
 - Helper tests: 3 pass. Biome and typecheck pass. CI passes.
 - Independent Codex review: no findings. A second external review found the fax label, now fixed.
+- Local browser check: the Activity tab shows the recipient on email and SMS lines (see Before / after).
 - Not done: a browser check on staging.
+
 
 <!-- engineering-memory:change-description:end -->
