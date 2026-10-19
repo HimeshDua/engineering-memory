@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-390-visits-need-provider",
   "claimId": "fc7dda67-98d6-4d13-861d-331550351a02",
   "startedAt": "2026-10-16T20:07:57.5812547+05:00",
-  "updatedAt": "2026-10-16T20:18:35.1632903+05:00",
+  "updatedAt": "2026-10-19T16:22:08.9082816+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/sdev-390-visits-need-provider",
     "title": "feat(scheduling): list the visits that need a new provider above the schedule",
-    "updatedAt": "2026-10-16T15:18:13Z",
+    "updatedAt": "2026-10-19T10:57:59Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -74,10 +74,21 @@ No fixes recorded yet.
 - 2026-10-16T20:18:29.9499261+05:00 — Codex second opinion (gpt-6-astra high) found one real bug: filtering after one limited search could hide every visit needing a provider; fixed with paging, both repros added as tests.
 - 2026-10-16T20:18:32.4369068+05:00 — Checks: API 6 new tests plus calendar and settings pass, web 5 new tests plus schedule fixture pass, typecheck and root lint clean. Browser check not run.
 - 2026-10-16T20:18:35.1632903+05:00 — Handed off for lead review on PR #360 (head 6f0f1ac30).
+- 2026-10-19T16:22:08.9082816+05:00 — Needs review: PR #360 at 6f0f1ac30 waits for lead review; branch is behind latest dev and may need a rebase before merge.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
+<!-- summit-pr-video:7d652d06b1ab562d38b0977b879f231d32c6660e4e75c6efd2cc083c1f0b9889:start -->
+### PR acceptance review
+PR head: 6f0f1ac300e6ed80614664d2d1e47c6d5deba615
+Result: **PASSED** · 1 selected scenarios · 13.1 seconds
+Scope: focused web acceptance with a matching isolated API; full backend acceptance was not tested
+<!-- Review SHA256: 4f24e00a7476f9028254cc55c164d9f50b3ae57b188b37f24fbc3d608b36a430 -->
+
+https://github.com/user-attachments/assets/0d074f3b-ea59-4cd0-9a75-4dc6110acd78
+<!-- summit-pr-video:7d652d06b1ab562d38b0977b879f231d32c6660e4e75c6efd2cc083c1f0b9889:end -->
+
 SDEV-390 follow-up.
 
 ## What changed

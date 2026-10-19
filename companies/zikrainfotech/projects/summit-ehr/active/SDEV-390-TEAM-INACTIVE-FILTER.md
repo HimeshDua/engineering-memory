@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-390-team-inactive-filter",
   "claimId": "21e68a68-b667-4184-ad6f-b8fec2ca79b1",
   "startedAt": "2026-10-16T18:21:10.0258910+05:00",
-  "updatedAt": "2026-10-19T09:58:14Z",
+  "updatedAt": "2026-10-19T16:22:06.9441489+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/sdev-390-team-inactive-filter",
     "title": "feat(web): filter the team list between active and inactive members",
-    "updatedAt": "2026-10-19T09:58:14Z",
+    "updatedAt": "2026-10-19T10:32:53Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -81,10 +81,21 @@ No fixes recorded yet.
 - 2026-10-16T21:22:10.2077838+05:00 — Opus subagent review found 6 real issues (wrong toast on inactive saves, focus loss, platform admin counted as peer admin, missing last-admin role note); all fixed in 31f806d54 with tests
 - 2026-10-16T21:25:19.2798190+05:00 — Squashed to c5a36b035 (backup branch backup/sdev-390-team-inactive-filter-5commits), pushed, PR #361 opened against dev
 - 2026-10-19T14:58:50.2235101+05:00 — CI ui-policy failed on primary text in the pressed toggle; switched to info colours, squashed onto latest dev as b87d39d59 and force-pushed with lease
+- 2026-10-19T16:22:06.9441489+05:00 — Needs review: PR #361 at b87d39d59 is on latest dev with CI green (check, validate); waiting for a reviewer to be assigned. Next: PR 2, Remove with visit and session checks.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
+<!-- summit-pr-video:98f973bde87fb2157e789cbadc50c0c6ed156c459fc63cb9c302ddacad98e204:start -->
+### PR acceptance review
+PR head: b87d39d593c05a580373ba53b4060d7d2c526db2
+Result: **PASSED** · 2 selected scenarios · 37.4 seconds
+Scope: web-only; shared local backend
+<!-- Review SHA256: 08a84bd09ec26c5d872b73a4f22aaa648292d589164ffd3de35828835b1ff201 -->
+
+https://github.com/user-attachments/assets/6d8c8a22-7368-4d03-af5f-b7d53de1db84
+<!-- summit-pr-video:98f973bde87fb2157e789cbadc50c0c6ed156c459fc63cb9c302ddacad98e204:end -->
+
 ## Summary
 SDEV-390, part 1 of 2. Admins can now see inactive team members on their own, and the member dialog says up front what it cannot change. Part 2 (Remove, with checks for visits and sessions) follows in its own PR.
 
