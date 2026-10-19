@@ -5,14 +5,14 @@
   "projectId": "summit-poc",
   "taskId": "CONSENT-PSYCHOTHERAPY-QUESTIONS",
   "title": "Ask psychotherapy notes release details as real consent questions",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-poc",
   "branch": "fix/consent-psychotherapy-questions",
   "worktree": "/home/hems/projects/summit-poc/.worktrees/consent-psychotherapy-questions",
   "claimId": "55dca4e5-cb71-4f13-9620-3b047b8ab39c",
   "startedAt": "2026-10-19T18:04:02.2385529+05:00",
-  "updatedAt": "2026-10-19T17:28:22Z",
-  "completedAt": null,
+  "updatedAt": "2026-10-19T17:35:09Z",
+  "completedAt": "2026-10-19T17:35:09Z",
   "fixCount": 8,
   "relatedTaskIds": [],
   "overlapDecision": "Follow-up to PR 148; adds seed questions to consent-psychotherapy-notes only; no open PR touches it",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "150",
     "url": "https://github.com/Summit-EHR/summit-poc/pull/150",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "fix/consent-psychotherapy-questions",
     "title": "fix(consents): ask psychotherapy notes release details as questions",
-    "updatedAt": "2026-10-19T17:28:22Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-10-19T17:35:09Z",
+    "mergedAt": "2026-10-19T17:35:09Z",
+    "closedAt": "2026-10-19T17:35:09Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -97,6 +97,7 @@ The seed had no questions; only consent-roi had been converted from paper blanks
 - 2026-10-19T18:32:06.1664187+05:00 — Follow-up: this PDF prints patient details twice (header and wording).
 - 2026-10-19T18:32:06.8442682+05:00 — Pending: after screenshot of the Psychotherapy notes form once on staging.
 - 2026-10-19T22:28:45.9163942+05:00 — Resolved two review comments on PR 150, pushed aba83ae6, replied on both threads, updated the PR description.
+- 2026-10-19T17:35:09Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
