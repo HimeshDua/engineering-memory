@@ -5,18 +5,29 @@
   "projectId": "summit-poc",
   "taskId": "SDEV-397-ZIP-TITLE-MATCH",
   "title": "Restore ZIP lookup for custom form titles like 'ZIP / postal code'",
-  "status": "in_progress",
+  "status": "change_open",
   "repositoryKey": "github.com/summit-ehr/summit-poc",
   "branch": "fix/sdev-397-zip-title-match",
   "worktree": "/home/hems/projects/summit-poc/.worktrees/sdev-397-zip-title-match",
   "claimId": "c0ab26f1-fbad-4822-a65a-0f7de8366fac",
   "startedAt": "2026-10-19T17:19:40.5966777+05:00",
-  "updatedAt": "2026-10-19T17:45:21.0011964+05:00",
+  "updatedAt": "2026-10-19T12:56:53Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Follow-up to merged PR 142: regression found in stage review; no open PR touches field-rules title matching",
-  "changeRequest": null
+  "changeRequest": {
+    "provider": "github",
+    "id": "146",
+    "url": "https://github.com/Summit-EHR/summit-poc/pull/146",
+    "state": "open",
+    "isDraft": false,
+    "sourceBranch": "fix/sdev-397-zip-title-match",
+    "title": "fix(intake): match ZIP, city and state titles by words again (SDEV-397)",
+    "updatedAt": "2026-10-19T12:56:53Z",
+    "mergedAt": null,
+    "closedAt": null
+  }
 }
 engineering-memory:metadata:end -->
 
@@ -66,5 +77,28 @@ No fixes recorded yet.
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
-Not created yet.
+## Summary
+
+Follow-up to #142 (SDEV-397), found while reviewing stage. ZIP lookup stopped filling city and state on custom forms. Form builder fields have generic names (`question_N`), so they pair by title. #142 made titles match exactly, which dropped titles such as "ZIP / postal code", "Patient ZIP code" and "Post code".
+
+## Changes
+
+| # | Fix | Where |
+|---|---|---|
+| 1 | Titles are read as words. A title must end in a role word (ZIP, postal, city, town, state); the words before it are the address group | `src/lib/intake/field-rules.ts` |
+| 2 | Tests for builder-style titles, group separation and sentences | `src/lib/intake/field-rules.test.ts` |
+
+## Notes for review
+
+- #142's guards still hold: "Statement of consent" and "Country (United States)" never match, and "Employer ZIP" never borrows the patient's city.
+- Sentences ("Which ZIP did you live in as a child") and combined "City, State, ZIP" fields are skipped.
+- Checks: field-rules and zip-address-prefill tests (25 pass), Biome, typecheck. Independent Codex review found the "Post code" case, now fixed and tested.
+
+<!-- codesmith:footer -->
+---
+<a href="https://app.blacksmith.sh/Summit-EHR/codesmith/summit-poc/pr/146?autoLogin=true&ref=codesmith_pr_footer"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-dark-v3.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-light-v3.svg"><img alt="View with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-dark-v3.svg"></picture></a> <a href="https://backend.blacksmith.sh/track/enable-autofix?expires=1795006612&installation_model_id=432349&pr_number=146&ref=codesmith_pr_footer&repository=Summit-EHR%2Fsummit-poc&return_to=https%3A%2F%2Fgithub.com%2FSummit-EHR%2Fsummit-poc%2Fpull%2F146&signature=bcb8e233834b0bae1378e1d013e7adfece439051d96f83ea4b2758d334992963"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-light.svg"><img alt="Autofix with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark.svg"></picture></a>
+<sup>Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
+
+<!-- codesmith:autofix:disabled -->
+<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->

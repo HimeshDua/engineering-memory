@@ -5,18 +5,29 @@
   "projectId": "summit-poc",
   "taskId": "ACTIVITY-NOTIFICATION-RECIPIENT",
   "title": "Show the recipient on intake Activity notification entries",
-  "status": "in_progress",
+  "status": "change_open",
   "repositoryKey": "github.com/summit-ehr/summit-poc",
   "branch": "fix/activity-notification-recipient",
   "worktree": "/home/hems/projects/summit-poc/.worktrees/activity-notification-recipient",
   "claimId": "6eb637ca-dd00-4155-8740-cf4b32d3dfa5",
   "startedAt": "2026-10-19T17:37:07.5949902+05:00",
-  "updatedAt": "2026-10-19T17:46:18.6260765+05:00",
+  "updatedAt": "2026-10-19T12:57:02Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Stage review: patient and clinic completion emails look duplicated; UI-only label change",
-  "changeRequest": null
+  "changeRequest": {
+    "provider": "github",
+    "id": "149",
+    "url": "https://github.com/Summit-EHR/summit-poc/pull/149",
+    "state": "open",
+    "isDraft": false,
+    "sourceBranch": "fix/activity-notification-recipient",
+    "title": "fix(intakes): name the recipient on Activity notification entries",
+    "updatedAt": "2026-10-19T12:57:02Z",
+    "mergedAt": null,
+    "closedAt": null
+  }
 }
 engineering-memory:metadata:end -->
 
@@ -66,5 +77,28 @@ No fixes recorded yet.
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
-Not created yet.
+## Summary
+
+Found on staging: the intake Activity tab showed two identical "Completion confirmation – Email" entries. It is not a double send. A completion emails the patient and the clinic, but Activity never showed the recipient.
+
+## Changes
+
+| # | Fix | Where |
+|---|---|---|
+| 1 | Notification lines name the recipient, for example "Email to front-desk@clinic.example" or "SMS to (214) 555-0110" | `src/lib/intake/notification-activity.ts`, intake detail `page.tsx` |
+| 2 | Tests for email, SMS formatting and a missing recipient | `src/lib/intake/notification-activity.test.ts` |
+
+## Notes for review
+
+- UI only. The query already returned the recipient fields.
+- No new exposure: every role that can open this page already sees the patient's email and phone.
+- Checks: helper tests, Biome, typecheck. Independent Codex review: no findings. Not checked in a browser yet; it needs a running app or staging.
+
+<!-- codesmith:footer -->
+---
+<a href="https://app.blacksmith.sh/Summit-EHR/codesmith/summit-poc/pr/149?autoLogin=true&ref=codesmith_pr_footer"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-dark-v3.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-light-v3.svg"><img alt="View with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-dark-v3.svg"></picture></a> <a href="https://backend.blacksmith.sh/track/enable-autofix?expires=1795006622&installation_model_id=432349&pr_number=149&ref=codesmith_pr_footer&repository=Summit-EHR%2Fsummit-poc&return_to=https%3A%2F%2Fgithub.com%2FSummit-EHR%2Fsummit-poc%2Fpull%2F149&signature=14c24ac881114846e004fb2bedbd346fb871b148ac3ad19df0afdd039a2da9c8"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-light.svg"><img alt="Autofix with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark.svg"></picture></a>
+<sup>Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
+
+<!-- codesmith:autofix:disabled -->
+<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->

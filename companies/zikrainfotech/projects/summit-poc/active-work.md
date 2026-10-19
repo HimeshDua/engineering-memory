@@ -4,43 +4,43 @@
 
 ## ACTIVITY-NOTIFICATION-RECIPIENT: Show the recipient on intake Activity notification entries
 
-- Status: In Progress
+- Status: Change Open
 - Related tasks: None
 - Branch: `fix/activity-notification-recipient`
 - Worktree: `/home/hems/projects/summit-poc/.worktrees/activity-notification-recipient`
-- Change request: Not opened
+- Change request: github #149 (open): https://github.com/Summit-EHR/summit-poc/pull/149
 - Fixes recorded: 0
-- Updated: 2026-10-19T17:46:18.6260765+05:00
+- Updated: 2026-10-19T12:57:02Z
 
 ## CONSENT-SEED-SIGNATURE-LINES: Remove blank signature/date/witness lines from seeded consent wording
 
-- Status: In Progress
+- Status: Change Open
 - Related tasks: None
 - Branch: `fix/consent-seed-signature-lines`
 - Worktree: `/home/hems/projects/summit-poc/.worktrees/consent-seed-signature-lines`
-- Change request: Not opened
+- Change request: github #148 (open): https://github.com/Summit-EHR/summit-poc/pull/148
 - Fixes recorded: 0
-- Updated: 2026-10-19T17:46:15.8182514+05:00
+- Updated: 2026-10-19T12:56:59Z
 
 ## CONSENT-PHONE-RULE: Align consent phone validation with intake and clarify the error; format phones in consent PDF
 
-- Status: In Progress
+- Status: Change Open
 - Related tasks: None
 - Branch: `fix/consent-phone-rule`
 - Worktree: `/home/hems/projects/summit-poc/.worktrees/consent-phone-rule`
-- Change request: Not opened
+- Change request: github #147 (open): https://github.com/Summit-EHR/summit-poc/pull/147
 - Fixes recorded: 0
-- Updated: 2026-10-19T17:45:23.5412012+05:00
+- Updated: 2026-10-19T12:56:56Z
 
 ## SDEV-397-ZIP-TITLE-MATCH: Restore ZIP lookup for custom form titles like 'ZIP / postal code'
 
-- Status: In Progress
+- Status: Change Open
 - Related tasks: None
 - Branch: `fix/sdev-397-zip-title-match`
 - Worktree: `/home/hems/projects/summit-poc/.worktrees/sdev-397-zip-title-match`
-- Change request: Not opened
+- Change request: github #146 (open): https://github.com/Summit-EHR/summit-poc/pull/146
 - Fixes recorded: 0
-- Updated: 2026-10-19T17:45:21.0011964+05:00
+- Updated: 2026-10-19T12:56:53Z
 
 ## SDEV-397: Frisco Feedback Phone Field Bug
 
