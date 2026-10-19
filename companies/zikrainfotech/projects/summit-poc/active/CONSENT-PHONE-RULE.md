@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-poc/.worktrees/consent-phone-rule",
   "claimId": "db05519d-7f65-4787-931c-22fbff360764",
   "startedAt": "2026-10-19T17:19:52.2684277+05:00",
-  "updatedAt": "2026-10-19T18:52:16.9455498+05:00",
+  "updatedAt": "2026-10-19T14:01:10Z",
   "completedAt": null,
   "fixCount": 2,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "fix/consent-phone-rule",
     "title": "fix(consents): explain invalid recipient phone numbers; print them formatted",
-    "updatedAt": "2026-10-19T12:56:56Z",
+    "updatedAt": "2026-10-19T14:01:10Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -86,27 +86,45 @@ consentAnswerFormatError applies the NANP rule (area code and exchange start 2-9
 <!-- engineering-memory:change-description:start -->
 ## Summary
 
-Found on staging: in the Medical records release, the recipient phone `(555) 019-0199` failed with "Enter a 10-digit US phone number", although it has 10 digits. The real reason is the US numbering rule: the area code and the next 3 digits can't start with 0 or 1. The signed PDF also printed phones as the stored `+15555550199`.
+Found on staging. In the **Medical records release** consent, a tester typed the recipient phone `(555) 019-0199` and saw "Enter a 10-digit US phone number". The number *has* 10 digits, so it looked like a bug. The real reason is the US numbering rule: the area code and the next 3 digits (the exchange) can't start with 0 or 1. Here the exchange is `019`. This PR says that clearly. It also prints phone numbers in the signed PDF as `(555) 555-0199`, not the stored `+15555550199`.
 
-## Changes
+## Real-life scenario
 
-| # | Fix | Where |
+A patient signs the Medical records release. They enter their old clinic's phone and fax so the records can be sent there.
+
+- **Before:** they type `(555) 019-0199` and see "Enter a 10-digit US phone number". They count 10 digits, think the form is broken, and call the clinic.
+- **After:** they see "This isn't a valid US number. The area code and the next 3 digits can't start with 0 or 1." They check the number and fix the typo.
+
+Then staff open the signed PDF to fax the records:
+- **Before:** the PDF shows `+15555550199`, which is hard to read and to dial.
+- **After:** the PDF shows `(555) 555-0199`.
+
+## What changed
+
+| # | Change | Where |
 |---|---|---|
-| 1 | Wrong length or bad characters keep the old message. Ten digits that break the rule now say why | `src/lib/digital-consent-questions.ts` |
-| 2 | Phone-format answers print as `(555) 555-0199` in the signed PDF | `convex/model/intakeSessions/digitalConsentArtifact/renderPdf.ts` |
-| 3 | Tests for both messages and the PDF output | `src/lib/digital-consent-questions.test.ts`, `src/lib/pdf/digital-consent-artifact.test.ts` |
+| 1 | Wrong length or bad characters keep the old message ("Enter a 10-digit US phone number, for example (214) 555-0110."). Ten digits that break the US rule now get their own message, which explains why | `src/lib/digital-consent-questions.ts` (`consentAnswerFormatError`) |
+| 2 | Phone-format answers print with `formatPhone` in the signed PDF | `convex/model/intakeSessions/digitalConsentArtifact/renderPdf.ts` |
+| 3 | Tests for both messages and for the PDF text | `src/lib/digital-consent-questions.test.ts`, `src/lib/pdf/digital-consent-artifact.test.ts` |
+
+## How to test
+
+1. Open an intake with the Medical records release.
+2. Type `(555) 019-0199` as the recipient phone and leave the field. You should see the new "area code and the next 3 digits" message.
+3. Type `(214) 555-0110` instead, sign and finish.
+4. Open the signed PDF. Phone and fax should read `(214) 555-0110`.
 
 ## Notes for review
 
-- The strict rule stays on purpose: real US numbers always pass, and these numbers go on a legal release.
-- Known gap, not in this PR: the intake wizard and submit check use the looser `toE164` rule, so they accept numbers the consent form rejects.
-- Checks: consent question, consent PDF and digitalConsent tests (71 pass), Biome, typecheck. Independent Codex review: no findings.
+- **The strict rule stays on purpose.** Real US numbers always pass it. These numbers go on a legal release, and an existing test (`(114) 555-0110` → invalid) shows the rule was a deliberate choice. Only the message changes.
+- The same validator runs on the signing screen and on the server, so both show the same message.
+- **Known gap, not in this PR:** the intake wizard and submit check use the looser `toE164` rule. So they accept numbers the consent form rejects. One phone rule for the whole app is a separate decision.
+- Checked and rejected: "pasting `+1 (214) 555-0110` gets cut off". Phone questions use `PhoneInput`, which has no 16-character limit. A probe test stored `+12145550110` correctly.
 
-<!-- codesmith:footer -->
----
-<a href="https://app.blacksmith.sh/Summit-EHR/codesmith/summit-poc/pr/147?autoLogin=true&ref=codesmith_pr_footer"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-dark-v3.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-light-v3.svg"><img alt="View with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-dark-v3.svg"></picture></a> <a href="https://backend.blacksmith.sh/track/enable-autofix?expires=1795006615&installation_model_id=432349&pr_number=147&ref=codesmith_pr_footer&repository=Summit-EHR%2Fsummit-poc&return_to=https%3A%2F%2Fgithub.com%2FSummit-EHR%2Fsummit-poc%2Fpull%2F147&signature=d6cd4cd29de72198ba1ef38e7e9a7b06fce93fcd2d0bd06f9ffda632edff28df"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-light.svg"><img alt="Autofix with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark.svg"></picture></a>
-<sup>Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
+## Checks
 
-<!-- codesmith:autofix:disabled -->
-<!-- /codesmith:footer -->
+- Consent question, consent PDF and `digitalConsent` tests: 71 pass. Biome and typecheck pass. CI passes.
+- Independent Codex review: no findings. It also ran 103 tests, plus PDF checks with older stored values, "N/A" and booleans.
+- Not done: a browser check on staging.
+
 <!-- engineering-memory:change-description:end -->

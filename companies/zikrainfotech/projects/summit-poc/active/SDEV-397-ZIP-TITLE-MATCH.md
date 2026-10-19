@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-poc/.worktrees/sdev-397-zip-title-match",
   "claimId": "c0ab26f1-fbad-4822-a65a-0f7de8366fac",
   "startedAt": "2026-10-19T17:19:40.5966777+05:00",
-  "updatedAt": "2026-10-19T13:49:53Z",
+  "updatedAt": "2026-10-19T14:01:07Z",
   "completedAt": null,
   "fixCount": 3,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "fix/sdev-397-zip-title-match",
     "title": "fix(intake): match ZIP, city and state titles by words again (SDEV-397)",
-    "updatedAt": "2026-10-19T13:49:53Z",
+    "updatedAt": "2026-10-19T14:01:07Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -89,26 +89,45 @@ PR 142 replaced substring title matching with exact compact titles (TITLE_ROLES)
 <!-- engineering-memory:change-description:start -->
 ## Summary
 
-Follow-up to #142 (SDEV-397), found while reviewing stage. ZIP lookup stopped filling city and state on custom forms. Form builder fields have generic names (`question_N`), so they pair by title. #142 made titles match exactly, which dropped titles such as "ZIP / postal code", "Patient ZIP code" and "Post code".
+Follow-up to #142 (SDEV-397), found while reviewing stage. ZIP lookup stopped filling City and State on **custom forms**. Form-builder fields have generic names (`question_1`, `question_2`…), so the lookup must pair them by **title**. #142 made title matching exact, so common titles like "ZIP / postal code", "Patient ZIP code" and "Post code" stopped matching. This PR reads titles as words instead.
 
-## Changes
+## Real-life scenario
 
-| # | Fix | Where |
+Frisco Family Clinic builds its own registration form in the form builder. The fields are titled **"ZIP / postal code"**, **"City"** and **"State"**.
+
+- **Before (on stage now):** a patient types `75034`. City and State stay empty. The patient must type "Frisco" and pick "Texas" by hand, on every intake.
+- **After:** the patient types `75034`. City fills with "Frisco" and State with "TX", as it did before #142.
+
+The guards #142 added still hold:
+- A field titled **"Employer ZIP"** never fills the patient's own City and State.
+- A checkbox titled **"Statement of consent"** is never treated as a State field.
+
+## What changed
+
+| # | Change | Where |
 |---|---|---|
-| 1 | Titles are read as words. A title must end in a role word (ZIP, postal, city, town, state); the words before it are the address group | `src/lib/intake/field-rules.ts` |
-| 2 | Tests for builder-style titles, group separation and sentences | `src/lib/intake/field-rules.test.ts` |
+| 1 | A title must **end** in a role word: `zip`, `postal`, `postcode`, `city`, `town` or `state`. A trailing "code" is allowed. The words before it are the address group ("Employer", "Mailing"), the same way field names work | `src/lib/intake/field-rules.ts` (`getTitleRole`) |
+| 2 | "Post code" is joined into `postcode`. Any other trailing "code" ("ZIP code") is ignored | same |
+| 3 | Sentences ("Which ZIP did you live in as a child") and combined "City, State, ZIP" fields are skipped | same |
+| 4 | Role words live in a `Map`, so titles with words like "constructor" or "toString" can't match through `Object.prototype` | same |
+| 5 | Tests for builder-style titles, groups kept apart, sentences, "Post code" and built-in object words | `src/lib/intake/field-rules.test.ts` |
+
+## How to test
+
+1. In the form builder, make a form with three text fields titled "ZIP / postal code", "City" and "State".
+2. Open it as a patient and type `75034` into the ZIP field. City and State should fill in.
+3. Rename the ZIP field to "Employer ZIP". Typing a ZIP should no longer fill the plain City and State.
 
 ## Notes for review
 
-- #142's guards still hold: "Statement of consent" and "Country (United States)" never match, and "Employer ZIP" never borrows the patient's city.
-- Sentences ("Which ZIP did you live in as a child") and combined "City, State, ZIP" fields are skipped.
-- Checks: field-rules and zip-address-prefill tests (25 pass), Biome, typecheck. Independent Codex review found the "Post code" case, now fixed and tested.
+- Matching by field **name** still runs first. Title matching only applies when the name is generic.
+- Titles that matched before this PR still match. This PR only adds back the multi-word titles #142 dropped.
+- Judged and not changed: "State code" is treated as the State field. In an address group that is correct.
 
-<!-- codesmith:footer -->
----
-<a href="https://app.blacksmith.sh/Summit-EHR/codesmith/summit-poc/pr/146?autoLogin=true&ref=codesmith_pr_footer"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-dark-v3.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-light-v3.svg"><img alt="View with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-dark-v3.svg"></picture></a> <a href="https://backend.blacksmith.sh/track/enable-autofix?expires=1795006612&installation_model_id=432349&pr_number=146&ref=codesmith_pr_footer&repository=Summit-EHR%2Fsummit-poc&return_to=https%3A%2F%2Fgithub.com%2FSummit-EHR%2Fsummit-poc%2Fpull%2F146&signature=bcb8e233834b0bae1378e1d013e7adfece439051d96f83ea4b2758d334992963"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-light.svg"><img alt="Autofix with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark.svg"></picture></a>
-<sup>Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
+## Checks
 
-<!-- codesmith:autofix:disabled -->
-<!-- /codesmith:footer -->
+- `field-rules` and `zip-address-prefill` tests: 26 pass. Biome and typecheck pass. CI passes.
+- An independent Codex review found the "Post code" case, now fixed. A second external review found the "constructor" case, now fixed.
+- Not done: a browser check on staging.
+
 <!-- engineering-memory:change-description:end -->

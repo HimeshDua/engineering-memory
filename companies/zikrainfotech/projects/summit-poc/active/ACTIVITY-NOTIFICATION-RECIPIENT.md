@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-poc/.worktrees/activity-notification-recipient",
   "claimId": "6eb637ca-dd00-4155-8740-cf4b32d3dfa5",
   "startedAt": "2026-10-19T17:37:07.5949902+05:00",
-  "updatedAt": "2026-10-19T13:51:39Z",
+  "updatedAt": "2026-10-19T14:01:16Z",
   "completedAt": null,
   "fixCount": 3,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "fix/activity-notification-recipient",
     "title": "fix(intakes): name the recipient on Activity notification entries",
-    "updatedAt": "2026-10-19T13:51:39Z",
+    "updatedAt": "2026-10-19T14:01:16Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -88,26 +88,48 @@ Completion sends one email to the patient and one to the clinic (convex/model/no
 <!-- engineering-memory:change-description:start -->
 ## Summary
 
-Found on staging: the intake Activity tab showed two identical "Completion confirmation – Email" entries. It is not a double send. A completion emails the patient and the clinic, but Activity never showed the recipient.
+Found on staging. The intake **Activity** tab showed two identical entries: "Completion confirmation – Email – Failed" at the same minute. It looked like a double send. **It is not one.** When an intake completes, Summit sends one email to the **patient** and one to the **clinic** (`convex/model/notifications/intake/completion.ts`). Both are logged as type `completion`, and Activity never showed who each one went to. This PR adds the recipient to each line.
 
-## Changes
+## Real-life scenario
 
-| # | Fix | Where |
+A practice manager checks why a patient says they got no confirmation email.
+
+- **Before:** Activity shows
+  - Completion confirmation – Email – Failed
+  - Completion confirmation – Email – Failed
+
+  The manager thinks the system sent twice and reports a bug. They also can't tell whether the patient's email or the clinic's email failed.
+- **After:** Activity shows
+  - Completion confirmation – Email to liam.parent@example.com – Failed
+  - Completion confirmation – Email to front-desk@sunrise.example – Failed
+
+  The manager sees right away that both sends failed, and which address to check. SMS lines read "SMS to (214) 555-0110".
+
+## What changed
+
+| # | Change | Where |
 |---|---|---|
-| 1 | Notification lines name the recipient, for example "Email to front-desk@clinic.example" or "SMS to (214) 555-0110" | `src/lib/intake/notification-activity.ts`, intake detail `page.tsx` |
-| 2 | Tests for email, SMS formatting and a missing recipient | `src/lib/intake/notification-activity.test.ts` |
+| 1 | New helper `describeNotificationDetail` builds the line: channel label, "to" + recipient, then the error. Phone numbers are formatted | `src/lib/intake/notification-activity.ts` |
+| 2 | The channel is typed `email \| sms \| fax`, and each has its own label, so a fax row never reads "SMS" | same |
+| 3 | The Activity tab uses the helper | `src/app/(dashboard)/dashboard/[orgSlug]/intakes/[sessionId]/page.tsx` |
+| 4 | Tests: email, SMS formatting, fax label, missing recipient | `src/lib/intake/notification-activity.test.ts` |
+
+## How to test
+
+1. Complete an intake for a patient who has an email, in an org with a clinic email set.
+2. Open the intake → Activity. You should see two "Completion confirmation" lines, each naming its recipient.
+3. For an intake whose SMS failed with `no_recipient_phone`, the line should read "SMS - no_recipient_phone", with no "to".
 
 ## Notes for review
 
-- UI only. The query already returned the recipient fields.
-- No new exposure: every role that can open this page already sees the patient's email and phone.
-- Checks: helper tests, Biome, typecheck. Independent Codex review: no findings. Not checked in a browser yet; it needs a running app or staging.
+- **UI only.** `notifications.listBySession` already returns `recipientEmail` and `recipientPhone`.
+- **No new data exposure.** Every role that can open this page already sees the patient's email and phone through `patients.get`. Auditors can't open the page.
+- The relative import of `convex/lib/phone` is on purpose: the `@/` alias only reaches `src/`, and `src/lib/intake/answer-rules.ts` already does the same.
 
-<!-- codesmith:footer -->
----
-<a href="https://app.blacksmith.sh/Summit-EHR/codesmith/summit-poc/pr/149?autoLogin=true&ref=codesmith_pr_footer"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-dark-v3.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-light-v3.svg"><img alt="View with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-dark-v3.svg"></picture></a> <a href="https://backend.blacksmith.sh/track/enable-autofix?expires=1795006622&installation_model_id=432349&pr_number=149&ref=codesmith_pr_footer&repository=Summit-EHR%2Fsummit-poc&return_to=https%3A%2F%2Fgithub.com%2FSummit-EHR%2Fsummit-poc%2Fpull%2F149&signature=14c24ac881114846e004fb2bedbd346fb871b148ac3ad19df0afdd039a2da9c8"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-light.svg"><img alt="Autofix with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark.svg"></picture></a>
-<sup>Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
+## Checks
 
-<!-- codesmith:autofix:disabled -->
-<!-- /codesmith:footer -->
+- Helper tests: 3 pass. Biome and typecheck pass. CI passes.
+- Independent Codex review: no findings. A second external review found the fax label, now fixed.
+- Not done: a browser check on staging.
+
 <!-- engineering-memory:change-description:end -->

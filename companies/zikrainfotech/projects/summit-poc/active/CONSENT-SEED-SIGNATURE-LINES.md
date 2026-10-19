@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-poc/.worktrees/consent-seed-signature-lines",
   "claimId": "30cab153-c90b-4623-9dbb-867843759371",
   "startedAt": "2026-10-19T17:36:19.9693466+05:00",
-  "updatedAt": "2026-10-19T18:52:17.9766084+05:00",
+  "updatedAt": "2026-10-19T14:01:13Z",
   "completedAt": null,
   "fixCount": 2,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "fix/consent-seed-signature-lines",
     "title": "fix(consents): drop paper signature lines from seeded consent wording",
-    "updatedAt": "2026-10-19T12:56:59Z",
+    "updatedAt": "2026-10-19T14:01:13Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -87,27 +87,41 @@ Seeded consent wording in convex/lib/defaultLibrary.ts was written for paper; th
 <!-- engineering-memory:change-description:start -->
 ## Summary
 
-Found on staging: the signed Financial responsibility PDF showed empty "Patient or legal representative signature: ____", "Date: ____" and "Staff / witness signature: ____" lines above the real digital signature, so the form looked unsigned. Seeded consents are signed digitally, and the PDF footer already prints the signature, signing time and representative relationship.
+Found on staging. The signed **Financial responsibility** PDF showed empty paper lines ("Patient or legal representative signature: ____", "Date: ____", "Staff / witness signature: ____") **above** the real digital signature. So a signed form looked unsigned. Seeded consents are signed digitally: the PDF footer already prints the signature, the signing time and the representative's relationship. This PR removes the paper lines from all 7 seeded consents.
 
-## Changes
+## Real-life scenario
 
-| # | Fix | Where |
+A mother signs the Financial responsibility agreement for her son, on her phone, in the waiting room.
+
+- **Before:** the front desk opens the signed PDF. Halfway down, they see "Patient or legal representative signature: ______" and "Date: ______", both blank. They think she skipped it and ask her to sign again. An auditor reading the file later would think the same.
+- **After:** the PDF shows the agreement text, then one signature block: "Patient confirmation by Deni · Signed: 2026-10-19 11:55 UTC · Representative relationship: Friend", with the drawn signature. Nothing looks missing.
+
+## What changed
+
+| # | Change | Where |
 |---|---|---|
-| 1 | Remove the paper signature, date, relationship and staff lines from 7 seeded consents. The "By signing below…" sentence stays | `convex/lib/defaultLibrary.ts` |
-| 2 | Guard test so blank signature or date lines can't return to seed wording | `convex/lib/defaultLibrary.test.ts` |
+| 1 | Removed the paper signature block (patient signature, date, relationship, staff/witness signature, staff date) from 7 seeded consents. The "By signing below, I…" sentence stays | `convex/lib/defaultLibrary.ts` |
+| 2 | HIPAA acknowledgement: also removed "Staff use only if patient declines or is unable to sign" and "Reason acknowledgement was not signed" (see Notes) | same |
+| 3 | Guard test: seeded consent wording can't contain blank signature or date lines again | `convex/lib/defaultLibrary.test.ts` |
+
+Consents changed: Consent for Treatment, Payment and Assignment of Benefits, HIPAA acknowledgement, Telehealth, AI Scribe, Financial responsibility, Psychotherapy notes. Medical records release is unchanged; it had no blank lines.
+
+## How to test
+
+1. On a fresh seed (or after accepting the update offer), open Settings → Consent templates → Financial responsibility. The paper lines are gone.
+2. Sign it in an intake and open the signed PDF. You should see one signature block, at the footer.
+3. In an org on the **old** wording, the template list should offer "update default consent".
 
 ## Notes for review
 
-- Clinics on the old wording get the usual "update default consent" offer. Published definitions and already-signed consents keep their saved wording.
-- Medical records release (`consent-roi`) is unchanged; it already had no blank lines.
-- Not in this PR: Psychotherapy notes still has fill-in blanks (recipient, purpose, expiry) that need real questions like the records release.
-- Checks: seed and consent template tests (301 pass) plus the guard test, Biome, typecheck. Independent Codex review: no findings.
+- **Existing clinics:** a template on the old wording gets the usual "update default consent" offer (`needsDefaultConsentBodyUpdate`). Nothing changes until an admin accepts. Already-signed consents and published definitions keep their saved wording.
+- **Product question (HIPAA, not a blocker):** the HIPAA lines for "patient declined to sign" were dead text. The digital flow never captured them: the page has `staff: "none"`, there is no decline flow and no blank-print option. So nothing that worked before breaks. But HIPAA (45 CFR 164.520(c)(2)(ii)) expects clinics to record a declined acknowledgement somewhere. **Product owner: where should that live?**
+- **Stacked PR:** #150 builds on this branch. Please merge this PR first.
 
-<!-- codesmith:footer -->
----
-<a href="https://app.blacksmith.sh/Summit-EHR/codesmith/summit-poc/pr/148?autoLogin=true&ref=codesmith_pr_footer"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-dark-v3.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-light-v3.svg"><img alt="View with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-dark-v3.svg"></picture></a> <a href="https://backend.blacksmith.sh/track/enable-autofix?expires=1795006618&installation_model_id=432349&pr_number=148&ref=codesmith_pr_footer&repository=Summit-EHR%2Fsummit-poc&return_to=https%3A%2F%2Fgithub.com%2FSummit-EHR%2Fsummit-poc%2Fpull%2F148&signature=550d7f07b658ea8ed632bfb4326e120479ab2d9cd3361761b74ffc96a715c8f4"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-light.svg"><img alt="Autofix with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark.svg"></picture></a>
-<sup>Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
+## Checks
 
-<!-- codesmith:autofix:disabled -->
-<!-- /codesmith:footer -->
+- Seed and consent template tests: 301 pass. The guard test fails on the old text and passes on the new. Biome and typecheck pass. CI passes.
+- Independent Codex review: no findings. It checked that the update offer, published definitions and signed snapshots are unaffected.
+- Not done: a browser check on staging.
+
 <!-- engineering-memory:change-description:end -->
