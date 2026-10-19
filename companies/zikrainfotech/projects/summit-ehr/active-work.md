@@ -10,7 +10,7 @@
 - Worktree: `/home/hems/projects/summit-ehr`
 - Change request: github #349 (open): https://github.com/Summit-EHR/summit-ehr/pull/349
 - Fixes recorded: 5
-- Updated: 2026-10-19T17:07:55.4813676+05:00
+- Updated: 2026-10-19T17:08:05.7113530+05:00
 
 ## SDEV-390-VISITS-NEED-PROVIDER: SDEV-390 schedule lists visits that need a new provider
 

@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr",
   "claimId": "e5b55e87-404d-454a-bc29-6a11ba39831d",
   "startedAt": "2026-10-16T20:53:04.2591187+05:00",
-  "updatedAt": "2026-10-19T17:07:55.4813676+05:00",
+  "updatedAt": "2026-10-19T17:08:05.7113530+05:00",
   "completedAt": null,
   "fixCount": 5,
   "relatedTaskIds": [],
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Reviewers get a PR video in three commands (prepare, record, publish) from a kit about half its old size, with the PR web on a fixed local origin instead of proxy bridges.
+Reviewers get a PR video from three commands (prepare, record, publish) with a fixed local origin and about half the kit code.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
