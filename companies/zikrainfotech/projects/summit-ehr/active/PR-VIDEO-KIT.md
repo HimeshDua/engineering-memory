@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr",
   "claimId": "e5b55e87-404d-454a-bc29-6a11ba39831d",
   "startedAt": "2026-10-16T20:53:04.2591187+05:00",
-  "updatedAt": "2026-10-19T19:25:06.6258108+05:00",
+  "updatedAt": "2026-10-19T22:47:29.5705919+05:00",
   "completedAt": null,
   "fixCount": 5,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "codex/pr-video-tooling",
     "title": "[Umbrella — do not merge] Add one-command local PR video tooling",
-    "updatedAt": "2026-10-19T12:40:05Z",
+    "updatedAt": "2026-10-19T17:45:52Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -104,6 +104,8 @@ Not established yet.
 - 2026-10-19T19:12:21.2698007+05:00 — Checks: scripts/pr-video node --test 61/61 and bun test 61/61; biome clean; live run ports matched the stack; real export produced the contact sheet
 - 2026-10-19T19:18:30.8798533+05:00 — Codex review of kit improvements found 5 real issues (trusted record.dir, warmPages backslash host, prune race, failed-first-step trim, login probe fail-open); all fixed, plus clip-start rounding from the recheck. 65/65 node and bun tests, lint clean.
 - 2026-10-19T19:25:06.6258108+05:00 — Kit improvements committed as 80532606f on codex/pr-video-05-setup (not pushed); journey page extended with 8 technical tabs in .tmp/diagrams. Awaiting user on push target, PR 361 publish, global skill update.
+- 2026-10-19T22:46:19.3964751+05:00 — Live-run fixes 80532606 pushed to #359 and cherry-picked onto umbrella #349 as a00fa26b; both PR bodies updated; 65 kit tests pass on the umbrella
+- 2026-10-19T22:47:29.5705919+05:00 — Change-request branch mismatch accepted: Task covers the umbrella plus its split stack; the record is bound to umbrella PR 349
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -155,13 +157,15 @@ The checks catch honest mistakes, not attackers:
 
 ## Verification
 
-- 49 kit tests passed under `node --test` and `bun test`; Biome lint clean. Each split branch was checked on its own.
+- 49 kit tests passed under `node --test` and `bun test` before the live run; Biome lint clean. Each split branch was checked on its own.
 - Stack tests for compose, Medplum bootstrap and Make commands passed.
 - An independent Codex review found 4 issues (stopped sessions passing checks, stale uploads after a re-render, containers left after Ctrl+C, missed token redaction). All are fixed and tested.
-- **Not yet run on this design:** a live `record` and `publish`. The earlier PR #327 pilot used the old design (final cycle 8m 56s).
+- A live `record` for PR #361 ran end to end; the video was checked, not published. Its fixes are in `80532606` (also on #359): a ports check, page warm-up, web-source cleanup, the right backend checkout, cleaner clips and captions, and a frames contact sheet. 65 kit tests pass.
+- **Not yet run:** a live `publish`.
 
 ## Before the first live run
 
-Existing local stacks need `make setup`, then `make down && make up`, to allow port 3100. `make setup` re-seeds, which resets seeded roles. macOS/ARM is still unproven.
+Run `scripts/pr-video/host.sh run ports` (or `doctor`). It says whether port 3100 is free and allowed by Medplum and the API. If not, run `make setup`, then `make down && make up`. `make setup` re-seeds, which resets seeded roles. macOS/ARM is still unproven.
+
 
 <!-- engineering-memory:change-description:end -->
