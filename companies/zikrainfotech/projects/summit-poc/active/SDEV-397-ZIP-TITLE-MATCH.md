@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-poc/.worktrees/sdev-397-zip-title-match",
   "claimId": "c0ab26f1-fbad-4822-a65a-0f7de8366fac",
   "startedAt": "2026-10-19T17:19:40.5966777+05:00",
-  "updatedAt": "2026-10-19T14:01:07Z",
+  "updatedAt": "2026-10-19T15:56:38Z",
   "completedAt": null,
   "fixCount": 3,
   "relatedTaskIds": [],
@@ -20,11 +20,11 @@
     "provider": "github",
     "id": "146",
     "url": "https://github.com/Summit-EHR/summit-poc/pull/146",
-    "state": "open",
-    "isDraft": false,
+    "state": "draft",
+    "isDraft": true,
     "sourceBranch": "fix/sdev-397-zip-title-match",
-    "title": "fix(intake): match ZIP, city and state titles by words again (SDEV-397)",
-    "updatedAt": "2026-10-19T14:01:07Z",
+    "title": "[Don't merge] fix(intake): match ZIP, city and state titles by words again (SDEV-397)",
+    "updatedAt": "2026-10-19T15:56:38Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -54,6 +54,7 @@ PR 142 replaced substring title matching with exact compact titles (TITLE_ROLES)
 - Title must end in a role word; leading words form the group prefix like field names do.
 - Skip sentences (more than 2 prefix words) and combined 'City, State, ZIP' fields.
 - Join 'post code' into postcode; any other trailing 'code' is noise.
+- Parked by Himesh: custom-form ZIP lookup by title not needed yet (default forms use named zip/city/state fields; builder has no ZIP type). PR 146 set to draft and titled [Don't merge]; not closed.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -87,6 +88,8 @@ PR 142 replaced substring title matching with exact compact titles (TITLE_ROLES)
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
+> **Parked — don't merge.** Custom-form ZIP lookup by title is not needed yet: default intake forms use named `zip` / `city` / `state` fields, which still work, and the form builder has no ZIP type. Kept as a draft in case a clinic asks for it.
+
 ## Summary
 
 Follow-up to #142 (SDEV-397), found while reviewing stage. ZIP lookup stopped filling City and State on **custom forms**. Form-builder fields have generic names (`question_1`, `question_2`…), so the lookup must pair them by **title**. #142 made title matching exact, so common titles like "ZIP / postal code", "Patient ZIP code" and "Post code" stopped matching. This PR reads titles as words instead.
@@ -129,5 +132,4 @@ The guards #142 added still hold:
 - `field-rules` and `zip-address-prefill` tests: 26 pass. Biome and typecheck pass. CI passes.
 - An independent Codex review found the "Post code" case, now fixed. A second external review found the "constructor" case, now fixed.
 - Not done: a browser check on staging.
-
 <!-- engineering-memory:change-description:end -->
