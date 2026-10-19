@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-poc/.worktrees/consent-phone-rule",
   "claimId": "db05519d-7f65-4787-931c-22fbff360764",
   "startedAt": "2026-10-19T17:19:52.2684277+05:00",
-  "updatedAt": "2026-10-19T17:19:52.2684277+05:00",
+  "updatedAt": "2026-10-19T17:30:04.7714532+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Not recorded yet.
+Consent recipient phone errors now say why a 10-digit number is invalid, and the signed PDF prints phones as (555) 555-0199.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -60,6 +60,7 @@ No fixes recorded yet.
 ## Progress and handoff
 <!-- engineering-memory:progress:start -->
 - 2026-10-19T17:19:52.2684277+05:00 — Task claimed.
+- 2026-10-19T17:29:46.2039783+05:00 — Tester saw 'Enter a 10-digit US phone number' for (555) 019-0199 on staging; it has 10 digits but exchange 019 fails NANP.,Decision: keep strict NANP for consent (deliberate, tested; consent numbers go on a legal release); only clarify the message. Intake wizard still uses looser toE164 - noted as follow-up.,PDF printed stored +15555550199; renderPdf now uses formatPhone for phone-format answers. Commit 9063a53d.,Checks: digital-consent-questions, digital-consent-artifact, digitalConsent tests 71 pass; biome; typecheck pass.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

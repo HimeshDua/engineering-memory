@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr",
   "claimId": "e5b55e87-404d-454a-bc29-6a11ba39831d",
   "startedAt": "2026-10-16T20:53:04.2591187+05:00",
-  "updatedAt": "2026-10-19T12:28:22Z",
+  "updatedAt": "2026-10-19T17:37:24.5727398+05:00",
   "completedAt": null,
   "fixCount": 5,
   "relatedTaskIds": [],
@@ -80,6 +80,7 @@ Not established yet.
 - Review-fix verification: 109 targeted PR-video Node tests and 3 local-command Bun tests passed. Targeted Biome and whitespace checks passed. Independent Claude Sonnet review and final lead rereview found no actionable bugs. No real Docker/browser or live upload was run. CI was still running on updated branches at handoff.
 - Kit tests 46/46 under node --test and bun test; stack tests for compose, Medplum bootstrap and Makefile pass; biome lint clean on edited files. Not run live yet.
 - Kit tests 48/48 under node --test and bun test; biome lint clean on scripts/pr-video; git diff --check clean; no live serve/record/publish run
+- Per-branch checks: kit tests 6, 13, 27, 43, 49 pass under node and bun; stack tests 33 (layer 2) and 36 (layer 5) pass; biome lint clean on each layer
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -96,6 +97,7 @@ Not established yet.
 - 2026-10-19T17:07:34.5913081+05:00 — Fixed 4 Codex review findings on the umbrella (commit 1562205e8): stopped or dead sessions fail verify, re-renders get a new upload, Ctrl+C removes containers, JSON tokens and web logs are redacted
 - 2026-10-19T17:07:55.4813676+05:00 — Handoff: umbrella codex/pr-video-tooling has 5 unpushed commits; stack PRs 355-359 need re-splitting; live run needs make setup then make down && make up for port 3100
 - 2026-10-19T17:29:06.0574805+05:00 — Merged the 2026-10-16 remote umbrella commits (already covered by the rewrite), ported the placement test, pushed umbrella codex/pr-video-tooling at 2430b71b0; no PR merged; stack PRs 355-359 still need re-splitting
+- 2026-10-19T17:37:12.2930474+05:00 — Re-split the umbrella into stack PRs 355-359 by dependency (recorder; sessions + port 3100; evidence + media; workflow + publish + clients; setup + skill + CI) with merge-forward commits, no force-push; tip kit equals umbrella; a misplaced layer-5 commit on 04 was reverted (d8d82d50f)
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
