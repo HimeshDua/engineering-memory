@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-poc/.worktrees/sdev-400-consent-signature-layout",
   "claimId": "f2e18e87-e451-4d2f-87d0-c91cf706fe7a",
   "startedAt": "2026-10-16T21:07:44.8753991+05:00",
-  "updatedAt": "2026-10-16T16:32:56Z",
+  "updatedAt": "2026-10-16T17:09:31Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "fix/sdev-400-consent-signature-layout",
     "title": "fix(consents): show signatures once in intake packet consent pages (SDEV-400)",
-    "updatedAt": "2026-10-16T16:32:56Z",
+    "updatedAt": "2026-10-16T17:09:31Z",
     "mergedAt": null,
     "closedAt": null
   }

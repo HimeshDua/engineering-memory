@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-poc/.worktrees/sdev-397-frisco-date-field",
   "claimId": "487cc1ce-fca8-4031-82bc-74729a32963d",
   "startedAt": "2026-10-16T17:43:09.2806731+05:00",
-  "updatedAt": "2026-10-16T19:23:46.2943480+05:00",
+  "updatedAt": "2026-10-19T15:27:12.7021193+05:00",
   "completedAt": null,
   "fixCount": 1,
   "relatedTaskIds": [],
@@ -77,6 +77,7 @@ toE164 read a half-typed +1 number with 10 digits as a national number, doubling
 - 2026-10-16T19:17:24.5372839+05:00 — Task resumed.
 - 2026-10-16T19:20:05.2075717+05:00 — PR 142 follow-up: user authorized decimal keyboard and long-answer autosave fixes, commit and push on the same PR. Edits are isolated in the existing sdev-397-audit worktree, preserving the umbrella task binding. Both regressions failed before and passed after the fixes.
 - 2026-10-16T19:23:46.2943480+05:00 — Handoff: ready for lead review. PR 141 (phone typing fix) and PR 142 (intake field audit fixes) are open against dev; PR 140 stays open as the umbrella and does not merge,Open: real-browser check of phone field and both ZIP refill flows (intake wizard, consent form); after screenshot not yet taken
+- 2026-10-19T15:27:12.7021193+05:00 — PR 142 review fixes pushed (d8e6d093): shared answer-rules module for wizard and submit, stricter DOB detection, ZIP overwrite restored on ZIP change, tooltip overlay fix, optional-form skip restored, allowNegative removed.,Checks: Biome clean, typecheck exit 0, 379 targeted tests pass. Codex review (gpt-6.1-sol/medium) found one real stale-lookup race, fixed before commit.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
