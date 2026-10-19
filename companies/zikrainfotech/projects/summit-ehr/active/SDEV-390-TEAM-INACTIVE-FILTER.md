@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-390-team-inactive-filter",
   "claimId": "21e68a68-b667-4184-ad6f-b8fec2ca79b1",
   "startedAt": "2026-10-16T18:21:10.0258910+05:00",
-  "updatedAt": "2026-10-16T21:25:19.2798190+05:00",
+  "updatedAt": "2026-10-19T09:58:14Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/sdev-390-team-inactive-filter",
     "title": "feat(web): filter the team list between active and inactive members",
-    "updatedAt": "2026-10-16T16:24:55Z",
+    "updatedAt": "2026-10-19T09:58:14Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -80,6 +80,7 @@ No fixes recorded yet.
 - 2026-10-16T21:15:07.8268735+05:00 — Needs review: subagent review of the branch running; branch not pushed yet, no PR.
 - 2026-10-16T21:22:10.2077838+05:00 — Opus subagent review found 6 real issues (wrong toast on inactive saves, focus loss, platform admin counted as peer admin, missing last-admin role note); all fixed in 31f806d54 with tests
 - 2026-10-16T21:25:19.2798190+05:00 — Squashed to c5a36b035 (backup branch backup/sdev-390-team-inactive-filter-5commits), pushed, PR #361 opened against dev
+- 2026-10-19T14:58:50.2235101+05:00 — CI ui-policy failed on primary text in the pressed toggle; switched to info colours, squashed onto latest dev as b87d39d59 and force-pushed with lease
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

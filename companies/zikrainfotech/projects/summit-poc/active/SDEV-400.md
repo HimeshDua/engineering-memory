@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-poc/.worktrees/sdev-400-consent-signature-layout",
   "claimId": "f2e18e87-e451-4d2f-87d0-c91cf706fe7a",
   "startedAt": "2026-10-16T21:07:44.8753991+05:00",
-  "updatedAt": "2026-10-16T16:09:13Z",
+  "updatedAt": "2026-10-16T16:32:56Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "fix/sdev-400-consent-signature-layout",
     "title": "fix(consents): show signatures once in intake packet consent pages (SDEV-400)",
-    "updatedAt": "2026-10-16T16:09:13Z",
+    "updatedAt": "2026-10-16T16:32:56Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -74,32 +74,38 @@ No fixes recorded yet.
 - 2026-10-16T21:08:25.8384933+05:00 — Committed 2c6d413c and pushed fix/sdev-400-consent-signature-layout; no PR yet
 - 2026-10-16T21:08:30.5553311+05:00 — Checks run: bun test src/lib/pdf (135 pass), biome, typecheck
 - 2026-10-16T21:08:35.8824243+05:00 — Gap: standalone consent copy and legacy stored consent PDFs unchanged
+- 2026-10-16T21:33:01.3839360+05:00 — Self-review (2 Opus + Codex) found real issue: body signatures lost when footer showed a different acceptance/signer; fixed in 50cafe3f
+- 2026-10-16T21:33:04.6851808+05:00 — Fix: body drops only the exact footer signature mark; footer-signed consents start a new page when footer signers differ
+- 2026-10-16T21:33:07.9769536+05:00 — Checks run: bun test src/lib/pdf 140 pass, convex consent tests 42 pass, biome, tsc; Opus re-review no issues
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
 ## What
-Intake packet consent pages showed the patient and clinic signature twice: in the page footer and again in the consent body. The body copy is removed. Initials stay on the consent page, where they were.
+Intake packet consent pages showed the patient and clinic signature twice: in the page footer and again in the consent body. The body copy is removed where the footer shows that same signature. Initials stay on the consent page.
 
 ## How
-- `createDigitalConsentArtifact` takes a new option, `signaturesInFooter`. When it is on, the body leaves out signature images. Initials, "Signed:" timestamps and the hidden signing evidence are unchanged.
-- `mergePacket` turns it on for every consent in the packet, because the packet footer already shows the signatures.
+- `createDigitalConsentArtifact` takes a new option, `signaturesInFooter`. With it on, the body skips only the exact signature mark the packet footer draws: the first signature in the latest signing for that signer role. Every other signature stays in the body.
+- `mergePacket` turns the option on for redrawn digital consents.
+- A packet page has one footer for all consents on it. A consent whose signature moved to the footer now starts a new page instead of sharing a footer that would show a different signer.
+
+## Signatures that stay in the body
+These cases were found in self-review and are covered by tests:
+- A later section that has initials only. The footer has no signature to show.
+- A second signer with the same role, for example a patient and then a guardian.
+- A second signature field in the same signing.
+
+## Trade-off
+Digital consents share a flowed page only when their footer details match exactly. Real consents usually have their own signature drawing, so most consents now start on a new page. Packets can be a few pages longer.
 
 ## Not changed
-- The standalone consent copy has no signature footer, so its body signature stays. Removing it would leave no signature at all.
-- Consents already stored as PDFs before this change are not regenerated and can still show the signature twice in a packet. New packets are fine.
-- The footer shows the latest signature per signer, so a consent with several signed pages now shows one signature, not one per page.
+- The standalone consent copy has no signature footer, so its body signature stays.
+- Consents stored as PDFs before this change, and the stored-copy fallback, still show the signature in the body and the footer. That is a duplicate, but no signature is lost.
 
 ## Checks
-- `bun test src/lib/pdf`: 135 pass, including a new test for the option.
-- Biome and typecheck are clean.
+- `bun test src/lib/pdf`: 140 pass. This includes 5 new packet tests; 3 of them fail on the first commit and pass now.
+- Convex consent tests: 42 pass (`intakePacketPreparation`, `digitalConsentArtifact.batch`, `digitalConsents`).
+- Biome and tsc are clean.
+- Reviews: two Opus reviewers and one Codex review found the signature-loss cases. The fix was re-reviewed with no issues found.
 - Not checked: a real packet opened in the running app.
-
-<!-- codesmith:footer -->
----
-<a href="https://app.blacksmith.sh/Summit-EHR/codesmith/summit-poc/pr/143?autoLogin=true&ref=codesmith_pr_footer"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-dark-v3.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-light-v3.svg"><img alt="View with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-dark-v3.svg"></picture></a> <a href="https://backend.blacksmith.sh/track/enable-autofix?expires=1794758952&installation_model_id=432349&pr_number=143&ref=codesmith_pr_footer&repository=Summit-EHR%2Fsummit-poc&return_to=https%3A%2F%2Fgithub.com%2FSummit-EHR%2Fsummit-poc%2Fpull%2F143&signature=b817ae725751dfc8676141e90a3a81a894b8089cb3e52f87832c6f2bb782ecba"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-light.svg"><img alt="Autofix with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark.svg"></picture></a>
-<sup>Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
-
-<!-- codesmith:autofix:disabled -->
-<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->

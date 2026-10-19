@@ -10,7 +10,7 @@
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-390-team-inactive-filter`
 - Change request: github #361 (open): https://github.com/Summit-EHR/summit-ehr/pull/361
 - Fixes recorded: 0
-- Updated: 2026-10-16T21:25:19.2798190+05:00
+- Updated: 2026-10-19T09:58:14Z
 
 ## PR-VIDEO-KIT: Review needed: local PR video tooling
 
