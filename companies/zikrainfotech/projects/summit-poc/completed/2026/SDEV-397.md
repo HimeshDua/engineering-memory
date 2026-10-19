@@ -5,14 +5,14 @@
   "projectId": "summit-poc",
   "taskId": "SDEV-397",
   "title": "Frisco Feedback Phone Field Bug",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-poc",
   "branch": "fix/sdev-397-frisco-date-field",
   "worktree": "/home/hems/projects/summit-poc/.worktrees/sdev-397-frisco-date-field",
   "claimId": "487cc1ce-fca8-4031-82bc-74729a32963d",
   "startedAt": "2026-10-16T17:43:09.2806731+05:00",
-  "updatedAt": "2026-10-19T10:51:27Z",
-  "completedAt": null,
+  "updatedAt": "2026-10-19T23:10:27.6267373+05:00",
+  "completedAt": "2026-10-19T23:10:27.6267373+05:00",
   "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "New ticket SDEV-397 (date field bug); listed items are other tickets or generic branches/PRs, none about this date field",
@@ -78,6 +78,7 @@ toE164 read a half-typed +1 number with 10 digits as a national number, doubling
 - 2026-10-16T19:20:05.2075717+05:00 — PR 142 follow-up: user authorized decimal keyboard and long-answer autosave fixes, commit and push on the same PR. Edits are isolated in the existing sdev-397-audit worktree, preserving the umbrella task binding. Both regressions failed before and passed after the fixes.
 - 2026-10-16T19:23:46.2943480+05:00 — Handoff: ready for lead review. PR 141 (phone typing fix) and PR 142 (intake field audit fixes) are open against dev; PR 140 stays open as the umbrella and does not merge,Open: real-browser check of phone field and both ZIP refill flows (intake wizard, consent form); after screenshot not yet taken
 - 2026-10-19T15:27:12.7021193+05:00 — PR 142 review fixes pushed (d8e6d093): shared answer-rules module for wizard and submit, stricter DOB detection, ZIP overwrite restored on ZIP change, tooltip overlay fix, optional-form skip restored, allowNegative removed.,Checks: Biome clean, typecheck exit 0, 379 targeted tests pass. Codex review (gpt-6.1-sol/medium) found one real stale-lookup race, fixed before commit.
+- 2026-10-19T23:10:27.6267373+05:00 — Task closed as completed: Split PRs 141 and 142 verified merged into dev on GitHub on 2026-10-19; umbrella 140 was review-only.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
