@@ -4,13 +4,13 @@
 
 ## CONSENT-PSYCHOTHERAPY-QUESTIONS: Ask psychotherapy notes release details as real consent questions
 
-- Status: In Progress
+- Status: Change Open
 - Related tasks: None
 - Branch: `fix/consent-psychotherapy-questions`
 - Worktree: `/home/hems/projects/summit-poc/.worktrees/consent-psychotherapy-questions`
-- Change request: Not opened
+- Change request: github #150 (open): https://github.com/Summit-EHR/summit-poc/pull/150
 - Fixes recorded: 0
-- Updated: 2026-10-19T18:22:43.6467169+05:00
+- Updated: 2026-10-19T13:25:22Z
 
 ## ACTIVITY-NOTIFICATION-RECIPIENT: Show the recipient on intake Activity notification entries
 
