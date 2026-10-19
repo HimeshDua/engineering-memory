@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-poc/.worktrees/activity-notification-recipient",
   "claimId": "6eb637ca-dd00-4155-8740-cf4b32d3dfa5",
   "startedAt": "2026-10-19T17:37:07.5949902+05:00",
-  "updatedAt": "2026-10-19T17:37:07.5949902+05:00",
+  "updatedAt": "2026-10-19T17:46:18.6260765+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Not recorded yet.
+Intake Activity now shows who each notification went to, so patient and clinic completion emails no longer look like a duplicate send.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -60,6 +60,8 @@ No fixes recorded yet.
 ## Progress and handoff
 <!-- engineering-memory:progress:start -->
 - 2026-10-19T17:37:07.5949902+05:00 — Task claimed.
+- 2026-10-19T17:45:36.0547667+05:00 — Root cause: completion sends patient + clinic emails (convex/model/notifications/intake/completion.ts), both type completion; Activity showed no recipient. Not a double send.,Added describeNotificationDetail helper (src/lib/intake/notification-activity.ts) used by intake page Activity tab. Commit bf5dc937.,Checks: helper tests pass; biome; typecheck pass. Browser check not done (no local dev server run; not on staging yet).
+- 2026-10-19T17:46:18.6260765+05:00 — Codex Sol review bf5dc937: no findings; roles with intake.read already see patient email/phone via patients.get.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
