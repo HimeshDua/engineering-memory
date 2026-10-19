@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/summit-poc/.worktrees/consent-psychotherapy-questions",
   "claimId": "55dca4e5-cb71-4f13-9620-3b047b8ab39c",
   "startedAt": "2026-10-19T18:04:02.2385529+05:00",
-  "updatedAt": "2026-10-19T13:25:22Z",
+  "updatedAt": "2026-10-19T18:32:06.8442682+05:00",
   "completedAt": null,
-  "fixCount": 0,
+  "fixCount": 5,
   "relatedTaskIds": [],
   "overlapDecision": "Follow-up to PR 148; adds seed questions to consent-psychotherapy-notes only; no open PR touches it",
   "changeRequest": {
@@ -40,32 +40,43 @@ Patients signing the psychotherapy notes release now enter the recipient, purpos
 
 ## Problem
 <!-- engineering-memory:problem:start -->
-Not recorded yet.
+Seeded Psychotherapy notes release had paper blanks (recipient, contact, purpose, date range, specific notes, expiry) that the digital form never asked for, so signed releases named no recipient, purpose or expiry.
 <!-- engineering-memory:problem:end -->
 
 ## Root cause
 <!-- engineering-memory:root-cause:start -->
-Not established yet.
+The seed had no questions; only consent-roi had been converted from paper blanks to digital questions.
 <!-- engineering-memory:root-cause:end -->
 
 ## Decisions
 <!-- engineering-memory:decisions:start -->
-- None recorded.
+- Model on consent-roi: wording ends in 'Disclosure Details'; answers print under it.
+- Question ids use disclosure-* because recipient-* forces the 'Recipient (clinic or physician)' PDF heading.
+- New optional minDate today on date questions; server allows one day of slack (UTC today minus one).
+- Stacked on fix/consent-seed-signature-lines (PR 148) to avoid conflicts in the same seed body.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
-No fixes recorded yet.
+1. 1. Six seed questions plus required signing date.
+2. 2. Added conditioning statement and redisclosure notice (consent-roi text).
+3. 3. minDate today validated on signing screen and at page acceptance.
+4. 4. Consent editor keeps minDate when it rebuilds date questions.
+5. 5. Stricter guard: no ____ blanks in any seed.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
 <!-- engineering-memory:affected:start -->
-- None recorded.
+- Psychotherapy notes consent signing, signed PDF, consent editor; update offer for clinics on old wording.
+- convex/lib/defaultLibrary.ts, convex/lib/digitalConsent.ts, src/lib/digital-consent-questions.ts, src/components/signing/digital-consent-flow.tsx, src/components/settings/template-library/consent-editor-model.ts, tests
 <!-- engineering-memory:affected:end -->
 
 ## Verification performed
 <!-- engineering-memory:verification:start -->
-- None performed yet.
+- Seed, consent and PDF tests 375 pass; signing flow tests 65 pass; editor model tests 32 pass.
+- Biome and typecheck pass; rendered a sample signed PDF and checked it by eye.
+- Codex gpt-6-astra/high and gpt-6.1-sol reviews: found missing legal statements, past expiry accepted, editor dropping minDate - all fixed.
+- Not checked in a browser.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -73,6 +84,10 @@ No fixes recorded yet.
 - 2026-10-19T18:04:02.2385529+05:00 — Task claimed.
 - 2026-10-19T18:08:52.5400481+05:00 — Problem: seed had paper blanks (recipient, purpose, dates, expiry) with no digital questions; signed PDFs printed them empty.,Fix: wording ends in Disclosure Details; six disclosure-* questions (expiry is a date, specific notes optional); signatureDate true. ids avoid recipient- prefix which forces the Recipient (clinic or physician) heading. Stacked on fix/consent-seed-signature-lines (PR 148) to avoid conflicts. Commit 8a148ae4.,Checks: 335 seed/consent/PDF tests pass; stricter guard (no ____ in any seed); rendered sample PDF looks right; biome; typecheck pass.
 - 2026-10-19T18:22:43.6467169+05:00 — Codex Astra/high review: missing conditioning + redisclosure statements (pre-existing) - added from consent-roi text; past expiry accepted - added optional minDate today on date questions (client local day, server UTC-1 slack at acceptance); updater may drop clinic-added questions (pre-existing, follow-up).,Codex Sol follow-up review: consent editor dropped minDate when rebuilding date questions - fixed in consent-editor-model.ts with test.,Final commit e68328e4. Checks: 375 seed/consent/PDF tests, 65 signing-flow tests, 32 editor-model tests pass; biome; typecheck pass.
+- 2026-10-19T18:32:04.5276345+05:00 — Handoff: PR 150 open, base fix/consent-seed-signature-lines; retarget to dev after PR 148 merges.
+- 2026-10-19T18:32:05.4205065+05:00 — Follow-up: update offer can drop clinic-added questions on old wording (hasDraftEdits false when draft equals published).
+- 2026-10-19T18:32:06.1664187+05:00 — Follow-up: this PDF prints patient details twice (header and wording).
+- 2026-10-19T18:32:06.8442682+05:00 — Pending: after screenshot of the Psychotherapy notes form once on staging.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

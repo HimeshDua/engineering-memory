@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/summit-poc/.worktrees/activity-notification-recipient",
   "claimId": "6eb637ca-dd00-4155-8740-cf4b32d3dfa5",
   "startedAt": "2026-10-19T17:37:07.5949902+05:00",
-  "updatedAt": "2026-10-19T12:57:02Z",
+  "updatedAt": "2026-10-19T18:31:48.9485880+05:00",
   "completedAt": null,
-  "fixCount": 0,
+  "fixCount": 2,
   "relatedTaskIds": [],
   "overlapDecision": "Stage review: patient and clinic completion emails look duplicated; UI-only label change",
   "changeRequest": {
@@ -40,32 +40,37 @@ Intake Activity now shows who each notification went to, so patient and clinic c
 
 ## Problem
 <!-- engineering-memory:problem:start -->
-Not recorded yet.
+Intake Activity tab showed two identical 'Completion confirmation - Email' entries, which looked like a double send.
 <!-- engineering-memory:problem:end -->
 
 ## Root cause
 <!-- engineering-memory:root-cause:start -->
-Not established yet.
+Completion sends one email to the patient and one to the clinic (convex/model/notifications/intake/completion.ts), both logged as type completion; Activity showed no recipient.
 <!-- engineering-memory:root-cause:end -->
 
 ## Decisions
 <!-- engineering-memory:decisions:start -->
-- None recorded.
+- UI-only fix: show the recipient; no backend or schema change.
+- No new exposure: roles that open this page already see patient email and phone via patients.get.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
-No fixes recorded yet.
+1. 1. describeNotificationDetail helper names the recipient and formats SMS numbers.
+2. 2. Intake detail page Activity tab uses it.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
 <!-- engineering-memory:affected:start -->
-- None recorded.
+- Staff intake detail page, Activity tab.
+- src/lib/intake/notification-activity.ts, its test, src/app/(dashboard)/dashboard/[orgSlug]/intakes/[sessionId]/page.tsx
 <!-- engineering-memory:affected:end -->
 
 ## Verification performed
 <!-- engineering-memory:verification:start -->
-- None performed yet.
+- Helper tests pass; Biome and typecheck pass.
+- Codex gpt-6.1-sol review: no findings.
+- Not checked in a browser.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -73,6 +78,8 @@ No fixes recorded yet.
 - 2026-10-19T17:37:07.5949902+05:00 — Task claimed.
 - 2026-10-19T17:45:36.0547667+05:00 — Root cause: completion sends patient + clinic emails (convex/model/notifications/intake/completion.ts), both type completion; Activity showed no recipient. Not a double send.,Added describeNotificationDetail helper (src/lib/intake/notification-activity.ts) used by intake page Activity tab. Commit bf5dc937.,Checks: helper tests pass; biome; typecheck pass. Browser check not done (no local dev server run; not on staging yet).
 - 2026-10-19T17:46:18.6260765+05:00 — Codex Sol review bf5dc937: no findings; roles with intake.read already see patient email/phone via patients.get.
+- 2026-10-19T18:31:48.4237753+05:00 — Handoff: PR 149 open into dev, awaiting review.
+- 2026-10-19T18:31:48.9485880+05:00 — Pending: after screenshot of the Activity tab once on staging.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

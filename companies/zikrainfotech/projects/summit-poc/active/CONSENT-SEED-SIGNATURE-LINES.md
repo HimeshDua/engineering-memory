@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/summit-poc/.worktrees/consent-seed-signature-lines",
   "claimId": "30cab153-c90b-4623-9dbb-867843759371",
   "startedAt": "2026-10-19T17:36:19.9693466+05:00",
-  "updatedAt": "2026-10-19T12:56:59Z",
+  "updatedAt": "2026-10-19T18:31:41.2335367+05:00",
   "completedAt": null,
-  "fixCount": 0,
+  "fixCount": 2,
   "relatedTaskIds": [],
   "overlapDecision": "Stage review finding; user chose to edit seed wording only; no open PR edits seeded consent wording",
   "changeRequest": {
@@ -40,32 +40,37 @@ Signed seeded consents no longer print empty paper signature, date and witness l
 
 ## Problem
 <!-- engineering-memory:problem:start -->
-Not recorded yet.
+Signed Financial responsibility PDF on staging showed empty paper lines (patient signature, date, relationship, staff witness, staff date) above the real digital signature, so the form looked unsigned.
 <!-- engineering-memory:problem:end -->
 
 ## Root cause
 <!-- engineering-memory:root-cause:start -->
-Not established yet.
+Seeded consent wording in convex/lib/defaultLibrary.ts was written for paper; the digital signer prints signature, time and relationship in its own footer.
 <!-- engineering-memory:root-cause:end -->
 
 ## Decisions
 <!-- engineering-memory:decisions:start -->
-- None recorded.
+- User chose to edit seed wording only, not hide lines at render time (no silent edits to clinic-owned legal text).
+- Existing clinics on old wording get the standard update-default-consent offer; signed snapshots keep their saved wording.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
-No fixes recorded yet.
+1. 1. Removed paper signature blocks from 7 seeded consents; 'By signing below' sentence kept.
+2. 2. Guard test in convex/lib/defaultLibrary.test.ts.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
 <!-- engineering-memory:affected:start -->
-- None recorded.
+- Seeded consent templates and their signed PDFs; update offer for clinics on old wording.
+- convex/lib/defaultLibrary.ts, convex/lib/defaultLibrary.test.ts
 <!-- engineering-memory:affected:end -->
 
 ## Verification performed
 <!-- engineering-memory:verification:start -->
-- None performed yet.
+- Seed and consent template tests: 301 pass; guard test fails on old text and passes on new.
+- Biome and typecheck pass.
+- Codex gpt-6.1-sol review: no findings.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -73,6 +78,8 @@ No fixes recorded yet.
 - 2026-10-19T17:36:19.9693466+05:00 — Task claimed.
 - 2026-10-19T17:45:30.0173965+05:00 — Found on staging Financial responsibility PDF; user chose to edit seed wording only.,Removed blank Patient/Date/Relationship/Staff witness/Staff date lines from 7 seed bodies in convex/lib/defaultLibrary.ts; existing clinics get the update-default-consent offer. Guard test convex/lib/defaultLibrary.test.ts fails on old text. Commit f88c7f59.,Checks: 301 seed/consent tests + guard test pass; biome; typecheck pass.,Follow-up: Psychotherapy notes seed still has fill-in blanks (recipient, purpose, expiry) that need real questions like consent-roi.
 - 2026-10-19T17:46:15.8182514+05:00 — Codex Sol review f88c7f59: no findings (ROI unchanged, update offer intact, signed snapshots keep saved wording).
+- 2026-10-19T18:31:40.7690178+05:00 — Handoff: PR 148 open into dev; PR 150 is stacked on it, so merge 148 first.
+- 2026-10-19T18:31:41.2335367+05:00 — Pending: after screenshot of a signed Financial responsibility PDF once on staging.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

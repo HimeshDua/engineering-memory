@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/summit-poc/.worktrees/sdev-397-zip-title-match",
   "claimId": "c0ab26f1-fbad-4822-a65a-0f7de8366fac",
   "startedAt": "2026-10-19T17:19:40.5966777+05:00",
-  "updatedAt": "2026-10-19T12:56:53Z",
+  "updatedAt": "2026-10-19T18:31:27.7082037+05:00",
   "completedAt": null,
-  "fixCount": 0,
+  "fixCount": 2,
   "relatedTaskIds": [],
   "overlapDecision": "Follow-up to merged PR 142: regression found in stage review; no open PR touches field-rules title matching",
   "changeRequest": {
@@ -40,32 +40,39 @@ ZIP lookup fills city and state again on custom forms whose ZIP field is titled 
 
 ## Problem
 <!-- engineering-memory:problem:start -->
-Not recorded yet.
+On custom intake forms (field names question_N), ZIP lookup no longer filled city/state when the ZIP title was 'ZIP / postal code', 'Patient ZIP code' or 'Post code'. Found in the stage review of PRs 141-143.
 <!-- engineering-memory:problem:end -->
 
 ## Root cause
 <!-- engineering-memory:root-cause:start -->
-Not established yet.
+PR 142 replaced substring title matching with exact compact titles (TITLE_ROLES) to stop 'Statement of consent' matching state; that also dropped valid multi-word titles.
 <!-- engineering-memory:root-cause:end -->
 
 ## Decisions
 <!-- engineering-memory:decisions:start -->
-- None recorded.
+- Match titles by whole words.
+- Title must end in a role word; leading words form the group prefix like field names do.
+- Skip sentences (more than 2 prefix words) and combined 'City, State, ZIP' fields.
+- Join 'post code' into postcode; any other trailing 'code' is noise.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
-No fixes recorded yet.
+1. 1. getTitleRole in src/lib/intake/field-rules.ts replaces exact TITLE_ROLES matching.
+2. 2. Tests for builder titles, group separation, sentences and 'Post code'.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
 <!-- engineering-memory:affected:start -->
-- None recorded.
+- Intake wizard ZIP to city/state prefill on custom forms.
+- src/lib/intake/field-rules.ts, src/lib/intake/field-rules.test.ts
 <!-- engineering-memory:affected:end -->
 
 ## Verification performed
 <!-- engineering-memory:verification:start -->
-- None performed yet.
+- field-rules + zip-address-prefill tests: 25 pass.
+- Biome and typecheck pass.
+- Codex gpt-6.1-sol review found 'Post code' regression; fixed and retested.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -73,6 +80,7 @@ No fixes recorded yet.
 - 2026-10-19T17:19:40.5966777+05:00 — Task claimed.
 - 2026-10-19T17:29:40.7586731+05:00 — Found in stage review of PRs 141-143 (Codex Sol + browser); reproduced: pairZipFields returned [] for title 'ZIP / postal code' with question_N names.,Root cause: PR 142 replaced substring title matching with exact titles (TITLE_ROLES) to stop 'Statement of consent' matching state.,Fix: getTitleRole reads titles as words; must end in a role word; leading words become group prefix; sentences and combined City/State/ZIP fields rejected. Commit c65e00e2.,Checks: field-rules + zip-address-prefill tests 25 pass; biome; typecheck pass.
 - 2026-10-19T17:45:21.0011964+05:00 — Codex Sol review found 'Post code' no longer matched (trailing 'code' dropped leaving 'post'); fixed by joining post+code; amended to 38b77857; 25 tests + typecheck pass.
+- 2026-10-19T18:28:50.4758898+05:00 — Handoff: PR 146 open into dev, awaiting review. No browser check; needs a custom form with a 'ZIP / postal code' field on staging after merge.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

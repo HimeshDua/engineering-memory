@@ -9,8 +9,8 @@
 - Branch: `fix/consent-psychotherapy-questions`
 - Worktree: `/home/hems/projects/summit-poc/.worktrees/consent-psychotherapy-questions`
 - Change request: github #150 (open): https://github.com/Summit-EHR/summit-poc/pull/150
-- Fixes recorded: 0
-- Updated: 2026-10-19T13:25:22Z
+- Fixes recorded: 5
+- Updated: 2026-10-19T18:32:06.8442682+05:00
 
 ## ACTIVITY-NOTIFICATION-RECIPIENT: Show the recipient on intake Activity notification entries
 
@@ -19,8 +19,8 @@
 - Branch: `fix/activity-notification-recipient`
 - Worktree: `/home/hems/projects/summit-poc/.worktrees/activity-notification-recipient`
 - Change request: github #149 (open): https://github.com/Summit-EHR/summit-poc/pull/149
-- Fixes recorded: 0
-- Updated: 2026-10-19T12:57:02Z
+- Fixes recorded: 2
+- Updated: 2026-10-19T18:31:48.9485880+05:00
 
 ## CONSENT-SEED-SIGNATURE-LINES: Remove blank signature/date/witness lines from seeded consent wording
 
@@ -29,8 +29,8 @@
 - Branch: `fix/consent-seed-signature-lines`
 - Worktree: `/home/hems/projects/summit-poc/.worktrees/consent-seed-signature-lines`
 - Change request: github #148 (open): https://github.com/Summit-EHR/summit-poc/pull/148
-- Fixes recorded: 0
-- Updated: 2026-10-19T12:56:59Z
+- Fixes recorded: 2
+- Updated: 2026-10-19T18:31:41.2335367+05:00
 
 ## CONSENT-PHONE-RULE: Align consent phone validation with intake and clarify the error; format phones in consent PDF
 
@@ -39,8 +39,8 @@
 - Branch: `fix/consent-phone-rule`
 - Worktree: `/home/hems/projects/summit-poc/.worktrees/consent-phone-rule`
 - Change request: github #147 (open): https://github.com/Summit-EHR/summit-poc/pull/147
-- Fixes recorded: 0
-- Updated: 2026-10-19T12:56:56Z
+- Fixes recorded: 2
+- Updated: 2026-10-19T18:31:34.5532655+05:00
 
 ## SDEV-397-ZIP-TITLE-MATCH: Restore ZIP lookup for custom form titles like 'ZIP / postal code'
 
@@ -49,8 +49,8 @@
 - Branch: `fix/sdev-397-zip-title-match`
 - Worktree: `/home/hems/projects/summit-poc/.worktrees/sdev-397-zip-title-match`
 - Change request: github #146 (open): https://github.com/Summit-EHR/summit-poc/pull/146
-- Fixes recorded: 0
-- Updated: 2026-10-19T12:56:53Z
+- Fixes recorded: 2
+- Updated: 2026-10-19T18:31:27.7082037+05:00
 
 ## SDEV-397: Frisco Feedback Phone Field Bug
 
