@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-385-fax-referrals",
   "claimId": "4a16188e-3397-4e67-9650-0651bfec663d",
   "startedAt": "2026-10-13T20:53:20.7237780+05:00",
-  "updatedAt": "2026-10-15T23:00:00.6827293+05:00",
+  "updatedAt": "2026-10-19T23:27:06.6672895+05:00",
   "completedAt": null,
   "fixCount": 3,
   "relatedTaskIds": [],
@@ -47,6 +47,7 @@ Not established yet.
 - No fax or referral list shape in packages/core: plan reads go browser to Medplum, so list views are web-only view models.
 - Open for Maryam: per-page title and printed name (auto-select, cover skip) have no source in the planned records; needs OCR/page index or the helpers go.
 - Fax page minimal restyle (5e69e09a7) reverted in 3536e70dc: user preferred the previous layout.
+- 2026-10-19: align with the plan and Maryam's PRs, not the Summit Next demo. Her packages/core/src/fax is the source of truth; merged origin/faxes&referrals-inbound-referral (B1a-B5) into the frontend branch.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -70,6 +71,8 @@ Not established yet.
 - Fax page redesign: tsc build, biome lint (errors) on fax-inbox.tsx, ui-policy test 12 pass; playwright shots at 1440 light/dark and 390, no horizontal scroll.
 - Fax/Referrals layout match: tsc build, biome lint on 3 edited files, ui-policy + ui-shell + lib/fax tests 54 pass; playwright 1440 light/dark and 390, no horizontal scroll.
 - Button cleanup: tsc OK, biome lint clean on 4 files, ui-policy/ui-shell/lib-fax 54 pass, screenshots of Send fax empty and picked, inbox, New referral, Referrals waiting on :3002.
+- Alignment: tsc --build clean (after bun install for pdf-lib); biome check on 18 edited files; 98 tests pass (lib/fax, core fax, settings fax dom, ui-policy, ui-shell). No browser check: the :3002 container is stopped.
+- After review fixes: tsc clean, biome on 6 files, 99 tests pass (lib/fax, core fax, settings fax dom, ui-policy, ui-shell).
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -113,6 +116,9 @@ Not established yet.
 - 2026-10-15T22:51:03.5516503+05:00 — Fax page previews: back to page proportions (8.5x11), whole page scaled to fit, two per row on phones
 - 2026-10-15T22:53:34.1543006+05:00 — Removed repeated help text on Fax and Referrals (tab hints, tick instruction, 'fax doesn't change', 'matches the page', pages info tip, outgoing/incoming tip, 'patient has been seen', New referral description); kept warnings, due-date rule, next steps
 - 2026-10-15T23:00:00.6827293+05:00 — Fax pages: Pages heading row matches the Save to a chart tray (title and first row line up); ticked-page outline no longer sticks out past the column.
+- 2026-10-19T23:20:39.9148017+05:00 — Merged Maryam's backend (fe3bd4187), dropped the frontend's draft core fax files, and moved the web app onto her contract (4651e9a43): faxAccess, her 7 extra error codes, dummy API fails like her routes, fax page ids now fax.page. Backup tag backup/sdev-385-pre-align.
+- 2026-10-19T23:20:42.8306784+05:00 — For Maryam: a bad typed fax number inside the send 'to' union returns 400 invalid-request, not 422 invalid-fax-number (parseFaxBody reads only top-level issue messages); directoryEntrySchema leaves id optional on listed entries.
+- 2026-10-19T23:27:03.7749998+05:00 — Codex review (gpt-6.1-sol, medium) found real gaps, fixed in d21048654: referral letter needs basedOn (Fax page resend now sends it; Fax again on a late report removed per plan), send/filing check order and codes match the API, directory body refuses id. Not fixed: dummy checks permission before body/path validation (only matters for malformed requests).
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
