@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-385-fax-referrals",
   "claimId": "4a16188e-3397-4e67-9650-0651bfec663d",
   "startedAt": "2026-10-13T20:53:20.7237780+05:00",
-  "updatedAt": "2026-10-19T23:27:06.6672895+05:00",
+  "updatedAt": "2026-10-19T23:39:27.7824942+05:00",
   "completedAt": null,
   "fixCount": 3,
   "relatedTaskIds": [],
@@ -73,6 +73,7 @@ Not established yet.
 - Button cleanup: tsc OK, biome lint clean on 4 files, ui-policy/ui-shell/lib-fax 54 pass, screenshots of Send fax empty and picked, inbox, New referral, Referrals waiting on :3002.
 - Alignment: tsc --build clean (after bun install for pdf-lib); biome check on 18 edited files; 98 tests pass (lib/fax, core fax, settings fax dom, ui-policy, ui-shell). No browser check: the :3002 container is stopped.
 - After review fixes: tsc clean, biome on 6 files, 99 tests pass (lib/fax, core fax, settings fax dom, ui-policy, ui-shell).
+- 42832dd5e: tsc clean, biome on 11 files, 122 tests pass incl. apps/api fax directory/send/settings tests.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -119,6 +120,7 @@ Not established yet.
 - 2026-10-19T23:20:39.9148017+05:00 — Merged Maryam's backend (fe3bd4187), dropped the frontend's draft core fax files, and moved the web app onto her contract (4651e9a43): faxAccess, her 7 extra error codes, dummy API fails like her routes, fax page ids now fax.page. Backup tag backup/sdev-385-pre-align.
 - 2026-10-19T23:20:42.8306784+05:00 — For Maryam: a bad typed fax number inside the send 'to' union returns 400 invalid-request, not 422 invalid-fax-number (parseFaxBody reads only top-level issue messages); directoryEntrySchema leaves id optional on listed entries.
 - 2026-10-19T23:27:03.7749998+05:00 — Codex review (gpt-6.1-sol, medium) found real gaps, fixed in d21048654: referral letter needs basedOn (Fax page resend now sends it; Fax again on a late report removed per plan), send/filing check order and codes match the API, directory body refuses id. Not fixed: dummy checks permission before body/path validation (only matters for malformed requests).
+- 2026-10-19T23:39:24.7400366+05:00 — Fixed on our branch (42832dd5e), in Maryam's B1a code: fax number inside the send to-union now 422 invalid-fax-number; SavedDirectoryEntry with required id; directory create returns the new id (was missing). Belongs in PR #332; tell Maryam, don't comment on her PR.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
