@@ -5,18 +5,29 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-392",
   "title": "Invite pending",
-  "status": "in_progress",
+  "status": "change_open",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "fix/sdev-392-hide-pending-providers",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/fix-sdev-392-hide-pending-providers",
   "claimId": "ccd91c90-58e0-4820-a108-36947279a2cb",
   "startedAt": "2026-10-20T15:30:11.5253002+05:00",
-  "updatedAt": "2026-10-20T15:46:33.5738514+05:00",
+  "updatedAt": "2026-10-20T16:30:36.6838351+05:00",
   "completedAt": null,
   "fixCount": 3,
   "relatedTaskIds": [],
   "overlapDecision": "SDEV-392 records a requested scheduling-settings visibility change. Related SDEV-381 work already blocks pending invitees from availability setup and booking but deliberately displays their rows. Live staging confirmed the synthetic provider invite is accepted; this is not a seed repair. No product implementation or PR changes are requested in this memory update.",
-  "changeRequest": null
+  "changeRequest": {
+    "provider": "github",
+    "id": "372",
+    "url": "https://github.com/Summit-EHR/summit-ehr/pull/372",
+    "state": "open",
+    "isDraft": false,
+    "sourceBranch": "fix/sdev-392-hide-pending-providers",
+    "title": "fix(scheduling): hide providers with pending invites [SDEV-392]",
+    "updatedAt": "2026-10-20T11:29:58Z",
+    "mergedAt": null,
+    "closedAt": null
+  }
 }
 engineering-memory:metadata:end -->
 
@@ -24,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Scheduling settings hide pending invitees and keep accepted providers available; the reviewed implementation is committed locally as e07d568d1 and awaits user approval before push or PR.
+Scheduling settings hide pending invitees while accepted providers remain available; commit e07d568d1 is pushed and PR 372 is open against dev for user review.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -75,6 +86,8 @@ The settings UI maps all active provider members, including pending invitees. Ex
 - Independent read-only Sonnet 5.5 review found no blocking issues. Its minor documentation question was resolved by inspecting the Team deactivation call to schedulingRevocations and the returned inactive Schedule resources.
 - The final production file has sixteen fewer lines. Only the settings component, its DOM fixture, and the matching roles documentation changed. Final whitespace validation passed.
 - The local feature commit bypassed Git hooks to respect the targeted-check execution limit; only the focused tests, targeted Biome and diff checks are claimed.
+- Final self-review found no additional bugs and needed no extra code changes. Fresh focused DOM wrapper and ten calendar tests passed; targeted Biome and whitespace validation passed.
+- Fetched current dev and confirmed the branch merges cleanly through a merge-tree check. GitHub confirmed PR 372 is open, mergeable, targets dev, and contains reviewed head e07d568d1. CI completion is not claimed.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -85,9 +98,38 @@ The settings UI maps all active provider members, including pending invitees. Ex
 - 2026-10-20T15:41:53.0344606+05:00 — Task resumed.
 - 2026-10-20T15:46:33.0226916+05:00 — Implementation committed locally as e07d568d1 on fix/sdev-392-hide-pending-providers. No product branch push, PR, deployment, reseed or staging data change performed.
 - 2026-10-20T15:46:33.5738514+05:00 — Ready for user review. Before screenshot is already supplied in the conversation. After screenshot for the weekly demo remains pending; browser validation was not authorized.
+- 2026-10-20T16:30:35.0301995+05:00 — User authorized push and PR creation. Pushed fix/sdev-392-hide-pending-providers and opened https://github.com/Summit-EHR/summit-ehr/pull/372 against dev. Registered the PR with the T3 thread.
+- 2026-10-20T16:30:36.6838351+05:00 — User will review later and requested no interruptions or containers. No containers, servers or browser checks started. No merge or deployment performed. Screenshot follow-up deferred to respect that request.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
-Hide pending invitees from organization scheduling settings for administrators and reception. Reuse existing invitation state, remove unreachable pending-row badges and actions, and retain existing API booking and scheduling guards. Keep the empty state correct when every provider is pending and reveal accepted providers on refresh. No reseeding or staging data changes.
+## Blueprint milestone
+
+SDEV-392: Hide pending invitees from organization scheduling settings. Accepted providers remain available and appear after refresh when their invite is accepted.
+
+Reuse the existing invitation state and remove the unreachable pending badges and action branches. This reduces the production component by 16 lines. No reseeding is required.
+
+## Verification
+
+- [x] Tests were updated first; four DOM regression cases failed before implementation.
+- [x] `bun test apps/web/src/components/scheduling/__tests__/settings-leftover-provider.dom.test.tsx apps/web/src/components/scheduling/__tests__/reui-calendar-adapter.test.ts` passed: 11 top-level tests, including a wrapper running 15 DOM cases.
+- [x] `bun scripts/workspace-bin.mjs biome check apps/web/src/components/scheduling/settings/settings-workspace.tsx apps/web/src/components/scheduling/__tests__/fixtures/settings-leftover-provider.dom.tsx` passed.
+- [x] `git diff origin/dev...HEAD --check` passed. Merge-tree check against current dev was clean.
+- [x] Self-review and independent read-only Sonnet review found no blocking issues. Documentation reflects the new behavior.
+- [ ] Full `make check` was not run under the requested targeted-check limit. Browser validation, builds, typechecking and Git commit hooks were not run. No containers or servers were started.
+
+Coverage includes pending invitees with and without schedules, missing memberships, accepted unconfigured members, all-pending empty states, acceptance on refresh, and existing former-provider cleanup.
+
+## Architecture and security impact
+
+Presentation change only. Server authorization and pending-invite booking guards remain intact. Existing schedules are retained; Team deactivation and the scheduling API still support disabling them. No package boundaries, dependencies, infrastructure, secrets or clinical data changed. No external code was copied.
+
+<!-- codesmith:footer -->
+---
+<a href="https://app.blacksmith.sh/Summit-EHR/codesmith/summit-ehr/pr/372?autoLogin=true&ref=codesmith_pr_footer"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-dark-v3.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-light-v3.svg"><img alt="View with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-dark-v3.svg"></picture></a> <a href="https://backend.blacksmith.sh/track/enable-autofix?expires=1795087798&installation_model_id=432349&pr_number=372&ref=codesmith_pr_footer&repository=Summit-EHR%2Fsummit-ehr&return_to=https%3A%2F%2Fgithub.com%2FSummit-EHR%2Fsummit-ehr%2Fpull%2F372&signature=5f63088d3f5ca81f422fd0dbdf2aa6811ed0aa80f36fb69294050cca44eb8f37"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-light.svg"><img alt="Autofix with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark.svg"></picture></a>
+<sup>Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
+
+<!-- codesmith:autofix:disabled -->
+<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->
