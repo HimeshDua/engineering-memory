@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-422-library-redesign",
   "claimId": "adbf5dd2-1d54-4e7a-b7cf-666b70bf3857",
   "startedAt": "2026-10-20T22:08:54.7950034+05:00",
-  "updatedAt": "2026-10-20T22:22:13.3384666+05:00",
+  "updatedAt": "2026-10-20T22:22:43.1641579+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Not recorded yet.
+The Settings Library opens on templates not added yet, lists its views in the Settings menu, and gives each row one clear action.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
