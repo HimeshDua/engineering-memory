@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-422-library-redesign",
   "claimId": "adbf5dd2-1d54-4e7a-b7cf-666b70bf3857",
   "startedAt": "2026-10-20T22:08:54.7950034+05:00",
-  "updatedAt": "2026-10-20T17:42:07Z",
+  "updatedAt": "2026-10-20T17:56:11Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -23,8 +23,8 @@
     "state": "open",
     "isDraft": false,
     "sourceBranch": "feat/sdev-422-library-redesign",
-    "title": "SDEV-422: Library page redesign",
-    "updatedAt": "2026-10-20T17:42:07Z",
+    "title": "SDEV-422: Library page redesign: settings rows, status tabs, Add all",
+    "updatedAt": "2026-10-20T17:56:11Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -74,17 +74,17 @@ No fixes recorded yet.
 - 2026-10-20T22:22:13.3384666+05:00 — Split from umbrella PR 394; PR 399 stacked on PR 398 (SDEV-399). Checks on branch: tsc clean, biome clean, settings/templates/library/universal tests + ui-policy all pass
 - 2026-10-20T22:31:40.9986168+05:00 — Before screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-10-19\SDEV-422-before.png
 - 2026-10-20T22:33:13.7198739+05:00 — After screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-10-19\SDEV-422-after.png
+- 2026-10-20T22:56:40.0548124+05:00 — Re-split: PR 401 menu views (in-between catalog, 171 tests pass), PR 399 Library page now based on 401; merge order 398, 400, 401, 399
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
-> Split from the umbrella PR #394 (kept open for whole-diff review). **Stacked on #398 (SDEV-399): merge that one first**, then retarget this PR to `dev`. Use a regular merge or rebase-and-merge, not squash, so this branch keeps a clean diff after the base merges.
+> Split from the umbrella #394 (kept open for whole-diff review). Stack, merged in this order: #398 → #400 → #401 → #399. Use a regular merge or rebase-and-merge, not squash.
 
 ## Blueprint milestone
 
-SDEV-422, Library Page Redesign: the Settings Library page is reworked to match the new filter bar.
+SDEV-422, Library Page Redesign, part 2 of 2: the Library page itself. The Settings menu views landed in #401.
 
-- The page's "Patient intake" card is gone. All templates, Intake forms, Screeners and Intake packets are sub-links under Library in the Settings menu, and in the phone menu. They unfold while Library is open. The view lives in `?view=`.
 - Templates are settings rows in a tray per category. Each row has one action, Add or Open, of one width, plus an icon Preview button. Add uses the soft blue info pair, and its tooltip says it adds a draft copy to Intake.
 - The tabs are Not added, Added and Updates. There is no All, and the page opens on Not added. Empty tabs are hidden, and with a single status there are no tabs.
 - "Add all templates" (or the view's own kind) adds what is shown, forms before packets, through the existing batch.
@@ -101,7 +101,7 @@ SDEV-422, Library Page Redesign: the Settings Library page is reworked to match 
 - [x] No secrets, PHI, production identifiers, or unredacted logs are included
 - [x] Lifted code has provenance headers, an immutable source revision, a ledger row, and direct tests (no lifted code)
 
-- On this branch: `bun test --isolate` on Settings layout and nav, the Library catalog, packet and adoption tests, universal components and `tests/stack/ui-policy.test.ts`: all pass.
+- On this branch alone: `bun test --isolate` on Settings, templates, Library, layouts and `tests/stack/ui-policy.test.ts`: 171 pass, 0 fail.
 - `tsc -p apps/web/tsconfig.json --noEmit`: clean. Biome from the repo root at `--diagnostic-level=error` on changed files: clean.
 - Live checks on a local stack (desktop 1440, phone 390, motion on and reduced) were done on the umbrella; no page errors and no horizontal scroll.
 - A Codex (gpt-6.1-sol) review of the umbrella found two issues, both fixed with tests. The one in this PR: Add all unmounted itself while it ran.
@@ -109,6 +109,6 @@ SDEV-422, Library Page Redesign: the Settings Library page is reworked to match 
 ## Architecture and security impact
 
 - Web only. No API, schema or permission change.
-- `nav.ts` gains optional `views` on a nav item. Only Library uses it.
+- No API, schema or permission change.
 
 <!-- engineering-memory:change-description:end -->

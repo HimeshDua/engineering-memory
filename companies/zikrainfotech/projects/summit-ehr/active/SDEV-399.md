@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-399-filter-bar",
   "claimId": "108d0ec1-62c2-4d34-a72d-fbdaaaee84d9",
   "startedAt": "2026-10-20T17:58:39.4420102+05:00",
-  "updatedAt": "2026-10-20T17:42:06Z",
+  "updatedAt": "2026-10-20T17:56:15Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": true,
     "sourceBranch": "feat/sdev-399-filter-bar",
     "title": "[Umbrella] SDEV-399 + SDEV-422: one filter bar for lists, and the Library page redesign",
-    "updatedAt": "2026-10-20T17:42:06Z",
+    "updatedAt": "2026-10-20T17:56:15Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -93,14 +93,19 @@ No fixes recorded yet.
 - 2026-10-20T22:22:06.1218556+05:00 — Split: PR 398 (feat/sdev-399-filter-bar-core, base dev) carries SDEV-399; PR 399 (SDEV-422) stacks on it; umbrella PR 394 stays open as draft
 - 2026-10-20T22:33:10.2378381+05:00 — After screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-10-19\SDEV-399-after.png
 - 2026-10-20T22:39:19.9577102+05:00 — Task resumed.
+- 2026-10-20T22:56:37.2272037+05:00 — Re-split into 4 stacked PRs: 398 filter bar + Intake list, 400 Patients Gender filter, 401 (SDEV-422) menu views, 399 (SDEV-422) Library page; backups backup/sdev-399-filter-bar-core-2026-10-20 and backup/sdev-422-library-redesign-2026-10-20
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
 > **Umbrella PR: for whole-diff review only. Do not merge.** It covers two tickets and merges through one PR for each. This PR stays open.
 >
-> 1. **#398, SDEV-399, Filter UI improvements.** The shared filter bar, the Patients Gender filter and the Intake library toolbar. Base `dev`.
-> 2. **#399, SDEV-422, Library Page Redesign.** Library's sub-links in the Settings menu (with the view in `?view=`), settings rows, the tabs, Add all and the hidden starter set. It stacks on #398, so merge that one first.
+> 1. **#398, SDEV-399:** the filter bar, first on the Intake template list. Base `dev`.
+> 2. **#400, SDEV-399:** the Patients Gender filter on the bar.
+> 3. **#401, SDEV-422:** Library's views as sub-links in the Settings menu (`?view=`).
+> 4. **#399, SDEV-422:** the Library page: settings rows, tabs, Add all, starter set hidden.
+>
+> Each stacks on the one before. Merge in this order, with a regular merge or rebase-and-merge.
 
 ## Blueprint milestone
 
