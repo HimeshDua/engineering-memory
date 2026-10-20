@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr",
   "claimId": "e5b55e87-404d-454a-bc29-6a11ba39831d",
   "startedAt": "2026-10-16T20:53:04.2591187+05:00",
-  "updatedAt": "2026-10-20T23:09:35.1534525+05:00",
+  "updatedAt": "2026-10-21T01:15:33.9981878+05:00",
   "completedAt": null,
   "fixCount": 5,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "codex/pr-video-tooling",
     "title": "[Umbrella — do not merge] Add one-command local PR video tooling",
-    "updatedAt": "2026-10-20T18:06:01Z",
+    "updatedAt": "2026-10-20T20:13:46Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Developers can record PR videos with reliable session ownership, distinct scenario evidence, and consistent backend exclusions.
+PR video reviews now fail early on missing Docker host networking, retain outcome captions, use plans from the correct run, and avoid macOS port, path and installer cleanup failures.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -114,6 +114,9 @@ Not established yet.
 - 2026-10-20T23:06:59.4080673+05:00 — Added the requested visual walkthrough https://claude.ai/artifact/7eWVnbBP8nKVrFq7PuG1qN at the top of PR349 and PR355-359 descriptions. Read back every body and verified the existing description was preserved exactly. Description-only change; no code tests run.
 - 2026-10-20T23:07:39.3339078+05:00 — Change-request branch mismatch accepted: PR349 remains the umbrella record for this existing stack.
 - 2026-10-20T23:09:35.1534525+05:00 — Ready for review and merge (2026-10-20): audit fixes pushed and independently reviewed with no open findings; PRs 355-359 merge in order, umbrella 349 stays open.
+- 2026-10-21T01:10:10.9366586+05:00 — Reviewed six current GitHub inline comments across PRs 356-359. Confirmed Docker host-network preflight, outcome-caption priority, record plan API removal, wildcard port detection, canonical-path test, and Node staging cleanup fixes. PR355 is merged; umbrella349 stays open.
+- 2026-10-21T01:13:55.4026452+05:00 — Resolved and pushed all six GitHub feedback fixes in owning layers: PR356 077035f2a, PR357 06e447a5a, PR358 9df7713b9, PR359 d08d8e4bd, umbrella349 26c663c73. All80 kit unit tests passed without skips; targeted Biome and shell syntax passed; mocked first-install check proved staging cleanup. Sonnet5.5 medium independently approved lower-layer fixes and final setup scope. No live macOS/Docker Desktop or full build/typecheck run.
+- 2026-10-21T01:15:33.9981878+05:00 — Change-request branch mismatch accepted: Umbrella PR tracks the stack; changes were pushed from its existing worktree.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -188,5 +191,8 @@ Verification: 71/71 kit unit tests passed with no skips; Biome checks passed all
 
 Run `scripts/pr-video/host.sh run ports` (or `doctor`). It says whether port 3100 is free and allowed by Medplum and the API. If not, run `make setup`, then `make down && make up`. `make setup` re-seeds, which resets seeded roles. macOS/ARM is still unproven.
 
+## Review feedback fixes — 21 October
+
+Resolved the six review comments across the stack: Docker host-network preflight, outcome-caption priority, current-attempt plans, wildcard port detection, canonical-path coverage, and Node download staging cleanup. The kit matches #359 exactly. Verification: 80/80 kit unit tests, targeted Biome, shell syntax and a mocked first-install cleanup check passed. Two independent review scopes approved; live macOS/Docker Desktop testing was not run.
 
 <!-- engineering-memory:change-description:end -->
