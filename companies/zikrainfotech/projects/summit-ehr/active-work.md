@@ -9,8 +9,8 @@
 - Branch: `fix/sdev-392-hide-pending-providers`
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/fix-sdev-392-hide-pending-providers`
 - Change request: Not opened
-- Fixes recorded: 0
-- Updated: 2026-10-20T15:41:53.0344606+05:00
+- Fixes recorded: 3
+- Updated: 2026-10-20T15:46:33.5738514+05:00
 
 ## PR-VIDEO-KIT: Review needed: local PR video tooling
 
