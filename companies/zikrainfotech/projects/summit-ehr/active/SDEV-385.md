@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-385-fax-referrals",
   "claimId": "4a16188e-3397-4e67-9650-0651bfec663d",
   "startedAt": "2026-10-13T20:53:20.7237780+05:00",
-  "updatedAt": "2026-10-20T18:34:04.2787975+05:00",
+  "updatedAt": "2026-10-20T13:41:20Z",
   "completedAt": null,
   "fixCount": 3,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/sdev-385-fe-4-pages",
     "title": "SDEV-385 FE4: Fax and Referrals pages",
-    "updatedAt": "2026-10-20T13:32:52Z",
+    "updatedAt": "2026-10-20T13:41:20Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -89,6 +89,7 @@ Not established yet.
 - 74 distinct targeted tests passed; changed-file typecheck and lint passed; independent fax and referral reviews completed and actionable findings fixed. No live delivery or browser check; local fax API remains blocked by missing Telnyx configuration.
 - Final browser-fix checks: 63 targeted tests passed; six-file lint and scoped web/API typechecks passed. Fax settings/send/file/junk/PDF and report close remain unverified in browser because fax configuration and active line are missing. Synthetic screenshot and full coverage matrix are in ignored .tmp/sdev-385/browser/ and browser-verification.md.
 - PR stack review fixes: 156 targeted tests pass; Biome lint and format pass across 30 changed files. No typecheck, build, browser, dev server or full-suite run. Independent Claude Opus review found stale linked-cache behavior, duplicate directory reads and two UI details; all fixed, with a focused Claude Sonnet follow-up reporting no remaining findings.
+- CI follow-up starting PR377: all three validation jobs failed TS2375 on performer undefined in the inbound referral fixture. Replaced it with an empty performer list; five targeted tests, one-file Biome check and whitespace check pass. Fix 609791258 merged forward to PR378 and PR379; fresh CI will be watched in T3.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
