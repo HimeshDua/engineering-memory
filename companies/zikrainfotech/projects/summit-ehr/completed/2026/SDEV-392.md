@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-392",
   "title": "Invite pending",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "fix/sdev-392-hide-pending-providers",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/fix-sdev-392-hide-pending-providers",
   "claimId": "ccd91c90-58e0-4820-a108-36947279a2cb",
   "startedAt": "2026-10-20T15:30:11.5253002+05:00",
-  "updatedAt": "2026-10-20T16:34:55.1426005+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-10-20T12:59:01Z",
+  "completedAt": "2026-10-20T12:59:01Z",
   "fixCount": 3,
   "relatedTaskIds": [],
   "overlapDecision": "SDEV-392 records a requested scheduling-settings visibility change. Related SDEV-381 work already blocks pending invitees from availability setup and booking but deliberately displays their rows. Live staging confirmed the synthetic provider invite is accepted; this is not a seed repair. No product implementation or PR changes are requested in this memory update.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "372",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/372",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "fix/sdev-392-hide-pending-providers",
     "title": "fix(scheduling): hide providers with pending invites [SDEV-392]",
-    "updatedAt": "2026-10-20T11:34:30Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-10-20T12:59:04Z",
+    "mergedAt": "2026-10-20T12:59:01Z",
+    "closedAt": "2026-10-20T12:59:01Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -101,6 +101,7 @@ The settings UI maps all active provider members, including pending invitees. Ex
 - 2026-10-20T16:30:35.0301995+05:00 — User authorized push and PR creation. Pushed fix/sdev-392-hide-pending-providers and opened https://github.com/Summit-EHR/summit-ehr/pull/372 against dev. Registered the PR with the T3 thread.
 - 2026-10-20T16:30:36.6838351+05:00 — User will review later and requested no interruptions or containers. No containers, servers or browser checks started. No merge or deployment performed. Screenshot follow-up deferred to respect that request.
 - 2026-10-20T16:34:55.1426005+05:00 — Updated PR 372 description at user request with a clearer behavior summary, implementation details and verification limits. Read back the live description and verified it matches the prepared text. No product code changed.
+- 2026-10-20T12:59:01Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
