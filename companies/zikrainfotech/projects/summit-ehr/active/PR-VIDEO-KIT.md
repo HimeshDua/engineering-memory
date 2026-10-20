@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr",
   "claimId": "e5b55e87-404d-454a-bc29-6a11ba39831d",
   "startedAt": "2026-10-16T20:53:04.2591187+05:00",
-  "updatedAt": "2026-10-19T22:47:29.5705919+05:00",
+  "updatedAt": "2026-10-20T15:27:44.7947433+05:00",
   "completedAt": null,
   "fixCount": 5,
   "relatedTaskIds": [],
@@ -106,6 +106,7 @@ Not established yet.
 - 2026-10-19T19:25:06.6258108+05:00 — Kit improvements committed as 80532606f on codex/pr-video-05-setup (not pushed); journey page extended with 8 technical tabs in .tmp/diagrams. Awaiting user on push target, PR 361 publish, global skill update.
 - 2026-10-19T22:46:19.3964751+05:00 — Live-run fixes 80532606 pushed to #359 and cherry-picked onto umbrella #349 as a00fa26b; both PR bodies updated; 65 kit tests pass on the umbrella
 - 2026-10-19T22:47:29.5705919+05:00 — Change-request branch mismatch accepted: Task covers the umbrella plus its split stack; the record is bound to umbrella PR 349
+- 2026-10-20T15:27:44.7947433+05:00 — Resumed to fix the audit findings: unsafe PID-based stop, concurrent serve ownership, duplicate scenario coverage, and inconsistent backend classifiers. Changes stay in their owning split layers and merge forward without rewriting history; umbrella will receive the same final kit.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

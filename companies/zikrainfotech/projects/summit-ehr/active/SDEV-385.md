@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-385-fax-referrals",
   "claimId": "4a16188e-3397-4e67-9650-0651bfec663d",
   "startedAt": "2026-10-13T20:53:20.7237780+05:00",
-  "updatedAt": "2026-10-19T23:39:27.7824942+05:00",
+  "updatedAt": "2026-10-20T15:11:55.8428880+05:00",
   "completedAt": null,
   "fixCount": 3,
   "relatedTaskIds": [],
@@ -121,6 +121,8 @@ Not established yet.
 - 2026-10-19T23:20:42.8306784+05:00 — For Maryam: a bad typed fax number inside the send 'to' union returns 400 invalid-request, not 422 invalid-fax-number (parseFaxBody reads only top-level issue messages); directoryEntrySchema leaves id optional on listed entries.
 - 2026-10-19T23:27:03.7749998+05:00 — Codex review (gpt-6.1-sol, medium) found real gaps, fixed in d21048654: referral letter needs basedOn (Fax page resend now sends it; Fax again on a late report removed per plan), send/filing check order and codes match the API, directory body refuses id. Not fixed: dummy checks permission before body/path validation (only matters for malformed requests).
 - 2026-10-19T23:39:24.7400366+05:00 — Fixed on our branch (42832dd5e), in Maryam's B1a code: fax number inside the send to-union now 422 invalid-fax-number; SavedDirectoryEntry with required id; directory create returns the new id (was missing). Belongs in PR #332; tell Maryam, don't comment on her PR.
+- 2026-10-20T14:40:49.7754639+05:00 — Stack rebuilt from the frontend worktree (user asked). Fax nav now shows with a real or dummy line (session.fax.enabled is false locally: SUMMIT_FAX_ENABLED unset, no real line); remove the dummy half at F1.
+- 2026-10-20T15:11:55.8428880+05:00 — F1 committed as f4040f76c: settings use authenticated API and navigation uses session fax.enabled. Ten targeted DOM tests and lint passed; independent Claude Sonnet 5.5 review found no actionable bugs.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
