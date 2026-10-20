@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-399-filter-bar",
   "claimId": "108d0ec1-62c2-4d34-a72d-fbdaaaee84d9",
   "startedAt": "2026-10-20T17:58:39.4420102+05:00",
-  "updatedAt": "2026-10-20T17:09:10Z",
+  "updatedAt": "2026-10-20T17:21:35Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": true,
     "sourceBranch": "feat/sdev-399-filter-bar",
     "title": "[Umbrella] SDEV-399 + SDEV-422: one filter bar for lists, and the Library page redesign",
-    "updatedAt": "2026-10-20T17:09:10Z",
+    "updatedAt": "2026-10-20T17:21:35Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -92,8 +92,8 @@ No fixes recorded yet.
 <!-- engineering-memory:change-description:start -->
 > **Umbrella PR: for whole-diff review only. Do not merge.** It covers two tickets and merges through one PR for each. This PR stays open.
 >
-> 1. **SDEV-399, Filter UI improvements.** The shared filter bar, the Patients Gender filter and the Intake library toolbar. Base `dev`.
-> 2. **SDEV-422, Library Page Redesign.** Library's sub-links in the Settings menu (with the view in `?view=`), settings rows, the tabs, Add all and the hidden starter set. It stacks on the SDEV-399 PR, so merge that one first.
+> 1. **#398, SDEV-399, Filter UI improvements.** The shared filter bar, the Patients Gender filter and the Intake library toolbar. Base `dev`.
+> 2. **#399, SDEV-422, Library Page Redesign.** Library's sub-links in the Settings menu (with the view in `?view=`), settings rows, the tabs, Add all and the hidden starter set. It stacks on #398, so merge that one first.
 
 ## Blueprint milestone
 
