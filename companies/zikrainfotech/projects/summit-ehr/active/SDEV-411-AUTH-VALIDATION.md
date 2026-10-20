@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/pr397-validation",
   "claimId": "72e08eb2-d659-4a93-ae12-7bcf7fe8f101",
   "startedAt": "2026-10-20T22:19:33.8269693+05:00",
-  "updatedAt": "2026-10-20T17:31:22Z",
+  "updatedAt": "2026-10-20T23:07:03.2857118+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -78,6 +78,7 @@ No fixes recorded yet.
 - 2026-10-20T22:21:33.3169738+05:00 — Change-request branch mismatch accepted: Isolated fix branch pushed directly to the existing PR head.
 - 2026-10-20T22:22:22.9041750+05:00 — Task resumed.
 - 2026-10-20T22:31:07.3510966+05:00 — Pushed stage a4b92e975 and forms d530695e9 atomically. Stack history preserved through merge 1cb92a87c; no force push.
+- 2026-10-20T23:07:03.2857118+05:00 — Status 2026-10-20: validation fix is pushed to PR 397 head and PR is open. Task is done once PR 397 is reviewed; close it when 397 merges.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

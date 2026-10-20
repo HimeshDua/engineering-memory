@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-399-filter-bar",
   "claimId": "108d0ec1-62c2-4d34-a72d-fbdaaaee84d9",
   "startedAt": "2026-10-20T17:58:39.4420102+05:00",
-  "updatedAt": "2026-10-20T17:56:15Z",
+  "updatedAt": "2026-10-20T23:07:04.8252784+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": true,
     "sourceBranch": "feat/sdev-399-filter-bar",
     "title": "[Umbrella] SDEV-399 + SDEV-422: one filter bar for lists, and the Library page redesign",
-    "updatedAt": "2026-10-20T17:56:15Z",
+    "updatedAt": "2026-10-20T18:05:17Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -94,10 +94,14 @@ No fixes recorded yet.
 - 2026-10-20T22:33:10.2378381+05:00 — After screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-10-19\SDEV-399-after.png
 - 2026-10-20T22:39:19.9577102+05:00 — Task resumed.
 - 2026-10-20T22:56:37.2272037+05:00 — Re-split into 4 stacked PRs: 398 filter bar + Intake list, 400 Patients Gender filter, 401 (SDEV-422) menu views, 399 (SDEV-422) Library page; backups backup/sdev-399-filter-bar-core-2026-10-20 and backup/sdev-422-library-redesign-2026-10-20
+- 2026-10-20T23:06:43.0638257+05:00 — Status 2026-10-20: PRs 398, 400, 401, 399 open, umbrella 394 draft; none merged. Merge order 398, 400, 401, 399. Waiting for review.
+- 2026-10-20T23:07:04.8252784+05:00 — Ready for review: PRs 398 and 400 (umbrella 394); prototype link added at the top of each PR description
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
+Design prototype: https://claude.ai/artifact/8Bk85FE2i2znJaPMbV1U1e
+
 > **Umbrella PR: for whole-diff review only. Do not merge.** It covers two tickets and merges through one PR for each. This PR stays open.
 >
 > 1. **#398, SDEV-399:** the filter bar, first on the Intake template list. Base `dev`.
@@ -162,6 +166,7 @@ No fixes recorded yet.
 
 <!-- codesmith:autofix:disabled -->
 <!-- /codesmith:footer -->
+
 
 
 <!-- engineering-memory:change-description:end -->

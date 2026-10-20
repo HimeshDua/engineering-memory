@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr",
   "claimId": "e5b55e87-404d-454a-bc29-6a11ba39831d",
   "startedAt": "2026-10-16T20:53:04.2591187+05:00",
-  "updatedAt": "2026-10-20T15:41:23.1984754+05:00",
+  "updatedAt": "2026-10-20T23:07:39.3339078+05:00",
   "completedAt": null,
   "fixCount": 5,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "codex/pr-video-tooling",
     "title": "[Umbrella — do not merge] Add one-command local PR video tooling",
-    "updatedAt": "2026-10-20T10:39:52Z",
+    "updatedAt": "2026-10-20T18:06:01Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -110,10 +110,15 @@ Not established yet.
 - 2026-10-20T15:36:53.2641226+05:00 — Audit fixes implemented in their owning layers with failing-then-passing regressions. Independent Claude Sonnet review approved; its low finding about queued startup stop is documented and tested. Integrated kit tests pass 71/71 with no skips; pinned Biome check passes all six changed modules/tests. Manual integration preserved custom ports and warmPages; focused follow-up review is in progress. No live Docker/browser/publish or full project gate was run.
 - 2026-10-20T15:40:51.3825917+05:00 — Completed audit fixes and pushed existing PR branches without rewriting history: PR356 c43ec4e2a, PR357 b87b44614, PR358 c424ba439, PR359 da0b6d1c3, umbrella PR349 353e208ee. PR355 unchanged. Independent Claude integration review approved with no remaining actionable findings and reran 18 targeted tests. Original three medium and one low findings are resolved; follow-up low startup-stop clarity is documented and tested. Umbrella kit matches the 71-test verified top exactly. PR descriptions updated; nothing merged.
 - 2026-10-20T15:41:23.1984754+05:00 — Change-request branch mismatch accepted: Review fixes span the existing stack; PR349 remains the umbrella record.
+- 2026-10-20T23:06:33.9931597+05:00 — Status 2026-10-20: umbrella 349 and split PRs 355-359 all open, none merged, all pushed, worktrees clean. Waiting for human review; merge order 355 to 359.
+- 2026-10-20T23:06:59.4080673+05:00 — Added the requested visual walkthrough https://claude.ai/artifact/7eWVnbBP8nKVrFq7PuG1qN at the top of PR349 and PR355-359 descriptions. Read back every body and verified the existing description was preserved exactly. Description-only change; no code tests run.
+- 2026-10-20T23:07:39.3339078+05:00 — Change-request branch mismatch accepted: PR349 remains the umbrella record for this existing stack.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
+**Visual walkthrough:** [PR video: start to finish](https://claude.ai/artifact/7eWVnbBP8nKVrFq7PuG1qN)
+
 ## Umbrella review only — do not merge
 
 Review and merge the split PRs in this order:

@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-422-library-redesign",
   "claimId": "adbf5dd2-1d54-4e7a-b7cf-666b70bf3857",
   "startedAt": "2026-10-20T22:08:54.7950034+05:00",
-  "updatedAt": "2026-10-20T17:56:11Z",
+  "updatedAt": "2026-10-20T23:07:16.3249617+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/sdev-422-library-redesign",
     "title": "SDEV-422: Library page redesign: settings rows, status tabs, Add all",
-    "updatedAt": "2026-10-20T17:56:11Z",
+    "updatedAt": "2026-10-20T18:05:46Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -75,10 +75,14 @@ No fixes recorded yet.
 - 2026-10-20T22:31:40.9986168+05:00 — Before screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-10-19\SDEV-422-before.png
 - 2026-10-20T22:33:13.7198739+05:00 — After screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-10-19\SDEV-422-after.png
 - 2026-10-20T22:56:40.0548124+05:00 — Re-split: PR 401 menu views (in-between catalog, 171 tests pass), PR 399 Library page now based on 401; merge order 398, 400, 401, 399
+- 2026-10-20T23:06:45.6643289+05:00 — Status 2026-10-20: PR 401 (menu views) and PR 399 (Library page) open, not merged, pushed. Merge order 398, 400, 401, 399. Waiting for review.
+- 2026-10-20T23:07:16.3249617+05:00 — Ready for review: PRs 401 and 399 (umbrella 394); prototype link added at the top of each PR description
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
+Design prototype: https://claude.ai/artifact/8Bk85FE2i2znJaPMbV1U1e
+
 > Split from the umbrella #394 (kept open for whole-diff review). Stack, merged in this order: #398 → #400 → #401 → #399. Use a regular merge or rebase-and-merge, not squash.
 
 ## Blueprint milestone
@@ -110,5 +114,6 @@ SDEV-422, Library Page Redesign, part 2 of 2: the Library page itself. The Setti
 
 - Web only. No API, schema or permission change.
 - No API, schema or permission change.
+
 
 <!-- engineering-memory:change-description:end -->

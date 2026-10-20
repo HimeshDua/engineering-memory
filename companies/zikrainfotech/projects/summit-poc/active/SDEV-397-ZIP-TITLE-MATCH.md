@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-poc/.worktrees/sdev-397-zip-title-match",
   "claimId": "c0ab26f1-fbad-4822-a65a-0f7de8366fac",
   "startedAt": "2026-10-19T17:19:40.5966777+05:00",
-  "updatedAt": "2026-10-19T15:56:38Z",
+  "updatedAt": "2026-10-20T23:07:09.0674234+05:00",
   "completedAt": null,
   "fixCount": 3,
   "relatedTaskIds": [],
@@ -84,6 +84,7 @@ PR 142 replaced substring title matching with exact compact titles (TITLE_ROLES)
 - 2026-10-19T17:29:40.7586731+05:00 — Found in stage review of PRs 141-143 (Codex Sol + browser); reproduced: pairZipFields returned [] for title 'ZIP / postal code' with question_N names.,Root cause: PR 142 replaced substring title matching with exact titles (TITLE_ROLES) to stop 'Statement of consent' matching state.,Fix: getTitleRole reads titles as words; must end in a role word; leading words become group prefix; sentences and combined City/State/ZIP fields rejected. Commit c65e00e2.,Checks: field-rules + zip-address-prefill tests 25 pass; biome; typecheck pass.
 - 2026-10-19T17:45:21.0011964+05:00 — Codex Sol review found 'Post code' no longer matched (trailing 'code' dropped leaving 'post'); fixed by joining post+code; amended to 38b77857; 25 tests + typecheck pass.
 - 2026-10-19T18:28:50.4758898+05:00 — Handoff: PR 146 open into dev, awaiting review. No browser check; needs a custom form with a 'ZIP / postal code' field on staging after merge.
+- 2026-10-20T23:07:09.0674234+05:00 — Status 2026-10-20: PR 146 still draft ([Don't merge]) and open, branch pushed, worktree clean. Needs a staging check with a custom 'ZIP / postal code' field after merge.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
