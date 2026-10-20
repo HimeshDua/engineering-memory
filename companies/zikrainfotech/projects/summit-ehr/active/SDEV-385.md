@@ -5,18 +5,29 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-385",
   "title": "Faxes and referrals prototype",
-  "status": "in_progress",
+  "status": "change_open",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "feat/sdev-385-fax-referrals-prototype",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-385-fax-referrals",
   "claimId": "4a16188e-3397-4e67-9650-0651bfec663d",
   "startedAt": "2026-10-13T20:53:20.7237780+05:00",
-  "updatedAt": "2026-10-20T17:26:31.9141508+05:00",
+  "updatedAt": "2026-10-20T18:34:04.2787975+05:00",
   "completedAt": null,
   "fixCount": 3,
   "relatedTaskIds": [],
   "overlapDecision": "Possible overlaps are unrelated visit-agent and intake PRs; this is a new fax/referral prototype",
-  "changeRequest": null
+  "changeRequest": {
+    "provider": "github",
+    "id": "379",
+    "url": "https://github.com/Summit-EHR/summit-ehr/pull/379",
+    "state": "open",
+    "isDraft": false,
+    "sourceBranch": "feat/sdev-385-fe-4-pages",
+    "title": "SDEV-385 FE4: Fax and Referrals pages",
+    "updatedAt": "2026-10-20T13:32:52Z",
+    "mergedAt": null,
+    "closedAt": null
+  }
 }
 engineering-memory:metadata:end -->
 
@@ -24,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Fax settings, fax workflows and referrals now use the real API and Medplum; obsolete dummy data is removed.
+Fax and referral review fixes prevent cross-clinic draft leakage, open the correct linked fax, preserve uncertain delivery states, and audit bookings while sharing duplicated code.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -77,6 +88,7 @@ Not established yet.
 - 42832dd5e: tsc clean, biome on 11 files, 122 tests pass incl. apps/api fax directory/send/settings tests.
 - 74 distinct targeted tests passed; changed-file typecheck and lint passed; independent fax and referral reviews completed and actionable findings fixed. No live delivery or browser check; local fax API remains blocked by missing Telnyx configuration.
 - Final browser-fix checks: 63 targeted tests passed; six-file lint and scoped web/API typechecks passed. Fax settings/send/file/junk/PDF and report close remain unverified in browser because fax configuration and active line are missing. Synthetic screenshot and full coverage matrix are in ignored .tmp/sdev-385/browser/ and browser-verification.md.
+- PR stack review fixes: 156 targeted tests pass; Biome lint and format pass across 30 changed files. No typecheck, build, browser, dev server or full-suite run. Independent Claude Opus review found stale linked-cache behavior, duplicate directory reads and two UI details; all fixed, with a focused Claude Sonnet follow-up reporting no remaining findings.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -132,9 +144,44 @@ Not established yet.
 - 2026-10-20T16:50:48.0028576+05:00 — Committed 8b89af142 isolated local frontend preview. Fresh Playwright context renders real Settings Fax, Fax and Referrals against synthetic in-memory responses; real backend and external operations blocked. Three-screen smoke including PDF rendering, cover save and referral accept passed with 89 mocked requests and zero errors. Four fixture tests, scoped typecheck and lint pass. Independent Sonnet review found no isolation blockers. Interactive mode requires desktop display and was not run here. Failed proxy experiment preserved in ignored temporary folder. Branch clean; changes not pushed.
 - 2026-10-20T17:24:06.9958934+05:00 — Split the frontend into 4 stacked local branches on Maryam B5 (faxes&referrals-inbound-referral), web only, each under 3000 lines: fe-1-settings 1701, fe-2-data 2783, fe-3-shared 1887, fe-4-pages 3000; worktree .worktrees/sdev-385-split; not pushed
 - 2026-10-20T17:26:31.9141508+05:00 — Pushed and opened stacked frontend PRs 376 (FE1 Settings, base faxes&referrals-inbound-referral), 377 (FE2 data), 378 (FE3 hooks and Send fax), 379 (FE4 pages); merge after Maryam 332-348, no squash
+- 2026-10-20T18:19:02.5435330+05:00 — Implementing reviewed PR stack 376-379 in existing sdev-385-split worktree. Settings draft isolation and inbound office hydration fixed with regressions. Shared referral Task construction removes web/API duplication. Changes committed to owning branches and merged forward without rewriting history.
+- 2026-10-20T18:33:25.8241253+05:00 — Change-request branch mismatch accepted: The original umbrella is retained; reviewed implementation is the four-PR frontend stack 376-379 in sdev-385-split, with 379 as its top.
+- 2026-10-20T18:34:04.2787975+05:00 — Pushed review fixes without force or history rewrite: PR376 01749c0c5, PR377 f02f45366, PR378 42a02536f, PR379 7f8ddc46b. All four descriptions updated and PRs linked in T3. Existing umbrella preserved; split worktree clean. After screenshot requested, not received.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
-Not created yet.
+## Blueprint milestone
+
+SDEV-385: the Fax and Referrals pages.
+
+- Fax: received faxes to save to a chart (in parts) or junk, and sent faxes with their status, retry and resend.
+- Referrals: each referral from draft through send and delivery to its report, plus inbound referrals (accept, decline, mark seen) and New referral.
+- The menu shows Fax in a clinic with an active line, and Referrals to those with referral access.
+- The patient chart's Referrals section points to the Referrals page.
+
+## Review fixes
+
+Deep links open the requested fax, including reception’s own sent faxes. Unknown outcomes stay unconfirmed. Deferred changes report failures after navigation, and unsupported referral resend actions are hidden.
+
+## Verification
+
+- Fax inbox DOM tests: 12 passed; referral tracker DOM tests: 13 passed.
+- Targeted Biome lint passed.
+- Typechecking, builds, browser checks and the full suite were not run for these review fixes.
+
+## Architecture and security impact
+
+- Fax shows only when the session says the acting clinic has an active line (`session.fax.enabled`).
+- No dummy data: every list comes from Medplum or the API.
+
+## Stack and merge order
+
+Frontend for SDEV-385, stacked on Maryam's backend stack. Merge in this order, with a merge commit or "rebase and merge", never squash:
+
+1. Backend: #332 (B1a) → #336 (B1b) → #345 (B2) → #346 (B3) → #347 (B4) → #348 (B5)
+2. Frontend: #376 (FE1 Settings) → #377 (FE2 Data) → #378 (FE3 Hooks and Send fax) → #379 (FE4 Pages)
+
+FE1 and FE4 contain web changes. FE2 shares the referral Task builder through core; FE3 adds the booking audit contract and API validation. Once the backend merges into `dev`, FE1 is retargeted to `dev`.
+
 <!-- engineering-memory:change-description:end -->
