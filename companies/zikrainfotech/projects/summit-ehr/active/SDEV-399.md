@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-399-filter-bar",
   "claimId": "108d0ec1-62c2-4d34-a72d-fbdaaaee84d9",
   "startedAt": "2026-10-20T17:58:39.4420102+05:00",
-  "updatedAt": "2026-10-20T22:05:54.6110655+05:00",
+  "updatedAt": "2026-10-20T17:09:10Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -20,11 +20,11 @@
     "provider": "github",
     "id": "394",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/394",
-    "state": "open",
-    "isDraft": false,
+    "state": "draft",
+    "isDraft": true,
     "sourceBranch": "feat/sdev-399-filter-bar",
-    "title": "SDEV-399: one filter bar for lists, and a calmer Settings Library",
-    "updatedAt": "2026-10-20T17:05:38Z",
+    "title": "[Umbrella] SDEV-399 + SDEV-422: one filter bar for lists, and the Library page redesign",
+    "updatedAt": "2026-10-20T17:09:10Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -90,11 +90,17 @@ No fixes recorded yet.
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
+> **Umbrella PR: for whole-diff review only. Do not merge.** It covers two tickets and merges through one PR for each. This PR stays open.
+>
+> 1. **SDEV-399, Filter UI improvements.** The shared filter bar, the Patients Gender filter and the Intake library toolbar. Base `dev`.
+> 2. **SDEV-422, Library Page Redesign.** Library's sub-links in the Settings menu (with the view in `?view=`), settings rows, the tabs, Add all and the hidden starter set. It stacks on the SDEV-399 PR, so merge that one first.
+
 ## Blueprint milestone
 
-SDEV-399, Filter UI improvements. One filter bar for every list, used first on Patients and the Intake template library. The Settings Library page is reworked to match.
+- **SDEV-399, Filter UI improvements:** one filter bar for every list, used first on Patients and the Intake template library.
+- **SDEV-422, Library Page Redesign:** the Settings Library page is reworked to match.
 
-**Filter bar** (`components/universal/data/filter-bar/`)
+**Filter bar** (SDEV-399, `components/universal/data/filter-bar/`)
 - One row holds views with counts, search, Filter, Display and the page's own buttons. The filters that are on show as chips beneath it.
 - Filter opens a popover of checkboxes. With a single field, it opens straight on the values. Chips flip between "is" and "is not", reopen their values, and remove.
 - Display holds layout, order and columns in one popover.
@@ -107,7 +113,7 @@ SDEV-399, Filter UI improvements. One filter bar for every list, used first on P
 
 **Intake library** (`/settings/templates`): the status tabs and search use the filter bar.
 
-**Settings > Library**
+**Settings > Library** (SDEV-422)
 - The page's "Patient intake" card is gone. All templates, Intake forms, Screeners and Intake packets are sub-links under Library in the Settings menu, and in the phone menu. They unfold while Library is open. The view lives in `?view=`.
 - Templates are settings rows in a tray per category. Each row has one action, Add or Open, of one width, plus an icon Preview button. Add uses the soft blue info pair, and its tooltip says it adds a draft copy to Intake.
 - The tabs are Not added, Added and Updates. There is no All, and the page opens on Not added. Empty tabs are hidden, and with a single status there are no tabs.
@@ -144,4 +150,6 @@ SDEV-399, Filter UI improvements. One filter bar for every list, used first on P
 
 <!-- codesmith:autofix:disabled -->
 <!-- /codesmith:footer -->
+
+
 <!-- engineering-memory:change-description:end -->

@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-411-signin",
   "claimId": "3d4cc55e-3b41-4582-8658-8be17b3fe28b",
   "startedAt": "2026-10-20T18:09:37.8421373+05:00",
-  "updatedAt": "2026-10-20T16:59:49Z",
+  "updatedAt": "2026-10-20T17:10:55Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": true,
     "sourceBranch": "feat/sdev-411-signin-redesign",
     "title": "[Umbrella — do not merge] SDEV-411: Redesign the staff sign-in pages",
-    "updatedAt": "2026-10-20T16:59:49Z",
+    "updatedAt": "2026-10-20T17:10:55Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -85,13 +85,20 @@ No fixes recorded yet.
 - 2026-10-20T20:56:14.7511304+05:00 — Branch has 2 local commits not pushed (privacy page, mascot). Web rebuilt on :3005 (proxies :4314/:8107) for review; :3000 untouched. No PR yet; before/after screenshots owed.
 - 2026-10-20T21:56:24.1729540+05:00 — PR 393 opened against dev (9 commits, merges cleanly); privacy page and mascot no-select added; legal review of privacy copy pending.
 - 2026-10-20T22:04:05.7964555+05:00 — Split built in .worktrees/sdev-411-split off dev 2d648486e: privacy-page 3a4fa2cae (3 files), auth-stage 2938a64f5 (8), auth-forms 7c66dbd8f (15); each branch checked alone; tip tree equals umbrella plus dev. Not pushed.
+- 2026-10-20T22:11:08.5483735+05:00 — Split PRs opened: 395 privacy (dev), 396 auth stage (on 395), 397 auth forms (on 396); umbrella 393 lists them, stays draft. No verification sections, per user.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
 ## Umbrella review only — do not merge
 
-This PR holds the whole SDEV-411 change for one-diff review. It will be split into smaller PRs, and only those merge. The split PRs and their merge order will be listed here once they open. Keep this umbrella open for whole-diff reference. Nothing has been merged.
+Review and merge the split PRs in this order:
+
+1. [#395 — Marketing privacy page](https://github.com/Summit-EHR/summit-ehr/pull/395)
+2. [#396 — Two-column auth layout with the Summi brand stage](https://github.com/Summit-EHR/summit-ehr/pull/396)
+3. [#397 — Redesigned sign-in, reset and invite forms](https://github.com/Summit-EHR/summit-ehr/pull/397)
+
+Use **regular merge commits for steps 1 and 2**, because each later PR depends on the one before. Only step 3 may be squashed. Keep this umbrella open for whole-diff reference. Nothing has been merged.
 
 ---
 
@@ -136,5 +143,6 @@ Not run: the full test suite, a production build, Playwright e2e, and a real sig
 
 <!-- codesmith:autofix:disabled -->
 <!-- /codesmith:footer -->
+
 
 <!-- engineering-memory:change-description:end -->
