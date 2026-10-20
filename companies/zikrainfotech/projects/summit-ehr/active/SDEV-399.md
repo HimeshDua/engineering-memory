@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-399-filter-bar",
   "claimId": "108d0ec1-62c2-4d34-a72d-fbdaaaee84d9",
   "startedAt": "2026-10-20T17:58:39.4420102+05:00",
-  "updatedAt": "2026-10-20T18:15:40.9039415+05:00",
+  "updatedAt": "2026-10-20T18:16:12.3845483+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -67,6 +67,7 @@ No fixes recorded yet.
 - 2026-10-20T18:15:27.5628516+05:00 — Checks: bun test --isolate patients, templates, filter-bar (132 pass); tsc web clean; biome clean on changed files; live browser check on :3004 incl. Medplum gender:not semantics (AND-ed, includes missing).
 - 2026-10-20T18:15:36.7848415+05:00 — Codex deep review found 2 real issues (selection during filter load, stale search e2e step); both fixed.
 - 2026-10-20T18:15:40.9039415+05:00 — E2E specs not run; CI runs them.
+- 2026-10-20T18:16:12.3845483+05:00 — Before screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-10-19\SDEV-399-before.png
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
