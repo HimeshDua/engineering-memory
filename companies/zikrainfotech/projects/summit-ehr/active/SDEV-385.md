@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-385-fax-referrals",
   "claimId": "4a16188e-3397-4e67-9650-0651bfec663d",
   "startedAt": "2026-10-13T20:53:20.7237780+05:00",
-  "updatedAt": "2026-10-20T23:06:39.0959140+05:00",
+  "updatedAt": "2026-10-20T23:09:40.7027339+05:00",
   "completedAt": null,
   "fixCount": 3,
   "relatedTaskIds": [],
@@ -151,6 +151,7 @@ Not established yet.
 - 2026-10-20T18:34:04.2787975+05:00 — Pushed review fixes without force or history rewrite: PR376 01749c0c5, PR377 f02f45366, PR378 42a02536f, PR379 7f8ddc46b. All four descriptions updated and PRs linked in T3. Existing umbrella preserved; split worktree clean. After screenshot requested, not received.
 - 2026-10-20T20:56:20.0880651+05:00 — 18:41 local: fixed a test that used an invalid empty referral performer list (609791258) and merged FE2 into FE3 into FE4 locally; stack tips now match origin.
 - 2026-10-20T23:06:39.0959140+05:00 — Status 2026-10-20: stack 376-379 open, none merged, tips match origin, worktrees clean. Merge after Maryam PRs 332-348, no squash. After screenshot still owed.
+- 2026-10-20T23:09:40.7027339+05:00 — Ready for review and merge (2026-10-20): stack 376-379 reviewed, fixes pushed, checks green in T3 review thread. Merge after Maryam PRs 332-348, no squash. After screenshot still owed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-411-signin",
   "claimId": "3d4cc55e-3b41-4582-8658-8be17b3fe28b",
   "startedAt": "2026-10-20T18:09:37.8421373+05:00",
-  "updatedAt": "2026-10-20T23:06:50.1079784+05:00",
+  "updatedAt": "2026-10-20T23:09:46.4123458+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -87,6 +87,7 @@ No fixes recorded yet.
 - 2026-10-20T22:04:05.7964555+05:00 — Split built in .worktrees/sdev-411-split off dev 2d648486e: privacy-page 3a4fa2cae (3 files), auth-stage 2938a64f5 (8), auth-forms 7c66dbd8f (15); each branch checked alone; tip tree equals umbrella plus dev. Not pushed.
 - 2026-10-20T22:11:08.5483735+05:00 — Split PRs opened: 395 privacy (dev), 396 auth stage (on 395), 397 auth forms (on 396); umbrella 393 lists them, stays draft. No verification sections, per user.
 - 2026-10-20T23:06:50.1079784+05:00 — Status 2026-10-20: split PRs 395, 396, 397 open, umbrella 393 draft; none merged. Legal review of privacy copy still pending. Waiting for review.
+- 2026-10-20T23:09:46.4123458+05:00 — Ready for review (2026-10-20): PRs 395-397 reviewed and simplified, pushed, tests pass. Merge order 395, 396, 397. PR 395 privacy copy still needs legal review before merge; umbrella 393 stays draft.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
