@@ -5,15 +5,19 @@ Edit agent-profile.md, then run this script. It replaces only the block between 
 agent-profile markers in each file (adding it at the top if missing), so other sections
 such as the engineering-memory block stay untouched.
 """
+import argparse
 import os
+from pathlib import Path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SOURCE = os.path.join(HERE, 'agent-profile.md')
-TARGETS = [
+WSL_TARGETS = [
     '/home/hems/.claude/CLAUDE.md',               # Claude Code in WSL
     '/home/hems/.codex/AGENTS.md',                # Codex in WSL
-    '/mnt/c/Users/User/.claude/CLAUDE.md',        # Claude on Windows
-    '/mnt/c/Users/User/.codex/AGENTS.md',         # Codex on Windows
+]
+WINDOWS_TARGETS = [
+    '/mnt/c/Users/User/.claude/CLAUDE.md',
+    '/mnt/c/Users/User/.codex/AGENTS.md',
 ]
 START = '<!-- agent-profile:start -->'
 END = '<!-- agent-profile:end -->'
@@ -22,14 +26,19 @@ NOTE = ('<!-- Generated from ~/.engineering-memory/profile/agent-profile.md. '
 OLD_BLOCKS = [('<!-- how-to-work-with-me:start -->', '<!-- how-to-work-with-me:end -->')]
 
 
-def main():
-    body = open(SOURCE, encoding='utf-8').read().strip('\n')
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--include-windows', action='store_true',
+                        help='Also update Windows instruction files. Requires explicit user authorization.')
+    args = parser.parse_args(argv)
+    body = Path(SOURCE).read_text(encoding='utf-8').strip('\n')
     block = f'{START}\n{NOTE}\n\n{body}\n{END}'
-    for path in TARGETS:
+    targets = WSL_TARGETS + (WINDOWS_TARGETS if args.include_windows else [])
+    for path in targets:
         if not os.path.exists(path):
             print(f'skip (missing): {path}')
             continue
-        raw = open(path, 'rb').read()
+        raw = Path(path).read_bytes()
         crlf = b'\r\n' in raw
         text = raw.decode('utf-8-sig').replace('\r\n', '\n')
         for old_start, old_end in OLD_BLOCKS:
@@ -43,7 +52,7 @@ def main():
             text = block + '\n\n' + text.lstrip('\n')
         if crlf:
             text = text.replace('\n', '\r\n')
-        open(path, 'wb').write(text.encode('utf-8'))
+        Path(path).write_bytes(text.encode('utf-8'))
         print(f'synced: {path}')
 
 

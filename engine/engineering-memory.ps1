@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory = $true)]
-    [ValidateSet('init','register-company','register-project','resolve-project','ignore-repository','doctor','inventory','check','claim','start','resume','set','append','set-change','reconcile','close','list','rebuild-index','propose-learning','approve-learning','archive-project','offboard-company','migrate','install-instructions')]
+    [ValidateSet('init','register-company','register-project','resolve-project','ignore-repository','doctor','inventory','check','claim','start','resume','set','append','set-change','reconcile','close','list','rebuild-index','propose-learning','approve-learning','archive-project','offboard-company','migrate','install-instructions','artifact-init','artifact-import','artifact-list','artifact-link','artifact-classify','artifact-verify','artifact-review-downloads','artifact-rebuild','artifact-preview','artifact-approve','artifact-export')]
     [string] $Command,
     [string] $MemoryRoot,
     [string] $RepositoryPath = (Get-Location).Path,
@@ -50,7 +50,15 @@ param(
     [string] $AcknowledgementReason,
     [string] $CodexPath,
     [string] $ClaudePath,
-    [switch] $AllowTestRoot
+    [switch] $AllowTestRoot,
+    [string] $ArchiveRoot,
+    [string] $SourcePath,
+    [string] $ArtifactId,
+    [ValidateSet('plan','rules')]
+    [string] $ArtifactCategory,
+    [ValidateSet('unknown','safe','sensitive')]
+    [string] $Sensitivity,
+    [string] $ApprovalHash
 )
 
 Set-StrictMode -Version 2.0
@@ -740,6 +748,12 @@ try {
             if ($PSBoundParameters.ContainsKey('CodexPath')) { $parameters['CodexPath'] = $CodexPath }
             if ($PSBoundParameters.ContainsKey('ClaudePath')) { $parameters['ClaudePath'] = $ClaudePath }
             [void](Invoke-EngineeringCliOperation -Action { Install-EngineeringMemoryInstructions @parameters })
+        }
+        default {
+            if ($Command.StartsWith('artifact-', [StringComparison]::Ordinal)) {
+                . (Join-Path $PSScriptRoot 'lib/ArtifactsCli.ps1')
+                Invoke-EngineeringArtifactCli -Root $root
+            }
         }
     }
 } catch {

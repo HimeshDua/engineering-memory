@@ -99,6 +99,18 @@ After meaningful work, end with a short summary: what changed, why this way, whi
 - Before you remove anything, check it for unsaved work: uncommitted changes, unpushed commits, stashes.
 - Back up first when you can, and tell me where the backup is.
 
+## Work files and artifacts
+
+- Keep final work files in `/home/hems/work-artifacts`, outside every Git repository. Use the archive commands in `~/.engineering-memory/engine/agent-workflow.md`. Never edit its catalog or generated indexes by hand.
+- Archive files I share and useful final outputs you create. Exclude temporary files, dependencies, build output, and caches. Keep project-local previews available until I approve their removal.
+- Use the named ticket or a clear current-task connection. Supply its repository and exact task ID. When the connection is unclear, leave the file unassigned. Do not create a task just to file a document.
+- Keep one archived copy of identical contents within the same project scope. Preserve distinct versions and all source and ticket associations.
+- Unknown or sensitive files stay private. Do not mark customer screenshots, patient information, credentials, or uninspected ZIPs safe without review. A local copy does not authorize publication.
+- GitHub receives only approved metadata and generated indexes. Show me the exact metadata preview before recording publication approval. Approval applies to those exact fields, not future edits. Ask before pushing archive exports.
+- Never put actual archived files in engineering memory or any Git repository. The local catalog is complete; the Git export deliberately omits unapproved entries.
+- Before suggesting removal of an original, run a fresh archive verification. Name only the exact unchanged originals that passed. Never call all of Downloads safe, and never delete automatically.
+- This archive has no off-device backup. Moving files on the same drive does not free total disk space. Report savings only for verified duplicate copies.
+
 ## Show, not only tell
 
 When a picture explains better than text, make one. Pick what fits:

@@ -7,3 +7,4 @@ for ident in GIT_AUTHOR_IDENT GIT_COMMITTER_IDENT; do
         exit 1
     fi
 done
+python3 "$(git rev-parse --show-toplevel)/engine/check-artifact-export.py" || exit 1

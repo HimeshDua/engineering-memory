@@ -11,7 +11,7 @@ From Windows, run the same CLI through WSL: `wsl.exe -e /home/hems/.local/bin/pw
 ## Which work gets a task
 
 - Create a task only for work that changes code or opens or updates a PR.
-- Do not create tasks for setup, housekeeping, cleanups, copying files, or questions. Those leave no record.
+- Do not create tasks for setup, housekeeping, cleanups, copying files, or questions. Those leave no task record. The work-file catalog below is separate from task records.
 - In an ignored or unregistered repository (scratch, experiment, third-party), engineering memory is off: work normally and create no records.
 - When an unregistered repository looks like long-term company work, offer registration once. If the user declines, run `ignore-repository` so the question never comes back.
 - Never guess the employer, and never inspect another company's records.
@@ -84,3 +84,22 @@ When the user asks for the weekly demo:
 ## Store git rules
 
 The store is a git repository. Commit and push it only as `Himesh Dua <himeshdua22@gmail.com>`, and only to the `github-personal` SSH remote. Hooks in `.githooks` refuse any other identity, `Co-Authored-By` trailers, and any other remote. Never bypass them with `--no-verify`, and never use the work account here.
+
+## Work-file archive
+
+Actual files live in `/home/hems/work-artifacts`, outside Git. Its local catalog is authoritative. Root and category `INDEX.md` files are generated automatically. `~/.engineering-memory/artifacts` contains only approved metadata exports. See [the archive command guide](artifact-archive.md).
+
+- Use the `artifact-*` commands on this CLI. Run from outside the memory repository. For general files, omit `-RepositoryPath`; for project files, pass the actual project path. An exact `-TaskId` links an existing record. No task is created by filing a file.
+- Archive user-shared work files and useful final outputs. Keep transient outputs out. Use `-ArtifactCategory plan` or `rules` for those purposes; other categories follow the file type.
+- Import copies the file. It preserves the original and verifies the stored bytes. Exact duplicates share storage within a project scope. Different contents remain distinct even when names match.
+- New files default to `unknown` sensitivity. Duplicate imports preserve the reviewed label; use `artifact-classify` to change it. Use `safe` only for reviewed non-sensitive material, including generated plans with known safe contents. Unreviewed screenshots and ZIPs remain unknown. Unknown and sensitive entries cannot be approved for export or suggested for cleanup.
+- Files without a clear ticket remain unassigned. Use `artifact-link` later. Do not guess a project or inspect another company's records to find a match.
+- Before recreating a task's files, use `artifact-list -RepositoryPath <product-path> -TaskId <task-id>` to find its existing artifacts. Keep project lookups scoped to that repository.
+- `artifact-preview` shows the exact public fields and an approval hash. Ask the user to approve that preview before running `artifact-approve`. Never derive approval from a broad request to organize files. A metadata change invalidates its earlier approval.
+- `artifact-export` writes approved metadata locally. It never uploads files or pushes Git. Archive export pushes need explicit user approval; the task-record autopush exception does not authorize new artifact publication.
+- `artifact-verify` freshly checks archived bytes and source copies. Its eligible originals are suggestions, valid only while the files remain unchanged. Never delete automatically. Missing or corrupt stored files, uncertain sensitivity, incomplete HTML, and changed originals cannot authorize cleanup.
+- `artifact-review-downloads` lists candidates without reading contents, importing, or deleting them. Review candidates before bulk imports. Do not paste potentially sensitive filenames into Git, task records, or chat logs.
+- HTML resources are never fetched or executed. HTML with dependencies, executable scripts, event handlers, unsupported encoding, or more than 8 MiB of content is marked incomplete. ZIPs remain opaque.
+- Keep existing demo screenshots in their demo folders. Archiving never moves or deletes them and never publishes their contents.
+
+Local WSL storage is not an off-device backup. It protects against removing a verified duplicate from Downloads, not losing WSL or the drive. Moving bytes within the same drive does not reduce total disk usage.

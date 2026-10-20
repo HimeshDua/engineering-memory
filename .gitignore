@@ -1,3 +1,4 @@
 state/
 backups/
 exports/
+__pycache__/
