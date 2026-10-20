@@ -5,18 +5,29 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-399",
   "title": "Filter UI improvements: shared FilterBar for Patients and Templates",
-  "status": "in_progress",
+  "status": "change_open",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "feat/sdev-399-filter-bar",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-399-filter-bar",
   "claimId": "108d0ec1-62c2-4d34-a72d-fbdaaaee84d9",
   "startedAt": "2026-10-20T17:58:39.4420102+05:00",
-  "updatedAt": "2026-10-20T20:56:37.0816485+05:00",
+  "updatedAt": "2026-10-20T22:05:54.6110655+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Matches are keyword hits only. No open PR or active task changes the patient list or template library toolbars; #371 edits library item naming, not filtering.",
-  "changeRequest": null
+  "changeRequest": {
+    "provider": "github",
+    "id": "394",
+    "url": "https://github.com/Summit-EHR/summit-ehr/pull/394",
+    "state": "open",
+    "isDraft": false,
+    "sourceBranch": "feat/sdev-399-filter-bar",
+    "title": "SDEV-399: one filter bar for lists, and a calmer Settings Library",
+    "updatedAt": "2026-10-20T17:05:38Z",
+    "mergedAt": null,
+    "closedAt": null
+  }
 }
 engineering-memory:metadata:end -->
 
@@ -74,9 +85,63 @@ No fixes recorded yet.
 - 2026-10-20T20:55:44.7485166+05:00 — Library row actions settled after review: icon Preview, soft blue Add, neutral Open; Add says where it adds (Add to Intake); Add all names its target and shows no count.
 - 2026-10-20T20:55:47.1288018+05:00 — Library opens on Not added with no All tab; tabs show only when two or more statuses have items, empty tabs hide, and the view moves on when a tab empties (8d9599a0c).
 - 2026-10-20T20:55:50.1311966+05:00 — Rebuilt all containers from this branch on :3000 (make rebuild, 5 services ready, 11 healthy). Branch is 2 behind dev and unpushed; no PR yet.
+- 2026-10-20T22:05:54.6110655+05:00 — PR 394 opened against dev; Codex review found 2 real issues (Add all unmounting mid-batch, unnamed chip dialog), both fixed with tests
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
-Not created yet.
+## Blueprint milestone
+
+SDEV-399, Filter UI improvements. One filter bar for every list, used first on Patients and the Intake template library. The Settings Library page is reworked to match.
+
+**Filter bar** (`components/universal/data/filter-bar/`)
+- One row holds views with counts, search, Filter, Display and the page's own buttons. The filters that are on show as chips beneath it.
+- Filter opens a popover of checkboxes. With a single field, it opens straight on the values. Chips flip between "is" and "is not", reopen their values, and remove.
+- Display holds layout, order and columns in one popover.
+- Below `sm`, the view tabs become a select. Taller rows on touch screens.
+- Every part is optional and controlled, so each page keeps its state where it already lives, usually the address.
+
+**Patients**
+- A Gender filter: `gender=a,b` means any of, and `gender.not=a,b` means none of. The list, the export and the bulk delete all use the same search.
+- The empty state offers "Clear filters" when filters hide everything.
+
+**Intake library** (`/settings/templates`): the status tabs and search use the filter bar.
+
+**Settings > Library**
+- The page's "Patient intake" card is gone. All templates, Intake forms, Screeners and Intake packets are sub-links under Library in the Settings menu, and in the phone menu. They unfold while Library is open. The view lives in `?view=`.
+- Templates are settings rows in a tray per category. Each row has one action, Add or Open, of one width, plus an icon Preview button. Add uses the soft blue info pair, and its tooltip says it adds a draft copy to Intake.
+- The tabs are Not added, Added and Updates. There is no All, and the page opens on Not added. Empty tabs are hidden, and with a single status there are no tabs.
+- "Add all templates" (or the view's own kind) adds what is shown, forms before packets, through the existing batch.
+- The Primary care starter set is the whole Library today. So its banner and the Starter sets link are hidden until a second set exists. The sets page still opens by address.
+- Repeated information is removed: the per-row Added chip, and the title and count over a single category.
+
+## Verification
+
+- [x] Tests were added or updated first
+- [x] Narrow test command and result are listed below
+- [ ] Fresh `make check` passes (not run locally; CI runs it)
+- [x] Review findings are resolved or explicitly deferred
+- [x] Documentation reflects command, configuration, or architecture changes (none needed)
+- [x] No secrets, PHI, production identifiers, or unredacted logs are included
+- [x] Lifted code has provenance headers, an immutable source revision, a ledger row, and direct tests (no lifted code)
+
+- `bun test --isolate` on the filter bar, Patients `_lib`, the Intake library, Settings layout and nav, the Library catalog, packet and adoption tests, and `tests/stack/ui-policy.test.ts`: all pass.
+- `tsc -p apps/web/tsconfig.json --noEmit`: clean. Biome from the repo root at `--diagnostic-level=error` on changed files: clean. `bun run lint:css`: clean.
+- Live checks on a local stack, desktop (1440) and phone (390), with motion on and with reduced motion: no page errors and no horizontal scroll. The Gender filter's "is not" semantics were checked against Medplum.
+- A Codex (gpt-6.1-sol) review of the branch found two issues, both fixed with tests. Add all unmounted itself while it ran, and a chip's values dialog had no name.
+- E2E specs were updated (`patients.spec.ts`, `intake-templates.spec.ts`) but not run locally.
+
+## Architecture and security impact
+
+- Web only. No API, schema or permission change.
+- The new filter is a plain FHIR `gender` search inside the existing clinic compartment.
+- `nav.ts` gains optional `views` on a nav item. Only Library uses it.
+
+<!-- codesmith:footer -->
+---
+<a href="https://app.blacksmith.sh/Summit-EHR/codesmith/summit-ehr/pr/394?autoLogin=true&ref=codesmith_pr_footer"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-dark-v3.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-light-v3.svg"><img alt="View with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-dark-v3.svg"></picture></a> <a href="https://backend.blacksmith.sh/track/enable-autofix?expires=1795107937&installation_model_id=432349&pr_number=394&ref=codesmith_pr_footer&repository=Summit-EHR%2Fsummit-ehr&return_to=https%3A%2F%2Fgithub.com%2FSummit-EHR%2Fsummit-ehr%2Fpull%2F394&signature=bc9978482259229dc5b55e7534a2a444a3f8d4dc0861fc229f6ccfa5ab9596dd"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-light.svg"><img alt="Autofix with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark.svg"></picture></a>
+<sup>Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
+
+<!-- codesmith:autofix:disabled -->
+<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->

@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-411-signin",
   "claimId": "3d4cc55e-3b41-4582-8658-8be17b3fe28b",
   "startedAt": "2026-10-20T18:09:37.8421373+05:00",
-  "updatedAt": "2026-10-20T21:56:24.1729540+05:00",
+  "updatedAt": "2026-10-20T16:59:49Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -20,11 +20,11 @@
     "provider": "github",
     "id": "393",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/393",
-    "state": "open",
-    "isDraft": false,
+    "state": "draft",
+    "isDraft": true,
     "sourceBranch": "feat/sdev-411-signin-redesign",
-    "title": "SDEV-411: Redesign the staff sign-in pages",
-    "updatedAt": "2026-10-20T16:56:10Z",
+    "title": "[Umbrella — do not merge] SDEV-411: Redesign the staff sign-in pages",
+    "updatedAt": "2026-10-20T16:59:49Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -50,7 +50,7 @@ Not established yet.
 
 ## Decisions
 <!-- engineering-memory:decisions:start -->
-- None recorded.
+- PR 393 is now a draft umbrella (do not merge). Proposed split, stacked: 1 privacy page (dev), 2 auth stage + layout + tokens + images (on 1), 3 form parts + signin/forgot/reset pages + tests (on 2); awaiting user go.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -84,10 +84,17 @@ No fixes recorded yet.
 - 2026-10-20T20:56:12.1385566+05:00 — Reset-request page calmer with the sign-in link below the form (944be49a6); Summi mascot can no longer be selected, dragged or long-pressed (c55b87ea2). Checks: tsc and biome clean, 25 auth and colour-policy tests pass; curl shows the images not draggable. Long press on a phone not tried.
 - 2026-10-20T20:56:14.7511304+05:00 — Branch has 2 local commits not pushed (privacy page, mascot). Web rebuilt on :3005 (proxies :4314/:8107) for review; :3000 untouched. No PR yet; before/after screenshots owed.
 - 2026-10-20T21:56:24.1729540+05:00 — PR 393 opened against dev (9 commits, merges cleanly); privacy page and mascot no-select added; legal review of privacy copy pending.
+- 2026-10-20T22:04:05.7964555+05:00 — Split built in .worktrees/sdev-411-split off dev 2d648486e: privacy-page 3a4fa2cae (3 files), auth-stage 2938a64f5 (8), auth-forms 7c66dbd8f (15); each branch checked alone; tip tree equals umbrella plus dev. Not pushed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
+## Umbrella review only — do not merge
+
+This PR holds the whole SDEV-411 change for one-diff review. It will be split into smaller PRs, and only those merge. The split PRs and their merge order will be listed here once they open. Keep this umbrella open for whole-diff reference. Nothing has been merged.
+
+---
+
 ## Summary
 
 Fixes SDEV-411 by redesigning the staff sign-in pages so they read as part of Summit, not a bare form. Sign-in, forgot password and reset password (including invites) now share one two-column layout. The form sits on the left. On the right, an animated stage shows Summi, the mascot, whose eyes follow the pointer or the caret, close while a hidden password is typed, smile on sign-in and shake on a failed attempt.
@@ -129,4 +136,5 @@ Not run: the full test suite, a production build, Playwright e2e, and a real sig
 
 <!-- codesmith:autofix:disabled -->
 <!-- /codesmith:footer -->
+
 <!-- engineering-memory:change-description:end -->
