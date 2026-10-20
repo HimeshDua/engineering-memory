@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-385-fax-referrals",
   "claimId": "4a16188e-3397-4e67-9650-0651bfec663d",
   "startedAt": "2026-10-13T20:53:20.7237780+05:00",
-  "updatedAt": "2026-10-20T16:50:48.0028576+05:00",
+  "updatedAt": "2026-10-20T17:26:31.9141508+05:00",
   "completedAt": null,
   "fixCount": 3,
   "relatedTaskIds": [],
@@ -48,6 +48,7 @@ Not established yet.
 - Open for Maryam: per-page title and printed name (auto-select, cover skip) have no source in the planned records; needs OCR/page index or the helpers go.
 - Fax page minimal restyle (5e69e09a7) reverted in 3536e70dc: user preferred the previous layout.
 - 2026-10-19: align with the plan and Maryam's PRs, not the Summit Next demo. Her packages/core/src/fax is the source of truth; merged origin/faxes&referrals-inbound-referral (B1a-B5) into the frontend branch.
+- Split works on her contract alone: local savedDirectoryEntrySchema, fax-not-configured matched by her 503 message, accept/decline/book/call as direct Task writes per plan (only close/seen/cancel audited); our backend fixes 42832dd5e, ac66509b2, c8e6f2e50 stay on the umbrella for Maryam
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -129,6 +130,8 @@ Not established yet.
 - 2026-10-20T16:16:54.9617483+05:00 — GPT-6.1 Sol high browser loop reproduced referral audit409 after clinical writes. Fixed explicit lifecycle audit actions with scoped Task evidence and stale chart footer in c8e6f2e50; independent review found no blocking issues. Browser retests passed Accept, Seen, Decline, Book, Call, Cancel, chart status and Provider/Reception route gates. Five isolated synthetic referrals retained with IDs in ignored browser-verification.md. Fix committed locally, not pushed.
 - 2026-10-20T16:32:02.4389212+05:00 — Committed ac66509b2 for explicit disabled-fax configuration messaging with 26 targeted tests, scoped typechecks and lint passing; root browser verified the real disabled state. Committed 367b0c8bb for empty referral attachment guidance; 7 DOM tests, scoped web typecheck, lint and real browser verification passed. Local test-only preview requested and in progress; real fax remains blocked by missing Telnyx configuration.
 - 2026-10-20T16:50:48.0028576+05:00 — Committed 8b89af142 isolated local frontend preview. Fresh Playwright context renders real Settings Fax, Fax and Referrals against synthetic in-memory responses; real backend and external operations blocked. Three-screen smoke including PDF rendering, cover save and referral accept passed with 89 mocked requests and zero errors. Four fixture tests, scoped typecheck and lint pass. Independent Sonnet review found no isolation blockers. Interactive mode requires desktop display and was not run here. Failed proxy experiment preserved in ignored temporary folder. Branch clean; changes not pushed.
+- 2026-10-20T17:24:06.9958934+05:00 — Split the frontend into 4 stacked local branches on Maryam B5 (faxes&referrals-inbound-referral), web only, each under 3000 lines: fe-1-settings 1701, fe-2-data 2783, fe-3-shared 1887, fe-4-pages 3000; worktree .worktrees/sdev-385-split; not pushed
+- 2026-10-20T17:26:31.9141508+05:00 — Pushed and opened stacked frontend PRs 376 (FE1 Settings, base faxes&referrals-inbound-referral), 377 (FE2 data), 378 (FE3 hooks and Send fax), 379 (FE4 pages); merge after Maryam 332-348, no squash
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
