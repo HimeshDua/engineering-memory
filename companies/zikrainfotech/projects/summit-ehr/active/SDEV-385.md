@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-385-fax-referrals",
   "claimId": "4a16188e-3397-4e67-9650-0651bfec663d",
   "startedAt": "2026-10-13T20:53:20.7237780+05:00",
-  "updatedAt": "2026-10-20T15:34:37.6706992+05:00",
+  "updatedAt": "2026-10-20T16:16:57.4772623+05:00",
   "completedAt": null,
   "fixCount": 3,
   "relatedTaskIds": [],
@@ -75,6 +75,7 @@ Not established yet.
 - After review fixes: tsc clean, biome on 6 files, 99 tests pass (lib/fax, core fax, settings fax dom, ui-policy, ui-shell).
 - 42832dd5e: tsc clean, biome on 11 files, 122 tests pass incl. apps/api fax directory/send/settings tests.
 - 74 distinct targeted tests passed; changed-file typecheck and lint passed; independent fax and referral reviews completed and actionable findings fixed. No live delivery or browser check; local fax API remains blocked by missing Telnyx configuration.
+- Final browser-fix checks: 63 targeted tests passed; six-file lint and scoped web/API typechecks passed. Fax settings/send/file/junk/PDF and report close remain unverified in browser because fax configuration and active line are missing. Synthetic screenshot and full coverage matrix are in ignored .tmp/sdev-385/browser/ and browser-verification.md.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -125,6 +126,7 @@ Not established yet.
 - 2026-10-20T14:40:49.7754639+05:00 — Stack rebuilt from the frontend worktree (user asked). Fax nav now shows with a real or dummy line (session.fax.enabled is false locally: SUMMIT_FAX_ENABLED unset, no real line); remove the dummy half at F1.
 - 2026-10-20T15:11:55.8428880+05:00 — F1 committed as f4040f76c: settings use authenticated API and navigation uses session fax.enabled. Ten targeted DOM tests and lint passed; independent Claude Sonnet 5.5 review found no actionable bugs.
 - 2026-10-20T15:34:37.6706992+05:00 — Committed F1 f4040f76c, F2/F3 8d2cc070c, F4/F5 1df663f6a. Working tree clean. User approved dummy-file removal; nine files archived in ignored .tmp/sdev-385/obsolete-dummy-modules.tar.gz before deletion. No push, PR or merge. Recommend synthetic Medplum seeds for local reads.
+- 2026-10-20T16:16:54.9617483+05:00 — GPT-6.1 Sol high browser loop reproduced referral audit409 after clinical writes. Fixed explicit lifecycle audit actions with scoped Task evidence and stale chart footer in c8e6f2e50; independent review found no blocking issues. Browser retests passed Accept, Seen, Decline, Book, Call, Cancel, chart status and Provider/Reception route gates. Five isolated synthetic referrals retained with IDs in ignored browser-verification.md. Fix committed locally, not pushed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
