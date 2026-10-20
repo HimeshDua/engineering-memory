@@ -10,7 +10,7 @@
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-422-library-redesign`
 - Change request: github #399 (open): https://github.com/Summit-EHR/summit-ehr/pull/399
 - Fixes recorded: 0
-- Updated: 2026-10-20T22:33:13.7198739+05:00
+- Updated: 2026-10-20T17:42:07Z
 
 ## SDEV-399: Filter UI improvements: shared FilterBar for Patients and Templates
 
@@ -20,7 +20,7 @@
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-399-filter-bar`
 - Change request: github #394 (draft): https://github.com/Summit-EHR/summit-ehr/pull/394
 - Fixes recorded: 0
-- Updated: 2026-10-20T22:33:10.2378381+05:00
+- Updated: 2026-10-20T17:42:06Z
 
 ## SDEV-411-AUTH-VALIDATION: Fix auth validation announcements in PR 397
 

@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-399-filter-bar",
   "claimId": "108d0ec1-62c2-4d34-a72d-fbdaaaee84d9",
   "startedAt": "2026-10-20T17:58:39.4420102+05:00",
-  "updatedAt": "2026-10-20T22:33:10.2378381+05:00",
+  "updatedAt": "2026-10-20T17:42:06Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": true,
     "sourceBranch": "feat/sdev-399-filter-bar",
     "title": "[Umbrella] SDEV-399 + SDEV-422: one filter bar for lists, and the Library page redesign",
-    "updatedAt": "2026-10-20T17:21:35Z",
+    "updatedAt": "2026-10-20T17:42:06Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Patients and Templates share one compact filter bar (tabs with counts, search, Filter chips, Display menu), and the template Library is calmer: settings-style rows, opens on Not added, with Patient intake listed under Library.
+Patients and Intake share one filter bar; Library batch progress now stays visible until completion, and patient sorting uses one field definition.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -70,6 +70,10 @@ No fixes recorded yet.
 ## Verification performed
 <!-- engineering-memory:verification:start -->
 - 132 targeted tests pass (patients, templates, filter-bar); web tsc and biome clean on changed files; live browser check on :3004 incl. Medplum gender:not semantics; full rebuild on :3000 healthy. E2E specs not run (CI).
+- Review fixes: batch regression failed before the fix and passed afterward; eight Library catalog tests passed.
+- Nine focused sort and filter-bar tests passed; Biome checks passed on all six changed files; diff whitespace checks passed.
+- Browser indicator assertion updated but not executed; no browser, build, or typecheck run.
+- Fixes pushed to PR 398 at c2319e9fd, PR 399 at f1295ad4a, and umbrella PR 394 at 4f75f0029. Relevant file contents match across the stack and umbrella.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -88,6 +92,7 @@ No fixes recorded yet.
 - 2026-10-20T22:05:54.6110655+05:00 — PR 394 opened against dev; Codex review found 2 real issues (Add all unmounting mid-batch, unnamed chip dialog), both fixed with tests
 - 2026-10-20T22:22:06.1218556+05:00 — Split: PR 398 (feat/sdev-399-filter-bar-core, base dev) carries SDEV-399; PR 399 (SDEV-422) stacks on it; umbrella PR 394 stays open as draft
 - 2026-10-20T22:33:10.2378381+05:00 — After screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-10-19\SDEV-399-after.png
+- 2026-10-20T22:39:19.9577102+05:00 — Task resumed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
