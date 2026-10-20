@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/pr397-validation",
   "claimId": "72e08eb2-d659-4a93-ae12-7bcf7fe8f101",
   "startedAt": "2026-10-20T22:19:33.8269693+05:00",
-  "updatedAt": "2026-10-20T22:22:22.9041750+05:00",
+  "updatedAt": "2026-10-20T17:30:12Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "web/sdev-411-auth-forms",
     "title": "[3/3] SDEV-411: Redesign the sign-in, reset and invite forms",
-    "updatedAt": "2026-10-20T17:21:10Z",
+    "updatedAt": "2026-10-20T17:30:12Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Auth field validation errors now announce even when the invalid field retains focus. PR 397 fix pushed as 139101f3c.
+Reviewed all three auth stack PRs. Kept privacy unchanged; simplified stage lifecycle and colour uploads in PR 396, and shared page shells and button rendering in PR 397. Preserved auth behavior and removed 22 production lines.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -67,6 +67,9 @@ No fixes recorded yet.
 <!-- engineering-memory:verification:start -->
 - Both DOM regression cases failed before the fix and passed afterward.
 - Ten focused tests, targeted lint and git diff whitespace checks passed. No browser or screen-reader checks ran.
+- Fourteen targeted test entries passed, including DOM fixtures and the sign-in contract. Eight sign-in view HTML outputs matched byte-for-byte before and after.
+- Targeted lint passed with two existing img-element warnings in the stage. No typecheck, build, browser or screen-reader checks ran.
+- Cross-provider review was rejected by automatic approval review for private source export. Independent local Sol/medium review found no actionable issues.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -74,10 +77,13 @@ No fixes recorded yet.
 - 2026-10-20T22:19:33.8269693+05:00 — Task claimed.
 - 2026-10-20T22:21:33.3169738+05:00 — Change-request branch mismatch accepted: Isolated fix branch pushed directly to the existing PR head.
 - 2026-10-20T22:22:22.9041750+05:00 — Task resumed.
+- 2026-10-20T22:31:07.3510966+05:00 — Pushed stage a4b92e975 and forms d530695e9 atomically. Stack history preserved through merge 1cb92a87c; no force push.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
+https://docs.google.com/videos/d/1qdMDHbC-aBHITDy21BPA6tw7lvb4YjpmgHzyxqOc2IE/play?usp=sharing
+
 Redesign the sign-in, forgot-password and reset-password forms (including invites) to fit the new auth layout, with clearer errors and focus handling. Medplum login, MFA, email code, profile selection, reset request and `auth/setpassword` calls are unchanged.
 
 What changes for staff:
@@ -108,11 +114,4 @@ Step **3/3** of the SDEV-411 sign-in redesign stack. Base: `web/sdev-411-auth-st
 
 Merge in order: privacy page → auth stage → auth forms. **Use a regular merge commit for steps 1 and 2; do not squash while a later branch depends on them.** Only step 3 may be squashed.
 
-<!-- codesmith:footer -->
----
-<a href="https://app.blacksmith.sh/Summit-EHR/codesmith/summit-ehr/pr/397?autoLogin=true&ref=codesmith_pr_footer"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-dark-v3.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-light-v3.svg"><img alt="View with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-dark-v3.svg"></picture></a> <a href="https://backend.blacksmith.sh/track/enable-autofix?expires=1795108246&installation_model_id=432349&pr_number=397&ref=codesmith_pr_footer&repository=Summit-EHR%2Fsummit-ehr&return_to=https%3A%2F%2Fgithub.com%2FSummit-EHR%2Fsummit-ehr%2Fpull%2F397&signature=018e2eb35dddb9d7f4bc672f50bff9fded86805f1e4116f3ee8dc623a8af9261"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-light.svg"><img alt="Autofix with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark.svg"></picture></a>
-<sup>Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
-
-<!-- codesmith:autofix:disabled -->
-<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->
