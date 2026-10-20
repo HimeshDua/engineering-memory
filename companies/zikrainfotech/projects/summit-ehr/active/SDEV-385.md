@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-385-fax-referrals",
   "claimId": "4a16188e-3397-4e67-9650-0651bfec663d",
   "startedAt": "2026-10-13T20:53:20.7237780+05:00",
-  "updatedAt": "2026-10-20T15:11:55.8428880+05:00",
+  "updatedAt": "2026-10-20T15:34:37.6706992+05:00",
   "completedAt": null,
   "fixCount": 3,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Staff get Settings → Fax (numbers, cover sheet, directory) and a Fax menu item shown only with a fax line, on dummy data until the fax backend merges.
+Fax settings, fax workflows and referrals now use the real API and Medplum; obsolete dummy data is removed.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -74,6 +74,7 @@ Not established yet.
 - Alignment: tsc --build clean (after bun install for pdf-lib); biome check on 18 edited files; 98 tests pass (lib/fax, core fax, settings fax dom, ui-policy, ui-shell). No browser check: the :3002 container is stopped.
 - After review fixes: tsc clean, biome on 6 files, 99 tests pass (lib/fax, core fax, settings fax dom, ui-policy, ui-shell).
 - 42832dd5e: tsc clean, biome on 11 files, 122 tests pass incl. apps/api fax directory/send/settings tests.
+- 74 distinct targeted tests passed; changed-file typecheck and lint passed; independent fax and referral reviews completed and actionable findings fixed. No live delivery or browser check; local fax API remains blocked by missing Telnyx configuration.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -123,6 +124,7 @@ Not established yet.
 - 2026-10-19T23:39:24.7400366+05:00 — Fixed on our branch (42832dd5e), in Maryam's B1a code: fax number inside the send to-union now 422 invalid-fax-number; SavedDirectoryEntry with required id; directory create returns the new id (was missing). Belongs in PR #332; tell Maryam, don't comment on her PR.
 - 2026-10-20T14:40:49.7754639+05:00 — Stack rebuilt from the frontend worktree (user asked). Fax nav now shows with a real or dummy line (session.fax.enabled is false locally: SUMMIT_FAX_ENABLED unset, no real line); remove the dummy half at F1.
 - 2026-10-20T15:11:55.8428880+05:00 — F1 committed as f4040f76c: settings use authenticated API and navigation uses session fax.enabled. Ten targeted DOM tests and lint passed; independent Claude Sonnet 5.5 review found no actionable bugs.
+- 2026-10-20T15:34:37.6706992+05:00 — Committed F1 f4040f76c, F2/F3 8d2cc070c, F4/F5 1df663f6a. Working tree clean. User approved dummy-file removal; nine files archived in ignored .tmp/sdev-385/obsolete-dummy-modules.tar.gz before deletion. No push, PR or merge. Recommend synthetic Medplum seeds for local reads.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
