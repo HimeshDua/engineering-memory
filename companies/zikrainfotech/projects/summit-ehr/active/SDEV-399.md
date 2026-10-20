@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-399-filter-bar",
   "claimId": "108d0ec1-62c2-4d34-a72d-fbdaaaee84d9",
   "startedAt": "2026-10-20T17:58:39.4420102+05:00",
-  "updatedAt": "2026-10-20T17:21:35Z",
+  "updatedAt": "2026-10-20T22:22:06.1218556+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -86,6 +86,7 @@ No fixes recorded yet.
 - 2026-10-20T20:55:47.1288018+05:00 — Library opens on Not added with no All tab; tabs show only when two or more statuses have items, empty tabs hide, and the view moves on when a tab empties (8d9599a0c).
 - 2026-10-20T20:55:50.1311966+05:00 — Rebuilt all containers from this branch on :3000 (make rebuild, 5 services ready, 11 healthy). Branch is 2 behind dev and unpushed; no PR yet.
 - 2026-10-20T22:05:54.6110655+05:00 — PR 394 opened against dev; Codex review found 2 real issues (Add all unmounting mid-batch, unnamed chip dialog), both fixed with tests
+- 2026-10-20T22:22:06.1218556+05:00 — Split: PR 398 (feat/sdev-399-filter-bar-core, base dev) carries SDEV-399; PR 399 (SDEV-422) stacks on it; umbrella PR 394 stays open as draft
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
