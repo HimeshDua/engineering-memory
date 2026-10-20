@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-385-fax-referrals",
   "claimId": "4a16188e-3397-4e67-9650-0651bfec663d",
   "startedAt": "2026-10-13T20:53:20.7237780+05:00",
-  "updatedAt": "2026-10-20T16:16:57.4772623+05:00",
+  "updatedAt": "2026-10-20T16:32:02.4389212+05:00",
   "completedAt": null,
   "fixCount": 3,
   "relatedTaskIds": [],
@@ -127,6 +127,7 @@ Not established yet.
 - 2026-10-20T15:11:55.8428880+05:00 — F1 committed as f4040f76c: settings use authenticated API and navigation uses session fax.enabled. Ten targeted DOM tests and lint passed; independent Claude Sonnet 5.5 review found no actionable bugs.
 - 2026-10-20T15:34:37.6706992+05:00 — Committed F1 f4040f76c, F2/F3 8d2cc070c, F4/F5 1df663f6a. Working tree clean. User approved dummy-file removal; nine files archived in ignored .tmp/sdev-385/obsolete-dummy-modules.tar.gz before deletion. No push, PR or merge. Recommend synthetic Medplum seeds for local reads.
 - 2026-10-20T16:16:54.9617483+05:00 — GPT-6.1 Sol high browser loop reproduced referral audit409 after clinical writes. Fixed explicit lifecycle audit actions with scoped Task evidence and stale chart footer in c8e6f2e50; independent review found no blocking issues. Browser retests passed Accept, Seen, Decline, Book, Call, Cancel, chart status and Provider/Reception route gates. Five isolated synthetic referrals retained with IDs in ignored browser-verification.md. Fix committed locally, not pushed.
+- 2026-10-20T16:32:02.4389212+05:00 — Committed ac66509b2 for explicit disabled-fax configuration messaging with 26 targeted tests, scoped typechecks and lint passing; root browser verified the real disabled state. Committed 367b0c8bb for empty referral attachment guidance; 7 DOM tests, scoped web typecheck, lint and real browser verification passed. Local test-only preview requested and in progress; real fax remains blocked by missing Telnyx configuration.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

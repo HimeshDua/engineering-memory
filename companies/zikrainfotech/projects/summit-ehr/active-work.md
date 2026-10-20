@@ -10,7 +10,7 @@
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/fix-sdev-392-hide-pending-providers`
 - Change request: github #372 (open): https://github.com/Summit-EHR/summit-ehr/pull/372
 - Fixes recorded: 3
-- Updated: 2026-10-20T16:30:36.6838351+05:00
+- Updated: 2026-10-20T16:34:55.1426005+05:00
 
 ## SDEV-385: Faxes and referrals prototype
 
@@ -20,7 +20,7 @@
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-385-fax-referrals`
 - Change request: Not opened
 - Fixes recorded: 3
-- Updated: 2026-10-20T16:16:57.4772623+05:00
+- Updated: 2026-10-20T16:32:02.4389212+05:00
 
 ## PR-VIDEO-KIT: Review needed: local PR video tooling
 

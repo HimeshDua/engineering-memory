@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/fix-sdev-392-hide-pending-providers",
   "claimId": "ccd91c90-58e0-4820-a108-36947279a2cb",
   "startedAt": "2026-10-20T15:30:11.5253002+05:00",
-  "updatedAt": "2026-10-20T16:30:36.6838351+05:00",
+  "updatedAt": "2026-10-20T16:34:55.1426005+05:00",
   "completedAt": null,
   "fixCount": 3,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "fix/sdev-392-hide-pending-providers",
     "title": "fix(scheduling): hide providers with pending invites [SDEV-392]",
-    "updatedAt": "2026-10-20T11:29:58Z",
+    "updatedAt": "2026-10-20T11:34:30Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -100,30 +100,38 @@ The settings UI maps all active provider members, including pending invitees. Ex
 - 2026-10-20T15:46:33.5738514+05:00 — Ready for user review. Before screenshot is already supplied in the conversation. After screenshot for the weekly demo remains pending; browser validation was not authorized.
 - 2026-10-20T16:30:35.0301995+05:00 — User authorized push and PR creation. Pushed fix/sdev-392-hide-pending-providers and opened https://github.com/Summit-EHR/summit-ehr/pull/372 against dev. Registered the PR with the T3 thread.
 - 2026-10-20T16:30:36.6838351+05:00 — User will review later and requested no interruptions or containers. No containers, servers or browser checks started. No merge or deployment performed. Screenshot follow-up deferred to respect that request.
+- 2026-10-20T16:34:55.1426005+05:00 — Updated PR 372 description at user request with a clearer behavior summary, implementation details and verification limits. Read back the live description and verified it matches the prepared text. No product code changed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
-## Blueprint milestone
+## Summary
 
-SDEV-392: Hide pending invitees from organization scheduling settings. Accepted providers remain available and appear after refresh when their invite is accepted.
+Fixes SDEV-392 by hiding providers with pending invitations from organization scheduling settings. Accepted providers remain visible. After a provider accepts their invitation, refreshing settings makes them available for scheduling setup.
 
-Reuse the existing invitation state and remove the unreachable pending badges and action branches. This reduces the production component by 16 lines. No reseeding is required.
+Previously, pending invitees appeared in the provider list with an "Invite pending" badge, even though they could not be scheduled. The list now excludes them for both administrators and reception staff, including invitees with an existing schedule. If every provider is pending, the page shows its normal empty state.
+
+## Implementation
+
+- Reuse the existing invitation status to filter provider rows.
+- Remove redundant pending-invite badges, helper text and action branches, reducing production code by 16 lines.
+- Preserve server-side authorization, booking guards and existing scheduling records.
+- Keep former-provider cleanup available and document how administrators can disable earlier schedules.
+
+No reseeding or organization reset is required.
 
 ## Verification
 
-- [x] Tests were updated first; four DOM regression cases failed before implementation.
-- [x] `bun test apps/web/src/components/scheduling/__tests__/settings-leftover-provider.dom.test.tsx apps/web/src/components/scheduling/__tests__/reui-calendar-adapter.test.ts` passed: 11 top-level tests, including a wrapper running 15 DOM cases.
-- [x] `bun scripts/workspace-bin.mjs biome check apps/web/src/components/scheduling/settings/settings-workspace.tsx apps/web/src/components/scheduling/__tests__/fixtures/settings-leftover-provider.dom.tsx` passed.
-- [x] `git diff origin/dev...HEAD --check` passed. Merge-tree check against current dev was clean.
-- [x] Self-review and independent read-only Sonnet review found no blocking issues. Documentation reflects the new behavior.
-- [ ] Full `make check` was not run under the requested targeted-check limit. Browser validation, builds, typechecking and Git commit hooks were not run. No containers or servers were started.
+Regression coverage includes pending providers with and without schedules, missing memberships, accepted providers awaiting setup, all-pending lists, and refresh after invitation acceptance.
 
-Coverage includes pending invitees with and without schedules, missing memberships, accepted unconfigured members, all-pending empty states, acceptance on refresh, and existing former-provider cleanup.
+Passed:
 
-## Architecture and security impact
+- `bun test apps/web/src/components/scheduling/__tests__/settings-leftover-provider.dom.test.tsx apps/web/src/components/scheduling/__tests__/reui-calendar-adapter.test.ts` — 11 top-level tests, including a wrapper exercising 15 DOM cases.
+- `bun scripts/workspace-bin.mjs biome check apps/web/src/components/scheduling/settings/settings-workspace.tsx apps/web/src/components/scheduling/__tests__/fixtures/settings-leftover-provider.dom.tsx`.
+- `git diff origin/dev...HEAD --check`.
+- Self-review and independent read-only review found no blocking issues. The merge-tree check against dev was clean when the PR opened.
 
-Presentation change only. Server authorization and pending-invite booking guards remain intact. Existing schedules are retained; Team deactivation and the scheduling API still support disabling them. No package boundaries, dependencies, infrastructure, secrets or clinical data changed. No external code was copied.
+Full checks, builds, typechecking, browser validation and Git commit hooks were not run. No containers or servers were started.
 
 <!-- codesmith:footer -->
 ---
