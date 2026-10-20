@@ -5,18 +5,29 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-411",
   "title": "Login page UI redesign",
-  "status": "in_progress",
+  "status": "change_open",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "feat/sdev-411-signin-redesign",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-411-signin",
   "claimId": "3d4cc55e-3b41-4582-8658-8be17b3fe28b",
   "startedAt": "2026-10-20T18:09:37.8421373+05:00",
-  "updatedAt": "2026-10-20T20:56:42.4400233+05:00",
+  "updatedAt": "2026-10-20T21:56:24.1729540+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Open PRs 182/359/376/378/379 touch deps, PR video and fax; none touch the auth pages. Old auth branches are merged history.",
-  "changeRequest": null
+  "changeRequest": {
+    "provider": "github",
+    "id": "393",
+    "url": "https://github.com/Summit-EHR/summit-ehr/pull/393",
+    "state": "open",
+    "isDraft": false,
+    "sourceBranch": "feat/sdev-411-signin-redesign",
+    "title": "SDEV-411: Redesign the staff sign-in pages",
+    "updatedAt": "2026-10-20T16:56:10Z",
+    "mergedAt": null,
+    "closedAt": null
+  }
 }
 engineering-memory:metadata:end -->
 
@@ -72,9 +83,50 @@ No fixes recorded yet.
 - 2026-10-20T20:56:09.7601245+05:00 — Added a marketing privacy page (5ae7b8fae) built only from existing marketing parts, since the auth footer and cookie banner linked to a page that did not exist; no marketing files edited, so the hash-pinned tests are untouched.
 - 2026-10-20T20:56:12.1385566+05:00 — Reset-request page calmer with the sign-in link below the form (944be49a6); Summi mascot can no longer be selected, dragged or long-pressed (c55b87ea2). Checks: tsc and biome clean, 25 auth and colour-policy tests pass; curl shows the images not draggable. Long press on a phone not tried.
 - 2026-10-20T20:56:14.7511304+05:00 — Branch has 2 local commits not pushed (privacy page, mascot). Web rebuilt on :3005 (proxies :4314/:8107) for review; :3000 untouched. No PR yet; before/after screenshots owed.
+- 2026-10-20T21:56:24.1729540+05:00 — PR 393 opened against dev (9 commits, merges cleanly); privacy page and mascot no-select added; legal review of privacy copy pending.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
-Not created yet.
+## Summary
+
+Fixes SDEV-411 by redesigning the staff sign-in pages so they read as part of Summit, not a bare form. Sign-in, forgot password and reset password (including invites) now share one two-column layout. The form sits on the left. On the right, an animated stage shows Summi, the mascot, whose eyes follow the pointer or the caret, close while a hidden password is typed, smile on sign-in and shake on a failed attempt.
+
+Medplum login, MFA, email code, profile selection, reset request and `auth/setpassword` calls are unchanged.
+
+Also adds the public `/privacy` page that the auth footer, the cookie banner and the sitemap already link to.
+
+## Implementation
+
+- **Layout and stage:** `AuthLayout` holds the shell. `AuthStage` draws a WebGL field whose colours come from new `--auth-*` tokens in `globals.css`, so there are no colour literals in code. It falls back to a CSS gradient without WebGL. The stage pauses after 8 idle seconds, has a pause toggle and honours reduced motion. Below `lg` it is hidden and a small Summi sits by the logo.
+- **Shared form parts:** `AuthButton` owns the busy contract (spinner, `aria-busy`, visible label). `AuthInput` takes an `error` prop and wires its description. `EmailInput` and `emailProblem` replace two copies of the email field and its check. `PasswordInput` (show/hide toggle, Caps Lock hint) is built on `AuthInput`. `CodeInput` is one real input over six slots, so paste, one-time-code autofill and screen readers work. `useResendCooldown` drives the 30-second resend waits.
+- **Focus and errors:** each new step moves focus to its first field, or else to its heading. A rejected password is selected for retyping. A rejected code is cleared and refocused, and is announced once. The reset page's 8-character rule turns red rather than repeating itself as an error, and a failed reset offers a new link.
+- **Reset exit:** the done view leaves by a full page load, so a session the reset cleared cannot skip sign-in.
+- **Privacy page:** built only from existing marketing primitives. No hash-pinned marketing file is edited.
+
+## Review notes
+
+- The privacy copy is a draft that states only what the code does today. It needs legal review, and a contact address, before it is relied on.
+- The 8-character minimum is taken from Medplum's `setpassword` rule and has not been checked against a live server.
+- Workspace rows show the profile name only, because the login response carries no clinic data.
+
+## Verification
+
+Passed:
+
+- `bun test apps/web/src/components/auth tests/stack/signin-copy.test.ts tests/stack/ui-foundation.test.ts tests/stack/mira-migration.test.ts tests/stack/ui-shell.test.ts tests/stack/ui-policy.test.ts tests/stack/password-reset-route.test.ts`: 55 tests.
+- `bun test tests/stack/ui-policy.test.ts tests/stack/landing-migration.test.ts` after the privacy page: 20 tests.
+- `tsc --noEmit -p apps/web`, `biome check --diagnostic-level=error` on the changed auth files, `bun run lint:css`, and `git diff origin/dev...HEAD --check`.
+- Two independent read-only reviews. The first found 3 issues (a reset exit that could skip sign-in, focus lost after "Not you?", WebGL objects never freed) and the second found 1 (a code error announced twice). All are fixed.
+- `/signin`, `/forgot-password` and `/privacy` were served from a branch web container and checked with curl. The page was also reviewed by eye in a browser.
+
+Not run: the full test suite, a production build, Playwright e2e, and a real sign-in through the branch container. The merge-tree check against `dev` was clean when the PR opened.
+
+<!-- codesmith:footer -->
+---
+<a href="https://app.blacksmith.sh/Summit-EHR/codesmith/summit-ehr/pr/393?autoLogin=true&ref=codesmith_pr_footer"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-dark-v3.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-light-v3.svg"><img alt="View with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-dark-v3.svg"></picture></a> <a href="https://backend.blacksmith.sh/track/enable-autofix?expires=1795107369&installation_model_id=432349&pr_number=393&ref=codesmith_pr_footer&repository=Summit-EHR%2Fsummit-ehr&return_to=https%3A%2F%2Fgithub.com%2FSummit-EHR%2Fsummit-ehr%2Fpull%2F393&signature=ad4afca24ebee9c86ee55f851d696c36db251c46bca7db3e8bdfcd2320481c24"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-light.svg"><img alt="Autofix with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark.svg"></picture></a>
+<sup>Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
+
+<!-- codesmith:autofix:disabled -->
+<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->
