@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr",
   "claimId": "e5b55e87-404d-454a-bc29-6a11ba39831d",
   "startedAt": "2026-10-16T20:53:04.2591187+05:00",
-  "updatedAt": "2026-10-20T15:27:44.7947433+05:00",
+  "updatedAt": "2026-10-20T15:41:23.1984754+05:00",
   "completedAt": null,
   "fixCount": 5,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "codex/pr-video-tooling",
     "title": "[Umbrella — do not merge] Add one-command local PR video tooling",
-    "updatedAt": "2026-10-19T17:45:52Z",
+    "updatedAt": "2026-10-20T10:39:52Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Reviewers get a PR video from three commands (prepare, record, publish) with a fixed local origin and about half the kit code.
+Developers can record PR videos with reliable session ownership, distinct scenario evidence, and consistent backend exclusions.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -107,6 +107,9 @@ Not established yet.
 - 2026-10-19T22:46:19.3964751+05:00 — Live-run fixes 80532606 pushed to #359 and cherry-picked onto umbrella #349 as a00fa26b; both PR bodies updated; 65 kit tests pass on the umbrella
 - 2026-10-19T22:47:29.5705919+05:00 — Change-request branch mismatch accepted: Task covers the umbrella plus its split stack; the record is bound to umbrella PR 349
 - 2026-10-20T15:27:44.7947433+05:00 — Resumed to fix the audit findings: unsafe PID-based stop, concurrent serve ownership, duplicate scenario coverage, and inconsistent backend classifiers. Changes stay in their owning split layers and merge forward without rewriting history; umbrella will receive the same final kit.
+- 2026-10-20T15:36:53.2641226+05:00 — Audit fixes implemented in their owning layers with failing-then-passing regressions. Independent Claude Sonnet review approved; its low finding about queued startup stop is documented and tested. Integrated kit tests pass 71/71 with no skips; pinned Biome check passes all six changed modules/tests. Manual integration preserved custom ports and warmPages; focused follow-up review is in progress. No live Docker/browser/publish or full project gate was run.
+- 2026-10-20T15:40:51.3825917+05:00 — Completed audit fixes and pushed existing PR branches without rewriting history: PR356 c43ec4e2a, PR357 b87b44614, PR358 c424ba439, PR359 da0b6d1c3, umbrella PR349 353e208ee. PR355 unchanged. Independent Claude integration review approved with no remaining actionable findings and reran 18 targeted tests. Original three medium and one low findings are resolved; follow-up low startup-stop clarity is documented and tested. Umbrella kit matches the 71-test verified top exactly. PR descriptions updated; nothing merged.
+- 2026-10-20T15:41:23.1984754+05:00 — Change-request branch mismatch accepted: Review fixes span the existing stack; PR349 remains the umbrella record.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -156,7 +159,18 @@ The checks catch honest mistakes, not attackers:
 - One tracked skill copy; real, redacted errors; hardlink installs (warm install 15.5 s → 2.4 s).
 - Kit source ~3,450 → ~1,900 lines; tests 2,555 → ~1,130 lines. CI now runs the kit tests.
 
-## Verification
+## Audit fixes
+
+- Live session ownership replaces stored-PID checks. Concurrent `serve` starts cannot overwrite one another, and `stop` only contacts the live owner.
+- Each scenario names a distinct test, and each report result can satisfy only one scenario.
+- Preparation and profile validation share one backend-path classifier, including seed, local and migration scripts.
+- Startup-stop behavior is documented and tested. Custom ports and page warm-up remain intact.
+
+The fixes live in their owning split layers and flow forward through regular merges. This umbrella contains the same final kit as #359.
+
+Verification: 71/71 kit unit tests passed with no skips; Biome checks passed all six changed modules/tests. Two independent Claude review rounds approved the fixes and their integration. These checks use mocked Docker/app startup and real temporary local control sockets. No live Docker/browser run, upload, full build or typecheck was performed for these audit fixes.
+
+## Earlier verification
 
 - 49 kit tests passed under `node --test` and `bun test` before the live run; Biome lint clean. Each split branch was checked on its own.
 - Stack tests for compose, Medplum bootstrap and Make commands passed.
