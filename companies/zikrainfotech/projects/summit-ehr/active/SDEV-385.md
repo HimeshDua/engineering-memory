@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-385-fax-referrals",
   "claimId": "4a16188e-3397-4e67-9650-0651bfec663d",
   "startedAt": "2026-10-13T20:53:20.7237780+05:00",
-  "updatedAt": "2026-10-20T13:41:20Z",
+  "updatedAt": "2026-10-20T20:56:45.2302158+05:00",
   "completedAt": null,
   "fixCount": 3,
   "relatedTaskIds": [],
@@ -90,6 +90,7 @@ Not established yet.
 - Final browser-fix checks: 63 targeted tests passed; six-file lint and scoped web/API typechecks passed. Fax settings/send/file/junk/PDF and report close remain unverified in browser because fax configuration and active line are missing. Synthetic screenshot and full coverage matrix are in ignored .tmp/sdev-385/browser/ and browser-verification.md.
 - PR stack review fixes: 156 targeted tests pass; Biome lint and format pass across 30 changed files. No typecheck, build, browser, dev server or full-suite run. Independent Claude Opus review found stale linked-cache behavior, duplicate directory reads and two UI details; all fixed, with a focused Claude Sonnet follow-up reporting no remaining findings.
 - CI follow-up starting PR377: all three validation jobs failed TS2375 on performer undefined in the inbound referral fixture. Replaced it with an empty performer list; five targeted tests, one-file Biome check and whitespace check pass. Fix 609791258 merged forward to PR378 and PR379; fresh CI will be watched in T3.
+- Per fix: targeted DOM tests, scoped typechecks and lint; browser loop on the isolated preview; Codex and Sonnet reviews of PRs 376-379 fixed. E2E and full suite left to CI.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -148,6 +149,7 @@ Not established yet.
 - 2026-10-20T18:19:02.5435330+05:00 — Implementing reviewed PR stack 376-379 in existing sdev-385-split worktree. Settings draft isolation and inbound office hydration fixed with regressions. Shared referral Task construction removes web/API duplication. Changes committed to owning branches and merged forward without rewriting history.
 - 2026-10-20T18:33:25.8241253+05:00 — Change-request branch mismatch accepted: The original umbrella is retained; reviewed implementation is the four-PR frontend stack 376-379 in sdev-385-split, with 379 as its top.
 - 2026-10-20T18:34:04.2787975+05:00 — Pushed review fixes without force or history rewrite: PR376 01749c0c5, PR377 f02f45366, PR378 42a02536f, PR379 7f8ddc46b. All four descriptions updated and PRs linked in T3. Existing umbrella preserved; split worktree clean. After screenshot requested, not received.
+- 2026-10-20T20:56:20.0880651+05:00 — 18:41 local: fixed a test that used an invalid empty referral performer list (609791258) and merged FE2 into FE3 into FE4 locally; stack tips now match origin.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
