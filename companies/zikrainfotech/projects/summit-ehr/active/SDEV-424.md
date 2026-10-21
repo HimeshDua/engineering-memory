@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-424-responsive-signin",
   "claimId": "d04fcec7-e86e-4ee3-839b-dfd5e083dc08",
   "startedAt": "2026-10-21T15:52:08.5604582+05:00",
-  "updatedAt": "2026-10-21T15:54:11.4233345+05:00",
+  "updatedAt": "2026-10-21T16:13:00.9835797+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -64,6 +64,8 @@ No fixes recorded yet.
 - 2026-10-21T15:53:40.6258143+05:00 — Fix: lg + max-height 860px variant (same breakpoint the stage already uses) tightens main/inner padding, logo margin and step gap; ~150px saved
 - 2026-10-21T15:53:43.6731699+05:00 — Checks: biome lint + format on auth-layout.tsx, auth-experience tests 9/9 pass; no browser check yet
 - 2026-10-21T15:54:11.4233345+05:00 — Before screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-10-19\SDEV-424-before.png
+- 2026-10-21T16:12:55.6022879+05:00 — After screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-10-19\SDEV-424-after.png
+- 2026-10-21T16:13:00.9835797+05:00 — Browser check by user on :3006 preview (web 3006, proxies 4315/8108): page, footer and stage caption fit in one view
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
