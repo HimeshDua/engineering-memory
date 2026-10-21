@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-385-fax-referrals",
   "claimId": "4a16188e-3397-4e67-9650-0651bfec663d",
   "startedAt": "2026-10-13T20:53:20.7237780+05:00",
-  "updatedAt": "2026-10-21T12:59:52Z",
+  "updatedAt": "2026-10-21T15:47:09Z",
   "completedAt": null,
   "fixCount": 3,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/sdev-385-fe-4-pages",
     "title": "SDEV-385 FE4: Fax and Referrals pages",
-    "updatedAt": "2026-10-21T12:59:52Z",
+    "updatedAt": "2026-10-21T15:47:09Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Needs human review: all 10 new feedback threads on PRs 376-379 are fixed and resolved. Saves preserve unrelated fax settings, declines are audited, and resends and letters show the correct details. Fixes pushed; PR376 CI passed, latest PR377-379 checks pending after fixture correction.
+Needs human review: updated all four frontend PRs after Maryams backend merged; preserved resend safety and timestamp regressions, resolved the test conflict, and pushed each layer in order. Zero unresolved comments; fresh CI is running.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -96,6 +96,7 @@ Not established yet.
 - CI follow-up on 46a14b5: full tests passed, typecheck found the visit-letter test fixture missing PatientReferral.stage. Added draft stage; focused letter approval test (1 test, 5 assertions), one-file Biome check and whitespace check pass. Correction propagated through PRs 377-379. Needs human review; CI monitoring continues.
 - Final live GitHub verification: validate and check both SUCCESS on #376 289d57418, #377 dd3756eb5, #378 ebdbcb9f7, #379 5be768a54. All fixes pushed; 14 feedback threads resolved. Needs human review, not merged. PR monitoring stopped at handoff.
 - New feedback round targeted checks: PR376 20 DOM plus 16 API/core tests; PR377 33 read/write/paging tests; PR378 one audited-hook regression; PR379 15 send, 10 fax read, 11 referral read, 16 tracker DOM and one real-dialog DOM tests pass. Changed-file lint passes. Sonnet independent reviews completed for PR376 and PR379; timestamp-format finding fixed with failing-then-passing test. No local full build, typecheck, browser or full suite. CI caught exact-optional test metadata error; fixed in dfb3dd26f and propagated. Current heads f136d4d1e, dfb3dd26f, 9ba480b49, a28744874; zero unresolved threads on all four.
+- Post-backend merge round: 155 targeted tests passed across settings (36), reads/writes/paging (33), shared workflows (16), send/outbound (32), and tracker/dialog/reads (38). Biome check passed for the two fax-send files; whitespace checks passed. Independent Sonnet5.5 medium review found no merge issue. Its retry concern was disproved by releaseRequest retaining the claim row, which returns again=true, plus conditional Communication creation. No local typecheck, full suite, build or browser run. Pushed heads #376 baa8ea035, #377 7b7656fa2, #378 0b35b3804, #379 2c33af983. All mergeable, zero unresolved threads. Fresh validate jobs running.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -160,6 +161,7 @@ Not established yet.
 - 2026-10-21T17:20:17.4734350+05:00 — 2026-10-21: Reviewed PR comments sequentially and committed/pushed each layer: 6520d2d5f (#376), 8b89fb20f (#377), f4e469919 (#378), 06d9b6937 (#379). All 14 review threads replied/resolved. Sonnet 5.5 medium independent read-only review found no actionable issues. CI exposed missed referral-view formatter import and newer backend error codes; integrated backend c79e052e9, added missing error copy, corrected import in FE2, and propagated normal merges. Separate read-only merge-resolution review found no issues. No force push or history rewrite.
 - 2026-10-21T17:25:23.2843794+05:00 — Handoff: Needs human review. All 14 review threads are resolved and fixes are pushed across PRs 376-379. Remaining work is final CI verification and human approval; no merge requested. Engine lifecycle remains change_open because the PRs are open; needs_review is reserved by reconciliation for closed, unmerged PRs.
 - 2026-10-21T17:57:07.9583490+05:00 — New feedback round: PR376 pushed f136d4d1e with independent settings updates and shared resilient refresh; 36 targeted tests and lint pass, independent Sonnet review found no actionable issues. PR377 pushed 7ffe825a2 fixing draft dates, revoked declines and fax sort keys; 33 targeted tests pass. PR378 pushed 5f17d518d auditing declines; targeted hook regression passes. CI376 green; CI377/378 found an exact-optional test fixture issue to correct. PR379 fixes under independent review.
+- 2026-10-21T20:48:14.7936514+05:00 — Merged dev 75091bb90 forward through PR376-379 with normal merge commits. PR379 test conflict combined request-identifier lookup with the saved-send recovery fixture; removed obsolete part-of search mock. No history rewrite or topology changes. PR376 diff now 1921 additions across 24 files instead of the backend-inclusive 10638 additions across 80 files. No new unresolved feedback existed in this round.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
