@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-424",
   "title": "Responsive Signin",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "sdev-424-responsive-signin",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-424-responsive-signin",
   "claimId": "d04fcec7-e86e-4ee3-839b-dfd5e083dc08",
   "startedAt": "2026-10-21T15:52:08.5604582+05:00",
-  "updatedAt": "2026-10-21T16:23:16.7256928+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-10-21T11:31:17Z",
+  "completedAt": "2026-10-21T11:31:17Z",
   "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "New ticket: viewport-height fit of the merged SDEV-411 auth layout; no other open work touches auth-layout",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "404",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/404",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "sdev-424-responsive-signin",
     "title": "SDEV-424: fit the sign-in page on short screens without scrolling",
-    "updatedAt": "2026-10-21T11:21:39Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-10-21T11:31:21Z",
+    "mergedAt": "2026-10-21T11:31:17Z",
+    "closedAt": "2026-10-21T11:31:17Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -85,6 +85,8 @@ AuthLayout used fixed lg vertical spacing (pt-10, pb-9vh, logo mb-10, gap-7); un
 - 2026-10-21T16:22:09.6018397+05:00 — PR description trimmed to reviewer needs: removed Verification, empty impact section and codesmith footer
 - 2026-10-21T16:22:11.9854271+05:00 — Before/after screenshots embedded in the PR body in a side-by-side table
 - 2026-10-21T16:23:16.7256928+05:00 — Handoff: awaiting review on PR 404; local preview still runs on port 3006 (docker compose down in the worktree .tmp/signin-web stops it)
+- 2026-10-21T16:33:23.0492024+05:00 — PR 404 merged into dev on 2026-10-21; before/after screenshots archived
+- 2026-10-21T11:31:17Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
