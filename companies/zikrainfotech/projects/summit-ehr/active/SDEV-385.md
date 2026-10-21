@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-385-fax-referrals",
   "claimId": "4a16188e-3397-4e67-9650-0651bfec663d",
   "startedAt": "2026-10-13T20:53:20.7237780+05:00",
-  "updatedAt": "2026-10-21T12:23:48Z",
+  "updatedAt": "2026-10-21T17:25:23.2843794+05:00",
   "completedAt": null,
   "fixCount": 3,
   "relatedTaskIds": [],
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Resolved 14 review comments across fax/referral PRs 376-379, removed duplicate helpers, corrected delivery labels, and protected pending changes from reload.
+Needs human review: all 14 feedback comments across PRs 376-379 are resolved and fixes pushed; duplicate helpers removed, delivery labels corrected, and pending changes protected from reload. Final CI verification remains in progress.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -155,6 +155,7 @@ Not established yet.
 - 2026-10-20T23:06:39.0959140+05:00 — Status 2026-10-20: stack 376-379 open, none merged, tips match origin, worktrees clean. Merge after Maryam PRs 332-348, no squash. After screenshot still owed.
 - 2026-10-20T23:09:40.7027339+05:00 — Ready for review and merge (2026-10-20): stack 376-379 reviewed, fixes pushed, checks green in T3 review thread. Merge after Maryam PRs 332-348, no squash. After screenshot still owed.
 - 2026-10-21T17:20:17.4734350+05:00 — 2026-10-21: Reviewed PR comments sequentially and committed/pushed each layer: 6520d2d5f (#376), 8b89fb20f (#377), f4e469919 (#378), 06d9b6937 (#379). All 14 review threads replied/resolved. Sonnet 5.5 medium independent read-only review found no actionable issues. CI exposed missed referral-view formatter import and newer backend error codes; integrated backend c79e052e9, added missing error copy, corrected import in FE2, and propagated normal merges. Separate read-only merge-resolution review found no issues. No force push or history rewrite.
+- 2026-10-21T17:25:23.2843794+05:00 — Handoff: Needs human review. All 14 review threads are resolved and fixes are pushed across PRs 376-379. Remaining work is final CI verification and human approval; no merge requested. Engine lifecycle remains change_open because the PRs are open; needs_review is reserved by reconciliation for closed, unmerged PRs.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
