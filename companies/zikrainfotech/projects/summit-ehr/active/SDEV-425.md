@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-425-table-url-state",
   "claimId": "c3b87850-a803-4456-af82-737df086c2a4",
   "startedAt": "2026-10-21T19:43:35.6772756+05:00",
-  "updatedAt": "2026-10-21T21:21:43.9302154+05:00",
+  "updatedAt": "2026-10-21T21:24:50.3175773+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -71,6 +71,7 @@ No fixes recorded yet.
 - 2026-10-21T21:06:19.4636401+05:00 — User found pills clashing with inputs; switched Gender and Missing information to plain checkboxes in the same two-column grid as the Age and Location inputs, and limited open-time autofocus to text fields so no focus ring lands on options. Five filter UI tests, UI policy tests, Biome and web typecheck pass.
 - 2026-10-21T21:19:21.8881838+05:00 — Added one-click age ranges (0-1, 2-12, 13-17, 18-64, 65+) above the Minimum and Maximum inputs; a range fills both inputs, a second click clears it, typed ranges still work. Six filter UI tests (new age range test), UI policy tests, Biome and web typecheck pass.
 - 2026-10-21T21:21:43.9302154+05:00 — Removed the Minimum and Maximum age inputs; age is set only by the five range buttons (custom ages from old links still show in the summary and chip, invalid ones still block Apply until a range or Reset). Returned the menu to the compact scale (288px, 32px group rows, 28px checkbox rows). Six filter UI tests rewritten for ranges, UI policy tests, Biome and web typecheck pass.
+- 2026-10-21T21:24:50.3175773+05:00 — Location group now uses inline labels (City, State, ZIP code beside full-width inputs in one aligned column) instead of a ragged two-column grid; the start-of-word hint sits under the inputs and is linked as the group description. Filter UI and UI policy tests, Biome and web typecheck pass.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
