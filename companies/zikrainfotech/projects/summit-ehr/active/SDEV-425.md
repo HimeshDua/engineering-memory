@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-425-table-url-state",
   "claimId": "c3b87850-a803-4456-af82-737df086c2a4",
   "startedAt": "2026-10-21T19:43:35.6772756+05:00",
-  "updatedAt": "2026-10-21T20:25:51.3539371+05:00",
+  "updatedAt": "2026-10-21T20:31:28.1836250+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -62,6 +62,7 @@ No fixes recorded yet.
 <!-- engineering-memory:progress:start -->
 - 2026-10-21T19:43:35.6772756+05:00 — Task claimed.
 - 2026-10-21T20:24:57.6118720+05:00 — Independent Claude review completed in two rounds. Fixed synchronous search input and router-driven navigation, grouped typing history, restored footer visibility, removed unused query serializers, and fixed missing-clinic patient loading and result guards. Targeted regression tests reproduce and verify these fixes. Preview container summit-sdev425-web serves this worktree at http://localhost:3100 with HTTP 200; existing port 3000 remains running.
+- 2026-10-21T20:31:28.1836250+05:00 — User requested patient filters separated into groups. Added four collapsible groups, opening active groups by default and revealing invalid ages; draft values survive collapse. Reused existing Collapsible and FieldValues primitives. Ten focused UI tests and targeted Biome checks pass. Preview login fixed by adding localhost:3100 to the running local Medplum origin and browser-client callback allowlists; API, Medplum CORS and synthetic login-origin checks pass.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
