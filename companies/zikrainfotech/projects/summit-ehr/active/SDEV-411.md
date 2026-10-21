@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-411-signin",
   "claimId": "3d4cc55e-3b41-4582-8658-8be17b3fe28b",
   "startedAt": "2026-10-20T18:09:37.8421373+05:00",
-  "updatedAt": "2026-10-21T14:47:11.7694405+05:00",
+  "updatedAt": "2026-10-21T14:54:33.6539207+05:00",
   "completedAt": null,
   "fixCount": 3,
   "relatedTaskIds": [],
@@ -99,6 +99,7 @@ Not established yet.
 - 2026-10-21T14:42:38.5740079+05:00 — PR 397 review fixes (a0e8e66): email-only users start on the emailed code; switch back to a fresh emailed code without resending; shared initials() replaces the local copy
 - 2026-10-21T14:42:48.5897081+05:00 — Follow-up idea: one shared resend-cooldown hook and 6-digit check across auth, patient intake and booking (outside PR 397 scope)
 - 2026-10-21T14:47:11.7694405+05:00 — Replied on all 3 of Abdullah review threads on PR 397 and pushed a0e8e66; PR 397 awaits re-review. Merge order unchanged: 395, 396, 397. Record stays bound to sdev-411-signin; fixes were made in the pr397-validation worktree.
+- 2026-10-21T14:54:33.6539207+05:00 — Status: needs review. PRs 395, 396 and 397 are open and wait for review (397 waits for re-review of the a0e8e66 fixes); umbrella 393 stays draft.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

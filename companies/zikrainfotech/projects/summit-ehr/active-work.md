@@ -10,7 +10,17 @@
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-411-signin`
 - Change request: github #393 (draft): https://github.com/Summit-EHR/summit-ehr/pull/393
 - Fixes recorded: 3
-- Updated: 2026-10-21T14:47:11.7694405+05:00
+- Updated: 2026-10-21T14:54:33.6539207+05:00
+
+## SDEV-403: Fax and Referral Claude Suggestion as Inbox
+
+- Status: In Progress
+- Related tasks: None
+- Branch: `dev`
+- Worktree: `/home/hems/projects/summit-ehr`
+- Change request: Not opened
+- Fixes recorded: 0
+- Updated: 2026-10-21T14:50:46.9048461+05:00
 
 ## SDEV-411-AUTH-VALIDATION: Fix auth validation announcements in PR 397
 
@@ -21,16 +31,6 @@
 - Change request: github #397 (open): https://github.com/Summit-EHR/summit-ehr/pull/397
 - Fixes recorded: 0
 - Updated: 2026-10-21T09:42:14Z
-
-## SDEV-403: Fax and Referral Claude Suggestion as Inbox
-
-- Status: In Progress
-- Related tasks: None
-- Branch: `dev`
-- Worktree: `/home/hems/projects/summit-ehr`
-- Change request: Not opened
-- Fixes recorded: 0
-- Updated: 2026-10-21T01:54:02.0261350+05:00
 
 ## PR-VIDEO-KIT: Review needed: local PR video tooling
 

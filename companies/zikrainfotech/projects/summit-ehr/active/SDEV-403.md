@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr",
   "claimId": "a6d134e0-79c6-44a9-9872-1f58be980afd",
   "startedAt": "2026-10-21T01:05:46.3123962+05:00",
-  "updatedAt": "2026-10-21T01:54:02.0261350+05:00",
+  "updatedAt": "2026-10-21T14:50:46.9048461+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -64,6 +64,7 @@ No fixes recorded yet.
 - 2026-10-21T01:16:14.9016710+05:00 — Task rebound: User authorized full implementation and waived routine approval pauses in this conversation; move the existing planning task to its approved umbrella worktree.
 - 2026-10-21T01:18:17.4664206+05:00 — Before screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-10-19\SDEV-403-before.png (Shahzeb Inbox at 79d52dee8, empty, clinic admin)
 - 2026-10-21T01:54:02.0261350+05:00 — Implemented Inbox jobs and referral record views, chart stage consistency, named handoff, and atomic claim guards. Targeted web and API checks pass. Real local verification exposed missing simulator service permissions; dedicated local identity is being added without changing production management policy.
+- 2026-10-21T14:50:46.9048461+05:00 — Umbrella P1-P7 implemented. Independent Opus findings resolved with real Medplum permission and lifecycle verification. Final aggregate passed 350 targeted tests; browser report filing and sign-off reached Closed. Final sweep is fixing seeded retry payload and exact filed-report PDF selection before commit.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
