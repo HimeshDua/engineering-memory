@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "PR-VIDEO-KIT",
   "title": "Review needed: local PR video tooling",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "dev",
   "worktree": "/home/hems/projects/summit-ehr",
   "claimId": "e5b55e87-404d-454a-bc29-6a11ba39831d",
   "startedAt": "2026-10-16T20:53:04.2591187+05:00",
-  "updatedAt": "2026-10-21T01:15:33.9981878+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-10-21T15:31:23.4848438+05:00",
+  "completedAt": "2026-10-21T15:31:23.4848438+05:00",
   "fixCount": 5,
   "relatedTaskIds": [],
   "overlapDecision": "Adopt the existing PR video implementation into one review handoff from the registered primary checkout. PRs 355-359 are its intentional split; PRs 360 and 254 and SDEV-285 are unrelated work. The recording clone and split checkout have no uncommitted changes, and no existing PR video task record was found.",
@@ -117,6 +117,7 @@ Not established yet.
 - 2026-10-21T01:10:10.9366586+05:00 — Reviewed six current GitHub inline comments across PRs 356-359. Confirmed Docker host-network preflight, outcome-caption priority, record plan API removal, wildcard port detection, canonical-path test, and Node staging cleanup fixes. PR355 is merged; umbrella349 stays open.
 - 2026-10-21T01:13:55.4026452+05:00 — Resolved and pushed all six GitHub feedback fixes in owning layers: PR356 077035f2a, PR357 06e447a5a, PR358 9df7713b9, PR359 d08d8e4bd, umbrella349 26c663c73. All80 kit unit tests passed without skips; targeted Biome and shell syntax passed; mocked first-install check proved staging cleanup. Sonnet5.5 medium independently approved lower-layer fixes and final setup scope. No live macOS/Docker Desktop or full build/typecheck run.
 - 2026-10-21T01:15:33.9981878+05:00 — Change-request branch mismatch accepted: Umbrella PR tracks the stack; changes were pushed from its existing worktree.
+- 2026-10-21T15:31:23.4848438+05:00 — Task closed as completed: User confirmed the audit and review-feedback work is done. Fixes were pushed and all six review threads resolved. Closing the memory task does not merge or close the umbrella PR.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

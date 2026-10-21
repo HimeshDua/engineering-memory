@@ -12,16 +12,6 @@
 - Fixes recorded: 0
 - Updated: 2026-10-21T15:17:51.3205944+05:00
 
-## PR-VIDEO-KIT: Review needed: local PR video tooling
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `dev`
-- Worktree: `/home/hems/projects/summit-ehr`
-- Change request: github #349 (open): https://github.com/Summit-EHR/summit-ehr/pull/349
-- Fixes recorded: 5
-- Updated: 2026-10-21T01:15:33.9981878+05:00
-
 ## SDEV-385: Faxes and referrals prototype
 
 - Status: Change Open
