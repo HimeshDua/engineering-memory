@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-411-signin",
   "claimId": "3d4cc55e-3b41-4582-8658-8be17b3fe28b",
   "startedAt": "2026-10-20T18:09:37.8421373+05:00",
-  "updatedAt": "2026-10-21T14:42:48.5897081+05:00",
+  "updatedAt": "2026-10-21T14:47:11.7694405+05:00",
   "completedAt": null,
-  "fixCount": 0,
+  "fixCount": 3,
   "relatedTaskIds": [],
   "overlapDecision": "Open PRs 182/359/376/378/379 touch deps, PR video and fax; none touch the auth pages. Old auth branches are merged history.",
   "changeRequest": {
@@ -51,21 +51,28 @@ Not established yet.
 ## Decisions
 <!-- engineering-memory:decisions:start -->
 - PR 393 is now a draft umbrella (do not merge). Proposed split, stacked: 1 privacy page (dev), 2 auth stage + layout + tokens + images (on 1), 3 form parts + signin/forgot/reset pages + tests (on 2); awaiting user go.
+- Code step start follows Medplum mfaMethods: email-only users open on the emailed code, which the server already sent (same as Medplum SignInForm), so the resend wait starts at once.
+- Shared resend-cooldown hook and 6-digit code check (now in auth, patient intake and booking) left out of PR 397 so the auth PR stays reviewable; do it as a separate PR on dev.
+- Kept maskEmail, CodeInput, AuthAlert and the 8-character rule: no reusable equivalent exists. errorWiring is private to patient-lookup-fields and does not merge aria-describedby, so it cannot replace AuthInput wiring.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
-No fixes recorded yet.
+1. 1. PR 397 review (a0e8e66): email-only users start on the emailed code; the switch to an authenticator app is hidden when the user has none.
+2. 2. PR 397 review (a0e8e66): after switching to the app, "Use the code I emailed" returns to the fresh code without a new send, instead of a disabled link with no countdown.
+3. 3. PR 397 review (a0e8e66): signed-in chip uses shared lib/initials.ts; local copy removed; an address with no letters shows "?" not a blank circle.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
 <!-- engineering-memory:affected:start -->
 - Staff sign-in, forgot-password, reset-password and invite pages (AuthLayout, AuthStage, shared auth form parts); new /privacy marketing page; Summi mascot behaviour.
+- PR 397 fixes: signin/_components/verification-form.tsx (firstCodeMethod, single switchTo), signin/page.tsx, auth __tests__/fixtures/signin-views.tsx (2 new cases).
 <!-- engineering-memory:affected:end -->
 
 ## Verification performed
 <!-- engineering-memory:verification:start -->
 - Auth, ui-policy, mira, ui-shell, ui-foundation and signin-copy tests pass (55); web tsc, biome and stylelint clean on edited files; user approved the live look on :3004; curl 200 on /signin, /forgot-password, /privacy at :3005. Invite flow and phone long press not browser-tested.
+- PR 397 fixes: Biome on 3 edited files and web tsc clean; auth-experience, validation-announcements, signin-views fixture and signin-copy tests 23 pass. No browser check; the "Use the code I emailed" click has no test (live 30s timer). No cross-family review (small review fix).
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -91,6 +98,7 @@ No fixes recorded yet.
 - 2026-10-21T14:35:40.9976717+05:00 — Task resumed.
 - 2026-10-21T14:42:38.5740079+05:00 — PR 397 review fixes (a0e8e66): email-only users start on the emailed code; switch back to a fresh emailed code without resending; shared initials() replaces the local copy
 - 2026-10-21T14:42:48.5897081+05:00 — Follow-up idea: one shared resend-cooldown hook and 6-digit check across auth, patient intake and booking (outside PR 397 scope)
+- 2026-10-21T14:47:11.7694405+05:00 — Replied on all 3 of Abdullah review threads on PR 397 and pushed a0e8e66; PR 397 awaits re-review. Merge order unchanged: 395, 396, 397. Record stays bound to sdev-411-signin; fixes were made in the pr397-validation worktree.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
