@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-411-signin",
   "claimId": "3d4cc55e-3b41-4582-8658-8be17b3fe28b",
   "startedAt": "2026-10-20T18:09:37.8421373+05:00",
-  "updatedAt": "2026-10-20T23:09:46.4123458+05:00",
+  "updatedAt": "2026-10-21T14:42:48.5897081+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -88,6 +88,9 @@ No fixes recorded yet.
 - 2026-10-20T22:11:08.5483735+05:00 — Split PRs opened: 395 privacy (dev), 396 auth stage (on 395), 397 auth forms (on 396); umbrella 393 lists them, stays draft. No verification sections, per user.
 - 2026-10-20T23:06:50.1079784+05:00 — Status 2026-10-20: split PRs 395, 396, 397 open, umbrella 393 draft; none merged. Legal review of privacy copy still pending. Waiting for review.
 - 2026-10-20T23:09:46.4123458+05:00 — Ready for review (2026-10-20): PRs 395-397 reviewed and simplified, pushed, tests pass. Merge order 395, 396, 397. PR 395 privacy copy still needs legal review before merge; umbrella 393 stays draft.
+- 2026-10-21T14:35:40.9976717+05:00 — Task resumed.
+- 2026-10-21T14:42:38.5740079+05:00 — PR 397 review fixes (a0e8e66): email-only users start on the emailed code; switch back to a fresh emailed code without resending; shared initials() replaces the local copy
+- 2026-10-21T14:42:48.5897081+05:00 — Follow-up idea: one shared resend-cooldown hook and 6-digit check across auth, patient intake and booking (outside PR 397 scope)
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

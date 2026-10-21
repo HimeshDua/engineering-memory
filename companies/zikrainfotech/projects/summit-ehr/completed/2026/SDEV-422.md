@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-422",
   "title": "Library Page Redesign",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "feat/sdev-422-library-redesign",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-422-library-redesign",
   "claimId": "adbf5dd2-1d54-4e7a-b7cf-666b70bf3857",
   "startedAt": "2026-10-20T22:08:54.7950034+05:00",
-  "updatedAt": "2026-10-20T23:07:16.3249617+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-10-20T19:14:51Z",
+  "completedAt": "2026-10-20T19:14:51Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Split out of the SDEV-399 umbrella (PR 394): SDEV-399 keeps the filter bar, SDEV-422 takes the Library menu views and page redesign",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "399",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/399",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "feat/sdev-422-library-redesign",
     "title": "SDEV-422: Library page redesign: settings rows, status tabs, Add all",
-    "updatedAt": "2026-10-20T18:05:46Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-10-20T19:15:45Z",
+    "mergedAt": "2026-10-20T19:14:51Z",
+    "closedAt": "2026-10-20T19:14:51Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -77,6 +77,7 @@ No fixes recorded yet.
 - 2026-10-20T22:56:40.0548124+05:00 — Re-split: PR 401 menu views (in-between catalog, 171 tests pass), PR 399 Library page now based on 401; merge order 398, 400, 401, 399
 - 2026-10-20T23:06:45.6643289+05:00 — Status 2026-10-20: PR 401 (menu views) and PR 399 (Library page) open, not merged, pushed. Merge order 398, 400, 401, 399. Waiting for review.
 - 2026-10-20T23:07:16.3249617+05:00 — Ready for review: PRs 401 and 399 (umbrella 394); prototype link added at the top of each PR description
+- 2026-10-20T19:14:51Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
