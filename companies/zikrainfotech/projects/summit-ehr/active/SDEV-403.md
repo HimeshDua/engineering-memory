@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr",
   "claimId": "a6d134e0-79c6-44a9-9872-1f58be980afd",
   "startedAt": "2026-10-21T01:05:46.3123962+05:00",
-  "updatedAt": "2026-10-21T16:16:00.8802019+05:00",
+  "updatedAt": "2026-10-21T19:36:47.7193935+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": true,
     "sourceBranch": "feat/sdev-403-fax-inbox",
     "title": "SDEV-403: unified fax and referral Inbox (review umbrella)",
-    "updatedAt": "2026-10-21T10:32:55Z",
+    "updatedAt": "2026-10-21T13:58:38Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -85,6 +85,17 @@ No fixes recorded yet.
 - 2026-10-21T15:49:40.1020671+05:00 — Default-port rebuild complete after merging origin/dev e15f357d5 as local commit a6c7bc556. All 11 containers healthy; readiness passed and web 3000, API 4310, Medplum 8103 and agent 2026 returned HTTP 200. Preserved existing named volumes. Stopped obsolete SDEV-403 preview containers and switched compose watch to this feature worktree. Merge not pushed.
 - 2026-10-21T16:01:43.4587366+05:00 — Fixed manual fax entry feedback: invalid input shows an immediate associated error, directory warning appears only for valid numbers, and shared fax parsing rejects letters instead of silently removing them. Added an 11-digit input cap with room for formatting. 49 targeted fax tests passed before the cap; the final form regression verifies the cap. Updated the existing default-port development containers.
 - 2026-10-21T16:16:00.8802019+05:00 — Committed 2dc086d9d: newest referral opens first; tighter fax number checks (31 targeted tests pass, lint clean).
+- 2026-10-21T16:54:57.0014527+05:00 — Inbox header actions moved into their views: New task beside the job search, Send fax in Faxes, New referral in Referrals; Referrals and Faxes detail polish kept
+- 2026-10-21T17:06:39.5661045+05:00 — Fixed fake fax API refusing platform admins the fax directory (403); now trusts the middleware-vetted clinic like the real routes
+- 2026-10-21T17:17:54.6151964+05:00 — Inbox views pane: one row style with icons, More row, resizable 160-280px (drag, arrows, double-click reset, saved per browser), no collapse
+- 2026-10-21T17:22:30.1932327+05:00 — Faxes log: pill search, All/Received/Sent tabs, day headers, two-line rows with formatted numbers and patient, newest fax open beside the list
+- 2026-10-21T17:42:16.3028867+05:00 — Fax history shows every send try (status mark, destination, sender, reason), Try n of m in summary, Resent marker on failed list rows; replaces Previous attempt link
+- 2026-10-21T17:57:02.1648512+05:00 — UX audit of Faxes + Referrals details: worded fax rows, office call link, exception-only stage chip, overdue callout, job rows with holder, readable history dates (also at write), referral link and send outcome on faxes
+- 2026-10-21T18:10:20.9555789+05:00 — Merged origin/dev (0c291d299): 25 conflicts all in Shahzeb files (stale pre-rebase copies); resolved from his rebased feat/staff-inbox, 3-way for 2 files dev changed after; web rebuilt
+- 2026-10-21T18:18:13.1730246+05:00 — Follow-ups done: Referrals pill search, Logs label, send actions only for assigned staff, dialog shows real refusal reason, resize handle moved to universal layouts; make rebuild ran (api/web/mcp)
+- 2026-10-21T18:30:54.0872864+05:00 — Inbox layout: views pane replaced by a view picker in the list header; list is the single resizable sub-sidebar; fax tabs removed, referral filters are chips; record panes use ruled sections instead of bordered cards
+- 2026-10-21T18:47:03.4389199+05:00 — UI review round (Astra + Claude colour audit): first task previews beside the list, referrals keep the list on mobile, Mira default control sizes, job owners named not referenced, borderless open-job rows; all text pairs pass AA, resize focus fixed
+- 2026-10-21T19:36:47.7193935+05:00 — Fax page thumbnails now drawn whole and sharp at the exact box size (fit contain, redraw on resize); blur and zoom removed; unit test added
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
