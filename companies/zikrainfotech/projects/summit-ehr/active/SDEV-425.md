@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-425-table-url-state",
   "claimId": "c3b87850-a803-4456-af82-737df086c2a4",
   "startedAt": "2026-10-21T19:43:35.6772756+05:00",
-  "updatedAt": "2026-10-21T21:04:10.1061597+05:00",
+  "updatedAt": "2026-10-21T21:06:19.4636401+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -68,6 +68,7 @@ No fixes recorded yet.
 - 2026-10-21T20:51:38.1655856+05:00 — Colour pass on filter menu: measured all token pairs (all pass AA in light and dark), open group gets a muted tint, groups holding a value get a primary icon, patient Filter button now shares the FilterCount badge with FilterMenu. Filter UI and UI policy tests, Biome and web typecheck pass.
 - 2026-10-21T21:00:46.0920610+05:00 — User asked to undo the colour pass; reverted it with a revert commit, code now matches the motion and layout commit.
 - 2026-10-21T21:04:10.1061597+05:00 — Replaced Gender and Missing information checkboxes with rounded toggle pills (existing ToggleGroup, tick icon when on, screen reader names unchanged, is-not gender kept), opened spacing (w-80, 36px group rows, wider panel insets), removed the now-unused FieldValues hideHeading/export. Five filter UI tests (new gender pill test), UI policy tests, Biome and web typecheck pass.
+- 2026-10-21T21:06:19.4636401+05:00 — User found pills clashing with inputs; switched Gender and Missing information to plain checkboxes in the same two-column grid as the Age and Location inputs, and limited open-time autofocus to text fields so no focus ring lands on options. Five filter UI tests, UI policy tests, Biome and web typecheck pass.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
