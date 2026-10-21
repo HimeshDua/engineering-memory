@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-425-table-url-state",
   "claimId": "c3b87850-a803-4456-af82-737df086c2a4",
   "startedAt": "2026-10-21T19:43:35.6772756+05:00",
-  "updatedAt": "2026-10-21T22:01:22.4335083+05:00",
+  "updatedAt": "2026-10-21T22:11:20.0592748+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -74,6 +74,7 @@ No fixes recorded yet.
 - 2026-10-21T21:24:50.3175773+05:00 — Location group now uses inline labels (City, State, ZIP code beside full-width inputs in one aligned column) instead of a ragged two-column grid; the start-of-word hint sits under the inputs and is linked as the group description. Filter UI and UI policy tests, Biome and web typecheck pass.
 - 2026-10-21T21:53:18.4539661+05:00 — Location filters: each field strips what it cannot hold as typed and when read from the URL (ZIP digits only, max 5; city/state letters, spaces, . apostrophe hyphen), fhirLiteral removed as redundant, one update() replaces two draft setters. State search adds the USPS code or name only when it cannot prefix-match another state. Codex second opinion (gpt-6.1-sol medium) found two real issues, both fixed: cross-state prefix leaks from added codes, and non-breaking spaces being deleted. 29 filter tests, UI policy tests, Biome and web typecheck pass.
 - 2026-10-21T22:01:22.4335083+05:00 — Shared ListFooter: numbered page buttons with ellipsis, first-last of total range, screen reader page status, page size change keeps the first visible row; patient footer shows only the selection count. Patient list counts _total once per clinic and search and reuses it while paging; reload recounts; export and bulk delete still count. Codex second opinion found one real race (stale request overwriting the cached total), fixed. Focused tests pass; two order-dependent failures (patient-search retry test, edit-patient-dialog module mock) also fail without this change and pass alone.
+- 2026-10-21T22:11:20.0592748+05:00 — Fixed three test problems: visits URL-state test used an invalid exact option on getByRole (typecheck error from this branch); patient-filter-query mock of medplum-client leaked into later files without browserMedplumConfig (now spreads the real module); the patient-search retry test exposed a real bug: the browser Medplum client caches a failed search for 60s, so Try again did nothing. usePatients now invalidates Patient searches on failure; tests pin cacheTime and cover the hook. Web typecheck clean; 170 and 124 test groups pass in the orders that failed before.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-385",
   "title": "Faxes and referrals prototype",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "feat/sdev-385-fax-referrals-prototype",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-385-fax-referrals",
   "claimId": "4a16188e-3397-4e67-9650-0651bfec663d",
   "startedAt": "2026-10-13T20:53:20.7237780+05:00",
-  "updatedAt": "2026-10-21T17:01:21Z",
-  "completedAt": null,
+  "updatedAt": "2026-10-21T17:05:57Z",
+  "completedAt": "2026-10-21T17:05:57Z",
   "fixCount": 3,
   "relatedTaskIds": [],
   "overlapDecision": "Possible overlaps are unrelated visit-agent and intake PRs; this is a new fax/referral prototype",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "379",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/379",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "feat/sdev-385-fe-4-pages",
     "title": "SDEV-385 FE4: Fax and Referrals pages",
-    "updatedAt": "2026-10-21T17:01:21Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-10-21T17:06:00Z",
+    "mergedAt": "2026-10-21T17:05:57Z",
+    "closedAt": "2026-10-21T17:05:57Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -162,6 +162,7 @@ Not established yet.
 - 2026-10-21T17:25:23.2843794+05:00 — Handoff: Needs human review. All 14 review threads are resolved and fixes are pushed across PRs 376-379. Remaining work is final CI verification and human approval; no merge requested. Engine lifecycle remains change_open because the PRs are open; needs_review is reserved by reconciliation for closed, unmerged PRs.
 - 2026-10-21T17:57:07.9583490+05:00 — New feedback round: PR376 pushed f136d4d1e with independent settings updates and shared resilient refresh; 36 targeted tests and lint pass, independent Sonnet review found no actionable issues. PR377 pushed 7ffe825a2 fixing draft dates, revoked declines and fax sort keys; 33 targeted tests pass. PR378 pushed 5f17d518d auditing declines; targeted hook regression passes. CI376 green; CI377/378 found an exact-optional test fixture issue to correct. PR379 fixes under independent review.
 - 2026-10-21T20:48:14.7936514+05:00 — Merged dev 75091bb90 forward through PR376-379 with normal merge commits. PR379 test conflict combined request-identifier lookup with the saved-send recovery fixture; removed obsolete part-of search mock. No history rewrite or topology changes. PR376 diff now 1921 additions across 24 files instead of the backend-inclusive 10638 additions across 80 files. No new unresolved feedback existed in this round.
+- 2026-10-21T17:05:57Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
