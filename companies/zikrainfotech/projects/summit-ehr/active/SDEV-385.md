@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-385-fax-referrals",
   "claimId": "4a16188e-3397-4e67-9650-0651bfec663d",
   "startedAt": "2026-10-13T20:53:20.7237780+05:00",
-  "updatedAt": "2026-10-21T17:27:57.9530988+05:00",
+  "updatedAt": "2026-10-21T12:28:06Z",
   "completedAt": null,
   "fixCount": 3,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/sdev-385-fe-4-pages",
     "title": "SDEV-385 FE4: Fax and Referrals pages",
-    "updatedAt": "2026-10-21T12:23:48Z",
+    "updatedAt": "2026-10-21T12:28:06Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Needs human review: all 14 feedback comments across PRs 376-379 are resolved and fixes pushed; duplicate helpers removed, delivery labels corrected, and pending changes protected from reload. Final CI verification remains in progress.
+Needs human review: all 14 feedback comments across PRs 376-379 are resolved, fixes are pushed, and both CI checks pass on every PR. Duplicate helpers removed, delivery labels corrected, and pending changes protected from reload.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -94,6 +94,7 @@ Not established yet.
 - Feedback regression tests reproduced errors before fixes. Initial layer checks: #376 43 targeted tests; #377 28; #378 25; #379 inbox/tracker/step/writes 39, all passed with targeted lint. After backend integration, settings API/core 14 and DOM16 passed; filing/core/web writes42 plus send/outbound/pages34 passed. Final merged inbox14, tracker14, send6 passed. PDF test initially exposed teardown race; awaited rendering and async cleanup, then 3/3 passed with targeted Biome check. Independent Sonnet5.5 medium and focused merge review found no actionable issues. No local full suite/build/typecheck/browser run. Latest pushed heads: #376 289d57418 (both CI checks green), #377 b2756494c, #378 125c91c9e, #379 606b4c556 (remaining CI pending).
 - CI follow-up: #376 green. #377 failed two stale fixtures using stopped after backend adopted not-done for failed Communication. Corrected both fixtures in 46a14b5b9, preserving expected failed-send labels; 18 targeted tests and two-file Biome check pass. Fix merged/pushed through #378 and #379. All 14 GitHub review threads verified resolved; remaining CI watched in T3.
 - CI follow-up on 46a14b5: full tests passed, typecheck found the visit-letter test fixture missing PatientReferral.stage. Added draft stage; focused letter approval test (1 test, 5 assertions), one-file Biome check and whitespace check pass. Correction propagated through PRs 377-379. Needs human review; CI monitoring continues.
+- Final live GitHub verification: validate and check both SUCCESS on #376 289d57418, #377 dd3756eb5, #378 ebdbcb9f7, #379 5be768a54. All fixes pushed; 14 feedback threads resolved. Needs human review, not merged. PR monitoring stopped at handoff.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
