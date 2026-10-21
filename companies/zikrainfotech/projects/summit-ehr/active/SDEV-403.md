@@ -5,18 +5,29 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-403",
   "title": "Fax and Referral Claude Suggestion as Inbox",
-  "status": "in_progress",
+  "status": "change_open",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "dev",
   "worktree": "/home/hems/projects/summit-ehr",
   "claimId": "a6d134e0-79c6-44a9-9872-1f58be980afd",
   "startedAt": "2026-10-21T01:05:46.3123962+05:00",
-  "updatedAt": "2026-10-21T14:50:46.9048461+05:00",
+  "updatedAt": "2026-10-21T15:07:57.0866854+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "SDEV-403 builds fax and referral work into the staff Inbox on top of SDEV-385 (Maryam B1a-B5, Himesh FE1-FE3) and Shahzeb's Inbox stack #375-#392; it harvests FE4 #379 into the Inbox and replaces none of them. SDEV-411 and SDEV-399 are unrelated.",
-  "changeRequest": null
+  "changeRequest": {
+    "provider": "github",
+    "id": "403",
+    "url": "https://github.com/Summit-EHR/summit-ehr/pull/403",
+    "state": "draft",
+    "isDraft": true,
+    "sourceBranch": "feat/sdev-403-fax-inbox",
+    "title": "SDEV-403: unified fax and referral Inbox (review umbrella)",
+    "updatedAt": "2026-10-21T10:03:47Z",
+    "mergedAt": null,
+    "closedAt": null
+  }
 }
 engineering-memory:metadata:end -->
 
@@ -24,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Staff file faxes, send faxes and track referrals as jobs in the one staff Inbox instead of separate Fax and Referrals pages.
+Staff can file, send, retry and track referrals in one Inbox, with exact report PDFs and server-enforced permissions.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -34,7 +45,7 @@ Fax and referral work (SDEV-385) was built as separate pages while a staff Inbox
 
 ## Root cause
 <!-- engineering-memory:root-cause:start -->
-Not established yet.
+Separate fax and referral workflows needed the staff Inbox model; Medplum first-match policy selection and conditional transaction limits required explicit guards and atomic versioned writes.
 <!-- engineering-memory:root-cause:end -->
 
 ## Decisions
@@ -54,7 +65,7 @@ No fixes recorded yet.
 
 ## Verification performed
 <!-- engineering-memory:verification:start -->
-- None performed yet.
+- 364 targeted tests passed across 44 files with 1725 assertions. Scoped web/API/core typechecks, Biome112files, diff check and live synthetic API/browser flows passed. Preview web image rebuilt; web3002/API4312 and main3000/API4310 returned200. No full application build, full suite or real vendor test.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -65,9 +76,52 @@ No fixes recorded yet.
 - 2026-10-21T01:18:17.4664206+05:00 — Before screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-10-19\SDEV-403-before.png (Shahzeb Inbox at 79d52dee8, empty, clinic admin)
 - 2026-10-21T01:54:02.0261350+05:00 — Implemented Inbox jobs and referral record views, chart stage consistency, named handoff, and atomic claim guards. Targeted web and API checks pass. Real local verification exposed missing simulator service permissions; dedicated local identity is being added without changing production management policy.
 - 2026-10-21T14:50:46.9048461+05:00 — Umbrella P1-P7 implemented. Independent Opus findings resolved with real Medplum permission and lifecycle verification. Final aggregate passed 350 targeted tests; browser report filing and sign-off reached Closed. Final sweep is fixing seeded retry payload and exact filed-report PDF selection before commit.
+- 2026-10-21T15:07:47.6535822+05:00 — Change-request branch mismatch accepted: The planning record remains bound to the still-active root dev checkout. The authorized implementation is in .worktrees/sdev-403-fax-inbox on feat/sdev-403-fax-inbox, verified at c9fb301ba and PR403. Preserve the root checkout.
+- 2026-10-21T15:07:57.0866854+05:00 — Umbrella delivered in draft PR403 at c9fb301ba. Root and feature worktrees are clean. Review fixes, exact report PDF sign-off and successful retry delivery verified. Final source artifacts, plans and synthetic screenshots archived privately; audit schedule disabled. Separate P1-P7 PRs remain pending prerequisite merges and per-split evidence. Actual implementation worktree is .worktrees/sdev-403-fax-inbox; planning binding to dev retained by engine guard.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
-Not created yet.
+## Blueprint milestone
+
+SDEV-403: one Inbox for fax intake, referral work, and follow-up. Staff can split and file a received PDF, hand work to a named colleague, send and retry faxes, and follow a referral through report review and closure.
+
+**Review umbrella — do not merge.** This branch combines the existing staff Inbox and fax prerequisites with P1–P7. Review the [SDEV-403 feature commit](https://github.com/Summit-EHR/summit-ehr/commit/c9fb301ba5dc8aae88321ae12e96e7c4d2cf6ee8) separately from the prerequisite commits. Split PRs will start from `dev` after the prerequisite stacks merge; each split still needs its own baseline and head-specific evidence. Preserve this umbrella and #379.
+
+- Core defines job contracts and role rules. Referral tracking stays separate from actionable jobs.
+- The local fake fax API persists real synthetic Medplum records, PDFs, version checks, receipts, and audit events. It uses a dedicated clinic-scoped service identity.
+- New domain actions are capability-gated when the fake API is off. The existing provider fax composer keeps its real-backend path. Production vendor connection is separate work.
+
+## Verification
+
+- [x] Tests were added or updated first for feature and bug-fix work.
+- [x] Targeted tests, scoped typechecks, lint, and live checks are recorded below.
+- [ ] Fresh `make check` passes — not run; execution was limited to targeted checks.
+- [x] Independent Opus review completed; actionable findings were fixed and checked with Astra and live Medplum evidence.
+- [x] Documentation describes local demo setup and operational limits.
+- [x] No credentials, PHI, production identifiers, or raw clinical logs are included.
+- [x] FE4 source was preserved in a separate move/copy commit before adaptation. No external code was newly lifted.
+
+- `bun test --isolate` across 44 changed/related test files: **364 passed, 0 failed, 1,725 assertions**. Scope includes fake fax/API people routes, Inbox/fax/referral DOM and mappers, and core job/access-policy regressions.
+- Scoped `tsc --noEmit` checks for web, API, and core: passed.
+- `biome lint` across 112 changed code files, plus `git diff --check`: passed.
+- Rebuilt the branch web development image and recreated its isolated container from the final worktree source.
+
+Live synthetic checks cover cross-clinic denial, direct-write denial, administrator claim recovery, stale versions, idempotent replay, missing-page recovery, atomic draft/send/file behavior, ten-part filing, failed and unknown sends, report sign-off, and follow-up deduplication. Browser checks cover split PDFs, named reception handoff, draft/send/triage/report workflows, successful retry delivery, mobile width, dark mode, and PDF focus restoration.
+
+`make doctor` passed. Full builds, the full test suite, and a real fax vendor were not run. Split performance comparisons remain pending; the 500-referral follow-up calculation measured 1.001 ms median and 2.338 ms maximum across ten runs.
+
+## Architecture and security impact
+
+Browser workflow-only claims and handoffs use authenticated Medplum. Privileged clinical operations stay in the API and commit their result, receipt, and audit together. Domain job creation/completion is denied through direct role-policy writes. Reception can do administrative call work but cannot triage, sign off, or send a clinical referral.
+
+Prerequisite heads: staff Inbox #392 (`79d52dee884a`), fax FE3 #378 (`341c7af8eeeb`), and FE4 #379 (`3ee7644f6592`), including their existing stacks. The backend prerequisites #332, #336, and #345–#348 also remain open. Himesh owns merges.
+
+<!-- codesmith:footer -->
+---
+<a href="https://app.blacksmith.sh/Summit-EHR/codesmith/summit-ehr/pr/403?autoLogin=true&ref=codesmith_pr_footer"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-dark-v3.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-light-v3.svg"><img alt="View with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-dark-v3.svg"></picture></a> <a href="https://backend.blacksmith.sh/track/enable-autofix?expires=1795169026&installation_model_id=432349&pr_number=403&ref=codesmith_pr_footer&repository=Summit-EHR%2Fsummit-ehr&return_to=https%3A%2F%2Fgithub.com%2FSummit-EHR%2Fsummit-ehr%2Fpull%2F403&signature=046cc274fb94eca8be29ea9ea00cb2a616e2b31a29e1e13cf62f22d1e67f2204"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-light.svg"><img alt="Autofix with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark.svg"></picture></a>
+<sup>Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
+
+<!-- codesmith:autofix:disabled -->
+<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->
