@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-385-fax-referrals",
   "claimId": "4a16188e-3397-4e67-9650-0651bfec663d",
   "startedAt": "2026-10-13T20:53:20.7237780+05:00",
-  "updatedAt": "2026-10-21T12:21:04Z",
+  "updatedAt": "2026-10-21T12:23:48Z",
   "completedAt": null,
   "fixCount": 3,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/sdev-385-fe-4-pages",
     "title": "SDEV-385 FE4: Fax and Referrals pages",
-    "updatedAt": "2026-10-21T12:21:04Z",
+    "updatedAt": "2026-10-21T12:23:48Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -92,6 +92,7 @@ Not established yet.
 - CI follow-up starting PR377: all three validation jobs failed TS2375 on performer undefined in the inbound referral fixture. Replaced it with an empty performer list; five targeted tests, one-file Biome check and whitespace check pass. Fix 609791258 merged forward to PR378 and PR379; fresh CI will be watched in T3.
 - Per fix: targeted DOM tests, scoped typechecks and lint; browser loop on the isolated preview; Codex and Sonnet reviews of PRs 376-379 fixed. E2E and full suite left to CI.
 - Feedback regression tests reproduced errors before fixes. Initial layer checks: #376 43 targeted tests; #377 28; #378 25; #379 inbox/tracker/step/writes 39, all passed with targeted lint. After backend integration, settings API/core 14 and DOM16 passed; filing/core/web writes42 plus send/outbound/pages34 passed. Final merged inbox14, tracker14, send6 passed. PDF test initially exposed teardown race; awaited rendering and async cleanup, then 3/3 passed with targeted Biome check. Independent Sonnet5.5 medium and focused merge review found no actionable issues. No local full suite/build/typecheck/browser run. Latest pushed heads: #376 289d57418 (both CI checks green), #377 b2756494c, #378 125c91c9e, #379 606b4c556 (remaining CI pending).
+- CI follow-up: #376 green. #377 failed two stale fixtures using stopped after backend adopted not-done for failed Communication. Corrected both fixtures in 46a14b5b9, preserving expected failed-send labels; 18 targeted tests and two-file Biome check pass. Fix merged/pushed through #378 and #379. All 14 GitHub review threads verified resolved; remaining CI watched in T3.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
