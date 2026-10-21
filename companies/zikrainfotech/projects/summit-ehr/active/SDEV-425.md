@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-425-table-url-state",
   "claimId": "c3b87850-a803-4456-af82-737df086c2a4",
   "startedAt": "2026-10-21T19:43:35.6772756+05:00",
-  "updatedAt": "2026-10-21T17:56:23Z",
+  "updatedAt": "2026-10-21T23:00:17.8889632+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -89,6 +89,7 @@ No fixes recorded yet.
 - 2026-10-21T22:58:06.0503033+05:00 — E2E review video for PR 414 (2026-10-21, summit-pr-video, separate worktree .worktrees/pr-e2e-414): round 1 blocked; round 2 first two attempts discarded because commits landed in the shared fax worktree during recording; a later cut (about 69 s, 8 scenarios) passed frame review and was published to PR 414. The recorded result is failed because of a ZIP-code filter defect; details are in the test agent report, not yet fixed.
 - 2026-10-21T22:58:08.4577862+05:00 — CI on PR 414 (2026-10-21): check passes, validate fails with 2 tests in apps/web/src/components/templates/__tests__/library-adoption.test.tsx (dispatchEvent parameter 1 is not of type Event; 5160 other tests pass). Not yet investigated: could be test pollution from this branch or an existing flake. Check on dev before fixing.
 - 2026-10-21T22:58:10.9744080+05:00 — Open: PR 414 is a draft with no reviews. Open question for the lead: should Age also get a Custom range?
+- 2026-10-21T23:00:17.8889632+05:00 — E2E review (summit-pr-video, Codex gpt-6.1-sol, worktree .worktrees/pr-e2e-414): 7 of 8 scenarios passed, 68.6s video published to PR 414. It found a real ZIP bug: native maxLength=5 cut "78a7-01" to "78a7-" before stripping, leaving "787". Fixed by stripping then slicing in onChange (no native maxLength); happy-dom ignores maxLength, which is why the unit test missed it. Round 1 blocked by a wrong kit flag in the brief (2m28s); round 2 took 30m50s including retries blocked by commits in the sdev-403 worktree that owns the shared API.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
