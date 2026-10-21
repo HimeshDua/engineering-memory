@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-426",
   "title": "Add new filters on Patients page",
-  "status": "in_progress",
+  "status": "superseded",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "feat/sdev-426-patient-filters",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-426-patient-filters",
   "claimId": "87a38daf-f244-4688-8e79-bd2ddb041fd4",
   "startedAt": "2026-10-21T19:20:37.8892123+05:00",
-  "updatedAt": "2026-10-21T19:39:54.7236109+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-10-21T19:43:16.5374761+05:00",
+  "completedAt": "2026-10-21T19:43:16.5374761+05:00",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "New ticket extends the shared filter bar already merged into dev; earlier SDEV-399 review fixes are complete.",
@@ -62,6 +62,7 @@ No fixes recorded yet.
 <!-- engineering-memory:progress:start -->
 - 2026-10-21T19:20:37.8892123+05:00 — Task claimed.
 - 2026-10-21T19:39:54.7236109+05:00 — Implemented and committed locally as abff834ef on feat/sdev-426-patient-filters. Feature is ready for permission to push and open a PR against dev. UI after screenshot and browser validation are still outstanding.
+- 2026-10-21T19:43:16.5374761+05:00 — Task closed as superseded: User corrected the ticket to SDEV-425 and expanded scope to URL-backed table state across Summit. Existing commit abff834ef is preserved and will be continued under SDEV-425.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

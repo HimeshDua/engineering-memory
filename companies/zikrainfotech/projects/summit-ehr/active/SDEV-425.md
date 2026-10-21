@@ -1,0 +1,70 @@
+<!-- engineering-memory:metadata:start
+{
+  "schemaVersion": 1,
+  "companyId": "zikrainfotech",
+  "projectId": "summit-ehr",
+  "taskId": "SDEV-425",
+  "title": "Persist table filters and pagination in the URL across Summit EHR",
+  "status": "in_progress",
+  "repositoryKey": "github.com/summit-ehr/summit-ehr",
+  "branch": "feat/sdev-425-table-url-state",
+  "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-425-table-url-state",
+  "claimId": "c3b87850-a803-4456-af82-737df086c2a4",
+  "startedAt": "2026-10-21T19:43:35.6772756+05:00",
+  "updatedAt": "2026-10-21T20:25:51.3539371+05:00",
+  "completedAt": null,
+  "fixCount": 0,
+  "relatedTaskIds": [],
+  "overlapDecision": "User corrected SDEV-426 to SDEV-425 and expanded its scope. SDEV-426 is superseded; retain its local commit as the implementation base without rewriting history.",
+  "changeRequest": null
+}
+engineering-memory:metadata:end -->
+
+# SDEV-425: Persist table filters and pagination in the URL across Summit EHR
+
+## Summary
+<!-- engineering-memory:summary:start -->
+Table filters, sorting and pagination now come from the URL across Patients, Encounters, libraries, Team, Organizations, Audit and patient-chart lists, restoring linked and history state.
+<!-- engineering-memory:summary:end -->
+
+## Problem
+<!-- engineering-memory:problem:start -->
+Not recorded yet.
+<!-- engineering-memory:problem:end -->
+
+## Root cause
+<!-- engineering-memory:root-cause:start -->
+Not established yet.
+<!-- engineering-memory:root-cause:end -->
+
+## Decisions
+<!-- engineering-memory:decisions:start -->
+- User corrected the ticket from SDEV-426 to SDEV-425 and expanded the scope. Preserved the prior patient-filter commit and created feat/sdev-425-table-url-state from it. Shared query edits preserve unrelated keys and fragments; native history integrates with Next without server navigation. Chart keys are namespaced. Cursor feeds, calendars and picker dialogs are outside route-table scope.
+<!-- engineering-memory:decisions:end -->
+
+## Fixes delivered
+<!-- engineering-memory:fixes:start -->
+No fixes recorded yet.
+<!-- engineering-memory:fixes:end -->
+
+## Affected behavior and files
+<!-- engineering-memory:affected:start -->
+- None recorded.
+<!-- engineering-memory:affected:end -->
+
+## Verification performed
+<!-- engineering-memory:verification:start -->
+- Shared and patient regressions: 36 tests passed across 8 files. Clinical list/library checks: 51 distinct tests passed. Settings/chart checks: 44 tests passed across 9 files. Changed-file Biome check passed for 39 TypeScript files. DOM tests model Next history; no real browser, typecheck, build, dev server or full suite was run.
+- Committed 847ef7876. Final targeted run: 77 tests across 16 files, 308 assertions, all pass. Biome checked all 42 changed TypeScript files; diff whitespace check passed. No typecheck, production build, full suite or browser interaction checks run. Independent review fixes verified with regression tests. Library view switches intentionally preserve active search/status; a typing burst erased back to its original value can retain one identical history entry. Awaiting user review and approval before repository push or PR.
+<!-- engineering-memory:verification:end -->
+
+## Progress and handoff
+<!-- engineering-memory:progress:start -->
+- 2026-10-21T19:43:35.6772756+05:00 — Task claimed.
+- 2026-10-21T20:24:57.6118720+05:00 — Independent Claude review completed in two rounds. Fixed synchronous search input and router-driven navigation, grouped typing history, restored footer visibility, removed unused query serializers, and fixed missing-clinic patient loading and result guards. Targeted regression tests reproduce and verify these fixes. Preview container summit-sdev425-web serves this worktree at http://localhost:3100 with HTTP 200; existing port 3000 remains running.
+<!-- engineering-memory:progress:end -->
+
+## Change-request description
+<!-- engineering-memory:change-description:start -->
+Persist table filters and pagination in the URL across Summit EHR. Table controls now read their applied state from the URL across Patients, Encounters, ready-made and intake/template libraries, Team, Organizations, Audit and chart Visits, Activity and Billing. Shared query patches preserve unrelated parameters and fragments. User edits create history entries; filter, sort and size changes reset paging atomically, while history restores the destination. Shared controlled pagination handles unavailable pages after loading. Patient search requests remain debounced without a second applied search state. Includes previously requested patient missing-information, age and location filters. Targeted regression and lint checks passed; real browser, typecheck and build checks were not run under the requested limits.
+<!-- engineering-memory:change-description:end -->
