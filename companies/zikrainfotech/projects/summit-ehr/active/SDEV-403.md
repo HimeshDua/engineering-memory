@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr",
   "claimId": "a6d134e0-79c6-44a9-9872-1f58be980afd",
   "startedAt": "2026-10-21T01:05:46.3123962+05:00",
-  "updatedAt": "2026-10-21T15:33:26.3485850+05:00",
+  "updatedAt": "2026-10-21T15:49:40.1020671+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -81,6 +81,8 @@ No fixes recorded yet.
 - 2026-10-21T15:17:51.3205944+05:00 — Task resumed.
 - 2026-10-21T15:32:58.0785181+05:00 — User review follow-up committed as 8479bca2d on feat/sdev-403-fax-inbox for PR403: improved field validation, first-error focus, retained inputs, and saved-versus-uncertain recovery. 114 targeted tests, scoped web typecheck, Biome and live form checks passed. User requested no further agent reviews; no reviews were launched.
 - 2026-10-21T15:33:26.3485850+05:00 — Change-request branch mismatch accepted: The existing task record remains bound to the active root dev checkout. Authorized implementation and PR403 remain in the SDEV-403 worktree at 8479bca2d; preserve the root checkout.
+- 2026-10-21T15:45:06.5088284+05:00 — Fetched origin/dev e15f357d5 and merged it into the SDEV-403 branch as a6c7bc556. Resolved 14 conflicts while preserving current auth and visit changes plus Inbox behavior. 204 targeted tests, scoped web/API typechecks and conflict-file lint passed. Merge remains local; rebuilding the full default-port Docker stack with existing named volumes and local fax-demo settings.
+- 2026-10-21T15:49:40.1020671+05:00 — Default-port rebuild complete after merging origin/dev e15f357d5 as local commit a6c7bc556. All 11 containers healthy; readiness passed and web 3000, API 4310, Medplum 8103 and agent 2026 returned HTTP 200. Preserved existing named volumes. Stopped obsolete SDEV-403 preview containers and switched compose watch to this feature worktree. Merge not pushed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
