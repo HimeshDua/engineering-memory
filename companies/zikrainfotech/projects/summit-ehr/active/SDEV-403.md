@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr",
   "claimId": "a6d134e0-79c6-44a9-9872-1f58be980afd",
   "startedAt": "2026-10-21T01:05:46.3123962+05:00",
-  "updatedAt": "2026-10-21T19:36:47.7193935+05:00",
+  "updatedAt": "2026-10-21T20:56:59.0763659+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -96,6 +96,7 @@ No fixes recorded yet.
 - 2026-10-21T18:30:54.0872864+05:00 — Inbox layout: views pane replaced by a view picker in the list header; list is the single resizable sub-sidebar; fax tabs removed, referral filters are chips; record panes use ruled sections instead of bordered cards
 - 2026-10-21T18:47:03.4389199+05:00 — UI review round (Astra + Claude colour audit): first task previews beside the list, referrals keep the list on mobile, Mira default control sizes, job owners named not referenced, borderless open-job rows; all text pairs pass AA, resize focus fixed
 - 2026-10-21T19:36:47.7193935+05:00 — Fax page thumbnails now drawn whole and sharp at the exact box size (fit contain, redraw on resize); blur and zoom removed; unit test added
+- 2026-10-21T20:56:59.0763659+05:00 — Send fax can upload a PDF/PNG/JPEG into the patient chart (clinicians only, fake API POST /v1/fax-uploads), then picks it; real API endpoint needs a management policy grant, left as follow-up
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

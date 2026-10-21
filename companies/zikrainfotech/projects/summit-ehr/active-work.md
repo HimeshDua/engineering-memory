@@ -10,7 +10,17 @@
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-425-table-url-state`
 - Change request: Not opened
 - Fixes recorded: 0
-- Updated: 2026-10-21T20:51:38.1655856+05:00
+- Updated: 2026-10-21T21:00:46.0920610+05:00
+
+## SDEV-403: Fax and Referral Claude Suggestion as Inbox
+
+- Status: Change Open
+- Related tasks: None
+- Branch: `dev`
+- Worktree: `/home/hems/projects/summit-ehr`
+- Change request: github #403 (draft): https://github.com/Summit-EHR/summit-ehr/pull/403
+- Fixes recorded: 0
+- Updated: 2026-10-21T20:56:59.0763659+05:00
 
 ## SDEV-385: Faxes and referrals prototype
 
@@ -21,16 +31,6 @@
 - Change request: github #379 (open): https://github.com/Summit-EHR/summit-ehr/pull/379
 - Fixes recorded: 3
 - Updated: 2026-10-21T15:47:09Z
-
-## SDEV-403: Fax and Referral Claude Suggestion as Inbox
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `dev`
-- Worktree: `/home/hems/projects/summit-ehr`
-- Change request: github #403 (draft): https://github.com/Summit-EHR/summit-ehr/pull/403
-- Fixes recorded: 0
-- Updated: 2026-10-21T19:36:47.7193935+05:00
 
 ## SDEV-399: Filter UI improvements: shared FilterBar for Patients and Templates
 
