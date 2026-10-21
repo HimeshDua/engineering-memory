@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-411-AUTH-VALIDATION",
   "title": "Fix auth validation announcements in PR 397",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "fix/pr397-validation",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/pr397-validation",
   "claimId": "72e08eb2-d659-4a93-ae12-7bcf7fe8f101",
   "startedAt": "2026-10-20T22:19:33.8269693+05:00",
-  "updatedAt": "2026-10-21T09:42:14Z",
-  "completedAt": null,
+  "updatedAt": "2026-10-21T10:14:01Z",
+  "completedAt": "2026-10-21T10:14:01Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Isolated review follow-up for PR 397, no changes to umbrella or other stack layers.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "397",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/397",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "web/sdev-411-auth-forms",
     "title": "[3/3] SDEV-411: Redesign the sign-in, reset and invite forms",
-    "updatedAt": "2026-10-21T09:42:14Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-10-21T10:14:03Z",
+    "mergedAt": "2026-10-21T10:14:01Z",
+    "closedAt": "2026-10-21T10:14:01Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -80,6 +80,7 @@ No fixes recorded yet.
 - 2026-10-20T22:31:07.3510966+05:00 — Pushed stage a4b92e975 and forms d530695e9 atomically. Stack history preserved through merge 1cb92a87c; no force push.
 - 2026-10-20T23:07:03.2857118+05:00 — Status 2026-10-20: validation fix is pushed to PR 397 head and PR is open. Task is done once PR 397 is reviewed; close it when 397 merges.
 - 2026-10-20T23:09:51.4546993+05:00 — Ready for review (2026-10-20): validation fix is on PR 397 head and pushed. Reviewed together with PR 397; close this task when 397 merges.
+- 2026-10-21T10:14:01Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

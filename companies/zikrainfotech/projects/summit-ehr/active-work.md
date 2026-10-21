@@ -10,27 +10,7 @@
 - Worktree: `/home/hems/projects/summit-ehr`
 - Change request: github #403 (draft): https://github.com/Summit-EHR/summit-ehr/pull/403
 - Fixes recorded: 0
-- Updated: 2026-10-21T15:07:57.0866854+05:00
-
-## SDEV-411: Login page UI redesign
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `feat/sdev-411-signin-redesign`
-- Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-411-signin`
-- Change request: github #393 (draft): https://github.com/Summit-EHR/summit-ehr/pull/393
-- Fixes recorded: 3
-- Updated: 2026-10-21T14:54:33.6539207+05:00
-
-## SDEV-411-AUTH-VALIDATION: Fix auth validation announcements in PR 397
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `fix/pr397-validation`
-- Worktree: `/home/hems/projects/summit-ehr/.worktrees/pr397-validation`
-- Change request: github #397 (open): https://github.com/Summit-EHR/summit-ehr/pull/397
-- Fixes recorded: 0
-- Updated: 2026-10-21T09:42:14Z
+- Updated: 2026-10-21T15:17:51.3205944+05:00
 
 ## PR-VIDEO-KIT: Review needed: local PR video tooling
 

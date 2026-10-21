@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-411",
   "title": "Login page UI redesign",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "feat/sdev-411-signin-redesign",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-411-signin",
   "claimId": "3d4cc55e-3b41-4582-8658-8be17b3fe28b",
   "startedAt": "2026-10-20T18:09:37.8421373+05:00",
-  "updatedAt": "2026-10-21T14:54:33.6539207+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-10-21T15:29:01.2419059+05:00",
+  "completedAt": "2026-10-21T15:29:01.2419059+05:00",
   "fixCount": 3,
   "relatedTaskIds": [],
   "overlapDecision": "Open PRs 182/359/376/378/379 touch deps, PR video and fax; none touch the auth pages. Old auth branches are merged history.",
@@ -100,6 +100,8 @@ Not established yet.
 - 2026-10-21T14:42:48.5897081+05:00 — Follow-up idea: one shared resend-cooldown hook and 6-digit check across auth, patient intake and booking (outside PR 397 scope)
 - 2026-10-21T14:47:11.7694405+05:00 — Replied on all 3 of Abdullah review threads on PR 397 and pushed a0e8e66; PR 397 awaits re-review. Merge order unchanged: 395, 396, 397. Record stays bound to sdev-411-signin; fixes were made in the pr397-validation worktree.
 - 2026-10-21T14:54:33.6539207+05:00 — Status: needs review. PRs 395, 396 and 397 are open and wait for review (397 waits for re-review of the a0e8e66 fixes); umbrella 393 stays draft.
+- 2026-10-21T15:28:51.2262231+05:00 — Done: split PRs 395, 396 and 397 merged into dev (397 on 2026-10-21, includes review fix a0e8e66). Umbrella 393 stays open as draft for whole-diff review, never merged.
+- 2026-10-21T15:29:01.2419059+05:00 — Task closed as completed: Split PRs 395-397 merged into dev; umbrella 393 kept as draft review PR
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
