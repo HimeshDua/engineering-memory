@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-385-fax-referrals",
   "claimId": "4a16188e-3397-4e67-9650-0651bfec663d",
   "startedAt": "2026-10-13T20:53:20.7237780+05:00",
-  "updatedAt": "2026-10-20T19:29:29Z",
+  "updatedAt": "2026-10-21T12:21:04Z",
   "completedAt": null,
   "fixCount": 3,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/sdev-385-fe-4-pages",
     "title": "SDEV-385 FE4: Fax and Referrals pages",
-    "updatedAt": "2026-10-20T19:29:29Z",
+    "updatedAt": "2026-10-21T12:21:04Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Fax and referral review fixes prevent cross-clinic draft leakage, open the correct linked fax, preserve uncertain delivery states, and audit bookings while sharing duplicated code.
+Resolved 14 review comments across fax/referral PRs 376-379, removed duplicate helpers, corrected delivery labels, and protected pending changes from reload.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -91,6 +91,7 @@ Not established yet.
 - PR stack review fixes: 156 targeted tests pass; Biome lint and format pass across 30 changed files. No typecheck, build, browser, dev server or full-suite run. Independent Claude Opus review found stale linked-cache behavior, duplicate directory reads and two UI details; all fixed, with a focused Claude Sonnet follow-up reporting no remaining findings.
 - CI follow-up starting PR377: all three validation jobs failed TS2375 on performer undefined in the inbound referral fixture. Replaced it with an empty performer list; five targeted tests, one-file Biome check and whitespace check pass. Fix 609791258 merged forward to PR378 and PR379; fresh CI will be watched in T3.
 - Per fix: targeted DOM tests, scoped typechecks and lint; browser loop on the isolated preview; Codex and Sonnet reviews of PRs 376-379 fixed. E2E and full suite left to CI.
+- Feedback regression tests reproduced errors before fixes. Initial layer checks: #376 43 targeted tests; #377 28; #378 25; #379 inbox/tracker/step/writes 39, all passed with targeted lint. After backend integration, settings API/core 14 and DOM16 passed; filing/core/web writes42 plus send/outbound/pages34 passed. Final merged inbox14, tracker14, send6 passed. PDF test initially exposed teardown race; awaited rendering and async cleanup, then 3/3 passed with targeted Biome check. Independent Sonnet5.5 medium and focused merge review found no actionable issues. No local full suite/build/typecheck/browser run. Latest pushed heads: #376 289d57418 (both CI checks green), #377 b2756494c, #378 125c91c9e, #379 606b4c556 (remaining CI pending).
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -152,6 +153,7 @@ Not established yet.
 - 2026-10-20T20:56:20.0880651+05:00 — 18:41 local: fixed a test that used an invalid empty referral performer list (609791258) and merged FE2 into FE3 into FE4 locally; stack tips now match origin.
 - 2026-10-20T23:06:39.0959140+05:00 — Status 2026-10-20: stack 376-379 open, none merged, tips match origin, worktrees clean. Merge after Maryam PRs 332-348, no squash. After screenshot still owed.
 - 2026-10-20T23:09:40.7027339+05:00 — Ready for review and merge (2026-10-20): stack 376-379 reviewed, fixes pushed, checks green in T3 review thread. Merge after Maryam PRs 332-348, no squash. After screenshot still owed.
+- 2026-10-21T17:20:17.4734350+05:00 — 2026-10-21: Reviewed PR comments sequentially and committed/pushed each layer: 6520d2d5f (#376), 8b89fb20f (#377), f4e469919 (#378), 06d9b6937 (#379). All 14 review threads replied/resolved. Sonnet 5.5 medium independent read-only review found no actionable issues. CI exposed missed referral-view formatter import and newer backend error codes; integrated backend c79e052e9, added missing error copy, corrected import in FE2, and propagated normal merges. Separate read-only merge-resolution review found no issues. No force push or history rewrite.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
