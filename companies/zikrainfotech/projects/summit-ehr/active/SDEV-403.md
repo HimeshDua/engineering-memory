@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr",
   "claimId": "a6d134e0-79c6-44a9-9872-1f58be980afd",
   "startedAt": "2026-10-21T01:05:46.3123962+05:00",
-  "updatedAt": "2026-10-21T20:56:59.0763659+05:00",
+  "updatedAt": "2026-10-21T22:58:22.0679388+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -97,6 +97,10 @@ No fixes recorded yet.
 - 2026-10-21T18:47:03.4389199+05:00 — UI review round (Astra + Claude colour audit): first task previews beside the list, referrals keep the list on mobile, Mira default control sizes, job owners named not referenced, borderless open-job rows; all text pairs pass AA, resize focus fixed
 - 2026-10-21T19:36:47.7193935+05:00 — Fax page thumbnails now drawn whole and sharp at the exact box size (fit contain, redraw on resize); blur and zoom removed; unit test added
 - 2026-10-21T20:56:59.0763659+05:00 — Send fax can upload a PDF/PNG/JPEG into the patient chart (clinicians only, fake API POST /v1/fax-uploads), then picks it; real API endpoint needs a management policy grant, left as follow-up
+- 2026-10-21T22:35:28.0282318+05:00 — Astra UX review: fixed 9 of 10 findings in cb8cd4366 (referral retry key kept on close, stale letter warning, upload blocks save, filtered auto-select, send blockers explained, PDF retry); stale fax list already invalidated
+- 2026-10-21T22:35:37.5674354+05:00 — Correction: all 10 Astra findings fixed in cb8cd4366; only the stale fax list claim was dismissed (invalidation and 15s polling already exist)
+- 2026-10-21T22:58:13.6602169+05:00 — Update 2026-10-21 evening: after the 22:35 record update, commits cb8cd4366 (referral and fax UX gaps from review), bee13dd4e (fax cover sheet field checks before saving), 621f1506a (upload a document from New referral), 0a78e9... see git log for the Inbox pill, search and warning-card style polish up to 481f185dc (drop repeated status badge from sent fax headers). Umbrella PR 403 is a draft and currently conflicts with dev; the shared API for the review recording runs from this worktree, so commits during a recording invalidate it. No new checks run since 8479bca2d.
+- 2026-10-21T22:58:22.0679388+05:00 — Correction to the previous entry: ignore the fragment '0a78e9...'. The correct commits after 22:35 are cb8cd4366, bee13dd4e, 621f1506a, 0b079daaa (referral specialty follows the chosen office) and 481f185dc; earlier style commits (Inbox tabs, search, warning cards, chips) are in git log.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

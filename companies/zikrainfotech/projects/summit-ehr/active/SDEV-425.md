@@ -5,18 +5,29 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-425",
   "title": "Persist table filters and pagination in the URL across Summit EHR",
-  "status": "in_progress",
+  "status": "change_open",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "feat/sdev-425-table-url-state",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-425-table-url-state",
   "claimId": "c3b87850-a803-4456-af82-737df086c2a4",
   "startedAt": "2026-10-21T19:43:35.6772756+05:00",
-  "updatedAt": "2026-10-21T22:11:20.0592748+05:00",
+  "updatedAt": "2026-10-21T17:56:23Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "User corrected SDEV-426 to SDEV-425 and expanded its scope. SDEV-426 is superseded; retain its local commit as the implementation base without rewriting history.",
-  "changeRequest": null
+  "changeRequest": {
+    "provider": "github",
+    "id": "414",
+    "url": "https://github.com/Summit-EHR/summit-ehr/pull/414",
+    "state": "draft",
+    "isDraft": true,
+    "sourceBranch": "feat/sdev-425-table-url-state",
+    "title": "SDEV-425: patient filters in the URL, grouped filter menu and numbered paging",
+    "updatedAt": "2026-10-21T17:56:23Z",
+    "mergedAt": null,
+    "closedAt": null
+  }
 }
 engineering-memory:metadata:end -->
 
@@ -75,9 +86,47 @@ No fixes recorded yet.
 - 2026-10-21T21:53:18.4539661+05:00 — Location filters: each field strips what it cannot hold as typed and when read from the URL (ZIP digits only, max 5; city/state letters, spaces, . apostrophe hyphen), fhirLiteral removed as redundant, one update() replaces two draft setters. State search adds the USPS code or name only when it cannot prefix-match another state. Codex second opinion (gpt-6.1-sol medium) found two real issues, both fixed: cross-state prefix leaks from added codes, and non-breaking spaces being deleted. 29 filter tests, UI policy tests, Biome and web typecheck pass.
 - 2026-10-21T22:01:22.4335083+05:00 — Shared ListFooter: numbered page buttons with ellipsis, first-last of total range, screen reader page status, page size change keeps the first visible row; patient footer shows only the selection count. Patient list counts _total once per clinic and search and reuses it while paging; reload recounts; export and bulk delete still count. Codex second opinion found one real race (stale request overwriting the cached total), fixed. Focused tests pass; two order-dependent failures (patient-search retry test, edit-patient-dialog module mock) also fail without this change and pass alone.
 - 2026-10-21T22:11:20.0592748+05:00 — Fixed three test problems: visits URL-state test used an invalid exact option on getByRole (typecheck error from this branch); patient-filter-query mock of medplum-client leaked into later files without browserMedplumConfig (now spreads the real module); the patient-search retry test exposed a real bug: the browser Medplum client caches a failed search for 60s, so Try again did nothing. usePatients now invalidates Patient searches on failure; tests pin cacheTime and cover the hook. Web typecheck clean; 170 and 124 test groups pass in the orders that failed before.
+- 2026-10-21T22:58:06.0503033+05:00 — E2E review video for PR 414 (2026-10-21, summit-pr-video, separate worktree .worktrees/pr-e2e-414): round 1 blocked; round 2 first two attempts discarded because commits landed in the shared fax worktree during recording; a later cut (about 69 s, 8 scenarios) passed frame review and was published to PR 414. The recorded result is failed because of a ZIP-code filter defect; details are in the test agent report, not yet fixed.
+- 2026-10-21T22:58:08.4577862+05:00 — CI on PR 414 (2026-10-21): check passes, validate fails with 2 tests in apps/web/src/components/templates/__tests__/library-adoption.test.tsx (dispatchEvent parameter 1 is not of type Event; 5160 other tests pass). Not yet investigated: could be test pollution from this branch or an existing flake. Check on dev before fixing.
+- 2026-10-21T22:58:10.9744080+05:00 — Open: PR 414 is a draft with no reviews. Open question for the lead: should Age also get a Custom range?
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
-Persist table filters and pagination in the URL across Summit EHR. Table controls now read their applied state from the URL across Patients, Encounters, ready-made and intake/template libraries, Team, Organizations, Audit and chart Visits, Activity and Billing. Shared query patches preserve unrelated parameters and fragments. User edits create history entries; filter, sort and size changes reset paging atomically, while history restores the destination. Shared controlled pagination handles unavailable pages after loading. Patient search requests remain debounced without a second applied search state. Includes previously requested patient missing-information, age and location filters. Targeted regression and lint checks passed; real browser, typecheck and build checks were not run under the requested limits.
+<!-- summit-pr-video:840286463c97e817:start -->
+### PR acceptance review
+PR head: 0418b31edadf1386c8102a13bcd83d403c2a717e
+Result: **FAILED** · 8 scenarios · 68.6 seconds
+Scope: web behavior against the shared local backend
+
+https://github.com/user-attachments/assets/7cbf9b14-e95d-4dcb-b07d-0176651eea53
+<!-- summit-pr-video:840286463c97e817:end -->
+
+Claude's wording:
+
+Patient list filters, URL state and paging (SDEV-425, with SDEV-426's filters underneath).
+
+What changes for staff
+- Filters, search, sort and page live in the URL, so a refresh, a shared link or Back keeps the list as it was.
+- The Filter menu groups Gender, Missing information, Age and Location into collapsible sections. A closed section shows its current value; sections with a value open on their own.
+- Gender and Missing information are checkboxes on a two-column grid. Age is one click on 0–1, 2–12, 13–17, 18–64 or 65+.
+- Location fields refuse characters they cannot hold as you type (ZIP digits only, up to 5). State search also matches the USPS code or the spelled-out name, but only when that cannot match another state.
+- The list footer has numbered pages, a "1–25 of 65" range, and keeps your place when rows per page change. It is shared, so Visits and other tables get it too.
+- Try again after a failed patient search now really asks the server again; the browser client had been returning the cached failure for a minute.
+
+Review notes
+- Server load: the patient list counts _total once per clinic and search and reuses it while paging; reload recounts. Export and bulk delete still always count.
+- Location values are stripped to letters, spaces and . ' - (ZIP to digits), which is why the FHIR comma escaping was removed.
+- Two test files were order-dependent; one exposed the retry bug above, the other was a module mock leaking into later files.
+
+Open question
+- Age is now preset ranges only. Should staff also get a Custom range?
+
+<!-- codesmith:footer -->
+---
+<a href="https://app.blacksmith.sh/Summit-EHR/codesmith/summit-ehr/pr/414?autoLogin=true&ref=codesmith_pr_footer"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-dark-v3.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-light-v3.svg"><img alt="View with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-dark-v3.svg"></picture></a> <a href="https://backend.blacksmith.sh/track/enable-autofix?expires=1795195241&installation_model_id=432349&pr_number=414&ref=codesmith_pr_footer&repository=Summit-EHR%2Fsummit-ehr&return_to=https%3A%2F%2Fgithub.com%2FSummit-EHR%2Fsummit-ehr%2Fpull%2F414&signature=fba13422f6a92c25f6468efead5e6b84b9914762b447f6bc7f766b71551132de"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-light.svg"><img alt="Autofix with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark.svg"></picture></a>
+<sup>Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
+
+<!-- codesmith:autofix:disabled -->
+<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->

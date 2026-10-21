@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-399",
   "title": "Filter UI improvements: shared FilterBar for Patients and Templates",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "feat/sdev-399-filter-bar",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-399-filter-bar",
   "claimId": "108d0ec1-62c2-4d34-a72d-fbdaaaee84d9",
   "startedAt": "2026-10-20T17:58:39.4420102+05:00",
-  "updatedAt": "2026-10-20T23:07:04.8252784+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-10-21T22:58:24.7041707+05:00",
+  "completedAt": "2026-10-21T22:58:24.7041707+05:00",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Matches are keyword hits only. No open PR or active task changes the patient list or template library toolbars; #371 edits library item naming, not filtering.",
@@ -96,6 +96,8 @@ No fixes recorded yet.
 - 2026-10-20T22:56:37.2272037+05:00 — Re-split into 4 stacked PRs: 398 filter bar + Intake list, 400 Patients Gender filter, 401 (SDEV-422) menu views, 399 (SDEV-422) Library page; backups backup/sdev-399-filter-bar-core-2026-10-20 and backup/sdev-422-library-redesign-2026-10-20
 - 2026-10-20T23:06:43.0638257+05:00 — Status 2026-10-20: PRs 398, 400, 401, 399 open, umbrella 394 draft; none merged. Merge order 398, 400, 401, 399. Waiting for review.
 - 2026-10-20T23:07:04.8252784+05:00 — Ready for review: PRs 398 and 400 (umbrella 394); prototype link added at the top of each PR description
+- 2026-10-21T22:58:03.3595415+05:00 — Status 2026-10-21: split PRs 398 (filter bar + Intake list) and 400 (Patients Gender filter) merged into dev on 2026-10-20 with 399 and 401 of SDEV-422. Umbrella 394 stays open as a draft for whole-diff review, never merged. Later URL-backed filter state continues under SDEV-425.
+- 2026-10-21T22:58:24.7041707+05:00 — Task closed as completed: Split PRs 398 and 400 merged into dev on 2026-10-20 (with 399 and 401 of SDEV-422); umbrella 394 kept as draft for whole-diff review, never merged
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
