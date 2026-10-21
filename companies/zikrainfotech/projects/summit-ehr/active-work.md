@@ -4,13 +4,13 @@
 
 ## SDEV-424: Responsive Signin
 
-- Status: In Progress
+- Status: Change Open
 - Related tasks: None
 - Branch: `sdev-424-responsive-signin`
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-424-responsive-signin`
-- Change request: Not opened
+- Change request: github #404 (open): https://github.com/Summit-EHR/summit-ehr/pull/404
 - Fixes recorded: 0
-- Updated: 2026-10-21T16:13:00.9835797+05:00
+- Updated: 2026-10-21T11:14:30Z
 
 ## SDEV-403: Fax and Referral Claude Suggestion as Inbox
 
