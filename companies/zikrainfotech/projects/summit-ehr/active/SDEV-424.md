@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-424-responsive-signin",
   "claimId": "d04fcec7-e86e-4ee3-839b-dfd5e083dc08",
   "startedAt": "2026-10-21T15:52:08.5604582+05:00",
-  "updatedAt": "2026-10-21T16:22:11.9854271+05:00",
+  "updatedAt": "2026-10-21T16:23:16.7256928+05:00",
   "completedAt": null,
-  "fixCount": 0,
+  "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "New ticket: viewport-height fit of the merged SDEV-411 auth layout; no other open work touches auth-layout",
   "changeRequest": {
@@ -40,32 +40,36 @@ The sign-in and password pages now fit on short laptop screens and zoomed-in bro
 
 ## Problem
 <!-- engineering-memory:problem:start -->
-Not recorded yet.
+On medium-height or zoomed-in screens, both halves of the sign-in page overflowed and the page scrolled
 <!-- engineering-memory:problem:end -->
 
 ## Root cause
 <!-- engineering-memory:root-cause:start -->
-Not established yet.
+AuthLayout used fixed lg vertical spacing (pt-10, pb-9vh, logo mb-10, gap-7); under about 800px tall the left column outgrew the viewport and the stage stretched with it
 <!-- engineering-memory:root-cause:end -->
 
 ## Decisions
 <!-- engineering-memory:decisions:start -->
-- None recorded.
+- Use one height breakpoint, lg plus max-height 860px, matching the breakpoint auth-stage.tsx already uses
+- Keep text, inputs and buttons full size; below about 650px tall a small scroll is accepted
+- Leave tablet and phone layouts unchanged
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
-No fixes recorded yet.
+1. 1. auth-layout.tsx: tighter page padding, centring padding, logo margin and step gap on short lg screens (about 150px saved)
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
 <!-- engineering-memory:affected:start -->
-- None recorded.
+- apps/web/src/components/auth/auth-layout.tsx; sign-in, forgot-password, reset-password and set-password pages
 <!-- engineering-memory:affected:end -->
 
 ## Verification performed
 <!-- engineering-memory:verification:start -->
-- None performed yet.
+- biome lint and format on auth-layout.tsx: clean
+- auth-experience.test.tsx: 9 pass, 0 fail
+- User browser check on the :3006 preview at the ticket zoom: page fits with no scroll
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -80,6 +84,7 @@ No fixes recorded yet.
 - 2026-10-21T16:22:07.2473869+05:00 — PR #404 opened against dev; pushed branch sdev-424-responsive-signin
 - 2026-10-21T16:22:09.6018397+05:00 — PR description trimmed to reviewer needs: removed Verification, empty impact section and codesmith footer
 - 2026-10-21T16:22:11.9854271+05:00 — Before/after screenshots embedded in the PR body in a side-by-side table
+- 2026-10-21T16:23:16.7256928+05:00 — Handoff: awaiting review on PR 404; local preview still runs on port 3006 (docker compose down in the worktree .tmp/signin-web stops it)
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
