@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-424-responsive-signin",
   "claimId": "d04fcec7-e86e-4ee3-839b-dfd5e083dc08",
   "startedAt": "2026-10-21T15:52:08.5604582+05:00",
-  "updatedAt": "2026-10-21T11:14:30Z",
+  "updatedAt": "2026-10-21T16:22:11.9854271+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "sdev-424-responsive-signin",
     "title": "SDEV-424: fit the sign-in page on short screens without scrolling",
-    "updatedAt": "2026-10-21T11:14:30Z",
+    "updatedAt": "2026-10-21T11:21:39Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -77,6 +77,9 @@ No fixes recorded yet.
 - 2026-10-21T15:54:11.4233345+05:00 — Before screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-10-19\SDEV-424-before.png
 - 2026-10-21T16:12:55.6022879+05:00 — After screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-10-19\SDEV-424-after.png
 - 2026-10-21T16:13:00.9835797+05:00 — Browser check by user on :3006 preview (web 3006, proxies 4315/8108): page, footer and stage caption fit in one view
+- 2026-10-21T16:22:07.2473869+05:00 — PR #404 opened against dev; pushed branch sdev-424-responsive-signin
+- 2026-10-21T16:22:09.6018397+05:00 — PR description trimmed to reviewer needs: removed Verification, empty impact section and codesmith footer
+- 2026-10-21T16:22:11.9854271+05:00 — Before/after screenshots embedded in the PR body in a side-by-side table
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -84,6 +87,14 @@ No fixes recorded yet.
 On a short laptop screen or a zoomed-in browser, the sign-in page no longer scrolls. The form, test accounts, footer and the Summi stage caption now fit in one view. Taller screens look exactly as before.
 
 The same fix covers the forgot-password, reset-password and set-password pages, because they share `AuthLayout`.
+
+## Screenshots
+
+Same zoomed-in laptop view, before and after.
+
+| Before: the page scrolls and the stage caption is cut off | After: everything fits in one view |
+|---|---|
+| <img alt="Sign-in page before: it scrolls" src="https://github.com/user-attachments/assets/9694582f-1900-40de-bd20-3f4a379346fc" /> | <img alt="Sign-in page after: it fits" src="https://github.com/user-attachments/assets/a1ad9a8c-98a6-4a47-aabe-dc89ecf92d19" /> |
 
 ## What changed
 
@@ -100,22 +111,5 @@ The same fix covers the forgot-password, reset-password and set-password pages, 
 - Text, inputs and buttons keep their size. Below about 650px tall (150%+ zoom), a small scroll is still possible, by choice.
 - Below `lg` (tablets and phones), nothing changes.
 
-## Verification
 
-- `biome lint` and `biome format` on `auth-layout.tsx`: clean.
-- `bun test src/components/auth/__tests__/auth-experience.test.tsx`: 9 pass, 0 fail.
-- Checked in the browser on a local preview of this branch at the zoom from the ticket. The whole page fits with no scroll.
-- `make check` was not run locally. CI runs it.
-
-## Architecture and security impact
-
-None. This is a CSS-only layout change, with no data, auth or API change.
-
-<!-- codesmith:footer -->
----
-<a href="https://app.blacksmith.sh/Summit-EHR/codesmith/summit-ehr/pr/404?autoLogin=true&ref=codesmith_pr_footer"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-dark-v3.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-light-v3.svg"><img alt="View with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-dark-v3.svg"></picture></a> <a href="https://backend.blacksmith.sh/track/enable-autofix?expires=1795173270&installation_model_id=432349&pr_number=404&ref=codesmith_pr_footer&repository=Summit-EHR%2Fsummit-ehr&return_to=https%3A%2F%2Fgithub.com%2FSummit-EHR%2Fsummit-ehr%2Fpull%2F404&signature=be6421b20a3d116c946b2ff4cf39088b101f4b8e92676b95b871b3df012215aa"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-light.svg"><img alt="Autofix with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark.svg"></picture></a>
-<sup>Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
-
-<!-- codesmith:autofix:disabled -->
-<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->

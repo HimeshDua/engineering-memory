@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr",
   "claimId": "a6d134e0-79c6-44a9-9872-1f58be980afd",
   "startedAt": "2026-10-21T01:05:46.3123962+05:00",
-  "updatedAt": "2026-10-21T16:01:43.4587366+05:00",
+  "updatedAt": "2026-10-21T16:16:00.8802019+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -84,6 +84,7 @@ No fixes recorded yet.
 - 2026-10-21T15:45:06.5088284+05:00 — Fetched origin/dev e15f357d5 and merged it into the SDEV-403 branch as a6c7bc556. Resolved 14 conflicts while preserving current auth and visit changes plus Inbox behavior. 204 targeted tests, scoped web/API typechecks and conflict-file lint passed. Merge remains local; rebuilding the full default-port Docker stack with existing named volumes and local fax-demo settings.
 - 2026-10-21T15:49:40.1020671+05:00 — Default-port rebuild complete after merging origin/dev e15f357d5 as local commit a6c7bc556. All 11 containers healthy; readiness passed and web 3000, API 4310, Medplum 8103 and agent 2026 returned HTTP 200. Preserved existing named volumes. Stopped obsolete SDEV-403 preview containers and switched compose watch to this feature worktree. Merge not pushed.
 - 2026-10-21T16:01:43.4587366+05:00 — Fixed manual fax entry feedback: invalid input shows an immediate associated error, directory warning appears only for valid numbers, and shared fax parsing rejects letters instead of silently removing them. Added an 11-digit input cap with room for formatting. 49 targeted fax tests passed before the cap; the final form regression verifies the cap. Updated the existing default-port development containers.
+- 2026-10-21T16:16:00.8802019+05:00 — Committed 2dc086d9d: newest referral opens first; tighter fax number checks (31 targeted tests pass, lint clean).
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
