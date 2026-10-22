@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr",
   "claimId": "a6d134e0-79c6-44a9-9872-1f58be980afd",
   "startedAt": "2026-10-21T01:05:46.3123962+05:00",
-  "updatedAt": "2026-10-22T10:24:52Z",
+  "updatedAt": "2026-10-22T22:57:10.4971885+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": true,
     "sourceBranch": "feat/sdev-403-fax-inbox",
     "title": "SDEV-403: unified fax and referral Inbox (review umbrella)",
-    "updatedAt": "2026-10-22T10:24:52Z",
+    "updatedAt": "2026-10-22T12:01:47Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -102,6 +102,24 @@ No fixes recorded yet.
 - 2026-10-21T22:58:13.6602169+05:00 — Update 2026-10-21 evening: after the 22:35 record update, commits cb8cd4366 (referral and fax UX gaps from review), bee13dd4e (fax cover sheet field checks before saving), 621f1506a (upload a document from New referral), 0a78e9... see git log for the Inbox pill, search and warning-card style polish up to 481f185dc (drop repeated status badge from sent fax headers). Umbrella PR 403 is a draft and currently conflicts with dev; the shared API for the review recording runs from this worktree, so commits during a recording invalidate it. No new checks run since 8479bca2d.
 - 2026-10-21T22:58:22.0679388+05:00 — Correction to the previous entry: ignore the fragment '0a78e9...'. The correct commits after 22:35 are cb8cd4366, bee13dd4e, 621f1506a, 0b079daaa (referral specialty follows the chosen office) and 481f185dc; earlier style commits (Inbox tabs, search, warning cards, chips) are in git log.
 - 2026-10-22T15:25:00.0394494+05:00 — Pushed 38 commits to PR 403: Astra UX fixes, sent-fax header badge removed, motion pass, stepper fill, per-tab colour and icon on inbox tabs, instant tab response, open row tinted in tab colour.
+- 2026-10-22T16:55:43.8212434+05:00 — Merged dev and Shahzeb stack (#387-#392) into the branch, pushed 8ab7f763d to PR #403 to share with Shahzeb; dev #410/#411 note templates now conflict with his #387, left for him to resolve first
+- 2026-10-22T17:01:53.7076868+05:00 — Merged dev note templates (#410/#411) and transcript fix (#423), resolved 4 conflicts with Shahzeb stack, pushed 06f377e94; PR #403 conflict-free with dev
+- 2026-10-22T19:04:11.4578659+05:00 — Real fax workflows: f7679f888 gives the management client fax rules (it saw 0 of 39 local faxes); 9e9134ed2 real send checks and closes its Inbox job; job snapshot moved to core. Local policy apply blocked, user to run .tmp script
+- 2026-10-22T19:27:22.8647564+05:00 — Step 2b (6f94823c9): real filing closes call-for-report and request-missing-pages, makes sign-off-report and triage-referral, claim-checks file/junk via body.job; dropped conditional creates (Medplum 8-entry cap); junk of a taken unfiled fax now cancels
+- 2026-10-22T19:31:33.3471630+05:00 — Step 2c (e0efd310a): real POST /v1/fax/inbound/:id/missing-pages; idempotent via a request-key note on the intake (no DB migration); schemas moved to core
+- 2026-10-22T19:37:14.8221383+05:00 — Step 2d (4d2c02b16): real POST /v1/fax/referrals/:id/follow-up via new fax/inbox-jobs.ts; web calls /v1/fax path; automatic cross-clinic sweep deferred (needs a cross-tenant clinic list)
+- 2026-10-22T20:02:53.8264473+05:00 — Step 3 (6fc3814d5): referral-job complete + missing-pages record/resolve on real API; retry-safe via request key on the job note
+- 2026-10-22T20:02:56.8729212+05:00 — Policy fix (c127bc63b): service may finish its own patientless draft DocumentReference; live probe showed 403 before, so real filing would have failed; local policy needs re-apply
+- 2026-10-22T20:02:59.8576031+05:00 — Step 4 (2547709e8): real /v1/fax-uploads and /v1/fax/referral-drafts
+- 2026-10-22T20:03:02.9714076+05:00 — Step 5a (bc158eee8): faxWorkflows flag removed; reception drafts for a provider, providers send directly
+- 2026-10-22T20:17:04.7085591+05:00 — Step 6: Sent on a send-referral job calls POST /v1/fax/referrals/:id/sent; service makes the referral active and creates the tracking Task (sent, due date) atomically (a97c81062)
+- 2026-10-22T20:23:54.3635003+05:00 — Step 5b (fake becomes a Telnyx stand-in only) deferred to its own follow-up ticket by the user on 2026-10-22; today's fake stays for local testing
+- 2026-10-22T21:05:49.7926273+05:00 — Codex deep review (2nd run, narrowed; 1st timed out on network) found 5 real issues: mark-sent job ownership, file/junk without job, draft-document policy too broad, tracking Task race, upload key reuse; all fixed in efadf8f19 with tests; policy re-apply owed
+- 2026-10-22T21:10:50.6646917+05:00 — Before screenshot (Fax settings, read-only cover sheet): C:\Users\User\Pictures\demo-shots\week-of-2026-10-19\SDEV-403-before-2.png
+- 2026-10-22T22:04:19.2278388+05:00 — Before screenshot (Inbox list head overflowing when narrow): C:\Users\User\Pictures\demo-shots\week-of-2026-10-19\SDEV-403-before-3.png
+- 2026-10-22T22:23:19.0566109+05:00 — Before screenshot (upload row in referral and fax dialogs): C:\Users\User\Pictures\demo-shots\week-of-2026-10-19\SDEV-403-before-4.png
+- 2026-10-22T22:56:50.1302111+05:00 — Status check 2026-10-22: PR #403 still open draft, mergeable, head 06f377e94 (dev's note templates and transcript fix merged in). Policy re-apply from the Codex review fixes still owed. Splits P1-P7 wait on prerequisite merges.
+- 2026-10-22T22:57:10.4971885+05:00 — Gap found 2026-10-22: review-fix commit efadf8f19 is only on local tmp/sdev-403-merged-2 (worktree sdev-403-merge), not on feat/sdev-403-fax-inbox or PR #403. Bring it onto the PR branch before review; keep that worktree until then.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

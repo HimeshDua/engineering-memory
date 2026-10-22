@@ -10,4 +10,14 @@
 - Worktree: `/home/hems/projects/summit-ehr`
 - Change request: github #403 (draft): https://github.com/Summit-EHR/summit-ehr/pull/403
 - Fixes recorded: 0
-- Updated: 2026-10-22T10:24:52Z
+- Updated: 2026-10-22T22:57:10.4971885+05:00
+
+## SDEV-413: Today page replaces schedule and encounters lists
+
+- Status: In Progress
+- Related tasks: None
+- Branch: `feat/sdev-413-today`
+- Worktree: `/home/hems/projects/summit-ehr/.worktrees/feat-sdev-413-today`
+- Change request: Not opened
+- Fixes recorded: 0
+- Updated: 2026-10-22T22:56:52.4426692+05:00
