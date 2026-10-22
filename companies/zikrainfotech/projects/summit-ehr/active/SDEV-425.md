@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-425-table-url-state",
   "claimId": "c3b87850-a803-4456-af82-737df086c2a4",
   "startedAt": "2026-10-21T19:43:35.6772756+05:00",
-  "updatedAt": "2026-10-22T18:52:29.8797034+05:00",
+  "updatedAt": "2026-10-22T19:17:23.3207686+05:00",
   "completedAt": null,
-  "fixCount": 5,
+  "fixCount": 6,
   "relatedTaskIds": [],
   "overlapDecision": "User corrected SDEV-426 to SDEV-425 and expanded its scope. SDEV-426 is superseded; retain its local commit as the implementation base without rewriting history.",
   "changeRequest": {
@@ -60,6 +60,7 @@ Not established yet.
 3. User excluded retiring /encounters page from stack: restored visits-list source exactly to pre-stack baseline and removed added visits URL-state test; retained patient-chart Visits and shared controls. Propagated to PRs420–422 and updated PR420 title/scope while preserving video and stack instructions.
 4. Dedupe follow-up: reuse shared table query writer, direct pagination type owner, and existing DOM fixture; migrate duplicate paging assertions and restore real cached-failure retry coverage. Net 91 fewer lines across 16 files. Commits 0f2c56238, 813531077, 0fdac6fe5 propagated forward through PR stack 418-422.
 5. Resolved 13 new review threads across PRs417-422: keep controlled footer and first-visible-row page sizing; derive library status and require controlled filters; keep clinical search local and scrub legacy URLs on history navigation; remove chart fallback controls; include all state codes and normalize mobile place-name punctuation; expire patient counts after 60 seconds, invalidate failed searches and cancel superseded search/identifier reads with safe cached-abort recovery.
+6. PR418 conflict after PR417 merged: GitHub retargeted layer2 to dev, whose newer note-template Library work (99a2c4d04/70c2100c3) overlapped ready-made-library imports with SDEV425 URL/filter imports. Only ready-made-library.tsx conflicted. Resolved by retaining useTableQuery/libraryState plus useState/NotePreviewSheet/isNoteEntry; both preview and controlled-filter paths remain. Regular merge c82a34eb0 pushed; no rebase, force push or new helper. PR417 was correctly regular-merged, not squashed.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -81,6 +82,7 @@ Not established yet.
 - Fresh review-fix CI: PR417 passed; PR418-421 failed TypeScript because the new library parser test widened valid states to string in a typed matcher. Fixed its literal array with as const in layer2 and propagated forward. Focused library test passed9 tests; Biome and whitespace passed. No local typecheck run under execution limits; awaiting fresh remote validation for418-422.
 - Second CI follow-up: PR422 exposed a location-normalization test array inferred as variable-length strings under noUncheckedIndexedAccess. Preserved the cases as readonly tuples with as const in layer5 and merged forward. Patient-filter unit tests passed10 tests/111 assertions; targeted Biome and whitespace passed. Test-only correction; no production change. PR417-419 already green; fresh421-422 CI pending.
 - Final review-feedback CI verified: all6 current PR heads have validate and check SUCCESS and GitHub MERGEABLE/CLEAN. Heads417=7d4430e21,418=16fb9d094,419=16a81944b,420=ba025543c,421=7e1e554b4,422=48f113583. Superseded cancelled runs remain historical only. No merge conflicts. All13 review threads were resolved; all work pushed.
+- PR418 conflict resolution checks:19 targeted tests across4 Library/note-template files passed, Biome passed on merged Library page/catalog, whitespace passed and no unresolved conflict files. Broader incoming dev changes were preserved. No local full build or typecheck; fresh CI pending. Ticket still Needs review.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
