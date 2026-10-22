@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-425-table-url-state",
   "claimId": "c3b87850-a803-4456-af82-737df086c2a4",
   "startedAt": "2026-10-21T19:43:35.6772756+05:00",
-  "updatedAt": "2026-10-22T16:56:35.5298620+05:00",
+  "updatedAt": "2026-10-22T17:01:03.0474809+05:00",
   "completedAt": null,
   "fixCount": 4,
   "relatedTaskIds": [],
@@ -121,6 +121,7 @@ Not established yet.
 - 2026-10-22T16:06:08.0645714+05:00 — Review fixes: reproduced disabled patient search crash at PR 419 and outgoing table page overwrite at PR 417; isolated fix checkout preserves umbrella local changes.
 - 2026-10-22T16:14:16.4408656+05:00 — Review fixes and redundancy cleanup pushed atomically to existing PRs 417–422 without force or history rewrite. Umbrella 414 and original worktrees left untouched; final combined checkout is .worktrees/sdev-425-review-fixes on fix/sdev-425-review-top. New CI runs remain in progress.
 - 2026-10-22T16:34:05.8931608+05:00 — Change-request branch mismatch accepted: User excluded retiring Encounters page from split PR420; updated its scope wording and preserved umbrella414.
+- 2026-10-22T17:01:03.0474809+05:00 — Needs review: implementation and dedupe fixes are committed and pushed to PRs #417-#422. Ready for human review; do not mark the ticket complete or merge automatically. Top-level /encounters improvements are excluded. Last verified CI: #417-#420 and #422 passed; one #421 validation was still running, with no merge conflicts across the stack.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
