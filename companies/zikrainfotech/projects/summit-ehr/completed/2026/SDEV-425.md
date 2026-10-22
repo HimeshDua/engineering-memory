@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-425",
   "title": "Persist table filters and pagination in the URL across Summit EHR",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "feat/sdev-425-table-url-state",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-425-table-url-state",
   "claimId": "c3b87850-a803-4456-af82-737df086c2a4",
   "startedAt": "2026-10-21T19:43:35.6772756+05:00",
-  "updatedAt": "2026-10-22T19:48:03.4435120+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-10-22T19:51:12.5507476+05:00",
+  "completedAt": "2026-10-22T19:51:12.5507476+05:00",
   "fixCount": 6,
   "relatedTaskIds": [],
   "overlapDecision": "User corrected SDEV-426 to SDEV-425 and expanded its scope. SDEV-426 is superseded; retain its local commit as the implementation base without rewriting history.",
@@ -135,6 +135,7 @@ Not established yet.
 - 2026-10-22T18:52:29.8797034+05:00 — Needs review: final stack CI is green and conflict-free. Monitoring stopped for all6 PRs after verification. Keep ticket and PRs open for human review; no automatic merge. Umbrella414 and excluded encounters scope preserved.
 - 2026-10-22T19:20:28.9770481+05:00 — User requested conflict prevention for remaining stack: forward-merged resolved PR418/dev through layers419,420,421,422. All4 merges completed cleanly without manual edits or history rewrite. All5 open branch heads contain their current parent and dev75139d37d; ready-made-library resolution is byte-identical throughout. No future conflict guarantee if dev changes again.
 - 2026-10-22T19:48:03.4435120+05:00 — Live recheck confirms all split PRs417-422 merged with passing validate/check results. Final merges421 at2026-10-22T14:45:26Z and422 at14:45:41Z occurred after earlier open-state snapshot. Umbrella414 preserved; no branch deletion or agent-initiated merge. All watchers already stopped.
+- 2026-10-22T19:51:12.5507476+05:00 — Task closed as completed: User marked complete after all split PRs417-422 merged with passing CI and conflict resolution. Umbrella PR414 remains preserved as a review record.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
