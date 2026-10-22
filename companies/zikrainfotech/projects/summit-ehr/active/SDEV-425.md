@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-425-table-url-state",
   "claimId": "c3b87850-a803-4456-af82-737df086c2a4",
   "startedAt": "2026-10-21T19:43:35.6772756+05:00",
-  "updatedAt": "2026-10-22T19:17:23.3207686+05:00",
+  "updatedAt": "2026-10-22T19:20:31.2377173+05:00",
   "completedAt": null,
   "fixCount": 6,
   "relatedTaskIds": [],
@@ -83,6 +83,7 @@ Not established yet.
 - Second CI follow-up: PR422 exposed a location-normalization test array inferred as variable-length strings under noUncheckedIndexedAccess. Preserved the cases as readonly tuples with as const in layer5 and merged forward. Patient-filter unit tests passed10 tests/111 assertions; targeted Biome and whitespace passed. Test-only correction; no production change. PR417-419 already green; fresh421-422 CI pending.
 - Final review-feedback CI verified: all6 current PR heads have validate and check SUCCESS and GitHub MERGEABLE/CLEAN. Heads417=7d4430e21,418=16fb9d094,419=16a81944b,420=ba025543c,421=7e1e554b4,422=48f113583. Superseded cancelled runs remain historical only. No merge conflicts. All13 review threads were resolved; all work pushed.
 - PR418 conflict resolution checks:19 targeted tests across4 Library/note-template files passed, Biome passed on merged Library page/catalog, whitespace passed and no unresolved conflict files. Broader incoming dev changes were preserved. No local full build or typecheck; fresh CI pending. Ticket still Needs review.
+- Post-dev-merge stack regression:277 tests across56 targeted files passed, including Library URL state, note previews, patient filtering/cancellation, chart controls and paging. Biome passed on resolved Library page/catalog, whitespace clean, worktree clean. Top-level encounters subtree has zero diff against current dev. Fresh CI pending pushed heads; ticket stays Needs review.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -131,6 +132,7 @@ Not established yet.
 - 2026-10-22T17:01:03.0474809+05:00 — Needs review: implementation and dedupe fixes are committed and pushed to PRs #417-#422. Ready for human review; do not mark the ticket complete or merge automatically. Top-level /encounters improvements are excluded. Last verified CI: #417-#420 and #422 passed; one #421 validation was still running, with no merge conflicts across the stack.
 - 2026-10-22T18:36:48.4455982+05:00 — Needs review: new feedback fixes pushed to all6 PR layers using forward merges; descriptions updated and addressed threads replied to/resolved. Retiring encounters list remains excluded. Fresh remote CI must complete before claiming all green; keep ticket open for human review.
 - 2026-10-22T18:52:29.8797034+05:00 — Needs review: final stack CI is green and conflict-free. Monitoring stopped for all6 PRs after verification. Keep ticket and PRs open for human review; no automatic merge. Umbrella414 and excluded encounters scope preserved.
+- 2026-10-22T19:20:28.9770481+05:00 — User requested conflict prevention for remaining stack: forward-merged resolved PR418/dev through layers419,420,421,422. All4 merges completed cleanly without manual edits or history rewrite. All5 open branch heads contain their current parent and dev75139d37d; ready-made-library resolution is byte-identical throughout. No future conflict guarantee if dev changes again.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
