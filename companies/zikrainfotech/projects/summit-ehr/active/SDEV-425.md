@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-425-table-url-state",
   "claimId": "c3b87850-a803-4456-af82-737df086c2a4",
   "startedAt": "2026-10-21T19:43:35.6772756+05:00",
-  "updatedAt": "2026-10-22T18:41:10.4906370+05:00",
+  "updatedAt": "2026-10-22T18:47:01.8574440+05:00",
   "completedAt": null,
   "fixCount": 5,
   "relatedTaskIds": [],
@@ -79,6 +79,7 @@ Not established yet.
 - Dedupe verification: 183 targeted tests across 42 files passed; Biome check passed on all 16 changed files; query equivalence check passed 17496 combinations; independent native review found no issues. Encounters source diff against pre-stack base is empty. No full build, typecheck, or browser checks run. Remote CI pending fresh push.
 - Review feedback checks: 267 tests across 53 targeted files passed; final cancellation assertions and same-path scrub followups passed (15 tests across3 files, then chart runner). Biome passed on all31 changed TypeScript files, whitespace passed, top-level encounters source equals pre-stack baseline. New regressions failed before fixes. Independent native reviews found one same-path cleanup gap, fixed and retested; no unresolved code findings. Pinned Medplum5.1.36 cache/abort behavior checked. No full build, typecheck, dev server or browser run.
 - Fresh review-fix CI: PR417 passed; PR418-421 failed TypeScript because the new library parser test widened valid states to string in a typed matcher. Fixed its literal array with as const in layer2 and propagated forward. Focused library test passed9 tests; Biome and whitespace passed. No local typecheck run under execution limits; awaiting fresh remote validation for418-422.
+- Second CI follow-up: PR422 exposed a location-normalization test array inferred as variable-length strings under noUncheckedIndexedAccess. Preserved the cases as readonly tuples with as const in layer5 and merged forward. Patient-filter unit tests passed10 tests/111 assertions; targeted Biome and whitespace passed. Test-only correction; no production change. PR417-419 already green; fresh421-422 CI pending.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
