@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-425-table-url-state",
   "claimId": "c3b87850-a803-4456-af82-737df086c2a4",
   "startedAt": "2026-10-21T19:43:35.6772756+05:00",
-  "updatedAt": "2026-10-22T18:47:01.8574440+05:00",
+  "updatedAt": "2026-10-22T18:52:29.8797034+05:00",
   "completedAt": null,
   "fixCount": 5,
   "relatedTaskIds": [],
@@ -80,6 +80,7 @@ Not established yet.
 - Review feedback checks: 267 tests across 53 targeted files passed; final cancellation assertions and same-path scrub followups passed (15 tests across3 files, then chart runner). Biome passed on all31 changed TypeScript files, whitespace passed, top-level encounters source equals pre-stack baseline. New regressions failed before fixes. Independent native reviews found one same-path cleanup gap, fixed and retested; no unresolved code findings. Pinned Medplum5.1.36 cache/abort behavior checked. No full build, typecheck, dev server or browser run.
 - Fresh review-fix CI: PR417 passed; PR418-421 failed TypeScript because the new library parser test widened valid states to string in a typed matcher. Fixed its literal array with as const in layer2 and propagated forward. Focused library test passed9 tests; Biome and whitespace passed. No local typecheck run under execution limits; awaiting fresh remote validation for418-422.
 - Second CI follow-up: PR422 exposed a location-normalization test array inferred as variable-length strings under noUncheckedIndexedAccess. Preserved the cases as readonly tuples with as const in layer5 and merged forward. Patient-filter unit tests passed10 tests/111 assertions; targeted Biome and whitespace passed. Test-only correction; no production change. PR417-419 already green; fresh421-422 CI pending.
+- Final review-feedback CI verified: all6 current PR heads have validate and check SUCCESS and GitHub MERGEABLE/CLEAN. Heads417=7d4430e21,418=16fb9d094,419=16a81944b,420=ba025543c,421=7e1e554b4,422=48f113583. Superseded cancelled runs remain historical only. No merge conflicts. All13 review threads were resolved; all work pushed.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -127,6 +128,7 @@ Not established yet.
 - 2026-10-22T16:34:05.8931608+05:00 — Change-request branch mismatch accepted: User excluded retiring Encounters page from split PR420; updated its scope wording and preserved umbrella414.
 - 2026-10-22T17:01:03.0474809+05:00 — Needs review: implementation and dedupe fixes are committed and pushed to PRs #417-#422. Ready for human review; do not mark the ticket complete or merge automatically. Top-level /encounters improvements are excluded. Last verified CI: #417-#420 and #422 passed; one #421 validation was still running, with no merge conflicts across the stack.
 - 2026-10-22T18:36:48.4455982+05:00 — Needs review: new feedback fixes pushed to all6 PR layers using forward merges; descriptions updated and addressed threads replied to/resolved. Retiring encounters list remains excluded. Fresh remote CI must complete before claiming all green; keep ticket open for human review.
+- 2026-10-22T18:52:29.8797034+05:00 — Needs review: final stack CI is green and conflict-free. Monitoring stopped for all6 PRs after verification. Keep ticket and PRs open for human review; no automatic merge. Umbrella414 and excluded encounters scope preserved.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
