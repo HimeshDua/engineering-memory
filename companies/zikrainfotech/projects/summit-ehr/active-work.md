@@ -9,8 +9,8 @@
 - Branch: `feat/sdev-425-table-url-state`
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-425-table-url-state`
 - Change request: github #414 (draft): https://github.com/Summit-EHR/summit-ehr/pull/414
-- Fixes recorded: 0
-- Updated: 2026-10-22T15:52:43.1636417+05:00
+- Fixes recorded: 1
+- Updated: 2026-10-22T16:14:16.4408656+05:00
 
 ## SDEV-403: Fax and Referral Claude Suggestion as Inbox
 

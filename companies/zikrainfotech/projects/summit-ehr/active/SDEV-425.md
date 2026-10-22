@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-425-table-url-state",
   "claimId": "c3b87850-a803-4456-af82-737df086c2a4",
   "startedAt": "2026-10-21T19:43:35.6772756+05:00",
-  "updatedAt": "2026-10-22T15:52:43.1636417+05:00",
+  "updatedAt": "2026-10-22T16:14:16.4408656+05:00",
   "completedAt": null,
-  "fixCount": 0,
+  "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "User corrected SDEV-426 to SDEV-425 and expanded its scope. SDEV-426 is superseded; retain its local commit as the implementation base without rewriting history.",
   "changeRequest": {
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Table filters, sorting and pagination now come from the URL across Patients, Encounters, libraries, Team, Organizations, Audit and patient-chart lists, restoring linked and history state.
+Table URLs restore filters and paging while disabled patient searches and cross-route navigation stay safe.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -55,7 +55,7 @@ Not established yet.
 
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
-No fixes recorded yet.
+1. Review fixes: guard missing patient result in layer 3; scope shared table snapshots and writes to their route in layer 1; reuse URL updater instead of manual Encounters mutation branches in layer 4, removing 20 production lines.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -67,6 +67,8 @@ No fixes recorded yet.
 <!-- engineering-memory:verification:start -->
 - Shared and patient regressions: 36 tests passed across 8 files. Clinical list/library checks: 51 distinct tests passed. Settings/chart checks: 44 tests passed across 9 files. Changed-file Biome check passed for 39 TypeScript files. DOM tests model Next history; no real browser, typecheck, build, dev server or full suite was run.
 - Committed 847ef7876. Final targeted run: 77 tests across 16 files, 308 assertions, all pass. Biome checked all 42 changed TypeScript files; diff whitespace check passed. No typecheck, production build, full suite or browser interaction checks run. Independent review fixes verified with regression tests. Library view switches intentionally preserve active search/status; a typing burst erased back to its original value can retain one identical history entry. Awaiting user review and approval before repository push or PR.
+- Before fixes: two route ownership tests and disabled-search test reproduced reported failures. Native Sol/medium read-only review approved route fix and cleanup without findings. Claude review was rejected by automatic approval review because private source transmission lacked destination authorization.
+- Final combined stack: 101 focused tests across 19 files passed; targeted Biome checks on all nine changed files and git diff whitespace checks passed. Every updated branch preserves its original head and contains the updated parent. No local typecheck, full build, browser, live Medplum or full suite run.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -109,6 +111,8 @@ No fixes recorded yet.
 - 2026-10-22T15:51:59.8583571+05:00 — Change-request branch mismatch accepted: Authorized recorded umbrella demo addition to split PR 421; umbrella PR414 is preserved.
 - 2026-10-22T15:52:07.3020728+05:00 — Change-request branch mismatch accepted: Authorized recorded umbrella demo addition to split PR 422; umbrella PR414 is preserved.
 - 2026-10-22T15:52:43.1636417+05:00 — Added the existing recorded umbrella demo to split PR descriptions 417 through 422, labeled as the full umbrella feature. Verified each live body contains the video exactly once and preserves the expected description and stack bases. Metadata-only update; no code tests run.
+- 2026-10-22T16:06:08.0645714+05:00 — Review fixes: reproduced disabled patient search crash at PR 419 and outgoing table page overwrite at PR 417; isolated fix checkout preserves umbrella local changes.
+- 2026-10-22T16:14:16.4408656+05:00 — Review fixes and redundancy cleanup pushed atomically to existing PRs 417–422 without force or history rewrite. Umbrella 414 and original worktrees left untouched; final combined checkout is .worktrees/sdev-425-review-fixes on fix/sdev-425-review-top. New CI runs remain in progress.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
