@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-425-table-url-state",
   "claimId": "c3b87850-a803-4456-af82-737df086c2a4",
   "startedAt": "2026-10-21T19:43:35.6772756+05:00",
-  "updatedAt": "2026-10-22T10:15:37Z",
+  "updatedAt": "2026-10-22T15:46:27.4358410+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": true,
     "sourceBranch": "feat/sdev-425-table-url-state",
     "title": "[Umbrella] SDEV-425: URL table state, patient filters and pagination",
-    "updatedAt": "2026-10-22T10:15:37Z",
+    "updatedAt": "2026-10-22T10:45:06Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -95,6 +95,13 @@ No fixes recorded yet.
 - 2026-10-22T15:08:52.9791603+05:00 — Umbrella cleanup committed as 34c598049: removed 173 net lines and redundant tests, reused draft URL patching and ID chunk loading, shared one history listener, skipped superseded identifier requests, and reused initial bulk-export count with no count for selected IDs. Retry uses SDK cache reload instead of global Patient cache invalidation. Pinned Medplum 5.1.36 count/cache behavior checked at cd2d4e57f2a29c247878ce01b674d37434ea3815 and installed source. Targeted validation: 85 tests across 19 files, 394 assertions, Biome on 17 files and diff whitespace passed. Same-provider independent review approved with no findings; automatic review rejected Claude delegation due to unapproved private-code egress, so no cross-provider review occurred. No typecheck, build, browser checks or full suite run. Pre-existing generated next-env.d.ts change preserved and excluded. User requested retaining the umbrella; no split branches created.
 - 2026-10-22T15:19:34.4047387+05:00 — User requested smart splits after umbrella cleanup, then asked first to mark PR414 as the umbrella. Updated title and description, preserving existing video and authored sections. Prepared six-layer mapping pinned to dev6b1bfeef5 and umbrella34c598049: shared table state/numbered paging; settings/admin; initial patient filters; clinical URL state; grouped menu/location matching; patient query efficiency. Independent boundary audit confirmed historical snapshot contracts and no overlap with newer dev changes. Preparing local branches in a dedicated split worktree; publication approval will be requested after concrete branches and descriptions are ready.
 - 2026-10-22T15:31:15.1988052+05:00 — Prepared six local stacked branches with one commit each: 01-table-state cb4a4b672; 02-settings-tables 5b44bc9be; 03-patient-filters cbcef6351; 04-clinical-table-state 90235ef36; 05-filter-menu 135297a05; 06-query-efficiency 93139ac58. Base dev6b1bfeef5; final committed tree exactly matches umbrella34c598049. Native independent review approved intermediate contracts, snapshots, tests and descriptions. Corrected artifact test-file counts. Per-layer tests passed 24/45/54/34/41/20 across 6/8/11/7/6/4 files respectively, with overlap; targeted lint and whitespace passed each layer. No typecheck, build, browser, full-suite or live integration checks run. Split workspace clean; original umbrella and its generated next-env change preserved. Draft descriptions and mapping archived privately; awaiting approval before new branch pushes or split PR creation.
+- 2026-10-22T15:41:32.2951196+05:00 — Change-request branch mismatch accepted: User approved six split PRs for the existing SDEV-425 umbrella; this is part 1.
+- 2026-10-22T15:42:09.6944772+05:00 — Change-request branch mismatch accepted: Approved SDEV-425 split part 2; the umbrella is preserved.
+- 2026-10-22T15:42:47.1949736+05:00 — Change-request branch mismatch accepted: Approved SDEV-425 split part 3; the umbrella is preserved.
+- 2026-10-22T15:43:18.5620952+05:00 — Change-request branch mismatch accepted: Approved SDEV-425 split part 4; the umbrella is preserved.
+- 2026-10-22T15:44:02.9486446+05:00 — Change-request branch mismatch accepted: Approved SDEV-425 split part 5; the umbrella is preserved.
+- 2026-10-22T15:45:13.9984044+05:00 — Change-request branch mismatch accepted: Approved SDEV-425 split part 6; the umbrella is preserved.
+- 2026-10-22T15:46:27.4358410+05:00 — User approved publication. Pushed all six branches atomically and opened PR417 shared table state/paging, PR418 settings/admin tables, PR419 patient filters, PR420 clinical URL state, PR421 grouped menu/location matching, PR422 patient query efficiency. Each PR is linked to the T3 thread, based on its predecessor (417 on dev), contains one intended commit, and has the expected changed-file list; all remote heads/bases verified. Umbrella414 remains open at34c598049 with links and merge-order instructions. Parts1-5 must not be squash-merged. No code changes or tests rerun during publication; prior targeted validation and exact final-tree comparison still apply.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -110,9 +117,20 @@ https://github.com/user-attachments/assets/bff898b9-a846-414a-bc4b-c3e0a5e2e198
 
 Claude's wording:
 
-This is the umbrella PR for SDEV-425. It contains the complete feature for review. The work will be split into smaller PRs, and only those split PRs will merge. Keep this umbrella PR and its branch open.
+This is the umbrella PR for SDEV-425. It contains the complete feature for review. The work is split into the six PRs below. Only these split PRs will merge. Keep this umbrella PR and its branch open.
 
 Patient list filters, URL state and paging (SDEV-425, with SDEV-426's filters underneath).
+
+Split PRs — review and merge in this order
+
+- 1/6: #417 — shared URL table state and numbered pagination
+- 2/6: #418 — persist settings and admin table state
+- 3/6: #419 — add patient missing information, age and location filters
+- 4/6: #420 — persist patient, encounter and chart table state
+- 5/6: #421 — group patient filters and refine location matching
+- 6/6: #422 — avoid redundant patient counts and stale requests
+
+Merge parts 1–5 with a merge commit or rebase-and-merge; do not squash an intermediate part. Only part 6 may be squashed.
 
 What changes for staff
 - Filters, search, sort and page live in the URL, so a refresh, a shared link or Back keeps the list as it was.
