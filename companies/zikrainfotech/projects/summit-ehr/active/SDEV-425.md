@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-425-table-url-state",
   "claimId": "c3b87850-a803-4456-af82-737df086c2a4",
   "startedAt": "2026-10-21T19:43:35.6772756+05:00",
-  "updatedAt": "2026-10-22T16:14:16.4408656+05:00",
+  "updatedAt": "2026-10-22T16:34:14.2183653+05:00",
   "completedAt": null,
-  "fixCount": 1,
+  "fixCount": 3,
   "relatedTaskIds": [],
   "overlapDecision": "User corrected SDEV-426 to SDEV-425 and expanded its scope. SDEV-426 is superseded; retain its local commit as the implementation base without rewriting history.",
   "changeRequest": {
@@ -56,6 +56,8 @@ Not established yet.
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
 1. Review fixes: guard missing patient result in layer 3; scope shared table snapshots and writes to their route in layer 1; reuse URL updater instead of manual Encounters mutation branches in layer 4, removing 20 production lines.
+2. CI follow-up: five layers failed because library-adoption test mock lacked usePathname after shared URL hook began importing it. Added the missing mock export in layer 2 and merged forward; no production behavior changed.
+3. User excluded retiring /encounters page from stack: restored visits-list source exactly to pre-stack baseline and removed added visits URL-state test; retained patient-chart Visits and shared controls. Propagated to PRs420–422 and updated PR420 title/scope while preserving video and stack instructions.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -69,6 +71,8 @@ Not established yet.
 - Committed 847ef7876. Final targeted run: 77 tests across 16 files, 308 assertions, all pass. Biome checked all 42 changed TypeScript files; diff whitespace check passed. No typecheck, production build, full suite or browser interaction checks run. Independent review fixes verified with regression tests. Library view switches intentionally preserve active search/status; a typing burst erased back to its original value can retain one identical history entry. Awaiting user review and approval before repository push or PR.
 - Before fixes: two route ownership tests and disabled-search test reproduced reported failures. Native Sol/medium read-only review approved route fix and cleanup without findings. Claude review was rejected by automatic approval review because private source transmission lacked destination authorization.
 - Final combined stack: 101 focused tests across 19 files passed; targeted Biome checks on all nine changed files and git diff whitespace checks passed. Every updated branch preserves its original head and contains the updated parent. No local typecheck, full build, browser, live Medplum or full suite run.
+- CI follow-up: reproduced missing usePathname export locally before fix. After fix, library adoption and adjacent URL-state tests passed: 10 tests across 3 files; targeted Biome and diff whitespace checks passed. PR417 already green; awaiting fresh validation for layers 418–422.
+- Encounters exclusion: before 22 focused tests passed; after 26 tests across5 files passed including existing encounter, retained chart URL and shared control coverage. Encounter source and test subtrees have zero baseline diff in layers420–422. Biome lint/format and whitespace pass. Broader Biome assist check flags baseline import order; preserved original source rather than add unrelated formatting.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -113,6 +117,7 @@ Not established yet.
 - 2026-10-22T15:52:43.1636417+05:00 — Added the existing recorded umbrella demo to split PR descriptions 417 through 422, labeled as the full umbrella feature. Verified each live body contains the video exactly once and preserves the expected description and stack bases. Metadata-only update; no code tests run.
 - 2026-10-22T16:06:08.0645714+05:00 — Review fixes: reproduced disabled patient search crash at PR 419 and outgoing table page overwrite at PR 417; isolated fix checkout preserves umbrella local changes.
 - 2026-10-22T16:14:16.4408656+05:00 — Review fixes and redundancy cleanup pushed atomically to existing PRs 417–422 without force or history rewrite. Umbrella 414 and original worktrees left untouched; final combined checkout is .worktrees/sdev-425-review-fixes on fix/sdev-425-review-top. New CI runs remain in progress.
+- 2026-10-22T16:34:05.8931608+05:00 — Change-request branch mismatch accepted: User excluded retiring Encounters page from split PR420; updated its scope wording and preserved umbrella414.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
