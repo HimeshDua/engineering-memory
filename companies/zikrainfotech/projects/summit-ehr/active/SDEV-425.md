@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-425-table-url-state",
   "claimId": "c3b87850-a803-4456-af82-737df086c2a4",
   "startedAt": "2026-10-21T19:43:35.6772756+05:00",
-  "updatedAt": "2026-10-21T18:24:06Z",
+  "updatedAt": "2026-10-22T09:33:00Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": true,
     "sourceBranch": "feat/sdev-425-table-url-state",
     "title": "SDEV-425: patient filters in the URL, grouped filter menu and numbered paging",
-    "updatedAt": "2026-10-21T18:24:06Z",
+    "updatedAt": "2026-10-22T09:33:00Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -104,15 +104,6 @@ Scope: web behavior against the shared local backend
 https://github.com/user-attachments/assets/bff898b9-a846-414a-bc4b-c3e0a5e2e198
 <!-- summit-pr-video:471418df2868ffe3:end -->
 
-<!-- summit-pr-video:840286463c97e817:start -->
-### PR acceptance review
-PR head: 0418b31edadf1386c8102a13bcd83d403c2a717e
-Result: **FAILED** · 8 scenarios · 68.6 seconds
-Scope: web behavior against the shared local backend
-
-https://github.com/user-attachments/assets/7cbf9b14-e95d-4dcb-b07d-0176651eea53
-<!-- summit-pr-video:840286463c97e817:end -->
-
 Claude's wording:
 
 Patient list filters, URL state and paging (SDEV-425, with SDEV-426's filters underneath).
@@ -140,4 +131,5 @@ Open question
 
 <!-- codesmith:autofix:disabled -->
 <!-- /codesmith:footer -->
+
 <!-- engineering-memory:change-description:end -->
