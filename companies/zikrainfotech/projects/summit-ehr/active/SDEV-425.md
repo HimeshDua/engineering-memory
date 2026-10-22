@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-425-table-url-state",
   "claimId": "c3b87850-a803-4456-af82-737df086c2a4",
   "startedAt": "2026-10-21T19:43:35.6772756+05:00",
-  "updatedAt": "2026-10-22T16:38:23.1560117+05:00",
+  "updatedAt": "2026-10-22T16:56:35.5298620+05:00",
   "completedAt": null,
-  "fixCount": 3,
+  "fixCount": 4,
   "relatedTaskIds": [],
   "overlapDecision": "User corrected SDEV-426 to SDEV-425 and expanded its scope. SDEV-426 is superseded; retain its local commit as the implementation base without rewriting history.",
   "changeRequest": {
@@ -58,6 +58,7 @@ Not established yet.
 1. Review fixes: guard missing patient result in layer 3; scope shared table snapshots and writes to their route in layer 1; reuse URL updater instead of manual Encounters mutation branches in layer 4, removing 20 production lines.
 2. CI follow-up: five layers failed because library-adoption test mock lacked usePathname after shared URL hook began importing it. Added the missing mock export in layer 2 and merged forward; no production behavior changed.
 3. User excluded retiring /encounters page from stack: restored visits-list source exactly to pre-stack baseline and removed added visits URL-state test; retained patient-chart Visits and shared controls. Propagated to PRs420–422 and updated PR420 title/scope while preserving video and stack instructions.
+4. Dedupe follow-up: reuse shared table query writer, direct pagination type owner, and existing DOM fixture; migrate duplicate paging assertions and restore real cached-failure retry coverage. Net 91 fewer lines across 16 files. Commits 0f2c56238, 813531077, 0fdac6fe5 propagated forward through PR stack 418-422.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -74,6 +75,7 @@ Not established yet.
 - CI follow-up: reproduced missing usePathname export locally before fix. After fix, library adoption and adjacent URL-state tests passed: 10 tests across 3 files; targeted Biome and diff whitespace checks passed. PR417 already green; awaiting fresh validation for layers 418–422.
 - Encounters exclusion: before 22 focused tests passed; after 26 tests across5 files passed including existing encounter, retained chart URL and shared control coverage. Encounter source and test subtrees have zero baseline diff in layers420–422. Biome lint/format and whitespace pass. Broader Biome assist check flags baseline import order; preserved original source rather than add unrelated formatting.
 - Final remote CI verification: all12 attached checks passed across PRs417–422. Heads: 417=e1af5a4, 418=0924dda, 419=5363e09, 420=b893908, 421=51d5135, 422=737fd7a. Each has validate and check SUCCESS. Monitoring stopped after verification; PRs remain open and umbrella preserved.
+- Dedupe verification: 183 targeted tests across 42 files passed; Biome check passed on all 16 changed files; query equivalence check passed 17496 combinations; independent native review found no issues. Encounters source diff against pre-stack base is empty. No full build, typecheck, or browser checks run. Remote CI pending fresh push.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
