@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-425-table-url-state",
   "claimId": "c3b87850-a803-4456-af82-737df086c2a4",
   "startedAt": "2026-10-21T19:43:35.6772756+05:00",
-  "updatedAt": "2026-10-22T10:08:56Z",
+  "updatedAt": "2026-10-22T10:15:37Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -23,8 +23,8 @@
     "state": "draft",
     "isDraft": true,
     "sourceBranch": "feat/sdev-425-table-url-state",
-    "title": "SDEV-425: patient filters in the URL, grouped filter menu and numbered paging",
-    "updatedAt": "2026-10-22T10:08:56Z",
+    "title": "[Umbrella] SDEV-425: URL table state, patient filters and pagination",
+    "updatedAt": "2026-10-22T10:15:37Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -93,6 +93,8 @@ No fixes recorded yet.
 - 2026-10-21T23:27:36.9756485+05:00 — PR 414 e2e round 3 (Sol 6.1, 18m56s): 9/9 scenarios passed incl. ZIP paste and search+filter 9->5->9; 70.45s video published at head 5b4a07eb0; old round-2 video still in PR body (publisher did not replace it)
 - 2026-10-22T14:57:04.5957311+05:00 — Task resumed.
 - 2026-10-22T15:08:52.9791603+05:00 — Umbrella cleanup committed as 34c598049: removed 173 net lines and redundant tests, reused draft URL patching and ID chunk loading, shared one history listener, skipped superseded identifier requests, and reused initial bulk-export count with no count for selected IDs. Retry uses SDK cache reload instead of global Patient cache invalidation. Pinned Medplum 5.1.36 count/cache behavior checked at cd2d4e57f2a29c247878ce01b674d37434ea3815 and installed source. Targeted validation: 85 tests across 19 files, 394 assertions, Biome on 17 files and diff whitespace passed. Same-provider independent review approved with no findings; automatic review rejected Claude delegation due to unapproved private-code egress, so no cross-provider review occurred. No typecheck, build, browser checks or full suite run. Pre-existing generated next-env.d.ts change preserved and excluded. User requested retaining the umbrella; no split branches created.
+- 2026-10-22T15:19:34.4047387+05:00 — User requested smart splits after umbrella cleanup, then asked first to mark PR414 as the umbrella. Updated title and description, preserving existing video and authored sections. Prepared six-layer mapping pinned to dev6b1bfeef5 and umbrella34c598049: shared table state/numbered paging; settings/admin; initial patient filters; clinical URL state; grouped menu/location matching; patient query efficiency. Independent boundary audit confirmed historical snapshot contracts and no overlap with newer dev changes. Preparing local branches in a dedicated split worktree; publication approval will be requested after concrete branches and descriptions are ready.
+- 2026-10-22T15:31:15.1988052+05:00 — Prepared six local stacked branches with one commit each: 01-table-state cb4a4b672; 02-settings-tables 5b44bc9be; 03-patient-filters cbcef6351; 04-clinical-table-state 90235ef36; 05-filter-menu 135297a05; 06-query-efficiency 93139ac58. Base dev6b1bfeef5; final committed tree exactly matches umbrella34c598049. Native independent review approved intermediate contracts, snapshots, tests and descriptions. Corrected artifact test-file counts. Per-layer tests passed 24/45/54/34/41/20 across 6/8/11/7/6/4 files respectively, with overlap; targeted lint and whitespace passed each layer. No typecheck, build, browser, full-suite or live integration checks run. Split workspace clean; original umbrella and its generated next-env change preserved. Draft descriptions and mapping archived privately; awaiting approval before new branch pushes or split PR creation.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -108,6 +110,8 @@ https://github.com/user-attachments/assets/bff898b9-a846-414a-bc4b-c3e0a5e2e198
 
 Claude's wording:
 
+This is the umbrella PR for SDEV-425. It contains the complete feature for review. The work will be split into smaller PRs, and only those split PRs will merge. Keep this umbrella PR and its branch open.
+
 Patient list filters, URL state and paging (SDEV-425, with SDEV-426's filters underneath).
 
 What changes for staff
@@ -119,7 +123,7 @@ What changes for staff
 - Try again after a failed patient search now really asks the server again; the browser client had been returning the cached failure for a minute.
 
 Review notes
-- Server load: the patient list counts _total once per clinic and search and reuses it while paging; reload recounts. Export and bulk delete still always count.
+- Server load: the patient list counts _total once per clinic and search and reuses it while paging; reload recounts. Export counts on its first page only; selected-patient checks skip totals.
 - Location values are stripped to letters, spaces and . ' - (ZIP to digits), which is why the FHIR comma escaping was removed.
 - Two test files were order-dependent; one exposed the retry bug above, the other was a module mock leaking into later files.
 

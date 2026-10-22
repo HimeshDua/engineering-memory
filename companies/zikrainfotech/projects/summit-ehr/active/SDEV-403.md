@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr",
   "claimId": "a6d134e0-79c6-44a9-9872-1f58be980afd",
   "startedAt": "2026-10-21T01:05:46.3123962+05:00",
-  "updatedAt": "2026-10-21T22:58:22.0679388+05:00",
+  "updatedAt": "2026-10-22T10:24:52Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": true,
     "sourceBranch": "feat/sdev-403-fax-inbox",
     "title": "SDEV-403: unified fax and referral Inbox (review umbrella)",
-    "updatedAt": "2026-10-21T13:58:38Z",
+    "updatedAt": "2026-10-22T10:24:52Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -101,6 +101,7 @@ No fixes recorded yet.
 - 2026-10-21T22:35:37.5674354+05:00 — Correction: all 10 Astra findings fixed in cb8cd4366; only the stale fax list claim was dismissed (invalidation and 15s polling already exist)
 - 2026-10-21T22:58:13.6602169+05:00 — Update 2026-10-21 evening: after the 22:35 record update, commits cb8cd4366 (referral and fax UX gaps from review), bee13dd4e (fax cover sheet field checks before saving), 621f1506a (upload a document from New referral), 0a78e9... see git log for the Inbox pill, search and warning-card style polish up to 481f185dc (drop repeated status badge from sent fax headers). Umbrella PR 403 is a draft and currently conflicts with dev; the shared API for the review recording runs from this worktree, so commits during a recording invalidate it. No new checks run since 8479bca2d.
 - 2026-10-21T22:58:22.0679388+05:00 — Correction to the previous entry: ignore the fragment '0a78e9...'. The correct commits after 22:35 are cb8cd4366, bee13dd4e, 621f1506a, 0b079daaa (referral specialty follows the chosen office) and 481f185dc; earlier style commits (Inbox tabs, search, warning cards, chips) are in git log.
+- 2026-10-22T15:25:00.0394494+05:00 — Pushed 38 commits to PR 403: Astra UX fixes, sent-fax header badge removed, motion pass, stepper fill, per-tab colour and icon on inbox tabs, instant tab response, open row tinted in tab colour.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
