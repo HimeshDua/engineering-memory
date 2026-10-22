@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-425-table-url-state",
   "claimId": "c3b87850-a803-4456-af82-737df086c2a4",
   "startedAt": "2026-10-21T19:43:35.6772756+05:00",
-  "updatedAt": "2026-10-22T09:33:00Z",
+  "updatedAt": "2026-10-22T10:08:56Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": true,
     "sourceBranch": "feat/sdev-425-table-url-state",
     "title": "SDEV-425: patient filters in the URL, grouped filter menu and numbered paging",
-    "updatedAt": "2026-10-22T09:33:00Z",
+    "updatedAt": "2026-10-22T10:08:56Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -91,6 +91,8 @@ No fixes recorded yet.
 - 2026-10-21T22:58:10.9744080+05:00 — Open: PR 414 is a draft with no reviews. Open question for the lead: should Age also get a Custom range?
 - 2026-10-21T23:00:17.8889632+05:00 — E2E review (summit-pr-video, Codex gpt-6.1-sol, worktree .worktrees/pr-e2e-414): 7 of 8 scenarios passed, 68.6s video published to PR 414. It found a real ZIP bug: native maxLength=5 cut "78a7-01" to "78a7-" before stripping, leaving "787". Fixed by stripping then slicing in onChange (no native maxLength); happy-dom ignores maxLength, which is why the unit test missed it. Round 1 blocked by a wrong kit flag in the brief (2m28s); round 2 took 30m50s including retries blocked by commits in the sdev-403 worktree that owns the shared API.
 - 2026-10-21T23:27:36.9756485+05:00 — PR 414 e2e round 3 (Sol 6.1, 18m56s): 9/9 scenarios passed incl. ZIP paste and search+filter 9->5->9; 70.45s video published at head 5b4a07eb0; old round-2 video still in PR body (publisher did not replace it)
+- 2026-10-22T14:57:04.5957311+05:00 — Task resumed.
+- 2026-10-22T15:08:52.9791603+05:00 — Umbrella cleanup committed as 34c598049: removed 173 net lines and redundant tests, reused draft URL patching and ID chunk loading, shared one history listener, skipped superseded identifier requests, and reused initial bulk-export count with no count for selected IDs. Retry uses SDK cache reload instead of global Patient cache invalidation. Pinned Medplum 5.1.36 count/cache behavior checked at cd2d4e57f2a29c247878ce01b674d37434ea3815 and installed source. Targeted validation: 85 tests across 19 files, 394 assertions, Biome on 17 files and diff whitespace passed. Same-provider independent review approved with no findings; automatic review rejected Claude delegation due to unapproved private-code egress, so no cross-provider review occurred. No typecheck, build, browser checks or full suite run. Pre-existing generated next-env.d.ts change preserved and excluded. User requested retaining the umbrella; no split branches created.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
