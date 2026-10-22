@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-425-table-url-state",
   "claimId": "c3b87850-a803-4456-af82-737df086c2a4",
   "startedAt": "2026-10-21T19:43:35.6772756+05:00",
-  "updatedAt": "2026-10-22T16:34:14.2183653+05:00",
+  "updatedAt": "2026-10-22T16:38:23.1560117+05:00",
   "completedAt": null,
   "fixCount": 3,
   "relatedTaskIds": [],
@@ -73,6 +73,7 @@ Not established yet.
 - Final combined stack: 101 focused tests across 19 files passed; targeted Biome checks on all nine changed files and git diff whitespace checks passed. Every updated branch preserves its original head and contains the updated parent. No local typecheck, full build, browser, live Medplum or full suite run.
 - CI follow-up: reproduced missing usePathname export locally before fix. After fix, library adoption and adjacent URL-state tests passed: 10 tests across 3 files; targeted Biome and diff whitespace checks passed. PR417 already green; awaiting fresh validation for layers 418–422.
 - Encounters exclusion: before 22 focused tests passed; after 26 tests across5 files passed including existing encounter, retained chart URL and shared control coverage. Encounter source and test subtrees have zero baseline diff in layers420–422. Biome lint/format and whitespace pass. Broader Biome assist check flags baseline import order; preserved original source rather than add unrelated formatting.
+- Final remote CI verification: all12 attached checks passed across PRs417–422. Heads: 417=e1af5a4, 418=0924dda, 419=5363e09, 420=b893908, 421=51d5135, 422=737fd7a. Each has validate and check SUCCESS. Monitoring stopped after verification; PRs remain open and umbrella preserved.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
