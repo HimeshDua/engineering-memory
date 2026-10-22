@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-425-table-url-state",
   "claimId": "c3b87850-a803-4456-af82-737df086c2a4",
   "startedAt": "2026-10-21T19:43:35.6772756+05:00",
-  "updatedAt": "2026-10-22T15:46:27.4358410+05:00",
+  "updatedAt": "2026-10-22T15:52:43.1636417+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -102,6 +102,13 @@ No fixes recorded yet.
 - 2026-10-22T15:44:02.9486446+05:00 — Change-request branch mismatch accepted: Approved SDEV-425 split part 5; the umbrella is preserved.
 - 2026-10-22T15:45:13.9984044+05:00 — Change-request branch mismatch accepted: Approved SDEV-425 split part 6; the umbrella is preserved.
 - 2026-10-22T15:46:27.4358410+05:00 — User approved publication. Pushed all six branches atomically and opened PR417 shared table state/paging, PR418 settings/admin tables, PR419 patient filters, PR420 clinical URL state, PR421 grouped menu/location matching, PR422 patient query efficiency. Each PR is linked to the T3 thread, based on its predecessor (417 on dev), contains one intended commit, and has the expected changed-file list; all remote heads/bases verified. Umbrella414 remains open at34c598049 with links and merge-order instructions. Parts1-5 must not be squash-merged. No code changes or tests rerun during publication; prior targeted validation and exact final-tree comparison still apply.
+- 2026-10-22T15:51:30.5480399+05:00 — Change-request branch mismatch accepted: Authorized recorded umbrella demo addition to split PR 417; umbrella PR414 is preserved.
+- 2026-10-22T15:51:37.5058202+05:00 — Change-request branch mismatch accepted: Authorized recorded umbrella demo addition to split PR 418; umbrella PR414 is preserved.
+- 2026-10-22T15:51:44.5803674+05:00 — Change-request branch mismatch accepted: Authorized recorded umbrella demo addition to split PR 419; umbrella PR414 is preserved.
+- 2026-10-22T15:51:51.6343170+05:00 — Change-request branch mismatch accepted: Authorized recorded umbrella demo addition to split PR 420; umbrella PR414 is preserved.
+- 2026-10-22T15:51:59.8583571+05:00 — Change-request branch mismatch accepted: Authorized recorded umbrella demo addition to split PR 421; umbrella PR414 is preserved.
+- 2026-10-22T15:52:07.3020728+05:00 — Change-request branch mismatch accepted: Authorized recorded umbrella demo addition to split PR 422; umbrella PR414 is preserved.
+- 2026-10-22T15:52:43.1636417+05:00 — Added the existing recorded umbrella demo to split PR descriptions 417 through 422, labeled as the full umbrella feature. Verified each live body contains the video exactly once and preserves the expected description and stack bases. Metadata-only update; no code tests run.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
