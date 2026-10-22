@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-425-table-url-state",
   "claimId": "c3b87850-a803-4456-af82-737df086c2a4",
   "startedAt": "2026-10-21T19:43:35.6772756+05:00",
-  "updatedAt": "2026-10-22T17:01:03.0474809+05:00",
+  "updatedAt": "2026-10-22T18:36:48.4455982+05:00",
   "completedAt": null,
-  "fixCount": 4,
+  "fixCount": 5,
   "relatedTaskIds": [],
   "overlapDecision": "User corrected SDEV-426 to SDEV-425 and expanded its scope. SDEV-426 is superseded; retain its local commit as the implementation base without rewriting history.",
   "changeRequest": {
@@ -59,6 +59,7 @@ Not established yet.
 2. CI follow-up: five layers failed because library-adoption test mock lacked usePathname after shared URL hook began importing it. Added the missing mock export in layer 2 and merged forward; no production behavior changed.
 3. User excluded retiring /encounters page from stack: restored visits-list source exactly to pre-stack baseline and removed added visits URL-state test; retained patient-chart Visits and shared controls. Propagated to PRs420–422 and updated PR420 title/scope while preserving video and stack instructions.
 4. Dedupe follow-up: reuse shared table query writer, direct pagination type owner, and existing DOM fixture; migrate duplicate paging assertions and restore real cached-failure retry coverage. Net 91 fewer lines across 16 files. Commits 0f2c56238, 813531077, 0fdac6fe5 propagated forward through PR stack 418-422.
+5. Resolved 13 new review threads across PRs417-422: keep controlled footer and first-visible-row page sizing; derive library status and require controlled filters; keep clinical search local and scrub legacy URLs on history navigation; remove chart fallback controls; include all state codes and normalize mobile place-name punctuation; expire patient counts after 60 seconds, invalidate failed searches and cancel superseded search/identifier reads with safe cached-abort recovery.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -76,6 +77,7 @@ Not established yet.
 - Encounters exclusion: before 22 focused tests passed; after 26 tests across5 files passed including existing encounter, retained chart URL and shared control coverage. Encounter source and test subtrees have zero baseline diff in layers420–422. Biome lint/format and whitespace pass. Broader Biome assist check flags baseline import order; preserved original source rather than add unrelated formatting.
 - Final remote CI verification: all12 attached checks passed across PRs417–422. Heads: 417=e1af5a4, 418=0924dda, 419=5363e09, 420=b893908, 421=51d5135, 422=737fd7a. Each has validate and check SUCCESS. Monitoring stopped after verification; PRs remain open and umbrella preserved.
 - Dedupe verification: 183 targeted tests across 42 files passed; Biome check passed on all 16 changed files; query equivalence check passed 17496 combinations; independent native review found no issues. Encounters source diff against pre-stack base is empty. No full build, typecheck, or browser checks run. Remote CI pending fresh push.
+- Review feedback checks: 267 tests across 53 targeted files passed; final cancellation assertions and same-path scrub followups passed (15 tests across3 files, then chart runner). Biome passed on all31 changed TypeScript files, whitespace passed, top-level encounters source equals pre-stack baseline. New regressions failed before fixes. Independent native reviews found one same-path cleanup gap, fixed and retested; no unresolved code findings. Pinned Medplum5.1.36 cache/abort behavior checked. No full build, typecheck, dev server or browser run.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -122,6 +124,7 @@ Not established yet.
 - 2026-10-22T16:14:16.4408656+05:00 — Review fixes and redundancy cleanup pushed atomically to existing PRs 417–422 without force or history rewrite. Umbrella 414 and original worktrees left untouched; final combined checkout is .worktrees/sdev-425-review-fixes on fix/sdev-425-review-top. New CI runs remain in progress.
 - 2026-10-22T16:34:05.8931608+05:00 — Change-request branch mismatch accepted: User excluded retiring Encounters page from split PR420; updated its scope wording and preserved umbrella414.
 - 2026-10-22T17:01:03.0474809+05:00 — Needs review: implementation and dedupe fixes are committed and pushed to PRs #417-#422. Ready for human review; do not mark the ticket complete or merge automatically. Top-level /encounters improvements are excluded. Last verified CI: #417-#420 and #422 passed; one #421 validation was still running, with no merge conflicts across the stack.
+- 2026-10-22T18:36:48.4455982+05:00 — Needs review: new feedback fixes pushed to all6 PR layers using forward merges; descriptions updated and addressed threads replied to/resolved. Retiring encounters list remains excluded. Fresh remote CI must complete before claiming all green; keep ticket open for human review.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
