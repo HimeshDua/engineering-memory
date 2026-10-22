@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/feat-sdev-413-today",
   "claimId": "f02534aa-0f66-47a2-8f64-557afdf76337",
   "startedAt": "2026-10-22T16:33:23.9758642+05:00",
-  "updatedAt": "2026-10-22T22:56:52.4426692+05:00",
+  "updatedAt": "2026-10-22T23:03:20.0285686+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,12 +24,12 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Not recorded yet.
+Front desk and providers get one role-aware /today page (list and schedule) that shows each visit's next step, what is missing before arrival, and lets staff check in, resend or send paperwork, and see patient messages without leaving the page.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
 <!-- engineering-memory:problem:start -->
-Not recorded yet.
+Staff had to move between /schedule and /encounters and the chart to see who is coming, what is missing, and to act on each visit.
 <!-- engineering-memory:problem:end -->
 
 ## Root cause
@@ -39,7 +39,10 @@ Not established yet.
 
 ## Decisions
 <!-- engineering-memory:decisions:start -->
-- None recorded.
+- Visit card ending steps (no-show, cancel) live behind a header More actions menu and only that menu is red; the shared dropdown stays unchanged for the other 7 menus.
+- Video visits are never late (the desk does not call them) but read Didn't arrive with Mark no-show past the same cut-off as in-person visits, even after the link was sent.
+- Times on the Today card (patient messages, coverage) are written in the clinic's zone; the Schedule card still uses the browser zone (follow-up).
+- While a confirm step is asked, the Today card shows only the header, the When line and the question, with one short notice; Back restores the rest.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -54,7 +57,8 @@ No fixes recorded yet.
 
 ## Verification performed
 <!-- engineering-memory:verification:start -->
-- None performed yet.
+- 2026-10-22 session: today-logic 41, delivery-history 12, today-list 16, today-sheet 9, appointment-card 1 pass; web typecheck and biome on edited files clean.
+- Live on :3006 with a branch API container: paperwork Resend on demo patients recorded no_contact for email and text and Patient messages listed both paperwork link rows; red menu items, video Didn't arrive, clinic-zone times and the focused confirm step checked.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -77,6 +81,10 @@ No fixes recorded yet.
 - 2026-10-22T21:59:24.9065133+05:00 — Send new and an expired Resend open the chart Send paperwork dialog on Today, preset to the visit; Codex focused review found a real race (late patient read replacing the open dialog), fixed with a latest-request guard and a test
 - 2026-10-22T22:16:24.2401081+05:00 — Patient messages now list a visit paperwork link deliveries via new GET /v1/intake-assignments/deliveries (chart access, appointment patient only); Resend opens Send paperwork when the link is gone (404/410); Codex deep review found 3 real issues (wrong-patient tasks, silent paperwork errors, stale Sending), all fixed
 - 2026-10-22T22:56:52.4426692+05:00 — Status check 2026-10-22: feat/sdev-413-today is 50 commits ahead and 74 behind origin/dev, no PR yet, worktree clean at d72a78506. Next: merge dev, then open the umbrella PR for review.
+- 2026-10-22T23:03:09.2404079+05:00 — Paperwork polling test added; fix 2 (paperwork links in Patient messages) verified live through a side today-api container on :4316 (reverting: restore .tmp/today-web compose.yml.bak and Caddyfile.bak).
+- 2026-10-22T23:03:13.6181764+05:00 — Video visits past the cut-off read Didn't arrive with Mark no-show; red scoped to the visit card menu (shared dropdown restored); Today card message and coverage times in clinic zone; doubled dialog backdrop was a capture artifact of the blur, no change.
+- 2026-10-22T23:03:16.7679418+05:00 — Confirm step declutter: the card keeps to the question with one combined warning notice and a shorter coverage line; user found it decently better.
+- 2026-10-22T23:03:20.0285686+05:00 — Branch pushed to origin/feat/sdev-413-today at d72a78506 (50 commits); upstream moved off origin/dev. No PR yet; after screenshots still owed. Open: Schedule card times in browser zone, session skeleton sidebar width, Book follow-up clinic-wide read.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
