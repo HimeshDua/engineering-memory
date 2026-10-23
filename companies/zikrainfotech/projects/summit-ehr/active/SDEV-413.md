@@ -5,18 +5,29 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-413",
   "title": "Today page replaces schedule and encounters lists",
-  "status": "in_progress",
+  "status": "change_open",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "feat/sdev-413-today",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/feat-sdev-413-today",
   "claimId": "f02534aa-0f66-47a2-8f64-557afdf76337",
   "startedAt": "2026-10-22T16:33:23.9758642+05:00",
-  "updatedAt": "2026-10-22T23:03:20.0285686+05:00",
+  "updatedAt": "2026-10-23T14:02:43Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Only historical records overlap; SDEV-413 is the new /today page, no live work on it",
-  "changeRequest": null
+  "changeRequest": {
+    "provider": "github",
+    "id": "441",
+    "url": "https://github.com/Summit-EHR/summit-ehr/pull/441",
+    "state": "open",
+    "isDraft": false,
+    "sourceBranch": "feat/sdev-413-today",
+    "title": "SDEV-413: Today replaces Schedule and Encounters (umbrella, not for merge)",
+    "updatedAt": "2026-10-23T14:02:43Z",
+    "mergedAt": null,
+    "closedAt": null
+  }
 }
 engineering-memory:metadata:end -->
 
@@ -89,5 +100,46 @@ No fixes recorded yet.
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
-Not created yet.
+Umbrella PR for SDEV-413. It exists so the whole Today change can be reviewed in one diff. It will not merge: once review settles, it is split into smaller PRs, and only those merge into `dev`.
+
+## What changes for staff
+
+- **Today is the home page.** Signed-in staff land on `/today`. It leads the sidebar, and the old `/schedule` and `/encounters` lists redirect to it. A visit's own page and summary links still work.
+- **One page, two layouts.** List shows the day's visits with their status, what is missing, and the next step. Schedule shows the calendar. Both share one header row.
+- **Role-aware.** The front desk checks patients in, books, and sends paperwork or join links. Providers start their waiting patients and go back into visits they began. "Needs me" collects what the reader has to act on.
+- **Visit card.** It opens under its row, as the calendar's card does. It holds the visit's actions, coverage, patient messages and paperwork links. Ending steps sit behind a menu and ask for confirmation.
+- **Walk-ins.** Searching for someone with no visit today offers to book them in as arrived.
+- **Schedule.** The agenda view is gone, because the list covers it. "Back to today" shows only once you leave today. A new **Export** saves the visits in view, with the provider filter applied, as a CSV file. The time grid matches the list's scale, and the month view fills the page.
+- **Loading.** The session check and first load draw the real page, with its data blurred under one soft shimmer, so nothing jumps when data arrives. Switching List and Schedule dissolves one layout into the other, with a short horizontal motion blur. Reduced motion skips it.
+- **Empty day.** Today with nothing booked opens on the schedule, after its normal loading state. The address does not change.
+
+## Review order
+
+1. `apps/web/src/app/(staff)/today/_lib/`: next step, status, gaps, bands. This is the logic everything else reads.
+2. `apps/api/src/scheduling/` and `packages/core/src/scheduling/responses.ts`: arrival time and visit state on the staff calendar response.
+3. `apps/web/src/app/(staff)/today/_components/`: the list, filters, visit card, and `today-workspace.tsx`, which owns layout switching.
+4. `apps/web/src/components/scheduling/`: the calendar's toolbar portal, Back to today, Export, and the view list.
+5. `apps/web/src/components/auth/` and `(staff)/layout.tsx`: the session placeholder.
+6. Redirects and navigation: `middleware.ts`, the `schedule` and `encounters` pages, and the sidebar.
+
+## Decisions worth checking
+
+- **The CSV export is not audited.** The Patients export records each export through `/v1/patient-exports`. This one runs in the browser only, like the old `/encounters` export did. The file holds patient names. Should it be recorded too?
+- **The ReUI agenda view is deleted, not just hidden.** `PROVENANCE.md` and `docs/reui-source-manifest.json` are updated to match.
+- **The page-turn blur is an SVG filter applied only while the page turns.** A filter left on a settled page would trap the card overlays inside it, so it is removed once the turn ends.
+- **The empty-day switch happens once per visit to the page and leaves the address alone.** A later visit still opens on the list, and a layout the reader or a link picked is never overridden.
+- **`scripts/seed-today-demo.mjs`** seeds a synthetic local day for trying the page. It is for local use only.
+
+## Known gaps
+
+- Smoothness of the motion blur was checked in a headless browser only, where the frame rate is low. It needs a look on a real screen.
+- The month view keeps ReUI's date number at the bottom right of each cell.
+
+<!-- codesmith:footer -->
+---
+<a href="https://app.blacksmith.sh/Summit-EHR/codesmith/summit-ehr/pr/441?autoLogin=true&ref=codesmith_pr_footer"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-dark-v3.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-light-v3.svg"><img alt="View with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-dark-v3-3x.png" width="162" height="28"></picture></a> <a href="https://backend.blacksmith.sh/track/enable-autofix?expires=1795356162&installation_model_id=432349&pr_number=441&ref=codesmith_pr_footer&repository=Summit-EHR%2Fsummit-ehr&return_to=https%3A%2F%2Fgithub.com%2FSummit-EHR%2Fsummit-ehr%2Fpull%2F441&signature=ec6ea95b339de4ef19c2a3c0d7839b49fe80b4e1ab6ab56456e5e19ffbdd2e8c"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-light.svg"><img alt="Autofix with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark-3x.png" width="190" height="28"></picture></a>
+<sup>Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
+
+<!-- codesmith:autofix:disabled -->
+<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->

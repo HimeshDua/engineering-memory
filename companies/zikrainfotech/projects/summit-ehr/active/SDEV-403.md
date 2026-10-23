@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr",
   "claimId": "a6d134e0-79c6-44a9-9872-1f58be980afd",
   "startedAt": "2026-10-21T01:05:46.3123962+05:00",
-  "updatedAt": "2026-10-22T18:03:17Z",
+  "updatedAt": "2026-10-23T09:19:32Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": true,
     "sourceBranch": "feat/sdev-403-fax-inbox",
     "title": "SDEV-403: unified fax and referral Inbox (review umbrella)",
-    "updatedAt": "2026-10-22T18:03:17Z",
+    "updatedAt": "2026-10-23T09:19:32Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -120,6 +120,23 @@ No fixes recorded yet.
 - 2026-10-22T22:23:19.0566109+05:00 — Before screenshot (upload row in referral and fax dialogs): C:\Users\User\Pictures\demo-shots\week-of-2026-10-19\SDEV-403-before-4.png
 - 2026-10-22T22:56:50.1302111+05:00 — Status check 2026-10-22: PR #403 still open draft, mergeable, head 06f377e94 (dev's note templates and transcript fix merged in). Policy re-apply from the Codex review fixes still owed. Splits P1-P7 wait on prerequisite merges.
 - 2026-10-22T22:57:10.4971885+05:00 — Gap found 2026-10-22: review-fix commit efadf8f19 is only on local tmp/sdev-403-merged-2 (worktree sdev-403-merge), not on feat/sdev-403-fax-inbox or PR #403. Bring it onto the PR branch before review; keep that worktree until then.
+- 2026-10-22T23:15:11.2059641+05:00 — Tasks tab rebuilt to match Faxes/Referrals: record-style rows (icon tile, status, sender-named fax jobs, page counts), detail header with labelled actions replacing the floating icon dock, shared StepBar (extracted from ReferralStepper) replacing the three dots, History timeline with note field; Codex gpt-6-astra gave an independent design spec that matched and added sender search and tile tones
+- 2026-10-22T23:33:04.8378622+05:00 — Tasks tab rebuilt to match Faxes/Referrals (commit 3204728e6 on tmp/sdev-403-merged-2): icon-tile rows, header actions row, shared StepBar, History with notes; dock, popover and state dots removed; on-screen "job"/"Task" now "task" incl. fax API errors
+- 2026-10-22T23:33:07.0566513+05:00 — Codex second-opinion (gpt-6.1-sol) found 3 real issues, all fixed: two aria-current steps when a result is filed before the task is done; rows lost waiting reason and loop status; leftover "job" API messages
+- 2026-10-22T23:33:09.0854424+05:00 — Checks: web+api tsc, biome on changed files, all inbox/referral web tests and apps/api fax + fax-fake tests pass; stale missing-pages test path fixed (/v1/fax-fake -> /v1/fax); desktop 1440 and 430px checked live
+- 2026-10-22T23:41:58.1766458+05:00 — Fax tasks show the fax read-only before they are taken (shared FaxPages with the Faxes tab), pane titled like its row "Fax from <sender>", no "0 pages" rows (commit ebe3c7af2)
+- 2026-10-22T23:43:42.8812289+05:00 — Sign-off report: whole page in a fixed frame with Enlarge page, sign-off controls in reach, buttons natural width (commit on tmp/sdev-403-merged-2)
+- 2026-10-22T23:45:43.4181495+05:00 — Wording pass on Tasks tab (899a343ad): "Not taken" replaces "Unclaimed", "Resume" replaces "Take up again", toasts match buttons, clearer empty states; kept app-wide "couldnt be read" and "That wasnt..." voice
+- 2026-10-23T00:25:39.5764397+05:00 — Self-review fixes committed (db0caafa4): history wording, in-field Add note, per-view empty states
+- 2026-10-23T00:25:43.8045543+05:00 — Forms pass committed (c15db7a8f): Set waiting is a popover with one-click reasons; New task uses segmented rows and clearer labels; take hints say Resume or who has the task
+- 2026-10-23T00:25:47.7734981+05:00 — Codex review of forms pass found one real issue (unnamed popover dialog); fixed with aria-labelledby
+- 2026-10-23T00:25:52.6583090+05:00 — Checks: biome and tsc clean on edited files; 9 inbox test files pass (108 tests)
+- 2026-10-23T00:25:57.2901849+05:00 — Local login fix: summit-api container missed 26 files from the dev merge; copied sources in and restarted the API container
+- 2026-10-23T00:34:05.6630694+05:00 — Forms pass: Set waiting is a one-click popover with recent reasons; New task is a compact popover with segmented choices; Open chart dropped from the more menu.
+- 2026-10-23T00:34:08.9940749+05:00 — Fax filing workspace redesigned: lettered page strip, preview beside fields, flat parts with Join, footer names the next missing field. Checks: biome, tsc, inbox.dom 26, file-fax 13, missing-pages 11, fax-parts 6 pass.
+- 2026-10-23T00:41:37.3510565+05:00 — Filing and report sign-off now use a page-thumbnail strip (click opens the page); split/join sit between sheets; whole task fits one screen at 1280x800. Checks: biome, tsc, file-fax 13, referral-job 28, inbox.dom 26, missing-pages 11, fax-parts 6 pass.
+- 2026-10-23T00:53:25.7213452+05:00 — Records vs tasks: Faxes/Referrals records show "Open tasks" with "Go to task" (was "Open jobs"/"Open"); fax record lists it under the summary. Checks: biome, tsc, faxes-view 7, referrals-view 10 pass.
+- 2026-10-23T14:20:31.4295487+05:00 — Pushed 10 Tasks-tab commits (3204728e6..8a4efc16c) to feat/sdev-403-fax-inbox for PR #403
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
