@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/summit-ehr",
   "claimId": "a6d134e0-79c6-44a9-9872-1f58be980afd",
   "startedAt": "2026-10-21T01:05:46.3123962+05:00",
-  "updatedAt": "2026-10-23T22:32:52.7297485+05:00",
+  "updatedAt": "2026-10-23T23:08:18.3897335+05:00",
   "completedAt": null,
-  "fixCount": 0,
+  "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "SDEV-403 builds fax and referral work into the staff Inbox on top of SDEV-385 (Maryam B1a-B5, Himesh FE1-FE3) and Shahzeb's Inbox stack #375-#392; it harvests FE4 #379 into the Inbox and replaces none of them. SDEV-411 and SDEV-399 are unrelated.",
   "changeRequest": {
@@ -51,21 +51,23 @@ Separate fax and referral workflows needed the staff Inbox model; Medplum first-
 ## Decisions
 <!-- engineering-memory:decisions:start -->
 - 21 build decisions agreed in grilling 2026-10-21; full list in .tmp/learning/sdev-403/decisions.md (gitignored).
+- Removed /fax and /referrals: the Inbox owns all fax and referral code; shared hooks and dialogs moved into inbox/_components and inbox/_hooks; old URLs redirect (307) to the matching Inbox tab.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
-No fixes recorded yet.
+1. 0491f33cb: deleted the old Fax and Referrals pages, their nav items, useFaxEnabled, the browser-side referral steps and the session fax.enabled flag; ReferralStepper kept; 75 files, -4431 lines.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
 <!-- engineering-memory:affected:start -->
-- None recorded.
+- Sidebar loses Fax and Referrals; /fax and /referrals redirect to /inbox?view=faxes or referrals; /v1/session no longer returns fax.enabled.
 <!-- engineering-memory:affected:end -->
 
 ## Verification performed
 <!-- engineering-memory:verification:start -->
 - 364 targeted tests passed across 44 files with 1725 assertions. Scoped web/API/core typechecks, Biome112files, diff check and live synthetic API/browser flows passed. Preview web image rebuilt; web3002/API4312 and main3000/API4310 returned200. No full application build, full suite or real vendor test.
+- Removal 0491f33cb: typecheck and root Biome lint clean; full unit suite 5836 pass, 58 skip, 2 fail, both fixed (referral-draft 22/22); Codex gpt-6.1-sol medium review found no defects. Redirects not checked live: the web container needs a restart.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -156,6 +158,8 @@ No fixes recorded yet.
 - 2026-10-23T22:32:42.0981707+05:00 — Afternoon ownership and wording pass (backfill): only a task's owner can take it from them or hand it on; step bar says Not taken yet and who the task is for; Assigned to or Open to replace For; Set waiting becomes Waiting on; triage choice explains each answer; time stamped when a task is taken, finished or dropped
 - 2026-10-23T22:32:47.5883587+05:00 — Afternoon bug fixes (backfill): Done no longer fires on a send-referral task with an unreadable referral; a held Done saves against the latest task version; a new task keeps its full text; a leftover triage task can close once its referral is answered; a referral link in the wrong clinic offers the clinic switch
 - 2026-10-23T22:32:52.7297485+05:00 — Afternoon page and motion pass (backfill): received report pages shown like fax pages, with shorter sheets so sign-off stays in view; step bar fills as one strip in the work-under-way colour, then settles into each step's colour at a steady pace; local fake fax saves uploads to the chart and logs the real error
+- 2026-10-23T23:03:59.8197902+05:00 — After screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-10-19\SDEV-403-after-referrals-2.png
+- 2026-10-23T23:08:18.3897335+05:00 — Removed /fax and /referrals (0491f33cb), not pushed yet. Gap: the Inbox cannot cancel a referral or mark an inbound patient seen.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
