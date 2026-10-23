@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/feat-sdev-413-today",
   "claimId": "f02534aa-0f66-47a2-8f64-557afdf76337",
   "startedAt": "2026-10-22T16:33:23.9758642+05:00",
-  "updatedAt": "2026-10-23T20:17:45.3855457+05:00",
+  "updatedAt": "2026-10-23T20:44:07.0759918+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -104,6 +104,7 @@ No fixes recorded yet.
 - 2026-10-23T19:42:53.7642567+05:00 — Open decision for #454: the schedule CSV export is not audited
 - 2026-10-23T19:51:04.0176058+05:00 — Schedule CSV export now audited via /v1/patient-exports scope schedule; no file unless recorded (umbrella 1094f969f, PR #454 6ed72bf61, merged into #455)
 - 2026-10-23T20:17:45.3855457+05:00 — CI fix: #444 failed (notifications.test link check split into #445); moved test to #444 (fb88e6c5b), merged into #445; both green
+- 2026-10-23T20:44:07.0759918+05:00 — Removed unused code: old encounters list leftovers (clinic-visits.ts, visit-row-actions.tsx; CancelVisit moved to encounters/[id]/cancel-visit.tsx), dead visit-record panels, unused imports/prop, ReUI icon-stack; umbrella a99f4bcea, PR #452 and #454, merged forward
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
