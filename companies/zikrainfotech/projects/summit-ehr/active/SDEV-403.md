@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr",
   "claimId": "a6d134e0-79c6-44a9-9872-1f58be980afd",
   "startedAt": "2026-10-21T01:05:46.3123962+05:00",
-  "updatedAt": "2026-10-23T23:47:28.8753630+05:00",
+  "updatedAt": "2026-10-24T00:10:15.1668688+05:00",
   "completedAt": null,
   "fixCount": 3,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": true,
     "sourceBranch": "feat/sdev-403-fax-inbox",
     "title": "SDEV-403: unified fax and referral Inbox (review umbrella)",
-    "updatedAt": "2026-10-23T16:44:07Z",
+    "updatedAt": "2026-10-23T19:08:42Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -72,6 +72,7 @@ Separate fax and referral workflows needed the staff Inbox model; Medplum first-
 - Removal 0491f33cb: typecheck and root Biome lint clean; full unit suite 5836 pass, 58 skip, 2 fail, both fixed (referral-draft 22/22); Codex gpt-6.1-sol medium review found no defects. Redirects not checked live: the web container needs a restart.
 - Filing layout dea0eea79: typecheck, root lint, file-fax 14/14 (new Ready test fails when the mark is removed), missing-pages 11/11, inbox 30/30, ui-policy 12/12, CSS lint; static HTML grid probe; Codex gpt-6.1-sol medium review no findings; no app browser check.
 - Filing tray: file-fax.dom 14/14 (page-label assertions fail on the old hyphen label), ui-policy 12/12, tsc --build, root biome lint; static mock-up with the app Tailwind build checked hover cut line at 1040px.
+- After make rebuild-web: /fax and /referrals return 307 to /inbox?view=faxes and ?view=referrals, keeping ?fax= and ?referral= queries; web healthy, compose watch running.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -167,6 +168,8 @@ Separate fax and referral workflows needed the staff Inbox model; Medplum first-
 - 2026-10-23T23:25:59.6454327+05:00 — Before screenshot (filing parts): C:\Users\User\Pictures\demo-shots\week-of-2026-10-19\SDEV-403-before-5.png
 - 2026-10-23T23:34:58.8212042+05:00 — Filing layout committed (dea0eea79), not pushed; after screenshot of the split view still owed.
 - 2026-10-23T23:47:28.8753630+05:00 — User screenshot showed the older 26rem fields column (stale tab); the container already serves the full-width 1fr version.
+- 2026-10-24T00:09:52.9709659+05:00 — Change-request branch mismatch accepted: Umbrella PR head is feat/sdev-403-fax-inbox; the work is pushed there from the merge worktree.
+- 2026-10-24T00:09:59.4130770+05:00 — Pushed 0491f33cb, dea0eea79, 1c1db6225 to PR 403 (page removal, filing layout, filing tray).
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
