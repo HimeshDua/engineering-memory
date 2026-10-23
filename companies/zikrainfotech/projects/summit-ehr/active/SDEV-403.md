@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr",
   "claimId": "a6d134e0-79c6-44a9-9872-1f58be980afd",
   "startedAt": "2026-10-21T01:05:46.3123962+05:00",
-  "updatedAt": "2026-10-24T00:10:15.1668688+05:00",
+  "updatedAt": "2026-10-24T00:15:30.6151959+05:00",
   "completedAt": null,
   "fixCount": 3,
   "relatedTaskIds": [],
@@ -170,6 +170,10 @@ Separate fax and referral workflows needed the staff Inbox model; Medplum first-
 - 2026-10-23T23:47:28.8753630+05:00 — User screenshot showed the older 26rem fields column (stale tab); the container already serves the full-width 1fr version.
 - 2026-10-24T00:09:52.9709659+05:00 — Change-request branch mismatch accepted: Umbrella PR head is feat/sdev-403-fax-inbox; the work is pushed there from the merge worktree.
 - 2026-10-24T00:09:59.4130770+05:00 — Pushed 0491f33cb, dea0eea79, 1c1db6225 to PR 403 (page removal, filing layout, filing tray).
+- 2026-10-24T00:15:17.2365957+05:00 — After screenshot (Tasks tab, dropped task with history): C:\Users\User\Pictures\demo-shots\week-of-2026-10-19\SDEV-403-after-tasks.png
+- 2026-10-24T00:15:20.5242584+05:00 — After screenshot (Send fax dialog with cover sheet): C:\Users\User\Pictures\demo-shots\week-of-2026-10-19\SDEV-403-after-send-fax.png
+- 2026-10-24T00:15:26.2798103+05:00 — After screenshot (Hand off menu, teams and one person): C:\Users\User\Pictures\demo-shots\week-of-2026-10-19\SDEV-403-after-hand-off.png
+- 2026-10-24T00:15:30.6151959+05:00 — After screenshot (Waiting on popover): C:\Users\User\Pictures\demo-shots\week-of-2026-10-19\SDEV-403-after-waiting-on.png
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

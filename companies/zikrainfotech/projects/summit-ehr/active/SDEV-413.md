@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/feat-sdev-413-today",
   "claimId": "f02534aa-0f66-47a2-8f64-557afdf76337",
   "startedAt": "2026-10-22T16:33:23.9758642+05:00",
-  "updatedAt": "2026-10-23T18:30:34Z",
+  "updatedAt": "2026-10-24T00:11:13.7773398+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -109,6 +109,9 @@ No fixes recorded yet.
 - 2026-10-23T22:22:21.4077037+05:00 — Pushed umbrella feat/sdev-413-today to 359d083fb (FilterBar, chip-row Filter icon, Missing filter, Assistant back in sidebar, Inbox in Clinical, message grouping, Today button); split PRs not yet updated
 - 2026-10-23T22:31:40.8418785+05:00 — Ready for review: umbrella #441 and split PRs #444-#455 pushed (tip equals umbrella d02845643); 9 PR descriptions updated for the Filter menu, paging, Missing filter, Today button, message grouping and sidebar; per-branch checks were still running at push time (PRs 1-2 green)
 - 2026-10-23T23:30:51.8086083+05:00 — Dedupe: late minutes, participant ids, patient name search/label/refresh and patient phone each have one owner; dead and needless exports removed; carried to all 12 splits, per-branch tsc/lint/unit green, pushed; PRs 441, 445, 448, 452 descriptions updated
+- 2026-10-24T00:10:54.1777508+05:00 — Stack review: Codex gpt-6-astra medium (5 medium, 1 low) and Opus 5.5 medium (15 bugs, 14 duplication); both found real issues; fixes committed locally on all 12 split branches, not pushed
+- 2026-10-24T00:11:09.4159932+05:00 — Fixed: sidebar live-visit badge, walk-in for already-booked patient, List/Schedule provider filter drift (shared useProviderChoice store), stale phone behind Call, sends grouped by API send id, resend toast channel, card times in clinic zone, CSV audit skips unreadable patients, paperwork 403 shown as none
+- 2026-10-24T00:11:13.7773398+05:00 — Dedupe: shared patient-name cache, bookedType, notifyAssignmentBy, clockTime zone, addDays, auth api type, SCHEDULE_PATH in core; removed missingChipLabel, TodayAppointment alias, unused fullDateTime param
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
