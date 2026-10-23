@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/feat-sdev-413-today",
   "claimId": "f02534aa-0f66-47a2-8f64-557afdf76337",
   "startedAt": "2026-10-22T16:33:23.9758642+05:00",
-  "updatedAt": "2026-10-23T14:07:25Z",
+  "updatedAt": "2026-10-23T14:40:46Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/sdev-413-today",
     "title": "SDEV-413: Today replaces Schedule and Encounters (umbrella, not for merge)",
-    "updatedAt": "2026-10-23T14:07:25Z",
+    "updatedAt": "2026-10-23T14:40:46Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -96,6 +96,12 @@ No fixes recorded yet.
 - 2026-10-22T23:03:13.6181764+05:00 — Video visits past the cut-off read Didn't arrive with Mark no-show; red scoped to the visit card menu (shared dropdown restored); Today card message and coverage times in clinic zone; doubled dialog backdrop was a capture artifact of the blur, no change.
 - 2026-10-22T23:03:16.7679418+05:00 — Confirm step declutter: the card keeps to the question with one combined warning notice and a shorter coverage line; user found it decently better.
 - 2026-10-22T23:03:20.0285686+05:00 — Branch pushed to origin/feat/sdev-413-today at d72a78506 (50 commits); upstream moved off origin/dev. No PR yet; after screenshots still owed. Open: Schedule card times in browser zone, session skeleton sidebar width, Book follow-up clinic-wide read.
+- 2026-10-23T19:17:12.0576115+05:00 — Codex deep review of umbrella #441 found 3 real medium issues: stale Today phone numbers, no Open visit for done visits, attention overlay modal semantics with toolbar outside inert
+- 2026-10-23T19:25:33.1097574+05:00 — Fixed all 3 Codex review findings on #441 (29eb796d5, 97b21a011, b7d7aa578), each with a test; Today and schedule tests pass per file
+- 2026-10-23T19:42:47.3380453+05:00 — Split umbrella #441 into 12 stacked PRs #444-#455 (dev <- 01 api ... 12 demo seeder); built by .tmp/split/build.py, stack tip tree equals umbrella b6fecbf97
+- 2026-10-23T19:42:49.3841563+05:00 — Split checks: tsc --build, bun run lint, and each PR's area tests with bun test --isolate passed on every branch; CI build not run locally
+- 2026-10-23T19:42:51.5518175+05:00 — Found and fixed on umbrella: dev's inbox-nav test still expected Inbox after Schedule; now after Today (commit b6fecbf97, in PR 9 #452)
+- 2026-10-23T19:42:53.7642567+05:00 — Open decision for #454: the schedule CSV export is not audited
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr",
   "claimId": "a6d134e0-79c6-44a9-9872-1f58be980afd",
   "startedAt": "2026-10-21T01:05:46.3123962+05:00",
-  "updatedAt": "2026-10-23T09:19:32Z",
+  "updatedAt": "2026-10-23T19:35:27.5755356+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -137,6 +137,10 @@ No fixes recorded yet.
 - 2026-10-23T00:41:37.3510565+05:00 — Filing and report sign-off now use a page-thumbnail strip (click opens the page); split/join sit between sheets; whole task fits one screen at 1280x800. Checks: biome, tsc, file-fax 13, referral-job 28, inbox.dom 26, missing-pages 11, fax-parts 6 pass.
 - 2026-10-23T00:53:25.7213452+05:00 — Records vs tasks: Faxes/Referrals records show "Open tasks" with "Go to task" (was "Open jobs"/"Open"); fax record lists it under the summary. Checks: biome, tsc, faxes-view 7, referrals-view 10 pass.
 - 2026-10-23T14:20:31.4295487+05:00 — Pushed 10 Tasks-tab commits (3204728e6..8a4efc16c) to feat/sdev-403-fax-inbox for PR #403
+- 2026-10-23T19:35:18.5633209+05:00 — Chart Referrals tab rebuilt on the Inbox referral view: shared ReferralRecordView, rows in the Inbox words, New referral dialog with the patient fixed
+- 2026-10-23T19:35:21.4734987+05:00 — Draft referrals can be edited in place (New referral dialog edit mode, versioned PUT of the draft ServiceRequest); Edit draft sits in Ready to fax in Inbox and chart
+- 2026-10-23T19:35:24.3532611+05:00 — Record received rebuilt in the New referral layout; Sent another way kept as a menu item; visit workspace referrals unchanged on purpose (follow-up)
+- 2026-10-23T19:35:27.5755356+05:00 — Fax, referral and task pages share one PageSheets component; Done Undo moved to a toast; assistant-drafted letters blocked from faxing until saved
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

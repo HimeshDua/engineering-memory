@@ -10,7 +10,7 @@
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/feat-sdev-413-today`
 - Change request: github #441 (open): https://github.com/Summit-EHR/summit-ehr/pull/441
 - Fixes recorded: 0
-- Updated: 2026-10-23T14:07:25Z
+- Updated: 2026-10-23T14:40:46Z
 
 ## SDEV-403: Fax and Referral Claude Suggestion as Inbox
 
@@ -20,4 +20,4 @@
 - Worktree: `/home/hems/projects/summit-ehr`
 - Change request: github #403 (draft): https://github.com/Summit-EHR/summit-ehr/pull/403
 - Fixes recorded: 0
-- Updated: 2026-10-23T09:19:32Z
+- Updated: 2026-10-23T19:35:27.5755356+05:00
