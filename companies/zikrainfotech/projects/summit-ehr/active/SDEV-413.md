@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/feat-sdev-413-today",
   "claimId": "f02534aa-0f66-47a2-8f64-557afdf76337",
   "startedAt": "2026-10-22T16:33:23.9758642+05:00",
-  "updatedAt": "2026-10-23T22:22:21.4077037+05:00",
+  "updatedAt": "2026-10-23T17:30:45Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/sdev-413-today",
     "title": "SDEV-413: Today replaces Schedule and Encounters (umbrella, not for merge)",
-    "updatedAt": "2026-10-23T16:03:14Z",
+    "updatedAt": "2026-10-23T17:30:45Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -107,6 +107,7 @@ No fixes recorded yet.
 - 2026-10-23T20:44:07.0759918+05:00 — Removed unused code: old encounters list leftovers (clinic-visits.ts, visit-row-actions.tsx; CancelVisit moved to encounters/[id]/cancel-visit.tsx), dead visit-record panels, unused imports/prop, ReUI icon-stack; umbrella a99f4bcea, PR #452 and #454, merged forward
 - 2026-10-23T21:56:42.9768177+05:00 — Today list moved to the universal FilterBar: Filter menu (location, provider, visit type, visit mode), client-side paging that opens on the page with now; provider filter kept as the schedule's stored choice after a Codex review found two sync bugs; committed locally 07a93b906, not pushed
 - 2026-10-23T22:22:21.4077037+05:00 — Pushed umbrella feat/sdev-413-today to 359d083fb (FilterBar, chip-row Filter icon, Missing filter, Assistant back in sidebar, Inbox in Clinical, message grouping, Today button); split PRs not yet updated
+- 2026-10-23T22:31:40.8418785+05:00 — Ready for review: umbrella #441 and split PRs #444-#455 pushed (tip equals umbrella d02845643); 9 PR descriptions updated for the Filter menu, paging, Missing filter, Today button, message grouping and sidebar; per-branch checks were still running at push time (PRs 1-2 green)
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -115,12 +116,13 @@ Umbrella PR for SDEV-413. It exists so the whole Today change can be reviewed in
 
 ## What changes for staff
 
-- **Today is the home page.** Signed-in staff land on `/today`. It leads the sidebar, and the old `/schedule` and `/encounters` lists redirect to it. A visit's own page and summary links still work.
+- **Today is the home page.** Signed-in staff land on `/today`. It leads the sidebar beside the Assistant, the Inbox moves under Clinical with the patients, and the old `/schedule` and `/encounters` lists redirect to it. A visit's own page and summary links still work.
 - **One page, two layouts.** List shows the day's visits with their status, what is missing, and the next step. Schedule shows the calendar. Both share one header row.
 - **Role-aware.** The front desk checks patients in, books, and sends paperwork or join links. Providers start their waiting patients and go back into visits they began. "Needs me" collects what the reader has to act on.
-- **Visit card.** It opens under its row, as the calendar's card does. It holds the visit's actions, coverage, patient messages and paperwork links. Ending steps sit behind a menu and ask for confirmation.
+- **Finding visits.** The list uses the shared filter bar: Needs me and stage tabs with counts, `/` to search, and a Filter menu for location, provider, visit type, visit mode and what a visit is missing. The view and filters stay in the address. A long day shows a page at a time, opening on the page with now on it.
+- **Visit card.** It opens under its row, as the calendar's card does. It holds the visit's actions, coverage, patient messages and paperwork links. Patient messages show one row per send, its email and text together. Ending steps sit behind a menu and ask for confirmation.
 - **Walk-ins.** Searching for someone with no visit today offers to book them in as arrived.
-- **Schedule.** The agenda view is gone, because the list covers it. "Back to today" shows only once you leave today. A new **Export** saves the visits in view, with the provider filter applied, as a CSV file. The time grid matches the list's scale, and the month view fills the page.
+- **Schedule.** The agenda view is gone, because the list covers it. A light Today button, its arrow pointing back to today, shows only once you leave today. The list's header uses the same button. A new **Export** saves the visits in view, with the provider filter applied, as a CSV file. The time grid matches the list's scale, and the month view fills the page.
 - **Loading.** The session check and first load draw the real page, with its data blurred under one soft shimmer, so nothing jumps when data arrives. Switching List and Schedule dissolves one layout into the other, with a short horizontal motion blur. Reduced motion skips it.
 - **Empty day.** Today with nothing booked opens on the schedule, after its normal loading state. The address does not change.
 
@@ -137,6 +139,9 @@ Umbrella PR for SDEV-413. It exists so the whole Today change can be reviewed in
 
 - **The schedule CSV export is audited.** It records each export through `/v1/patient-exports`, as the Patients export does, with a new `schedule` scope. If the record fails, no file is made.
 - **Unused code is removed.** The old encounters list's leftovers (`clinic-visits.ts`, `visit-row-actions.tsx`), unused visit-page panels, and ReUI's unused icon stack are deleted. The visit page's cancel dialog moves to `encounters/[id]/_components/cancel-visit.tsx`.
+- **The provider filter stays the schedule's remembered choice**, not in the address, so List and Schedule always show the same providers. Its "is not" is saved as the other providers.
+- **Paging is client-side.** The day is still read whole, because its counts, Needs me and search need every visit. Only the rows are paged.
+- **The shared Filter menu changes for every list.** A field opens its values in place, keeping the other fields in view, and the chip row ends with a Filter icon.
 - **The ReUI agenda view is deleted, not just hidden.** `PROVENANCE.md` and `docs/reui-source-manifest.json` are updated to match.
 - **The page-turn blur is an SVG filter applied only while the page turns.** A filter left on a settled page would trap the card overlays inside it, so it is removed once the turn ends.
 - **The empty-day switch happens once per visit to the page and leaves the address alone.** A later visit still opens on the list, and a layout the reader or a link picked is never overridden.
@@ -154,6 +159,7 @@ Umbrella PR for SDEV-413. It exists so the whole Today change can be reviewed in
 
 <!-- codesmith:autofix:disabled -->
 <!-- /codesmith:footer -->
+
 
 
 <!-- engineering-memory:change-description:end -->
