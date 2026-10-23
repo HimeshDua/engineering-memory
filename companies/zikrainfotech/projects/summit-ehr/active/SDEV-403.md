@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr",
   "claimId": "a6d134e0-79c6-44a9-9872-1f58be980afd",
   "startedAt": "2026-10-21T01:05:46.3123962+05:00",
-  "updatedAt": "2026-10-23T22:25:39.3735078+05:00",
+  "updatedAt": "2026-10-23T22:32:52.7297485+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -151,6 +151,11 @@ No fixes recorded yet.
 - 2026-10-23T21:44:30.4936434+05:00 — Checks: typecheck, root lint, full unit suite 5883 pass 0 fail; reseed (make seed, setup-staging-auth) still owed for policy changes
 - 2026-10-23T21:45:12.0858351+05:00 — Change-request branch mismatch accepted: Local merge branch tmp/sdev-403-merged-2 pushes to PR head feat/sdev-403-fax-inbox
 - 2026-10-23T22:25:39.3735078+05:00 — Local reseed done: make seed, then make rebuild (stale API image lacked migration 0031); 5 test logins 200; new policy rules verified in Medplum; staging setup-staging-auth held until split PRs deploy
+- 2026-10-23T22:32:24.9924996+05:00 — Afternoon UI pass (backfill): task header leads with icon tile, title and patient line (other-tasks link, due and assignee text dropped); New task lets the patient be deselected and assigns to a role or one person; a dropped or done task stays listed while open; hand-off menu keeps each name on one line
+- 2026-10-23T22:32:35.1971439+05:00 — Afternoon sending pass (backfill): send dialog lists each office over its fax number; New referral fits any width; calmer upload row; letter shows as always included; button reads Send fax; Sending state checks status every 3 s; several documents at once with editable names; draft referrals show their documents and send from the Referrals tab
+- 2026-10-23T22:32:42.0981707+05:00 — Afternoon ownership and wording pass (backfill): only a task's owner can take it from them or hand it on; step bar says Not taken yet and who the task is for; Assigned to or Open to replace For; Set waiting becomes Waiting on; triage choice explains each answer; time stamped when a task is taken, finished or dropped
+- 2026-10-23T22:32:47.5883587+05:00 — Afternoon bug fixes (backfill): Done no longer fires on a send-referral task with an unreadable referral; a held Done saves against the latest task version; a new task keeps its full text; a leftover triage task can close once its referral is answered; a referral link in the wrong clinic offers the clinic switch
+- 2026-10-23T22:32:52.7297485+05:00 — Afternoon page and motion pass (backfill): received report pages shown like fax pages, with shorter sheets so sign-off stays in view; step bar fills as one strip in the work-under-way colour, then settles into each step's colour at a steady pace; local fake fax saves uploads to the chart and logs the real error
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
