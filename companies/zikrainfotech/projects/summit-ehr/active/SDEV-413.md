@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/feat-sdev-413-today",
   "claimId": "f02534aa-0f66-47a2-8f64-557afdf76337",
   "startedAt": "2026-10-22T16:33:23.9758642+05:00",
-  "updatedAt": "2026-10-23T14:02:43Z",
+  "updatedAt": "2026-10-23T14:07:25Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/sdev-413-today",
     "title": "SDEV-413: Today replaces Schedule and Encounters (umbrella, not for merge)",
-    "updatedAt": "2026-10-23T14:02:43Z",
+    "updatedAt": "2026-10-23T14:07:25Z",
     "mergedAt": null,
     "closedAt": null
   }

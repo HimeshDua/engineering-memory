@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-427",
   "title": "Make the organization switcher consistent",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "fix/sdev-427-acting-clinic-persist",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-427",
   "claimId": "317dfd08-5df6-4451-8bda-3fc89e597276",
   "startedAt": "2026-10-23T18:38:37.1434428+05:00",
-  "updatedAt": "2026-10-23T19:04:45.6800384+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-10-23T19:10:59.1040483+05:00",
+  "completedAt": "2026-10-23T19:10:59.1040483+05:00",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Open PRs listed are other features; this fixes acting-clinic persistence across session expiry",
@@ -72,6 +72,7 @@ No fixes recorded yet.
 <!-- engineering-memory:progress:start -->
 - 2026-10-23T18:38:37.1434428+05:00 — Task claimed.
 - 2026-10-23T18:53:32.9032223+05:00 — Review fixes: profile-scoped key, write only on explicit switch, same-member restore keeps tab clinic, blocked storage tolerated; Codex astra/high review found no issues
+- 2026-10-23T19:10:59.1040483+05:00 — Task closed as completed: Fix done in PR 440 against dev; no screenshot needed (no visual change)
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
