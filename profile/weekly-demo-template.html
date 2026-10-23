@@ -11,6 +11,8 @@ Data shape (every field optional unless noted):
   projects[]: name (required), repo "owner/name", tone "teal"|"blue", kicker, defaultStatus,
     stats[], pipeline[{label,branch,count}], pipelineNote,
     highlights[]: title, outcome, status, ticket, prs[], loom, notes[], before, after, compare "side", images[{src,label}]
+      spotlight: true makes a full-width section for the week's biggest feature: points[] beside the text, then
+      views[{src, label, caption, video}] as tabs with one large screenshot or clip (video: true for .webm/.mp4).
     feedback: title, source, rounds[{title, hint, ticket, items[{where, item, ticket, prs[], loom, raised, did, changes[], status, note}]}]
       (or a single round's ticket and items directly on feedback)
     groupsTitle, groups[{group, about, items[{title, outcome, status, ticket, prs[], loom, before, after, compare, images[]}]}]
@@ -168,6 +170,27 @@ section.block { margin-top: clamp(104px, 15vw, 168px); }
 .notes { display: none; margin: 4px 0 0; padding: 14px 0 0 18px; border-top: 1px dashed var(--border); color: var(--muted); font-size: 14px; }
 .notes li + li { margin-top: 4px; }
 body.show-notes .notes { display: block; }
+
+/* Spotlight: one big feature, one large view at a time */
+.card.spot { grid-column: 1 / -1; display: block; padding: clamp(24px, 4vw, 44px); min-height: 0; }
+.spot-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px 56px; align-items: start; }
+.spot-head h4 { font-size: clamp(26px, 3vw, 34px); letter-spacing: -0.02em; }
+.spot-head p { font-size: 17px; }
+.spot-points { list-style: none; margin: 0; padding: 0; }
+.spot-points li { position: relative; padding: 10px 0 10px 20px; border-top: 1px solid var(--border); font-size: 15px; }
+.spot-points li:first-child { border-top: 0; padding-top: 0; }
+.spot-points li::before { content: ""; position: absolute; left: 2px; top: 19px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.spot-points li:first-child::before { top: 9px; }
+.spot-tabs { display: flex; flex-wrap: wrap; gap: 4px 24px; margin: 36px 0 16px; border-bottom: 1px solid var(--border); }
+.spot-tabs button { font: inherit; font-size: 15px; font-weight: 500; color: var(--muted); background: none; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; padding: 10px 0; cursor: pointer; }
+.spot-tabs button:hover { color: var(--fg); }
+.spot-tabs button[aria-selected="true"] { color: var(--fg); border-bottom-color: var(--accent); }
+.spot-stage { margin: 0; border-radius: 16px; overflow: hidden; border: 1px solid var(--border); background: var(--card); }
+.spot-stage img, .spot-stage video { display: block; width: 100%; height: auto; max-height: 82vh; object-fit: contain; background: var(--card); }
+.spot-stage img { cursor: zoom-in; }
+.spot-cap { margin: 12px 0 0; color: var(--muted); font-size: 14px; }
+.spot .foot { margin-top: 20px; display: flex; gap: 16px; align-items: center; }
+@media (max-width: 860px) { .spot-head { grid-template-columns: 1fr; } }
 
 /* Feedback table */
 .fb-head, .fb-row { display: grid; grid-template-columns: 190px 1fr 1fr 120px; gap: 6px 28px; }
@@ -468,11 +491,59 @@ footer { margin: clamp(96px, 14vw, 152px) 0 0; padding: 28px 0 64px; border-top:
     ]);
   }
 
+  // A spotlight takes the full row: story and points on top, then one large screenshot or clip, chosen by tabs.
+  function spotlight(h, p) {
+    var views = h.views || [];
+    var stage = el("figure", { cls: "spot-stage" });
+    var cap = el("p", { cls: "spot-cap" });
+    var tabs = el("div", { cls: "spot-tabs", role: "tablist", "aria-label": h.title + " views" });
+    var buttons = views.map(function (v, i) {
+      var b = el("button", { type: "button", role: "tab", "aria-selected": "false", text: v.label });
+      b.addEventListener("click", function () { show(i); });
+      tabs.appendChild(b);
+      return b;
+    });
+    function show(i) {
+      var v = views[i];
+      buttons.forEach(function (b, j) { b.setAttribute("aria-selected", j === i ? "true" : "false"); });
+      stage.innerHTML = "";
+      if (v.video) {
+        var vid = el("video", { src: v.src, autoplay: "", muted: "", loop: "", playsinline: "", controls: "" });
+        vid.muted = true;
+        stage.appendChild(vid);
+      } else {
+        var img = el("img", { src: v.src, alt: v.label + ": " + h.title });
+        img.addEventListener("click", function () {
+          var stills = views.filter(function (x) { return !x.video; });
+          openPreview(stills.map(function (x) { return { src: x.src, alt: x.label, label: x.label }; }), stills.indexOf(v));
+        });
+        stage.appendChild(img);
+      }
+      cap.textContent = v.caption || "";
+    }
+    if (views.length) show(0);
+    return el("article", { cls: "card spot" }, [
+      el("div", { cls: "spot-head" }, [
+        el("div", { cls: "text" }, [
+          el("div", { cls: "card-top" }, [chip(h.status, p.defaultStatus), h.ticket ? el("span", { cls: "ticket", text: h.ticket }) : null]),
+          el("h4", { text: h.title }),
+          el("p", { text: h.outcome })
+        ]),
+        has(h.points) ? el("ul", { cls: "spot-points" }, h.points.map(function (t) { return el("li", { text: t }); })) : null
+      ]),
+      views.length > 1 ? tabs : null,
+      views.length ? stage : null,
+      views.length ? cap : null,
+      el("div", { cls: "foot" }, [watch(h.loom), prLinks(h.prs, p.repo)])
+    ]);
+  }
+
   var anyNotes = false;
   function highlightCards(list, p) {
     // Cards with a screenshot take a full row; the others share a row, so no empty column is left.
-    var narrow = list.filter(function (h) { return !(has(h.images) || h.before || h.after); }).length;
+    var narrow = list.filter(function (h) { return !(h.spotlight || has(h.images) || h.before || h.after); }).length;
     return el("div", { cls: "cards", style: "--cols: " + Math.max(1, Math.min(3, narrow)) }, list.map(function (h) {
+      if (h.spotlight) return spotlight(h, p);
       if (has(h.notes)) anyNotes = true;
       var pic = media(h);
       var text = el("div", { cls: "text" }, [
