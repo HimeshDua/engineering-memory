@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/feat-sdev-413-today",
   "claimId": "f02534aa-0f66-47a2-8f64-557afdf76337",
   "startedAt": "2026-10-22T16:33:23.9758642+05:00",
-  "updatedAt": "2026-10-23T20:44:07.0759918+05:00",
+  "updatedAt": "2026-10-23T16:03:14Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/sdev-413-today",
     "title": "SDEV-413: Today replaces Schedule and Encounters (umbrella, not for merge)",
-    "updatedAt": "2026-10-23T14:50:57Z",
+    "updatedAt": "2026-10-23T16:03:14Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -134,6 +134,7 @@ Umbrella PR for SDEV-413. It exists so the whole Today change can be reviewed in
 ## Decisions worth checking
 
 - **The schedule CSV export is audited.** It records each export through `/v1/patient-exports`, as the Patients export does, with a new `schedule` scope. If the record fails, no file is made.
+- **Unused code is removed.** The old encounters list's leftovers (`clinic-visits.ts`, `visit-row-actions.tsx`), unused visit-page panels, and ReUI's unused icon stack are deleted. The visit page's cancel dialog moves to `encounters/[id]/_components/cancel-visit.tsx`.
 - **The ReUI agenda view is deleted, not just hidden.** `PROVENANCE.md` and `docs/reui-source-manifest.json` are updated to match.
 - **The page-turn blur is an SVG filter applied only while the page turns.** A filter left on a settled page would trap the card overlays inside it, so it is removed once the turn ends.
 - **The empty-day switch happens once per visit to the page and leaves the address alone.** A later visit still opens on the list, and a layout the reader or a link picked is never overridden.
@@ -151,5 +152,6 @@ Umbrella PR for SDEV-413. It exists so the whole Today change can be reviewed in
 
 <!-- codesmith:autofix:disabled -->
 <!-- /codesmith:footer -->
+
 
 <!-- engineering-memory:change-description:end -->

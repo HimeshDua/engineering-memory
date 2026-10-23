@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr",
   "claimId": "a6d134e0-79c6-44a9-9872-1f58be980afd",
   "startedAt": "2026-10-21T01:05:46.3123962+05:00",
-  "updatedAt": "2026-10-23T19:35:27.5755356+05:00",
+  "updatedAt": "2026-10-23T21:45:12.0858351+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": true,
     "sourceBranch": "feat/sdev-403-fax-inbox",
     "title": "SDEV-403: unified fax and referral Inbox (review umbrella)",
-    "updatedAt": "2026-10-23T09:19:32Z",
+    "updatedAt": "2026-10-23T16:44:07Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -141,6 +141,15 @@ No fixes recorded yet.
 - 2026-10-23T19:35:21.4734987+05:00 — Draft referrals can be edited in place (New referral dialog edit mode, versioned PUT of the draft ServiceRequest); Edit draft sits in Ready to fax in Inbox and chart
 - 2026-10-23T19:35:24.3532611+05:00 — Record received rebuilt in the New referral layout; Sent another way kept as a menu item; visit workspace referrals unchanged on purpose (follow-up)
 - 2026-10-23T19:35:27.5755356+05:00 — Fax, referral and task pages share one PageSheets component; Done Undo moved to a toast; assistant-drafted letters blocked from faxing until saved
+- 2026-10-23T21:22:28.3257254+05:00 — Merged latest dev and PRs #430/#431 into the umbrella; pushed f0c86d3c9 to feat/sdev-403-fax-inbox; unit 5881 pass 0 fail, typecheck and lint clean
+- 2026-10-23T21:22:30.4438498+05:00 — Merge decision: one fax service rule set (core faxServiceRules), #431 inline seed copy dropped; added letter-unchanged and assistant-record guards
+- 2026-10-23T21:22:32.6061125+05:00 — Merge decision: referral tracking Task rule keeps code filter, takes #431 untouched first create; reception creates only other work (dev)
+- 2026-10-23T21:22:34.7216152+05:00 — Local login broke mid-merge: compose watch synced conflict markers into summit-api; fixed by restarting summit-api and summit-mcp
+- 2026-10-23T21:44:17.1323090+05:00 — Cross-family review (gpt-6.1-sol medium) of the merges found 2 real defects plus 1 in our draft-edit fix; all fixed with tests in a9e4a5572
+- 2026-10-23T21:44:21.1750248+05:00 — Review fix: tracker lookups (Inbox loop, API send, follow-up job, chart change) now filter by task-code; staff referral jobs share the tag
+- 2026-10-23T21:44:27.8887868+05:00 — Review fix: queued Inbox writes use the refreshed task version after the page is left; draft edit keeps code-only specialty/reason
+- 2026-10-23T21:44:30.4936434+05:00 — Checks: typecheck, root lint, full unit suite 5883 pass 0 fail; reseed (make seed, setup-staging-auth) still owed for policy changes
+- 2026-10-23T21:45:12.0858351+05:00 — Change-request branch mismatch accepted: Local merge branch tmp/sdev-403-merged-2 pushes to PR head feat/sdev-403-fax-inbox
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
