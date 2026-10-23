@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/summit-ehr",
   "claimId": "a6d134e0-79c6-44a9-9872-1f58be980afd",
   "startedAt": "2026-10-21T01:05:46.3123962+05:00",
-  "updatedAt": "2026-10-24T00:20:53.7772807+05:00",
+  "updatedAt": "2026-10-24T00:54:15.6932953+05:00",
   "completedAt": null,
-  "fixCount": 3,
+  "fixCount": 6,
   "relatedTaskIds": [],
   "overlapDecision": "SDEV-403 builds fax and referral work into the staff Inbox on top of SDEV-385 (Maryam B1a-B5, Himesh FE1-FE3) and Shahzeb's Inbox stack #375-#392; it harvests FE4 #379 into the Inbox and replaces none of them. SDEV-411 and SDEV-399 are unrelated.",
   "changeRequest": {
@@ -52,6 +52,11 @@ Separate fax and referral workflows needed the staff Inbox model; Medplum first-
 <!-- engineering-memory:decisions:start -->
 - 21 build decisions agreed in grilling 2026-10-21; full list in .tmp/learning/sdev-403/decisions.md (gitignored).
 - Removed /fax and /referrals: the Inbox owns all fax and referral code; shared hooks and dialogs moved into inbox/_components and inbox/_hooks; old URLs redirect (307) to the matching Inbox tab.
+- Branch dedupe: clone finder (.tmp/sdev403/dedupe/clones.py, import lines blanked) and dead-export scan (dead.py) over the 275-file diff from 39f1ac773; two read-only reviewers split web vs API/core.
+- Branch dedupe decision: fake-vs-real fax pairs merge only where the domain logic is the same (directory mapping, receipt system); the fake's vendor simulation, per-clinic policy and follow-up search stay separate.
+- Branch dedupe: the visit's ReferralsView and the chart's ChartReferralsView share one section shell, but merging waits for the inbound-dialog choice (RecordReceivedDialog vs ReferralDialog inbound mode), which changes that same shell.
+- Branch dedupe: the ${system}|${code} token query is the repo's idiom over one core constant, so its inline copies stay; only the twice-copied tracker read was merged.
+- Branch dedupe: report only, not merged: send status Queued vs Sending (sendStatusLabel vs FAX_STATUS), referral stage tone (not-delivered warning vs destructive), upload error copy differing between the send-fax and referral dialogs, fake vs real checkPages and outbound Communication builders, referral job guard missing rejected.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -59,6 +64,9 @@ Separate fax and referral workflows needed the staff Inbox model; Medplum first-
 1. 0491f33cb: deleted the old Fax and Referrals pages, their nav items, useFaxEnabled, the browser-side referral steps and the session fax.enabled flag; ReferralStepper kept; 75 files, -4431 lines.
 2. dea0eea79: fax filing shows each part as one card with its pages beside its type and patient, a Ready tick, a labelled Join and larger split buttons.
 3. Filing polish (1c1db6225): each part pages sit on a grey tray filling the pages column; the whole gap between pages is the split target with a dashed cut line on hover/focus; headers read Page 3 / Pages 1–2.
+4. Branch dedupe (bf1fa25c9): fake fax settings use the real directory mappers; fake receipts use the policy's receipt system; missing-pages record and resolve share one job check; core INBOX_INPUT_SYSTEM.
+5. Branch dedupe (bf1fa25c9): Inbox useRetryKey (3 forms), usePendingUploads (send-fax and referral dialogs), readReferralTracker (2 reads), RecordSummary (fax and referral headers), jobInput (2 readers).
+6. Branch dedupe (bf1fa25c9): removed dead ApproveList and its test, useFaxViewer, web fax request type copies, FileFaxResponse, the referralStatus status fallback, the web staff-tasks test copy.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -73,6 +81,8 @@ Separate fax and referral workflows needed the staff Inbox model; Medplum first-
 - Filing layout dea0eea79: typecheck, root lint, file-fax 14/14 (new Ready test fails when the mark is removed), missing-pages 11/11, inbox 30/30, ui-policy 12/12, CSS lint; static HTML grid probe; Codex gpt-6.1-sol medium review no findings; no app browser check.
 - Filing tray: file-fax.dom 14/14 (page-label assertions fail on the old hyphen label), ui-policy 12/12, tsc --build, root biome lint; static mock-up with the app Tailwind build checked hover cut line at 1040px.
 - After make rebuild-web: /fax and /referrals return 307 to /inbox?view=faxes and ?view=referrals, keeping ?fax= and ?referral= queries; web healthy, compose watch running.
+- Branch dedupe: tsc --build, Biome on 40 changed files, root lint and git diff --check clean; 24 web test files, 12 API fax test files and core staff-work test each run alone, all pass.
+- Branch dedupe: Codex gpt-6.1-sol medium review of the staged diff found no defects.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -177,6 +187,7 @@ Separate fax and referral workflows needed the staff Inbox model; Medplum first-
 - 2026-10-24T00:20:43.2761411+05:00 — After screenshot (fax filing, two parts on page trays): C:\Users\User\Pictures\demo-shots\week-of-2026-10-19\SDEV-403-after-filing.png
 - 2026-10-24T00:20:48.2876150+05:00 — After screenshot (fax filing, dashed cut line on hover): C:\Users\User\Pictures\demo-shots\week-of-2026-10-19\SDEV-403-after-filing-cut.png
 - 2026-10-24T00:20:53.7772807+05:00 — Live check on :3000 (3-page synthetic fax, resumed, split, then set back to Waiting juice ]; nothing filed): trays, Page 3 / Pages 1–2 labels, side-by-side fields and hover cut line render as built.
+- 2026-10-24T00:54:15.6932953+05:00 — Branch dedupe committed as bf1fa25c9 (40 files, +503 -1085); not pushed to PR #403 yet.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
