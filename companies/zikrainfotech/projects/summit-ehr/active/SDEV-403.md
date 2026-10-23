@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr",
   "claimId": "a6d134e0-79c6-44a9-9872-1f58be980afd",
   "startedAt": "2026-10-21T01:05:46.3123962+05:00",
-  "updatedAt": "2026-10-23T21:45:12.0858351+05:00",
+  "updatedAt": "2026-10-23T22:25:39.3735078+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -150,6 +150,7 @@ No fixes recorded yet.
 - 2026-10-23T21:44:27.8887868+05:00 — Review fix: queued Inbox writes use the refreshed task version after the page is left; draft edit keeps code-only specialty/reason
 - 2026-10-23T21:44:30.4936434+05:00 — Checks: typecheck, root lint, full unit suite 5883 pass 0 fail; reseed (make seed, setup-staging-auth) still owed for policy changes
 - 2026-10-23T21:45:12.0858351+05:00 — Change-request branch mismatch accepted: Local merge branch tmp/sdev-403-merged-2 pushes to PR head feat/sdev-403-fax-inbox
+- 2026-10-23T22:25:39.3735078+05:00 — Local reseed done: make seed, then make rebuild (stale API image lacked migration 0031); 5 test logins 200; new policy rules verified in Medplum; staging setup-staging-auth held until split PRs deploy
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

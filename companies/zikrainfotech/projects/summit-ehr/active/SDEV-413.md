@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/feat-sdev-413-today",
   "claimId": "f02534aa-0f66-47a2-8f64-557afdf76337",
   "startedAt": "2026-10-22T16:33:23.9758642+05:00",
-  "updatedAt": "2026-10-23T16:03:14Z",
+  "updatedAt": "2026-10-23T22:22:21.4077037+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -105,6 +105,8 @@ No fixes recorded yet.
 - 2026-10-23T19:51:04.0176058+05:00 — Schedule CSV export now audited via /v1/patient-exports scope schedule; no file unless recorded (umbrella 1094f969f, PR #454 6ed72bf61, merged into #455)
 - 2026-10-23T20:17:45.3855457+05:00 — CI fix: #444 failed (notifications.test link check split into #445); moved test to #444 (fb88e6c5b), merged into #445; both green
 - 2026-10-23T20:44:07.0759918+05:00 — Removed unused code: old encounters list leftovers (clinic-visits.ts, visit-row-actions.tsx; CancelVisit moved to encounters/[id]/cancel-visit.tsx), dead visit-record panels, unused imports/prop, ReUI icon-stack; umbrella a99f4bcea, PR #452 and #454, merged forward
+- 2026-10-23T21:56:42.9768177+05:00 — Today list moved to the universal FilterBar: Filter menu (location, provider, visit type, visit mode), client-side paging that opens on the page with now; provider filter kept as the schedule's stored choice after a Codex review found two sync bugs; committed locally 07a93b906, not pushed
+- 2026-10-23T22:22:21.4077037+05:00 — Pushed umbrella feat/sdev-413-today to 359d083fb (FilterBar, chip-row Filter icon, Missing filter, Assistant back in sidebar, Inbox in Clinical, message grouping, Today button); split PRs not yet updated
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
