@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/summit-ehr",
   "claimId": "a6d134e0-79c6-44a9-9872-1f58be980afd",
   "startedAt": "2026-10-21T01:05:46.3123962+05:00",
-  "updatedAt": "2026-10-23T23:25:59.6454327+05:00",
+  "updatedAt": "2026-10-23T23:34:58.8212042+05:00",
   "completedAt": null,
-  "fixCount": 1,
+  "fixCount": 2,
   "relatedTaskIds": [],
   "overlapDecision": "SDEV-403 builds fax and referral work into the staff Inbox on top of SDEV-385 (Maryam B1a-B5, Himesh FE1-FE3) and Shahzeb's Inbox stack #375-#392; it harvests FE4 #379 into the Inbox and replaces none of them. SDEV-411 and SDEV-399 are unrelated.",
   "changeRequest": {
@@ -57,6 +57,7 @@ Separate fax and referral workflows needed the staff Inbox model; Medplum first-
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
 1. 0491f33cb: deleted the old Fax and Referrals pages, their nav items, useFaxEnabled, the browser-side referral steps and the session fax.enabled flag; ReferralStepper kept; 75 files, -4431 lines.
+2. dea0eea79: fax filing shows each part as one card with its pages beside its type and patient, a Ready tick, a labelled Join and larger split buttons.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -68,6 +69,7 @@ Separate fax and referral workflows needed the staff Inbox model; Medplum first-
 <!-- engineering-memory:verification:start -->
 - 364 targeted tests passed across 44 files with 1725 assertions. Scoped web/API/core typechecks, Biome112files, diff check and live synthetic API/browser flows passed. Preview web image rebuilt; web3002/API4312 and main3000/API4310 returned200. No full application build, full suite or real vendor test.
 - Removal 0491f33cb: typecheck and root Biome lint clean; full unit suite 5836 pass, 58 skip, 2 fail, both fixed (referral-draft 22/22); Codex gpt-6.1-sol medium review found no defects. Redirects not checked live: the web container needs a restart.
+- Filing layout dea0eea79: typecheck, root lint, file-fax 14/14 (new Ready test fails when the mark is removed), missing-pages 11/11, inbox 30/30, ui-policy 12/12, CSS lint; static HTML grid probe; Codex gpt-6.1-sol medium review no findings; no app browser check.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -161,6 +163,7 @@ Separate fax and referral workflows needed the staff Inbox model; Medplum first-
 - 2026-10-23T23:03:59.8197902+05:00 — After screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-10-19\SDEV-403-after-referrals-2.png
 - 2026-10-23T23:08:18.3897335+05:00 — Removed /fax and /referrals (0491f33cb), not pushed yet. Gap: the Inbox cannot cancel a referral or mark an inbound patient seen.
 - 2026-10-23T23:25:59.6454327+05:00 — Before screenshot (filing parts): C:\Users\User\Pictures\demo-shots\week-of-2026-10-19\SDEV-403-before-5.png
+- 2026-10-23T23:34:58.8212042+05:00 — Filing layout committed (dea0eea79), not pushed; after screenshot of the split view still owed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
