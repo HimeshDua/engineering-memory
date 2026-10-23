@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr",
   "claimId": "a6d134e0-79c6-44a9-9872-1f58be980afd",
   "startedAt": "2026-10-21T01:05:46.3123962+05:00",
-  "updatedAt": "2026-10-24T00:15:30.6151959+05:00",
+  "updatedAt": "2026-10-24T00:20:53.7772807+05:00",
   "completedAt": null,
   "fixCount": 3,
   "relatedTaskIds": [],
@@ -174,6 +174,9 @@ Separate fax and referral workflows needed the staff Inbox model; Medplum first-
 - 2026-10-24T00:15:20.5242584+05:00 — After screenshot (Send fax dialog with cover sheet): C:\Users\User\Pictures\demo-shots\week-of-2026-10-19\SDEV-403-after-send-fax.png
 - 2026-10-24T00:15:26.2798103+05:00 — After screenshot (Hand off menu, teams and one person): C:\Users\User\Pictures\demo-shots\week-of-2026-10-19\SDEV-403-after-hand-off.png
 - 2026-10-24T00:15:30.6151959+05:00 — After screenshot (Waiting on popover): C:\Users\User\Pictures\demo-shots\week-of-2026-10-19\SDEV-403-after-waiting-on.png
+- 2026-10-24T00:20:43.2761411+05:00 — After screenshot (fax filing, two parts on page trays): C:\Users\User\Pictures\demo-shots\week-of-2026-10-19\SDEV-403-after-filing.png
+- 2026-10-24T00:20:48.2876150+05:00 — After screenshot (fax filing, dashed cut line on hover): C:\Users\User\Pictures\demo-shots\week-of-2026-10-19\SDEV-403-after-filing-cut.png
+- 2026-10-24T00:20:53.7772807+05:00 — Live check on :3000 (3-page synthetic fax, resumed, split, then set back to Waiting juice ]; nothing filed): trays, Page 3 / Pages 1–2 labels, side-by-side fields and hover cut line render as built.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
