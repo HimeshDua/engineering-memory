@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/feat-sdev-413-today",
   "claimId": "f02534aa-0f66-47a2-8f64-557afdf76337",
   "startedAt": "2026-10-22T16:33:23.9758642+05:00",
-  "updatedAt": "2026-10-23T17:30:45Z",
+  "updatedAt": "2026-10-23T18:30:34Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/sdev-413-today",
     "title": "SDEV-413: Today replaces Schedule and Encounters (umbrella, not for merge)",
-    "updatedAt": "2026-10-23T17:30:45Z",
+    "updatedAt": "2026-10-23T18:30:34Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -108,6 +108,7 @@ No fixes recorded yet.
 - 2026-10-23T21:56:42.9768177+05:00 — Today list moved to the universal FilterBar: Filter menu (location, provider, visit type, visit mode), client-side paging that opens on the page with now; provider filter kept as the schedule's stored choice after a Codex review found two sync bugs; committed locally 07a93b906, not pushed
 - 2026-10-23T22:22:21.4077037+05:00 — Pushed umbrella feat/sdev-413-today to 359d083fb (FilterBar, chip-row Filter icon, Missing filter, Assistant back in sidebar, Inbox in Clinical, message grouping, Today button); split PRs not yet updated
 - 2026-10-23T22:31:40.8418785+05:00 — Ready for review: umbrella #441 and split PRs #444-#455 pushed (tip equals umbrella d02845643); 9 PR descriptions updated for the Filter menu, paging, Missing filter, Today button, message grouping and sidebar; per-branch checks were still running at push time (PRs 1-2 green)
+- 2026-10-23T23:30:51.8086083+05:00 — Dedupe: late minutes, participant ids, patient name search/label/refresh and patient phone each have one owner; dead and needless exports removed; carried to all 12 splits, per-branch tsc/lint/unit green, pushed; PRs 441, 445, 448, 452 descriptions updated
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -138,7 +139,9 @@ Umbrella PR for SDEV-413. It exists so the whole Today change can be reviewed in
 ## Decisions worth checking
 
 - **The schedule CSV export is audited.** It records each export through `/v1/patient-exports`, as the Patients export does, with a new `schedule` scope. If the record fails, no file is made.
-- **Unused code is removed.** The old encounters list's leftovers (`clinic-visits.ts`, `visit-row-actions.tsx`), unused visit-page panels, and ReUI's unused icon stack are deleted. The visit page's cancel dialog moves to `encounters/[id]/_components/cancel-visit.tsx`.
+- **Unused code is removed.** The old encounters list's leftovers (`clinic-visits.ts`, `visit-row-actions.tsx`), unused visit-page panels, and ReUI's unused icon stack are deleted. The visit page's cancel dialog moves to `encounters/[id]/_components/cancel-visit.tsx`. Unused types and helpers in the visit, Today, scheduling and notification code are deleted, and names only their own file uses are no longer exported.
+- **Helpers that Today and the calendar both need have one owner.** Late minutes and participant ids live in `scheduling/format.ts`. The patient name search, its refresh window and the "Patient name unavailable" label live in `calendar/patient-labels.ts`.
+- **Today's call number skips phones marked old.** It now uses the patient pages' `patientPhone`, which already did this.
 - **The provider filter stays the schedule's remembered choice**, not in the address, so List and Schedule always show the same providers. Its "is not" is saved as the other providers.
 - **Paging is client-side.** The day is still read whole, because its counts, Needs me and search need every visit. Only the rows are paged.
 - **The shared Filter menu changes for every list.** A field opens its values in place, keeping the other fields in view, and the chip row ends with a Filter icon.
@@ -159,6 +162,7 @@ Umbrella PR for SDEV-413. It exists so the whole Today change can be reviewed in
 
 <!-- codesmith:autofix:disabled -->
 <!-- /codesmith:footer -->
+
 
 
 

@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr",
   "claimId": "a6d134e0-79c6-44a9-9872-1f58be980afd",
   "startedAt": "2026-10-21T01:05:46.3123962+05:00",
-  "updatedAt": "2026-10-23T23:08:18.3897335+05:00",
+  "updatedAt": "2026-10-23T23:25:59.6454327+05:00",
   "completedAt": null,
   "fixCount": 1,
   "relatedTaskIds": [],
@@ -160,6 +160,7 @@ Separate fax and referral workflows needed the staff Inbox model; Medplum first-
 - 2026-10-23T22:32:52.7297485+05:00 — Afternoon page and motion pass (backfill): received report pages shown like fax pages, with shorter sheets so sign-off stays in view; step bar fills as one strip in the work-under-way colour, then settles into each step's colour at a steady pace; local fake fax saves uploads to the chart and logs the real error
 - 2026-10-23T23:03:59.8197902+05:00 — After screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-10-19\SDEV-403-after-referrals-2.png
 - 2026-10-23T23:08:18.3897335+05:00 — Removed /fax and /referrals (0491f33cb), not pushed yet. Gap: the Inbox cannot cancel a referral or mark an inbound patient seen.
+- 2026-10-23T23:25:59.6454327+05:00 — Before screenshot (filing parts): C:\Users\User\Pictures\demo-shots\week-of-2026-10-19\SDEV-403-before-5.png
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
