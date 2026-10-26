@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr",
   "claimId": "a6d134e0-79c6-44a9-9872-1f58be980afd",
   "startedAt": "2026-10-21T01:05:46.3123962+05:00",
-  "updatedAt": "2026-10-26T15:13:31Z",
+  "updatedAt": "2026-10-26T20:54:04.1934743+05:00",
   "completedAt": null,
   "fixCount": 6,
   "relatedTaskIds": [],
@@ -194,6 +194,9 @@ Separate fax and referral workflows needed the staff Inbox model; Medplum first-
 - 2026-10-26T16:53:09.1709553+05:00 — Review fixes on #457/#458 pushed and merged up through #463: API-only referral tracking Task, core jobDoers guards, junk by filed pages, clinic-timezone follow-ups, shared practitioner name helper; care plan Task access unchanged vs dev (100/100 cases); all 7 PRs green and CLEAN
 - 2026-10-26T17:27:09.3665215+05:00 — Abdullah review of #457/#458 answered: own Inbox origins (referral-work, fax-work), hand-back keeps roles, owner needs role, shared helpers, people route 503 + deleted-policy skip; pushed 6fc7e52f8 and c3cfc6f9d
 - 2026-10-26T17:49:04.2166292+05:00 — Review fixes merged up through parts 3-8 and into the split source (0ed6676e0, pushed to #403); also fixed fax service policy tags, filing timezone, web referral-work checks; all 8 PRs CLEAN and green
+- 2026-10-26T20:53:56.6263807+05:00 — Rebuilt on #470 (work Tasks) after Abdullah's review: dropped our staff task model; fax/referral jobs are #470 work Tasks; umbrella #403 pushed (ee78c59cc), #457 base moved to feat/work-task-adopt
+- 2026-10-26T20:53:58.9872282+05:00 — Fax service work rule: closes any work as it was, puts a fax job on hold as it was (workTaskServiceConstraint); Codex deep review found 3 issues (service could edit free work, send kept a re-read job version, hand-off to reception of non-front-desk work), all fixed; focused re-check found none
+- 2026-10-26T20:54:04.1934743+05:00 — Parts 1-13 (#457-#469) restacked with merge commits, each typechecked/tested/linted; CI green and mergeable on all; part 14 WIP still to redo on the new model
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
