@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr",
   "claimId": "a6d134e0-79c6-44a9-9872-1f58be980afd",
   "startedAt": "2026-10-21T01:05:46.3123962+05:00",
-  "updatedAt": "2026-10-26T17:26:43Z",
+  "updatedAt": "2026-10-26T22:44:37.2663450+05:00",
   "completedAt": null,
   "fixCount": 6,
   "relatedTaskIds": [],
@@ -83,6 +83,7 @@ Separate fax and referral workflows needed the staff Inbox model; Medplum first-
 - After make rebuild-web: /fax and /referrals return 307 to /inbox?view=faxes and ?view=referrals, keeping ?fax= and ?referral= queries; web healthy, compose watch running.
 - Branch dedupe: tsc --build, Biome on 40 changed files, root lint and git diff --check clean; 24 web test files, 12 API fax test files and core staff-work test each run alone, all pass.
 - Branch dedupe: Codex gpt-6.1-sol medium review of the staged diff found no defects.
+- PR 457 fixes: core 779, API fax 190, web inbox tests pass; tsc core/api/web clean; biome lint clean; same checks per split part
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
