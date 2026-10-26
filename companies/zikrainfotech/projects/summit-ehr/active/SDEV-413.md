@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/feat-sdev-413-today",
   "claimId": "f02534aa-0f66-47a2-8f64-557afdf76337",
   "startedAt": "2026-10-22T16:33:23.9758642+05:00",
-  "updatedAt": "2026-10-26T15:44:48.3064852+05:00",
+  "updatedAt": "2026-10-26T16:13:27.5256514+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -117,6 +117,8 @@ No fixes recorded yet.
 - 2026-10-26T14:45:52.3052623+05:00 — Visit mode reads Telehealth everywhere (shared visit-mode labels; Today filter and CSV reuse them), on layer 07 merged to 12; umbrella merged to the stack tip with an identical tree
 - 2026-10-26T15:12:16.3076253+05:00 — PR 444 exact-head schedule smoke video published to its description; API additions explicitly excluded from this web evidence. Remaining PR videos in progress on port 3007.
 - 2026-10-26T15:43:51.4605354+05:00 — Published exact-head visual evidence to all 12 PR descriptions, 444 through 455: eight videos and four screenshots. Verified every attachment, coverage note, recorded head, and preservation of the original descriptions. Restored umbrella web on port 3007; /today returned HTTP 200.
+- 2026-10-26T15:54:41.3355992+05:00 — PR 452 CI failed because the Inbox follow-up test still expected /schedule after its link moved to Today. Reproduced the exact assertion failure, corrected its expected URL, and propagated the one-line test fix through PRs 453-455. The Inbox suite passes all 13 tests on PR 452 and at the stack tip; targeted Biome and whitespace checks pass.
+- 2026-10-26T16:13:27.5256514+05:00 — Audited authenticated media on all 12 PRs against recorded assertions and current code. All original hosted files match local bytes; eight videos play without media errors and four screenshots were visually checked. Added accurate current-head captures to PR 445 and PR 447, correcting an overstated title and an early patient-name caption. All descriptions now distinguish recorded revisions, historical captures and narrow coverage; earlier clips remain with explicit superseded warnings. Corrected PR 444 route wording and restored the umbrella web on port 3007 with HTTP 200. No product code changed; CI watches remain active.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
