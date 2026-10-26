@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-457-summi-mascot",
   "claimId": "b8d8f159-55c0-4f99-a86f-b1f85eb4189c",
   "startedAt": "2026-10-26T21:39:45.5065582+05:00",
-  "updatedAt": "2026-10-26T21:39:45.5065582+05:00",
+  "updatedAt": "2026-10-26T22:39:04.7851930+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Not recorded yet.
+The Assistant home and sidebar now show a plush Summi mascot: it leans on the message box on the home page, and its face replaces the Summit logo in the sidebar.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -39,7 +39,9 @@ Not established yet.
 
 ## Decisions
 <!-- engineering-memory:decisions:start -->
-- None recorded.
+- New SummiMark (brand/summi-mark.tsx) reuses login art; eyes moved there so sign-in and the mark share one drawing; sidebar crops body, home adds props; clinic logo still wins on home.
+- User rejected the clay login art as generic; new plush Summi art (Codex imagegen) in public/summi; peek.webp leans on the composer stack (z-20 over composer z-10), face.webp in sidebar; login page untouched, restyle is a separate ticket.
+- Greeting is a handwritten Caveat note beside Summi with a sketched arrow (user asked to leave the design system here); Caveat is the single scoped exception to Inter-only, via root --font-caveat (next/font cannot load in bun tests), guarded by mira-migration test and a PROVENANCE row.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -54,7 +56,7 @@ No fixes recorded yet.
 
 ## Verification performed
 <!-- engineering-memory:verification:start -->
-- None performed yet.
+- Biome lint and format on edited files, web tsc, chat-ui and brand tests pass; live /ai screenshots desktop and mobile as provider on local stack.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff

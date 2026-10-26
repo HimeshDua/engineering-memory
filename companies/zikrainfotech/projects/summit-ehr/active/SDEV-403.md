@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr",
   "claimId": "a6d134e0-79c6-44a9-9872-1f58be980afd",
   "startedAt": "2026-10-21T01:05:46.3123962+05:00",
-  "updatedAt": "2026-10-26T16:34:11Z",
+  "updatedAt": "2026-10-26T17:26:43Z",
   "completedAt": null,
   "fixCount": 6,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": true,
     "sourceBranch": "feat/sdev-403-fax-inbox",
     "title": "SDEV-403: unified fax and referral Inbox (review umbrella)",
-    "updatedAt": "2026-10-26T16:34:11Z",
+    "updatedAt": "2026-10-26T17:26:43Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -199,6 +199,11 @@ Separate fax and referral workflows needed the staff Inbox model; Medplum first-
 - 2026-10-26T20:54:04.1934743+05:00 — Parts 1-13 (#457-#469) restacked with merge commits, each typechecked/tested/linted; CI green and mergeable on all; part 14 WIP still to redo on the new model
 - 2026-10-26T21:35:01.9887130+05:00 — Split complete: parts 14-22 opened as #473-#481 on top of #457-#469; part 22 equals the umbrella except 40 planned import-order drops
 - 2026-10-26T21:35:04.5436617+05:00 — Draft-edit tests moved to part 14 (#473) and merged upward; old fax page removed in 21 with detail-parts kept until 22; umbrella dropped 3 unused Inbox icons
+- 2026-10-26T22:43:54.8772534+05:00 — PR 457 review fixed: fax intake Task is now API-only; faxes are worked through a file-paper work Task (made on receipt, held/resumed for missing pages, closed on file or junk); intake moves, faxIntakeWork, INTAKE_COMMAND_FIELDS and readFaxIntake removed
+- 2026-10-26T22:43:57.3157440+05:00 — Result jobs open the referral workspace only when about a referral tracking Task
+- 2026-10-26T22:44:00.1914215+05:00 — workingDays uses addWorkingDays, which now keeps clock time across DST change days
+- 2026-10-26T22:44:05.2023695+05:00 — Codex Astra review found 2 real issues (stale File job close, DST day shift); both fixed; partial-filing race window left by design
+- 2026-10-26T22:44:08.5090414+05:00 — Umbrella a2f6bbaa2 pushed; ported into all 22 parts with merge commits; tip equals umbrella except known import-order churn
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -207,7 +212,7 @@ Separate fax and referral workflows needed the staff Inbox model; Medplum first-
 
 SDEV-403: one Inbox for fax intake, referral work, and follow-up. Staff can split and file a received PDF, hand work to a named colleague, send and retry faxes, and follow a referral through report review and closure.
 
-**Review umbrella — do not merge.** This branch combines the existing staff Inbox and fax prerequisites with P1–P7. Review the [SDEV-403 feature commit](https://github.com/Summit-EHR/summit-ehr/commit/c9fb301ba5dc8aae88321ae12e96e7c4d2cf6ee8) separately from the prerequisite commits. Split PRs will start from `dev` after the prerequisite stacks merge; each split still needs its own baseline and head-specific evidence. Preserve this umbrella and #379.
+**Review umbrella — do not merge.** This branch is the whole SDEV-403 diff, built on #470's work Tasks, as Abdullah asked on #457. It is split into 22 PRs that merge in order after #470: #457–#469 (parts 1–13) and #473–#481 (parts 14–22). The last part equals this branch, apart from import-order churn the split leaves out. Preserve this umbrella and #379.
 
 - Core defines job contracts and role rules. Referral tracking stays separate from actionable jobs.
 - The local fake fax API persists real synthetic Medplum records, PDFs, version checks, receipts, and audit events. It uses a dedicated clinic-scoped service identity.
@@ -242,7 +247,7 @@ Commit `8479bca2d`: **114 targeted tests pass**, scoped web typecheck, Biome on 
 
 Browser workflow-only claims and handoffs use authenticated Medplum. Privileged clinical operations stay in the API and commit their result, receipt, and audit together. Domain job creation/completion is denied through direct role-policy writes. Reception can do administrative call work but cannot triage, sign off, or send a clinical referral.
 
-Prerequisite heads: staff Inbox #392 (`79d52dee884a`), fax FE3 #378 (`341c7af8eeeb`), and FE4 #379 (`3ee7644f6592`), including their existing stacks. The backend prerequisites #332, #336, and #345–#348 also remain open. Himesh owns merges.
+Prerequisite: #470 (work Tasks), which already contains the staff Inbox and fax work from `dev`. Himesh owns merges.
 
 <!-- codesmith:footer -->
 ---
@@ -251,4 +256,5 @@ Prerequisite heads: staff Inbox #392 (`79d52dee884a`), fax FE3 #378 (`341c7af8ee
 
 <!-- codesmith:autofix:disabled -->
 <!-- /codesmith:footer -->
+
 <!-- engineering-memory:change-description:end -->

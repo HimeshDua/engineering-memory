@@ -10,7 +10,7 @@
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-457-summi-mascot`
 - Change request: Not opened
 - Fixes recorded: 0
-- Updated: 2026-10-26T21:39:45.5065582+05:00
+- Updated: 2026-10-26T22:39:04.7851930+05:00
 
 ## SDEV-403: Fax and Referral Claude Suggestion as Inbox
 
@@ -20,7 +20,7 @@
 - Worktree: `/home/hems/projects/summit-ehr`
 - Change request: github #403 (draft): https://github.com/Summit-EHR/summit-ehr/pull/403
 - Fixes recorded: 6
-- Updated: 2026-10-26T16:34:11Z
+- Updated: 2026-10-26T17:26:43Z
 
 ## SDEV-413: Today page replaces schedule and encounters lists
 
