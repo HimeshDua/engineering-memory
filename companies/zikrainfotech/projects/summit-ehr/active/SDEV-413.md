@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/feat-sdev-413-today",
   "claimId": "f02534aa-0f66-47a2-8f64-557afdf76337",
   "startedAt": "2026-10-22T16:33:23.9758642+05:00",
-  "updatedAt": "2026-10-26T16:20:36.6027375+05:00",
+  "updatedAt": "2026-10-26T14:48:12Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/sdev-413-today",
     "title": "SDEV-413: Today replaces Schedule and Encounters (umbrella, not for merge)",
-    "updatedAt": "2026-10-26T09:44:39Z",
+    "updatedAt": "2026-10-26T14:48:12Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -120,6 +120,9 @@ No fixes recorded yet.
 - 2026-10-26T15:43:51.4605354+05:00 — Published exact-head visual evidence to all 12 PR descriptions, 444 through 455: eight videos and four screenshots. Verified every attachment, coverage note, recorded head, and preservation of the original descriptions. Restored umbrella web on port 3007; /today returned HTTP 200.
 - 2026-10-26T15:54:41.3355992+05:00 — PR 452 CI failed because the Inbox follow-up test still expected /schedule after its link moved to Today. Reproduced the exact assertion failure, corrected its expected URL, and propagated the one-line test fix through PRs 453-455. The Inbox suite passes all 13 tests on PR 452 and at the stack tip; targeted Biome and whitespace checks pass.
 - 2026-10-26T16:13:27.5256514+05:00 — Audited authenticated media on all 12 PRs against recorded assertions and current code. All original hosted files match local bytes; eight videos play without media errors and four screenshots were visually checked. Added accurate current-head captures to PR 445 and PR 447, correcting an overstated title and an early patient-name caption. All descriptions now distinguish recorded revisions, historical captures and narrow coverage; earlier clips remain with explicit superseded warnings. Corrected PR 444 route wording and restored the umbrella web on port 3007 with HTTP 200. No product code changed; CI watches remain active.
+- 2026-10-26T17:05:51.3390436+05:00 — Pushed review feedback fixes sequentially through PR 447. PR 444 reuses appointmentActor. PR 445 targets resend channels and derives recovery from explicit delivery lineage. PR 447 shares visit statuses and distinguishes inactive coverage. Focused tests and independent Sonnet reviews passed; video-delivery hydration continues in PR 448.
+- 2026-10-26T19:15:12.5873179+05:00 — Pushed feedback fixes through PR 452. Today now reads saved video delivery, preserves inactive provider warnings, historical Needs review work and manual reminders. Narrow tests and independent reviews passed. Fixed two CI regressions: a color-like test ID and a missing query provider in video tests. Addressing new resend-family and queued-link follow-ups before final stack propagation.
+- 2026-10-26T20:15:31.3571749+05:00 — Resolved the last 4 review threads (445 resend families, 448 queued link, 453 address layout, 455 shared seed helper); fixed CI type errors on layers 05, 08 and 09; all 12 split PRs green and mergeable; umbrella synced to stack tip
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

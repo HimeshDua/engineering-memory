@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr",
   "claimId": "a6d134e0-79c6-44a9-9872-1f58be980afd",
   "startedAt": "2026-10-21T01:05:46.3123962+05:00",
-  "updatedAt": "2026-10-26T14:26:17.2438359+05:00",
+  "updatedAt": "2026-10-26T15:13:31Z",
   "completedAt": null,
   "fixCount": 6,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": true,
     "sourceBranch": "feat/sdev-403-fax-inbox",
     "title": "SDEV-403: unified fax and referral Inbox (review umbrella)",
-    "updatedAt": "2026-10-26T09:25:53Z",
+    "updatedAt": "2026-10-26T15:13:31Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -190,6 +190,10 @@ Separate fax and referral workflows needed the staff Inbox model; Medplum first-
 - 2026-10-24T00:54:15.6932953+05:00 — Branch dedupe committed as bf1fa25c9 (40 files, +503 -1085); not pushed to PR #403 yet.
 - 2026-10-26T14:26:08.0327762+05:00 — Branch dedupe bf1fa25c9 pushed to PR #403 (fast-forward from 1c1db6225).
 - 2026-10-26T14:26:17.2438359+05:00 — Change-request branch mismatch accepted: Umbrella PR #403 head feat/sdev-403-fax-inbox is pushed from worktree branch tmp/sdev-403-merged-2
+- 2026-10-26T15:15:04.4001846+05:00 — Split started: 29 stacked PRs from umbrella 403 (core task model and role rules merged into one PR). PR 1 = 457, base dev, branch feat/sdev-403-01-core-tasks, worktree .worktrees/sdev-403-split.
+- 2026-10-26T16:53:09.1709553+05:00 — Review fixes on #457/#458 pushed and merged up through #463: API-only referral tracking Task, core jobDoers guards, junk by filed pages, clinic-timezone follow-ups, shared practitioner name helper; care plan Task access unchanged vs dev (100/100 cases); all 7 PRs green and CLEAN
+- 2026-10-26T17:27:09.3665215+05:00 — Abdullah review of #457/#458 answered: own Inbox origins (referral-work, fax-work), hand-back keeps roles, owner needs role, shared helpers, people route 503 + deleted-policy skip; pushed 6fc7e52f8 and c3cfc6f9d
+- 2026-10-26T17:49:04.2166292+05:00 — Review fixes merged up through parts 3-8 and into the split source (0ed6676e0, pushed to #403); also fixed fax service policy tags, filing timezone, web referral-work checks; all 8 PRs CLEAN and green
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
