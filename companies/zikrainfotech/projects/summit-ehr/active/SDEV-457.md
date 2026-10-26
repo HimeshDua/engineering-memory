@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-457-summi-mascot",
   "claimId": "b8d8f159-55c0-4f99-a86f-b1f85eb4189c",
   "startedAt": "2026-10-26T21:39:45.5065582+05:00",
-  "updatedAt": "2026-10-26T22:39:04.7851930+05:00",
+  "updatedAt": "2026-10-26T22:45:38.1542643+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -42,6 +42,8 @@ Not established yet.
 - New SummiMark (brand/summi-mark.tsx) reuses login art; eyes moved there so sign-in and the mark share one drawing; sidebar crops body, home adds props; clinic logo still wins on home.
 - User rejected the clay login art as generic; new plush Summi art (Codex imagegen) in public/summi; peek.webp leans on the composer stack (z-20 over composer z-10), face.webp in sidebar; login page untouched, restyle is a separate ticket.
 - Greeting is a handwritten Caveat note beside Summi with a sketched arrow (user asked to leave the design system here); Caveat is the single scoped exception to Inter-only, via root --font-caveat (next/font cannot load in bun tests), guarded by mira-migration test and a PROVENANCE row.
+- Summi's purpose: handwritten starters under the composer (find a patient, summarize a chart, draft a referral letter), each backed by a real agent tool; click fills the draft and focuses the composer; shown only while the draft is empty so it never overwrites typing.
+- Starter list removed at user request: Summit is a business product, the Assistant home must not look that different from the rest of the app.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
