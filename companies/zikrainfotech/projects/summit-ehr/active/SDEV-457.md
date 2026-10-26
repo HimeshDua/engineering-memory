@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-457-summi-mascot",
   "claimId": "b8d8f159-55c0-4f99-a86f-b1f85eb4189c",
   "startedAt": "2026-10-26T21:39:45.5065582+05:00",
-  "updatedAt": "2026-10-26T23:35:59.4334538+05:00",
+  "updatedAt": "2026-10-27T00:14:18.7200295+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -47,6 +47,9 @@ Not established yet.
 - Tried three alternative mascots in brand colours (flat vector, goat medic, abstract peak); user rejected all and kept the plush Summi as built.
 - Motion is CSS only in globals.css: rise-in, note fade, arrow pen-draw, 5s breathing, tilt while a draft is typed (:has textarea not placeholder-shown, not focus, since focus may persist); reduced motion stops it. Lightning CSS drops rotate beside transform, so the tilt lives inside transform.
 - CSS transform motion (breathe, tilt, rise) reverted at user request; user wants real frame animation from multiple generated images instead.
+- Frame animation: Codex edited base art into look, wave, blink; only the changed region was pasted back on the base with a feathered edge, so frames are pixel-aligned; CSS swaps frame opacity (wave on open, blink every 5.2s, look while a draft is typed).
+- Summi animates by frame swaps only and never moves; each new frame fades in over the old one, which stays opaque for 90ms (keyframes, since Chrome skips 0s transitions)
+- Wave starts 1.2s after mount and only once every frame has decoded; earlier it overlapped page load work and stuttered
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -62,6 +65,7 @@ No fixes recorded yet.
 ## Verification performed
 <!-- engineering-memory:verification:start -->
 - Biome lint and format on edited files, web tsc, chat-ui and brand tests pass; live /ai screenshots desktop and mobile as provider on local stack.
+- Live rAF sampling on local /ai: frame never below full opacity, holds match the timeline, rect constant 188.8x139.13; look frame shows while typing; chat-ui and mira-migration tests, tsc, stylelint and biome on edited files pass
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff

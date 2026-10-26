@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr",
   "claimId": "a6d134e0-79c6-44a9-9872-1f58be980afd",
   "startedAt": "2026-10-21T01:05:46.3123962+05:00",
-  "updatedAt": "2026-10-26T23:29:55.1246216+05:00",
+  "updatedAt": "2026-10-26T19:03:50Z",
   "completedAt": null,
   "fixCount": 6,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": true,
     "sourceBranch": "feat/sdev-403-fax-inbox",
     "title": "SDEV-403: unified fax and referral Inbox (review umbrella)",
-    "updatedAt": "2026-10-26T17:26:43Z",
+    "updatedAt": "2026-10-26T19:03:50Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -206,6 +206,7 @@ Separate fax and referral workflows needed the staff Inbox model; Medplum first-
 - 2026-10-26T22:44:05.2023695+05:00 — Codex Astra review found 2 real issues (stale File job close, DST day shift); both fixed; partial-filing race window left by design
 - 2026-10-26T22:44:08.5090414+05:00 — Umbrella a2f6bbaa2 pushed; ported into all 22 parts with merge commits; tip equals umbrella except known import-order churn
 - 2026-10-26T23:29:55.1246216+05:00 — Review round on #458-#469: 40 comments fixed in one commit per PR; #461 sweep deferred (needs migration + cross-clinic access rule); merging forward through the stack
+- 2026-10-27T00:14:26.2106274+05:00 — Review fixes merged forward through all 22 branches and umbrella #403, pushed, 40 replies posted; CI green on all 23 PRs
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
