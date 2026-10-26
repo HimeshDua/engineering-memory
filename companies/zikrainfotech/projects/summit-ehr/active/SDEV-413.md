@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/feat-sdev-413-today",
   "claimId": "f02534aa-0f66-47a2-8f64-557afdf76337",
   "startedAt": "2026-10-22T16:33:23.9758642+05:00",
-  "updatedAt": "2026-10-24T00:54:41.0518280+05:00",
+  "updatedAt": "2026-10-26T09:44:39Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/sdev-413-today",
     "title": "SDEV-413: Today replaces Schedule and Encounters (umbrella, not for merge)",
-    "updatedAt": "2026-10-23T18:30:34Z",
+    "updatedAt": "2026-10-26T09:44:39Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -113,6 +113,7 @@ No fixes recorded yet.
 - 2026-10-24T00:11:09.4159932+05:00 — Fixed: sidebar live-visit badge, walk-in for already-booked patient, List/Schedule provider filter drift (shared useProviderChoice store), stale phone behind Call, sends grouped by API send id, resend toast channel, card times in clinic zone, CSV audit skips unreadable patients, paperwork 403 shown as none
 - 2026-10-24T00:11:13.7773398+05:00 — Dedupe: shared patient-name cache, bookedType, notifyAssignmentBy, clockTime zone, addDays, auth api type, SCHEDULE_PATH in core; removed missingChipLabel, TodayAppointment alias, unused fullDateTime param
 - 2026-10-24T00:54:41.0518280+05:00 — Codex Astra medium reviewed the fixes: 2 real (paperwork rows kept after a later 403; ownProviderOf copy in scheduling settings), both fixed; per-branch typecheck and affected tests green on all 12 branches (1536-1654 pass, 0 fail); pushed 12 split branches fast-forward; umbrella feat/sdev-413-today not updated
+- 2026-10-26T14:45:52.3052623+05:00 — Visit mode reads Telehealth everywhere (shared visit-mode labels; Today filter and CSV reuse them), on layer 07 merged to 12; umbrella merged to the stack tip with an identical tree
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
