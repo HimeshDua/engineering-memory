@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr",
   "claimId": "a6d134e0-79c6-44a9-9872-1f58be980afd",
   "startedAt": "2026-10-21T01:05:46.3123962+05:00",
-  "updatedAt": "2026-10-24T00:54:15.6932953+05:00",
+  "updatedAt": "2026-10-26T14:26:17.2438359+05:00",
   "completedAt": null,
   "fixCount": 6,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": true,
     "sourceBranch": "feat/sdev-403-fax-inbox",
     "title": "SDEV-403: unified fax and referral Inbox (review umbrella)",
-    "updatedAt": "2026-10-23T19:08:42Z",
+    "updatedAt": "2026-10-26T09:25:53Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -188,6 +188,8 @@ Separate fax and referral workflows needed the staff Inbox model; Medplum first-
 - 2026-10-24T00:20:48.2876150+05:00 — After screenshot (fax filing, dashed cut line on hover): C:\Users\User\Pictures\demo-shots\week-of-2026-10-19\SDEV-403-after-filing-cut.png
 - 2026-10-24T00:20:53.7772807+05:00 — Live check on :3000 (3-page synthetic fax, resumed, split, then set back to Waiting juice ]; nothing filed): trays, Page 3 / Pages 1–2 labels, side-by-side fields and hover cut line render as built.
 - 2026-10-24T00:54:15.6932953+05:00 — Branch dedupe committed as bf1fa25c9 (40 files, +503 -1085); not pushed to PR #403 yet.
+- 2026-10-26T14:26:08.0327762+05:00 — Branch dedupe bf1fa25c9 pushed to PR #403 (fast-forward from 1c1db6225).
+- 2026-10-26T14:26:17.2438359+05:00 — Change-request branch mismatch accepted: Umbrella PR #403 head feat/sdev-403-fax-inbox is pushed from worktree branch tmp/sdev-403-merged-2
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
