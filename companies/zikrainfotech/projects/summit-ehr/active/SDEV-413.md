@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/feat-sdev-413-today",
   "claimId": "f02534aa-0f66-47a2-8f64-557afdf76337",
   "startedAt": "2026-10-22T16:33:23.9758642+05:00",
-  "updatedAt": "2026-10-26T09:44:39Z",
+  "updatedAt": "2026-10-26T15:44:48.3064852+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -70,6 +70,7 @@ No fixes recorded yet.
 <!-- engineering-memory:verification:start -->
 - 2026-10-22 session: today-logic 41, delivery-history 12, today-list 16, today-sheet 9, appointment-card 1 pass; web typecheck and biome on edited files clean.
 - Live on :3006 with a branch API container: paperwork Resend on demo patients recorded no_contact for email and text and Patient messages listed both paperwork link rows; red menu items, video Didn't arrive, clinic-zone times and the focused confirm step checked.
+- Twelve exact-head scripted web scenarios passed after correcting recording selectors, dismissing the fixture setup notice, and adjusting one caption rounding error. All twelve live PR bodies contain an attachment and explicit coverage note, match the recorded commit, and preserve the original text. No product code, builds, lint or typecheck were run in this evidence-only task.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -114,6 +115,8 @@ No fixes recorded yet.
 - 2026-10-24T00:11:13.7773398+05:00 — Dedupe: shared patient-name cache, bookedType, notifyAssignmentBy, clockTime zone, addDays, auth api type, SCHEDULE_PATH in core; removed missingChipLabel, TodayAppointment alias, unused fullDateTime param
 - 2026-10-24T00:54:41.0518280+05:00 — Codex Astra medium reviewed the fixes: 2 real (paperwork rows kept after a later 403; ownProviderOf copy in scheduling settings), both fixed; per-branch typecheck and affected tests green on all 12 branches (1536-1654 pass, 0 fail); pushed 12 split branches fast-forward; umbrella feat/sdev-413-today not updated
 - 2026-10-26T14:45:52.3052623+05:00 — Visit mode reads Telehealth everywhere (shared visit-mode labels; Today filter and CSV reuse them), on layer 07 merged to 12; umbrella merged to the stack tip with an identical tree
+- 2026-10-26T15:12:16.3076253+05:00 — PR 444 exact-head schedule smoke video published to its description; API additions explicitly excluded from this web evidence. Remaining PR videos in progress on port 3007.
+- 2026-10-26T15:43:51.4605354+05:00 — Published exact-head visual evidence to all 12 PR descriptions, 444 through 455: eight videos and four screenshots. Verified every attachment, coverage note, recorded head, and preservation of the original descriptions. Restored umbrella web on port 3007; /today returned HTTP 200.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
