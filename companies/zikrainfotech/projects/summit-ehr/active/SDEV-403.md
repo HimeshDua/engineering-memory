@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr",
   "claimId": "a6d134e0-79c6-44a9-9872-1f58be980afd",
   "startedAt": "2026-10-21T01:05:46.3123962+05:00",
-  "updatedAt": "2026-10-26T22:44:37.2663450+05:00",
+  "updatedAt": "2026-10-26T23:29:55.1246216+05:00",
   "completedAt": null,
   "fixCount": 6,
   "relatedTaskIds": [],
@@ -205,6 +205,7 @@ Separate fax and referral workflows needed the staff Inbox model; Medplum first-
 - 2026-10-26T22:44:00.1914215+05:00 — workingDays uses addWorkingDays, which now keeps clock time across DST change days
 - 2026-10-26T22:44:05.2023695+05:00 — Codex Astra review found 2 real issues (stale File job close, DST day shift); both fixed; partial-filing race window left by design
 - 2026-10-26T22:44:08.5090414+05:00 — Umbrella a2f6bbaa2 pushed; ported into all 22 parts with merge commits; tip equals umbrella except known import-order churn
+- 2026-10-26T23:29:55.1246216+05:00 — Review round on #458-#469: 40 comments fixed in one commit per PR; #461 sweep deferred (needs migration + cross-clinic access rule); merging forward through the stack
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
