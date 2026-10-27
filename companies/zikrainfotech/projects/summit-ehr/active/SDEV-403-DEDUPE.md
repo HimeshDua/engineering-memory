@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-403-dedupe",
   "claimId": "8cc52074-f23b-4daf-9354-cd2536d6cbb1",
   "startedAt": "2026-10-27T14:37:29.1396115+05:00",
-  "updatedAt": "2026-10-27T16:34:39.7775178+05:00",
+  "updatedAt": "2026-10-27T16:48:32.7823894+05:00",
   "completedAt": null,
   "fixCount": 6,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/sdev-403-01-core-tasks",
     "title": "[1/22] SDEV-403: read fax and referral jobs as work Tasks",
-    "updatedAt": "2026-10-27T11:33:48Z",
+    "updatedAt": "2026-10-27T11:47:15Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -88,6 +88,7 @@ Not established yet.
 - Exact prepared PR459 head passed 181 tests across 12 files, plus Biome on its 16 changed files. Full follow-up diff passed Biome on all 27 files and whitespace checks. No typecheck, build, full suite, server, browser or live integration run.
 - Independent Opus 5.5 high review caught a referral hold caller omitted by the initial restriction. Fixed with a tracking-Task focus boundary; focused Opus follow-up confirmed resolution with no actionable findings.
 - Final live PR-attached check snapshot confirms both checks passed on all 21 PRs other than 457. PR457 still has a cancelled validation timeout, explicitly ignored at the users request. Monitoring completed and every app-owned PR watch stopped. No CI code changes or local execution checks were needed.
+- Latest merge: lint passed on nine resolution files. Initial focused run passed 104 tests but two suites could not load the new lab caller of removed resumeStaffTask. Migrated that caller to core resumeWorkTask; reran only those two affected suites, with 44 tests passed. Total148 distinct focused tests passed across seven files. No duplicate review, full suite, typecheck or build.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -105,6 +106,8 @@ Not established yet.
 - 2026-10-27T16:23:10.1459715+05:00 — User requested green PR CI from 457 onward, then said to ignore the internal timeout. PR457 validation timed out after 20 minutes in the PR-video session test; no code changes or rerun made. Fresh attached checks show 14 green and seven pending: 461,462,463,464,466,468,478. Only the ignored 457 is cancelled. Continue app monitoring; no actual code failures found.
 - 2026-10-27T16:34:36.0596486+05:00 — User requested fast conflict resolution for PR457 with no duplicate review/check pass. Merged dev 27237c4e7 into PR457 3d2e56585, resolved only core index exports and role-policy imports, preserving fax/work-task and new lab-requisition additions without duplicate imports/exports. One focused verification pass: Biome on two files and 61 tests across six files passed; whitespace clean. No second review, typecheck, build or full suite. Pushed aa62b69a2 immediately to feat/sdev-403-01-core-tasks, then restored the clean task branch.
 - 2026-10-27T16:34:39.7775178+05:00 — Change-request branch mismatch accepted: User explicitly requested resolving and pushing PR457 conflicts from the existing claimed stack worktree; task branch remains the separate dedupe branch.
+- 2026-10-27T16:48:28.3684045+05:00 — User reported remaining conflicts. PR metadata showed stale dev SHA27237c4e7, but live refs had advanced through lab sign-off, critical results and permissions to da3bdd784. Merged the actual live ref and resolved five files plus necessary lab caller/timing/classification adaptations, retaining both lab and fax workflows. Pushed 1cbf149d7; GitHub now reports MERGEABLE with matching actual dev SHA. CI state is separate and was not awaited.
+- 2026-10-27T16:48:32.7823894+05:00 — Change-request branch mismatch accepted: User requested remaining PR457 conflicts resolved from the existing claimed stack worktree; task branch remains separate.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
