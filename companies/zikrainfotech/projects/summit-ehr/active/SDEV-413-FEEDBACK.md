@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-413-today-feedback",
   "claimId": "241c05aa-2e83-4135-97fb-09a9ee40e948",
   "startedAt": "2026-10-27T17:10:46.7336027+05:00",
-  "updatedAt": "2026-10-27T15:43:41Z",
+  "updatedAt": "2026-10-27T21:56:58.9875409+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -107,6 +107,8 @@ No fixes recorded yet.
 - 2026-10-27T20:25:40.7200528+05:00 — After both Codex review rounds: CI green on #489-#494 at their new heads; handed back for lead review
 - 2026-10-27T20:41:40.2810996+05:00 — After screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-10-26\SDEV-413-FEEDBACK-after.png
 - 2026-10-27T20:43:53.6142211+05:00 — Follow-ups pushed: loading header draws RangeNav (no shift, checked in browser), useScheduleSpan DOM test (3 cases); stack merged forward, umbrella synced
+- 2026-10-27T21:56:51.1965839+05:00 — Review videos with a drawn cursor recorded and passing for #490-#494 (local only, not published)
+- 2026-10-27T21:56:58.9875409+05:00 — Part 6 3a46cc5d6: Today renamed to Schedule at /schedule, List | Calendar at ?view=calendar, /today redirects; cherry-picked to umbrella; not pushed
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
