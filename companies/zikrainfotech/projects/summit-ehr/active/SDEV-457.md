@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-457-summi-mascot",
   "claimId": "b8d8f159-55c0-4f99-a86f-b1f85eb4189c",
   "startedAt": "2026-10-26T21:39:45.5065582+05:00",
-  "updatedAt": "2026-10-27T16:18:37.2749767+05:00",
+  "updatedAt": "2026-10-27T16:35:46.1121021+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -60,6 +60,7 @@ Not established yet.
 - Placement mockups on the study page rebuilt as app-shell mocks (rail, header, panel, real buttons, inputs, lists) so each card reads like the live app.
 - Added peek-think/happy/oops/sleepy to apps/web/public/summi and a SummiStill component (one still mood, same lean as SummiPeek); oops now leans on the shared ApplicationFallback card, so the 404 and root error pages show it.
 - Sleepy on the empty Today day is waiting: /today exists only on dev, and the branch is 249 commits behind; merging dev would sync into the running stack on :3000, so it needs the user's go-ahead.
+- Oops frame redrawn (option C, 'oh no'): Summi's own glossy eyes, raised worried brows, small o mouth, sweat drop. The first version had off-model ringed eyes and faded brows from a too-small paste-back mask; the new mask is [230,158,135,62].
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -79,6 +80,7 @@ No fixes recorded yet.
 - Live /ai on localhost:3000 as the seeded provider: frames ran base, wave-mid, wave, wave-tilt, then blink
 - Study page v4: headless Chromium previews of frames, 12 placements and dark mode; no console errors, no mobile overflow; frames checked by eye against the base.
 - Mood frames commit: application-fallback test 2 pass, biome check clean on 3 edited files, apps/web tsc --noEmit clean. No browser check of the 404 yet.
+- Oops redraw: compared current vs three Codex options at full size and on a 144px 404 card in light and dark; drift outside the face 6/255; same bytes on branch and study page v5.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff

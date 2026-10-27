@@ -10,7 +10,7 @@
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-457-summi-mascot`
 - Change request: Not opened
 - Fixes recorded: 0
-- Updated: 2026-10-27T16:18:37.2749767+05:00
+- Updated: 2026-10-27T16:35:46.1121021+05:00
 
 ## SDEV-403-DEDUPE: Deduplicate fax and referral stack helpers
 
@@ -18,9 +18,9 @@
 - Related tasks: None
 - Branch: `refactor/sdev-403-dedupe`
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-403-dedupe`
-- Change request: github #459 (open): https://github.com/Summit-EHR/summit-ehr/pull/459
+- Change request: github #457 (open): https://github.com/Summit-EHR/summit-ehr/pull/457
 - Fixes recorded: 6
-- Updated: 2026-10-27T16:17:06.8456768+05:00
+- Updated: 2026-10-27T16:34:39.7775178+05:00
 
 ## SDEV-447: MSG-07: Messages view in the Inbox (patient conversation)
 
@@ -30,7 +30,7 @@
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-447-inbox-messages`
 - Change request: Not opened
 - Fixes recorded: 0
-- Updated: 2026-10-27T16:13:08.8732112+05:00
+- Updated: 2026-10-27T16:23:50.4962577+05:00
 
 ## SDEV-403: Fax and Referral Claude Suggestion as Inbox
 

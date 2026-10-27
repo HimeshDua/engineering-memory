@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-447-inbox-messages",
   "claimId": "7c495039-5ada-494e-a5a3-a6757454c704",
   "startedAt": "2026-10-27T16:13:08.8732112+05:00",
-  "updatedAt": "2026-10-27T16:13:08.8732112+05:00",
+  "updatedAt": "2026-10-27T16:23:50.4962577+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Not recorded yet.
+Staff get a Messages tab in the Inbox to read patient portal conversations, reply, and leave staff-only notes (test data until the Patient portal connects).
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -60,6 +60,9 @@ No fixes recorded yet.
 ## Progress and handoff
 <!-- engineering-memory:progress:start -->
 - 2026-10-27T16:13:08.8732112+05:00 — Task claimed.
+- 2026-10-27T16:23:42.1464568+05:00 — Branch feat/sdev-447-inbox-messages: origin/dev plus merge of feat/sdev-403-fax-inbox (nav.ts conflict: dropped Fax, Referrals, Encounters nav items). One feature commit c2645e149, not pushed, no PR.
+- 2026-10-27T16:23:46.7984678+05:00 — Data shape (for Atika): PortalConversation and PortalMessage in packages/core/src/messages/conversation.ts; message kinds patient, staff, summit, note; staff has readAt and alert (sent, delivered, failed+reason); conversation has flagged, textsOff, staffReadAt. Source interface PortalMessagesSource in apps/web/src/lib/messages.
+- 2026-10-27T16:23:50.4962577+05:00 — Checks run: typecheck, biome on edited files, core + source + messages-view DOM tests, existing inbox/nav/ui-policy suites (all pass). Codex second opinion found one real issue (no Back on unknown conversation id), fixed. No browser check run.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
