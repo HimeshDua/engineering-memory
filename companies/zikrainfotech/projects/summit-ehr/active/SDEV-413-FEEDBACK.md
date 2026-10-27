@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-413-today-feedback",
   "claimId": "241c05aa-2e83-4135-97fb-09a9ee40e948",
   "startedAt": "2026-10-27T17:10:46.7336027+05:00",
-  "updatedAt": "2026-10-27T20:25:40.7200528+05:00",
+  "updatedAt": "2026-10-27T15:43:41Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "fix/sdev-413-today-feedback",
     "title": "SDEV-413: Today feedback (review umbrella)",
-    "updatedAt": "2026-10-27T15:19:41Z",
+    "updatedAt": "2026-10-27T15:43:41Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -105,6 +105,8 @@ No fixes recorded yet.
 - 2026-10-27T20:13:25.6705703+05:00 — Codex Sol review round 1: 2 real findings fixed (schedule open-at-now hour frozen per zone; Unfinished unfiltered under a filter when list unread); merged up the stack, umbrella synced
 - 2026-10-27T20:20:03.7622494+05:00 — Codex Sol dedupe/poteto round 2: 3 applied (DayNav reduced to its placeholder, dead relativeDay removed, needsMe required); #490 #491 #494 nothing to change; pushed, umbrella synced
 - 2026-10-27T20:25:40.7200528+05:00 — After both Codex review rounds: CI green on #489-#494 at their new heads; handed back for lead review
+- 2026-10-27T20:41:40.2810996+05:00 — After screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-10-26\SDEV-413-FEEDBACK-after.png
+- 2026-10-27T20:43:53.6142211+05:00 — Follow-ups pushed: loading header draws RangeNav (no shift, checked in browser), useScheduleSpan DOM test (3 cases); stack merged forward, umbrella synced
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
