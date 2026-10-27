@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-413",
   "title": "Today page replaces schedule and encounters lists",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "feat/sdev-413-today",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/feat-sdev-413-today",
   "claimId": "f02534aa-0f66-47a2-8f64-557afdf76337",
   "startedAt": "2026-10-22T16:33:23.9758642+05:00",
-  "updatedAt": "2026-10-26T18:37:03Z",
-  "completedAt": null,
+  "updatedAt": "2026-10-27T15:57:23.0122871+05:00",
+  "completedAt": "2026-10-27T15:57:23.0122871+05:00",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Only historical records overlap; SDEV-413 is the new /today page, no live work on it",
@@ -124,6 +124,8 @@ No fixes recorded yet.
 - 2026-10-26T19:15:12.5873179+05:00 — Pushed feedback fixes through PR 452. Today now reads saved video delivery, preserves inactive provider warnings, historical Needs review work and manual reminders. Narrow tests and independent reviews passed. Fixed two CI regressions: a color-like test ID and a missing query provider in video tests. Addressing new resend-family and queued-link follow-ups before final stack propagation.
 - 2026-10-26T20:15:31.3571749+05:00 — Resolved the last 4 review threads (445 resend families, 448 queued link, 453 address layout, 455 shared seed helper); fixed CI type errors on layers 05, 08 and 09; all 12 split PRs green and mergeable; umbrella synced to stack tip
 - 2026-10-26T23:24:25.5664903+05:00 — Resolved 4 review threads: the join-link delivery read now reports a send still on its way (server-side queued, replacing the client-only flag); dev merged through the stack with the begin-visit test reply fixed; delivery history counts failed sends, not channels; session skeleton uses Skeleton and PlaceholderText. Pushed all 12 layers and synced umbrella 441.
+- 2026-10-27T15:57:20.5400417+05:00 — PR 455 (local Today demo seeder) set to draft at the user request; it is optional and merges after 444-454. All 12 split PRs green and CLEAN with no open review threads; umbrella 441 synced. Task marked complete by the user.
+- 2026-10-27T15:57:23.0122871+05:00 — Task closed as completed: Work done: 12 split PRs green with all review feedback resolved; 455 held as draft
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
