@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-457-summi-mascot",
   "claimId": "b8d8f159-55c0-4f99-a86f-b1f85eb4189c",
   "startedAt": "2026-10-26T21:39:45.5065582+05:00",
-  "updatedAt": "2026-10-27T00:14:18.7200295+05:00",
+  "updatedAt": "2026-10-27T15:06:46.3987381+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -50,6 +50,10 @@ Not established yet.
 - Frame animation: Codex edited base art into look, wave, blink; only the changed region was pasted back on the base with a feathered edge, so frames are pixel-aligned; CSS swaps frame opacity (wave on open, blink every 5.2s, look while a draft is typed).
 - Summi animates by frame swaps only and never moves; each new frame fades in over the old one, which stays opaque for 90ms (keyframes, since Chrome skips 0s transitions)
 - Wave starts 1.2s after mount and only once every frame has decoded; earlier it overlapped page load work and stuttered
+- Sidebar Summi uses icon art drawn for small sizes (no stethoscope) in a brand-colour ring that echoes the Summit logo circle; lazy-loaded so the sidebar preloads nothing
+- Summi removed from the sidebar on request; sidebar keeps the Summit logo as on dev, Summi lives on the Assistant home only
+- Fresh mascot study at user request (existing art not consulted): Saint Bernard rescue pup, forehead blaze drawn as the Summit peak, brand-blue collar with peak tag; pika draft dropped because it read as a mouse
+- Vector SVG builder is the source of truth (9 frame poses, head-only icon under 32 px); Codex GPT-6.1 Sol high + imagegen painted 5 renders from its reference PNG; placement verdicts: use on marketing, sign-in, Assistant, empty states, errors, kiosk, email; sparingly on sidebar, setup done, Assistant working; avoid on clinical alerts and charts
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -71,6 +75,7 @@ No fixes recorded yet.
 ## Progress and handoff
 <!-- engineering-memory:progress:start -->
 - 2026-10-26T21:39:45.5065582+05:00 — Task claimed.
+- 2026-10-27T15:06:46.3987381+05:00 — Mascot study artifact published: https://claude.ai/artifact/Gz9cHLVfDtvT5jyxRZoLvR (no app code changed)
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

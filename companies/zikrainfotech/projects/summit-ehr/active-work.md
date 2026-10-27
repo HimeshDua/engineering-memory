@@ -10,7 +10,17 @@
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-457-summi-mascot`
 - Change request: Not opened
 - Fixes recorded: 0
-- Updated: 2026-10-27T00:14:18.7200295+05:00
+- Updated: 2026-10-27T15:06:46.3987381+05:00
+
+## SDEV-403-DEDUPE: Deduplicate fax and referral stack helpers
+
+- Status: In Progress
+- Related tasks: None
+- Branch: `refactor/sdev-403-dedupe`
+- Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-403-dedupe`
+- Change request: Not opened
+- Fixes recorded: 0
+- Updated: 2026-10-27T14:47:59.5862136+05:00
 
 ## SDEV-403: Fax and Referral Claude Suggestion as Inbox
 
