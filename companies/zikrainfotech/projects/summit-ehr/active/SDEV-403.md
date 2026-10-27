@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr",
   "claimId": "a6d134e0-79c6-44a9-9872-1f58be980afd",
   "startedAt": "2026-10-21T01:05:46.3123962+05:00",
-  "updatedAt": "2026-10-27T15:23:35Z",
+  "updatedAt": "2026-10-27T15:28:34Z",
   "completedAt": null,
   "fixCount": 6,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": true,
     "sourceBranch": "feat/sdev-403-fax-inbox",
     "title": "SDEV-403: unified fax and referral Inbox (review umbrella)",
-    "updatedAt": "2026-10-27T15:23:35Z",
+    "updatedAt": "2026-10-27T15:28:34Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -210,6 +210,7 @@ Separate fax and referral workflows needed the staff Inbox model; Medplum first-
 - 2026-10-27T20:19:35.1618229+05:00 — Continued authorized review fixes across460-481; old459-CI record auto-completed when459 merged. Urgent467 CI fixed in000c50180, then new comments fixed in53ea8bcc1 with22 targeted tests: missing batch mock export, stable labels within access scope, single-record load reuses batch path. Propagated through480.481 now2b2b1d625 includes scoped versioned record lifecycle, tracker read-only policy, core queues and closed legacy duplicate correction. One Opus/high review found chart bypass and retry cleanup gaps; corrected and116 affected tests/7files passed. Umbrella2e6bbfc98 exactly matches481 tree. No local typecheck/build/fullsuite/server/browser. Two file cleanup operations still need permission; automatic scheduler deferred and issue485 closed per user.
 - 2026-10-27T20:20:27.8799805+05:00 — Change-request branch mismatch accepted: Authorized multi-PR feedback work updated the umbrella from a detached implementation checkout; preserve existing checkout bindings.
 - 2026-10-27T20:24:08.2547292+05:00 — Fresh CI exposed missing CompleteReferralJobRequest import on473+, required htmlFor on report-request radio labels from475+, and Node timer-spy type on478+. Fixed at earliest layers infffc406e1,a427a82b0,66bacc712 and propagated normally. Radio DOM33 tests and Undo1 test passed; scoped lint passed. Final481269a5b617 and umbrella555e041ea have identical files.460-466 checks green at last read; later runs restarted after fixes. T3 will monitor pending CI; no all-green claim yet.
+- 2026-10-27T20:29:20.7840227+05:00 — User requested a fresh comments audit across22 stack PRs. Found23 unresolved threads:19 historical on merged457-458, scheduler follow-up461, new duplicated reader/admin check461, helper location473, unused dialog479. Fixed new461 finding forward in467316b397f3, renamed helperfaxWorkReader and reused its roles/admin;36 targeted tests/3files and scoped lint passed. Propagated normally through481fe8ccd8cf and umbrella763ff8501 with equal trees; resolved new461 thread. Remaining22 formal threads include19 historical not re-verified, deferred scheduler and2 file operations pending explicit approval. CI monitoring continues on new heads.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
