@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr",
   "claimId": "a6d134e0-79c6-44a9-9872-1f58be980afd",
   "startedAt": "2026-10-21T01:05:46.3123962+05:00",
-  "updatedAt": "2026-10-27T15:42:31Z",
+  "updatedAt": "2026-10-27T15:49:14Z",
   "completedAt": null,
   "fixCount": 6,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": true,
     "sourceBranch": "feat/sdev-403-fax-inbox",
     "title": "SDEV-403: unified fax and referral Inbox (review umbrella)",
-    "updatedAt": "2026-10-27T15:42:31Z",
+    "updatedAt": "2026-10-27T15:49:14Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -212,6 +212,7 @@ Separate fax and referral workflows needed the staff Inbox model; Medplum first-
 - 2026-10-27T20:24:08.2547292+05:00 — Fresh CI exposed missing CompleteReferralJobRequest import on473+, required htmlFor on report-request radio labels from475+, and Node timer-spy type on478+. Fixed at earliest layers infffc406e1,a427a82b0,66bacc712 and propagated normally. Radio DOM33 tests and Undo1 test passed; scoped lint passed. Final481269a5b617 and umbrella555e041ea have identical files.460-466 checks green at last read; later runs restarted after fixes. T3 will monitor pending CI; no all-green claim yet.
 - 2026-10-27T20:29:20.7840227+05:00 — User requested a fresh comments audit across22 stack PRs. Found23 unresolved threads:19 historical on merged457-458, scheduler follow-up461, new duplicated reader/admin check461, helper location473, unused dialog479. Fixed new461 finding forward in467316b397f3, renamed helperfaxWorkReader and reused its roles/admin;36 targeted tests/3files and scoped lint passed. Propagated normally through481fe8ccd8cf and umbrella763ff8501 with equal trees; resolved new461 thread. Remaining22 formal threads include19 historical not re-verified, deferred scheduler and2 file operations pending explicit approval. CI monitoring continues on new heads.
 - 2026-10-27T20:43:10.3825343+05:00 — PR481 validation onfe8ccd8 failed only patient Door1 architecture allowlist after tracked chart lifecycle moved to the scoped API. Reproduced14pass/1fail in patients-ui.test.ts. Added only the exact referrals-module caller and /v1/fax/referrals/:id/action template to the named workflow allowlist, preserving all negative checks.15 targeted tests and scoped lint pass. Pushed4810fddaa884 and umbrellae3d523b70 with equal trees. Latest requested mergeability read found473-480 OPEN/MERGEABLE/CLEAN with both checks success;457-469 merged.481 CI reruns under T3 watch; no all-green claim.
+- 2026-10-27T20:49:39.5826516+05:00 — Current umbrella CI exposed two final-layer type errors shared by481: WAITING referred to the removed ReferralViewStage alias, and a free-work fixture explicitly set optional owner to undefined. Reused existing core ReferralStage and omitted the absent owner.36 targeted tests/3files and scoped lint passed; no local typecheck. Pushed4818de1936b8 and umbrella765f6e1e2; verified equal trees. T3 monitors fresh CI on both heads.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
