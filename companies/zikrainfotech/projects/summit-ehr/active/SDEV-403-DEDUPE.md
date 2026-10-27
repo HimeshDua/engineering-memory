@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-403-dedupe",
   "claimId": "8cc52074-f23b-4daf-9354-cd2536d6cbb1",
   "startedAt": "2026-10-27T14:37:29.1396115+05:00",
-  "updatedAt": "2026-10-27T16:23:10.1459715+05:00",
+  "updatedAt": "2026-10-27T16:28:44.9361305+05:00",
   "completedAt": null,
   "fixCount": 6,
   "relatedTaskIds": [],
@@ -87,6 +87,7 @@ Not established yet.
 - Feedback regression baselines reproduced junk/discard, access and normalization failures. Combined targeted run passed 208 tests across 16 files before review; the policy correction then passed 84 affected tests across four files.
 - Exact prepared PR459 head passed 181 tests across 12 files, plus Biome on its 16 changed files. Full follow-up diff passed Biome on all 27 files and whitespace checks. No typecheck, build, full suite, server, browser or live integration run.
 - Independent Opus 5.5 high review caught a referral hold caller omitted by the initial restriction. Fixed with a tracking-Task focus boundary; focused Opus follow-up confirmed resolution with no actionable findings.
+- Final live PR-attached check snapshot confirms both checks passed on all 21 PRs other than 457. PR457 still has a cancelled validation timeout, explicitly ignored at the users request. Monitoring completed and every app-owned PR watch stopped. No CI code changes or local execution checks were needed.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
