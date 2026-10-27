@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-403-dedupe",
   "claimId": "8cc52074-f23b-4daf-9354-cd2536d6cbb1",
   "startedAt": "2026-10-27T14:37:29.1396115+05:00",
-  "updatedAt": "2026-10-27T16:17:06.8456768+05:00",
+  "updatedAt": "2026-10-27T16:23:10.1459715+05:00",
   "completedAt": null,
   "fixCount": 6,
   "relatedTaskIds": [],
@@ -101,6 +101,7 @@ Not established yet.
 - 2026-10-27T15:46:36.9504207+05:00 — Change-request branch mismatch accepted: This authorized dedupe task updates all 22 existing stack PRs from its dedicated worktree; PR 481 is the final reviewed stack head, while the task branch remains the separate dedupe branch.
 - 2026-10-27T16:16:39.9199566+05:00 — User-requested PR459 feedback fixes pushed as 81635ecaa2; carried through its 18 dependents and task branch by normal atomic fast-forward. All original heads retained. The 14 verified review threads were resolved and only PR459 review notes updated. Task-branch fix commit a525a1c10 matches the final published source tree.
 - 2026-10-27T16:17:06.8456768+05:00 — Change-request branch mismatch accepted: User explicitly requested review-feedback fixes on PR459, implemented in the existing claimed stack worktree and propagated to its dependent PR branches.
+- 2026-10-27T16:23:10.1459715+05:00 — User requested green PR CI from 457 onward, then said to ignore the internal timeout. PR457 validation timed out after 20 minutes in the PR-video session test; no code changes or rerun made. Fresh attached checks show 14 green and seven pending: 461,462,463,464,466,468,478. Only the ignored 457 is cancelled. Continue app monitoring; no actual code failures found.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
