@@ -7,10 +7,10 @@
 - Status: Change Open
 - Related tasks: None
 - Branch: `fix/sdev-413-today-feedback`
-- Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-413-today-feedback`
+- Worktree: `/home/hems/projects/summit-ehr`
 - Change request: github #489 (draft): https://github.com/Summit-EHR/summit-ehr/pull/489
 - Fixes recorded: 0
-- Updated: 2026-10-27T22:48:47.0276690+05:00
+- Updated: 2026-10-27T23:06:27.2065077+05:00
 
 ## SDEV-457: Show Summi mascot on Assistant home and sidebar
 
