@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-413-today-feedback",
   "claimId": "241c05aa-2e83-4135-97fb-09a9ee40e948",
   "startedAt": "2026-10-27T17:10:46.7336027+05:00",
-  "updatedAt": "2026-10-27T17:48:54.8970530+05:00",
+  "updatedAt": "2026-10-27T17:57:29.2776118+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -77,6 +77,10 @@ No fixes recorded yet.
 - 2026-10-27T17:48:48.3916406+05:00 — Codex delta review: in-flight reload could swap the visit under an open reschedule (fixed by freezing while editing); rebook read never refreshed and read full history (fixed: minute refresh, one record per no-show)
 - 2026-10-27T17:48:51.4179626+05:00 — Rebook rule (user chose derive): no-show is rebooked when the patient has a later pending/booked/arrived/checked-in/fulfilled visit in the clinic
 - 2026-10-27T17:48:54.8970530+05:00 — Handoff: single amended commit on fix/sdev-413-today-feedback, not pushed, no PR; browser check and after screenshot owed; today-sheet DOM test flaked once, passed 3 reruns
+- 2026-10-27T17:57:20.3875903+05:00 — Today UI/UX pass: Needs review tab uses the list grid; past-day rows read Didn't arrive/Not seen/Left open, count as Done, no Missing chips
+- 2026-10-27T17:57:23.2346549+05:00 — Month list opens on the page with today; empty Today band keeps the now line
+- 2026-10-27T17:57:26.0297084+05:00 — Browser-checked /today List Month and Needs review as a provider; fixed a TDZ crash found there
+- 2026-10-27T17:57:29.2776118+05:00 — Checks: tsc 0; 11 Today test files pass incl. new past-day status test
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
