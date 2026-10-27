@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-457-summi-mascot",
   "claimId": "b8d8f159-55c0-4f99-a86f-b1f85eb4189c",
   "startedAt": "2026-10-26T21:39:45.5065582+05:00",
-  "updatedAt": "2026-10-27T18:04:31.6584024+05:00",
+  "updatedAt": "2026-10-27T18:29:29.1508710+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -92,6 +92,7 @@ No fixes recorded yet.
 - 2026-10-27T16:38:06.3764649+05:00 — Study page v6 trimmed for sharing: pup Explorations tab, localhost screenshot, builder notes and branch/tool mentions removed; ten frames in one grid. Previewed light, dark and 390px: no errors, no overflow.
 - 2026-10-27T17:35:43.3731915+05:00 — Plush Puff drafted with Codex (gpt-6.1-sol high) from the Summi and Puff proposal's design plus Summi's style; magenta-keyed cut-outs, paws ~11% over the edge like Summi. Size sheet in .tmp/summi-mascot/puff. No code changes.
 - 2026-10-27T18:04:31.6584024+05:00 — Puff frames drawn as Codex edits of base A (wave, cheer, drizzle with o mouth, pillow, sign); measured 0 px drift, pasted back only changed pixels (2-15% of canvas), shared 560x443 crop, edge 17.61% from bottom, centre 50.14%. Files in .tmp/summi-mascot/puff/frames. No code changes.
+- 2026-10-27T18:29:29.1508710+05:00 — Puff fixes: pillow z's redrawn as white felt with navy outline (readable on dark); two bigger signs, 'Welcome!' and 'Hi!', both read at 70 px, Hi! clearly. Shared crop now 560x445, edge 17.91% from bottom, centre 50.10%. Summi study page republished as v7 (shorter Summi tab) on request.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
