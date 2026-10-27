@@ -8,9 +8,9 @@
 - Related tasks: None
 - Branch: `fix/sdev-413-today-feedback`
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-413-today-feedback`
-- Change request: github #489 (open): https://github.com/Summit-EHR/summit-ehr/pull/489
+- Change request: github #489 (draft): https://github.com/Summit-EHR/summit-ehr/pull/489
 - Fixes recorded: 0
-- Updated: 2026-10-27T22:17:59.1002524+05:00
+- Updated: 2026-10-27T17:20:11Z
 
 ## SDEV-464: Hide Assistant page
 
