@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-403-dedupe",
   "claimId": "8cc52074-f23b-4daf-9354-cd2536d6cbb1",
   "startedAt": "2026-10-27T14:37:29.1396115+05:00",
-  "updatedAt": "2026-10-27T14:47:59.5862136+05:00",
+  "updatedAt": "2026-10-27T15:16:02.3899856+05:00",
   "completedAt": null,
-  "fixCount": 0,
+  "fixCount": 3,
   "relatedTaskIds": [],
   "overlapDecision": "User explicitly requested dedupe of PRs 457-469 and 473-481. This follow-up starts at the verified stack tip and preserves all existing branches and worktrees.",
   "changeRequest": null
@@ -24,7 +24,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Fax filing, replacement pages, sends and uploads now reuse shared document normalization, content types and retry keys without changing behavior.
+Frontend, API and shared code now reuse existing helpers and contracts across the 22-PR fax and referral stack, reducing drift while preserving clinical and access behavior.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -42,11 +42,14 @@ Not established yet.
 - Inspected the final combined SDEV-403 stack at 18178b7b02faba01e9ea1c7e89fbd4647236cb22 and preserved all 22 existing PR branches.
 - Consolidated three proven duplicate paths; retained distinct display rules and kept all existing test coverage.
 - Deferred divergent referral-letter authorship and missing-version policies because consolidation would change behavior. Deferred shared attachment and patient-document file moves under the no-removal instruction.
+- Completed the whole requested PR-file sweep after the first partial pass. Shared only equivalent operations; retained divergent clinical authorship, version-conflict, transaction and timezone contracts. Existing cross-feature owners already prevent copies; ownership file moves remain outside authorization.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
-No fixes recorded yet.
+1. Reused audit construction, open-job checks, upload request types, core task mutations, fax presentation and assistant-evidence removal; removed duplicate aliases and forwarding exports with all callers migrated.
+2. Unified identical clinic-resource, Task-output and fax-role constants; moved Inbox people validation to the core contract and inferred response types from its schema.
+3. Shared repeated upload selection and DOM setup in tests; removed one exactly repeated navigation assertion, preserving every test case.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -59,6 +62,11 @@ No fixes recorded yet.
 - Initial tests could not load missing dependencies. Pinned lockfile installation with lifecycle scripts disabled resolved this; the restored baseline passed 80 targeted tests.
 - Final targeted run passed 134 tests across eight files. Biome passed all eight changed files and diff whitespace checks passed. No typecheck, build, server, browser or full suite ran.
 - Independent read-only Claude Sonnet 5.5 medium review found no actionable issues. Its unexecuted test concerns were covered by the successful final run.
+- Comprehensive continuation inspected all 233 target paths from all 22 PRs: 200 surviving and 33 removed or renamed. No unread target paths remain.
+- Final targeted run passed 492 tests across 39 files with 3927 assertions. Biome checked all 55 cumulative changed or new files; whitespace and removed-name reference checks passed.
+- Generated role, fax-service and seed policies are byte-identical before and after. No typecheck, build, full suite, server, browser or live Medplum integration run; migrated integration imports were linted only.
+- Independent read-only Opus 5.5 high review found one optional-property type incompatibility in the tag helper. Fixed it with a shared private input type; focused follow-up review confirmed resolution with no new findings. No typecheck was run.
+- After the type-only review fix, all 73 affected tests passed across four files and targeted lint passed.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -66,6 +74,7 @@ No fixes recorded yet.
 - 2026-10-27T14:37:29.1396115+05:00 — Task claimed.
 - 2026-10-27T14:43:37.0925674+05:00 — Local feature branch prepared for review; no product push or PR creation authorized. No visible product changes or screenshots required.
 - 2026-10-27T14:47:59.5862136+05:00 — Task resumed.
+- 2026-10-27T15:16:02.3899856+05:00 — Comprehensive frontend/backend dedupe committed locally as cce2ae408 after initial e89d6f71f. Working tree clean. Report and 233-path coverage ledger saved in ignored preview and archived locally. Existing PR branches unchanged; no product push, PR creation or merge. Ready for user review.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
