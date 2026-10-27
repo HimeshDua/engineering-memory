@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr",
   "claimId": "a6d134e0-79c6-44a9-9872-1f58be980afd",
   "startedAt": "2026-10-21T01:05:46.3123962+05:00",
-  "updatedAt": "2026-10-26T19:03:50Z",
+  "updatedAt": "2026-10-27T12:07:00Z",
   "completedAt": null,
   "fixCount": 6,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": true,
     "sourceBranch": "feat/sdev-403-fax-inbox",
     "title": "SDEV-403: unified fax and referral Inbox (review umbrella)",
-    "updatedAt": "2026-10-26T19:03:50Z",
+    "updatedAt": "2026-10-27T12:07:00Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -215,49 +215,24 @@ Separate fax and referral workflows needed the staff Inbox model; Medplum first-
 
 SDEV-403: one Inbox for fax intake, referral work, and follow-up. Staff can split and file a received PDF, hand work to a named colleague, send and retry faxes, and follow a referral through report review and closure.
 
-**Review umbrella — do not merge.** This branch is the whole SDEV-403 diff, built on #470's work Tasks, as Abdullah asked on #457. It is split into 22 PRs that merge in order after #470: #457–#469 (parts 1–13) and #473–#481 (parts 14–22). The last part equals this branch, apart from import-order churn the split leaves out. Preserve this umbrella and #379.
+**Review umbrella — do not merge.** Preserve this umbrella and #379. The umbrella now contains the resolved stack, deduplication, and review-feedback fixes. Its files exactly match the final branch for #481.
 
-- Core defines job contracts and role rules. Referral tracking stays separate from actionable jobs.
-- The local fake fax API persists real synthetic Medplum records, PDFs, version checks, receipts, and audit events. It uses a dedicated clinic-scoped service identity.
-- New domain actions are capability-gated when the fake API is off. The existing provider fax composer keeps its real-backend path. Production vendor connection is separate work.
+## Stack and merge order
 
-## Verification
+The implementation is split into 22 PRs: #457–#469 (parts 1–13), then #473–#481 (parts 14–22). #470 and part 1 (#457) have merged. Merge the remaining parts in order, starting with #458. Himesh owns merges.
 
-- [x] Tests were added or updated first for feature and bug-fix work.
-- [x] Targeted tests, scoped typechecks, lint, and live checks are recorded below.
-- [ ] Fresh `make check` passes — not run; execution was limited to targeted checks.
-- [x] Independent Opus review completed; actionable findings were fixed and checked with Astra and live Medplum evidence.
-- [x] Documentation describes local demo setup and operational limits.
-- [x] No credentials, PHI, production identifiers, or raw clinical logs are included.
-- [x] FE4 source was preserved in a separate move/copy commit before adaptation. No external code was newly lifted.
+Use a regular merge commit or rebase-and-merge for every intermediate part. Only the final part may be squashed. This preserves the history the next branch depends on.
 
-- `bun test --isolate` across 44 changed/related test files: **364 passed, 0 failed, 1,725 assertions**. Scope includes fake fax/API people routes, Inbox/fax/referral DOM and mappers, and core job/access-policy regressions.
-- Scoped `tsc --noEmit` checks for web, API, and core: passed.
-- `biome lint` across 112 changed code files, plus `git diff --check`: passed.
-- Rebuilt the branch web development image and recreated its isolated container from the final worktree source.
+## Resulting behavior
 
-Live synthetic checks cover cross-clinic denial, direct-write denial, administrator claim recovery, stale versions, idempotent replay, missing-page recovery, atomic draft/send/file behavior, ten-part filing, failed and unknown sends, report sign-off, and follow-up deduplication. Browser checks cover split PDFs, named reception handoff, draft/send/triage/report workflows, successful retry delivery, mobile width, dark mode, and PDF focus restoration.
-
-`make doctor` passed. Full builds, the full test suite, and a real fax vendor were not run. Split performance comparisons remain pending; the 500-referral follow-up calculation measured 1.001 ms median and 2.338 ms maximum across ten runs.
-
-## Form validation follow-up
-
-Fields now show validation beside the control, focus the first error, and preserve values after failures. Fax/referral dialogs offer reload recovery and block silently omitted documents. Saved jobs distinguish refresh failures from write failures; uncertain fax sends remain locked, and uncertain demo drafts retry the original request and key.
-
-Commit `8479bca2d`: **114 targeted tests pass**, scoped web typecheck, Biome on 15 files, and whitespace checks pass. Live checks on port 3002 confirm blank forms, focus, and fax-number correction. Himesh is now reviewing directly; no new agent review was run.
+- Core owns job contracts and role rules. Referral tracking stays separate from actionable jobs.
+- The local fake fax API persists synthetic Medplum records, PDFs, version checks, receipts, and audit events through a dedicated clinic-scoped service identity.
+- New domain actions are capability-gated when the fake API is off. The existing provider fax composer keeps its real-backend path. Production vendor connection remains separate work.
+- Forms show validation beside controls, focus the first error, and preserve values after failures. Uncertain sends stay locked; draft retries keep their original request and key.
+- The Inbox retains the latest lab sign-off, result-call, and requisition-printing workflows alongside fax and referral workspaces.
 
 ## Architecture and security impact
 
-Browser workflow-only claims and handoffs use authenticated Medplum. Privileged clinical operations stay in the API and commit their result, receipt, and audit together. Domain job creation/completion is denied through direct role-policy writes. Reception can do administrative call work but cannot triage, sign off, or send a clinical referral.
-
-Prerequisite: #470 (work Tasks), which already contains the staff Inbox and fax work from `dev`. Himesh owns merges.
-
-<!-- codesmith:footer -->
----
-<a href="https://app.blacksmith.sh/Summit-EHR/codesmith/summit-ehr/pr/403?autoLogin=true&ref=codesmith_pr_footer"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-dark-v3.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-light-v3.svg"><img alt="View with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-dark-v3.svg"></picture></a> <a href="https://backend.blacksmith.sh/track/enable-autofix?expires=1795169026&installation_model_id=432349&pr_number=403&ref=codesmith_pr_footer&repository=Summit-EHR%2Fsummit-ehr&return_to=https%3A%2F%2Fgithub.com%2FSummit-EHR%2Fsummit-ehr%2Fpull%2F403&signature=046cc274fb94eca8be29ea9ea00cb2a616e2b31a29e1e13cf62f22d1e67f2204"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-light.svg"><img alt="Autofix with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark.svg"></picture></a>
-<sup>Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
-
-<!-- codesmith:autofix:disabled -->
-<!-- /codesmith:footer -->
+Browser workflow-only claims and handoffs use authenticated Medplum. Privileged clinical operations stay in the API and commit their result, receipt, and audit together. Domain job creation and completion remain denied through direct role-policy writes. Reception can do administrative call work but cannot triage, sign off, or send a clinical referral.
 
 <!-- engineering-memory:change-description:end -->
