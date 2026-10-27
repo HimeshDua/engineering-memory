@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-457-summi-mascot",
   "claimId": "b8d8f159-55c0-4f99-a86f-b1f85eb4189c",
   "startedAt": "2026-10-26T21:39:45.5065582+05:00",
-  "updatedAt": "2026-10-27T16:04:10.1486990+05:00",
+  "updatedAt": "2026-10-27T16:12:50.9309590+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -56,6 +56,8 @@ Not established yet.
 - Vector SVG builder is the source of truth (9 frame poses, head-only icon under 32 px); Codex GPT-6.1 Sol high + imagegen painted 5 renders from its reference PNG; placement verdicts: use on marketing, sign-in, Assistant, empty states, errors, kiosk, email; sparingly on sidebar, setup done, Assistant working; avoid on clinical alerts and charts
 - User found the calm pup decent but not startup-like or emotional; v3 keeps the pup and adds eye whites, thick brows, a signature flipped listening ear, a full-body pose per feeling with feet anchored, saturated orange, blue bandana, sun-yellow accent, no blush
 - User chose the plush Summi already on the branch over the v3 pup (it is vibrant and blinks); the mascot study page now shows the plush frames, its live timing and a placement template where Summi leans on the main card; the pup drafts stay as an Explorations tab. No code change was made for the pup
+- Four plush frames (thinking, happy, oops, sleepy) drawn with Codex gpt-6.1-sol high as face-only edits of the base art, pasted back through a feathered face mask so each lines up with the base; thinking reuses the raised-paw frame. Study page only, no branch code changed.
+- Placement mockups on the study page rebuilt as app-shell mocks (rail, header, panel, real buttons, inputs, lists) so each card reads like the live app.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -73,6 +75,7 @@ No fixes recorded yet.
 - Biome lint and format on edited files, web tsc, chat-ui and brand tests pass; live /ai screenshots desktop and mobile as provider on local stack.
 - Live rAF sampling on local /ai: frame never below full opacity, holds match the timeline, rect constant 188.8x139.13; look frame shows while typing; chat-ui and mira-migration tests, tsc, stylelint and biome on edited files pass
 - Live /ai on localhost:3000 as the seeded provider: frames ran base, wave-mid, wave, wave-tilt, then blink
+- Study page v4: headless Chromium previews of frames, 12 placements and dark mode; no console errors, no mobile overflow; frames checked by eye against the base.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
