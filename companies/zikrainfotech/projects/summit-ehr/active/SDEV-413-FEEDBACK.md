@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-413-today-feedback",
   "claimId": "241c05aa-2e83-4135-97fb-09a9ee40e948",
   "startedAt": "2026-10-27T17:10:46.7336027+05:00",
-  "updatedAt": "2026-10-27T20:03:31.7896838+05:00",
+  "updatedAt": "2026-10-27T20:25:40.7200528+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "fix/sdev-413-today-feedback",
     "title": "SDEV-413: Today feedback (review umbrella)",
-    "updatedAt": "2026-10-27T14:57:29Z",
+    "updatedAt": "2026-10-27T15:19:41Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -102,6 +102,9 @@ No fixes recorded yet.
 - 2026-10-27T19:47:55.6706943+05:00 — Split plan written: 5 stacked PRs by type (shared components, schedule span, Today range, Unfinished tab, row actions); waiting for go
 - 2026-10-27T19:57:33.3671755+05:00 — Split opened: umbrella #489; #490 shared components, #491 schedule span, #492 Today range, #493 Unfinished tab, #494 row actions; each branch typecheck, lint and area tests passed locally; tip equals umbrella
 - 2026-10-27T20:03:31.7896838+05:00 — CI green on #489-#494 (validate, check); handed to lead review
+- 2026-10-27T20:13:25.6705703+05:00 — Codex Sol review round 1: 2 real findings fixed (schedule open-at-now hour frozen per zone; Unfinished unfiltered under a filter when list unread); merged up the stack, umbrella synced
+- 2026-10-27T20:20:03.7622494+05:00 — Codex Sol dedupe/poteto round 2: 3 applied (DayNav reduced to its placeholder, dead relativeDay removed, needsMe required); #490 #491 #494 nothing to change; pushed, umbrella synced
+- 2026-10-27T20:25:40.7200528+05:00 — After both Codex review rounds: CI green on #489-#494 at their new heads; handed back for lead review
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

@@ -10,7 +10,17 @@
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-413-today-feedback`
 - Change request: github #489 (open): https://github.com/Summit-EHR/summit-ehr/pull/489
 - Fixes recorded: 0
-- Updated: 2026-10-27T20:03:31.7896838+05:00
+- Updated: 2026-10-27T20:25:40.7200528+05:00
+
+## SDEV-403: Fax and Referral Claude Suggestion as Inbox
+
+- Status: Change Open
+- Related tasks: None
+- Branch: `dev`
+- Worktree: `/home/hems/projects/summit-ehr`
+- Change request: github #403 (draft): https://github.com/Summit-EHR/summit-ehr/pull/403
+- Fixes recorded: 6
+- Updated: 2026-10-27T15:23:35Z
 
 ## SDEV-457: Show Summi mascot on Assistant home and sidebar
 
@@ -21,16 +31,6 @@
 - Change request: Not opened
 - Fixes recorded: 0
 - Updated: 2026-10-27T18:58:25.4762729+05:00
-
-## SDEV-403: Fax and Referral Claude Suggestion as Inbox
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `dev`
-- Worktree: `/home/hems/projects/summit-ehr`
-- Change request: github #403 (draft): https://github.com/Summit-EHR/summit-ehr/pull/403
-- Fixes recorded: 6
-- Updated: 2026-10-27T13:41:43Z
 
 ## SDEV-447: MSG-07: Messages view in the Inbox (patient conversation)
 
