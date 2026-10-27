@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-403-dedupe",
   "claimId": "8cc52074-f23b-4daf-9354-cd2536d6cbb1",
   "startedAt": "2026-10-27T14:37:29.1396115+05:00",
-  "updatedAt": "2026-10-27T15:18:48.4437546+05:00",
+  "updatedAt": "2026-10-27T15:32:05.7141406+05:00",
   "completedAt": null,
   "fixCount": 3,
   "relatedTaskIds": [],
@@ -67,6 +67,7 @@ Not established yet.
 - Generated role, fax-service and seed policies are byte-identical before and after. No typecheck, build, full suite, server, browser or live Medplum integration run; migrated integration imports were linted only.
 - Independent read-only Opus 5.5 high review found one optional-property type incompatibility in the tag helper. Fixed it with a shared private input type; focused follow-up review confirmed resolution with no new findings. No typecheck was run.
 - After the type-only review fix, all 73 affected tests passed across four files and targeted lint passed.
+- Prepared history-preserving heads for all 22 existing PRs. The final tree equals the reviewed dedupe tree exactly. Targeted baseline and after tests plus lint passed on all 15 layers with local dedupe changes, totaling 518 after-test executions with repeated cases across layers. All 22 ancestry, base-chain, scoped-path, no-file-deletion, whitespace and removed-symbol checks passed; checkout restored clean.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -76,6 +77,7 @@ Not established yet.
 - 2026-10-27T14:47:59.5862136+05:00 — Task resumed.
 - 2026-10-27T15:16:02.3899856+05:00 — Comprehensive frontend/backend dedupe committed locally as cce2ae408 after initial e89d6f71f. Working tree clean. Report and 233-path coverage ledger saved in ignored preview and archived locally. Existing PR branches unchanged; no product push, PR creation or merge. Ready for user review.
 - 2026-10-27T15:18:48.4437546+05:00 — User approved pushing everything. Pushed both dedupe commits e89d6f71f and cce2ae408 to origin/refactor/sdev-403-dedupe and set upstream. Existing 22 PR branches unchanged; no new PR or merge performed.
+- 2026-10-27T15:22:03.8158448+05:00 — User authorized updating all 22 existing PRs with the completed dedupe. Fresh GitHub metadata confirms every audited head is unchanged. Preparing per-layer fixes with parent merge propagation so all updates fast-forward and existing history and PR scope remain intact.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

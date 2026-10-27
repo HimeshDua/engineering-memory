@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-457-summi-mascot",
   "claimId": "b8d8f159-55c0-4f99-a86f-b1f85eb4189c",
   "startedAt": "2026-10-26T21:39:45.5065582+05:00",
-  "updatedAt": "2026-10-27T15:06:46.3987381+05:00",
+  "updatedAt": "2026-10-27T15:38:06.7232067+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -54,6 +54,7 @@ Not established yet.
 - Summi removed from the sidebar on request; sidebar keeps the Summit logo as on dev, Summi lives on the Assistant home only
 - Fresh mascot study at user request (existing art not consulted): Saint Bernard rescue pup, forehead blaze drawn as the Summit peak, brand-blue collar with peak tag; pika draft dropped because it read as a mouse
 - Vector SVG builder is the source of truth (9 frame poses, head-only icon under 32 px); Codex GPT-6.1 Sol high + imagegen painted 5 renders from its reference PNG; placement verdicts: use on marketing, sign-in, Assistant, empty states, errors, kiosk, email; sparingly on sidebar, setup done, Assistant working; avoid on clinical alerts and charts
+- User found the calm pup decent but not startup-like or emotional; v3 keeps the pup and adds eye whites, thick brows, a signature flipped listening ear, a full-body pose per feeling with feet anchored, saturated orange, blue bandana, sun-yellow accent, no blush
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -76,6 +77,7 @@ No fixes recorded yet.
 <!-- engineering-memory:progress:start -->
 - 2026-10-26T21:39:45.5065582+05:00 — Task claimed.
 - 2026-10-27T15:06:46.3987381+05:00 — Mascot study artifact published: https://claude.ai/artifact/Gz9cHLVfDtvT5jyxRZoLvR (no app code changed)
+- 2026-10-27T15:38:06.7232067+05:00 — Mascot study v3 republished to the same artifact link with six new Codex renders (GPT-6.1 Sol, high); still no app code changed
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
