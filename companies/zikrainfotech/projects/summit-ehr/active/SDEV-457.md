@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-457-summi-mascot",
   "claimId": "b8d8f159-55c0-4f99-a86f-b1f85eb4189c",
   "startedAt": "2026-10-26T21:39:45.5065582+05:00",
-  "updatedAt": "2026-10-27T18:32:50.1046306+05:00",
+  "updatedAt": "2026-10-27T18:44:31.2873902+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -94,6 +94,7 @@ No fixes recorded yet.
 - 2026-10-27T18:04:31.6584024+05:00 — Puff frames drawn as Codex edits of base A (wave, cheer, drizzle with o mouth, pillow, sign); measured 0 px drift, pasted back only changed pixels (2-15% of canvas), shared 560x443 crop, edge 17.61% from bottom, centre 50.14%. Files in .tmp/summi-mascot/puff/frames. No code changes.
 - 2026-10-27T18:29:29.1508710+05:00 — Puff fixes: pillow z's redrawn as white felt with navy outline (readable on dark); two bigger signs, 'Welcome!' and 'Hi!', both read at 70 px, Hi! clearly. Shared crop now 560x445, edge 17.91% from bottom, centre 50.10%. Summi study page republished as v7 (shorter Summi tab) on request.
 - 2026-10-27T18:32:50.1046306+05:00 — Study page v8: Puff tab added (seven frames, five scenes with Summi, six rules) and Puff beside Summi in the header. Previewed light, dark and 390px: no errors, no overflow.
+- 2026-10-27T18:44:31.2873902+05:00 — Summi and Puff duo artifact published: https://claude.ai/artifact/VWZx82dpiLiz78Ny9xUudy (Summi primary, Puff assistant, frame-swap animations, eight Summit placements; Hi sign pending choice)
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

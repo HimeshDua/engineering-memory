@@ -10,7 +10,7 @@
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-457-summi-mascot`
 - Change request: Not opened
 - Fixes recorded: 0
-- Updated: 2026-10-27T18:32:50.1046306+05:00
+- Updated: 2026-10-27T18:44:31.2873902+05:00
 
 ## SDEV-403-459-CI: Fix PR459 bootstrap assertion
 
@@ -18,19 +18,9 @@
 - Related tasks: None
 - Branch: `feat/sdev-403-03-api-fax-jobs`
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-403-459-ci`
-- Change request: github #459 (open): https://github.com/Summit-EHR/summit-ehr/pull/459
+- Change request: github #464 (open): https://github.com/Summit-EHR/summit-ehr/pull/464
 - Fixes recorded: 0
-- Updated: 2026-10-27T18:31:13.4478249+05:00
-
-## SDEV-413-FEEDBACK: Today page feedback: shared date range, schedule hours, filter text, needs-review tab
-
-- Status: In Progress
-- Related tasks: None
-- Branch: `fix/sdev-413-today-feedback`
-- Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-413-today-feedback`
-- Change request: Not opened
-- Fixes recorded: 0
-- Updated: 2026-10-27T18:09:18.6603678+05:00
+- Updated: 2026-10-27T18:43:12.9180971+05:00
 
 ## SDEV-403: Fax and Referral Claude Suggestion as Inbox
 
@@ -40,7 +30,17 @@
 - Worktree: `/home/hems/projects/summit-ehr`
 - Change request: github #403 (draft): https://github.com/Summit-EHR/summit-ehr/pull/403
 - Fixes recorded: 6
-- Updated: 2026-10-27T12:47:49Z
+- Updated: 2026-10-27T13:41:43Z
+
+## SDEV-413-FEEDBACK: Today page feedback: shared date range, schedule hours, filter text, needs-review tab
+
+- Status: In Progress
+- Related tasks: None
+- Branch: `fix/sdev-413-today-feedback`
+- Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-413-today-feedback`
+- Change request: Not opened
+- Fixes recorded: 0
+- Updated: 2026-10-27T18:33:04.2432644+05:00
 
 ## SDEV-447: MSG-07: Messages view in the Inbox (patient conversation)
 

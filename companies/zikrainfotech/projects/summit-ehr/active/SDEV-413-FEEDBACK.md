@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-413-today-feedback",
   "claimId": "241c05aa-2e83-4135-97fb-09a9ee40e948",
   "startedAt": "2026-10-27T17:10:46.7336027+05:00",
-  "updatedAt": "2026-10-27T18:09:18.6603678+05:00",
+  "updatedAt": "2026-10-27T18:33:04.2432644+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -83,6 +83,7 @@ No fixes recorded yet.
 - 2026-10-27T17:57:29.2776118+05:00 — Checks: tsc 0; 11 Today test files pass incl. new past-day status test
 - 2026-10-27T18:09:16.4173953+05:00 — Date range now applies to every tab: Needs review reads the shown dates up to today and follows search and filters; Needs me adds later days' get-ready steps
 - 2026-10-27T18:09:18.6603678+05:00 — Codex review of the UX delta: 1 real issue (empty Today band lost at an exact page boundary), fixed with a test
+- 2026-10-27T18:33:04.2432644+05:00 — Any filter change now returns the list to the All tab
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
