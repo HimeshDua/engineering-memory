@@ -11,20 +11,20 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-403-dedupe",
   "claimId": "8cc52074-f23b-4daf-9354-cd2536d6cbb1",
   "startedAt": "2026-10-27T14:37:29.1396115+05:00",
-  "updatedAt": "2026-10-27T16:28:44.9361305+05:00",
+  "updatedAt": "2026-10-27T16:34:39.7775178+05:00",
   "completedAt": null,
   "fixCount": 6,
   "relatedTaskIds": [],
   "overlapDecision": "User explicitly requested dedupe of PRs 457-469 and 473-481. This follow-up starts at the verified stack tip and preserves all existing branches and worktrees.",
   "changeRequest": {
     "provider": "github",
-    "id": "459",
-    "url": "https://github.com/Summit-EHR/summit-ehr/pull/459",
+    "id": "457",
+    "url": "https://github.com/Summit-EHR/summit-ehr/pull/457",
     "state": "open",
     "isDraft": false,
-    "sourceBranch": "feat/sdev-403-03-api-fax-jobs",
-    "title": "[3/22] SDEV-403: work received faxes as Inbox jobs and record missing pages",
-    "updatedAt": "2026-10-27T11:15:51Z",
+    "sourceBranch": "feat/sdev-403-01-core-tasks",
+    "title": "[1/22] SDEV-403: read fax and referral jobs as work Tasks",
+    "updatedAt": "2026-10-27T11:33:48Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -103,42 +103,37 @@ Not established yet.
 - 2026-10-27T16:16:39.9199566+05:00 — User-requested PR459 feedback fixes pushed as 81635ecaa2; carried through its 18 dependents and task branch by normal atomic fast-forward. All original heads retained. The 14 verified review threads were resolved and only PR459 review notes updated. Task-branch fix commit a525a1c10 matches the final published source tree.
 - 2026-10-27T16:17:06.8456768+05:00 — Change-request branch mismatch accepted: User explicitly requested review-feedback fixes on PR459, implemented in the existing claimed stack worktree and propagated to its dependent PR branches.
 - 2026-10-27T16:23:10.1459715+05:00 — User requested green PR CI from 457 onward, then said to ignore the internal timeout. PR457 validation timed out after 20 minutes in the PR-video session test; no code changes or rerun made. Fresh attached checks show 14 green and seven pending: 461,462,463,464,466,468,478. Only the ignored 457 is cancelled. Continue app monitoring; no actual code failures found.
+- 2026-10-27T16:34:36.0596486+05:00 — User requested fast conflict resolution for PR457 with no duplicate review/check pass. Merged dev 27237c4e7 into PR457 3d2e56585, resolved only core index exports and role-policy imports, preserving fax/work-task and new lab-requisition additions without duplicate imports/exports. One focused verification pass: Biome on two files and 61 tests across six files passed; whitespace clean. No second review, typecheck, build or full suite. Pushed aa62b69a2 immediately to feat/sdev-403-01-core-tasks, then restored the clean task branch.
+- 2026-10-27T16:34:39.7775178+05:00 — Change-request branch mismatch accepted: User explicitly requested resolving and pushing PR457 conflicts from the existing claimed stack worktree; task branch remains the separate dedupe branch.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
-The fax API starts working received faxes as Inbox jobs. Filing a fax checks the caller's own job. A fax with pages missing becomes a "Request missing pages" job, which staff record and resolve. Users see no change yet. The Inbox uses these endpoints from part 18.
+The Inbox's fax and referral jobs become #470's work Tasks. Core reads any work Task as Inbox work, and reads a fax waiting to be filed as File work. The web adapter reads through it, and the role rules gain fax intake. Users see no change yet.
 
 Review order
 
-- Part 3/22 of SDEV-403. Umbrella: #403.
+- Part 1/22 of SDEV-403. Umbrella: #403.
 - Core (1) → API (2–5) → shared web parts (6–7) → Tasks tab (8–9) → Faxes tab (10–13) → Referrals tab (14–17) → filing (18–19) → patient chart (20) → remove the old pages (21–22).
-- Base branch: `feat/sdev-403-02-api-people` (#458).
-- Read `packages/core/src/fax/service-policy.ts` and `filing.ts` first. Then `apps/api/src/fax/jobs.ts`, `scope.ts`, `missing-pages.ts`, `filing.ts`, `inbox-jobs.ts` and `routes.ts`. The tests follow.
+- Base branch: `dev`. #470's adoption of work Tasks has merged.
+- Read `packages/core/src/clinical/inbox-work.ts` first, then `role-policies.ts`, then the web adapter `inbox/_lib/staff-tasks.ts`. The tests follow the same order.
 
 Review notes
 
-- New routes: `POST /v1/fax/inbound/:id/missing-pages` marks a fax as missing pages. `POST /v1/fax/missing-pages-jobs/:id/record` notes that the sender was asked again. `.../resolve` names the fax that brought the pages.
-- A job change happens once. Its new note carries the request's key, so a retry is told where the job stands and changes nothing.
-- Every job write is guarded: it must be the caller's claimed job, at the version they read. The caller may work it when it is theirs, when they are the clinic's admin, or when their work roles reach its roles, as the access policy does. Each change is audited in the same transaction.
-- Filing a fax as a referral now names the sender from the clinic's fax directory and opens a triage job. Filing a report closes "Call for report" (`chase-result`) and opens "Sign off report" (`review-result`).
-- Every job is one of #470's work Tasks, made once for its key (`workTaskKey`). A job someone dropped stays dropped: the create checks the key in any status, so a repeated event never brings it back.
-- A job is closed with #470's moves. Someone else's taken job is closed as it was, with the filer's note and a `done-by` output naming them.
-- `jobs.ts` also holds helpers that parts 4 and 5 use for sends and referral jobs. They are here because filing uses part of the same file.
-- The API's service identity gains `faxServiceRules()`, applied through `scripts/seed-medplum.mjs`. On work Tasks it makes only the fax and referral jobs, closes any work as it was, and puts a fax job on hold as it was for the person it checked (`workTaskServiceConstraint`). It changes nothing else of anyone's work. It takes effect when access policies are applied again: `make seed` locally, and the staging deploy's policy step.
-- `.env.example` notes that Telnyx serves received PDFs from `s3.amazonaws.com`, so that host must be allowed.
-- One id pattern, `FAX_RESOURCE_ID`, now lives in core `fax/constants.ts`. Every fax schema and route uses it.
+- As asked in review, there is no second task model. Our staff task model, `newInboxTask`, the Inbox origin tags, our own job list and our Inbox Task rules are gone. Fax and referral jobs use #470's `newWorkTask`, its job codes and its roles.
+- Job names map onto #470's codes: "Call for report" is `chase-result` and "Sign off report" is `review-result`. Retry fax, request missing pages, call for a visit date, triage a referral, send a referral and book a follow-up keep their names. `FAX_WORK_CODES` lists the jobs the fax and referral flows make.
+- A fax waiting to be filed keeps its own intake Task (tag `fax-intake`), because only the API files its pages or closes it. `readInboxWork` reads it as `file-paper` work with `intake: true`, open to every role until someone routes it.
+- Role rules gain one Task rule, fax intake. Staff route and claim it: who has it, its roles, waiting, notes. Every other field stays as the API wrote it. A clinic admin may also take over intake someone else holds.
+- A referral's tracking Task is made only by the API. A member moves it on but never changes its tags, code or name, and never moves it to another referral or patient.
+- The web adapter keeps #470's moves and adds plain moves for intake, which #470's moves refuse. `workspaceOf` says which jobs open their own workspace in later parts. It goes by job code, record and visit, never by origin tag.
+- `referralFollowUp`, `addWorkingDays` and `localDate` time a referral's follow-up calls on the clinic's calendar. `localDate` moves to `lib/working-days.ts`, and its callers move with it.
+- Bridge edits keep the current Inbox compiling: its job map gains the new jobs. Part 8 replaces it.
+- Policy changes take effect when access policies are applied again: `make seed` locally, and the staging deploy's policy step.
+- The fax service's own work rule comes in part 3.
 
 Dedupe follow-up
 
-Share document URL normalization between filing and replacement pages; reuse fax-role and policy-test helpers. Move the API output-system caller to the existing core constant.
-
-Review follow-up
-
-- Junking or discarding the last pages closes missing-page work in the same transaction; the File job records why it finished.
-- Fax-only jobs require fax-capable roles in the UI, API and Medplum policy, including already-owned work. Ordinary paper and shared clinical jobs keep their existing reach.
-- The service can hold fax filing jobs and referral call jobs focused on their tracking Task, while unrelated lab and visit jobs remain protected.
-- Filing and missing-page resolution share normalized versioned writes; job searches, scope names and status checks use their existing owners.
+Reuse the existing policy mapper, resource list, tag predicate and core take/resume/note mutations. Migrate the web and integration callers together.
 
 Stack and merge order
 
