@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-457-summi-mascot",
   "claimId": "b8d8f159-55c0-4f99-a86f-b1f85eb4189c",
   "startedAt": "2026-10-26T21:39:45.5065582+05:00",
-  "updatedAt": "2026-10-27T18:44:31.2873902+05:00",
+  "updatedAt": "2026-10-27T18:48:03.4943485+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -62,6 +62,7 @@ Not established yet.
 - Sleepy on the empty Today day is waiting: /today exists only on dev, and the branch is 249 commits behind; merging dev would sync into the running stack on :3000, so it needs the user's go-ahead.
 - Oops frame redrawn (option C, 'oh no'): Summi's own glossy eyes, raised worried brows, small o mouth, sweat drop. The first version had off-model ringed eyes and faded brows from a too-small paste-back mask; the new mask is [230,158,135,62].
 - Puff's base art is plush option A (.tmp/summi-mascot/puff/puff.webp, 480x381, paws 11.02% over the edge, centred). Product use of Puff is still undecided; no code changes.
+- Puff sign: keep Hi! (Welcome! barely reads at ~70px); sign-big frame not used
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
