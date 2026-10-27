@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-457-summi-mascot",
   "claimId": "b8d8f159-55c0-4f99-a86f-b1f85eb4189c",
   "startedAt": "2026-10-26T21:39:45.5065582+05:00",
-  "updatedAt": "2026-10-27T21:10:05.3346926+05:00",
+  "updatedAt": "2026-10-27T22:27:46.4923950+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -99,6 +99,7 @@ No fixes recorded yet.
 - 2026-10-27T18:44:31.2873902+05:00 — Summi and Puff duo artifact published: https://claude.ai/artifact/VWZx82dpiLiz78Ny9xUudy (Summi primary, Puff assistant, frame-swap animations, eight Summit placements; Hi sign pending choice)
 - 2026-10-27T18:58:25.4762729+05:00 — Two mascot approaches for team decision: A Summi leads (https://claude.ai/artifact/VWZx82dpiLiz78Ny9xUudy), B Puff in the app with Summi on website and sign-in (https://claude.ai/artifact/S2Dj86KcbCtg4LxBx3grJd); pages cross-link and list trade-offs
 - 2026-10-27T21:10:05.3346926+05:00 — Summi study page v9 republished Summi only (Puff tab and header Puff removed): https://claude.ai/artifact/Gz9cHLVfDtvT5jyxRZoLvR
+- 2026-10-27T22:27:46.4923950+05:00 — Team dropped Puff: plush Summi is the only mascot; study page v9 is Summi only. Branch has 15 commits, merged with origin/dev at 7f944e9f7, local only (no origin copy, no PR), 235 commits behind dev now
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
