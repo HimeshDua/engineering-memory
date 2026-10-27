@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-413-today-feedback",
   "claimId": "241c05aa-2e83-4135-97fb-09a9ee40e948",
   "startedAt": "2026-10-27T17:10:46.7336027+05:00",
-  "updatedAt": "2026-10-27T22:02:03.1367365+05:00",
+  "updatedAt": "2026-10-27T22:17:59.1002524+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -110,6 +110,7 @@ No fixes recorded yet.
 - 2026-10-27T21:56:51.1965839+05:00 — Review videos with a drawn cursor recorded and passing for #490-#494 (local only, not published)
 - 2026-10-27T21:56:58.9875409+05:00 — Part 6 3a46cc5d6: Today renamed to Schedule at /schedule, List | Calendar at ?view=calendar, /today redirects; cherry-picked to umbrella; not pushed
 - 2026-10-27T22:02:03.1367365+05:00 — Review videos published to #490-#494 descriptions (all passed, synthetic data)
+- 2026-10-27T22:17:59.1002524+05:00 — Ready for review: parts #490-#494 green with review videos; part 6 rename committed locally, not pushed; #489 umbrella stays open
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

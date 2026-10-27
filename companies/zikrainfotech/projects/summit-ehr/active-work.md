@@ -10,7 +10,17 @@
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-413-today-feedback`
 - Change request: github #489 (open): https://github.com/Summit-EHR/summit-ehr/pull/489
 - Fixes recorded: 0
-- Updated: 2026-10-27T22:02:03.1367365+05:00
+- Updated: 2026-10-27T22:17:59.1002524+05:00
+
+## SDEV-464: Hide Assistant page
+
+- Status: Change Open
+- Related tasks: None
+- Branch: `feat/sdev-464-hide-assistant`
+- Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-464-hide-assistant`
+- Change request: github #498 (open): https://github.com/Summit-EHR/summit-ehr/pull/498
+- Fixes recorded: 0
+- Updated: 2026-10-27T22:17:45.0226959+05:00
 
 ## SDEV-403: Fax and Referral Claude Suggestion as Inbox
 
@@ -20,7 +30,7 @@
 - Worktree: `/home/hems/projects/summit-ehr`
 - Change request: github #403 (draft): https://github.com/Summit-EHR/summit-ehr/pull/403
 - Fixes recorded: 6
-- Updated: 2026-10-27T21:46:23.5546967+05:00
+- Updated: 2026-10-27T22:08:30.6842792+05:00
 
 ## SDEV-457: Show Summi mascot on Assistant home and sidebar
 
