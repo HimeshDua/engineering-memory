@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-413-today-feedback",
   "claimId": "241c05aa-2e83-4135-97fb-09a9ee40e948",
   "startedAt": "2026-10-27T17:10:46.7336027+05:00",
-  "updatedAt": "2026-10-27T17:10:46.7336027+05:00",
+  "updatedAt": "2026-10-27T17:34:06.4458947+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Not recorded yet.
+Front desk and providers pick Day, 5 days, Week or Month once for both List and Schedule (remembered, Month first), see the clinic's open hours at the current time, read long visit types in the filter, and find Needs review as a tab with its count.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -60,6 +60,19 @@ No fixes recorded yet.
 ## Progress and handoff
 <!-- engineering-memory:progress:start -->
 - 2026-10-27T17:10:46.7336027+05:00 — Task claimed.
+- 2026-10-27T17:30:19.6757566+05:00 — Problem: user feedback on /today - List was one day only, span not remembered, Schedule showed few hours and no scroll to now, Visit types filter text overlapped, Needs review sat above the page
+- 2026-10-27T17:30:24.8863058+05:00 — Root cause filter overlap: filter-menu rows had a fixed h-7 height, so wrapped labels ran into the next row
+- 2026-10-27T17:30:28.7343220+05:00 — Root cause schedule hours: card was content-height with fixed 3.25rem hours, and the grid always scrolled to a fixed 7 AM
+- 2026-10-27T17:30:32.5138820+05:00 — Decision: first-visit span = Month (user said 30 days); span remembered per clinic+profile in localStorage; date not remembered, reopens on today
+- 2026-10-27T17:30:39.5733071+05:00 — Decision: list month read split into 16-day searches (API cap 31x24h breaks on a 31-day month with a fall-back hour) and deduped by id
+- 2026-10-27T17:30:42.8425812+05:00 — Fix 1: shared span store schedule-range.ts; RangeNav reuses ScheduleNav in a headless EventCalendar; list groups days into titled sections
+- 2026-10-27T17:30:48.2784636+05:00 — Fix 2: schedule card flex-1, fillTimeGridHeight with --ec-hour-height-min 2.5, scrollToHour = clinic hour before now
+- 2026-10-27T17:30:53.2421012+05:00 — Fix 3: filter-menu rows min-h-7 with wrapping labels; Fix 4: Needs review tab with count, refetch every 60s
+- 2026-10-27T17:30:56.6392236+05:00 — Checks: tsc clean; biome clean on changed files; Today tests, schedule-calendar/load/setup DOM, grid-hours, filter-bar all pass; no browser check
+- 2026-10-27T17:30:59.5417401+05:00 — Sol 6.1 read-only audit: 8 findings; took #5 (range dedupe) and #8 (review freshness); rest reported to user as follow-ups
+- 2026-10-27T17:31:02.5478773+05:00 — Commit 61e95622a on fix/sdev-413-today-feedback; not pushed, no PR yet
+- 2026-10-27T17:34:02.1682050+05:00 — Codex Sol second opinion found 3 real issues (calendar error hid Needs review, empty day auto-switched a Needs review link to Schedule, now line lost at a day/page boundary); all fixed, boundary covered by a new test that fails before the fix
+- 2026-10-27T17:34:06.4458947+05:00 — Handoff: amended single commit on fix/sdev-413-today-feedback, not pushed, no PR; browser check and after screenshot still owed
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
