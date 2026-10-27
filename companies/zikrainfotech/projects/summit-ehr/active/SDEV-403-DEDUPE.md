@@ -11,20 +11,20 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-403-dedupe",
   "claimId": "8cc52074-f23b-4daf-9354-cd2536d6cbb1",
   "startedAt": "2026-10-27T14:37:29.1396115+05:00",
-  "updatedAt": "2026-10-27T15:46:36.9504207+05:00",
+  "updatedAt": "2026-10-27T16:17:06.8456768+05:00",
   "completedAt": null,
-  "fixCount": 3,
+  "fixCount": 6,
   "relatedTaskIds": [],
   "overlapDecision": "User explicitly requested dedupe of PRs 457-469 and 473-481. This follow-up starts at the verified stack tip and preserves all existing branches and worktrees.",
   "changeRequest": {
     "provider": "github",
-    "id": "481",
-    "url": "https://github.com/Summit-EHR/summit-ehr/pull/481",
+    "id": "459",
+    "url": "https://github.com/Summit-EHR/summit-ehr/pull/459",
     "state": "open",
     "isDraft": false,
-    "sourceBranch": "feat/sdev-403-22-remove-referrals-page",
-    "title": "[22/22] SDEV-403: Remove the old Referrals page",
-    "updatedAt": "2026-10-27T10:45:45Z",
+    "sourceBranch": "feat/sdev-403-03-api-fax-jobs",
+    "title": "[3/22] SDEV-403: work received faxes as Inbox jobs and record missing pages",
+    "updatedAt": "2026-10-27T11:15:51Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -61,6 +61,9 @@ Not established yet.
 1. Reused audit construction, open-job checks, upload request types, core task mutations, fax presentation and assistant-evidence removal; removed duplicate aliases and forwarding exports with all callers migrated.
 2. Unified identical clinic-resource, Task-output and fax-role constants; moved Inbox people validation to the core contract and inferred response types from its schema.
 3. Shared repeated upload selection and DOM setup in tests; removed one exactly repeated navigation assertion, preserving every test case.
+4. PR459 feedback: junking and discard completion close missing-page jobs atomically, and claimed File jobs keep an honest closure note.
+5. PR459 feedback: UI, API and Medplum policy deny fax-only work to support staff even when already owned; ordinary paper and shared clinical reach remain. Shared versioned writes, Task search, status checks and scope naming now have single owners.
+6. PR459 feedback: narrowed service hold/resume while preserving referral calls on tracking Tasks. Generic lab and visit work cannot be paused by this service; existing close/create contracts remain.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -81,6 +84,9 @@ Not established yet.
 - Prepared history-preserving heads for all 22 existing PRs. The final tree equals the reviewed dedupe tree exactly. Targeted baseline and after tests plus lint passed on all 15 layers with local dedupe changes, totaling 518 after-test executions with repeated cases across layers. All 22 ancestry, base-chain, scoped-path, no-file-deletion, whitespace and removed-symbol checks passed; checkout restored clean.
 - Independent read-only Opus 5.5 high approved all 22 prepared commits. Its import-resolution comparison found no new unresolved imports at any layer. Exact original heads, parent chain, scope, authors and final tree identity were verified.
 - Focused read-only Sonnet 5.5 medium review confirmed all PR-description findings resolved: no verification details or generated footer, current dev base and merge order, complete change notes, fresh-body updates and historical-error labels.
+- Feedback regression baselines reproduced junk/discard, access and normalization failures. Combined targeted run passed 208 tests across 16 files before review; the policy correction then passed 84 affected tests across four files.
+- Exact prepared PR459 head passed 181 tests across 12 files, plus Biome on its 16 changed files. Full follow-up diff passed Biome on all 27 files and whitespace checks. No typecheck, build, full suite, server, browser or live integration run.
+- Independent Opus 5.5 high review caught a referral hold caller omitted by the initial restriction. Fixed with a tracking-Task focus boundary; focused Opus follow-up confirmed resolution with no actionable findings.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -93,30 +99,44 @@ Not established yet.
 - 2026-10-27T15:22:03.8158448+05:00 — User authorized updating all 22 existing PRs with the completed dedupe. Fresh GitHub metadata confirms every audited head is unchanged. Preparing per-layer fixes with parent merge propagation so all updates fast-forward and existing history and PR scope remain intact.
 - 2026-10-27T15:46:08.0013083+05:00 — User-authorized update completed for PRs 457-469 and 473-481. All 22 remote heads were updated atomically by fast-forward, with no force push, history rewrite, merge or local-branch checkout changes. All 22 descriptions updated and heads, bases and open state confirmed on GitHub. Final stack head 98b5b06b3c has exactly the reviewed cce2ae408 source tree. CI was not awaited.
 - 2026-10-27T15:46:36.9504207+05:00 — Change-request branch mismatch accepted: This authorized dedupe task updates all 22 existing stack PRs from its dedicated worktree; PR 481 is the final reviewed stack head, while the task branch remains the separate dedupe branch.
+- 2026-10-27T16:16:39.9199566+05:00 — User-requested PR459 feedback fixes pushed as 81635ecaa2; carried through its 18 dependents and task branch by normal atomic fast-forward. All original heads retained. The 14 verified review threads were resolved and only PR459 review notes updated. Task-branch fix commit a525a1c10 matches the final published source tree.
+- 2026-10-27T16:17:06.8456768+05:00 — Change-request branch mismatch accepted: User explicitly requested review-feedback fixes on PR459, implemented in the existing claimed stack worktree and propagated to its dependent PR branches.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
-The old Referrals page is gone, and with it the last of the old fax and referral screens. Referrals live in the Inbox's Referrals tab and in the patient's chart. An old `/referrals` link opens the Referrals tab and keeps its `?referral=` query. After this part, the split equals #403, apart from import-order churn the split leaves out.
+The fax API starts working received faxes as Inbox jobs. Filing a fax checks the caller's own job. A fax with pages missing becomes a "Request missing pages" job, which staff record and resolve. Users see no change yet. The Inbox uses these endpoints from part 18.
 
 Review order
 
-- Part 22/22 of SDEV-403. Umbrella: #403.
+- Part 3/22 of SDEV-403. Umbrella: #403.
 - Core (1) → API (2–5) → shared web parts (6–7) → Tasks tab (8–9) → Faxes tab (10–13) → Referrals tab (14–17) → filing (18–19) → patient chart (20) → remove the old pages (21–22).
-- Base branch: `feat/sdev-403-21-remove-fax-page` (#480).
-- Read `next.config.ts` first, then `nav.ts` and `use-navigation-context.ts`. The rest is removal: the `(staff)/referrals` page and its hook, the old step writes in `lib/fax/medplum-referrals-*.ts`, the old view helpers in `referral-view.ts`, `fax/detail-parts.tsx`, and their tests.
+- Base branch: `feat/sdev-403-02-api-people` (#458).
+- Read `packages/core/src/fax/service-policy.ts` and `filing.ts` first. Then `apps/api/src/fax/jobs.ts`, `scope.ts`, `missing-pages.ts`, `filing.ts`, `inbox-jobs.ts` and `routes.ts`. The tests follow.
 
 Review notes
 
-- The old step writes ran in the browser. Referral moves now go through the Inbox jobs and the API from parts 5 and 16.
-- `medplum-referral-writes.test.ts` keeps only the draft tests. The tests for the old step writes go with them.
-- `staff-work-closing.ts` stops exporting `openStaffWork`. Only the old step writes imported it.
-- The nav loses its Referrals entry, and `ui-shell.test.ts` loses its check.
-- Squashing this part is fine. It is the last one.
+- New routes: `POST /v1/fax/inbound/:id/missing-pages` marks a fax as missing pages. `POST /v1/fax/missing-pages-jobs/:id/record` notes that the sender was asked again. `.../resolve` names the fax that brought the pages.
+- A job change happens once. Its new note carries the request's key, so a retry is told where the job stands and changes nothing.
+- Every job write is guarded: it must be the caller's claimed job, at the version they read. The caller may work it when it is theirs, when they are the clinic's admin, or when their work roles reach its roles, as the access policy does. Each change is audited in the same transaction.
+- Filing a fax as a referral now names the sender from the clinic's fax directory and opens a triage job. Filing a report closes "Call for report" (`chase-result`) and opens "Sign off report" (`review-result`).
+- Every job is one of #470's work Tasks, made once for its key (`workTaskKey`). A job someone dropped stays dropped: the create checks the key in any status, so a repeated event never brings it back.
+- A job is closed with #470's moves. Someone else's taken job is closed as it was, with the filer's note and a `done-by` output naming them.
+- `jobs.ts` also holds helpers that parts 4 and 5 use for sends and referral jobs. They are here because filing uses part of the same file.
+- The API's service identity gains `faxServiceRules()`, applied through `scripts/seed-medplum.mjs`. On work Tasks it makes only the fax and referral jobs, closes any work as it was, and puts a fax job on hold as it was for the person it checked (`workTaskServiceConstraint`). It changes nothing else of anyone's work. It takes effect when access policies are applied again: `make seed` locally, and the staging deploy's policy step.
+- `.env.example` notes that Telnyx serves received PDFs from `s3.amazonaws.com`, so that host must be allowed.
+- One id pattern, `FAX_RESOURCE_ID`, now lives in core `fax/constants.ts`. Every fax schema and route uses it.
 
 Dedupe follow-up
 
-Remove the unused referral-stage alias after legacy callers disappear, plus one exactly repeated navigation assertion. Retain every test case.
+Share document URL normalization between filing and replacement pages; reuse fax-role and policy-test helpers. Move the API output-system caller to the existing core constant.
+
+Review follow-up
+
+- Junking or discarding the last pages closes missing-page work in the same transaction; the File job records why it finished.
+- Fax-only jobs require fax-capable roles in the UI, API and Medplum policy, including already-owned work. Ordinary paper and shared clinical jobs keep their existing reach.
+- The service can hold fax filing jobs and referral call jobs focused on their tracking Task, while unrelated lab and visit jobs remain protected.
+- Filing and missing-page resolution share normalized versioned writes; job searches, scope names and status checks use their existing owners.
 
 Stack and merge order
 
