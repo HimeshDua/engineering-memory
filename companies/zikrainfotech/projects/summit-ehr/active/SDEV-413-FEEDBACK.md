@@ -5,18 +5,29 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-413-FEEDBACK",
   "title": "Today page feedback: shared date range, schedule hours, filter text, needs-review tab",
-  "status": "in_progress",
+  "status": "change_open",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "fix/sdev-413-today-feedback",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-413-today-feedback",
   "claimId": "241c05aa-2e83-4135-97fb-09a9ee40e948",
   "startedAt": "2026-10-27T17:10:46.7336027+05:00",
-  "updatedAt": "2026-10-27T18:50:43.1340522+05:00",
+  "updatedAt": "2026-10-27T20:03:31.7896838+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Follow-up fixes after SDEV-413 split PRs merged; new branch from dev",
-  "changeRequest": null
+  "changeRequest": {
+    "provider": "github",
+    "id": "489",
+    "url": "https://github.com/Summit-EHR/summit-ehr/pull/489",
+    "state": "open",
+    "isDraft": false,
+    "sourceBranch": "fix/sdev-413-today-feedback",
+    "title": "SDEV-413: Today feedback (review umbrella)",
+    "updatedAt": "2026-10-27T14:57:29Z",
+    "mergedAt": null,
+    "closedAt": null
+  }
 }
 engineering-memory:metadata:end -->
 
@@ -87,9 +98,26 @@ No fixes recorded yet.
 - 2026-10-27T18:50:36.9389467+05:00 — Codex Astra audit of /today: 3 P2 + 2 P3, all confirmed and fixed (sticky local rebook mark, cross-range review placeholder, overnight carry-in visits counted but not shown, unstable join-link Map/Set defeating the visits memo, per-day date scans)
 - 2026-10-27T18:50:40.3395960+05:00 — Also: rebook reads refresh only while today is shown; ref write moved out of render in schedule-calendar
 - 2026-10-27T18:50:43.1340522+05:00 — Wording: tabs renamed To do and Unfinished; empty and loading messages follow; e2e encounters-list spec updated, not run
+- 2026-10-27T19:38:16.6890693+05:00 — Dedupe commit: shared calendar preference store, calendarSearchRanges + distinctAppointments reused by Today, shared list styles, dayTitle, clockTime; 76+/159-, 156 targeted tests pass
+- 2026-10-27T19:47:55.6706943+05:00 — Split plan written: 5 stacked PRs by type (shared components, schedule span, Today range, Unfinished tab, row actions); waiting for go
+- 2026-10-27T19:57:33.3671755+05:00 — Split opened: umbrella #489; #490 shared components, #491 schedule span, #492 Today range, #493 Unfinished tab, #494 row actions; each branch typecheck, lint and area tests passed locally; tip equals umbrella
+- 2026-10-27T20:03:31.7896838+05:00 — CI green on #489-#494 (validate, check); handed to lead review
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
-Not created yet.
+Feedback on the Today page. The date range now covers every tab and filter, open past work has its own Unfinished tab, and the schedule remembers its view and stays live. A few shared components also fit their content better.
+
+This is the whole-diff review for the work. It is not merged. Five split PRs merge in its place.
+
+Split PRs
+
+- #490 [1/5] Shared components fit their content
+- #491 [2/5] The schedule remembers its view and stays live
+- #492 [3/5] Today's dates apply to every tab and filter
+- #493 [4/5] Unfinished tab for open work, clearer tab names
+- #494 [5/5] Rebooked no-shows stay rebooked; copy a join link
+
+The top of the stack has the same content as this branch in every file this branch changes.
+
 <!-- engineering-memory:change-description:end -->
