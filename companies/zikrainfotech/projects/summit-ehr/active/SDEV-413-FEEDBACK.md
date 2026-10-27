@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-413-today-feedback",
   "claimId": "241c05aa-2e83-4135-97fb-09a9ee40e948",
   "startedAt": "2026-10-27T17:10:46.7336027+05:00",
-  "updatedAt": "2026-10-27T22:29:33.3616094+05:00",
+  "updatedAt": "2026-10-27T22:48:47.0276690+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -114,6 +114,7 @@ No fixes recorded yet.
 - 2026-10-27T22:20:24.0911791+05:00 — Part 6 pushed as #499 (base part 5); umbrella #489 updated with the rename and converted to draft
 - 2026-10-27T22:27:35.0614418+05:00 — Status check: umbrella #489 (draft) and split PRs #490-#494 plus #499 [6/6] (Today becomes Schedule at /schedule, base part 5) all open; umbrella body still lists five parts and does not mention #499
 - 2026-10-27T22:29:33.3616094+05:00 — Umbrella locally merged with origin/dev and #498 (SDEV-464 hide Assistant) at 0163fb06f, web rebuilt; not pushed
+- 2026-10-27T22:48:47.0276690+05:00 — Pager spacing (#492) and Unfinished rows (#493: Unsigned/Left open, Sign note/End visit, quiet until hover) pushed and merged forward; Codex reviews approved both, test gap closed
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
