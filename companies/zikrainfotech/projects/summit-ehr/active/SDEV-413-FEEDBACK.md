@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr",
   "claimId": "241c05aa-2e83-4135-97fb-09a9ee40e948",
   "startedAt": "2026-10-27T17:10:46.7336027+05:00",
-  "updatedAt": "2026-10-27T23:13:49.8782265+05:00",
+  "updatedAt": "2026-10-27T23:21:30.0815955+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Front desk and providers pick Day, 5 days, Week or Month once for both List and Schedule (remembered, Month first), see the clinic's open hours at the current time, read long visit types in the filter, and find Needs review as a tab with its count.
+List remembers Today, Last 7 days, Last 30 days or custom dates per clinic and person; Calendar keeps its layouts, date changes select All, and future navigation is blocked.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -119,6 +119,7 @@ No fixes recorded yet.
 - 2026-10-27T23:06:27.2065077+05:00 — Date and span changes now select All while preserving filters in List and Calendar. Shared navigation and date picker block future ranges and dates using clinic time. Verified 43 focused DOM tests and targeted Biome checks; no browser check or push performed.
 - 2026-10-27T23:09:53.3837673+05:00 — Task resumed.
 - 2026-10-27T23:13:49.8782265+05:00 — Codex Sol medium reviewed #490-#494 and #499: 2 approved, 4 real findings fixed and pushed (settings reread after poll, walk-in books today, Not begun reason, rebook refetch); titles now n/6
+- 2026-10-27T23:21:30.0815955+05:00 — Implemented List Today, Last 7 days, Last 30 days and custom date ranges with per-clinic/person persistence, exact range loading, future-date limits, Apply/Cancel and All-tab reset. Calendar retains grid layouts and updates shared dates on navigation. Large-range requests run sequentially and stop remaining parts when dates change. All 75 targeted reported tests and 14-file Biome checks pass; independent Sonnet 5.5 medium review found a Next navigation edge case and range-load concern, both addressed, with no remaining findings in focused follow-up. No typecheck, build, browser validation or product push performed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
