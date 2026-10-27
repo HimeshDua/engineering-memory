@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-403-DEDUPE",
   "title": "Deduplicate fax and referral stack helpers",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "refactor/sdev-403-dedupe",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-403-dedupe",
   "claimId": "8cc52074-f23b-4daf-9354-cd2536d6cbb1",
   "startedAt": "2026-10-27T14:37:29.1396115+05:00",
-  "updatedAt": "2026-10-27T16:48:32.7823894+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-10-27T11:55:08Z",
+  "completedAt": "2026-10-27T11:55:08Z",
   "fixCount": 6,
   "relatedTaskIds": [],
   "overlapDecision": "User explicitly requested dedupe of PRs 457-469 and 473-481. This follow-up starts at the verified stack tip and preserves all existing branches and worktrees.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "457",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/457",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "feat/sdev-403-01-core-tasks",
     "title": "[1/22] SDEV-403: read fax and referral jobs as work Tasks",
-    "updatedAt": "2026-10-27T11:47:15Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-10-27T11:55:11Z",
+    "mergedAt": "2026-10-27T11:55:08Z",
+    "closedAt": "2026-10-27T11:55:08Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-All 22 existing fax and referral PRs now include the reviewed frontend, API and shared-code dedupe, with commit history and stack bases preserved.
+Removed duplicated fax and referral logic, then resolved and pushed the full PR stack and umbrella while preserving the latest lab workflows.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -89,6 +89,7 @@ Not established yet.
 - Independent Opus 5.5 high review caught a referral hold caller omitted by the initial restriction. Fixed with a tracking-Task focus boundary; focused Opus follow-up confirmed resolution with no actionable findings.
 - Final live PR-attached check snapshot confirms both checks passed on all 21 PRs other than 457. PR457 still has a cancelled validation timeout, explicitly ignored at the users request. Monitoring completed and every app-owned PR watch stopped. No CI code changes or local execution checks were needed.
 - Latest merge: lint passed on nine resolution files. Initial focused run passed 104 tests but two suites could not load the new lab caller of removed resumeStaffTask. Migrated that caller to core resumeWorkTask; reran only those two affected suites, with 44 tests passed. Total148 distinct focused tests passed across seven files. No duplicate review, full suite, typecheck or build.
+- Sequential merge checks: PR459 96 tests/3 files, PR464 52/2, PR467 32/1, PR473 32/1, PR475 35/1, PR480 18/3, PR481 18/3; all passed. Scoped Biome checks passed with non-blocking existing warnings on Inbox files, and cached whitespace checks passed. Umbrella tree equality proved all files match the checked final stack. No duplicate review, typecheck, build, full suite, server, or browser run.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -108,6 +109,8 @@ Not established yet.
 - 2026-10-27T16:34:39.7775178+05:00 — Change-request branch mismatch accepted: User explicitly requested resolving and pushing PR457 conflicts from the existing claimed stack worktree; task branch remains the separate dedupe branch.
 - 2026-10-27T16:48:28.3684045+05:00 — User reported remaining conflicts. PR metadata showed stale dev SHA27237c4e7, but live refs had advanced through lab sign-off, critical results and permissions to da3bdd784. Merged the actual live ref and resolved five files plus necessary lab caller/timing/classification adaptations, retaining both lab and fax workflows. Pushed 1cbf149d7; GitHub now reports MERGEABLE with matching actual dev SHA. CI state is separate and was not awaited.
 - 2026-10-27T16:48:32.7823894+05:00 — Change-request branch mismatch accepted: User requested remaining PR457 conflicts resolved from the existing claimed stack worktree; task branch remains separate.
+- 2026-10-27T17:07:04.9724750+05:00 — Updated and pushed all 21 downstream branches, PR458-469 and PR473-481, in order with normal merges. Manual conflicts preserved lab sign-off/printing/call release alongside fax/referral workspaces and kept removal of both legacy pages with Today navigation. Merged final stack into umbrella PR403, pushed 3c540f9c0, with exact tree equality to PR481 0fd14717e2. GitHub reports all 21 open stack PRs and umbrella MERGEABLE; PR457 is merged. CI after these pushes was not awaited. Task branch restored clean.
+- 2026-10-27T11:55:08Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
