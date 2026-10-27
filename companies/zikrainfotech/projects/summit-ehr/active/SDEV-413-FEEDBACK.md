@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-413-today-feedback",
   "claimId": "241c05aa-2e83-4135-97fb-09a9ee40e948",
   "startedAt": "2026-10-27T17:10:46.7336027+05:00",
-  "updatedAt": "2026-10-27T17:34:06.4458947+05:00",
+  "updatedAt": "2026-10-27T17:48:54.8970530+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -73,6 +73,10 @@ No fixes recorded yet.
 - 2026-10-27T17:31:02.5478773+05:00 — Commit 61e95622a on fix/sdev-413-today-feedback; not pushed, no PR yet
 - 2026-10-27T17:34:02.1682050+05:00 — Codex Sol second opinion found 3 real issues (calendar error hid Needs review, empty day auto-switched a Needs review link to Schedule, now line lost at a day/page boundary); all fixed, boundary covered by a new test that fails before the fix
 - 2026-10-27T17:34:06.4458947+05:00 — Handoff: amended single commit on fix/sdev-413-today-feedback, not pushed, no PR; browser check and after screenshot still owed
+- 2026-10-27T17:41:25.5918102+05:00 — Audit follow-ups: fixed schedule minute refresh, open-card reconcile (also fixes linked visits lacking status), schedule dedupe, copy join link before send; rejected #1 (desk never starts visits, tested design); #7 rebook persistence needs a product decision
+- 2026-10-27T17:48:48.3916406+05:00 — Codex delta review: in-flight reload could swap the visit under an open reschedule (fixed by freezing while editing); rebook read never refreshed and read full history (fixed: minute refresh, one record per no-show)
+- 2026-10-27T17:48:51.4179626+05:00 — Rebook rule (user chose derive): no-show is rebooked when the patient has a later pending/booked/arrived/checked-in/fulfilled visit in the clinic
+- 2026-10-27T17:48:54.8970530+05:00 — Handoff: single amended commit on fix/sdev-413-today-feedback, not pushed, no PR; browser check and after screenshot owed; today-sheet DOM test flaked once, passed 3 reruns
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

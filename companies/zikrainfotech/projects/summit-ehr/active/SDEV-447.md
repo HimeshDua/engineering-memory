@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-447-inbox-messages",
   "claimId": "7c495039-5ada-494e-a5a3-a6757454c704",
   "startedAt": "2026-10-27T16:13:08.8732112+05:00",
-  "updatedAt": "2026-10-27T17:29:19.4898485+05:00",
+  "updatedAt": "2026-10-27T17:47:22.6313109+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -66,6 +66,7 @@ No fixes recorded yet.
 - 2026-10-27T17:29:04.5907243+05:00 — Round 2: merged new feat/sdev-403-fax-inbox then origin/dev (nav.ts took umbrella side); fixed onSigned type from the dev merge (64ddb9446). Commit 884d1a595: reusable components/messages (thread, composer, panel, hooks), browser fake API behind PortalMessagesSource, Unread/STAT filters, tab unread badge, Retry failed text, Ctrl/Cmd+Enter.
 - 2026-10-27T17:29:13.3958559+05:00 — Fake data must be removed before any PR; local audit at .tmp/sdev-447/fake-data-audit.md in the worktree lists files, the empty-source replacement and a grep check.
 - 2026-10-27T17:29:19.4898485+05:00 — Codex review round 2 found 3 real issues (fake overwrote other tabs, failed send lost with newer draft, held row bypassed STAT filter); all fixed with tests. 290 related tests, typecheck and lint pass; no browser check.
+- 2026-10-27T17:47:22.6313109+05:00 — Commit a9f44922f: Inbox tabs get their own full-width row (equal columns), actions moved beside search in all four views; single composer with Reply/Team note modes and per-mode drafts. 292 related tests, typecheck, lint pass. Branch web runs on :3002 (.tmp/msg-web).
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
