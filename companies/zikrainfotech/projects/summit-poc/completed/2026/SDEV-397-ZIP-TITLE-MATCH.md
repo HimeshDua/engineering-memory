@@ -5,14 +5,14 @@
   "projectId": "summit-poc",
   "taskId": "SDEV-397-ZIP-TITLE-MATCH",
   "title": "Restore ZIP lookup for custom form titles like 'ZIP / postal code'",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-poc",
   "branch": "fix/sdev-397-zip-title-match",
   "worktree": "/home/hems/projects/summit-poc/.worktrees/sdev-397-zip-title-match",
   "claimId": "c0ab26f1-fbad-4822-a65a-0f7de8366fac",
   "startedAt": "2026-10-19T17:19:40.5966777+05:00",
-  "updatedAt": "2026-10-20T23:07:09.0674234+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-10-27T22:42:02.4490852+05:00",
+  "completedAt": "2026-10-27T22:42:02.4490852+05:00",
   "fixCount": 3,
   "relatedTaskIds": [],
   "overlapDecision": "Follow-up to merged PR 142: regression found in stage review; no open PR touches field-rules title matching",
@@ -85,6 +85,7 @@ PR 142 replaced substring title matching with exact compact titles (TITLE_ROLES)
 - 2026-10-19T17:45:21.0011964+05:00 — Codex Sol review found 'Post code' no longer matched (trailing 'code' dropped leaving 'post'); fixed by joining post+code; amended to 38b77857; 25 tests + typecheck pass.
 - 2026-10-19T18:28:50.4758898+05:00 — Handoff: PR 146 open into dev, awaiting review. No browser check; needs a custom form with a 'ZIP / postal code' field on staging after merge.
 - 2026-10-20T23:07:09.0674234+05:00 — Status 2026-10-20: PR 146 still draft ([Don't merge]) and open, branch pushed, worktree clean. Needs a staging check with a custom 'ZIP / postal code' field after merge.
+- 2026-10-27T22:42:02.4490852+05:00 — Task closed as completed: Closed on user request 2026-10-27: fix judged not needed; PR 146 left as a draft marked Don't merge.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
