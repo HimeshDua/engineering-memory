@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr",
   "claimId": "241c05aa-2e83-4135-97fb-09a9ee40e948",
   "startedAt": "2026-10-27T17:10:46.7336027+05:00",
-  "updatedAt": "2026-10-28T18:48:42.7204436+05:00",
+  "updatedAt": "2026-10-28T22:04:09.6710375+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Resolved all 11 review threads on PRs 491-494 and pushed the approved PR 493 base merge; targeted tests pass and final CI is monitored.
+Schedule feedback fixes now remember date ranges, keep views current, clarify unfinished visits and support rebooking; all six split PRs have merged.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -129,6 +129,7 @@ No fixes recorded yet.
 - 2026-10-28T16:51:01.1575551+05:00 — User approved regular merge of updated 492 branch into 493 and push. Applied the prepared shared-label resolution; full merged tree exactly matches the preview that passed 104 targeted tests and lint. Pushed c7779ce4b to PR 493. No PR merged. PR 494 prior head 3ee36276c passed both checks; its watch stopped.
 - 2026-10-28T18:37:24.1324484+05:00 — Resolved PR 499 conflicts by merging dev into the Schedule rename branch. Kept new rebooking and unfinished-status files under schedule, preserved both regression tests and the renamed shell route. Targeted tests: 43 list/rebooking and 1 redirect passed; Biome passed five conflict files; no remaining conflict markers. Pushed merge commit 79a048964.
 - 2026-10-28T18:48:42.7204436+05:00 — PR 499 CI failed on an existing status-clock test because its first render crossed a 40 ms real-time expiry. Froze wall time during render and advanced it only after the pre-expiry assertion, preserving the real timer update check. The targeted test passed 20 consecutive runs and targeted Biome passed; production code unchanged.
+- 2026-10-28T22:04:09.6710375+05:00 — Live GitHub refresh confirms all six feedback split PRs (490-494 and 499) merged on 2026-10-28. Draft umbrella PR489 remains open; original umbrella PR441 also remains open and must be preserved. The clean root checkout and its cached origin branch are both at 4b3ea4bc7, including clearer Unfinished rows, pager spacing and remembered visit-list date ranges. These later umbrella commits are not claimed as merged. No application checks were rerun.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

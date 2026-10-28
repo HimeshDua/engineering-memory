@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr",
   "claimId": "a6d134e0-79c6-44a9-9872-1f58be980afd",
   "startedAt": "2026-10-21T01:05:46.3123962+05:00",
-  "updatedAt": "2026-10-27T22:08:30.6842792+05:00",
+  "updatedAt": "2026-10-28T22:04:06.8091382+05:00",
   "completedAt": null,
   "fixCount": 6,
   "relatedTaskIds": [],
@@ -218,6 +218,7 @@ Separate fax and referral workflows needed the staff Inbox model; Medplum first-
 - 2026-10-27T21:38:42.6397629+05:00 — Both approved cleanup review threads are resolved. The pre-change source backups were archived privately under /home/hems/work-artifacts, linked to SDEV-403: helper artifact 0f5cca7c999df1de6a86bf8e6353716b4cd85a9dfa8fd056ab7f96f964d9591c and dialog artifact 1a92e6c0625386a8afb7effbd88d20bbbd349e6a0264629bbf87cd4e14d86b21. No artifact metadata export or publication was authorized. All 48 distinct targeted tests pass, all existing tests retained, no old module/component references remain, and main checkout is clean. Fresh T3 watches will cover the nine updated stack PRs and review umbrella.
 - 2026-10-27T21:46:23.5546967+05:00 — Approved cleanup CI is complete. Verified both checks passed at each current updated head: 473 58e5c16, 474 99ad62e, 475 ef95083, 476 f93b9c6, 477 bf964de, 478 7e9b0fb, 479 e3cf1dd, 480 14df186, 481 18202ad, and review umbrella 403 fddd049. All source changes are pushed and the final stack and umbrella trees match. Both cleanup threads are resolved and all watches stopped. Scheduler follow-up on461 remains deferred;19 historical threads on merged457-458 were not reverified, so no all-comments-resolved claim.
 - 2026-10-27T22:08:30.6842792+05:00 — User flagged the same two473/479 cleanup threads as remaining. Read current GitHub thread bodies and exact heads; both requested source changes are already pushed:47358e5c16e3 owns helper in Inbox/_lib, old path absent;479e3cf1dd81 has no unused dialog component. Confirmed final consumer uses the relative helper import and GitHub diff reflects current files. Threads had been reopened, so resolved both again. No code edits, new commits, new pushes or executable checks were needed; existing tested heads are unchanged.
+- 2026-10-28T22:04:06.8091382+05:00 — Live GitHub refresh: split parts 1-16 are merged, including PR473, PR474 and PR475 on 2026-10-28. Parts 17-22 (PR476-481) and animation follow-up PR501 remain open. Draft umbrella PR403 remains open and must be preserved. PR476 conflict-resolution head is 01296bc5d; its task is PR-476-CONFLICTS. No application checks were run for this memory update.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

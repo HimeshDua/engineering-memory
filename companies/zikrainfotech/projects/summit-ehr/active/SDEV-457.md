@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-457-summi-universal",
   "claimId": "b8d8f159-55c0-4f99-a86f-b1f85eb4189c",
   "startedAt": "2026-10-26T21:39:45.5065582+05:00",
-  "updatedAt": "2026-10-28T21:51:59.9374689+05:00",
+  "updatedAt": "2026-10-28T22:04:14.8030604+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Plush Summi appears on the 404 and crash pages and on staff list pages that are empty or have no match, so dead ends and empty lists feel guided instead of blank.
+Plush Summi guides staff through sign-in, errors, empty lists, no search results and schedule setup, with work still local.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -114,6 +114,7 @@ No fixes recorded yet.
 - 2026-10-28T18:45:00.1510684+05:00 — 404/crash: wrapped in ThemeProvider (logo half-missing under OS dark mode was a dev bug: standalone documents had no theme class), card restyled as a settings tray, logo out of flow so Summi+card centre on screen. Sign-in: plush body A (fuzzy) chosen; frames look/shut/happy/oops; SVG eyes, gaze, float, sway and nope shake removed; frame picker is a pure tested function.
 - 2026-10-28T21:17:32.5543637+05:00 — Schedule setup cards (attention dialog and calendar lock) now show calm Summi instead of the warning/calendar icon tile; Summi sits on a wrapper outside the scrolling dialog. Browser-checked light, dark and a 640px-tall viewport.
 - 2026-10-28T21:51:50.9299031+05:00 — Merged origin/dev (12 commits, today->schedule rename) and open PR 403 branch feat/sdev-403-fax-inbox (unified fax+referral Inbox) into the umbrella at the user's request; resolved nav.ts imports, ui-shell test (/ai hidden, no /fax or /referrals nav), took the PR's deletion of referral-tracker. Split PRs must exclude PR 403's diff.
+- 2026-10-28T22:04:14.8030604+05:00 — Refresh verified a clean Summi worktree at 873d77f6e on feat/sdev-457-summi-universal. Latest commit gives empty-list trays clearer search text and a way out. Live remote lookup found no branch and the open PR list has no Summi PR. Dev and the PR403 umbrella are merged into this local branch; eventual splits must exclude the PR403 changes. Existing verification remains historical; no application checks were rerun.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
