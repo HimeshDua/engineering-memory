@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-457-summi-universal",
   "claimId": "b8d8f159-55c0-4f99-a86f-b1f85eb4189c",
   "startedAt": "2026-10-26T21:39:45.5065582+05:00",
-  "updatedAt": "2026-10-28T22:10:02.4538556+05:00",
+  "updatedAt": "2026-10-28T22:12:32.3528145+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -93,6 +93,7 @@ No fixes recorded yet.
 - tsc clean; biome lint+format clean on edited files; application-fallback tests 5 pass; auth tests 21 pass (agent run); curl /signin 200 lists all seven plush frames; /nope serves the tray card. No browser check by me.
 - Headless Chromium on :3000 (2026-10-28): 404 centred light/dark/phone with theme class; sign-in frames open>look>shut>oops>happy switch live; no-match on Patients, Schedule list, Inbox faxes, Library, Intake forms; calm Nothing booked light/dark with summi-blink 5s, reduced motion stays still; /start/<bad> 404 shows oops. No fixes needed.
 - tsc clean after both merges; ui-shell 10 pass; patient-empty-state 5, empty-list 2, data-table 11, referrals-view 22, inbox 39, faxes-view 8, inbox-location 1 pass; browser: Inbox tasks/faxes/referrals and Patients no-match in light+dark, Clear search empties the box and restores the list; only API failure is the expected local 503 fax-not-configured.
+- Codex second opinion (gpt-6.1-sol medium) found one real issue: paused or reduced-motion sign-in kept the render loop running after a pointer move (parDone compared to the pointer target, not the eased goal). Fixed; browser count of idle frames is now 0 with reduced motion.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff

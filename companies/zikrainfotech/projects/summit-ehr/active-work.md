@@ -10,7 +10,17 @@
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-457-summi-universal`
 - Change request: Not opened
 - Fixes recorded: 0
-- Updated: 2026-10-28T22:10:02.4538556+05:00
+- Updated: 2026-10-28T22:12:32.3528145+05:00
+
+## PR-477-501-CONFLICTS: Resolve remaining SDEV-403 stack conflicts
+
+- Status: In Progress
+- Related tasks: None
+- Branch: `fix/pr-477-conflicts`
+- Worktree: `/home/hems/projects/summit-ehr/.worktrees/pr-477-conflicts`
+- Change request: Not opened
+- Fixes recorded: 0
+- Updated: 2026-10-28T22:11:46.3347482+05:00
 
 ## SDEV-403: Fax and Referral Claude Suggestion as Inbox
 
