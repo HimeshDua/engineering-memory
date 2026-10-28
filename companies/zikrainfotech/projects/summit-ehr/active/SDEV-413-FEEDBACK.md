@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr",
   "claimId": "241c05aa-2e83-4135-97fb-09a9ee40e948",
   "startedAt": "2026-10-27T17:10:46.7336027+05:00",
-  "updatedAt": "2026-10-27T23:21:30.0815955+05:00",
+  "updatedAt": "2026-10-28T16:46:03.2265466+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": true,
     "sourceBranch": "fix/sdev-413-today-feedback",
     "title": "SDEV-413: Today feedback (review umbrella)",
-    "updatedAt": "2026-10-27T17:20:11Z",
+    "updatedAt": "2026-10-27T18:27:50Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-List remembers Today, Last 7 days, Last 30 days or custom dates per clinic and person; Calendar keeps its layouts, date changes select All, and future navigation is blocked.
+Resolved all 11 review threads on PRs 491-494, reduced repeated calendar reads, and prevented unsafe rebooking offers; PR 493 base sync awaits merge approval.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -50,7 +50,7 @@ Not established yet.
 
 ## Decisions
 <!-- engineering-memory:decisions:start -->
-- None recorded.
+- Review PRs 490 through 494 in order; finish targeted verification and push before moving on; revisit CI after the complete feedback lap. Preserve stack branches and do not merge.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -120,6 +120,11 @@ No fixes recorded yet.
 - 2026-10-27T23:09:53.3837673+05:00 — Task resumed.
 - 2026-10-27T23:13:49.8782265+05:00 — Codex Sol medium reviewed #490-#494 and #499: 2 approved, 4 real findings fixed and pushed (settings reread after poll, walk-in books today, Not begun reason, rebook refetch); titles now n/6
 - 2026-10-27T23:21:30.0815955+05:00 — Implemented List Today, Last 7 days, Last 30 days and custom date ranges with per-clinic/person persistence, exact range loading, future-date limits, Apply/Cancel and All-tab reset. Calendar retains grid layouts and updates shared dates on navigation. Large-range requests run sequentially and stop remaining parts when dates change. All 75 targeted reported tests and 14-file Biome checks pass; independent Sonnet 5.5 medium review found a Next navigation edge case and range-load concern, both addressed, with no remaining findings in focused follow-up. No typecheck, build, browser validation or product push performed.
+- 2026-10-28T16:27:50.2168606+05:00 — PR feedback lap 490-494: 490 has no feedback and green CI; 491 storage-event subscription fix pushed as 825961788, 9 targeted tests and Biome pass, thread resolved. Saved sequential feedback then CI lap preference in shared WSL Codex and Claude profile.
+- 2026-10-28T16:35:11.8794107+05:00 — PR 492 pushed as 49769f94d; all five review threads resolved. Shared calendar search, view list and date stepping; preserved current-day walk-in offers and accurate past waiting wording. 99 targeted tests, schedule and refresh checks, Biome and read-only Sol review passed. Existing tel-link test navigation caused test pollution and was isolated without changing app behavior.
+- 2026-10-28T16:39:35.8881838+05:00 — PR 493 pushed as ff85f9b15; three review threads resolved. Unfinished polling now runs only on the visible list tab; range type and labels are shared. 55 targeted tests plus 33 Today list tests, Biome and read-only Sol review passed.
+- 2026-10-28T16:44:43.4350504+05:00 — PR 494 pushed as 3ee36276c and both threads resolved. Rebooking snapshots preserve known answers and block unanswered or failed reads; searches grouped per patient. Eight query-state tests, five lookup tests, 34 list tests and Biome pass. CI lap: 491 and 492 green; 493 conflicts with updated 492 base; 494 checks running. Preparing 493 base-sync resolution for required merge approval.
+- 2026-10-28T16:46:03.2265466+05:00 — Prepared exact PR 493 base-sync resolution in detached .worktrees/pr493-base-preview without changing the PR branch. One status-text conflict resolved by retaining shared labels. 104 targeted tests, targeted Biome and staged whitespace checks pass. Approval requested under Git and PRs merge rule. PR 494 check passed; validate still running.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
