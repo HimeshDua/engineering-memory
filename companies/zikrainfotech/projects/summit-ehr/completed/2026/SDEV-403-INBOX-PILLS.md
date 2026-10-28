@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-403-INBOX-PILLS",
   "title": "Restore animated Inbox filter selection",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "fix/sdev-403-inbox-pill-animation",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-403-pill-animation",
   "claimId": "a6c44728-3ab7-4fc7-a80d-69fe9c1c26a1",
   "startedAt": "2026-10-28T17:24:50.7623887+05:00",
-  "updatedAt": "2026-10-28T17:16:40Z",
-  "completedAt": null,
+  "updatedAt": "2026-10-28T17:27:08Z",
+  "completedAt": "2026-10-28T17:27:08Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "User-requested visual regression follow-up in an isolated checkout; parent task remains bound to the root checkout and no existing branch is changed.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "501",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/501",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "fix/sdev-403-inbox-pills-on-480",
     "title": "[23/23] SDEV-403: Fix/Restore animated filter pill selection",
-    "updatedAt": "2026-10-28T17:16:40Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-10-28T17:27:11Z",
+    "mergedAt": "2026-10-28T17:27:08Z",
+    "closedAt": "2026-10-28T17:27:08Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -77,6 +77,8 @@ No fixes recorded yet.
 - 2026-10-28T17:39:51.6090061+05:00 — User approved opening a new stacked PR on #480. Preserved original local branch, created fix/sdev-403-inbox-pills-on-480 from exact #480 head 3e4dad75b, and cherry-picked only the pill fix as 19a758f0c. Pushed and opened PR501 against feat/sdev-403-21-remove-fax-page; exactly two UI files changed. All 59 targeted tests passed on this base (39 Inbox, 20 referral view); scoped Biome passed with one pre-existing suppression warning and diff whitespace check passed. PR501 is linked to T3; CI validate/check are in progress. PR481 remains a sibling and has not been updated. No merge performed.
 - 2026-10-28T17:44:09.8710922+05:00 — User corrected requested PR base to #481. Changing only PR501 base would include unrelated newer PR480 fax fixes. Prepared clean local branch fix/sdev-403-inbox-pills-on-481 at de9e0aab8 from exact PR481 head 18202ada1; only the two filter animation files differ. Its complete Git tree matches previously tested local commit 7fa6cf92e exactly (61 focused tests already passed); fresh whitespace check passed. Original PR501 branch and 19a758f0c retained as backup. Remote PR501 remains unchanged pending explicit force-with-lease approval, required by AGENTS risky-actions rule. No force push or retarget performed. Resume validation reports original task branch binding; record append retained task context.
 - 2026-10-28T22:04:07.7436703+05:00 — Live refresh confirms PR501 remains open on fix/sdev-403-inbox-pills-on-480. The clean local worktree is on fix/sdev-403-inbox-pills-on-481 at de9e0aab8. The earlier approval requirement for replacing the remote branch is unresolved in this record; this refresh performed no force push or PR retarget.
+- 2026-10-28T22:36:38.0856371+05:00 — Live GitHub verification confirms PR501 merged into dev at 2026-10-28T17:27:08Z. The earlier pending remote-update and approval notes are historical; the animated filter-pill fix is delivered. This refresh changed no branches and ran no application checks.
+- 2026-10-28T17:27:08Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
