@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "PR-476-CONFLICTS",
   "title": "Resolve PR 476 merge conflicts",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "fix/pr-476-conflicts",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/pr-476-conflicts",
   "claimId": "73637527-4034-46e1-adfb-8815e5f980b8",
   "startedAt": "2026-10-28T21:52:10.4453714+05:00",
-  "updatedAt": "2026-10-28T22:04:05.7629523+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-10-28T17:07:26Z",
+  "completedAt": "2026-10-28T17:07:26Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Dedicated conflict-only update for PR 476; other inbox and Today feature work is unchanged.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "476",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/476",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "feat/sdev-403-17-referrals-tab",
     "title": "[17/22] SDEV-403: Referrals tab",
-    "updatedAt": "2026-10-28T16:55:21Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-10-28T17:07:29Z",
+    "mergedAt": "2026-10-28T17:07:26Z",
+    "closedAt": "2026-10-28T17:07:26Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -73,6 +73,7 @@ No fixes recorded yet.
 - 2026-10-28T21:52:10.4453714+05:00 — Task claimed.
 - 2026-10-28T22:04:03.3768690+05:00 — Change-request branch mismatch accepted: Conflict-resolution worktree fix/pr-476-conflicts produced commit 01296bc5d, verified as the live head of PR476 on feat/sdev-403-17-referrals-tab. Preserve the conflict worktree binding.
 - 2026-10-28T22:04:05.7629523+05:00 — Memory refresh verified PR476 is open against dev with head 01296bc5dd8ccb87bd9ef725f824cc4c44a9801d, matching the clean local conflict worktree. The prior task summary records an approved push and 66 passing focused tests; those tests were not rerun during this refresh.
+- 2026-10-28T17:07:26Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

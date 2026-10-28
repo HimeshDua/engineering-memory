@@ -10,7 +10,17 @@
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-457-summi-universal`
 - Change request: Not opened
 - Fixes recorded: 0
-- Updated: 2026-10-28T22:04:14.8030604+05:00
+- Updated: 2026-10-28T22:10:02.4538556+05:00
+
+## SDEV-403: Fax and Referral Claude Suggestion as Inbox
+
+- Status: Change Open
+- Related tasks: None
+- Branch: `dev`
+- Worktree: `/home/hems/projects/summit-ehr`
+- Change request: github #403 (draft): https://github.com/Summit-EHR/summit-ehr/pull/403
+- Fixes recorded: 6
+- Updated: 2026-10-28T22:09:40.5232001+05:00
 
 ## SDEV-447: MSG-07: Messages view in the Inbox (patient conversation)
 
@@ -41,23 +51,3 @@
 - Change request: github #501 (open): https://github.com/Summit-EHR/summit-ehr/pull/501
 - Fixes recorded: 0
 - Updated: 2026-10-28T22:04:07.7436703+05:00
-
-## SDEV-403: Fax and Referral Claude Suggestion as Inbox
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `dev`
-- Worktree: `/home/hems/projects/summit-ehr`
-- Change request: github #403 (draft): https://github.com/Summit-EHR/summit-ehr/pull/403
-- Fixes recorded: 6
-- Updated: 2026-10-28T22:04:06.8091382+05:00
-
-## PR-476-CONFLICTS: Resolve PR 476 merge conflicts
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `fix/pr-476-conflicts`
-- Worktree: `/home/hems/projects/summit-ehr/.worktrees/pr-476-conflicts`
-- Change request: github #476 (open): https://github.com/Summit-EHR/summit-ehr/pull/476
-- Fixes recorded: 0
-- Updated: 2026-10-28T22:04:05.7629523+05:00

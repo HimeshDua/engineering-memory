@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-457-summi-universal",
   "claimId": "b8d8f159-55c0-4f99-a86f-b1f85eb4189c",
   "startedAt": "2026-10-26T21:39:45.5065582+05:00",
-  "updatedAt": "2026-10-28T22:04:14.8030604+05:00",
+  "updatedAt": "2026-10-28T22:10:02.4538556+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -115,6 +115,12 @@ No fixes recorded yet.
 - 2026-10-28T21:17:32.5543637+05:00 — Schedule setup cards (attention dialog and calendar lock) now show calm Summi instead of the warning/calendar icon tile; Summi sits on a wrapper outside the scrolling dialog. Browser-checked light, dark and a 640px-tall viewport.
 - 2026-10-28T21:51:50.9299031+05:00 — Merged origin/dev (12 commits, today->schedule rename) and open PR 403 branch feat/sdev-403-fax-inbox (unified fax+referral Inbox) into the umbrella at the user's request; resolved nav.ts imports, ui-shell test (/ai hidden, no /fax or /referrals nav), took the PR's deletion of referral-tracker. Split PRs must exclude PR 403's diff.
 - 2026-10-28T22:04:14.8030604+05:00 — Refresh verified a clean Summi worktree at 873d77f6e on feat/sdev-457-summi-universal. Latest commit gives empty-list trays clearer search text and a way out. Live remote lookup found no branch and the open PR list has no Summi PR. Dev and the PR403 umbrella are merged into this local branch; eventual splits must exclude the PR403 changes. Existing verification remains historical; no application checks were rerun.
+- 2026-10-28T22:09:32.1836131+05:00 — After screenshot (Inbox tasks empty (calm)): C:\Users\User\Pictures\demo-shots\week-of-2026-10-26\SDEV-457-after.png
+- 2026-10-28T22:09:37.5311354+05:00 — After screenshot (Inbox referrals no match): C:\Users\User\Pictures\demo-shots\week-of-2026-10-26\SDEV-457-after-2.png
+- 2026-10-28T22:09:44.6192755+05:00 — After screenshot (404 page): C:\Users\User\Pictures\demo-shots\week-of-2026-10-26\SDEV-457-after-3.png
+- 2026-10-28T22:09:50.5116919+05:00 — After screenshot (Schedule list no match): C:\Users\User\Pictures\demo-shots\week-of-2026-10-26\SDEV-457-after-4.png
+- 2026-10-28T22:09:58.4074867+05:00 — After screenshot (Schedule list Nothing booked): C:\Users\User\Pictures\demo-shots\week-of-2026-10-26\SDEV-457-after-5.png
+- 2026-10-28T22:10:02.4538556+05:00 — After screenshot (Sign-in plush Summi (dark)): C:\Users\User\Pictures\demo-shots\week-of-2026-10-26\SDEV-457-after-6.png
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
