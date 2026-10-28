@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-457-summi-universal",
   "claimId": "b8d8f159-55c0-4f99-a86f-b1f85eb4189c",
   "startedAt": "2026-10-26T21:39:45.5065582+05:00",
-  "updatedAt": "2026-10-28T22:12:32.3528145+05:00",
+  "updatedAt": "2026-10-28T22:30:13.2720035+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -69,6 +69,7 @@ Not established yet.
 - Search frame drawn with Codex from peek-wave-mid (variant B: eye seen through a green plush lens), pasted back with .tmp/summi-mascot/tools/{align,frame}.mjs (crop 135,48,1267x934 to 384x283).
 - Sign-in art replaces files in place (summi-body/props/small.webp) so nothing is deleted; oops replaces the head shake; oops shows even with motion paused since a frame swap is feedback, not motion.
 - Empty lists use the tray (option B): full-width bg-muted/60 tray with Summi peeking over it, title names the search, and a way-out button (Clear search, Show all kinds, Show all referrals). Floating bordered card rejected as bad UX (reads as an orphan popup). patientEmptyState now takes the search text, not a boolean.
+- Sign-in Summi: eyeless plush body plus two eye sprites that follow the pointer, or the caret while typing; shut, smile and oops stay whole-frame swaps; the look frame was removed. Paused or reduced motion keeps the eyes centred.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -94,6 +95,7 @@ No fixes recorded yet.
 - Headless Chromium on :3000 (2026-10-28): 404 centred light/dark/phone with theme class; sign-in frames open>look>shut>oops>happy switch live; no-match on Patients, Schedule list, Inbox faxes, Library, Intake forms; calm Nothing booked light/dark with summi-blink 5s, reduced motion stays still; /start/<bad> 404 shows oops. No fixes needed.
 - tsc clean after both merges; ui-shell 10 pass; patient-empty-state 5, empty-list 2, data-table 11, referrals-view 22, inbox 39, faxes-view 8, inbox-location 1 pass; browser: Inbox tasks/faxes/referrals and Patients no-match in light+dark, Clear search empties the box and restores the list; only API failure is the expected local 503 fax-not-configured.
 - Codex second opinion (gpt-6.1-sol medium) found one real issue: paused or reduced-motion sign-in kept the render loop running after a pointer move (parDone compared to the pointer target, not the eased goal). Fixed; browser count of idle frames is now 0 with reduced motion.
+- Browser on :3000: week-view chips blur under the setup card in light and dark (before: sharp). Sign-in eyes follow pointer and caret in light and dark, password shuts them, paused and reduced motion keep them still, 0 idle frames. Auth tests 21 pass, schedule-calendar test passes, tsc clean, biome clean on edited files.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -122,6 +124,7 @@ No fixes recorded yet.
 - 2026-10-28T22:09:50.5116919+05:00 — After screenshot (Schedule list no match): C:\Users\User\Pictures\demo-shots\week-of-2026-10-26\SDEV-457-after-4.png
 - 2026-10-28T22:09:58.4074867+05:00 — After screenshot (Schedule list Nothing booked): C:\Users\User\Pictures\demo-shots\week-of-2026-10-26\SDEV-457-after-5.png
 - 2026-10-28T22:10:02.4538556+05:00 — After screenshot (Sign-in plush Summi (dark)): C:\Users\User\Pictures\demo-shots\week-of-2026-10-26\SDEV-457-after-6.png
+- 2026-10-28T22:30:09.8088856+05:00 — Fixed: on the Schedule week view, appointment chips (z-index 10 plus column) painted over the setup overlays (z-10); the calendar wrapper is now isolate.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

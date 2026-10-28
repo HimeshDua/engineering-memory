@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/pr-477-conflicts",
   "claimId": "25fac2eb-09fa-4c13-967a-3bae4c77a40c",
   "startedAt": "2026-10-28T22:11:46.3347482+05:00",
-  "updatedAt": "2026-10-28T22:11:46.3347482+05:00",
+  "updatedAt": "2026-10-28T22:25:28.9334721+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Not recorded yet.
+Updated PRs 477 through 481 and 501 with their current bases, preserving referral actions, parsed contacts, fax resend controls and discard Undo. Focused checks passed before each push; final CI is pending.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -60,6 +60,7 @@ No fixes recorded yet.
 ## Progress and handoff
 <!-- engineering-memory:progress:start -->
 - 2026-10-28T22:11:46.3347482+05:00 — Task claimed.
+- 2026-10-28T22:25:28.9334721+05:00 — PR 481 CI exposed two type imports from a deleted module. Moved ReferralActor to the surviving draft module; lint and 12 focused tests pass. CI will rerun typechecking.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

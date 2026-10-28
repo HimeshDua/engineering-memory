@@ -10,7 +10,7 @@
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-457-summi-universal`
 - Change request: Not opened
 - Fixes recorded: 0
-- Updated: 2026-10-28T22:12:32.3528145+05:00
+- Updated: 2026-10-28T22:30:13.2720035+05:00
 
 ## PR-477-501-CONFLICTS: Resolve remaining SDEV-403 stack conflicts
 
@@ -20,7 +20,17 @@
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/pr-477-conflicts`
 - Change request: Not opened
 - Fixes recorded: 0
-- Updated: 2026-10-28T22:11:46.3347482+05:00
+- Updated: 2026-10-28T22:25:28.9334721+05:00
+
+## SDEV-403-INBOX-PILLS: Restore animated Inbox filter selection
+
+- Status: Change Open
+- Related tasks: None
+- Branch: `fix/sdev-403-inbox-pill-animation`
+- Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-403-pill-animation`
+- Change request: github #501 (open): https://github.com/Summit-EHR/summit-ehr/pull/501
+- Fixes recorded: 0
+- Updated: 2026-10-28T17:16:40Z
 
 ## SDEV-403: Fax and Referral Claude Suggestion as Inbox
 
@@ -51,13 +61,3 @@
 - Change request: github #489 (draft): https://github.com/Summit-EHR/summit-ehr/pull/489
 - Fixes recorded: 0
 - Updated: 2026-10-28T22:04:09.6710375+05:00
-
-## SDEV-403-INBOX-PILLS: Restore animated Inbox filter selection
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `fix/sdev-403-inbox-pill-animation`
-- Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-403-pill-animation`
-- Change request: github #501 (open): https://github.com/Summit-EHR/summit-ehr/pull/501
-- Fixes recorded: 0
-- Updated: 2026-10-28T22:04:07.7436703+05:00
