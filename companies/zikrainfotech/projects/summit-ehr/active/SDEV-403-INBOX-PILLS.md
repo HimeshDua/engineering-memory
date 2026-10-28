@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-403-pill-animation",
   "claimId": "a6c44728-3ab7-4fc7-a80d-69fe9c1c26a1",
   "startedAt": "2026-10-28T17:24:50.7623887+05:00",
-  "updatedAt": "2026-10-28T13:26:40Z",
+  "updatedAt": "2026-10-28T16:32:46Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -23,8 +23,8 @@
     "state": "open",
     "isDraft": false,
     "sourceBranch": "fix/sdev-403-inbox-pills-on-480",
-    "title": "fix(inbox): restore animated filter pill selection",
-    "updatedAt": "2026-10-28T13:26:40Z",
+    "title": "[23/23] SDEV-403: Fix/Restore animated filter pill selection",
+    "updatedAt": "2026-10-28T16:32:46Z",
     "mergedAt": null,
     "closedAt": null
   }

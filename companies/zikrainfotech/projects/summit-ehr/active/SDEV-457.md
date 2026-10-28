@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-457-summi-universal",
   "claimId": "b8d8f159-55c0-4f99-a86f-b1f85eb4189c",
   "startedAt": "2026-10-26T21:39:45.5065582+05:00",
-  "updatedAt": "2026-10-28T21:17:32.5543637+05:00",
+  "updatedAt": "2026-10-28T21:51:59.9374689+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -68,6 +68,7 @@ Not established yet.
 - No root app/not-found.tsx: there is no root layout (one per route group), so it would sit above every html. (public)/not-found.tsx covers start/[code]; staff notFound() is only hidden /ai, so staff keeps the default until ApplicationFallback has an embedded variant (avoids nested main).
 - Search frame drawn with Codex from peek-wave-mid (variant B: eye seen through a green plush lens), pasted back with .tmp/summi-mascot/tools/{align,frame}.mjs (crop 135,48,1267x934 to 384x283).
 - Sign-in art replaces files in place (summi-body/props/small.webp) so nothing is deleted; oops replaces the head shake; oops shows even with motion paused since a frame swap is feedback, not motion.
+- Empty lists use the tray (option B): full-width bg-muted/60 tray with Summi peeking over it, title names the search, and a way-out button (Clear search, Show all kinds, Show all referrals). Floating bordered card rejected as bad UX (reads as an orphan popup). patientEmptyState now takes the search text, not a boolean.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -91,6 +92,7 @@ No fixes recorded yet.
 - biome lint+format on 24 edited files clean; bun test empty-list, application-fallback, data-table, patient-empty-state pass; tsc --build clean; curl of an unknown URL returns 404 with peek-oops.webp. No browser check yet.
 - tsc clean; biome lint+format clean on edited files; application-fallback tests 5 pass; auth tests 21 pass (agent run); curl /signin 200 lists all seven plush frames; /nope serves the tray card. No browser check by me.
 - Headless Chromium on :3000 (2026-10-28): 404 centred light/dark/phone with theme class; sign-in frames open>look>shut>oops>happy switch live; no-match on Patients, Schedule list, Inbox faxes, Library, Intake forms; calm Nothing booked light/dark with summi-blink 5s, reduced motion stays still; /start/<bad> 404 shows oops. No fixes needed.
+- tsc clean after both merges; ui-shell 10 pass; patient-empty-state 5, empty-list 2, data-table 11, referrals-view 22, inbox 39, faxes-view 8, inbox-location 1 pass; browser: Inbox tasks/faxes/referrals and Patients no-match in light+dark, Clear search empties the box and restores the list; only API failure is the expected local 503 fax-not-configured.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -111,6 +113,7 @@ No fixes recorded yet.
 - 2026-10-28T18:27:54.1710501+05:00 — Four local commits on feat/sdev-457-summi-universal: Summi oops on 404/crash pages, EmptyList (empty=calm blink, no-match=magnifier) in DataTable, staff list empties (patients, schedule, faxes, referrals, library, team, audit, templates, admin orgs); patients EmptyState deleted. No PR yet by request.
 - 2026-10-28T18:45:00.1510684+05:00 — 404/crash: wrapped in ThemeProvider (logo half-missing under OS dark mode was a dev bug: standalone documents had no theme class), card restyled as a settings tray, logo out of flow so Summi+card centre on screen. Sign-in: plush body A (fuzzy) chosen; frames look/shut/happy/oops; SVG eyes, gaze, float, sway and nope shake removed; frame picker is a pure tested function.
 - 2026-10-28T21:17:32.5543637+05:00 — Schedule setup cards (attention dialog and calendar lock) now show calm Summi instead of the warning/calendar icon tile; Summi sits on a wrapper outside the scrolling dialog. Browser-checked light, dark and a 640px-tall viewport.
+- 2026-10-28T21:51:50.9299031+05:00 — Merged origin/dev (12 commits, today->schedule rename) and open PR 403 branch feat/sdev-403-fax-inbox (unified fax+referral Inbox) into the umbrella at the user's request; resolved nav.ts imports, ui-shell test (/ai hidden, no /fax or /referrals nav), took the PR's deletion of referral-tracker. Split PRs must exclude PR 403's diff.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
