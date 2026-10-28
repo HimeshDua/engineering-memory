@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-457-summi-universal",
   "claimId": "b8d8f159-55c0-4f99-a86f-b1f85eb4189c",
   "startedAt": "2026-10-26T21:39:45.5065582+05:00",
-  "updatedAt": "2026-10-28T18:28:05.1392445+05:00",
+  "updatedAt": "2026-10-28T18:45:08.0668803+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -67,6 +67,7 @@ Not established yet.
 - New scope (2026-10-28): /ai stays hidden, so Summi goes on universal pages: 404 and crash page (oops), page-level staff lists when empty (calm, blinking) or no match (new magnifier frame), and later sign-in (plush full body). Never in patient chart, visit or chart modules; patient-facing kiosk and /book keep their icon empty states.
 - No root app/not-found.tsx: there is no root layout (one per route group), so it would sit above every html. (public)/not-found.tsx covers start/[code]; staff notFound() is only hidden /ai, so staff keeps the default until ApplicationFallback has an embedded variant (avoids nested main).
 - Search frame drawn with Codex from peek-wave-mid (variant B: eye seen through a green plush lens), pasted back with .tmp/summi-mascot/tools/{align,frame}.mjs (crop 135,48,1267x934 to 384x283).
+- Sign-in art replaces files in place (summi-body/props/small.webp) so nothing is deleted; oops replaces the head shake; oops shows even with motion paused since a frame swap is feedback, not motion.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -88,6 +89,7 @@ No fixes recorded yet.
 - Mood frames commit: application-fallback test 2 pass, biome check clean on 3 edited files, apps/web tsc --noEmit clean. No browser check of the 404 yet.
 - Oops redraw: compared current vs three Codex options at full size and on a 144px 404 card in light and dark; drift outside the face 6/255; same bytes on branch and study page v5.
 - biome lint+format on 24 edited files clean; bun test empty-list, application-fallback, data-table, patient-empty-state pass; tsc --build clean; curl of an unknown URL returns 404 with peek-oops.webp. No browser check yet.
+- tsc clean; biome lint+format clean on edited files; application-fallback tests 5 pass; auth tests 21 pass (agent run); curl /signin 200 lists all seven plush frames; /nope serves the tray card. No browser check by me.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -106,6 +108,7 @@ No fixes recorded yet.
 - 2026-10-27T22:27:46.4923950+05:00 — Team dropped Puff: plush Summi is the only mascot; study page v9 is Summi only. Branch has 15 commits, merged with origin/dev at 7f944e9f7, local only (no origin copy, no PR), 235 commits behind dev now
 - 2026-10-28T18:15:00.4306036+05:00 — Task rebound: Scope changed: /ai is hidden (SDEV-464); umbrella branch from dev for errors, empty lists and sign-in. Old branch parked; bundle and worktree copy in ~/backups.
 - 2026-10-28T18:27:54.1710501+05:00 — Four local commits on feat/sdev-457-summi-universal: Summi oops on 404/crash pages, EmptyList (empty=calm blink, no-match=magnifier) in DataTable, staff list empties (patients, schedule, faxes, referrals, library, team, audit, templates, admin orgs); patients EmptyState deleted. No PR yet by request.
+- 2026-10-28T18:45:00.1510684+05:00 — 404/crash: wrapped in ThemeProvider (logo half-missing under OS dark mode was a dev bug: standalone documents had no theme class), card restyled as a settings tray, logo out of flow so Summi+card centre on screen. Sign-in: plush body A (fuzzy) chosen; frames look/shut/happy/oops; SVG eyes, gaze, float, sway and nope shake removed; frame picker is a pure tested function.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
