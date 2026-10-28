@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-457-summi-universal",
   "claimId": "b8d8f159-55c0-4f99-a86f-b1f85eb4189c",
   "startedAt": "2026-10-26T21:39:45.5065582+05:00",
-  "updatedAt": "2026-10-28T18:45:08.0668803+05:00",
+  "updatedAt": "2026-10-28T19:05:36.5109421+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -90,6 +90,7 @@ No fixes recorded yet.
 - Oops redraw: compared current vs three Codex options at full size and on a 144px 404 card in light and dark; drift outside the face 6/255; same bytes on branch and study page v5.
 - biome lint+format on 24 edited files clean; bun test empty-list, application-fallback, data-table, patient-empty-state pass; tsc --build clean; curl of an unknown URL returns 404 with peek-oops.webp. No browser check yet.
 - tsc clean; biome lint+format clean on edited files; application-fallback tests 5 pass; auth tests 21 pass (agent run); curl /signin 200 lists all seven plush frames; /nope serves the tray card. No browser check by me.
+- Headless Chromium on :3000 (2026-10-28): 404 centred light/dark/phone with theme class; sign-in frames open>look>shut>oops>happy switch live; no-match on Patients, Schedule list, Inbox faxes, Library, Intake forms; calm Nothing booked light/dark with summi-blink 5s, reduced motion stays still; /start/<bad> 404 shows oops. No fixes needed.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
