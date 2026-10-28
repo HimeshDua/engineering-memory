@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr",
   "claimId": "241c05aa-2e83-4135-97fb-09a9ee40e948",
   "startedAt": "2026-10-27T17:10:46.7336027+05:00",
-  "updatedAt": "2026-10-28T18:37:24.1324484+05:00",
+  "updatedAt": "2026-10-28T18:48:42.7204436+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -128,6 +128,7 @@ No fixes recorded yet.
 - 2026-10-28T16:49:36.2000125+05:00 — T3 watcher confirmed both PR 494 checks passed on 3ee36276c. CI lap now has 491, 492 and 494 green. PR 493 still needs the prepared base-branch merge; approval remains pending. Stopping PR 494 watch at handoff.
 - 2026-10-28T16:51:01.1575551+05:00 — User approved regular merge of updated 492 branch into 493 and push. Applied the prepared shared-label resolution; full merged tree exactly matches the preview that passed 104 targeted tests and lint. Pushed c7779ce4b to PR 493. No PR merged. PR 494 prior head 3ee36276c passed both checks; its watch stopped.
 - 2026-10-28T18:37:24.1324484+05:00 — Resolved PR 499 conflicts by merging dev into the Schedule rename branch. Kept new rebooking and unfinished-status files under schedule, preserved both regression tests and the renamed shell route. Targeted tests: 43 list/rebooking and 1 redirect passed; Biome passed five conflict files; no remaining conflict markers. Pushed merge commit 79a048964.
+- 2026-10-28T18:48:42.7204436+05:00 — PR 499 CI failed on an existing status-clock test because its first render crossed a 40 ms real-time expiry. Froze wall time during render and advanced it only after the pre-expiry assertion, preserving the real timer update check. The targeted test passed 20 consecutive runs and targeted Biome passed; production code unchanged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
