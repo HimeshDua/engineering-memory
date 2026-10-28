@@ -7,11 +7,11 @@
   "title": "Show Summi mascot on Assistant home and sidebar",
   "status": "in_progress",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
-  "branch": "feat/sdev-457-summi-mascot",
-  "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-457-summi-mascot",
+  "branch": "feat/sdev-457-summi-universal",
+  "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-457-summi-universal",
   "claimId": "b8d8f159-55c0-4f99-a86f-b1f85eb4189c",
   "startedAt": "2026-10-26T21:39:45.5065582+05:00",
-  "updatedAt": "2026-10-27T22:27:46.4923950+05:00",
+  "updatedAt": "2026-10-28T18:28:05.1392445+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-The Assistant home and sidebar now show a plush Summi mascot: it leans on the message box on the home page, and its face replaces the Summit logo in the sidebar.
+Plush Summi appears on the 404 and crash pages and on staff list pages that are empty or have no match, so dead ends and empty lists feel guided instead of blank.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -64,6 +64,9 @@ Not established yet.
 - Puff's base art is plush option A (.tmp/summi-mascot/puff/puff.webp, 480x381, paws 11.02% over the edge, centred). Product use of Puff is still undecided; no code changes.
 - Puff sign: keep Hi! (Welcome! barely reads at ~70px); sign-big frame not used
 - Team chose Summi only (2026-10-27); Puff dropped. Puff never reached branch code; its art and the two approach pages stay as reference only
+- New scope (2026-10-28): /ai stays hidden, so Summi goes on universal pages: 404 and crash page (oops), page-level staff lists when empty (calm, blinking) or no match (new magnifier frame), and later sign-in (plush full body). Never in patient chart, visit or chart modules; patient-facing kiosk and /book keep their icon empty states.
+- No root app/not-found.tsx: there is no root layout (one per route group), so it would sit above every html. (public)/not-found.tsx covers start/[code]; staff notFound() is only hidden /ai, so staff keeps the default until ApplicationFallback has an embedded variant (avoids nested main).
+- Search frame drawn with Codex from peek-wave-mid (variant B: eye seen through a green plush lens), pasted back with .tmp/summi-mascot/tools/{align,frame}.mjs (crop 135,48,1267x934 to 384x283).
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -84,6 +87,7 @@ No fixes recorded yet.
 - Study page v4: headless Chromium previews of frames, 12 placements and dark mode; no console errors, no mobile overflow; frames checked by eye against the base.
 - Mood frames commit: application-fallback test 2 pass, biome check clean on 3 edited files, apps/web tsc --noEmit clean. No browser check of the 404 yet.
 - Oops redraw: compared current vs three Codex options at full size and on a 144px 404 card in light and dark; drift outside the face 6/255; same bytes on branch and study page v5.
+- biome lint+format on 24 edited files clean; bun test empty-list, application-fallback, data-table, patient-empty-state pass; tsc --build clean; curl of an unknown URL returns 404 with peek-oops.webp. No browser check yet.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -100,6 +104,8 @@ No fixes recorded yet.
 - 2026-10-27T18:58:25.4762729+05:00 — Two mascot approaches for team decision: A Summi leads (https://claude.ai/artifact/VWZx82dpiLiz78Ny9xUudy), B Puff in the app with Summi on website and sign-in (https://claude.ai/artifact/S2Dj86KcbCtg4LxBx3grJd); pages cross-link and list trade-offs
 - 2026-10-27T21:10:05.3346926+05:00 — Summi study page v9 republished Summi only (Puff tab and header Puff removed): https://claude.ai/artifact/Gz9cHLVfDtvT5jyxRZoLvR
 - 2026-10-27T22:27:46.4923950+05:00 — Team dropped Puff: plush Summi is the only mascot; study page v9 is Summi only. Branch has 15 commits, merged with origin/dev at 7f944e9f7, local only (no origin copy, no PR), 235 commits behind dev now
+- 2026-10-28T18:15:00.4306036+05:00 — Task rebound: Scope changed: /ai is hidden (SDEV-464); umbrella branch from dev for errors, empty lists and sign-in. Old branch parked; bundle and worktree copy in ~/backups.
+- 2026-10-28T18:27:54.1710501+05:00 — Four local commits on feat/sdev-457-summi-universal: Summi oops on 404/crash pages, EmptyList (empty=calm blink, no-match=magnifier) in DataTable, staff list empties (patients, schedule, faxes, referrals, library, team, audit, templates, admin orgs); patients EmptyState deleted. No PR yet by request.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

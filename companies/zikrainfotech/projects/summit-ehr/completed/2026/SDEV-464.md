@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-464",
   "title": "Hide Assistant page",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "feat/sdev-464-hide-assistant",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-464-hide-assistant",
   "claimId": "2f8a95a3-6208-4299-97ff-3cdca6990b84",
   "startedAt": "2026-10-27T22:03:15.7760052+05:00",
-  "updatedAt": "2026-10-27T22:17:45.0226959+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-10-28T11:02:51Z",
+  "completedAt": "2026-10-28T11:02:51Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Historical records only; none touch hiding the /ai Assistant page",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "498",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/498",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "feat/sdev-464-hide-assistant",
     "title": "SDEV-464: Hide the Assistant page",
-    "updatedAt": "2026-10-27T17:14:00Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-10-28T11:02:53Z",
+    "mergedAt": "2026-10-28T11:02:51Z",
+    "closedAt": "2026-10-28T11:02:51Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -74,6 +74,7 @@ No fixes recorded yet.
 - 2026-10-27T22:07:51.2213537+05:00 — PR #498 opened; Sol 6.1 review found stale stack/e2e tests expecting Assistant (real), fixed
 - 2026-10-27T22:12:52.1794202+05:00 — Before screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-10-26\SDEV-464-before.png
 - 2026-10-27T22:12:56.8690397+05:00 — After screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-10-26\SDEV-464-after.png
+- 2026-10-28T11:02:51Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
