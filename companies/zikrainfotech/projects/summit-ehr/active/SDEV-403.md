@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr",
   "claimId": "a6d134e0-79c6-44a9-9872-1f58be980afd",
   "startedAt": "2026-10-21T01:05:46.3123962+05:00",
-  "updatedAt": "2026-10-28T22:04:06.8091382+05:00",
+  "updatedAt": "2026-10-28T22:09:40.5232001+05:00",
   "completedAt": null,
   "fixCount": 6,
   "relatedTaskIds": [],
@@ -219,6 +219,8 @@ Separate fax and referral workflows needed the staff Inbox model; Medplum first-
 - 2026-10-27T21:46:23.5546967+05:00 — Approved cleanup CI is complete. Verified both checks passed at each current updated head: 473 58e5c16, 474 99ad62e, 475 ef95083, 476 f93b9c6, 477 bf964de, 478 7e9b0fb, 479 e3cf1dd, 480 14df186, 481 18202ad, and review umbrella 403 fddd049. All source changes are pushed and the final stack and umbrella trees match. Both cleanup threads are resolved and all watches stopped. Scheduler follow-up on461 remains deferred;19 historical threads on merged457-458 were not reverified, so no all-comments-resolved claim.
 - 2026-10-27T22:08:30.6842792+05:00 — User flagged the same two473/479 cleanup threads as remaining. Read current GitHub thread bodies and exact heads; both requested source changes are already pushed:47358e5c16e3 owns helper in Inbox/_lib, old path absent;479e3cf1dd81 has no unused dialog component. Confirmed final consumer uses the relative helper import and GitHub diff reflects current files. Threads had been reopened, so resolved both again. No code edits, new commits, new pushes or executable checks were needed; existing tested heads are unchanged.
 - 2026-10-28T22:04:06.8091382+05:00 — Live GitHub refresh: split parts 1-16 are merged, including PR473, PR474 and PR475 on 2026-10-28. Parts 17-22 (PR476-481) and animation follow-up PR501 remain open. Draft umbrella PR403 remains open and must be preserved. PR476 conflict-resolution head is 01296bc5d; its task is PR-476-CONFLICTS. No application checks were run for this memory update.
+- 2026-10-28T22:06:21.4658724+05:00 — PR 481 follow-up feedback pass pushed as b96f2066c after the earlier PR-473 queue checkpoint completed. Six new threads resolved: shared member/support/clinic-admin/platform-admin record permission with verified project-clinic guard, original legacy sent/report due dates, optional real Undo semantics and typed correction, encoded visit-patient links, and shared action copy/versions/intent/request helpers. Typecheck and 301 distinct targeted tests pass. Biome on 33 files has zero errors and one existing unused-suppression warning; whitespace check passes. Independent Astra high review approved after fixing a support-only Add call task permission mismatch with red-first tests. PR 501 remains green without feedback; PR 481 harness passed and validation is running. No build, full test suite, browser or dev server ran.
+- 2026-10-28T22:09:40.5232001+05:00 — Final live verification for the PR 481 follow-up: head b96f2066c has both checks passing, zero unresolved review threads and GitHub MERGEABLE. Related PR 501 head 1a9e33e41 also has both checks passing, zero unresolved threads and MERGEABLE. Both PRs remain open; no merge performed. Watches stopped for handoff.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
