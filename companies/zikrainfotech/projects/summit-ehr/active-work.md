@@ -10,7 +10,17 @@
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-457-summi-universal`
 - Change request: Not opened
 - Fixes recorded: 0
-- Updated: 2026-10-28T19:05:36.5109421+05:00
+- Updated: 2026-10-28T21:17:32.5543637+05:00
+
+## PR-473: Resolve PR 473 review feedback
+
+- Status: Change Open
+- Related tasks: None
+- Branch: `review/pr-473-feedback`
+- Worktree: `/home/hems/projects/summit-ehr/.worktrees/pr-473-feedback`
+- Change request: github #473 (open): https://github.com/Summit-EHR/summit-ehr/pull/473
+- Fixes recorded: 0
+- Updated: 2026-10-28T19:59:32.0304842+05:00
 
 ## SDEV-413-FEEDBACK: Today page feedback: shared date range, schedule hours, filter text, needs-review tab
 
@@ -21,16 +31,6 @@
 - Change request: github #489 (draft): https://github.com/Summit-EHR/summit-ehr/pull/489
 - Fixes recorded: 0
 - Updated: 2026-10-28T18:48:42.7204436+05:00
-
-## PR-473: Resolve PR 473 review feedback
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `review/pr-473-feedback`
-- Worktree: `/home/hems/projects/summit-ehr/.worktrees/pr-473-feedback`
-- Change request: github #473 (open): https://github.com/Summit-EHR/summit-ehr/pull/473
-- Fixes recorded: 0
-- Updated: 2026-10-28T18:27:05.8012235+05:00
 
 ## SDEV-403-INBOX-PILLS: Restore animated Inbox filter selection
 

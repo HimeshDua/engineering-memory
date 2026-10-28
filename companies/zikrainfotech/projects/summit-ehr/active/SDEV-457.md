@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-457-summi-universal",
   "claimId": "b8d8f159-55c0-4f99-a86f-b1f85eb4189c",
   "startedAt": "2026-10-26T21:39:45.5065582+05:00",
-  "updatedAt": "2026-10-28T19:05:36.5109421+05:00",
+  "updatedAt": "2026-10-28T21:17:32.5543637+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -110,6 +110,7 @@ No fixes recorded yet.
 - 2026-10-28T18:15:00.4306036+05:00 — Task rebound: Scope changed: /ai is hidden (SDEV-464); umbrella branch from dev for errors, empty lists and sign-in. Old branch parked; bundle and worktree copy in ~/backups.
 - 2026-10-28T18:27:54.1710501+05:00 — Four local commits on feat/sdev-457-summi-universal: Summi oops on 404/crash pages, EmptyList (empty=calm blink, no-match=magnifier) in DataTable, staff list empties (patients, schedule, faxes, referrals, library, team, audit, templates, admin orgs); patients EmptyState deleted. No PR yet by request.
 - 2026-10-28T18:45:00.1510684+05:00 — 404/crash: wrapped in ThemeProvider (logo half-missing under OS dark mode was a dev bug: standalone documents had no theme class), card restyled as a settings tray, logo out of flow so Summi+card centre on screen. Sign-in: plush body A (fuzzy) chosen; frames look/shut/happy/oops; SVG eyes, gaze, float, sway and nope shake removed; frame picker is a pure tested function.
+- 2026-10-28T21:17:32.5543637+05:00 — Schedule setup cards (attention dialog and calendar lock) now show calm Summi instead of the warning/calendar icon tile; Summi sits on a wrapper outside the scrolling dialog. Browser-checked light, dark and a 640px-tall viewport.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
