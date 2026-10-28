@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr",
   "claimId": "241c05aa-2e83-4135-97fb-09a9ee40e948",
   "startedAt": "2026-10-27T17:10:46.7336027+05:00",
-  "updatedAt": "2026-10-28T16:46:03.2265466+05:00",
+  "updatedAt": "2026-10-28T16:51:01.1575551+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Resolved all 11 review threads on PRs 491-494, reduced repeated calendar reads, and prevented unsafe rebooking offers; PR 493 base sync awaits merge approval.
+Resolved all 11 review threads on PRs 491-494 and pushed the approved PR 493 base merge; targeted tests pass and final CI is monitored.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -125,6 +125,8 @@ No fixes recorded yet.
 - 2026-10-28T16:39:35.8881838+05:00 — PR 493 pushed as ff85f9b15; three review threads resolved. Unfinished polling now runs only on the visible list tab; range type and labels are shared. 55 targeted tests plus 33 Today list tests, Biome and read-only Sol review passed.
 - 2026-10-28T16:44:43.4350504+05:00 — PR 494 pushed as 3ee36276c and both threads resolved. Rebooking snapshots preserve known answers and block unanswered or failed reads; searches grouped per patient. Eight query-state tests, five lookup tests, 34 list tests and Biome pass. CI lap: 491 and 492 green; 493 conflicts with updated 492 base; 494 checks running. Preparing 493 base-sync resolution for required merge approval.
 - 2026-10-28T16:46:03.2265466+05:00 — Prepared exact PR 493 base-sync resolution in detached .worktrees/pr493-base-preview without changing the PR branch. One status-text conflict resolved by retaining shared labels. 104 targeted tests, targeted Biome and staged whitespace checks pass. Approval requested under Git and PRs merge rule. PR 494 check passed; validate still running.
+- 2026-10-28T16:49:36.2000125+05:00 — T3 watcher confirmed both PR 494 checks passed on 3ee36276c. CI lap now has 491, 492 and 494 green. PR 493 still needs the prepared base-branch merge; approval remains pending. Stopping PR 494 watch at handoff.
+- 2026-10-28T16:51:01.1575551+05:00 — User approved regular merge of updated 492 branch into 493 and push. Applied the prepared shared-label resolution; full merged tree exactly matches the preview that passed 104 targeted tests and lint. Pushed c7779ce4b to PR 493. No PR merged. PR 494 prior head 3ee36276c passed both checks; its watch stopped.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
