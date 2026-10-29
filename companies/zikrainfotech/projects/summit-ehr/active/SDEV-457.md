@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-457-summi-universal",
   "claimId": "b8d8f159-55c0-4f99-a86f-b1f85eb4189c",
   "startedAt": "2026-10-26T21:39:45.5065582+05:00",
-  "updatedAt": "2026-10-29T15:57:48.0716116+05:00",
+  "updatedAt": "2026-10-29T11:00:28Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -23,8 +23,8 @@
     "state": "open",
     "isDraft": false,
     "sourceBranch": "feat/sdev-457-summi-universal",
-    "title": "SDEV-457: Summi across empty, error and sign-in pages (review umbrella)",
-    "updatedAt": "2026-10-29T10:57:31Z",
+    "title": "SDEV-457: Summi across empty, error and sign-in pages",
+    "updatedAt": "2026-10-29T11:00:28Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -82,6 +82,7 @@ Not established yet.
 - Empty lists use the tray (option B): full-width bg-muted/60 tray with Summi peeking over it, title names the search, and a way-out button (Clear search, Show all kinds, Show all referrals). Floating bordered card rejected as bad UX (reads as an orphan popup). patientEmptyState now takes the search text, not a boolean.
 - Sign-in Summi: eyeless plush body plus two eye sprites that follow the pointer, or the caret while typing; shut, smile and oops stay whole-frame swaps; the look frame was removed. Paused or reduced motion keeps the eyes centred.
 - Split plan (proposed 2026-10-29): 5 stacked PRs off dev: 1 calendar overlay fix, 2 Summi component plus 404 and crash pages, 3 empty lists with DataTable and all callers, 4 schedule setup cards, 5 sign-in plush stage with moving eyes. Waiting on the go to push the umbrella and open PRs.
+- No split (2026-10-29): too small for an umbrella, so PR #509 merges directly; the 5-PR split plan is dropped and the umbrella wording removed.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -162,8 +163,6 @@ https://github.com/user-attachments/assets/492b8e0d-2883-46c0-b620-52e8d4311b5a
 
 SDEV-457: the plush Summi mascot appears where the app has nothing else to show. Staff see a friendly, consistent state instead of a bare line of grey text, and every no-match state names the search and offers a way back.
 
-**Review umbrella — do not merge.** It holds the whole diff for review. It will be split into five stacked PRs, and only those merge.
-
 ## What changes for users
 
 - **Sign-in.** A plush Summi on the brand stage. Its eyes follow the pointer, or the caret while someone types. They close for a hidden password, smile after sign-in, and look worried after a failed attempt. Paused or reduced motion keeps the eyes still.
@@ -182,14 +181,6 @@ Summi never moves. It changes only by swapping drawn frames (blink, search, oops
 - `global-error` and `global-not-found` are standalone documents. They now wrap a `ThemeProvider`, because the logo followed the OS theme while the page tokens did not.
 - Chart, visit, kiosk and `/book` pages are not touched.
 
-## Planned split
-
-1. Setup overlays cover every calendar chip.
-2. Summi on the 404 and crash pages (the component and all peek art).
-3. Empty lists as a tray with Summi (`EmptyList`, `DataTable` and every caller).
-4. Summi on the schedule setup cards.
-5. Plush sign-in Summi whose eyes follow the pointer.
-
 <!-- codesmith:footer -->
 ---
 <a href="https://app.blacksmith.sh/Summit-EHR/codesmith/summit-ehr/pr/509?autoLogin=true&ref=codesmith_pr_footer"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-dark-v3.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-light-v3.svg"><img alt="View with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-dark-v3-3x.png" width="162" height="28"></picture></a> <a href="https://backend.blacksmith.sh/track/enable-autofix?expires=1795860019&installation_model_id=432349&pr_number=509&ref=codesmith_pr_footer&repository=Summit-EHR%2Fsummit-ehr&return_to=https%3A%2F%2Fgithub.com%2FSummit-EHR%2Fsummit-ehr%2Fpull%2F509&signature=1cdb89ccb1039fc0b7c42debceae3e520b85b9bfafc8d8d09f1b6efa025c60b3"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-light.svg"><img alt="Autofix with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark-3x.png" width="190" height="28"></picture></a>
@@ -197,5 +188,6 @@ Summi never moves. It changes only by swapping drawn frames (blink, search, oops
 
 <!-- codesmith:autofix:disabled -->
 <!-- /codesmith:footer -->
+
 
 <!-- engineering-memory:change-description:end -->
