@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-447-inbox-messages",
   "claimId": "7c495039-5ada-494e-a5a3-a6757454c704",
   "startedAt": "2026-10-27T16:13:08.8732112+05:00",
-  "updatedAt": "2026-10-29T16:37:22.3587187+05:00",
+  "updatedAt": "2026-10-29T17:28:28.3832143+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -72,6 +72,11 @@ No fixes recorded yet.
 - 2026-10-28T22:04:11.0577538+05:00 — Refresh verified a clean Messages worktree at 3a87141a9 on feat/sdev-447-inbox-messages. Live remote branch lookup returned no matching branch and the live open PR list has no Messages PR. Work remains local; the recorded requirement to remove fake data before a PR still applies. No new application verification was performed.
 - 2026-10-29T16:36:48.0242497+05:00 — After screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-10-26\SDEV-447-after.png
 - 2026-10-29T16:37:22.3587187+05:00 — Branch pushed to origin at 3a87141a9; no PR yet, fake data still in the branch
+- 2026-10-29T17:01:47.3057786+05:00 — Merged PR #508 (origin/patient-portal) into the branch; backend taken unchanged
+- 2026-10-29T17:01:50.2411561+05:00 — Messages view rewired to PR #508 hooks; fake source, STAT, team notes, text status, Notifications off and patient Read removed (no backend data)
+- 2026-10-29T17:01:53.4438188+05:00 — Codex review found 4 real issues (unconfirmed send lost on navigation, draft write order, late draft load, read before messages load); all fixed with tests
+- 2026-10-29T17:12:05.2142057+05:00 — Merged origin/dev (f864d50ef): dev 0033_patient_number_counters clashes with PR #508 0033-0038 numbering; kept both lists unchanged, PR #508 should renumber. Local stack seeded and rebuilt from this branch; migrations through 0038 applied
+- 2026-10-29T17:28:28.3832143+05:00 — Pushed f864d50ef (PR #508 merge, Messages rewire, review fixes, dev merge); no PR yet
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
