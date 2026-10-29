@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-468",
   "title": "Archived organization should not display in the clinic dropdown",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "fix/sdev-468-archived-clinic-switcher",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-468-archived-clinic",
   "claimId": "4b4c9240-012e-4f8a-ba90-6ed4f4486e32",
   "startedAt": "2026-10-29T16:45:39.7517333+05:00",
-  "updatedAt": "2026-10-29T18:01:57.6844076+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-10-29T19:17:56.3205285+05:00",
+  "completedAt": "2026-10-29T19:17:56.3205285+05:00",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Listed PRs are unrelated umbrellas and dependency bumps; none touch the clinic switcher or archived clinics.",
@@ -78,6 +78,8 @@ No fixes recorded yet.
 - 2026-10-29T17:35:03.5005068+05:00 — Codex deep review found 2 real issues (unread clinics offered while loading; View failed for organizations newer than the session), both fixed; focused re-review found none.
 - 2026-10-29T17:35:10.5198728+05:00 — Checks: app.test.ts 29 pass; web auth-state, clinic-switcher, authenticated-caller, app-sidebar, organization-status-update 31 pass; typecheck; biome lint+format on edited files. No browser check. Commit amended on fix/sdev-468-archived-clinic-switcher, not pushed.
 - 2026-10-29T18:01:57.6844076+05:00 — After screenshots: C:\Users\User\Pictures\demo-shots\week-of-2026-10-26\SDEV-468-after-*.png (5 files; 05 uses a mocked /v1/session 403). Side stack for this branch on :3008 left running.
+- 2026-10-29T19:17:51.9079085+05:00 — Marked complete at the user's request with PR #510 open for review; side stack on :3008 still running for the user's own check.
+- 2026-10-29T19:17:56.3205285+05:00 — Task closed as completed: Archived organizations leave the switcher, non-admins are refused sign-in, platform admins can View archived read-only; PR #510.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

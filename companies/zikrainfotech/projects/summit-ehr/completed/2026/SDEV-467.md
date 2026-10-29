@@ -5,28 +5,28 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-467",
   "title": "Visit card: Continue visit / Open workspace, quiet empty messages",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "fix/sdev-467-visit-card-workspace",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-467-visit-card",
   "claimId": "3e33af74-28bc-4b74-97ea-217e794c054a",
   "startedAt": "2026-10-29T17:52:07.3131909+05:00",
-  "updatedAt": "2026-10-29T17:55:54.8238043+05:00",
-  "completedAt": null,
-  "fixCount": 0,
+  "updatedAt": "2026-10-29T14:03:03Z",
+  "completedAt": "2026-10-29T14:03:03Z",
+  "fixCount": 2,
   "relatedTaskIds": [],
   "overlapDecision": "Own ticket: visit card workspace buttons and empty Patient messages; other schedule PRs touch different behaviour",
   "changeRequest": {
     "provider": "github",
     "id": "511",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/511",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "fix/sdev-467-visit-card-workspace",
     "title": "SDEV-467: Visit cards open the visit, and empty Patient messages is one line",
-    "updatedAt": "2026-10-29T12:55:04Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-10-29T14:03:05Z",
+    "mergedAt": "2026-10-29T14:03:03Z",
+    "closedAt": "2026-10-29T14:03:03Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -40,7 +40,7 @@ Schedule visit cards now offer Continue visit or Open workspace, and an empty Pa
 
 ## Problem
 <!-- engineering-memory:problem:start -->
-Not recorded yet.
+Visit cards on Schedule (List and Calendar) offered only Open chart, with no way into the visit; an empty Patient messages opened only to say none were sent.
 <!-- engineering-memory:problem:end -->
 
 ## Root cause
@@ -55,7 +55,8 @@ List card gated the visit button to providers; calendar card skipped in-progress
 
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
-No fixes recorded yet.
+1. WORKSPACE_LABELS maps checked-in, in progress and completed to Open visit, Continue visit and Open workspace; both cards read it
+2. List card offers the workspace step to anyone who may open the visit, not only providers
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -74,6 +75,7 @@ No fixes recorded yet.
 - 2026-10-29T17:55:32.9411996+05:00 — Before screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-10-26\SDEV-467-before.png
 - 2026-10-29T17:55:39.7243436+05:00 — After screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-10-26\SDEV-467-after.png
 - 2026-10-29T17:55:54.8238043+05:00 — PR 511 opened against dev; checks: today-list 40, today-sheet 14, delivery-history 32 pass; biome and tsc clean
+- 2026-10-29T14:03:03Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
