@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-457",
   "title": "Show Summi mascot on Assistant home and sidebar",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "feat/sdev-457-summi-universal",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-457-summi-universal",
   "claimId": "b8d8f159-55c0-4f99-a86f-b1f85eb4189c",
   "startedAt": "2026-10-26T21:39:45.5065582+05:00",
-  "updatedAt": "2026-10-29T11:29:35Z",
-  "completedAt": null,
+  "updatedAt": "2026-10-29T11:47:07Z",
+  "completedAt": "2026-10-29T11:47:07Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Keyword-only matches; no open PR touches chat-landing or the sidebar brand mark",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "509",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/509",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "feat/sdev-457-summi-universal",
     "title": "SDEV-457: Summi across empty, error and sign-in pages",
-    "updatedAt": "2026-10-29T11:29:35Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-10-29T11:47:10Z",
+    "mergedAt": "2026-10-29T11:47:07Z",
+    "closedAt": "2026-10-29T11:47:07Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -141,6 +141,7 @@ No fixes recorded yet.
 - 2026-10-28T22:30:09.8088856+05:00 — Fixed: on the Schedule week view, appointment chips (z-index 10 plus column) painted over the setup overlays (z-10); the calendar wrapper is now isolate.
 - 2026-10-29T15:57:48.0716116+05:00 — PR #509 umbrella opened; review video recorded by Codex and published (8 of 9 scenarios pass; calendar test used a wrong selector). CI check and validate green, mergeable.
 - 2026-10-29T16:29:51.7859425+05:00 — Review fixes 9aa0455ef: one EmptyList with a plain icon variant for kiosk and /book (HTML byte-identical), lazy stage images and low-priority face frames on sign-in; calm Summi on the setup card kept by reply, no design change
+- 2026-10-29T11:47:07Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
