@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-457-summi-universal",
   "claimId": "b8d8f159-55c0-4f99-a86f-b1f85eb4189c",
   "startedAt": "2026-10-26T21:39:45.5065582+05:00",
-  "updatedAt": "2026-10-28T22:30:13.2720035+05:00",
+  "updatedAt": "2026-10-29T14:44:26.7869503+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -70,6 +70,7 @@ Not established yet.
 - Sign-in art replaces files in place (summi-body/props/small.webp) so nothing is deleted; oops replaces the head shake; oops shows even with motion paused since a frame swap is feedback, not motion.
 - Empty lists use the tray (option B): full-width bg-muted/60 tray with Summi peeking over it, title names the search, and a way-out button (Clear search, Show all kinds, Show all referrals). Floating bordered card rejected as bad UX (reads as an orphan popup). patientEmptyState now takes the search text, not a boolean.
 - Sign-in Summi: eyeless plush body plus two eye sprites that follow the pointer, or the caret while typing; shut, smile and oops stay whole-frame swaps; the look frame was removed. Paused or reduced motion keeps the eyes centred.
+- Split plan (proposed 2026-10-29): 5 stacked PRs off dev: 1 calendar overlay fix, 2 Summi component plus 404 and crash pages, 3 empty lists with DataTable and all callers, 4 schedule setup cards, 5 sign-in plush stage with moving eyes. Waiting on the go to push the umbrella and open PRs.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
