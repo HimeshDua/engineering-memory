@@ -4,13 +4,13 @@
 
 ## SDEV-468: Archived organization should not display in the clinic dropdown
 
-- Status: In Progress
+- Status: Change Open
 - Related tasks: None
 - Branch: `fix/sdev-468-archived-clinic-switcher`
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-468-archived-clinic`
-- Change request: Not opened
+- Change request: github #510 (open): https://github.com/Summit-EHR/summit-ehr/pull/510
 - Fixes recorded: 0
-- Updated: 2026-10-29T17:35:10.5198728+05:00
+- Updated: 2026-10-29T12:49:25Z
 
 ## SDEV-447: MSG-07: Messages view in the Inbox (patient conversation)
 
