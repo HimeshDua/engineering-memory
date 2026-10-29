@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-403",
   "title": "Fax and Referral Claude Suggestion as Inbox",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "dev",
   "worktree": "/home/hems/projects/summit-ehr",
   "claimId": "a6d134e0-79c6-44a9-9872-1f58be980afd",
   "startedAt": "2026-10-21T01:05:46.3123962+05:00",
-  "updatedAt": "2026-10-28T22:36:36.5504718+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-10-29T14:34:15.4203130+05:00",
+  "completedAt": "2026-10-29T14:34:15.4203130+05:00",
   "fixCount": 6,
   "relatedTaskIds": [],
   "overlapDecision": "SDEV-403 builds fax and referral work into the staff Inbox on top of SDEV-385 (Maryam B1a-B5, Himesh FE1-FE3) and Shahzeb's Inbox stack #375-#392; it harvests FE4 #379 into the Inbox and replaces none of them. SDEV-411 and SDEV-399 are unrelated.",
@@ -222,6 +222,7 @@ Separate fax and referral workflows needed the staff Inbox model; Medplum first-
 - 2026-10-28T22:06:21.4658724+05:00 — PR 481 follow-up feedback pass pushed as b96f2066c after the earlier PR-473 queue checkpoint completed. Six new threads resolved: shared member/support/clinic-admin/platform-admin record permission with verified project-clinic guard, original legacy sent/report due dates, optional real Undo semantics and typed correction, encoded visit-patient links, and shared action copy/versions/intent/request helpers. Typecheck and 301 distinct targeted tests pass. Biome on 33 files has zero errors and one existing unused-suppression warning; whitespace check passes. Independent Astra high review approved after fixing a support-only Add call task permission mismatch with red-first tests. PR 501 remains green without feedback; PR 481 harness passed and validation is running. No build, full test suite, browser or dev server ran.
 - 2026-10-28T22:09:40.5232001+05:00 — Final live verification for the PR 481 follow-up: head b96f2066c has both checks passing, zero unresolved review threads and GitHub MERGEABLE. Related PR 501 head 1a9e33e41 also has both checks passing, zero unresolved threads and MERGEABLE. Both PRs remain open; no merge performed. Watches stopped for handoff.
 - 2026-10-28T22:36:36.5504718+05:00 — Live GitHub verification confirms every SDEV-403 split part is merged into dev: parts 1-22 (PR457-469 and PR473-481) plus animation part 23 (PR501). PR481 merged at 2026-10-28T17:34:42Z; PR501 merged at 2026-10-28T17:27:08Z. This supersedes earlier open-stack and pending pill-retarget notes. Draft review umbrella PR403 remains open and must be preserved. The only remaining open authored PRs are review umbrellas 349, 393, 394, 403, 414, 441 and 489; after excluding drafts and umbrellas, none remain. No application checks were run for this memory update.
+- 2026-10-29T14:34:15.4203130+05:00 — Task closed as completed: All 23 split PRs merged into dev (last: 501 on 2026-10-28); umbrella 403 is review-only
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
