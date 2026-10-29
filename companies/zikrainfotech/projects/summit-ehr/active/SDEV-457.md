@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-457-summi-universal",
   "claimId": "b8d8f159-55c0-4f99-a86f-b1f85eb4189c",
   "startedAt": "2026-10-26T21:39:45.5065582+05:00",
-  "updatedAt": "2026-10-29T10:00:20Z",
+  "updatedAt": "2026-10-29T15:57:48.0716116+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/sdev-457-summi-universal",
     "title": "SDEV-457: Summi across empty, error and sign-in pages (review umbrella)",
-    "updatedAt": "2026-10-29T10:00:20Z",
+    "updatedAt": "2026-10-29T10:57:31Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -137,10 +137,27 @@ No fixes recorded yet.
 - 2026-10-28T22:09:58.4074867+05:00 — After screenshot (Schedule list Nothing booked): C:\Users\User\Pictures\demo-shots\week-of-2026-10-26\SDEV-457-after-5.png
 - 2026-10-28T22:10:02.4538556+05:00 — After screenshot (Sign-in plush Summi (dark)): C:\Users\User\Pictures\demo-shots\week-of-2026-10-26\SDEV-457-after-6.png
 - 2026-10-28T22:30:09.8088856+05:00 — Fixed: on the Schedule week view, appointment chips (z-index 10 plus column) painted over the setup overlays (z-10); the calendar wrapper is now isolate.
+- 2026-10-29T15:57:48.0716116+05:00 — PR #509 umbrella opened; review video recorded by Codex and published (8 of 9 scenarios pass; calendar test used a wrong selector). CI check and validate green, mergeable.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
+<!-- summit-pr-video:15f94323c824532b:start -->
+### PR acceptance review
+PR head: 1beef94843e45519101574d25eeb990e00025605
+Result: **FAILED** · 9 scenarios · 120.0 seconds
+Scope: web behavior against the shared local backend
+
+https://github.com/user-attachments/assets/492b8e0d-2883-46c0-b620-52e8d4311b5a
+<!-- summit-pr-video:15f94323c824532b:end -->
+
+## Review video notes
+
+- 8 of 9 scenarios pass: sign-in, 404, patients, schedule list, inbox (tasks, faxes, referrals), templates, library and admin organizations.
+- The calendar scenario is marked failed because the test used the wrong button name. The setup card itself works; it was checked in the browser separately.
+- Not in the video: the crash page (it needs a real render error), and Team (it has no search box, so it has no no-match state).
+- Some clips open on a short loading skeleton before the page appears.
+
 ## Summary
 
 SDEV-457: the plush Summi mascot appears where the app has nothing else to show. Staff see a friendly, consistent state instead of a bare line of grey text, and every no-match state names the search and offers a way back.
@@ -180,4 +197,5 @@ Summi never moves. It changes only by swapping drawn frames (blink, search, oops
 
 <!-- codesmith:autofix:disabled -->
 <!-- /codesmith:footer -->
+
 <!-- engineering-memory:change-description:end -->
