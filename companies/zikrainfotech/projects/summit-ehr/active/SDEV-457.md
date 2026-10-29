@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-457-summi-universal",
   "claimId": "b8d8f159-55c0-4f99-a86f-b1f85eb4189c",
   "startedAt": "2026-10-26T21:39:45.5065582+05:00",
-  "updatedAt": "2026-10-29T11:00:28Z",
+  "updatedAt": "2026-10-29T11:29:35Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/sdev-457-summi-universal",
     "title": "SDEV-457: Summi across empty, error and sign-in pages",
-    "updatedAt": "2026-10-29T11:00:28Z",
+    "updatedAt": "2026-10-29T11:29:35Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -109,6 +109,7 @@ No fixes recorded yet.
 - tsc clean after both merges; ui-shell 10 pass; patient-empty-state 5, empty-list 2, data-table 11, referrals-view 22, inbox 39, faxes-view 8, inbox-location 1 pass; browser: Inbox tasks/faxes/referrals and Patients no-match in light+dark, Clear search empties the box and restores the list; only API failure is the expected local 503 fax-not-configured.
 - Codex second opinion (gpt-6.1-sol medium) found one real issue: paused or reduced-motion sign-in kept the render loop running after a pointer move (parDone compared to the pointer target, not the eased goal). Fixed; browser count of idle frames is now 0 with reduced motion.
 - Browser on :3000: week-view chips blur under the setup card in light and dark (before: sharp). Sign-in eyes follow pointer and caret in light and dark, password shuts them, paused and reduced motion keep them still, 0 idle frames. Auth tests 21 pass, schedule-calendar test passes, tsc clean, biome clean on edited files.
+- Review fixes: tsc clean, biome clean on 6 files, empty-list 3, auth-stage-frame 3, public-booking dom 2 tests pass; lazy load checked on a local page (desktop 6 fetches, phone 0)
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -139,6 +140,7 @@ No fixes recorded yet.
 - 2026-10-28T22:10:02.4538556+05:00 — After screenshot (Sign-in plush Summi (dark)): C:\Users\User\Pictures\demo-shots\week-of-2026-10-26\SDEV-457-after-6.png
 - 2026-10-28T22:30:09.8088856+05:00 — Fixed: on the Schedule week view, appointment chips (z-index 10 plus column) painted over the setup overlays (z-10); the calendar wrapper is now isolate.
 - 2026-10-29T15:57:48.0716116+05:00 — PR #509 umbrella opened; review video recorded by Codex and published (8 of 9 scenarios pass; calendar test used a wrong selector). CI check and validate green, mergeable.
+- 2026-10-29T16:29:51.7859425+05:00 — Review fixes 9aa0455ef: one EmptyList with a plain icon variant for kiosk and /book (HTML byte-identical), lazy stage images and low-priority face frames on sign-in; calm Summi on the setup card kept by reply, no design change
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -173,13 +175,34 @@ SDEV-457: the plush Summi mascot appears where the app has nothing else to show.
 
 Summi never moves. It changes only by swapping drawn frames (blink, search, oops), and the eyes on sign-in are the one exception the team asked for.
 
+## Where to see Summi
+
+| Route | Who | How to see it | Summi |
+|---|---|---|---|
+| `/signin` | Signed out | Move the mouse, type an email, click Password | Plush body; eyes follow the pointer and caret, shut for the password |
+| Any unknown URL, e.g. `/no-such-page` | Anyone | Open the URL | Peeks over the "Page not found" card |
+| Crash page (`global-error`) | Anyone | Any unhandled page error | Worried peek over the error card |
+| `/patients` | Staff | Search a name that doesn't exist; or filter to an empty status | Search peek; "Clear search" brings the list back |
+| `/patients`, Deleted tab | Staff who review deletions | Open Deleted with none deleted | Calm peek, "No deleted patients" |
+| `/schedule` (List) | Staff | Search a name that isn't booked; or a day with no visits | Search peek, or "Nothing booked" / "All caught up" |
+| `/schedule?view=calendar` | Staff | A clinic with setup left to do | Summi on top of "Finish schedule setup" and the setup-lock card |
+| `/inbox` | Staff | Search tasks with no match, or a view with no tasks | Search or calm peek; "Clear search" / "Show all kinds" |
+| `/inbox?view=faxes` | Staff | Search with no match, or no faxes | "No faxes match this view." / "No faxes yet." |
+| `/inbox?view=referrals` | Staff | Search with no match, or no referrals | "No referrals match this view." with "Show all referrals" |
+| `/settings/team` | Clinic admin | Show inactive with none inactive | "No inactive members." |
+| `/settings/templates` | Clinic admin | Search a form name that doesn't exist | "No forms match …" |
+| `/settings/library` | Clinic admin | Search with no match | "No templates match your search." |
+| `/settings/audit` | Clinic admin | A clinic with no audit events | "No audit events for this clinic yet." |
+| `/admin/organizations` | Platform admin | Search with no match | "No matching organizations." |
+
+Chart, visit, kiosk and `/book` pages have no Summi.
+
 ## Review notes
 
 - `Summi` in `components/universal/brand/summi.tsx` holds a small mood table (calm, oops, search) that maps to peek images in `public/summi`.
 - `EmptyList` in `components/universal/feedback/empty-list.tsx` is the one empty state. `DataTable`'s `empty` setting changes from text to `EmptyList` props, so all its callers change together.
 - The sign-in stage swaps whole frames for shut, happy and oops faces. The open face is an eyeless body with two eye images on top. Its render loop stops once the background and eyes settle.
 - `global-error` and `global-not-found` are standalone documents. They now wrap a `ThemeProvider`, because the logo followed the OS theme while the page tokens did not.
-- Chart, visit, kiosk and `/book` pages are not touched.
 
 <!-- codesmith:footer -->
 ---
@@ -188,6 +211,7 @@ Summi never moves. It changes only by swapping drawn frames (blink, search, oops
 
 <!-- codesmith:autofix:disabled -->
 <!-- /codesmith:footer -->
+
 
 
 <!-- engineering-memory:change-description:end -->
