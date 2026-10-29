@@ -5,18 +5,29 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-457",
   "title": "Show Summi mascot on Assistant home and sidebar",
-  "status": "in_progress",
+  "status": "change_open",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "feat/sdev-457-summi-universal",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-457-summi-universal",
   "claimId": "b8d8f159-55c0-4f99-a86f-b1f85eb4189c",
   "startedAt": "2026-10-26T21:39:45.5065582+05:00",
-  "updatedAt": "2026-10-29T14:44:26.7869503+05:00",
+  "updatedAt": "2026-10-29T10:00:20Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Keyword-only matches; no open PR touches chat-landing or the sidebar brand mark",
-  "changeRequest": null
+  "changeRequest": {
+    "provider": "github",
+    "id": "509",
+    "url": "https://github.com/Summit-EHR/summit-ehr/pull/509",
+    "state": "open",
+    "isDraft": false,
+    "sourceBranch": "feat/sdev-457-summi-universal",
+    "title": "SDEV-457: Summi across empty, error and sign-in pages (review umbrella)",
+    "updatedAt": "2026-10-29T10:00:20Z",
+    "mergedAt": null,
+    "closedAt": null
+  }
 }
 engineering-memory:metadata:end -->
 
@@ -130,5 +141,43 @@ No fixes recorded yet.
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
-Not created yet.
+## Summary
+
+SDEV-457: the plush Summi mascot appears where the app has nothing else to show. Staff see a friendly, consistent state instead of a bare line of grey text, and every no-match state names the search and offers a way back.
+
+**Review umbrella — do not merge.** It holds the whole diff for review. It will be split into five stacked PRs, and only those merge.
+
+## What changes for users
+
+- **Sign-in.** A plush Summi on the brand stage. Its eyes follow the pointer, or the caret while someone types. They close for a hidden password, smile after sign-in, and look worried after a failed attempt. Paused or reduced motion keeps the eyes still.
+- **404 and crash pages.** One centred card in the settings tray style, with Summi peeking over it. Both pages now follow the light or dark theme.
+- **Empty and no-match lists.** One shared tray with Summi peeking over the top, across Patients, Schedule, Inbox (tasks, faxes, referrals), Settings (team, templates, library, audit) and Admin organizations. No-match states name the search and offer "Clear search" or "Show all".
+- **Schedule setup cards.** Summi sits on the "Finish schedule setup" and setup-lock cards.
+- **Bug fix.** On the week calendar, appointments showed sharp through the setup overlay. The calendar is now its own stacking layer, so the overlay covers every chip.
+
+Summi never moves. It changes only by swapping drawn frames (blink, search, oops), and the eyes on sign-in are the one exception the team asked for.
+
+## Review notes
+
+- `Summi` in `components/universal/brand/summi.tsx` holds a small mood table (calm, oops, search) that maps to peek images in `public/summi`.
+- `EmptyList` in `components/universal/feedback/empty-list.tsx` is the one empty state. `DataTable`'s `empty` setting changes from text to `EmptyList` props, so all its callers change together.
+- The sign-in stage swaps whole frames for shut, happy and oops faces. The open face is an eyeless body with two eye images on top. Its render loop stops once the background and eyes settle.
+- `global-error` and `global-not-found` are standalone documents. They now wrap a `ThemeProvider`, because the logo followed the OS theme while the page tokens did not.
+- Chart, visit, kiosk and `/book` pages are not touched.
+
+## Planned split
+
+1. Setup overlays cover every calendar chip.
+2. Summi on the 404 and crash pages (the component and all peek art).
+3. Empty lists as a tray with Summi (`EmptyList`, `DataTable` and every caller).
+4. Summi on the schedule setup cards.
+5. Plush sign-in Summi whose eyes follow the pointer.
+
+<!-- codesmith:footer -->
+---
+<a href="https://app.blacksmith.sh/Summit-EHR/codesmith/summit-ehr/pr/509?autoLogin=true&ref=codesmith_pr_footer"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-dark-v3.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-light-v3.svg"><img alt="View with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-dark-v3-3x.png" width="162" height="28"></picture></a> <a href="https://backend.blacksmith.sh/track/enable-autofix?expires=1795860019&installation_model_id=432349&pr_number=509&ref=codesmith_pr_footer&repository=Summit-EHR%2Fsummit-ehr&return_to=https%3A%2F%2Fgithub.com%2FSummit-EHR%2Fsummit-ehr%2Fpull%2F509&signature=1cdb89ccb1039fc0b7c42debceae3e520b85b9bfafc8d8d09f1b6efa025c60b3"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-light.svg"><img alt="Autofix with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark-3x.png" width="190" height="28"></picture></a>
+<sup>Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
+
+<!-- codesmith:autofix:disabled -->
+<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->
