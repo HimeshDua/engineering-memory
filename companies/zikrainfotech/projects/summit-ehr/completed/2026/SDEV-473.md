@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-473",
   "title": "Mascot Animation Improve",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "feat/sdev-473-summi-motion",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-473-summi-motion",
   "claimId": "993f8ab0-2f25-4501-af50-4d964c4cdcc0",
   "startedAt": "2026-10-30T14:33:54.8731485+05:00",
-  "updatedAt": "2026-10-30T18:21:06.1663844+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-10-30T19:48:06.2485064+05:00",
+  "completedAt": "2026-10-30T19:48:06.2485064+05:00",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Keyword matches only: open PRs 182/414/484/500/505 and SDEV-447 do not touch Summi art or motion; SDEV-457 is merged",
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-On sign-in, Summi waddles in once, sits down and smiles, then only its eyes and face move; nothing replays on sign-in or Pause/Play.
+On sign-in, Summi now walks in once, sits down, and then only its eyes move, and the page uses less CPU while idle.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -105,6 +105,7 @@ No fixes recorded yet.
 - 2026-10-30T18:09:10.1203025+05:00 — PR 523 description now holds the clip, before/after (dark), sparkle and frown shots and the phone layout, uploaded as GitHub attachments.
 - 2026-10-30T18:09:12.9143399+05:00 — Perf check (headless, software GL, dev build): square fields cost about 9% main-thread at idle (0% without them); everything paused 0% idle; first-visit sign-in images about 730 KB.
 - 2026-10-30T18:21:06.1663844+05:00 — Square fields now draw about 15 times a second: idle main-thread time on sign-in fell from about 9% to about 2% (headless, software GL). biome, tsc and 21 auth tests passed.
+- 2026-10-30T19:48:06.2485064+05:00 — Task closed as completed: PR 523 merged into dev on 2026-10-30 (head d406d6728 matches the last local commit)
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

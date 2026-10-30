@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-447-inbox-messages",
   "claimId": "7c495039-5ada-494e-a5a3-a6757454c704",
   "startedAt": "2026-10-27T16:13:08.8732112+05:00",
-  "updatedAt": "2026-10-30T17:15:37.6682613+05:00",
+  "updatedAt": "2026-10-30T19:48:19.6839139+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Staff get a Messages tab in the Inbox to read patient portal conversations, reply, and leave staff-only notes (test data until the Patient portal connects).
+Staff get a Messages tab in the Inbox to read and answer real patient portal conversations, and patients get a redesigned portal on desktop and mobile.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -81,6 +81,7 @@ No fixes recorded yet.
 - 2026-10-30T14:26:38.1854764+05:00 — Merged origin/dev and PR 513 (portal-appointments, unmerged) into the branch; check-in on Home and Appointments now handles its new answers (paperwork hold with Check in now, early/late/Telehealth refusals); stack rebuilt
 - 2026-10-30T16:35:01.2939775+05:00 — Inbox edit/withdraw moved into the reply box like the portal; Codex review found 1 real bug (cancelled change text came back on reopen), fixed in 6945dded3
 - 2026-10-30T17:15:37.6682613+05:00 — Pushed 20 UI commits (02808e288..d18e5202f): inline images and photo stack, Inbox reply-box edit/withdraw, Take hover card, away quick choices, recipient list, file previews; no PR yet
+- 2026-10-30T19:48:19.6839139+05:00 — Status check 2026-10-30: patient portal PR 508 merged into dev on 2026-10-29, so the backend this branch uses is now in dev. Branch has no PR; remote head b514101fe is 119 commits ahead and 13 behind dev; 3 local portal UI commits (23798e02f..f1dc4c720) not pushed yet.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
