@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-473-summi-motion",
   "claimId": "993f8ab0-2f25-4501-af50-4d964c4cdcc0",
   "startedAt": "2026-10-30T14:33:54.8731485+05:00",
-  "updatedAt": "2026-10-30T16:36:05.4927333+05:00",
+  "updatedAt": "2026-10-30T16:45:18.9595817+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -86,6 +86,7 @@ No fixes recorded yet.
 - 2026-10-30T16:20:28.3554836+05:00 — Commit: eyes follow with a time-based critically damped spring (0.35s glide, ~0.7-0.9s to settle, max 0.82px per frame vs ~1.4px); idle wander every 2-4.6s. Checks: tsc, biome, auth tests, browser gaze log.
 - 2026-10-30T16:33:06.3009269+05:00 — Pixel field built (uncommitted): form side + stage in the text colour; Codex Sol/high found 2 real issues (pause lost when storage blocked; DPR change not redrawn), both fixed; DPR fix not verifiable in headless (no MQL change events). Waiting on user: placement.
 - 2026-10-30T16:36:05.4927333+05:00 — Pixel field committed on both halves; strength 0.3 light, 0.15 dark; cells snapped to whole device pixels (fixed sliver lines at 125% scale). Checks: tsc, biome, stylelint, auth tests, browser at 125% light/dark, pause/reduced motion.
+- 2026-10-30T16:45:18.9595817+05:00 — Interface review of /signin: square pattern now holds still below lg (no pause control there); form glow clipped so 320px and 200% zoom no longer scroll sideways. Checked with biome, tsc, 22 auth tests and a browser recheck at 320/640/900/1440.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
