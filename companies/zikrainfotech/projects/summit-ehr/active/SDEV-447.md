@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-447-inbox-messages",
   "claimId": "7c495039-5ada-494e-a5a3-a6757454c704",
   "startedAt": "2026-10-27T16:13:08.8732112+05:00",
-  "updatedAt": "2026-10-30T15:28:14Z",
+  "updatedAt": "2026-10-30T16:12:21Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/sdev-447-9-portal-messages",
     "title": "[9/9] SDEV-447: Patients message their clinic in the portal",
-    "updatedAt": "2026-10-30T15:28:14Z",
+    "updatedAt": "2026-10-30T16:12:21Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -96,6 +96,9 @@ No fixes recorded yet.
 - 2026-10-30T20:21:52.9776794+05:00 — Change-request branch mismatch accepted: split PR of the SDEV-447 umbrella stack
 - 2026-10-30T20:22:58.6340138+05:00 — Split into 9 stacked PRs #525-#533 (dev <- 1 <- ... <- 9); split 9 tip equals umbrella #524; each step passed biome, web tsc and its own tests
 - 2026-10-30T20:36:33.3707581+05:00 — CI green on all 9 splits #525-#533 after test-only fixes: token test skips fill-mode, vendor name out of two test fakes, Door 1 list gains portal-access-module
+- 2026-10-30T20:56:27.5944788+05:00 — Task resumed.
+- 2026-10-30T21:02:01.3558509+05:00 — Dedupe pass (local, not pushed): shared change bar, draft type, change-save flow and file read cache moved into components/messaging; staff skeleton renamed PatientThreadSkeleton. Applied as commits on PR layers 3, 4 and 9, layers 5-8 rebased; no UI change. Checks: typecheck, biome, messaging/messages/inbox/portal-messages tests (387 pass).
+- 2026-10-30T21:12:51.1577317+05:00 — Took dev's Summi as it is (SDEV-473): portal moods now calm/oops/search only, wave and 6 extra peek images removed; umbrella got the split PRs' dedupe; merged forward through all 9 splits
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
