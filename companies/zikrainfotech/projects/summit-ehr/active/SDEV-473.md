@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-473-summi-motion",
   "claimId": "993f8ab0-2f25-4501-af50-4d964c4cdcc0",
   "startedAt": "2026-10-30T14:33:54.8731485+05:00",
-  "updatedAt": "2026-10-30T16:45:18.9595817+05:00",
+  "updatedAt": "2026-10-30T17:16:22.0932145+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -87,6 +87,7 @@ No fixes recorded yet.
 - 2026-10-30T16:33:06.3009269+05:00 — Pixel field built (uncommitted): form side + stage in the text colour; Codex Sol/high found 2 real issues (pause lost when storage blocked; DPR change not redrawn), both fixed; DPR fix not verifiable in headless (no MQL change events). Waiting on user: placement.
 - 2026-10-30T16:36:05.4927333+05:00 — Pixel field committed on both halves; strength 0.3 light, 0.15 dark; cells snapped to whole device pixels (fixed sliver lines at 125% scale). Checks: tsc, biome, stylelint, auth tests, browser at 125% light/dark, pause/reduced motion.
 - 2026-10-30T16:45:18.9595817+05:00 — Interface review of /signin: square pattern now holds still below lg (no pause control there); form glow clipped so 320px and 200% zoom no longer scroll sideways. Checked with biome, tsc, 22 auth tests and a browser recheck at 320/640/900/1440.
+- 2026-10-30T17:16:22.0932145+05:00 — Dedupe pass: sign-in Summi now uses the shared summi-life blink (BLINK copy and its test removed; last half beat 55ms to 50ms); unused summi-props.webp deleted. biome, tsc, 34 auth/brand/errors tests and a browser blink check passed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

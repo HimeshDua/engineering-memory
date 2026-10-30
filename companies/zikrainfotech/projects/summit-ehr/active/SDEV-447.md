@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-447-inbox-messages",
   "claimId": "7c495039-5ada-494e-a5a3-a6757454c704",
   "startedAt": "2026-10-27T16:13:08.8732112+05:00",
-  "updatedAt": "2026-10-30T16:35:01.2939775+05:00",
+  "updatedAt": "2026-10-30T17:15:37.6682613+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -80,6 +80,7 @@ No fixes recorded yet.
 - 2026-10-29T18:47:24.7613712+05:00 — Messages UI/UX pass plus Codex audit fixes (double send, draft order, unseen-message send, Take rule, read timing, attachments as one list); pushed bf4325e3e
 - 2026-10-30T14:26:38.1854764+05:00 — Merged origin/dev and PR 513 (portal-appointments, unmerged) into the branch; check-in on Home and Appointments now handles its new answers (paperwork hold with Check in now, early/late/Telehealth refusals); stack rebuilt
 - 2026-10-30T16:35:01.2939775+05:00 — Inbox edit/withdraw moved into the reply box like the portal; Codex review found 1 real bug (cancelled change text came back on reopen), fixed in 6945dded3
+- 2026-10-30T17:15:37.6682613+05:00 — Pushed 20 UI commits (02808e288..d18e5202f): inline images and photo stack, Inbox reply-box edit/withdraw, Take hover card, away quick choices, recipient list, file previews; no PR yet
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
