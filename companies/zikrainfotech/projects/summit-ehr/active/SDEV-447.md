@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-447-inbox-messages",
   "claimId": "7c495039-5ada-494e-a5a3-a6757454c704",
   "startedAt": "2026-10-27T16:13:08.8732112+05:00",
-  "updatedAt": "2026-10-30T20:22:58.6340138+05:00",
+  "updatedAt": "2026-10-30T15:28:14Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/sdev-447-9-portal-messages",
     "title": "[9/9] SDEV-447: Patients message their clinic in the portal",
-    "updatedAt": "2026-10-30T15:19:55Z",
+    "updatedAt": "2026-10-30T15:28:14Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -95,6 +95,7 @@ No fixes recorded yet.
 - 2026-10-30T19:48:19.6839139+05:00 — Status check 2026-10-30: patient portal PR 508 merged into dev on 2026-10-29, so the backend this branch uses is now in dev. Branch has no PR; remote head b514101fe is 119 commits ahead and 13 behind dev; 3 local portal UI commits (23798e02f..f1dc4c720) not pushed yet.
 - 2026-10-30T20:21:52.9776794+05:00 — Change-request branch mismatch accepted: split PR of the SDEV-447 umbrella stack
 - 2026-10-30T20:22:58.6340138+05:00 — Split into 9 stacked PRs #525-#533 (dev <- 1 <- ... <- 9); split 9 tip equals umbrella #524; each step passed biome, web tsc and its own tests
+- 2026-10-30T20:36:33.3707581+05:00 — CI green on all 9 splits #525-#533 after test-only fixes: token test skips fill-mode, vendor name out of two test fakes, Door 1 list gains portal-access-module
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
