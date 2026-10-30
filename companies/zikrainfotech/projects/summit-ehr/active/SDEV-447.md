@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-447-inbox-messages",
   "claimId": "7c495039-5ada-494e-a5a3-a6757454c704",
   "startedAt": "2026-10-27T16:13:08.8732112+05:00",
-  "updatedAt": "2026-10-30T21:30:38.4290529+05:00",
+  "updatedAt": "2026-10-30T23:10:19.0424237+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -101,6 +101,7 @@ No fixes recorded yet.
 - 2026-10-30T21:12:51.1577317+05:00 — Took dev's Summi as it is (SDEV-473): portal moods now calm/oops/search only, wave and 6 extra peek images removed; umbrella got the split PRs' dedupe; merged forward through all 9 splits
 - 2026-10-30T21:29:37.7758995+05:00 — Scope split 2026-10-30: SDEV-447 keeps the messaging UI layers (#527 messaging parts, #528 conversation view, #529 Inbox, #530 patient-messages setup, #533 portal messages); SDEV-461 owns the patient portal layers (#526, #531, #532); #524 and #525 are shared.
 - 2026-10-30T21:30:38.4290529+05:00 — Ready for review: CI green on all 9 stack PRs #525-#533 after the dev Summi update; messaging layers #527-#530 and #533 wait for review, merge in order 1 to 9.
+- 2026-10-30T23:10:19.0424237+05:00 — Live check 2026-10-30 23:10: all 9 stack PRs #525-#533 open, CI green, no review yet; umbrella #524 stays draft.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
