@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/pr-video-lazy-recorder",
   "claimId": "b2fb3ea0-3d6f-43b2-957d-88cfc63a8888",
   "startedAt": "2026-10-30T21:58:56.4068588+05:00",
-  "updatedAt": "2026-10-30T22:01:03.2003205+05:00",
+  "updatedAt": "2026-10-30T22:04:49.3572258+05:00",
   "completedAt": null,
   "fixCount": 1,
   "relatedTaskIds": [],
@@ -77,6 +77,7 @@ PR video setup registered the summit-pr-video MCP server in .mcp.json and .codex
 - 2026-10-30T21:59:46.9819577+05:00 — Moved from PR-VIDEO-LAZY-RECORDER (superseded); PR #547 holds both commits, squash on merge.
 - 2026-10-30T22:00:58.1986125+05:00 — Removed the summit-pr-video entry from the main checkout's local .mcp.json and .codex/config.toml (backup in .tmp/backups/sdev-475-mcp-20261030); a fresh main-checkout session loads no PR video tools and starts no recorder.
 - 2026-10-30T22:01:03.2003205+05:00 — Four worktrees still hold a local entry: pr-video-lean-proof, pr-video-teammate, pr-video-setup-fixes, sdev-457-summi-universal.
+- 2026-10-30T22:04:49.3572258+05:00 — Ready for review: PR #547 open against dev, waiting for reviewer; squash on merge.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
