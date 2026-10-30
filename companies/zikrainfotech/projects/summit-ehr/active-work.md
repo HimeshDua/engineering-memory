@@ -4,10 +4,10 @@
 
 ## SDEV-447: MSG-07: Messages view in the Inbox (patient conversation)
 
-- Status: In Progress
+- Status: Change Open
 - Related tasks: None
 - Branch: `feat/sdev-447-inbox-messages`
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-447-inbox-messages`
-- Change request: Not opened
+- Change request: github #533 (open): https://github.com/Summit-EHR/summit-ehr/pull/533
 - Fixes recorded: 0
-- Updated: 2026-10-30T19:48:19.6839139+05:00
+- Updated: 2026-10-30T20:22:58.6340138+05:00

@@ -5,18 +5,29 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-447",
   "title": "MSG-07: Messages view in the Inbox (patient conversation)",
-  "status": "in_progress",
+  "status": "change_open",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "feat/sdev-447-inbox-messages",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-447-inbox-messages",
   "claimId": "7c495039-5ada-494e-a5a3-a6757454c704",
   "startedAt": "2026-10-27T16:13:08.8732112+05:00",
-  "updatedAt": "2026-10-30T19:48:19.6839139+05:00",
+  "updatedAt": "2026-10-30T20:22:58.6340138+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Only historical keyword matches (inbox/messages words); SDEV-403 inbox is the base, not overlapping work",
-  "changeRequest": null
+  "changeRequest": {
+    "provider": "github",
+    "id": "533",
+    "url": "https://github.com/Summit-EHR/summit-ehr/pull/533",
+    "state": "open",
+    "isDraft": false,
+    "sourceBranch": "feat/sdev-447-9-portal-messages",
+    "title": "[9/9] SDEV-447: Patients message their clinic in the portal",
+    "updatedAt": "2026-10-30T15:19:55Z",
+    "mergedAt": null,
+    "closedAt": null
+  }
 }
 engineering-memory:metadata:end -->
 
@@ -82,9 +93,50 @@ No fixes recorded yet.
 - 2026-10-30T16:35:01.2939775+05:00 — Inbox edit/withdraw moved into the reply box like the portal; Codex review found 1 real bug (cancelled change text came back on reopen), fixed in 6945dded3
 - 2026-10-30T17:15:37.6682613+05:00 — Pushed 20 UI commits (02808e288..d18e5202f): inline images and photo stack, Inbox reply-box edit/withdraw, Take hover card, away quick choices, recipient list, file previews; no PR yet
 - 2026-10-30T19:48:19.6839139+05:00 — Status check 2026-10-30: patient portal PR 508 merged into dev on 2026-10-29, so the backend this branch uses is now in dev. Branch has no PR; remote head b514101fe is 119 commits ahead and 13 behind dev; 3 local portal UI commits (23798e02f..f1dc4c720) not pushed yet.
+- 2026-10-30T20:21:52.9776794+05:00 — Change-request branch mismatch accepted: split PR of the SDEV-447 umbrella stack
+- 2026-10-30T20:22:58.6340138+05:00 — Split into 9 stacked PRs #525-#533 (dev <- 1 <- ... <- 9); split 9 tip equals umbrella #524; each step passed biome, web tsc and its own tests
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
-Not created yet.
+Patients read and send messages in the portal. The Messages page uses the conversation view from step 4: a list of conversations and the open one side by side on wide screens, one at a time on phones. A patient starts a conversation with their care team or a named provider, attaches files, and can edit or withdraw a message the clinic hasn't read yet. Care team's Message button opens a new conversation to that provider.
+
+## Review order
+
+1. `components/portal/messages/messages-page.tsx`, `app/(portal)/portal/(signed-in)/messages/**`: the page, its layout, and the `?to=` link from Care team.
+2. `components/portal/messages/new-thread-dialog.tsx`: choosing who to write to, and a send that can't be confirmed.
+3. `components/portal/messages/thread-view.tsx`, `thread-avatar.tsx`.
+4. `components/portal/__tests__/messages.test.tsx`.
+
+## Review notes
+
+- Deletes `components/messaging/open-file.ts`, which nothing uses once dev's thread view is gone.
+- Two tests that step 3 skipped are back here, now against the composer's withdraw.
+- After this step the stack equals the umbrella branch, #524.
+
+## Stack and merge order
+
+Step **9/9** of the SDEV-447 stack. Base: `feat/sdev-447-8-portal-care` (#532). Umbrella: [#524](https://github.com/Summit-EHR/summit-ehr/pull/524), kept open for whole-diff review; do not merge it.
+
+Merge in order 1 to 9. **Use a regular merge commit for steps 1 to 8; do not squash while a later branch depends on them.** Only step 9 may be squashed after the others are merged.
+
+## Review sequence
+
+1. [#525](https://github.com/Summit-EHR/summit-ehr/pull/525) Shared pieces for messages and the portal
+2. [#526](https://github.com/Summit-EHR/summit-ehr/pull/526) The booker fits the page it is on
+3. [#527](https://github.com/Summit-EHR/summit-ehr/pull/527) Messaging parts: composer, files and photos, message list
+4. [#528](https://github.com/Summit-EHR/summit-ehr/pull/528) A staff conversation view: thread, composer and previews
+5. [#529](https://github.com/Summit-EHR/summit-ehr/pull/529) Staff read and answer patient messages in the Inbox
+6. [#530](https://github.com/Summit-EHR/summit-ehr/pull/530) Staff set up patient messages and portal access
+7. [#531](https://github.com/Summit-EHR/summit-ehr/pull/531) Patient portal shell, navigation and sign-in
+8. [#532](https://github.com/Summit-EHR/summit-ehr/pull/532) Portal home, appointments, paperwork and care team
+9. [#533](https://github.com/Summit-EHR/summit-ehr/pull/533) Patients message their clinic in the portal (this PR)
+
+<!-- codesmith:footer -->
+---
+<a href="https://app.blacksmith.sh/Summit-EHR/codesmith/summit-ehr/pr/533?autoLogin=true&ref=codesmith_pr_footer"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-dark-v3.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-light-v3.svg"><img alt="View with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-dark-v3-3x.png" width="162" height="28"></picture></a> <a href="https://backend.blacksmith.sh/track/enable-autofix?expires=1795965541&installation_model_id=432349&pr_number=533&ref=codesmith_pr_footer&repository=Summit-EHR%2Fsummit-ehr&return_to=https%3A%2F%2Fgithub.com%2FSummit-EHR%2Fsummit-ehr%2Fpull%2F533&signature=94dfda25b4262326d2ce6ac9be178fe99565acfe6b11b1248ed7e45f00c1dcc6"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-light.svg"><img alt="Autofix with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark-3x.png" width="190" height="28"></picture></a>
+<sup>Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
+
+<!-- codesmith:autofix:disabled -->
+<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->
