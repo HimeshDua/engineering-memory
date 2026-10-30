@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-447-inbox-messages",
   "claimId": "7c495039-5ada-494e-a5a3-a6757454c704",
   "startedAt": "2026-10-27T16:13:08.8732112+05:00",
-  "updatedAt": "2026-10-30T16:12:21Z",
+  "updatedAt": "2026-10-30T21:29:37.7758995+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Staff get a Messages tab in the Inbox to read and answer real patient portal conversations, and patients get a redesigned portal on desktop and mobile.
+Staff read and answer patient messages in the Inbox Messages tab, and patients message their clinic in the portal (messaging UI layers #527-#530, #533 of the shared stack).
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -99,6 +99,7 @@ No fixes recorded yet.
 - 2026-10-30T20:56:27.5944788+05:00 — Task resumed.
 - 2026-10-30T21:02:01.3558509+05:00 — Dedupe pass (local, not pushed): shared change bar, draft type, change-save flow and file read cache moved into components/messaging; staff skeleton renamed PatientThreadSkeleton. Applied as commits on PR layers 3, 4 and 9, layers 5-8 rebased; no UI change. Checks: typecheck, biome, messaging/messages/inbox/portal-messages tests (387 pass).
 - 2026-10-30T21:12:51.1577317+05:00 — Took dev's Summi as it is (SDEV-473): portal moods now calm/oops/search only, wave and 6 extra peek images removed; umbrella got the split PRs' dedupe; merged forward through all 9 splits
+- 2026-10-30T21:29:37.7758995+05:00 — Scope split 2026-10-30: SDEV-447 keeps the messaging UI layers (#527 messaging parts, #528 conversation view, #529 Inbox, #530 patient-messages setup, #533 portal messages); SDEV-461 owns the patient portal layers (#526, #531, #532); #524 and #525 are shared.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

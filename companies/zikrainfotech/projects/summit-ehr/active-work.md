@@ -10,4 +10,24 @@
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-447-inbox-messages`
 - Change request: github #533 (open): https://github.com/Summit-EHR/summit-ehr/pull/533
 - Fixes recorded: 0
-- Updated: 2026-10-30T16:12:21Z
+- Updated: 2026-10-30T21:29:37.7758995+05:00
+
+## SDEV-461: Patient portal Frontend Improvements
+
+- Status: Change Open
+- Related tasks: None
+- Branch: `feat/sdev-447-7-portal-shell`
+- Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-461-patient-portal`
+- Change request: github #531 (open): https://github.com/Summit-EHR/summit-ehr/pull/531
+- Fixes recorded: 7
+- Updated: 2026-10-30T21:29:28.2391575+05:00
+
+## PR-VIDEO-LAZY-RECORDER: PR video recorder starts only when its MCP tools are used
+
+- Status: In Progress
+- Related tasks: None
+- Branch: `fix/pr-video-lazy-recorder`
+- Worktree: `/home/hems/projects/summit-ehr/.worktrees/pr-video-lazy-recorder`
+- Change request: Not opened
+- Fixes recorded: 1
+- Updated: 2026-10-30T21:26:22.6753080+05:00
