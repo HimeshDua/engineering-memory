@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-473-summi-motion",
   "claimId": "993f8ab0-2f25-4501-af50-4d964c4cdcc0",
   "startedAt": "2026-10-30T14:33:54.8731485+05:00",
-  "updatedAt": "2026-10-30T15:48:45.9021231+05:00",
+  "updatedAt": "2026-10-30T15:57:05.3890923+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -77,6 +77,7 @@ No fixes recorded yet.
 - 2026-10-30T15:48:39.2473978+05:00 — Codex Sol/high review found two real bugs (password focus during the walk kept eyes open; Pause/Play replayed the walk); both fixed and rechecked in the browser.
 - 2026-10-30T15:48:42.6266258+05:00 — Checks run: tsc, biome lint+format on edited TS, stylelint globals.css, auth tests 22 pass; browser on :3009 (walk frames, smile timing, sign-in seated, password and Pause/Play).
 - 2026-10-30T15:48:45.9021231+05:00 — Follow-up idea: sitting webps are ~64 KB each at quality 90; quality 82 gives ~42 KB.
+- 2026-10-30T15:57:05.3890923+05:00 — User chose the sparkle-eyes sign-in face over the :3 one; committed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
