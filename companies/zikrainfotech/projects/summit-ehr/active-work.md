@@ -9,8 +9,8 @@
 - Branch: `fix/pr-video-lazy-recorder`
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/pr-video-lazy-recorder`
 - Change request: github #547 (open): https://github.com/Summit-EHR/summit-ehr/pull/547
-- Fixes recorded: 1
-- Updated: 2026-10-30T16:32:28Z
+- Fixes recorded: 2
+- Updated: 2026-10-30T16:49:19Z
 
 ## SDEV-461: Patient portal Frontend Improvements
 

@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/pr-video-lazy-recorder",
   "claimId": "fa97d4e9-3ecd-486f-a926-720bf44ec9c3",
   "startedAt": "2026-10-30T21:17:39.3143241+05:00",
-  "updatedAt": "2026-10-30T16:32:28Z",
+  "updatedAt": "2026-10-30T16:49:19Z",
   "completedAt": null,
-  "fixCount": 1,
+  "fixCount": 2,
   "relatedTaskIds": [],
   "overlapDecision": "Only #349 (umbrella, do not merge) touches scripts/pr-video; the rest are keyword matches. This adds a lazy MCP proxy to the already-merged kit on dev.",
   "changeRequest": {
@@ -23,8 +23,8 @@
     "state": "open",
     "isDraft": false,
     "sourceBranch": "fix/pr-video-lazy-recorder",
-    "title": "fix(pr-video): start the recorder only when its MCP tools are used",
-    "updatedAt": "2026-10-30T16:32:28Z",
+    "title": "fix(pr-video): stop registering the MCP server in setup",
+    "updatedAt": "2026-10-30T16:49:19Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Claude Code and Codex sessions no longer start the PR video recorder container; it runs only while an assistant uses the PR video tools.
+Claude Code and Codex sessions no longer start the PR video recorder container by default; setup stops registering the summit-pr-video MCP server.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -54,11 +54,13 @@ cli.mjs mcp ran docker run for the e2e MCP server directly with inherited stdio,
 - Handshake and list answers cached in .tmp/summit-pr-video/v3/mcp-catalog.json, keyed by imageId and protocolVersion; a cache miss starts the recorder once to fill it.
 - Requests before initialize (Claude Code's server/discover probe) get -32601 locally, the same answer the recorder gives.
 - Codex second opinion (gpt-6.1-sol, medium) found 2 real issues: EOF during a stalled handshake skipped stop(), and client ids with the proxy prefix were swallowed; both fixed with tests, second pass found no blocking issues.
+- User rejected the 400-line lazy proxy as too much code; replaced it with no MCP registration in setup (+18/-185 vs dev). MCP tools are only for the skill's optional exploration step.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
 1. cli.mjs mcp now runs proxyMcp: starts the recorder on the first tool or resource call, replays the client's initialize, stops it 30 s after the last answer when no browser session is open.
+2. Setup no longer registers the MCP server; installClients and its merge code and tests removed; README and skill show the claude --mcp-config and codex -c commands.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -71,6 +73,7 @@ cli.mjs mcp ran docker run for the e2e MCP server directly with inherited stdio,
 - node --test (mcp, cli, runner) and bun test (mcp) pass; biome check clean on edited files.
 - Real recorder: warm-cache handshake 0 container starts; a tools/call started one recorder that stopped about 30 s later.
 - claude -p and codex exec, twice each with the new server: 0 recorder starts, PR video tools still listed.
+- After the switch: node --test (clients, setup, cli, workflow: 13 pass), bun test (clients, setup: 8 pass), biome clean; the README commands load the 4 tools in claude -p and codex exec, and no flag loads none.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -81,30 +84,19 @@ cli.mjs mcp ran docker run for the e2e MCP server directly with inherited stdio,
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
-Claude Code and Codex sessions no longer start the PR video recorder container. Before, every assistant session in the repo started one through the `summit-pr-video` MCP server and kept it for the whole session (capped at 2 CPUs and 2 GB), even when nobody recorded a video. Now the container runs only while an assistant uses the PR video tools. Nothing changes in how the skill or the tools are used, and existing installs pick this up without re-running setup.
+Claude Code and Codex sessions no longer start the PR video recorder container by default. Setup used to register the `summit-pr-video` MCP server in `.mcp.json` and `.codex/config.toml`. Every assistant session in the repo then started the server, and the server started a recorder container that stayed up for the whole session. Setup now registers nothing. The skill's prepare, record and publish steps still start the recorder only while they run.
 
 ## Review order
 
-1. `scripts/pr-video/lib/mcp.mjs`: the new host-side MCP proxy.
-2. `scripts/pr-video/cli.mjs`: `mcp` now runs the proxy instead of starting the recorder directly.
-3. `scripts/pr-video/tests/mcp.test.mjs`: tests against a fake recorder.
-4. `scripts/pr-video/README.md`: one paragraph on the new start and stop behaviour.
+1. `scripts/pr-video/lib/setup.mjs`: setup no longer writes the MCP configs or adds them to `.git/info/exclude`.
+2. `scripts/pr-video/lib/clients.mjs`: the config-merging code is removed; only the e2e config text stays.
+3. `scripts/pr-video/tests/setup.test.mjs`, `clients.test.mjs`: setup writes no MCP config and leaves an existing one untouched; the merge tests are gone with their code.
+4. `scripts/pr-video/README.md`, `.agents/skills/summit-pr-video/SKILL.md`: how to start a session with the tools for live exploration.
 
 ## Review notes
 
-- The proxy answers `initialize` and the list methods (`tools/list`, `resources/list`, `resources/templates/list`, `prompts/list`) from `.tmp/summit-pr-video/v3/mcp-catalog.json`. The cache is keyed by recorder image ID and protocol version, because Claude Code and Codex ask for different versions. A cache miss starts the recorder once to fill it.
-- The first real request, such as `tools/call` or `resources/read`, starts the recorder. The proxy replays the client's own `initialize`, so the recorder sees the real client capabilities.
-- The recorder stays up while it owes an answer or a browser session is open (between a successful `open_session` and `close_session`). After that it stops when 30 seconds pass with no request. If the recorder exits, every request it did not answer gets an error.
-- Claude Code sends a `server/discover` probe before `initialize`. The recorder answers it with "Method not found", so the proxy gives the same answer without starting the recorder.
-- The proxy's own requests to the recorder use random IDs, so no client request ID can collide with them.
-- The alternative was to register the server as disabled. That hides the tools until someone toggles `/mcp` (Claude) or edits the config and restarts (Codex), so I did not use it.
-- It still uses `recorder()` from `runner.mjs`, so container naming, limits, signal cleanup and `docker rm -f` stay as they were.
+- Only the skill's optional live exploration step uses the MCP tools. For that step, the README shows one command each for Claude Code and Codex that starts a session with the server. The recorder then runs until that session ends.
+- Existing installs keep their old entry until someone deletes it from `.mcp.json` and `.codex/config.toml`. The README says so. I did not add automatic cleanup code for a one-time local edit.
+- The first commit tried a lazy MCP proxy that kept the tools in every session. The second commit replaces it, because it was too much code for this problem. Squash on merge to keep one commit.
 
-<!-- codesmith:footer -->
----
-<a href="https://app.blacksmith.sh/Summit-EHR/codesmith/summit-ehr/pr/547?autoLogin=true&ref=codesmith_pr_footer"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-dark-v3.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-light-v3.svg"><img alt="View with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/view-with-codesmith-dark-v3-3x.png" width="162" height="28"></picture></a> <a href="https://backend.blacksmith.sh/track/enable-autofix?expires=1795969947&installation_model_id=432349&pr_number=547&ref=codesmith_pr_footer&repository=Summit-EHR%2Fsummit-ehr&return_to=https%3A%2F%2Fgithub.com%2FSummit-EHR%2Fsummit-ehr%2Fpull%2F547&signature=db9a06869325ce265aeae4dc61b6b43c49ddbfc5d0fae764ebbf8634c1eba2bf"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-light.svg"><img alt="Autofix with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark-3x.png" width="190" height="28"></picture></a>
-<sup>Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
-
-<!-- codesmith:autofix:disabled -->
-<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->
