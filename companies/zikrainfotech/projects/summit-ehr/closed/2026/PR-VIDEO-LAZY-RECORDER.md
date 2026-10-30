@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "PR-VIDEO-LAZY-RECORDER",
   "title": "PR video recorder starts only when its MCP tools are used",
-  "status": "change_open",
+  "status": "superseded",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "fix/pr-video-lazy-recorder",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/pr-video-lazy-recorder",
   "claimId": "fa97d4e9-3ecd-486f-a926-720bf44ec9c3",
   "startedAt": "2026-10-30T21:17:39.3143241+05:00",
-  "updatedAt": "2026-10-30T16:49:19Z",
-  "completedAt": null,
+  "updatedAt": "2026-10-30T21:58:07.4685213+05:00",
+  "completedAt": "2026-10-30T21:58:07.4685213+05:00",
   "fixCount": 2,
   "relatedTaskIds": [],
   "overlapDecision": "Only #349 (umbrella, do not merge) touches scripts/pr-video; the rest are keyword matches. This adds a lazy MCP proxy to the already-merged kit on dev.",
@@ -80,6 +80,7 @@ cli.mjs mcp ran docker run for the e2e MCP server directly with inherited stdio,
 <!-- engineering-memory:progress:start -->
 - 2026-10-30T21:17:39.3143241+05:00 — Task claimed.
 - 2026-10-30T21:32:54.2953352+05:00 — PR #547 opened against dev; handoff for review.
+- 2026-10-30T21:58:07.4685213+05:00 — Task closed as superseded: Moved to ticket SDEV-475 (Remove PR Video MCP), which now holds PR #547.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
