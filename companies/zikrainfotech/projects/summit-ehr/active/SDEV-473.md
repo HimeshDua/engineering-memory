@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-473-summi-motion",
   "claimId": "993f8ab0-2f25-4501-af50-4d964c4cdcc0",
   "startedAt": "2026-10-30T14:33:54.8731485+05:00",
-  "updatedAt": "2026-10-30T15:10:21.9209297+05:00",
+  "updatedAt": "2026-10-30T15:48:45.9021231+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-The sign-in Summi now hovers, waves, paddles its feet and flaps its arm among floating, twinkling items that cheer on success and wobble on a mistake; the empty-list Summi blinks and glances without moving.
+On sign-in, Summi waddles in once, sits down and smiles, then only its eyes and face move; nothing replays on sign-in or Pause/Play.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -48,6 +48,9 @@ Not established yet.
 - Limbs are layers in three non-overlapping boxes (arm, legs, hand); items are split from the old props image so each floats on its own.
 - Round-1 Codex Astra review found two real peek timer bugs (playback ignored reduced motion and hidden tabs; a mood change could leave the eyes shut); both fixed.
 - Round-2 Codex Astra review found two real reaction bugs (a background tab could leave data-wobble set; reaction windows shorter than the staggered CSS); both fixed.
+- Decision: user rejected random arm/leg/hover/item motion and the sky drop; sign-in Summi waddles toward the viewer, pauses, plops down, then eyes and face only.
+- Decision: walk-in plays once per tab (module flag); a remounted stage renders seated, since QueryProvider re-keys the page on sign-in.
+- Root cause of the replay on Opening Summit: QueryProvider key changes from anonymous to the signed-in identity, so React mounts a new AuthStage.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -70,6 +73,10 @@ No fixes recorded yet.
 <!-- engineering-memory:progress:start -->
 - 2026-10-30T14:33:54.8731485+05:00 — Task claimed.
 - 2026-10-30T15:10:21.9209297+05:00 — Committed f8b371865 on feat/sdev-473-summi-motion (not pushed, no PR). Side web on :3009 from .tmp/summi-web. summi-props.webp is now unused; deletion awaits the user.
+- 2026-10-30T15:48:35.8595629+05:00 — Commit 05ec56edb: sitting art, walk frames, seated state, shadow at the feet, new :3 sign-in face, limb webps removed.
+- 2026-10-30T15:48:39.2473978+05:00 — Codex Sol/high review found two real bugs (password focus during the walk kept eyes open; Pause/Play replayed the walk); both fixed and rechecked in the browser.
+- 2026-10-30T15:48:42.6266258+05:00 — Checks run: tsc, biome lint+format on edited TS, stylelint globals.css, auth tests 22 pass; browser on :3009 (walk frames, smile timing, sign-in seated, password and Pause/Play).
+- 2026-10-30T15:48:45.9021231+05:00 — Follow-up idea: sitting webps are ~64 KB each at quality 90; quality 82 gives ~42 KB.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
