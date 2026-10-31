@@ -80,6 +80,7 @@ When the user asks for the weekly demo:
 - End with next week's plan and the decisions needed. Open questions from PR descriptions are good decisions to list.
 - Use image file names only, because the page sits beside them. For an image saved in an earlier week, use a relative path such as `../week-of-<date>/<file>`.
 - Keep the page local. Publish it only if the user asks.
+- When you hand over the page, remind the user to start demo mode before the meeting: in a WSL terminal, `cd ~/projects/summit-ehr && summit-demo on` (the stack must be running; it takes about 2 minutes), and `summit-demo off` after the meeting. Demo mode serves a production build on :3000, so pages load in under a second in place of 8–14 s.
 
 ## Store git rules
 
