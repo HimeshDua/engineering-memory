@@ -104,6 +104,7 @@ After meaningful work, end with a short summary: what changed, why this way, whi
 
 - Keep final work files in `/home/hems/work-artifacts`, outside every Git repository. Use the archive commands in `~/.engineering-memory/engine/agent-workflow.md`. Never edit its catalog or generated indexes by hand.
 - Archive files I share and useful final outputs you create. Exclude temporary files, dependencies, build output, and caches. Keep project-local previews available until I approve their removal.
+- Put throwaway output (probes, benchmarks, test clones, install snapshots, one-off scripts) in the repo's `.tmp/scratch/`, never elsewhere in `.tmp`. A weekly cleanup deletes anything there unchanged for 7 days. Use the rest of `.tmp` only for work I should see, such as diagrams and previews.
 - Use the named ticket or a clear current-task connection. Supply its repository and exact task ID. When the connection is unclear, leave the file unassigned. Do not create a task just to file a document.
 - Keep one archived copy of identical contents within the same project scope. Preserve distinct versions and all source and ticket associations.
 - Unknown or sensitive files stay private. Do not mark customer screenshots, patient information, credentials, or uninspected ZIPs safe without review. A local copy does not authorize publication.
