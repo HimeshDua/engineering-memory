@@ -10,7 +10,17 @@
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-447-stack`
 - Change request: github #533 (open): https://github.com/Summit-EHR/summit-ehr/pull/533
 - Fixes recorded: 0
-- Updated: 2026-11-02T15:52:19.0490734+05:00
+- Updated: 2026-11-02T16:17:08.6032253+05:00
+
+## SDEV-475: Remove PR Video MCP
+
+- Status: Change Open
+- Related tasks: None
+- Branch: `fix/pr-video-lazy-recorder`
+- Worktree: `/home/hems/projects/summit-ehr/.worktrees/pr-video-lazy-recorder`
+- Change request: github #547 (open): https://github.com/Summit-EHR/summit-ehr/pull/547
+- Fixes recorded: 1
+- Updated: 2026-11-02T11:07:41Z
 
 ## SDEV-461: Patient portal Frontend Improvements
 
@@ -21,13 +31,3 @@
 - Change request: github #531 (open): https://github.com/Summit-EHR/summit-ehr/pull/531
 - Fixes recorded: 7
 - Updated: 2026-11-02T09:44:24Z
-
-## SDEV-475: Remove PR Video MCP
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `fix/pr-video-lazy-recorder`
-- Worktree: `/home/hems/projects/summit-ehr/.worktrees/pr-video-lazy-recorder`
-- Change request: github #547 (open): https://github.com/Summit-EHR/summit-ehr/pull/547
-- Fixes recorded: 1
-- Updated: 2026-10-30T23:10:30.6839857+05:00

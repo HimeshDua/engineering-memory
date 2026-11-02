@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/pr-video-lazy-recorder",
   "claimId": "b2fb3ea0-3d6f-43b2-957d-88cfc63a8888",
   "startedAt": "2026-10-30T21:58:56.4068588+05:00",
-  "updatedAt": "2026-10-30T23:10:30.6839857+05:00",
+  "updatedAt": "2026-11-02T11:07:41Z",
   "completedAt": null,
   "fixCount": 1,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "fix/pr-video-lazy-recorder",
     "title": "fix(pr-video): stop registering the MCP server in setup",
-    "updatedAt": "2026-10-30T16:49:19Z",
+    "updatedAt": "2026-11-02T11:07:41Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -83,6 +83,8 @@ PR video setup registered the summit-pr-video MCP server in .mcp.json and .codex
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
+https://docs.google.com/videos/d/1gL-ZmpZLHxzmo6hqn6B3GqeYVGNfoOeluF4viGkG9E0/play?usp=sharing
+
 Claude Code and Codex sessions no longer start the PR video recorder container by default. Setup used to register the `summit-pr-video` MCP server in `.mcp.json` and `.codex/config.toml`. Every assistant session in the repo then started the server, and the server started a recorder container that stayed up for the whole session. Setup now registers nothing. The skill's prepare, record and publish steps still start the recorder only while they run.
 
 ## Review order

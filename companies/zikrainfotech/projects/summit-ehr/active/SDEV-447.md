@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-447-stack",
   "claimId": "7c495039-5ada-494e-a5a3-a6757454c704",
   "startedAt": "2026-10-27T16:13:08.8732112+05:00",
-  "updatedAt": "2026-11-02T15:52:19.0490734+05:00",
+  "updatedAt": "2026-11-02T16:17:08.6032253+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -108,6 +108,7 @@ No fixes recorded yet.
 - 2026-11-02T14:52:36.3291367+05:00 — CI green on all 9 stack PRs #525-#533 after the dev merge and review fixes; all mergeable and clean, no review comments yet; umbrella #524 still conflicts with dev (not updated)
 - 2026-11-02T15:09:58.7635465+05:00 — Umbrella #524 merged with the stack tip (tree now equals #533), pushed, mergeable; local stack rebuilt and running from .worktrees/sdev-447-stack
 - 2026-11-02T15:52:19.0490734+05:00 — Umbrella #524 only: the Public links portal switch moved to its own Patient portal section (link shows when on); pushed bb6ffc108 and noted in the PR body; not yet in a split PR
+- 2026-11-02T16:17:08.6032253+05:00 — Umbrella 3f1b556cb: Add provider list now comes from a publisher-gated providers route (platform admins saw no button); portal dialog drops a recipient who stopped taking messages and reloads after a refused send
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
