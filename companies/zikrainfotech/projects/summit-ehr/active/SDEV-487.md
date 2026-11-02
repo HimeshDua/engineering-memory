@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-487-home",
   "claimId": "f6071bfd-7425-4f7a-ae7b-c56560d3efe0",
   "startedAt": "2026-11-02T18:11:06.7233766+05:00",
-  "updatedAt": "2026-11-02T22:55:50.7685151+05:00",
+  "updatedAt": "2026-11-02T22:59:57.2373114+05:00",
   "completedAt": null,
   "fixCount": 4,
   "relatedTaskIds": [],
@@ -47,6 +47,7 @@ Not established yet.
 - Direction changed 2026-11-02: no separate Home page; sign-in lands on the Schedule opened on To do, with a new side panel (Needs you counts + Tomorrow prep with Verify all / Resend all). Prototype A artifact approved by the user.
 - No counts strip above the Schedule: its tabs already count Coming, Waiting and Done; Late and Missing are covered by Do now and the Missing chips (user agreed).
 - Schedule rows show a 16px ProviderAvatar (photo, or initials when none) before the provider name in the detail line; no patient photos (Summit stores none, privacy at the desk). User approved 2026-11-02.
+- Why no Home page: shown to Ansar, discussed keep vs drop; research of 12 clinic products found the same job fits the existing Schedule with quick-action buttons, so a second page doing what Schedule does is not needed.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -74,6 +75,7 @@ Not established yet.
 - 2026-11-02T18:58:59.9811313+05:00 — Committed 0bef1eb81 on feat/sdev-487-home (not pushed, no PR); awaiting browser check and screenshots
 - 2026-11-02T19:04:01.8474987+05:00 — Branch web running on :3002 (.tmp/home-web, project summit-sdev487, proxy 4311/8104) beside the :3000 stack from the SDEV-482 worktree; real login + session verified for receptionist, provider, clinic admin; user reviewing
 - 2026-11-02T22:40:55.4537151+05:00 — Research artifact (12 clinic products, main pages) and Prototype A artifact published; commit 0bef1eb81 (separate /home) no longer matches the design and needs rework before any PR.
+- 2026-11-02T22:59:57.2373114+05:00 — Prototype A 'Schedule Landing' (Schedule opened on To do plus side panel): https://claude.ai/artifact/K5bdLaMAoCi8z2CigNkkFH ; next is building it on Schedule and reworking away commit 0bef1eb81
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

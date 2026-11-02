@@ -10,7 +10,7 @@
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-487-home`
 - Change request: Not opened
 - Fixes recorded: 4
-- Updated: 2026-11-02T22:55:50.7685151+05:00
+- Updated: 2026-11-02T22:59:57.2373114+05:00
 
 ## SDEV-482: Create a clinic and its first admin in one step, then guide setup with a checklist and a cleaner Settings menu
 
@@ -20,7 +20,7 @@
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-482`
 - Change request: Not opened
 - Fixes recorded: 0
-- Updated: 2026-11-02T22:08:01.4754389+05:00
+- Updated: 2026-11-02T22:58:01.0617065+05:00
 
 ## SDEV-447: MSG-07: Messages view in the Inbox (patient conversation)
 

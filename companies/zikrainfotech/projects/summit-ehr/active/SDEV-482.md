@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-482",
   "claimId": "ba660c35-f54a-4302-8b07-872be60a00f1",
   "startedAt": "2026-11-02T17:20:16.0392688+05:00",
-  "updatedAt": "2026-11-02T22:08:01.4754389+05:00",
+  "updatedAt": "2026-11-02T22:58:01.0617065+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -74,6 +74,7 @@ No fixes recorded yet.
 - 2026-11-02T21:27:56.5898171+05:00 — Admin console committed on umbrella (9f1e73d9b): Clinics list with setup status, clinic page, in-clinic banner with Exit, platform admins land on Clinics; Codex review found 3 real issues, all fixed; not pushed
 - 2026-11-02T22:00:38.4873230+05:00 — Sol 6.1 high agent + read-only reviews: 7 findings, 6 fixed, 1 kept by design (403d7f238); high: first-admin matched by editable profile email, now by account email; not pushed
 - 2026-11-02T22:08:01.4754389+05:00 — Umbrella pushed at 403d7f238 (admin console + review fixes); no PR yet
+- 2026-11-02T22:58:01.0617065+05:00 — Summit admin Overview at /admin: Live clinics, Setting up, Patients seen last 7 days vs week before, a 4-week patients-seen chart (EvilCharts area), Needs attention and Busiest lists; counts only from new platform-admin GET /v1/clinic-activity (no patient fields); sign-in lands on /admin
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
