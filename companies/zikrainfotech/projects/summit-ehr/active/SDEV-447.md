@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-447-stack",
   "claimId": "7c495039-5ada-494e-a5a3-a6757454c704",
   "startedAt": "2026-10-27T16:13:08.8732112+05:00",
-  "updatedAt": "2026-11-02T16:17:08.6032253+05:00",
+  "updatedAt": "2026-11-02T13:34:56Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/sdev-447-9-portal-messages",
     "title": "[9/9] SDEV-447: Patients message their clinic in the portal",
-    "updatedAt": "2026-11-02T09:46:33Z",
+    "updatedAt": "2026-11-02T13:34:56Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -113,6 +113,8 @@ No fixes recorded yet.
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
+**Video:** [Watch the walkthrough](https://docs.google.com/videos/d/1CyWxoiR_KdnD_OE3puXRSsUSPdJs7EroiuROKruAbSo/play?usp=sharing)
+
 Patients read and send messages in the portal. The Messages page uses the conversation view from step 4: a list of conversations and the open one side by side on wide screens, one at a time on phones. A patient starts a conversation with their care team or a named provider, attaches files, and can edit or withdraw a message the clinic hasn't read yet. Care team's Message button opens a new conversation to that provider.
 
 ## Review order
@@ -153,4 +155,5 @@ Merge in order 1 to 9. **Use a regular merge commit for steps 1 to 8; do not squ
 
 <!-- codesmith:autofix:disabled -->
 <!-- /codesmith:footer -->
+
 <!-- engineering-memory:change-description:end -->

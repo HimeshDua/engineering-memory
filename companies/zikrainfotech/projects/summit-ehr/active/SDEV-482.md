@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-482",
   "claimId": "ba660c35-f54a-4302-8b07-872be60a00f1",
   "startedAt": "2026-11-02T17:20:16.0392688+05:00",
-  "updatedAt": "2026-11-02T18:12:23.3965826+05:00",
+  "updatedAt": "2026-11-02T18:33:44.0832656+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -41,6 +41,7 @@ Not established yet.
 <!-- engineering-memory:decisions:start -->
 - Create runs as a server-side ordered step list (clinic, location, templates, invite); every step after clinic is idempotent; POST /v1/organizations/:id/setup reruns it for Retry.
 - Platform admin console (menu, landing, clinic page, banner, delete) dropped from SDEV-482 at Himesh request; two PRs remain: create flow, then checklist plus settings nav.
+- Himesh rejected hash-link menu items; every Settings item now opens its own page (/settings/hours, visit-types, provider-schedules, insurance) by showing chosen sections of the existing workspaces; /settings/scheduling redirects by hash.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -68,6 +69,8 @@ No fixes recorded yet.
 - 2026-11-02T18:01:10.4208596+05:00 — Stack rebuilt from .worktrees/sdev-482; all containers healthy; new API file and Get started route present in containers; browser flow not yet checked.
 - 2026-11-02T18:11:47.1077207+05:00 — Umbrella branch feat/sdev-482-clinic-setup pushed to origin at 87c29dbb2; no PR yet; split branches local only.
 - 2026-11-02T18:12:23.3965826+05:00 — Split branches pushed: feat/sdev-482-1-create at 3813ca30e and feat/sdev-482-2-checklist at 26b66cb79; no PRs yet.
+- 2026-11-02T18:22:38.7661912+05:00 — Commit 0be83874b on umbrella (3de21a71a on split 2): own pages per menu item; typecheck clean, biome errors-only clean, affected tests pass, all five routes return 200 on the running stack; not pushed yet.
+- 2026-11-02T18:33:44.0832656+05:00 — Get started redesigned (layout B): per-item icons tinted by status, open row says exactly what is missing with a named fix button, done rows show what was set; checked live as clinic-admin, sign-in lands on Get started.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

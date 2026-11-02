@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-461-patient-portal",
   "claimId": "d04e02a7-8003-4028-a92c-2ccaaa1937c5",
   "startedAt": "2026-10-30T21:25:49.3114345+05:00",
-  "updatedAt": "2026-11-02T09:44:24Z",
+  "updatedAt": "2026-11-02T13:34:49Z",
   "completedAt": null,
   "fixCount": 7,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/sdev-447-7-portal-shell",
     "title": "[7/9] SDEV-447: Patient portal shell, navigation and sign-in",
-    "updatedAt": "2026-11-02T09:44:24Z",
+    "updatedAt": "2026-11-02T13:34:49Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -96,6 +96,8 @@ Not a defect: frontend improvement work on top of the PR #508 portal backend.
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
+**Video:** [Watch the walkthrough](https://docs.google.com/videos/d/1CyWxoiR_KdnD_OE3puXRSsUSPdJs7EroiuROKruAbSo/play?usp=sharing)
+
 The patient portal gets its new frame. A sidebar rail on wide screens, a sheet menu on phones, a patient switcher for guardians, and unread counts beside Messages. Sign-in, signed-out and the "portal not available" page move onto the same frame. The pages inside the frame stay as they are on dev until steps 8 and 9.
 
 ## Review order
@@ -137,4 +139,5 @@ Merge in order 1 to 9. **Use a regular merge commit for steps 1 to 8; do not squ
 
 <!-- codesmith:autofix:disabled -->
 <!-- /codesmith:footer -->
+
 <!-- engineering-memory:change-description:end -->
