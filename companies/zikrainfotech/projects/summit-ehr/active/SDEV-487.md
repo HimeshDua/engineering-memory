@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-487-home",
   "claimId": "f6071bfd-7425-4f7a-ae7b-c56560d3efe0",
   "startedAt": "2026-11-02T18:11:06.7233766+05:00",
-  "updatedAt": "2026-11-02T18:58:59.9811313+05:00",
+  "updatedAt": "2026-11-02T19:04:01.8474987+05:00",
   "completedAt": null,
   "fixCount": 4,
   "relatedTaskIds": [],
@@ -69,6 +69,7 @@ Not established yet.
 <!-- engineering-memory:progress:start -->
 - 2026-11-02T18:11:06.7233766+05:00 — Task claimed.
 - 2026-11-02T18:58:59.9811313+05:00 — Committed 0bef1eb81 on feat/sdev-487-home (not pushed, no PR); awaiting browser check and screenshots
+- 2026-11-02T19:04:01.8474987+05:00 — Branch web running on :3002 (.tmp/home-web, project summit-sdev487, proxy 4311/8104) beside the :3000 stack from the SDEV-482 worktree; real login + session verified for receptionist, provider, clinic admin; user reviewing
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
