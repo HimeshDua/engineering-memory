@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-447-stack",
   "claimId": "7c495039-5ada-494e-a5a3-a6757454c704",
   "startedAt": "2026-10-27T16:13:08.8732112+05:00",
-  "updatedAt": "2026-11-02T14:46:51.5592813+05:00",
+  "updatedAt": "2026-11-02T09:46:33Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/sdev-447-9-portal-messages",
     "title": "[9/9] SDEV-447: Patients message their clinic in the portal",
-    "updatedAt": "2026-11-02T09:36:00Z",
+    "updatedAt": "2026-11-02T09:46:33Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -105,6 +105,7 @@ No fixes recorded yet.
 - 2026-11-02T14:22:13.4293311+05:00 — Task rebound: Umbrella worktree was removed by the weekly cleanup; merging dev up the split stack #525-#533 from .worktrees/sdev-447-stack
 - 2026-11-02T14:38:13.2251058+05:00 — Merged origin/dev up the split stack, one merge commit per branch (no force-push). Conflicts resolved in #525 (stylelint token regex keeps both sets), #529 (dev per-clinic usePortalClinic gate moved into InboxList), #532 (branch 8 paperwork layout plus dev open flow and View responses), #533 (NewThreadDialog keeps startWith and draft). All 9 mergeable, CI running
 - 2026-11-02T14:46:51.5592813+05:00 — Codex review (gpt-6.1-sol, medium) of the merge resolutions found 2 real gaps, both fixed: InboxList tests now cover the clinic portal switch (#529), and Home paperwork Start/Continue uses the portal open flow through a shared useOpenPaperwork (#532). Merged up and pushed #529-#533; CI rerunning
+- 2026-11-02T14:52:36.3291367+05:00 — CI green on all 9 stack PRs #525-#533 after the dev merge and review fixes; all mergeable and clean, no review comments yet; umbrella #524 still conflicts with dev (not updated)
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
