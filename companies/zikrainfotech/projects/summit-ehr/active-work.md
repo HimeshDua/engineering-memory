@@ -10,7 +10,17 @@
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-482`
 - Change request: Not opened
 - Fixes recorded: 0
-- Updated: 2026-11-02T18:01:10.4208596+05:00
+- Updated: 2026-11-02T18:11:47.1077207+05:00
+
+## SDEV-487: Build a calm Home page for each role from the approved prototype, and land everyone there
+
+- Status: In Progress
+- Related tasks: None
+- Branch: `feat/sdev-487-home`
+- Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-487-home`
+- Change request: Not opened
+- Fixes recorded: 0
+- Updated: 2026-11-02T18:11:06.7233766+05:00
 
 ## SDEV-447: MSG-07: Messages view in the Inbox (patient conversation)
 
