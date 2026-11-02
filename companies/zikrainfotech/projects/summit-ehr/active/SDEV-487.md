@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-487-home",
   "claimId": "f6071bfd-7425-4f7a-ae7b-c56560d3efe0",
   "startedAt": "2026-11-02T18:11:06.7233766+05:00",
-  "updatedAt": "2026-11-02T19:04:01.8474987+05:00",
+  "updatedAt": "2026-11-02T22:40:55.4537151+05:00",
   "completedAt": null,
   "fixCount": 4,
   "relatedTaskIds": [],
@@ -44,6 +44,8 @@ Not established yet.
 - Summit admins only land on /admin/dashboard; no console Home (user builds the console separately).
 - No Check in button: Schedule has no separate check-in (Begin visit checks in), so Home rows open the visit or chart and actions stay on Schedule.
 - No-shows and 7-day/online-booking counts left out: no list filter opens exactly them without new Schedule filters.
+- Direction changed 2026-11-02: no separate Home page; sign-in lands on the Schedule opened on To do, with a new side panel (Needs you counts + Tomorrow prep with Verify all / Resend all). Prototype A artifact approved by the user.
+- No counts strip above the Schedule: its tabs already count Coming, Waiting and Done; Late and Missing are covered by Do now and the Missing chips (user agreed).
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -70,6 +72,7 @@ Not established yet.
 - 2026-11-02T18:11:06.7233766+05:00 — Task claimed.
 - 2026-11-02T18:58:59.9811313+05:00 — Committed 0bef1eb81 on feat/sdev-487-home (not pushed, no PR); awaiting browser check and screenshots
 - 2026-11-02T19:04:01.8474987+05:00 — Branch web running on :3002 (.tmp/home-web, project summit-sdev487, proxy 4311/8104) beside the :3000 stack from the SDEV-482 worktree; real login + session verified for receptionist, provider, clinic admin; user reviewing
+- 2026-11-02T22:40:55.4537151+05:00 — Research artifact (12 clinic products, main pages) and Prototype A artifact published; commit 0bef1eb81 (separate /home) no longer matches the design and needs rework before any PR.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
