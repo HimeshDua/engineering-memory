@@ -1,0 +1,74 @@
+<!-- engineering-memory:metadata:start
+{
+  "schemaVersion": 1,
+  "companyId": "zikrainfotech",
+  "projectId": "summit-ehr",
+  "taskId": "SDEV-482",
+  "title": "Create a clinic and its first admin in one step, then guide setup with a checklist and a cleaner Settings menu",
+  "status": "in_progress",
+  "repositoryKey": "github.com/summit-ehr/summit-ehr",
+  "branch": "feat/sdev-482-clinic-setup",
+  "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-482",
+  "claimId": "ba660c35-f54a-4302-8b07-872be60a00f1",
+  "startedAt": "2026-11-02T17:20:16.0392688+05:00",
+  "updatedAt": "2026-11-02T18:01:10.4208596+05:00",
+  "completedAt": null,
+  "fixCount": 0,
+  "relatedTaskIds": [],
+  "overlapDecision": "Open PRs match only on broad words (settings, clinic); none touch the admin console, createClinic or the settings nav grouping",
+  "changeRequest": null
+}
+engineering-memory:metadata:end -->
+
+# SDEV-482: Create a clinic and its first admin in one step, then guide setup with a checklist and a cleaner Settings menu
+
+## Summary
+<!-- engineering-memory:summary:start -->
+Summit admins create a clinic with its address, timezone, first location and first admin invite in one step with a Retry for any failed step; new clinic admins land on a self-ticking Get started checklist, and Settings reads in setup order.
+<!-- engineering-memory:summary:end -->
+
+## Problem
+<!-- engineering-memory:problem:start -->
+Create clinic asks for a name only, with no location, timezone or admin. A template failure leaves a half made clinic and a 502. Organizations sits in the clinic menu, and the Settings order does not match setup.
+<!-- engineering-memory:problem:end -->
+
+## Root cause
+<!-- engineering-memory:root-cause:start -->
+Not established yet.
+<!-- engineering-memory:root-cause:end -->
+
+## Decisions
+<!-- engineering-memory:decisions:start -->
+- Create runs as a server-side ordered step list (clinic, location, templates, invite); every step after clinic is idempotent; POST /v1/organizations/:id/setup reruns it for Retry.
+- Platform admin console (menu, landing, clinic page, banner, delete) dropped from SDEV-482 at Himesh request; two PRs remain: create flow, then checklist plus settings nav.
+<!-- engineering-memory:decisions:end -->
+
+## Fixes delivered
+<!-- engineering-memory:fixes:start -->
+No fixes recorded yet.
+<!-- engineering-memory:fixes:end -->
+
+## Affected behavior and files
+<!-- engineering-memory:affected:start -->
+- None recorded.
+<!-- engineering-memory:affected:end -->
+
+## Verification performed
+<!-- engineering-memory:verification:start -->
+- None performed yet.
+<!-- engineering-memory:verification:end -->
+
+## Progress and handoff
+<!-- engineering-memory:progress:start -->
+- 2026-11-02T17:20:16.0392688+05:00 — Task claimed.
+- 2026-11-02T17:21:35.3217914+05:00 — Plan written in .tmp/sdev-482/plan.md; proposed 3 split PRs (console, create API, checklist + settings nav); waiting for go and before screenshots.
+- 2026-11-02T17:58:10.1199742+05:00 — Built on the umbrella branch feat/sdev-482-clinic-setup in two commits (create flow, then checklist plus settings nav), split branches feat/sdev-482-1-create and feat/sdev-482-2-checklist.
+- 2026-11-02T17:58:12.6223346+05:00 — Codex deep review found 5 issues; fixed 4 (Location missing clinic compartment stamp, retry skipped a failed invite email, checklist used schedules not provider members, failed setup load read as complete); rejected concurrent-retry duplicate Location as low risk behind the dialog guard.
+- 2026-11-02T17:58:15.1371858+05:00 — Checks run: API management tests 81 pass, checklist/nav/index/create dialog tests pass, tsc --build clean, biome lint errors-only clean on edited folders. Stack rebuild started on the umbrella worktree.
+- 2026-11-02T18:01:10.4208596+05:00 — Stack rebuilt from .worktrees/sdev-482; all containers healthy; new API file and Get started route present in containers; browser flow not yet checked.
+<!-- engineering-memory:progress:end -->
+
+## Change-request description
+<!-- engineering-memory:change-description:start -->
+Not created yet.
+<!-- engineering-memory:change-description:end -->
