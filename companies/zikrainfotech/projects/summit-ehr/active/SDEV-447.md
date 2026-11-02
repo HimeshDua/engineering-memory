@@ -7,11 +7,11 @@
   "title": "MSG-07: Messages view in the Inbox (patient conversation)",
   "status": "change_open",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
-  "branch": "feat/sdev-447-inbox-messages",
-  "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-447-inbox-messages",
+  "branch": "feat/sdev-447-1-shared",
+  "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-447-stack",
   "claimId": "7c495039-5ada-494e-a5a3-a6757454c704",
   "startedAt": "2026-10-27T16:13:08.8732112+05:00",
-  "updatedAt": "2026-10-30T23:10:19.0424237+05:00",
+  "updatedAt": "2026-11-02T09:36:00Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/sdev-447-9-portal-messages",
     "title": "[9/9] SDEV-447: Patients message their clinic in the portal",
-    "updatedAt": "2026-10-30T16:12:21Z",
+    "updatedAt": "2026-11-02T09:36:00Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -102,6 +102,8 @@ No fixes recorded yet.
 - 2026-10-30T21:29:37.7758995+05:00 — Scope split 2026-10-30: SDEV-447 keeps the messaging UI layers (#527 messaging parts, #528 conversation view, #529 Inbox, #530 patient-messages setup, #533 portal messages); SDEV-461 owns the patient portal layers (#526, #531, #532); #524 and #525 are shared.
 - 2026-10-30T21:30:38.4290529+05:00 — Ready for review: CI green on all 9 stack PRs #525-#533 after the dev Summi update; messaging layers #527-#530 and #533 wait for review, merge in order 1 to 9.
 - 2026-10-30T23:10:19.0424237+05:00 — Live check 2026-10-30 23:10: all 9 stack PRs #525-#533 open, CI green, no review yet; umbrella #524 stays draft.
+- 2026-11-02T14:22:13.4293311+05:00 — Task rebound: Umbrella worktree was removed by the weekly cleanup; merging dev up the split stack #525-#533 from .worktrees/sdev-447-stack
+- 2026-11-02T14:38:13.2251058+05:00 — Merged origin/dev up the split stack, one merge commit per branch (no force-push). Conflicts resolved in #525 (stylelint token regex keeps both sets), #529 (dev per-clinic usePortalClinic gate moved into InboxList), #532 (branch 8 paperwork layout plus dev open flow and View responses), #533 (NewThreadDialog keeps startWith and draft). All 9 mergeable, CI running
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

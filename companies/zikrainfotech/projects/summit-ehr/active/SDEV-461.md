@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-461-patient-portal",
   "claimId": "d04e02a7-8003-4028-a92c-2ccaaa1937c5",
   "startedAt": "2026-10-30T21:25:49.3114345+05:00",
-  "updatedAt": "2026-10-30T23:10:25.2220135+05:00",
+  "updatedAt": "2026-11-02T09:28:31Z",
   "completedAt": null,
   "fixCount": 7,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/sdev-447-7-portal-shell",
     "title": "[7/9] SDEV-447: Patient portal shell, navigation and sign-in",
-    "updatedAt": "2026-10-30T16:12:14Z",
+    "updatedAt": "2026-11-02T09:28:31Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -90,6 +90,7 @@ Not a defect: frontend improvement work on top of the PR #508 portal backend.
 - 2026-10-30T21:27:52.1315915+05:00 — Planned worktree .worktrees/sdev-461-patient-portal is not created; the work lives in .worktrees/sdev-447-inbox-messages on branch feat/sdev-447-inbox-messages (umbrella #524).
 - 2026-10-30T21:30:46.3655422+05:00 — Ready for review: CI green on all 9 stack PRs #525-#533 after the dev Summi update; portal layers #526, #531 and #532 wait for review, merge in order 1 to 9.
 - 2026-10-30T23:10:25.2220135+05:00 — Live check 2026-10-30 23:10: portal PRs #526, #531 and #532 open, CI green, no review yet.
+- 2026-11-02T14:38:15.5150632+05:00 — Merged dev up the SDEV-447 stack: #526 and #531 merged cleanly; #532 paperwork conflict resolved (branch 8 layout plus dev open flow without a second code and View responses; dev success toasts carried to the moved code). Pushed, CI running
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
