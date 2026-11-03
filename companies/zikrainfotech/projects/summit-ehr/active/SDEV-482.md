@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-482",
   "claimId": "ba660c35-f54a-4302-8b07-872be60a00f1",
   "startedAt": "2026-11-02T17:20:16.0392688+05:00",
-  "updatedAt": "2026-11-03T19:13:52.6816629+05:00",
+  "updatedAt": "2026-11-03T19:20:24.3233402+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -42,6 +42,8 @@ Not established yet.
 - Create runs as a server-side ordered step list (clinic, location, templates, invite); every step after clinic is idempotent; POST /v1/organizations/:id/setup reruns it for Retry.
 - Platform admin console (menu, landing, clinic page, banner, delete) dropped from SDEV-482 at Himesh request; two PRs remain: create flow, then checklist plus settings nav.
 - Himesh rejected hash-link menu items; every Settings item now opens its own page (/settings/hours, visit-types, provider-schedules, insurance) by showing chosen sections of the existing workspaces; /settings/scheduling redirects by hash.
+- Admin booking chart shows Online, Booked by staff and Walk-in (tag staff bookings and walk-ins from now on); kiosk check-ins are a separate count, since the kiosk never books
+- New patients per month come from a new patient+clinic first-check-in table written at check-in from now on (no backfill); built in the visit-stats PR
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
