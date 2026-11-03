@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-487-home",
   "claimId": "f6071bfd-7425-4f7a-ae7b-c56560d3efe0",
   "startedAt": "2026-11-02T18:11:06.7233766+05:00",
-  "updatedAt": "2026-11-03T19:16:26.7116142+05:00",
+  "updatedAt": "2026-11-03T21:18:59.5833882+05:00",
   "completedAt": null,
-  "fixCount": 8,
+  "fixCount": 9,
   "relatedTaskIds": [],
   "overlapDecision": "Keyword matches only: SDEV-447 is the patient portal home and SDEV-413/489 is the Schedule page; SDEV-487 adds a new staff /home route and sign-in landing",
   "changeRequest": {
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/sdev-487-4-side-panel",
     "title": "[4/4] SDEV-487: a side panel beside the Schedule: Needs you and Tomorrow",
-    "updatedAt": "2026-11-03T14:13:37Z",
+    "updatedAt": "2026-11-03T16:18:09Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -78,6 +78,7 @@ Not established yet.
 6. Review follow-up: failed unfinished counts remain unknown with Retry; schedule mutation refreshes also refresh the separate Tomorrow query.
 7. Dedupe: reused dayKey for read-ahead, removed redundant All parsing, and removed unused primary-button metadata and selectors. Production JSX is unchanged.
 8. Addressed stack review: all leading titles; explicit row actions and Tooltip; shared provider line and preserved Calendar messages; Inbox Retry; actionable-only Tomorrow readiness with inactive plans separate; shared progress meter; confirmed clinic-wide Needs you counts with a matching full-queue action and date-scoped regular-tab fallback.
+9. Fixed historical-read regression: Needs you counts only the last 30 clinic days from projected status/reference fields, with no patient reads or note bodies. Review lists and patient names load only when opened; explicit selected-date review still supports older visits. One-minute freshness avoids focus-burst re-reads.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -93,6 +94,7 @@ Not established yet.
 - Review follow-up: both regression tests failed before the fix, then 59 targeted tests passed across the list, rows, and Tomorrow files; Biome check on four edited files and git diff --check passed. No build, typecheck, browser, or full suite run.
 - Dedupe baseline 123 targeted tests passed; after cleanup 120 passed, with three tests for deleted metadata removed. Biome on seven edited files and whitespace checks passed. 8000 before/after scenarios preserved actions and bands; production JSX byte-identical. Independent Sonnet 5.5 medium review found no issues. No typecheck, build, browser, or full suite run.
 - Stack feedback: regression failures reproduced; 140 targeted tests passed across ten files, scoped Biome and whitespace checks passed. Independent Sonnet 5.5 review found one date-fallback issue, fixed with a failing-then-passing regression. No local build, typecheck, browser, or full suite run. PR 558 CI failed on an obsolete finished-row assertion; fixed and propagated without rewriting history.
+- Bounded-read fix: 63 targeted tests passed across review loader, hook DOM fixture, and Schedule list tests; projection-aware mock proves no patient reads until open and bounded date search. Scoped Biome and git diff --check passed. External-model review was rejected by automatic approval, so no independent review occurred. Pushed #560 at 2ac3f96d7 and matching umbrella a604a9bfb.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -120,6 +122,7 @@ Not established yet.
 - 2026-11-03T12:28:48Z — Change request closed without merge.
 - 2026-11-03T19:15:01.9796045+05:00 — Nine in-stack review threads resolved and fixes pushed through PRs 557-560 in order; umbrella 48a392cd6 matches stack tip 533680da4. Performance thread remains open for its requested separate PR: current contracts cannot page 25 rows while preserving exact filtered totals and To do ordering; query/page/aggregate design research completed. Latest CI: 557 passed, others pending after assertion fix propagation.
 - 2026-11-03T19:16:26.7116142+05:00 — Change-request branch mismatch accepted: The umbrella PR 556 was closed externally; the umbrella branch is preserved and the active stack tip 560 owns the delivered feedback fixes.
+- 2026-11-03T21:18:59.5833882+05:00 — Change-request branch mismatch accepted: SDEV-487 umbrella branch is preserved; active stack tip 560 holds its review fixes.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -161,7 +164,7 @@ Schedule paths are under `apps/web/src/app/(staff)/schedule/`.
 ## Review notes
 
 - No new API. In 5-day, week and month views tomorrow is already read, so no second request is made.
-- Needs you keeps Inbox and Unfinished counts clinic-wide, independent of the list search and dates. Either failed read shows Retry. Its Unfinished action clears list filters and opens that full queue; the regular Unfinished tab remains scoped to the selected dates.
+- Needs you keeps Inbox and Unfinished counts clinic-wide, independent of the list search and dates. Unfinished is explicitly limited to the last 30 clinic days; the background count requests only status and reference fields, never patient demographics or note text. Either failed read shows Retry. Its Unfinished action clears list filters and opens that same recent queue; the regular Unfinished tab remains scoped to the selected dates and reads older visits only when opened. Recent results remain fresh for one minute to avoid repeated reads on window-focus bursts.
 - Open tomorrow is hidden when the shown days already hold tomorrow, and the header already offers Back to today, so the card never repeats it.
 - Open tomorrow opens To do for the desk (each visit has its own Verify or Resend there) and All for clinicians, who have no getting-ready steps.
 - Verify all and Resend all are left out: from the browser they would be many calls and many toasts. They need a batch API in their own change.
@@ -180,6 +183,7 @@ Merge in order: initials → Schedule list → visit sheet → side panel. **Use
 2. [#558 — The Schedule opens on To do, with icon-first rows](https://github.com/Summit-EHR/summit-ehr/pull/558)
 3. [#559 — The visit sheet shows its provider, with icons](https://github.com/Summit-EHR/summit-ehr/pull/559)
 4. [#560 — Side panel: Needs you and Tomorrow](https://github.com/Summit-EHR/summit-ehr/pull/560)
+
 
 
 
