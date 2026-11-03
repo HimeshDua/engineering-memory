@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-447-stack",
   "claimId": "7c495039-5ada-494e-a5a3-a6757454c704",
   "startedAt": "2026-10-27T16:13:08.8732112+05:00",
-  "updatedAt": "2026-11-02T13:34:56Z",
+  "updatedAt": "2026-11-03T16:55:35Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/sdev-447-9-portal-messages",
     "title": "[9/9] SDEV-447: Patients message their clinic in the portal",
-    "updatedAt": "2026-11-02T13:34:56Z",
+    "updatedAt": "2026-11-03T16:55:35Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -109,6 +109,8 @@ No fixes recorded yet.
 - 2026-11-02T15:09:58.7635465+05:00 — Umbrella #524 merged with the stack tip (tree now equals #533), pushed, mergeable; local stack rebuilt and running from .worktrees/sdev-447-stack
 - 2026-11-02T15:52:19.0490734+05:00 — Umbrella #524 only: the Public links portal switch moved to its own Patient portal section (link shows when on); pushed bb6ffc108 and noted in the PR body; not yet in a split PR
 - 2026-11-02T16:17:08.6032253+05:00 — Umbrella 3f1b556cb: Add provider list now comes from a publisher-gated providers route (platform admins saw no button); portal dialog drops a recipient who stopped taking messages and reloads after a refused send
+- 2026-11-03T21:46:53.8198892+05:00 — Merged dev at 85506a72f into umbrella PR 524 and through split PRs 525-533 with normal merge commits. All ten merges were conflict-free; dev ancestry and git diff --check passed for every branch. Backup refs retained under refs/backups/sdev-447-dev-refresh/20261103T164629Z. No local build, full tests, or browser checks run; CI will validate updated heads.
+- 2026-11-03T21:55:37.5178373+05:00 — CI failed on PRs 524, 532 and 533 because portal care tests assumed the November 2 visit was still future while using real time. Reproduced both failures locally. Added per-test fixed October 28 clock and cleanup in care.test.tsx; all 45 tests then passed, targeted Biome check and whitespace checks passed. Same tested file applied to all three branches. Other seven PRs passed both checks. Memory remote sync remains blocked by automatic approval review pending user approval.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

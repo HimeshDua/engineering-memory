@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-487",
   "title": "Build a calm Home page for each role from the approved prototype, and land everyone there",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "feat/sdev-487-home",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-487-home",
   "claimId": "f6071bfd-7425-4f7a-ae7b-c56560d3efe0",
   "startedAt": "2026-11-02T18:11:06.7233766+05:00",
-  "updatedAt": "2026-11-03T21:43:49.9929378+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-11-03T17:03:20Z",
+  "completedAt": "2026-11-03T17:03:20Z",
   "fixCount": 9,
   "relatedTaskIds": [],
   "overlapDecision": "Keyword matches only: SDEV-447 is the patient portal home and SDEV-413/489 is the Schedule page; SDEV-487 adds a new staff /home route and sign-in landing",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "560",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/560",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "feat/sdev-487-4-side-panel",
     "title": "[4/4] SDEV-487: a side panel beside the Schedule: Needs you and Tomorrow",
-    "updatedAt": "2026-11-03T16:18:09Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-11-03T17:03:23Z",
+    "mergedAt": "2026-11-03T17:03:20Z",
+    "closedAt": "2026-11-03T17:03:20Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -127,6 +127,7 @@ Not established yet.
 - 2026-11-03T21:43:47.2116726+05:00 — Latest feedback fixes are pushed and all four open stack PRs are green. Merge order remains 557 -> 558 -> 559 -> 560; do not squash the first three. Umbrella PR 556 was closed externally; its branch remains preserved and updated at a604a9bfb.
 - 2026-11-03T21:43:48.6676479+05:00 — Rebuilt the umbrella preview container at a604a9bfb on localhost:3002. Container source hashes matched the changed review loader, hook, workspace and panel; signin and proxied API health returned HTTP 200. No browser validation performed for the bounded-read fix.
 - 2026-11-03T21:43:49.9929378+05:00 — Performance follow-up is researched only, not implemented: parallelize independent encounter/paperwork/eligibility reads; load Calendar on demand; set explicit query freshness; give Tomorrow a lighter loader; then design server pagination preserving search, ascending order, To do groups and exact totals. Preview uses next dev, so cold compilation must be measured separately from production latency. Task remains open awaiting stack review/merge.
+- 2026-11-03T17:03:20Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
