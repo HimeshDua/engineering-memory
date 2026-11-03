@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-487-home",
   "claimId": "f6071bfd-7425-4f7a-ae7b-c56560d3efe0",
   "startedAt": "2026-11-02T18:11:06.7233766+05:00",
-  "updatedAt": "2026-11-03T11:41:38Z",
+  "updatedAt": "2026-11-03T11:53:48Z",
   "completedAt": null,
-  "fixCount": 5,
+  "fixCount": 6,
   "relatedTaskIds": [],
   "overlapDecision": "Keyword matches only: SDEV-447 is the patient portal home and SDEV-413/489 is the Schedule page; SDEV-487 adds a new staff /home route and sign-in landing",
   "changeRequest": {
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/sdev-487-home",
     "title": "SDEV-487: open the Schedule on To do, with a side panel and icon rows (umbrella)",
-    "updatedAt": "2026-11-03T11:41:38Z",
+    "updatedAt": "2026-11-03T11:53:48Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -75,6 +75,7 @@ Not established yet.
 3. Sign-in lands on /home (platform admins /admin/dashboard); middleware and sidebar logo go to /home; Home in the menu for canSchedule or canSeeInbox
 4. useInboxCount split from useInboxAlerts so Home shares the sidebar count without a second toast
 5. Row outline detail line was a p holding Skeleton divs: invalid HTML, hydration error on /schedule (4 Issues badge) and a stacked skeleton row; now a div, with a test that the page outline has no block inside a p. Umbrella 2bb7798fa, split 2 595899a68, split 3 a8d49c4dd, split 4 80856b925; not pushed.
+6. Review follow-up: failed unfinished counts remain unknown with Retry; schedule mutation refreshes also refresh the separate Tomorrow query.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -87,6 +88,7 @@ Not established yet.
 - tsc --build clean; biome lint clean; lint:css clean; 36 affected test files 274 pass 0 fail; no browser check (stack not run on this branch)
 - Codex Sol review found 4 real bugs (provider filter mismatch, platform admin at /, dates param resync, empty-day calendar switch); Opus UI review found phone-width row squeeze and 9 smaller UI issues; all fixed except card renames; Codex re-review: no issues
 - tsc clean; biome check on 14 changed files clean; bun test --isolate schedule + inbox + initials + reui adapter: 478 pass, 0 fail. No browser check yet.
+- Review follow-up: both regression tests failed before the fix, then 59 targeted tests passed across the list, rows, and Tomorrow files; Biome check on four edited files and git diff --check passed. No build, typecheck, browser, or full suite run.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -108,6 +110,7 @@ Not established yet.
 - 2026-11-03T16:42:36.3758587+05:00 — Before/after screenshots (opening view, visit sheet, loading outline): C:\Users\User\Pictures\demo-shots\week-of-2026-11-02\SDEV-487-before.png and -after.png, -2 sheet, -3 loading.
 - 2026-11-03T16:42:42.0667807+05:00 — Pushed umbrella 2bb7798fa and splits 595899a68, a8d49c4dd, 80856b925; PR bodies 556, 558, 559, 560 now carry before/after screenshots; :3002 containers stopped.
 - 2026-11-03T16:42:49.3235632+05:00 — Hydration error confirmed gone on rebuilt :3002 (no console errors on /schedule).
+- 2026-11-03T16:54:10.8745430+05:00 — Review fixes pushed to umbrella PR #556 at 2474fd26f and side-panel PR #560 at e0aae3bee; their trees match and both worktrees are clean.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

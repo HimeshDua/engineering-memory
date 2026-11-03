@@ -9,8 +9,8 @@
 - Branch: `feat/sdev-487-home`
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-487-home`
 - Change request: github #556 (open): https://github.com/Summit-EHR/summit-ehr/pull/556
-- Fixes recorded: 5
-- Updated: 2026-11-03T11:41:38Z
+- Fixes recorded: 6
+- Updated: 2026-11-03T11:53:48Z
 
 ## SDEV-482: Create a clinic and its first admin in one step, then guide setup with a checklist and a cleaner Settings menu
 
