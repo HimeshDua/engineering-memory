@@ -5,18 +5,29 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-487",
   "title": "Build a calm Home page for each role from the approved prototype, and land everyone there",
-  "status": "in_progress",
+  "status": "change_open",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "feat/sdev-487-home",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-487-home",
   "claimId": "f6071bfd-7425-4f7a-ae7b-c56560d3efe0",
   "startedAt": "2026-11-02T18:11:06.7233766+05:00",
-  "updatedAt": "2026-11-02T22:59:57.2373114+05:00",
+  "updatedAt": "2026-11-03T15:23:48.3875009+05:00",
   "completedAt": null,
   "fixCount": 4,
   "relatedTaskIds": [],
   "overlapDecision": "Keyword matches only: SDEV-447 is the patient portal home and SDEV-413/489 is the Schedule page; SDEV-487 adds a new staff /home route and sign-in landing",
-  "changeRequest": null
+  "changeRequest": {
+    "provider": "github",
+    "id": "556",
+    "url": "https://github.com/Summit-EHR/summit-ehr/pull/556",
+    "state": "open",
+    "isDraft": false,
+    "sourceBranch": "feat/sdev-487-home",
+    "title": "SDEV-487: open the Schedule on To do, with a side panel and icon rows (umbrella)",
+    "updatedAt": "2026-11-03T10:21:34Z",
+    "mergedAt": null,
+    "closedAt": null
+  }
 }
 engineering-memory:metadata:end -->
 
@@ -24,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Staff now land on a Home page for their role that shows what needs them today, with every count opening the exact Schedule list it counted.
+Staff land on the Schedule To do view, with a side panel for Inbox tasks, unfinished visits and tomorrow readiness, and icon-first rows.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -48,6 +59,13 @@ Not established yet.
 - No counts strip above the Schedule: its tabs already count Coming, Waiting and Done; Late and Missing are covered by Do now and the Missing chips (user agreed).
 - Schedule rows show a 16px ProviderAvatar (photo, or initials when none) before the provider name in the detail line; no patient photos (Summit stores none, privacy at the desk). User approved 2026-11-02.
 - Why no Home page: shown to Ansar, discussed keep vs drop; research of 12 clinic products found the same job fits the existing Schedule with quick-action buttons, so a second page doing what Schedule does is not needed.
+- Prototype A (Schedule landing on To do, side panel, icon rows, provider avatars) approved by Ansar on 2026-11-03.
+- Verify all and Resend all deferred: per-visit fixes already sit on tomorrow To do; a batch API follows in its own PR
+- Tomorrow card reuses the shown days when the range holds tomorrow, else a read keyed like the Day prefetch, so no double reads
+- Shared initials() now skips a leading title (Dr., Ms.), so provider avatars are not all D
+- Card button says Open tomorrow, not Get ready, since the To do band is already named Get ready
+- Row next steps all quiet (ghost) per user; band titles carry urgency, so the single filled next-up button is gone
+- Splits follow screen areas (shared helper, list, sheet, panel) so each reviewer reads one area; steps 1-3 merge with merge commits, only step 4 may squash.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -67,6 +85,7 @@ Not established yet.
 <!-- engineering-memory:verification:start -->
 - tsc --build clean; biome lint clean; lint:css clean; 36 affected test files 274 pass 0 fail; no browser check (stack not run on this branch)
 - Codex Sol review found 4 real bugs (provider filter mismatch, platform admin at /, dates param resync, empty-day calendar switch); Opus UI review found phone-width row squeeze and 9 smaller UI issues; all fixed except card renames; Codex re-review: no issues
+- tsc clean; biome check on 14 changed files clean; bun test --isolate schedule + inbox + initials + reui adapter: 478 pass, 0 fail. No browser check yet.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -76,9 +95,51 @@ Not established yet.
 - 2026-11-02T19:04:01.8474987+05:00 — Branch web running on :3002 (.tmp/home-web, project summit-sdev487, proxy 4311/8104) beside the :3000 stack from the SDEV-482 worktree; real login + session verified for receptionist, provider, clinic admin; user reviewing
 - 2026-11-02T22:40:55.4537151+05:00 — Research artifact (12 clinic products, main pages) and Prototype A artifact published; commit 0bef1eb81 (separate /home) no longer matches the design and needs rework before any PR.
 - 2026-11-02T22:59:57.2373114+05:00 — Prototype A 'Schedule Landing' (Schedule opened on To do plus side panel): https://claude.ai/artifact/K5bdLaMAoCi8z2CigNkkFH ; next is building it on Schedule and reworking away commit 0bef1eb81
+- 2026-11-03T14:15:05.0703030+05:00 — Task resumed.
+- 2026-11-03T14:15:21.1380786+05:00 — Rebuilt from latest dev; old Home commit 0bef1eb81 kept on feat/sdev-487-home-v1-backup
+- 2026-11-03T14:34:28.5414146+05:00 — Committed 196cd5bda-amended on feat/sdev-487-home (local, not pushed): To do default, side panel, icon rows, initials title skip
+- 2026-11-03T14:34:33.5213393+05:00 — Codex (Sol/medium) review found 2 real issues, both fixed with tests: tomorrow counted overnight visits; Open tomorrow was a no-op in week/month
+- 2026-11-03T15:13:14.6006210+05:00 — Visit sheet: provider line with avatar, footer icons; amended into local commit dfe572aee; 3002 rebuilt
+- 2026-11-03T15:23:39.9242800+05:00 — Umbrella PR 556 pushed at 341790eb0 for whole-diff review; it is kept and never merged.
+- 2026-11-03T15:23:42.6973988+05:00 — Split by area into a stack: 557 initials (base dev), 558 schedule list, 559 visit sheet, 560 side panel; 560 tree equals the umbrella.
+- 2026-11-03T15:23:45.4232511+05:00 — Each split checked on its own branch: tsc and biome clean; split 2 158 tests, split 3 156, split 4 469 pass.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
-Not created yet.
+Staff now land on the Schedule's To do list instead of a separate Home page. Research across 12 EHR and quick-clinic products found none with a role Home page; most open on today's list with a to-do beside it. So the Schedule became the landing, with a side panel and quieter, icon-first rows.
+
+**Prototype:** [Schedule landing](https://claude.ai/artifact/K5bdLaMAoCi8z2CigNkkFH) (approved by Ansar)
+
+This is the umbrella PR for whole-diff review. It is not merged; the split PRs below merge instead.
+
+## What changed
+
+- **Opens on To do.** A bare `/schedule` shows To do; All is `?stage=all`. Changing a filter still moves to All, as before.
+- **Side panel.** From `xl` up, two cards sit beside the list; below `xl`, two buttons open them in a sheet.
+  - Needs you: Inbox tasks (one read shared with the sidebar) and unfinished visits. It shows a loading state until counts arrive, never "Nothing waiting" too early.
+  - Tomorrow: visits, first time, a ready meter, and what is missing (insurance not confirmed, paperwork not back). Open tomorrow opens tomorrow's To do, where each visit has its own fix.
+- **Rows.** In-person or telehealth icon, the provider's avatar in place of their name, one icon per gap in the Missing chip, a tick for completed visits. Every next step is one quiet button; the band already says how urgent it is.
+- **Visit sheet.** The provider has a line of their own with their avatar; footer buttons lead with icons.
+- **Loading outline.** The skeleton, also drawn while the session is checked, matches the new layout.
+- **Avatar initials** skip a leading title, so "Dr. Lin Park" reads LP, not DL. This is shared by every avatar.
+
+## Review notes
+
+- Tomorrow's numbers come from the days already shown when they hold tomorrow (5 days, week, month); otherwise one read keyed like the Day view's read-ahead, so stepping to tomorrow reuses it. No new API.
+- A visit running into tomorrow from tonight is tonight's, so it is not counted.
+- Verify all and Resend all are left out on purpose. Done from the browser they would be many calls and many toasts; they need a batch API in their own change.
+- The single filled "next up" button is gone from rows. The Do now band and row order carry that now.
+- Insurance gaps show only where the clinic has insurance checks set up, as before.
+- Old Home page work stays on `feat/sdev-487-home-v1-backup`, unpushed.
+
+## Split PRs
+
+Split by area. Merge these in order instead of this PR; the top of the stack matches this branch exactly.
+
+1. [#557 — Avatar initials skip a leading title](https://github.com/Summit-EHR/summit-ehr/pull/557)
+2. [#558 — The Schedule opens on To do, with icon-first rows](https://github.com/Summit-EHR/summit-ehr/pull/558)
+3. [#559 — The visit sheet shows its provider, with icons](https://github.com/Summit-EHR/summit-ehr/pull/559)
+4. [#560 — Side panel: Needs you and Tomorrow](https://github.com/Summit-EHR/summit-ehr/pull/560)
+
 <!-- engineering-memory:change-description:end -->

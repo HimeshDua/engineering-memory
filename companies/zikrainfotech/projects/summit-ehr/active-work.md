@@ -4,13 +4,13 @@
 
 ## SDEV-487: Build a calm Home page for each role from the approved prototype, and land everyone there
 
-- Status: In Progress
+- Status: Change Open
 - Related tasks: None
 - Branch: `feat/sdev-487-home`
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-487-home`
-- Change request: Not opened
+- Change request: github #556 (open): https://github.com/Summit-EHR/summit-ehr/pull/556
 - Fixes recorded: 4
-- Updated: 2026-11-02T22:59:57.2373114+05:00
+- Updated: 2026-11-03T15:23:48.3875009+05:00
 
 ## SDEV-482: Create a clinic and its first admin in one step, then guide setup with a checklist and a cleaner Settings menu
 
@@ -20,7 +20,7 @@
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-482`
 - Change request: Not opened
 - Fixes recorded: 0
-- Updated: 2026-11-02T22:58:01.0617065+05:00
+- Updated: 2026-11-02T23:24:05.0655829+05:00
 
 ## SDEV-447: MSG-07: Messages view in the Inbox (patient conversation)
 
