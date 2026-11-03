@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-487-home",
   "claimId": "f6071bfd-7425-4f7a-ae7b-c56560d3efe0",
   "startedAt": "2026-11-02T18:11:06.7233766+05:00",
-  "updatedAt": "2026-11-03T15:23:48.3875009+05:00",
+  "updatedAt": "2026-11-03T11:41:38Z",
   "completedAt": null,
-  "fixCount": 4,
+  "fixCount": 5,
   "relatedTaskIds": [],
   "overlapDecision": "Keyword matches only: SDEV-447 is the patient portal home and SDEV-413/489 is the Schedule page; SDEV-487 adds a new staff /home route and sign-in landing",
   "changeRequest": {
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/sdev-487-home",
     "title": "SDEV-487: open the Schedule on To do, with a side panel and icon rows (umbrella)",
-    "updatedAt": "2026-11-03T10:21:34Z",
+    "updatedAt": "2026-11-03T11:41:38Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -74,6 +74,7 @@ Not established yet.
 2. Schedule ?dates=today|last-7-days shows a link's dates and every provider without changing remembered range or provider filter
 3. Sign-in lands on /home (platform admins /admin/dashboard); middleware and sidebar logo go to /home; Home in the menu for canSchedule or canSeeInbox
 4. useInboxCount split from useInboxAlerts so Home shares the sidebar count without a second toast
+5. Row outline detail line was a p holding Skeleton divs: invalid HTML, hydration error on /schedule (4 Issues badge) and a stacked skeleton row; now a div, with a test that the page outline has no block inside a p. Umbrella 2bb7798fa, split 2 595899a68, split 3 a8d49c4dd, split 4 80856b925; not pushed.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -103,6 +104,10 @@ Not established yet.
 - 2026-11-03T15:23:39.9242800+05:00 — Umbrella PR 556 pushed at 341790eb0 for whole-diff review; it is kept and never merged.
 - 2026-11-03T15:23:42.6973988+05:00 — Split by area into a stack: 557 initials (base dev), 558 schedule list, 559 visit sheet, 560 side panel; 560 tree equals the umbrella.
 - 2026-11-03T15:23:45.4232511+05:00 — Each split checked on its own branch: tsc and biome clean; split 2 158 tests, split 3 156, split 4 469 pass.
+- 2026-11-03T16:23:28.8823442+05:00 — Patient messages in the visit card is now an icon line with a sent count (no bold heading or divider); committed on umbrella b4e1f3243, split 3 11fa82a03, split 4 fb0cca18e; not pushed.
+- 2026-11-03T16:42:36.3758587+05:00 — Before/after screenshots (opening view, visit sheet, loading outline): C:\Users\User\Pictures\demo-shots\week-of-2026-11-02\SDEV-487-before.png and -after.png, -2 sheet, -3 loading.
+- 2026-11-03T16:42:42.0667807+05:00 — Pushed umbrella 2bb7798fa and splits 595899a68, a8d49c4dd, 80856b925; PR bodies 556, 558, 559, 560 now carry before/after screenshots; :3002 containers stopped.
+- 2026-11-03T16:42:49.3235632+05:00 — Hydration error confirmed gone on rebuilt :3002 (no console errors on /schedule).
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -113,6 +118,28 @@ Staff now land on the Schedule's To do list instead of a separate Home page. Res
 
 This is the umbrella PR for whole-diff review. It is not merged; the split PRs below merge instead.
 
+## Screenshots
+
+Synthetic seed data, receptionist account, 1440 px wide.
+
+**Opening view**
+
+| Before (`dev`) | After |
+|---|---|
+| <img alt="Opening view, before" src="https://github.com/user-attachments/assets/a388b6b0-b8e9-4d78-9454-ff5da4fb646d" /> | <img alt="Opening view, after" src="https://github.com/user-attachments/assets/200051ab-7f3c-490c-a616-fa0d9797885c" /> |
+
+**Visit sheet**
+
+| Before (`dev`) | After |
+|---|---|
+| <img alt="Visit sheet, before" src="https://github.com/user-attachments/assets/55690e1b-c039-4482-9979-c475aec847a9" /> | <img alt="Visit sheet, after" src="https://github.com/user-attachments/assets/57204879-1221-442b-a144-27f3608ab95b" /> |
+
+**Loading outline**
+
+| Before (`dev`) | After |
+|---|---|
+| <img alt="Loading outline, before" src="https://github.com/user-attachments/assets/54da9f11-56f0-4012-926d-8f5910dcb0d2" /> | <img alt="Loading outline, after" src="https://github.com/user-attachments/assets/4a9e741c-ecd0-4d60-b571-db22d5ddc7e3" /> |
+
 ## What changed
 
 - **Opens on To do.** A bare `/schedule` shows To do; All is `?stage=all`. Changing a filter still moves to All, as before.
@@ -120,7 +147,7 @@ This is the umbrella PR for whole-diff review. It is not merged; the split PRs b
   - Needs you: Inbox tasks (one read shared with the sidebar) and unfinished visits. It shows a loading state until counts arrive, never "Nothing waiting" too early.
   - Tomorrow: visits, first time, a ready meter, and what is missing (insurance not confirmed, paperwork not back). Open tomorrow opens tomorrow's To do, where each visit has its own fix.
 - **Rows.** In-person or telehealth icon, the provider's avatar in place of their name, one icon per gap in the Missing chip, a tick for completed visits. Every next step is one quiet button; the band already says how urgent it is.
-- **Visit sheet.** The provider has a line of their own with their avatar; footer buttons lead with icons.
+- **Visit sheet.** The provider has a line of their own with their avatar; footer buttons lead with icons; Patient messages is one quiet icon line with a sent count.
 - **Loading outline.** The skeleton, also drawn while the session is checked, matches the new layout.
 - **Avatar initials** skip a leading title, so "Dr. Lin Park" reads LP, not DL. This is shared by every avatar.
 
@@ -141,5 +168,6 @@ Split by area. Merge these in order instead of this PR; the top of the stack mat
 2. [#558 — The Schedule opens on To do, with icon-first rows](https://github.com/Summit-EHR/summit-ehr/pull/558)
 3. [#559 — The visit sheet shows its provider, with icons](https://github.com/Summit-EHR/summit-ehr/pull/559)
 4. [#560 — Side panel: Needs you and Tomorrow](https://github.com/Summit-EHR/summit-ehr/pull/560)
+
 
 <!-- engineering-memory:change-description:end -->
