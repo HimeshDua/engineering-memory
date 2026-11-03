@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-487-home",
   "claimId": "f6071bfd-7425-4f7a-ae7b-c56560d3efe0",
   "startedAt": "2026-11-02T18:11:06.7233766+05:00",
-  "updatedAt": "2026-11-03T12:00:18Z",
+  "updatedAt": "2026-11-03T17:06:32.0331716+05:00",
   "completedAt": null,
   "fixCount": 7,
   "relatedTaskIds": [],
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Staff land on the Schedule To do view, with a side panel for Inbox tasks, unfinished visits and tomorrow readiness, and icon-first rows.
+Staff land on the Schedule To do view, with a side panel for Inbox tasks, unfinished visits and tomorrow readiness, icon-first rows, a calmer visit sheet and a matching loading outline.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -114,6 +114,7 @@ Not established yet.
 - 2026-11-03T16:42:49.3235632+05:00 — Hydration error confirmed gone on rebuilt :3002 (no console errors on /schedule).
 - 2026-11-03T16:54:10.8745430+05:00 — Review fixes pushed to umbrella PR #556 at 2474fd26f and side-panel PR #560 at e0aae3bee; their trees match and both worktrees are clean.
 - 2026-11-03T17:00:29.5878039+05:00 — Behavior-preserving dedupe committed on umbrella #556 as 6c618aad4 and #560 as 1ea475f4b; trees match. Removed three tests exclusively for the deleted primary-button metadata; retained regression and interaction tests.
+- 2026-11-03T17:06:32.0331716+05:00 — Ready for review: umbrella 556 and splits 557-560 pushed with before/after screenshots; waiting on reviewers and CI. Status stays change_open (open PR awaiting review).
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
