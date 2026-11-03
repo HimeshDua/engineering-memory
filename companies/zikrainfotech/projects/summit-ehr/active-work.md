@@ -10,7 +10,17 @@
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-482`
 - Change request: Not opened
 - Fixes recorded: 0
-- Updated: 2026-11-03T18:48:34.8283913+05:00
+- Updated: 2026-11-03T19:13:52.6816629+05:00
+
+## SDEV-487: Build a calm Home page for each role from the approved prototype, and land everyone there
+
+- Status: Needs Review
+- Related tasks: None
+- Branch: `feat/sdev-487-home`
+- Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-487-home`
+- Change request: github #556 (closed): https://github.com/Summit-EHR/summit-ehr/pull/556
+- Fixes recorded: 8
+- Updated: 2026-11-03T14:13:24Z
 
 ## SDEV-483: Clean up the patient chart: remove unbuilt sections and keep only what urgent care uses
 
@@ -21,16 +31,6 @@
 - Change request: Not opened
 - Fixes recorded: 0
 - Updated: 2026-11-03T18:16:19.4047638+05:00
-
-## SDEV-487: Build a calm Home page for each role from the approved prototype, and land everyone there
-
-- Status: Needs Review
-- Related tasks: None
-- Branch: `feat/sdev-487-home`
-- Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-487-home`
-- Change request: github #556 (closed): https://github.com/Summit-EHR/summit-ehr/pull/556
-- Fixes recorded: 7
-- Updated: 2026-11-03T12:28:48Z
 
 ## SDEV-447: MSG-07: Messages view in the Inbox (patient conversation)
 

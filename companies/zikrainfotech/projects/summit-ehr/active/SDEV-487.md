@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-487-home",
   "claimId": "f6071bfd-7425-4f7a-ae7b-c56560d3efe0",
   "startedAt": "2026-11-02T18:11:06.7233766+05:00",
-  "updatedAt": "2026-11-03T12:28:48Z",
+  "updatedAt": "2026-11-03T14:13:24Z",
   "completedAt": null,
-  "fixCount": 7,
+  "fixCount": 8,
   "relatedTaskIds": [],
   "overlapDecision": "Keyword matches only: SDEV-447 is the patient portal home and SDEV-413/489 is the Schedule page; SDEV-487 adds a new staff /home route and sign-in landing",
   "changeRequest": {
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/sdev-487-home",
     "title": "SDEV-487: open the Schedule on To do, with a side panel and icon rows (umbrella)",
-    "updatedAt": "2026-11-03T12:28:48Z",
+    "updatedAt": "2026-11-03T14:13:24Z",
     "mergedAt": null,
     "closedAt": "2026-11-03T12:28:48Z"
   }
@@ -77,6 +77,7 @@ Not established yet.
 5. Row outline detail line was a p holding Skeleton divs: invalid HTML, hydration error on /schedule (4 Issues badge) and a stacked skeleton row; now a div, with a test that the page outline has no block inside a p. Umbrella 2bb7798fa, split 2 595899a68, split 3 a8d49c4dd, split 4 80856b925; not pushed.
 6. Review follow-up: failed unfinished counts remain unknown with Retry; schedule mutation refreshes also refresh the separate Tomorrow query.
 7. Dedupe: reused dayKey for read-ahead, removed redundant All parsing, and removed unused primary-button metadata and selectors. Production JSX is unchanged.
+8. Addressed stack review: all leading titles; explicit row actions and Tooltip; shared provider line and preserved Calendar messages; Inbox Retry; actionable-only Tomorrow readiness with inactive plans separate; shared progress meter; confirmed clinic-wide Needs you counts with a matching full-queue action and date-scoped regular-tab fallback.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -91,6 +92,7 @@ Not established yet.
 - tsc clean; biome check on 14 changed files clean; bun test --isolate schedule + inbox + initials + reui adapter: 478 pass, 0 fail. No browser check yet.
 - Review follow-up: both regression tests failed before the fix, then 59 targeted tests passed across the list, rows, and Tomorrow files; Biome check on four edited files and git diff --check passed. No build, typecheck, browser, or full suite run.
 - Dedupe baseline 123 targeted tests passed; after cleanup 120 passed, with three tests for deleted metadata removed. Biome on seven edited files and whitespace checks passed. 8000 before/after scenarios preserved actions and bands; production JSX byte-identical. Independent Sonnet 5.5 medium review found no issues. No typecheck, build, browser, or full suite run.
+- Stack feedback: regression failures reproduced; 140 targeted tests passed across ten files, scoped Biome and whitespace checks passed. Independent Sonnet 5.5 review found one date-fallback issue, fixed with a failing-then-passing regression. No local build, typecheck, browser, or full suite run. PR 558 CI failed on an obsolete finished-row assertion; fixed and propagated without rewriting history.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -152,7 +154,7 @@ Synthetic seed data, receptionist account, 1440 px wide.
 
 - **Opens on To do.** A bare `/schedule` shows To do; All is `?stage=all`. Changing a filter still moves to All, as before.
 - **Side panel.** From `xl` up, two cards sit beside the list; below `xl`, two buttons open them in a sheet.
-  - Needs you: Inbox tasks (one read shared with the sidebar) and unfinished visits. It shows a loading state until counts arrive, never "Nothing waiting" too early.
+  - Needs you: clinic-wide Inbox tasks (one read shared with the sidebar) and unfinished visits, independent of search and selected dates. It shows a loading state until counts arrive, never "Nothing waiting" too early.
   - Tomorrow: visits, first time, a ready meter, and what is missing (insurance not confirmed, paperwork not back). Open tomorrow opens tomorrow's To do, where each visit has its own fix.
 - **Rows.** In-person or telehealth icon, the provider's avatar in place of their name, one icon per gap in the Missing chip, a tick for completed visits. Every next step is one quiet button; the band already says how urgent it is.
 - **Visit sheet.** The provider has a line of their own with their avatar; footer buttons lead with icons; Patient messages is one quiet icon line with a sent count.
@@ -176,6 +178,7 @@ Split by area. Merge these in order instead of this PR; the top of the stack mat
 2. [#558 — The Schedule opens on To do, with icon-first rows](https://github.com/Summit-EHR/summit-ehr/pull/558)
 3. [#559 — The visit sheet shows its provider, with icons](https://github.com/Summit-EHR/summit-ehr/pull/559)
 4. [#560 — Side panel: Needs you and Tomorrow](https://github.com/Summit-EHR/summit-ehr/pull/560)
+
 
 
 <!-- engineering-memory:change-description:end -->
