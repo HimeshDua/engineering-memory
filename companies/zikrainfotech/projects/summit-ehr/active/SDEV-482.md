@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-482-admin",
   "claimId": "ba660c35-f54a-4302-8b07-872be60a00f1",
   "startedAt": "2026-11-02T17:20:16.0392688+05:00",
-  "updatedAt": "2026-11-03T22:27:08.5950016+05:00",
+  "updatedAt": "2026-11-03T22:51:25.5237104+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -98,6 +98,8 @@ No fixes recorded yet.
 - 2026-11-03T21:33:02.6156145+05:00 — Checks: tsc build clean; biome errors-only on edited files; bun test --isolate management, scheduling, kiosk, db manifest: 426 pass, 6 skip, 0 fail
 - 2026-11-03T21:36:38.3808744+05:00 — Codex focused review of booking commits: 1 real issue (channels counted by visit date) fixed by stamping Appointment.created and counting by it; 1 rejected (0042 edit is safe, migration is new on this unpushed branch)
 - 2026-11-03T22:27:08.5950016+05:00 — Live check on local Medplum via a side API on a copy of summit_app: all 7 admin GET endpoints 200 for platform admin, 403 for clinic admin, no patient fields; staff booking tagged staff with created and counted in this week; warm times 0.2-1 s; walk-in/kiosk/resend not exercised
+- 2026-11-03T22:45:45.4836418+05:00 — Efficiency audit (Medplum + Postgres): clinics list read all project members per clinic and unused kiosk catalog/org reads; health and clinics could ask for ~16 DB connections from a pool of 5; attention recomputed clinics+health; session wrote a transaction every call. Fixed in one commit: one member read, one DB connection at a time, 30 s shared reads guarded per route, hourly in-memory sign-in skip
+- 2026-11-03T22:51:25.5237104+05:00 — Codex deep review of the efficiency commit found 3 real medium issues (one broken member hid every clinic's staff, slow shared reads expired mid-flight, sign-in throttle used the attempted not kept time); all fixed with tests; sign-in SQL verified on a throwaway Postgres with all migrations
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
