@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-487-performance",
   "claimId": "95471dee-2142-4eb9-bc0f-b7a07bcac872",
   "startedAt": "2026-11-03T22:16:05.1859948+05:00",
-  "updatedAt": "2026-11-03T22:41:22.8058393+05:00",
+  "updatedAt": "2026-11-03T22:58:28.2337694+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -39,7 +39,8 @@ Not established yet.
 
 ## Decisions
 <!-- engineering-memory:decisions:start -->
-- None recorded.
+- Keep List month boundaries unchanged. Share only matching ranges, settings, and patient labels; do not enlarge the initial read, add SQL mirrors, change indexes, or introduce server pagination.
+- Use 30-second freshness for schedule and rebooking reads, retain the visible-today minute poll, and invalidate current plus prefetched visit ranges and dependent summaries after actions.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -54,7 +55,9 @@ No fixes recorded yet.
 
 ## Verification performed
 <!-- engineering-memory:verification:start -->
-- None performed yet.
+- Initial focused verification: 66 frontend cache/Calendar/List tests plus 33 API and rebooking tests passed with isolation. Scoped Biome passed twelve TypeScript files; whitespace clean. Baseline and initial optimized production builds passed.
+- Production browser comparison first10seconds: settings requests 2 to1, Patient searches2 to1, calendar searches remain3 because month boundaries differ. To do13, All26 and other tab counts unchanged; first25 All row-order hash identical. These are request-count findings, not a measured row-render latency speedup.
+- Independent Claude Opus5.5/high review identified an in-flight inactive Calendar query race after mutation, five-minute patient-cache eviction, and duplicate booking-triggered rebooking reads. Regression fixes in progress before commit.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
