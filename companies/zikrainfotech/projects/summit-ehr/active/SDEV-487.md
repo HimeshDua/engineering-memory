@@ -5,13 +5,13 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-487",
   "title": "Build a calm Home page for each role from the approved prototype, and land everyone there",
-  "status": "change_open",
+  "status": "needs_review",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "feat/sdev-487-home",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-487-home",
   "claimId": "f6071bfd-7425-4f7a-ae7b-c56560d3efe0",
   "startedAt": "2026-11-02T18:11:06.7233766+05:00",
-  "updatedAt": "2026-11-03T17:06:32.0331716+05:00",
+  "updatedAt": "2026-11-03T12:28:48Z",
   "completedAt": null,
   "fixCount": 7,
   "relatedTaskIds": [],
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "556",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/556",
-    "state": "open",
+    "state": "closed",
     "isDraft": false,
     "sourceBranch": "feat/sdev-487-home",
     "title": "SDEV-487: open the Schedule on To do, with a side panel and icon rows (umbrella)",
-    "updatedAt": "2026-11-03T12:00:18Z",
+    "updatedAt": "2026-11-03T12:28:48Z",
     "mergedAt": null,
-    "closedAt": null
+    "closedAt": "2026-11-03T12:28:48Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -115,6 +115,7 @@ Not established yet.
 - 2026-11-03T16:54:10.8745430+05:00 — Review fixes pushed to umbrella PR #556 at 2474fd26f and side-panel PR #560 at e0aae3bee; their trees match and both worktrees are clean.
 - 2026-11-03T17:00:29.5878039+05:00 — Behavior-preserving dedupe committed on umbrella #556 as 6c618aad4 and #560 as 1ea475f4b; trees match. Removed three tests exclusively for the deleted primary-button metadata; retained regression and interaction tests.
 - 2026-11-03T17:06:32.0331716+05:00 — Ready for review: umbrella 556 and splits 557-560 pushed with before/after screenshots; waiting on reviewers and CI. Status stays change_open (open PR awaiting review).
+- 2026-11-03T12:28:48Z — Change request closed without merge.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
