@@ -4,13 +4,13 @@
 
 ## SDEV-487-PERFORMANCE: Reduce Schedule loading and repeated requests
 
-- Status: In Progress
+- Status: Change Open
 - Related tasks: None
 - Branch: `feat/sdev-487-schedule-performance`
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-487-performance`
-- Change request: Not opened
-- Fixes recorded: 0
-- Updated: 2026-11-03T22:58:28.2337694+05:00
+- Change request: github #580 (open): https://github.com/Summit-EHR/summit-ehr/pull/580
+- Fixes recorded: 4
+- Updated: 2026-11-03T23:14:38.5583443+05:00
 
 ## SDEV-482: Create a clinic and its first admin in one step, then guide setup with a checklist and a cleaner Settings menu
 
