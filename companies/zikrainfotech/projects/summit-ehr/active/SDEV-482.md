@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-482",
   "claimId": "ba660c35-f54a-4302-8b07-872be60a00f1",
   "startedAt": "2026-11-02T17:20:16.0392688+05:00",
-  "updatedAt": "2026-11-03T19:20:24.3233402+05:00",
+  "updatedAt": "2026-11-03T19:23:31.3731260+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -44,6 +44,12 @@ Not established yet.
 - Himesh rejected hash-link menu items; every Settings item now opens its own page (/settings/hours, visit-types, provider-schedules, insurance) by showing chosen sections of the existing workspaces; /settings/scheduling redirects by hash.
 - Admin booking chart shows Online, Booked by staff and Walk-in (tag staff bookings and walk-ins from now on); kiosk check-ins are a separate count, since the kiosk never books
 - New patients per month come from a new patient+clinic first-check-in table written at check-in from now on (no backfill); built in the visit-stats PR
+- Platform admin console and its backend API are back in SDEV-482 scope (supersedes the earlier drop); stays SDEV-482 until Himesh gives a new ticket ID
+- Admin patient flow shows 2 stages (Waiting, With provider) plus total visit time; rooming and checkout need new staff actions, a later UI task
+- No per-step setup dates; show last setup change from setup-related AuditEvents, which also drives the 7-day stalled rule
+- Admin activity shows stored events plus live alerts only; no alert history job
+- Clinic is live when all 6 setup steps are done; Live since = first finished visit
+- Delete clinic only for incomplete clinics with no patients; archive covers the rest
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -81,6 +87,7 @@ No fixes recorded yet.
 - 2026-11-03T18:45:23.6594299+05:00 — Task resumed.
 - 2026-11-03T18:48:34.8283913+05:00 — Planned the platform admin backend API (plan only, no code): /v1/admin read endpoints by page, one cached Encounter scan per clinic, no daily rollups at pilot scale; rooming/checkout needs new staff actions, asked Himesh
 - 2026-11-03T19:13:52.6816629+05:00 — Re-verified the admin API plan against code: kiosk never books (check-in only), clinic created date already in the organization-create AuditEvent, new-patients-per-month has no source, intake sent time is Task.authoredOn, SMS settings already audited in notification_audit; rooming/checkout gap confirmed
+- 2026-11-03T19:23:31.3731260+05:00 — Admin API plan settled; full plan in .tmp/sdev-482/admin-api-plan.md; next is PR 1 (server setup model + admin/clinics)
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
