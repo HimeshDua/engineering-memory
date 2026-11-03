@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-483",
   "claimId": "e353911f-dd69-4dae-b1f7-99e176c41d81",
   "startedAt": "2026-11-03T17:59:35.2716581+05:00",
-  "updatedAt": "2026-11-03T18:16:19.4047638+05:00",
+  "updatedAt": "2026-11-03T21:10:33.9446867+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Staff no longer see two chart sections (Requests, AI pre-visit) that only ever said Not available yet.
+Staff no longer see five chart sections that quick care does not use: Requests, AI pre-visit, Flow sheets, Treatment plans and Care checklist (also gone from the Overview and rail counts).
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -64,6 +64,7 @@ No fixes recorded yet.
 - 2026-11-03T18:01:15.1620316+05:00 — Checks: bun test on chart-modules, chart-module-panel, chart-unavailable (19 pass); apps/web tsc --noEmit clean; biome clean on edited code. No push or PR yet.
 - 2026-11-03T18:16:16.9079850+05:00 — Browser check on a stack built from this branch (clinic admin): 7 of 7 assertions pass, 22 rail sections, Requests and AI pre-visit gone, their ?module= URLs fall back to Overview. 26 s cursor clip in .tmp/sdev-483/ of the worktree. Not pushed.
 - 2026-11-03T18:16:19.4047638+05:00 — Codex review (gpt-6.1-sol) found 2 real misses, fixed and amended into a729c3d6a: tests/e2e/chart-access.spec.ts and docs/roles-and-administration.md still named the removed sections.
+- 2026-11-03T21:10:33.9446867+05:00 — Second commit 130305921 removes Flow sheets, Treatment plans, Care checklist (web only; core and API policies untouched; visit page care gaps kept, dead Open link dropped). 25 files. Checks: tsc clean, 133 targeted unit tests pass, browser 14/14 on rebuilt stack. Codex review found 1 real leftover (screening write helpers), fixed. Not pushed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

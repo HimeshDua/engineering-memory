@@ -7,11 +7,11 @@
   "title": "Create a clinic and its first admin in one step, then guide setup with a checklist and a cleaner Settings menu",
   "status": "in_progress",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
-  "branch": "feat/sdev-482-clinic-setup",
-  "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-482",
+  "branch": "feat/sdev-482-admin-console",
+  "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-482-admin",
   "claimId": "ba660c35-f54a-4302-8b07-872be60a00f1",
   "startedAt": "2026-11-02T17:20:16.0392688+05:00",
-  "updatedAt": "2026-11-03T19:23:31.3731260+05:00",
+  "updatedAt": "2026-11-03T21:36:38.3808744+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -88,6 +88,15 @@ No fixes recorded yet.
 - 2026-11-03T18:48:34.8283913+05:00 — Planned the platform admin backend API (plan only, no code): /v1/admin read endpoints by page, one cached Encounter scan per clinic, no daily rollups at pilot scale; rooming/checkout needs new staff actions, asked Himesh
 - 2026-11-03T19:13:52.6816629+05:00 — Re-verified the admin API plan against code: kiosk never books (check-in only), clinic created date already in the organization-create AuditEvent, new-patients-per-month has no source, intake sent time is Task.authoredOn, SMS settings already audited in notification_audit; rooming/checkout gap confirmed
 - 2026-11-03T19:23:31.3731260+05:00 — Admin API plan settled; full plan in .tmp/sdev-482/admin-api-plan.md; next is PR 1 (server setup model + admin/clinics)
+- 2026-11-03T20:23:31.7298691+05:00 — Task rebound: Admin console backend umbrella branch feat/sdev-482-admin-console, at Himesh request
+- 2026-11-03T20:35:04.8093317+05:00 — Umbrella feat/sdev-482-admin-console (from feat/sdev-482-clinic-setup, old sdev-482 worktree removed after backup to .tmp/from-sdev-482). Slice 1 committed 580a1f036: setup model in core, GET /v1/admin/clinics, create notes first admin + failed step; checks: tsc clean, biome errors-only clean, api management/scheduling/app tests 398 pass, web settings/admin tests 163 pass; not pushed
+- 2026-11-03T21:07:42.4429417+05:00 — Slice 2 committed d761ef5d9: /v1/admin/overview (26-week Encounter scan, 2-min cache, telehealth split, medians, live since), first-visit tag on Encounter at open (instead of a Postgres table: same count, no extra plumbing), /v1/clinic-activity removed; checks: tsc clean, biome errors-only clean, management+scheduling+app tests pass
+- 2026-11-03T21:23:28.9184115+05:00 — Umbrella commits: 6e7af8bdd staff (staff_sign_ins 0043, /v1/admin/clinics/:id/staff, resend-invite, activeThisWeek, templatesUpdatedAt); 21c88f8e1 health+attention by Sonnet helper (0042 indexes, per-clinic tenant queries, 19 tests) reviewed and cherry-picked; 60086c0f4 routes /v1/admin/health and /attention; f3269b5f1 /v1/admin/clinics/:id/activity + kiosk/portal settings audits
+- 2026-11-03T21:23:37.5404788+05:00 — Telehealth toggle not built: derive telehealth on from an active virtual visit type instead (a toggle with no behaviour would mislead); Delete clinic not built yet: open question how to undo the first admin's membership safely
+- 2026-11-03T21:32:54.3928042+05:00 — Codex deep review found 3 real medium issues (health timed by created_at, stale setup run could overwrite a retry's note, platform totals dropped unread); all fixed with tests
+- 2026-11-03T21:32:59.0261387+05:00 — Booking source tags (staff, walk-in, public-page), kiosk check-in tag, and /v1/admin/bookings (booking mix + intake funnel) merged from helper
+- 2026-11-03T21:33:02.6156145+05:00 — Checks: tsc build clean; biome errors-only on edited files; bun test --isolate management, scheduling, kiosk, db manifest: 426 pass, 6 skip, 0 fail
+- 2026-11-03T21:36:38.3808744+05:00 — Codex focused review of booking commits: 1 real issue (channels counted by visit date) fixed by stamping Appointment.created and counting by it; 1 rejected (0042 edit is safe, migration is new on this unpushed branch)
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
