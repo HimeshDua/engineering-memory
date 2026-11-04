@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-461-patient-portal",
   "claimId": "d04e02a7-8003-4028-a92c-2ccaaa1937c5",
   "startedAt": "2026-10-30T21:25:49.3114345+05:00",
-  "updatedAt": "2026-11-03T16:46:54Z",
+  "updatedAt": "2026-11-04T13:32:50Z",
   "completedAt": null,
   "fixCount": 7,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/sdev-447-7-portal-shell",
     "title": "[7/9] SDEV-447: Patient portal shell, navigation and sign-in",
-    "updatedAt": "2026-11-03T16:46:54Z",
+    "updatedAt": "2026-11-04T13:32:50Z",
     "mergedAt": null,
     "closedAt": null
   }

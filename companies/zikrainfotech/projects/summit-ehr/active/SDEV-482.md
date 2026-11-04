@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-482-admin",
   "claimId": "ba660c35-f54a-4302-8b07-872be60a00f1",
   "startedAt": "2026-11-02T17:20:16.0392688+05:00",
-  "updatedAt": "2026-11-04T18:29:56.8796123+05:00",
+  "updatedAt": "2026-11-04T18:49:23.8328629+05:00",
   "completedAt": null,
   "fixCount": 3,
   "relatedTaskIds": [],
@@ -132,6 +132,7 @@ Not established yet.
 - 2026-11-04T18:02:04.1216520+05:00 — Reset password link: the page no longer wipes the link hash on load, so the screen stays up; the address is cleared only after the password is set (953dc1dac). Codex Sol medium review found no issues.
 - 2026-11-04T18:02:10.5692100+05:00 — Invite refusal: a Medplum 409 on invite now reads "That email is already in use in Summit. Enter a different email." for Create, Retry and Team (89f20a112). Words name no record, because Team invites must not reveal patient status. Targeted check only, no independent review.
 - 2026-11-04T18:29:56.8796123+05:00 — Admin UI feedback: removed the slide-up on load and tab change across the console, static tab underline, removed the All clinics link, header reads Clinic on a clinic page, clinic page skeleton now matches the header, tabs and Overview sections. Checks: biome, web tsc, 5 admin and header test files, ui-policy, lint:css. Not seen in a browser; no independent review (small UI change).
+- 2026-11-04T18:49:23.8328629+05:00 — Admin console pages capped at 116rem and centred; clinic tab focus ring drawn inside the tab. Checks: biome, web tsc, ui-policy (first run timed out at 5 s, passed with a longer limit). Not seen in a browser.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-509",
   "title": "Reset Password Rerenders and hide screens.",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "fix/sdev-482-reset-link",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-482-reset-link",
   "claimId": "58398f88-1622-428c-91e6-27976325b6f7",
   "startedAt": "2026-11-04T18:08:41.5224203+05:00",
-  "updatedAt": "2026-11-04T18:11:25.7829022+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-11-04T13:48:19Z",
+  "completedAt": "2026-11-04T13:48:19Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Small bug fix on dev for the reset page load; the only open PR touching this page is umbrella 393, which is never merged.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "587",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/587",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "fix/sdev-482-reset-link",
     "title": "SDEV-509: Keep the reset password screen when a link opens",
-    "updatedAt": "2026-11-04T13:10:20Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-11-04T13:48:22Z",
+    "mergedAt": "2026-11-04T13:48:19Z",
+    "closedAt": "2026-11-04T13:48:20Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -74,6 +74,7 @@ No fixes recorded yet.
 - 2026-11-04T18:11:13.9396199+05:00 — PR 587 opened against dev with one commit, cherry-picked from the SDEV-482 branch. Biome, web typecheck and reset-password-link tests passed on this branch; no browser check. Codex Sol medium reviewed the same diff on SDEV-482 with no findings.
 - 2026-11-04T18:11:20.1442801+05:00 — Before screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-02\SDEV-509-before.png
 - 2026-11-04T18:11:25.7829022+05:00 — Two screenshots archived and linked to this task. The Mailpit shot holds an invite secret and an email, so it is marked sensitive.
+- 2026-11-04T13:48:19Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
