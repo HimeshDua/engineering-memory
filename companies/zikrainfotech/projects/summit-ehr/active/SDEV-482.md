@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-482-admin",
   "claimId": "ba660c35-f54a-4302-8b07-872be60a00f1",
   "startedAt": "2026-11-02T17:20:16.0392688+05:00",
-  "updatedAt": "2026-11-04T18:52:47.8785368+05:00",
+  "updatedAt": "2026-11-04T19:06:51.4643594+05:00",
   "completedAt": null,
   "fixCount": 3,
   "relatedTaskIds": [],
@@ -136,6 +136,7 @@ Not established yet.
 - 2026-11-04T18:50:45.3958420+05:00 — Audited every console route: width cap, no slide and skeletons hold on all of them. Dashboard chart skeletons now carry real notes and heights. Checks: biome, web tsc. Not seen in a browser.
 - 2026-11-04T18:51:49.4174136+05:00 — Clinic Activity tab tiles: info by default, success for created, warning for archived, small size to match the chart log. Checks: biome, web tsc. Not seen in a browser.
 - 2026-11-04T18:52:47.8785368+05:00 — Pushed the four admin UI commits to the branch, head d98ef77cb. Local containers stopped at the user request.
+- 2026-11-04T19:06:51.4643594+05:00 — Merged origin/dev (116 commits) into the admin branch as efc39f8d1, nine conflicts resolved; dev eligibility form behaviour ported to the one save bar (service types sent only when changed, order ignored, default hint). Stack started and rebuilt on the merge. Not pushed. Seed not rerun: dev adds a Binary rule for raw eligibility replies.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
