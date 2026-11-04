@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/scheduling-refusal-reasons",
   "claimId": "b80e23fa-ccbd-423d-81d3-bca5a05c4608",
   "startedAt": "2026-11-04T22:31:05.1197922+05:00",
-  "updatedAt": "2026-11-04T22:35:18.6417218+05:00",
+  "updatedAt": "2026-11-04T17:35:46Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "fix/scheduling-refusal-reasons",
     "title": "fix(scheduling): say why a refused times search was refused",
-    "updatedAt": "2026-11-04T17:34:37Z",
+    "updatedAt": "2026-11-04T17:35:46Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -78,7 +78,7 @@ No fixes recorded yet.
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
-When a times search was refused, the booking dialog showed one generic line: "Open times can't be shown for this choice." Staff couldn't tell why, even when the API had written the reason for them. A provider who is missing hours, or who has an unaccepted invite, got that same line.
+When a times search was refused, the booking dialog showed one generic line: "Open times can't be shown for this choice." Staff couldn't tell why, even when the API had written the reason for them. A provider who is missing hours got that same line, for example.
 
 Now staff see the reason. When someone is no longer a provider in the clinic, the dialog says so and points to Team and roles.
 
@@ -101,4 +101,5 @@ Now staff see the reason. When someone is no longer a provider in the clinic, th
 
 <!-- codesmith:autofix:disabled -->
 <!-- /codesmith:footer -->
+
 <!-- engineering-memory:change-description:end -->
