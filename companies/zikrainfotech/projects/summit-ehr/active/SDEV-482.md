@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-482-admin",
   "claimId": "ba660c35-f54a-4302-8b07-872be60a00f1",
   "startedAt": "2026-11-02T17:20:16.0392688+05:00",
-  "updatedAt": "2026-11-04T19:12:21.7233397+05:00",
+  "updatedAt": "2026-11-04T19:17:08.4703351+05:00",
   "completedAt": null,
   "fixCount": 3,
   "relatedTaskIds": [],
@@ -138,6 +138,7 @@ Not established yet.
 - 2026-11-04T18:52:47.8785368+05:00 — Pushed the four admin UI commits to the branch, head d98ef77cb. Local containers stopped at the user request.
 - 2026-11-04T19:06:51.4643594+05:00 — Merged origin/dev (116 commits) into the admin branch as efc39f8d1, nine conflicts resolved; dev eligibility form behaviour ported to the one save bar (service types sent only when changed, order ignored, default hint). Stack started and rebuilt on the merge. Not pushed. Seed not rerun: dev adds a Binary rule for raw eligibility replies.
 - 2026-11-04T19:12:21.7233397+05:00 — Simplified admin stat typography: removed dashboard title icons, enlarged figures, and removed duplicate staff percentage and bar. Four targeted tests passed. Browser not checked.
+- 2026-11-04T19:17:08.4703351+05:00 — PR feedback pass: #575 pushed 1ad0db320 with invalid peer membership tolerance and Settings phone-type picker; #576 pushed 7cdfbd245 merging current dev with five conflicts resolved while preserving MFA offers and eligibility defaults. Addressed all 12 review threads with replies; extra POC fields deferred with rationale because current admin-console backend has no matching contract. Targeted checks: #575 82 tests plus 12 UI policy tests passed; #576 51 tests passed, eligibility 9 rechecked after fixing optional defaults. Biome passed on edited TS files; no typecheck, full build or browser checks. Sonnet independent review found optional form defaults access; fixed before push. CI still being checked.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
