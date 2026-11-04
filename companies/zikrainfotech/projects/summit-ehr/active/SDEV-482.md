@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-482-admin",
   "claimId": "ba660c35-f54a-4302-8b07-872be60a00f1",
   "startedAt": "2026-11-02T17:20:16.0392688+05:00",
-  "updatedAt": "2026-11-04T01:21:54.5826416+05:00",
+  "updatedAt": "2026-11-04T15:38:56.8993009+05:00",
   "completedAt": null,
-  "fixCount": 0,
+  "fixCount": 2,
   "relatedTaskIds": [],
   "overlapDecision": "Open PRs match only on broad words (settings, clinic); none touch the admin console, createClinic or the settings nav grouping",
   "changeRequest": null
@@ -24,7 +24,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Summit admins create a clinic with its address, timezone, first location and first admin invite in one step with a Retry for any failed step; new clinic admins land on a self-ticking Get started checklist, and Settings reads in setup order.
+Summit admins get a Dashboard, a filterable Clinics list, a guided Create clinic flow and a per-clinic page in place of the old admin pages.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -50,11 +50,13 @@ Not established yet.
 - Admin activity shows stored events plus live alerts only; no alert history job
 - Clinic is live when all 6 setup steps are done; Live since = first finished visit
 - Delete clinic only for incomplete clinics with no patients; archive covers the rest
+- Built an isolated side stack (web :3010, api :4319, own database with migrations through 0043) because the shared stack is on dev and is used by other sessions.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
-No fixes recorded yet.
+1. Visits chart collapsed to zero height: the chart container's flex-1 and min-h-0 beat h-56 inside a column flex parent; fixed with flex-none.
+2. Codex deep review found six real UI state bugs, all fixed: resumed create hid admin fields, failed health read said Off, short filtered lists lost controls, overview failure loaded forever, template update stayed stale, empty platform loaded forever.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -64,7 +66,8 @@ No fixes recorded yet.
 
 ## Verification performed
 <!-- engineering-memory:verification:start -->
-- None performed yet.
+- Targeted checks on the commit tree: biome check on 39 edited files, web and API typecheck, stylelint, 11 test files passing, each run alone. No full suite or build.
+- Browser passes on real and synthetic data on the side stack; failure states forced with route mocks. Second opinion: gpt-6-astra high found 6 real issues; fixes rechecked by tests and browser, no second full review.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -101,6 +104,7 @@ No fixes recorded yet.
 - 2026-11-03T22:45:45.4836418+05:00 — Efficiency audit (Medplum + Postgres): clinics list read all project members per clinic and unused kiosk catalog/org reads; health and clinics could ask for ~16 DB connections from a pool of 5; attention recomputed clinics+health; session wrote a transaction every call. Fixed in one commit: one member read, one DB connection at a time, 30 s shared reads guarded per route, hourly in-memory sign-in skip
 - 2026-11-03T22:51:25.5237104+05:00 — Codex deep review of the efficiency commit found 3 real medium issues (one broken member hid every clinic's staff, slow shared reads expired mid-flight, sign-in throttle used the attempted not kept time); all fixed with tests; sign-in SQL verified on a throwaway Postgres with all migrations
 - 2026-11-04T01:21:54.5826416+05:00 — Seed data renamed to realistic fictional names (bfafca497, pushed); local Medplum re-seeded, PR-check leftovers erased with JSON backups in main checkout .tmp/cleanup-backup-20261104-0109
+- 2026-11-04T15:38:23.6206843+05:00 — Platform admin console UI built on feat/sdev-482-admin-console (a8485ea35, not pushed): Dashboard, Clinics list, Create clinic dialog, clinic page with five tabs, faxes read.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
