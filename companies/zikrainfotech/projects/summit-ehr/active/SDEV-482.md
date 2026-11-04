@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-482-admin",
   "claimId": "ba660c35-f54a-4302-8b07-872be60a00f1",
   "startedAt": "2026-11-02T17:20:16.0392688+05:00",
-  "updatedAt": "2026-11-04T17:23:50.2685453+05:00",
+  "updatedAt": "2026-11-04T17:33:55.8194508+05:00",
   "completedAt": null,
   "fixCount": 3,
   "relatedTaskIds": [],
@@ -124,6 +124,8 @@ Not established yet.
 - 2026-11-04T17:21:00.0166483+05:00 — PR 576 review fixes pushed at 8d6d3578e: Patient pages step uses publicBookingStatus with the catalog count through shared use-booking-catalog; only booking finishes setup, kiosk and portal are optional; per-clinic last-seen-complete flag sends Settings links straight to the page and /settings reads nothing; docs updated.
 - 2026-11-04T17:21:17.3231541+05:00 — CI: 575 and 576 check and validate pass, both merge cleanly. 575 failed once on the vendor-name rule from a fake error string (reworded) and once on a flaky conversation rail test (passed 5 of 5 locally and on rerun).
 - 2026-11-04T17:21:33.2519607+05:00 — Open: replies to Abdullah not posted; umbrella 574 lacks the 575 and 576 review fixes; neither pass checked in a browser; Settings phone type picker waits until 575 merges; one Codex finding on 576 left by decision (refresh runs once per Settings visit, since per-page refresh brings back the reads the reviewer removed).
+- 2026-11-04T17:33:48.7919964+05:00 — Merged PR 575 and PR 576 heads into the console branch (28e41465d, 6f1c1daed, 666338127), not pushed. Create keeps the console result screen and gains phone, phone type and office email. One checklist stays in core with PR 576 rules; Summit admins still land on Overview.
+- 2026-11-04T17:33:55.8194508+05:00 — Codex focused review of the merge found two real issues, both fixed with failing-first tests: a refused second admin replaced the setup note, and the clinic list could say live with no bookable clinician. Targeted biome, three typechecks and tests pass; no e2e or browser check.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
