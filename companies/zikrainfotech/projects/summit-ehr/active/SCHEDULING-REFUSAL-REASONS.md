@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/scheduling-refusal-reasons",
   "claimId": "b80e23fa-ccbd-423d-81d3-bca5a05c4608",
   "startedAt": "2026-11-04T22:31:05.1197922+05:00",
-  "updatedAt": "2026-11-04T17:48:51Z",
+  "updatedAt": "2026-11-04T17:51:18Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "fix/scheduling-refusal-reasons",
     "title": "fix(scheduling): say why a refused times search was refused",
-    "updatedAt": "2026-11-04T17:48:51Z",
+    "updatedAt": "2026-11-04T17:51:18Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -79,17 +79,25 @@ No fixes recorded yet.
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
-When a scheduling read was refused with a conflict, staff saw one generic line, such as "Open times can't be shown for this choice", even when the API had written the reason for them. A provider who isn't set up for booking yet, or a clinic whose scheduling isn't set up, got that same line.
+Staff now see why open times can't load. Before, any refused search showed the same generic line, even when the API had written the reason for them.
 
-Now staff see the API's reason.
+## Before
+
+<img width="1221" height="736" alt="image" src="https://github.com/user-attachments/assets/1a445b68-7098-4a58-b0a1-beaf8b5606c4" />
+
+## After
+
+The same spot shows the API's reason. For a provider with no booking setup, staff see: "This provider isn't set up for booking yet. A clinic admin can finish it in Scheduling settings."
+
+A clinic whose scheduling isn't set up also gets its own message, which points to Scheduling settings. The generic line stays for refusals where the API sent no words for the reader.
 
 ## What changed
 
-- `schedulingMessage` shows `userMessage` on a refused read, and keeps the generic line when the API sent none. This applies to the times search and to other scheduling reads.
+- `schedulingMessage` shows `userMessage` on a refused read. This covers the times search and other scheduling reads.
 
 ## Review notes
 
-- Patients see no new wording. The public booking client doesn't pass `userMessage`, and the API only sends patient-marked words there.
+- Patients see no new wording. The public booking client doesn't pass `userMessage`.
 - Writes are unchanged. They already show the API's words.
 - The Retry link still appears beside a refusal. It helps once an admin has fixed the setup, so I left it.
 
