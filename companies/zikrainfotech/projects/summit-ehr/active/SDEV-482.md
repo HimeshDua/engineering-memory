@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-482-admin",
   "claimId": "ba660c35-f54a-4302-8b07-872be60a00f1",
   "startedAt": "2026-11-02T17:20:16.0392688+05:00",
-  "updatedAt": "2026-11-04T21:50:49.7565984+05:00",
+  "updatedAt": "2026-11-04T22:30:15.5186358+05:00",
   "completedAt": null,
   "fixCount": 3,
   "relatedTaskIds": [],
@@ -150,6 +150,9 @@ Not established yet.
 - 2026-11-04T21:27:18.2217906+05:00 — Merged dev (#576) into the admin branch. Dev had added the same eligibility behaviour as our earlier port, so the three conflicted settings files now match dev and sameServiceTypes is gone. Biome, web and API typecheck, and eligibility-form, thread-list and to-fix tests passed. Backend split agreed: 11 PRs by product area, parallel from dev, no umbrella PR. Merge not pushed.
 - 2026-11-04T21:40:37.4990194+05:00 — Backend split group 1 built locally from dev d366cb49d, one commit each, not pushed: read base (contracts, helpers, answer wrapper, activity route), setup rules copied into core from dev current web rules, first admin fix. First admin tests failed on dev and pass with the fix. Biome lint and format, tsc for core, api and web, and targeted tests passed on each branch. One deep Codex review found no bypass and no lost lines; its medium finding (a member whose contact email differs from their sign-in email is refused) predates the split and is left for the #578 lookup.
 - 2026-11-04T21:50:49.7565984+05:00 — Opened backend split PRs 589 (read base), 590 (setup rules) and 591 (first admin) against dev, parallel, no umbrella PR. Group 2 opens from dev once 589 and 590 merge.
+- 2026-11-04T22:30:01.6839325+05:00 — Backend split group 2 opened: PRs 592 Clinics, 593 Team, 594 History, 595 Visits, 596 Bookings, 597 Health, 598 Needs attention, 599 Resend. PR 589 gained both console migrations and ADMIN_SHARED_MS.
+- 2026-11-04T22:30:08.8151565+05:00 — Codex deep review of group 2 found real issues: stalled audits holding saves, resend sign-in link, retry overwriting the first admin, attention audit search. All fixed with failing tests first. Two findings accepted and stated in PR 592.
+- 2026-11-04T22:30:15.5186358+05:00 — Checks: per-branch lint, format, core and API types, targeted tests; web types on Visits only. All eleven branches merged with dev ee7337e68 passed types, lint and 571 tests with 26 skipped. CI pending at handoff. Review fixes are not yet on the admin branch.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
