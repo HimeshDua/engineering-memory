@@ -10,7 +10,7 @@
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-479`
 - Change request: github #588 (open): https://github.com/Summit-EHR/summit-ehr/pull/588
 - Fixes recorded: 5
-- Updated: 2026-11-04T16:27:37Z
+- Updated: 2026-11-04T16:30:26Z
 
 ## SDEV-482: Create a clinic and its first admin in one step, then guide setup with a checklist and a cleaner Settings menu
 

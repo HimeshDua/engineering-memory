@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-479",
   "claimId": "f0a29a5f-694c-4aad-ba58-5944dc892f29",
   "startedAt": "2026-11-04T20:21:39.9785978+05:00",
-  "updatedAt": "2026-11-04T16:27:37Z",
+  "updatedAt": "2026-11-04T16:30:26Z",
   "completedAt": null,
   "fixCount": 5,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "fix/sdev-479-audit-log",
     "title": "SDEV-479: name real people in the audit log and reach older events",
-    "updatedAt": "2026-11-04T16:27:37Z",
+    "updatedAt": "2026-11-04T16:30:26Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -84,6 +84,7 @@ formatAuditEvent kept only the reference type, read entity[0] which is usually t
 - Side stack on 3002: real logins and audit API checked for clinic admin and receptionist; user checked the page in the browser and supplied before and after screenshots.
 - Codex reviews: Astra high found the repeated last page; Astra xhigh found member events unnamed and silent truncation. Both fixed; later small changes had no further review.
 - Not run: make check or the full suite; CI on PR 588 not yet checked.
+- CI on PR 588 passed at f5faca626 (validate and check), which runs the full unit suite. The first run failed on one stale source test, now fixed, and one test dev had already fixed.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
