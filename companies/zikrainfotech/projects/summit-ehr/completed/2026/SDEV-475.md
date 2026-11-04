@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-475",
   "title": "Remove PR Video MCP",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "fix/pr-video-lazy-recorder",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/pr-video-lazy-recorder",
   "claimId": "b2fb3ea0-3d6f-43b2-957d-88cfc63a8888",
   "startedAt": "2026-10-30T21:58:56.4068588+05:00",
-  "updatedAt": "2026-11-02T11:07:41Z",
-  "completedAt": null,
+  "updatedAt": "2026-11-04T12:07:39Z",
+  "completedAt": "2026-11-04T12:07:39Z",
   "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "Successor of superseded PR-VIDEO-LAZY-RECORDER (same PR #547). #530 and #531 are SDEV-447 portal PRs that only match keywords.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "547",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/547",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "fix/pr-video-lazy-recorder",
     "title": "fix(pr-video): stop registering the MCP server in setup",
-    "updatedAt": "2026-11-02T11:07:41Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-11-04T12:07:42Z",
+    "mergedAt": "2026-11-04T12:07:39Z",
+    "closedAt": "2026-11-04T12:07:39Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -79,6 +79,7 @@ PR video setup registered the summit-pr-video MCP server in .mcp.json and .codex
 - 2026-10-30T22:01:03.2003205+05:00 — Four worktrees still hold a local entry: pr-video-lean-proof, pr-video-teammate, pr-video-setup-fixes, sdev-457-summi-universal.
 - 2026-10-30T22:04:49.3572258+05:00 — Ready for review: PR #547 open against dev, waiting for reviewer; squash on merge.
 - 2026-10-30T23:10:30.6839857+05:00 — Live check 2026-10-30 23:10: PR #547 open, CI green, no review yet.
+- 2026-11-04T12:07:39Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

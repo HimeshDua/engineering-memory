@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-482-admin",
   "claimId": "ba660c35-f54a-4302-8b07-872be60a00f1",
   "startedAt": "2026-11-02T17:20:16.0392688+05:00",
-  "updatedAt": "2026-11-04T16:37:01.3871614+05:00",
+  "updatedAt": "2026-11-04T17:13:01.0692545+05:00",
   "completedAt": null,
   "fixCount": 3,
   "relatedTaskIds": [],
@@ -116,6 +116,9 @@ Not established yet.
 - 2026-11-04T16:19:52.9790792+05:00 — Dedupe pass: Sol 6.1 xhigh on web and Sonnet high on API in separate worktrees, Opus audited every diff; 12 commits accepted on the feature branch, not pushed; production code 56 lines smaller.
 - 2026-11-04T16:36:58.5371592+05:00 — PR 575 review fixes pushed on feat/sdev-482-1-create at 173d0260a: invite retry with corrected admin, POC phone, type and office email, kept-first-version notice, failureMessage, shared locationResource with the 120 limit; ZIP hook left as the form is not on react-hook-form. Code was in worktree sdev-482-create; record stays bound to sdev-482-admin because the engine refuses a rebind while that worktree exists.
 - 2026-11-04T16:37:01.3871614+05:00 — Checks for 173d0260a: tsc core, api, web clean; biome errors-only clean except 3 import-order errors already on the base; bun tests API management, app and scheduling, web clinic create, status update, clinic profile, summit-api, core contracts, stack ui-policy and mira all pass; Medplum validator accepts the phone extension. No browser check and no e2e or integration run.
+- 2026-11-04T17:12:43.7381382+05:00 — Console Edit details and Create clinic now build fields from Settings clinic sections and check each field on blur by the save rules; Edit gained ZIP fill (b4eae4cc0, not pushed).
+- 2026-11-04T17:12:54.1748676+05:00 — Codex focused review found one real bug (a ZIP answer matching typed values let the next lookup replace them) and one stale-lookup gap for the same ZIP; both fixed with failing-first tests. Close-time invalidation rejected: start clears the form.
+- 2026-11-04T17:13:01.0692545+05:00 — Checks run: biome check on edited files, web typecheck, nine targeted test files, all pass. No browser check of the validation.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
