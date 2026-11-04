@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-482-admin",
   "claimId": "ba660c35-f54a-4302-8b07-872be60a00f1",
   "startedAt": "2026-11-02T17:20:16.0392688+05:00",
-  "updatedAt": "2026-11-04T21:40:37.4990194+05:00",
+  "updatedAt": "2026-11-04T21:50:49.7565984+05:00",
   "completedAt": null,
   "fixCount": 3,
   "relatedTaskIds": [],
@@ -149,6 +149,7 @@ Not established yet.
 - 2026-11-04T20:49:29.0645992+05:00 — Admin sidebar now has a narrower expanded layout, Platform admin identity, quieter search and clearer selected navigation. Home links stay on the admin dashboard in expanded and collapsed states. Staff dimensions remain unchanged. Added a regression test that failed before the routing fix. All 25 targeted sidebar, search, hover and UI-policy tests passed. Independent GPT review found a search focus-ring override; fixed it, then Biome, Stylelint and all 12 UI-policy checks passed. Browser appearance remains unverified. Existing clinic-tab edits were preserved.
 - 2026-11-04T21:27:18.2217906+05:00 — Merged dev (#576) into the admin branch. Dev had added the same eligibility behaviour as our earlier port, so the three conflicted settings files now match dev and sameServiceTypes is gone. Biome, web and API typecheck, and eligibility-form, thread-list and to-fix tests passed. Backend split agreed: 11 PRs by product area, parallel from dev, no umbrella PR. Merge not pushed.
 - 2026-11-04T21:40:37.4990194+05:00 — Backend split group 1 built locally from dev d366cb49d, one commit each, not pushed: read base (contracts, helpers, answer wrapper, activity route), setup rules copied into core from dev current web rules, first admin fix. First admin tests failed on dev and pass with the fix. Biome lint and format, tsc for core, api and web, and targeted tests passed on each branch. One deep Codex review found no bypass and no lost lines; its medium finding (a member whose contact email differs from their sign-in email is refused) predates the split and is left for the #578 lookup.
+- 2026-11-04T21:50:49.7565984+05:00 — Opened backend split PRs 589 (read base), 590 (setup rules) and 591 (first admin) against dev, parallel, no umbrella PR. Group 2 opens from dev once 589 and 590 merge.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
