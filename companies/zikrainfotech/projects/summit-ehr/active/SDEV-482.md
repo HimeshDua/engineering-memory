@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-482-admin",
   "claimId": "ba660c35-f54a-4302-8b07-872be60a00f1",
   "startedAt": "2026-11-02T17:20:16.0392688+05:00",
-  "updatedAt": "2026-11-04T15:38:56.8993009+05:00",
+  "updatedAt": "2026-11-04T15:59:36.3674722+05:00",
   "completedAt": null,
   "fixCount": 2,
   "relatedTaskIds": [],
@@ -68,6 +68,7 @@ Not established yet.
 <!-- engineering-memory:verification:start -->
 - Targeted checks on the commit tree: biome check on 39 edited files, web and API typecheck, stylelint, 11 test files passing, each run alone. No full suite or build.
 - Browser passes on real and synthetic data on the side stack; failure states forced with route mocks. Second opinion: gpt-6-astra high found 6 real issues; fixes rechecked by tests and browser, no second full review.
+- Edit dialog: biome check, web typecheck, 6 new hook tests and related test files pass. Codex focused review found one real issue, short-screen overflow, fixed in both dialogs.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -105,6 +106,7 @@ Not established yet.
 - 2026-11-03T22:51:25.5237104+05:00 — Codex deep review of the efficiency commit found 3 real medium issues (one broken member hid every clinic's staff, slow shared reads expired mid-flight, sign-in throttle used the attempted not kept time); all fixed with tests; sign-in SQL verified on a throwaway Postgres with all migrations
 - 2026-11-04T01:21:54.5826416+05:00 — Seed data renamed to realistic fictional names (bfafca497, pushed); local Medplum re-seeded, PR-check leftovers erased with JSON backups in main checkout .tmp/cleanup-backup-20261104-0109
 - 2026-11-04T15:38:23.6206843+05:00 — Platform admin console UI built on feat/sdev-482-admin-console (a8485ea35, not pushed): Dashboard, Clinics list, Create clinic dialog, clinic page with five tabs, faxes read.
+- 2026-11-04T15:59:31.1857460+05:00 — Added Edit details dialog so a platform admin edits a clinic's basic details from the console; committed locally, web-only, reuses the profile route. Not browser-checked: side stack stopped by request.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

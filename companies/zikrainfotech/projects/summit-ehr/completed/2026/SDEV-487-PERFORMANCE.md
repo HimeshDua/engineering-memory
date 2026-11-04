@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-487-PERFORMANCE",
   "title": "Reduce Schedule loading and repeated requests",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "feat/sdev-487-schedule-performance",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-487-performance",
   "claimId": "95471dee-2142-4eb9-bc0f-b7a07bcac872",
   "startedAt": "2026-11-03T22:16:05.1859948+05:00",
-  "updatedAt": "2026-11-04T10:21:33Z",
-  "completedAt": null,
+  "updatedAt": "2026-11-04T10:49:08Z",
+  "completedAt": "2026-11-04T10:49:08Z",
   "fixCount": 4,
   "relatedTaskIds": [],
   "overlapDecision": "User authorized a separate performance follow-up after SDEV-487 merged at a4b85c636. The original record stays complete; only loading and caching are changed.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "580",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/580",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "feat/sdev-487-schedule-performance",
     "title": "perf(schedule): reuse reads and parallelize visit enrichment",
-    "updatedAt": "2026-11-04T10:21:33Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-11-04T10:49:14Z",
+    "mergedAt": "2026-11-04T10:49:08Z",
+    "closedAt": "2026-11-04T10:49:08Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -85,6 +85,7 @@ Not established yet.
 - 2026-11-03T23:14:38.5583443+05:00 — Pushed commit91b6df9c2 and opened https://github.com/Summit-EHR/summit-ehr/pull/580 against dev. PR is open and ready, CI initially in progress. Production web preview serves localhost:3000; shared backend containers remain unchanged. Sanitized results archived privately as artifact7a2064d7f4f52b48f80caffbebcd7d0ddf5c3bde6d650fe56868707d6884e964. Paging, rebooking batching, and database tuning remain follow-ups.
 - 2026-11-04T15:18:31.6875810+05:00 — Task resumed.
 - 2026-11-04T15:21:38.0993727+05:00 — Review fixes in 418ad9351: Schedule open clears names and phones and marks settings and ranges stale; Calendar no longer waits after booking; scope reused for join links.
+- 2026-11-04T10:49:08Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

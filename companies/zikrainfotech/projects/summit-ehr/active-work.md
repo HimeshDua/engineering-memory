@@ -10,17 +10,7 @@
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-482-admin`
 - Change request: Not opened
 - Fixes recorded: 2
-- Updated: 2026-11-04T15:38:56.8993009+05:00
-
-## SDEV-487-PERFORMANCE: Reduce Schedule loading and repeated requests
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `feat/sdev-487-schedule-performance`
-- Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-487-performance`
-- Change request: github #580 (open): https://github.com/Summit-EHR/summit-ehr/pull/580
-- Fixes recorded: 4
-- Updated: 2026-11-04T10:21:33Z
+- Updated: 2026-11-04T15:59:36.3674722+05:00
 
 ## SDEV-447: MSG-07: Messages view in the Inbox (patient conversation)
 
