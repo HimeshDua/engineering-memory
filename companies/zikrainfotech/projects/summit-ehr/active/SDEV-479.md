@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-479",
   "claimId": "f0a29a5f-694c-4aad-ba58-5944dc892f29",
   "startedAt": "2026-11-04T20:21:39.9785978+05:00",
-  "updatedAt": "2026-11-04T21:24:13.4464728+05:00",
+  "updatedAt": "2026-11-04T16:27:37Z",
   "completedAt": null,
   "fixCount": 5,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "fix/sdev-479-audit-log",
     "title": "SDEV-479: name real people in the audit log and reach older events",
-    "updatedAt": "2026-11-04T16:20:38Z",
+    "updatedAt": "2026-11-04T16:27:37Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -106,6 +106,10 @@ formatAuditEvent kept only the reference type, read entity[0] which is usually t
 <!-- engineering-memory:change-description:start -->
 The clinic audit log could not answer who did what. "By" said "Staff member" for everyone, "Record" said "Clinic" on most rows, and only the newest 100 events could be seen. Now it names the people involved and pages back through older events.
 
+## Screenshot
+
+![Audit log after this change, with staff names in the By column](https://github.com/user-attachments/assets/b19c9180-74eb-48fc-9e13-b6aaa5efbcd8)
+
 ## What changed
 
 - **By** shows the person's name. **Record** shows the patient's name, the person behind a team membership, or the record type. It shows "Clinic" only when the event names nothing else.
@@ -126,11 +130,4 @@ The clinic audit log could not answer who did what. "By" said "Staff member" for
 - **Deleted records stay generic.** A removed team membership shows "Team membership", and a deleted patient shows "Patient". Naming removed staff would need the person stored on new events, which is a follow-up.
 - **"Fill the screen" from the ticket is dropped on purpose.** Settings pages keep their maximum width.
 
-<!-- codesmith:footer -->
----
-<a href="https://backend.blacksmith.sh/track/enable-autofix?expires=1796401238&installation_model_id=432349&pr_number=588&ref=codesmith_pr_footer&repository=Summit-EHR%2Fsummit-ehr&return_to=https%3A%2F%2Fgithub.com%2FSummit-EHR%2Fsummit-ehr%2Fpull%2F588&signature=c717e2acef25e63e0679e9bed1e604a090fce767e3abcf8a76cf94fdf721217f"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-light.svg"><img alt="Autofix with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark-3x.png" width="190" height="28"></picture></a>
-<sup><a href="https://app.blacksmith.sh/Summit-EHR/codesmith/summit-ehr/pr/588?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
-
-<!-- codesmith:autofix:disabled -->
-<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->
