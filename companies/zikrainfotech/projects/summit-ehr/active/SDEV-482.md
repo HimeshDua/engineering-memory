@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-482-admin",
   "claimId": "ba660c35-f54a-4302-8b07-872be60a00f1",
   "startedAt": "2026-11-02T17:20:16.0392688+05:00",
-  "updatedAt": "2026-11-04T19:17:08.4703351+05:00",
+  "updatedAt": "2026-11-04T19:24:05.3292923+05:00",
   "completedAt": null,
   "fixCount": 3,
   "relatedTaskIds": [],
@@ -75,6 +75,7 @@ Not established yet.
 - Edit dialog: biome check, web typecheck, 6 new hook tests and related test files pass. Codex focused review found one real issue, short-screen overflow, fixed in both dialogs.
 - Correction: the earlier edit-dialog entry claimed web typecheck passed, but it failed at db6f038f8 on a late phone-label edit; fixed in c08f0bb65 and the typecheck passed from there.
 - Dedupe audit: biome check on 19 files, web and API typecheck, 19 test files each run alone; admin-routes pin passes on old and new app.ts. No browser, build or full suite.
+- PR #576 CI follow-up: reproduced the to-fix missing-NPI failure locally. The test added on dev still expected Settings > Clinic while the branch correctly directs users to Insurance. Updated that one expectation and pushed 66157213b. All 20 to-fix tests, targeted Biome, and diff whitespace checks passed. Full CI rerun pending; no full local suite or typecheck run.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
