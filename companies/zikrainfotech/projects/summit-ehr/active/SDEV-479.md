@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-479",
   "claimId": "f0a29a5f-694c-4aad-ba58-5944dc892f29",
   "startedAt": "2026-11-04T20:21:39.9785978+05:00",
-  "updatedAt": "2026-11-04T16:20:38Z",
+  "updatedAt": "2026-11-04T21:21:40.3409703+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -79,6 +79,8 @@ No fixes recorded yet.
 - 2026-11-04T21:01:58.2703368+05:00 — Side stack summit-sdev479 runs on 3002, 4311 and 8104. Real login and audit API checked for clinic admin and receptionist. Removed memberships stay Team membership.
 - 2026-11-04T21:12:50.5208217+05:00 — Performance check on the real Medplum query: GIN index plan, 37 ms busiest clinic, offset costs the same as cursor would, no index needed. API now sends only actor and subject; Refresh no longer reacts to page turns.
 - 2026-11-04T21:15:52.4974882+05:00 — User kept the settings page max width, so the full-width part of the ticket was removed. Table footer now lines up with the table text.
+- 2026-11-04T21:21:36.0776726+05:00 — Before screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-02\SDEV-479-before.png
+- 2026-11-04T21:21:40.3409703+05:00 — After screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-02\SDEV-479-after.png
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
