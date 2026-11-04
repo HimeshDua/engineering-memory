@@ -10,7 +10,7 @@
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/scheduling-refusal-reasons`
 - Change request: github #600 (open): https://github.com/Summit-EHR/summit-ehr/pull/600
 - Fixes recorded: 0
-- Updated: 2026-11-04T17:35:46Z
+- Updated: 2026-11-04T17:48:51Z
 
 ## SDEV-482: Create a clinic and its first admin in one step, then guide setup with a checklist and a cleaner Settings menu
 
