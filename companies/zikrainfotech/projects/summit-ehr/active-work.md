@@ -10,7 +10,17 @@
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-482-admin`
 - Change request: Not opened
 - Fixes recorded: 3
-- Updated: 2026-11-04T17:50:36.2262255+05:00
+- Updated: 2026-11-04T18:02:10.5692100+05:00
+
+## SDEV-447: MSG-07: Messages view in the Inbox (patient conversation)
+
+- Status: Change Open
+- Related tasks: None
+- Branch: `feat/sdev-447-1-shared`
+- Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-447-stack`
+- Change request: github #533 (open): https://github.com/Summit-EHR/summit-ehr/pull/533
+- Fixes recorded: 0
+- Updated: 2026-11-04T12:55:58Z
 
 ## SDEV-483: Clean up the patient chart: remove unbuilt sections and keep only what urgent care uses
 
@@ -31,16 +41,6 @@
 - Change request: Not opened
 - Fixes recorded: 0
 - Updated: 2026-11-04T17:23:55.9771355+05:00
-
-## SDEV-447: MSG-07: Messages view in the Inbox (patient conversation)
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `feat/sdev-447-1-shared`
-- Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-447-stack`
-- Change request: github #533 (open): https://github.com/Summit-EHR/summit-ehr/pull/533
-- Fixes recorded: 0
-- Updated: 2026-11-03T16:55:35Z
 
 ## SDEV-461: Patient portal Frontend Improvements
 
