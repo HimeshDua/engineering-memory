@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-447-stack",
   "claimId": "7c495039-5ada-494e-a5a3-a6757454c704",
   "startedAt": "2026-10-27T16:13:08.8732112+05:00",
-  "updatedAt": "2026-11-04T12:55:58Z",
+  "updatedAt": "2026-11-04T13:09:10Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/sdev-447-9-portal-messages",
     "title": "[9/9] SDEV-447: Patients message their clinic in the portal",
-    "updatedAt": "2026-11-04T12:55:58Z",
+    "updatedAt": "2026-11-04T13:09:10Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -111,6 +111,8 @@ No fixes recorded yet.
 - 2026-11-02T16:17:08.6032253+05:00 — Umbrella 3f1b556cb: Add provider list now comes from a publisher-gated providers route (platform admins saw no button); portal dialog drops a recipient who stopped taking messages and reloads after a refused send
 - 2026-11-03T21:46:53.8198892+05:00 — Merged dev at 85506a72f into umbrella PR 524 and through split PRs 525-533 with normal merge commits. All ten merges were conflict-free; dev ancestry and git diff --check passed for every branch. Backup refs retained under refs/backups/sdev-447-dev-refresh/20261103T164629Z. No local build, full tests, or browser checks run; CI will validate updated heads.
 - 2026-11-03T21:55:37.5178373+05:00 — CI failed on PRs 524, 532 and 533 because portal care tests assumed the November 2 visit was still future while using real time. Reproduced both failures locally. Added per-test fixed October 28 clock and cleanup in care.test.tsx; all 45 tests then passed, targeted Biome check and whitespace checks passed. Same tested file applied to all three branches. Other seven PRs passed both checks. Memory remote sync remains blocked by automatic approval review pending user approval.
+- 2026-11-04T18:06:01.0392722+05:00 — Review feedback fixes in PR order 528 then 533. Confirmed attachments are cached in module replies but only text persists, and closed portal threads hide the active message-change composer. PR 528 now has a cache-wide unload guard and 10 DOM regressions: baseline 2 pass/8 fail, fixed focused suite 37 pass/0 fail; targeted Biome and whitespace pass. Independent Claude Sonnet medium review underway. Browser/dev server checks excluded by repository execution limits. Task metadata remote sync remains pending user approval after prior auto-review rejection.
+- 2026-11-04T18:09:42.4556164+05:00 — Pushed review fixes in requested order: PR 528 commit 955df1203 protects cached attachment files/read operations on reload and tab-close; PR 533 commit 46eb6275e enables edit/withdraw composer on closed conversations. Verified red-to-green: 528 new tests 2 pass/8 fail before, focused suites 37 pass after; 533 regressions 0 pass/4 fail before, portal suite 29 pass after. Targeted Biome and whitespace checks passed. Independent Claude Sonnet 5.5 medium review of 528 found no blocking issues; tiny 533 render-condition change directly reviewed. Replied with evidence and resolved both Atika review threads. Awaiting post-push CI via T3 watches; no full local suite, build, typecheck, browser, server, or merges performed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
