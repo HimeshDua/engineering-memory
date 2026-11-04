@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-487-performance",
   "claimId": "95471dee-2142-4eb9-bc0f-b7a07bcac872",
   "startedAt": "2026-11-03T22:16:05.1859948+05:00",
-  "updatedAt": "2026-11-03T23:14:38.5583443+05:00",
+  "updatedAt": "2026-11-04T10:21:33Z",
   "completedAt": null,
   "fixCount": 4,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/sdev-487-schedule-performance",
     "title": "perf(schedule): reuse reads and parallelize visit enrichment",
-    "updatedAt": "2026-11-03T18:13:35Z",
+    "updatedAt": "2026-11-04T10:21:33Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -83,10 +83,14 @@ Not established yet.
 - 2026-11-03T22:41:21.8071001+05:00 — Follow-up to completed SDEV-487, based on merged dev a4b85c636. User approved production build and browser before/after measurements and default web port 3000. Original web container stopped and preserved; backend containers unchanged.
 - 2026-11-03T22:41:22.8058393+05:00 — Production baseline first10seconds: settings twice, calendar search three times, patient search twice, needs-provider once; thirteen visible To do rows. Sanitized local evidence excludes identifiers and clinical fields. No row-render latency claim from navigation timings.
 - 2026-11-03T23:14:38.5583443+05:00 — Pushed commit91b6df9c2 and opened https://github.com/Summit-EHR/summit-ehr/pull/580 against dev. PR is open and ready, CI initially in progress. Production web preview serves localhost:3000; shared backend containers remain unchanged. Sanitized results archived privately as artifact7a2064d7f4f52b48f80caffbebcd7d0ddf5c3bde6d650fe56868707d6884e964. Paging, rebooking batching, and database tuning remain follow-ups.
+- 2026-11-04T15:18:31.6875810+05:00 — Task resumed.
+- 2026-11-04T15:21:38.0993727+05:00 — Review fixes in 418ad9351: Schedule open clears names and phones and marks settings and ranges stale; Calendar no longer waits after booking; scope reused for join links.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
+https://docs.google.com/videos/d/1OHKn0ItHad5HVs5TL8d14IOJWRDHobH4X0UjZzOR4FA/play?usp=sharing
+
 ## Why
 
 The Schedule List and hidden Calendar repeated settings and patient reads. Staff visit enrichment also waited for independent reads in sequence.
@@ -94,7 +98,7 @@ The Schedule List and hidden Calendar repeated settings and patient reads. Staff
 ## Scope
 
 - Share settings, patient labels and phones, and matching date-range reads through the identity-scoped QueryClient.
-- Reuse recent schedule and rebooking answers for 30 seconds. Keep today's minute poll and invalidate affected ranges and summaries after actions.
+- Reuse recent schedule and rebooking answers for 30 seconds. Keep today's minute poll and invalidate affected ranges and summaries after actions. Opening the Schedule reads settings, ranges, names, and phones again, so edits from other pages show at once.
 - Prevent an older in-flight Calendar answer from replacing a post-action result. Keep patient labels through temporary lookup failures and avoid duplicate rebooking refreshes.
 - Run encounter, paperwork, and eligibility reads concurrently. Preserve public-patient exclusions and required versus optional read failures.
 
@@ -117,12 +121,4 @@ This changes Schedule loading and cache refreshes. Keys separate identities, cli
 Request counts were measured; no row-render latency speedup is claimed. Backend concurrency was verified with API tests; shared backend containers were not redeployed. CI runs the full suite.
 
 Follow-up to SDEV-487 after PRs #557–#560 merged. Base is `dev`.
-
-<!-- codesmith:footer -->
----
-<a href="https://backend.blacksmith.sh/track/enable-autofix?expires=1796321615&installation_model_id=432349&pr_number=580&ref=codesmith_pr_footer&repository=Summit-EHR%2Fsummit-ehr&return_to=https%3A%2F%2Fgithub.com%2FSummit-EHR%2Fsummit-ehr%2Fpull%2F580&signature=4c45be356f94af336017931ae3cf37d5c9633bc88a7573ed45e05f65bc6aa920"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-light.svg"><img alt="Autofix with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark-3x.png" width="190" height="28"></picture></a>
-<sup><a href="https://app.blacksmith.sh/Summit-EHR/codesmith/summit-ehr/pr/580?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
-
-<!-- codesmith:autofix:disabled -->
-<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->
