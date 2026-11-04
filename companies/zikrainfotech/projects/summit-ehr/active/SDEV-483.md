@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-483",
   "claimId": "e353911f-dd69-4dae-b1f7-99e176c41d81",
   "startedAt": "2026-11-03T17:59:35.2716581+05:00",
-  "updatedAt": "2026-11-04T12:29:58Z",
+  "updatedAt": "2026-11-04T17:37:23.5961550+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -50,7 +50,8 @@ Not established yet.
 
 ## Decisions
 <!-- engineering-memory:decisions:start -->
-- None recorded.
+- Reversed: Flow sheets, Treatment plans and Care checklist stay with all their code, because finished visits feed Flow sheets and the Care checklist. Only the AI pre-visit stub is removed.
+- Requests stays for the Tasks section in PR 568. Messages and Portal access get fixed by merging the SDEV-447 stack (PRs 525 to 530), with no code copied into this PR.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -60,12 +61,13 @@ No fixes recorded yet.
 
 ## Affected behavior and files
 <!-- engineering-memory:affected:start -->
-- None recorded.
+- Net PR 586 change: chart-modules.ts, chart-modules.test.ts, tests/e2e/chart-access.spec.ts, docs/roles-and-administration.md (+2, -13).
 <!-- engineering-memory:affected:end -->
 
 ## Verification performed
 <!-- engineering-memory:verification:start -->
-- None performed yet.
+- Final head e6c8e9545: tsc on apps/web passed; 60 tests passed in chart-modules, chart-layout, refused-reads; Biome clean on chart-modules.ts and chart-access.spec.ts; e2e not run.
+- Browser: rail 24 sections on :3000 and 23 on :3002 at the PR code, AI pre-visit gone, Flow sheets and Requests present. Test merges with PRs 568, 578, 579, 585 had no conflicts.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -81,6 +83,7 @@ No fixes recorded yet.
 - 2026-11-04T16:56:42.8200528+05:00 — PR 586 cut down to the AI pre-visit stub only: finished visits feed Flow sheets and the Care checklist, so those sections and all their code were restored.
 - 2026-11-04T17:30:04.4043525+05:00 — Before screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-02\SDEV-483-before.png
 - 2026-11-04T17:30:10.1685743+05:00 — After screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-02\SDEV-483-after.png
+- 2026-11-04T17:37:23.5961550+05:00 — Handoff: PR 586 waits for review and a squash merge; it has two commits. Side container on :3002 stopped. Follow-ups: Paperwork 503 for one seeded patient (Assigned packet changed), and a possible post-visit treatment plan suggestion ticket.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
