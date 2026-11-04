@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-482-admin",
   "claimId": "ba660c35-f54a-4302-8b07-872be60a00f1",
   "startedAt": "2026-11-02T17:20:16.0392688+05:00",
-  "updatedAt": "2026-11-04T17:13:01.0692545+05:00",
+  "updatedAt": "2026-11-04T17:23:50.2685453+05:00",
   "completedAt": null,
   "fixCount": 3,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Summit admins get a Dashboard, a filterable Clinics list, a guided Create clinic flow and a per-clinic page in place of the old admin pages.
+Summit admins can create a clinic and its first admin in one step, and clinic admins get a setup checklist that shows what is left before the clinic can take bookings.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -119,6 +119,11 @@ Not established yet.
 - 2026-11-04T17:12:43.7381382+05:00 — Console Edit details and Create clinic now build fields from Settings clinic sections and check each field on blur by the save rules; Edit gained ZIP fill (b4eae4cc0, not pushed).
 - 2026-11-04T17:12:54.1748676+05:00 — Codex focused review found one real bug (a ZIP answer matching typed values let the next lookup replace them) and one stale-lookup gap for the same ZIP; both fixed with failing-first tests. Close-time invalidation rejected: start clears the form.
 - 2026-11-04T17:13:01.0692545+05:00 — Checks run: biome check on edited files, web typecheck, nine targeted test files, all pass. No browser check of the validation.
+- 2026-11-04T17:20:24.4082951+05:00 — Split PRs opened: umbrella #574, [1/2] #575 feat/sdev-482-1-create, [2/2] #576 feat/sdev-482-2-checklist; video link added to all three descriptions under My wording.
+- 2026-11-04T17:20:43.3131389+05:00 — PR 575 follow-ups at 967cf319d and 331235417: Codex review found a corrected email on Retry added a second admin while the first kept access, and clearing the first phone moved its type to the next phone. Both fixed; Retry now refuses a second first admin and points to Team.
+- 2026-11-04T17:21:00.0166483+05:00 — PR 576 review fixes pushed at 8d6d3578e: Patient pages step uses publicBookingStatus with the catalog count through shared use-booking-catalog; only booking finishes setup, kiosk and portal are optional; per-clinic last-seen-complete flag sends Settings links straight to the page and /settings reads nothing; docs updated.
+- 2026-11-04T17:21:17.3231541+05:00 — CI: 575 and 576 check and validate pass, both merge cleanly. 575 failed once on the vendor-name rule from a fake error string (reworded) and once on a flaky conversation rail test (passed 5 of 5 locally and on rerun).
+- 2026-11-04T17:21:33.2519607+05:00 — Open: replies to Abdullah not posted; umbrella 574 lacks the 575 and 576 review fixes; neither pass checked in a browser; Settings phone type picker waits until 575 merges; one Codex finding on 576 left by decision (refresh runs once per Settings visit, since per-page refresh brings back the reads the reviewer removed).
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

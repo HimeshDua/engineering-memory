@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/date-picker-scale",
   "claimId": "9b5ea4a6-2456-4d76-aa06-0f6e5d71f6c4",
   "startedAt": "2026-11-04T16:14:16.3992183+05:00",
-  "updatedAt": "2026-11-04T16:14:16.3992183+05:00",
+  "updatedAt": "2026-11-04T17:23:55.9771355+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Not recorded yet.
+The date exception dialog and the shared calendar now match the normal Summit control size, while touch screens keep their larger calendar cells.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -60,6 +60,8 @@ No fixes recorded yet.
 ## Progress and handoff
 <!-- engineering-memory:progress:start -->
 - 2026-11-04T16:14:16.3992183+05:00 — Task claimed.
+- 2026-11-04T17:21:45.7268030+05:00 — Date exception date and first hours row moved from 40px to 28px with small labels above; shared calendar cells 34px to 28px for a mouse, 34px kept on touch for kiosk and patient pages. User approved after a first attempt that changed the layout was reverted.
+- 2026-11-04T17:22:08.5646971+05:00 — Committed 9b874b0f4 on fix/date-picker-scale from dev, not pushed, no PR yet. Same change uncommitted in .worktrees/umb-482-ci for the running stack. Checks: date exception, hours and date picker tests, web typecheck; tests not rerun on the new branch. After screenshot still owed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
