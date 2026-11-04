@@ -10,7 +10,7 @@
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-482-admin`
 - Change request: github #599 (open): https://github.com/Summit-EHR/summit-ehr/pull/599
 - Fixes recorded: 3
-- Updated: 2026-11-04T22:58:10.4939874+05:00
+- Updated: 2026-11-04T18:05:09Z
 
 ## SCHEDULING-REFUSAL-REASONS: Show why a scheduling read was refused
 

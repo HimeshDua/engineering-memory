@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-482-admin",
   "claimId": "ba660c35-f54a-4302-8b07-872be60a00f1",
   "startedAt": "2026-11-02T17:20:16.0392688+05:00",
-  "updatedAt": "2026-11-04T22:58:10.4939874+05:00",
+  "updatedAt": "2026-11-04T18:05:09Z",
   "completedAt": null,
   "fixCount": 3,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/sdev-482-admin-11-resend",
     "title": "[11/11] SDEV-482: resend a pending invite",
-    "updatedAt": "2026-11-04T17:29:28Z",
+    "updatedAt": "2026-11-04T18:05:09Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -166,6 +166,8 @@ Not established yet.
 - 2026-11-04T22:30:15.5186358+05:00 — Checks: per-branch lint, format, core and API types, targeted tests; web types on Visits only. All eleven branches merged with dev ee7337e68 passed types, lint and 571 tests with 26 skipped. CI pending at handoff. Review fixes are not yet on the admin branch.
 - 2026-11-04T22:57:05.5449699+05:00 — Live check 2026-11-04 23:00: clinic setup PRs 575 and 576 merged into dev today; umbrella 574 stays open for review only. Admin backend PRs 589-599 open, 589 and 599 checked green, no review yet; admin frontend stays on feat/sdev-482-admin-console with no PR.
 - 2026-11-04T22:57:50.0818631+05:00 — Change-request branch mismatch accepted: Admin backend ships as split PRs 589-599 with no umbrella PR; 599 is the last split, so the task is not treated as merged early; admin branch stays the source.
+- 2026-11-04T23:05:12.5753301+05:00 — Astra xhigh audit of PRs 589 to 599 found 13 issues, no high severity. Ten fixed on their PRs with failing tests first where behaviour changed: logo write on a lost race, resend search, overview date axis and shared read, held follow-ups stamped only when confirmed, arrival patient match, guessed attention alerts. Three declined with reasons in the PRs.
+- 2026-11-04T23:05:16.1343637+05:00 — Checks after the audit: per-branch lint, format, types and targeted tests, then all eleven branches merged with dev 8fdaaeaa3 passed types, lint and 599 tests with 26 skipped. Astra rechecks found one gap, fixed, and then no findings. CI pending on the new heads. Audit fixes are not yet on the admin branch.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -181,7 +183,7 @@ This adds `POST /v1/admin/clinics/:id/staff/:membershipId/resend-invite`. A Summ
 
 Review notes
 
-- `invitationFor` also serves ordinary team invites, so that change is the part most worth reading.
+- `invitationFor` also serves ordinary team invites, so that change is the part most worth reading. It and `invitationStatuses` now share one search, `securityRequests`, so they can't disagree.
 - #578 adds its own `resendInvitation` and `POST /v1/invitations/:membershipId/resend` in the same file, so these collide. #578 is open and doesn't merge cleanly yet.
 - If #578 merges first, this PR should become a thin route over that function. Its guard refuses a member of two clinics when one clinic is selected, so that case needs a look then.
 - If this merges first, #578 takes the rename and the conflict.
@@ -190,11 +192,4 @@ Merge order
 
 Needs [1/11], and this PR's base is that branch. Retarget to `dev` once it merges. Independent of the other area PRs. Sibling PRs add routes on neighbouring lines in `app.ts`. The second to merge takes a small conflict, so keep both sides.
 
-<!-- codesmith:footer -->
----
-<a href="https://backend.blacksmith.sh/track/enable-autofix?expires=1796405367&installation_model_id=432349&pr_number=599&ref=codesmith_pr_footer&repository=Summit-EHR%2Fsummit-ehr&return_to=https%3A%2F%2Fgithub.com%2FSummit-EHR%2Fsummit-ehr%2Fpull%2F599&signature=f3fb2db981781686043d0e044acb8b616cb3ca3738e9edc473a73489f32ebabf"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-light.svg"><img alt="Autofix with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark-3x.png" width="190" height="28"></picture></a>
-<sup><a href="https://app.blacksmith.sh/Summit-EHR/codesmith/summit-ehr/pr/599?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
-
-<!-- codesmith:autofix:disabled -->
-<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->
