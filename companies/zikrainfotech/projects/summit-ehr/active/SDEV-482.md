@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-482-admin",
   "claimId": "ba660c35-f54a-4302-8b07-872be60a00f1",
   "startedAt": "2026-11-02T17:20:16.0392688+05:00",
-  "updatedAt": "2026-11-04T17:48:36.8641316+05:00",
+  "updatedAt": "2026-11-04T17:50:36.2262255+05:00",
   "completedAt": null,
   "fixCount": 3,
   "relatedTaskIds": [],
@@ -128,6 +128,7 @@ Not established yet.
 - 2026-11-04T17:33:55.8194508+05:00 — Codex focused review of the merge found two real issues, both fixed with failing-first tests: a refused second admin replaced the setup note, and the clinic list could say live with no bookable clinician. Targeted biome, three typechecks and tests pass; no e2e or browser check.
 - 2026-11-04T17:44:47.0716878+05:00 — Create no longer shows Phone type; the clinic phone is saved as Primary (5645435dd, not pushed). DoseSpot work should add it to Settings > Clinic and store it in standard FHIR fields. PR 575 still has the picker.
 - 2026-11-04T17:48:36.8641316+05:00 — In the console the clinic switcher reads Sign in to clinic and opens the chosen clinic on Schedule, as the console action does; elsewhere it still switches and stays on the page. Targeted checks pass; no browser check, no independent review (small change).
+- 2026-11-04T17:50:36.2262255+05:00 — Create progress shows one spinning step with the rest waiting, no status words, and no Retrying button on a first create. Targeted checks pass; no browser check.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
