@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-483",
   "title": "Clean up the patient chart: remove unbuilt sections and keep only what urgent care uses",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "himesh/sdev-483-chart-unbuilt-sections",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-483",
   "claimId": "e353911f-dd69-4dae-b1f7-99e176c41d81",
   "startedAt": "2026-11-03T17:59:35.2716581+05:00",
-  "updatedAt": "2026-11-04T17:37:23.5961550+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-11-04T13:51:15Z",
+  "completedAt": "2026-11-04T13:51:15Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "SDEV-447/461 stack builds Messages and Portal access in the chart; this task leaves those two alone and removes only Requests and AI pre-visit",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "586",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/586",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "himesh/sdev-483-chart-unbuilt-sections",
     "title": "SDEV-483: remove the AI pre-visit stub from the patient chart",
-    "updatedAt": "2026-11-04T12:29:58Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-11-04T13:51:18Z",
+    "mergedAt": "2026-11-04T13:51:15Z",
+    "closedAt": "2026-11-04T13:51:16Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -84,6 +84,7 @@ No fixes recorded yet.
 - 2026-11-04T17:30:04.4043525+05:00 — Before screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-02\SDEV-483-before.png
 - 2026-11-04T17:30:10.1685743+05:00 — After screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-02\SDEV-483-after.png
 - 2026-11-04T17:37:23.5961550+05:00 — Handoff: PR 586 waits for review and a squash merge; it has two commits. Side container on :3002 stopped. Follow-ups: Paperwork 503 for one seeded patient (Assigned packet changed), and a possible post-visit treatment plan suggestion ticket.
+- 2026-11-04T13:51:15Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
