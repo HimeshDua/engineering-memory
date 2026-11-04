@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-479",
   "claimId": "f0a29a5f-694c-4aad-ba58-5944dc892f29",
   "startedAt": "2026-11-04T20:21:39.9785978+05:00",
-  "updatedAt": "2026-11-04T20:37:34.8985250+05:00",
+  "updatedAt": "2026-11-04T21:01:58.2703368+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -64,6 +64,8 @@ No fixes recorded yet.
 - 2026-11-04T20:37:26.0927113+05:00 — Checked on local Medplum: bundle.total, page overlap, clinic-scoped patient names, offset limit 10000, two-key sort, _count=0 total, and all 658 events reached once.
 - 2026-11-04T20:37:30.4135042+05:00 — Codex deep review found one real issue, a repeated last page for sizes that do not divide 10000; fixed. No name leak or table regression found.
 - 2026-11-04T20:37:34.8985250+05:00 — Checks: biome check, tsc build, targeted core, api and web tests pass. No browser check, no make check, no push yet. Commit 5cb3c485f.
+- 2026-11-04T21:01:53.9086937+05:00 — Astra xhigh review: fixed membership events showing no person and added a note at the 10000 limit; rejected anchoring pages because a new event only repeats one row, nothing is lost.
+- 2026-11-04T21:01:58.2703368+05:00 — Side stack summit-sdev479 runs on 3002, 4311 and 8104. Real login and audit API checked for clinic admin and receptionist. Removed memberships stay Team membership.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

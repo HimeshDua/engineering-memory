@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-482-admin",
   "claimId": "ba660c35-f54a-4302-8b07-872be60a00f1",
   "startedAt": "2026-11-02T17:20:16.0392688+05:00",
-  "updatedAt": "2026-11-04T20:35:23.2295447+05:00",
+  "updatedAt": "2026-11-04T20:49:29.0645992+05:00",
   "completedAt": null,
   "fixCount": 3,
   "relatedTaskIds": [],
@@ -146,6 +146,7 @@ Not established yet.
 - 2026-11-04T19:55:48.4507316+05:00 — Polished console skeletons, static metric counts, 200ms chart updates, reduced-motion skeleton treatment, responsive tabs and readable setup text. Corrected premature empty and unknown usage states. Codex Astra xhigh audit and independent review completed; findings resolved. Verified 53 admin tests, 12 UI policy tests, targeted Biome and CSS lint, diff check, and browser widths 320/390/1280/1440 including delayed reads, refresh and keyboard chart tabs. App reduced-motion override stopped all 72 skeletons; OS motion preference not emulated. No builds or typecheck. Changes synced into local web container and left uncommitted for visual review.
 - 2026-11-04T20:17:33.1107965+05:00 — Merged origin/dev 4b7802b2a into admin console as 3a28feca0. Resolved two conflicts preserving first-admin holder errors plus invalid-peer tolerance, and both profile form tests. Targeted Biome, 99 tests and diff checks passed. Independent Codex review found no issues. make rebuild succeeded; readiness passed for web, API, Medplum, Mailpit and agent runtime. Merge is local and not pushed; working tree clean.
 - 2026-11-04T20:35:23.2295447+05:00 — Clinic detail navigation now uses the approved flat row, shorter Services and Setup labels, a blue selected underline, 150 ms color transitions with reduced-motion support, and horizontal overflow on narrow screens. The change is confined to the clinic page. Targeted Biome and 19 existing primitive and UI-policy tests passed; browser appearance was not verified.
+- 2026-11-04T20:49:29.0645992+05:00 — Admin sidebar now has a narrower expanded layout, Platform admin identity, quieter search and clearer selected navigation. Home links stay on the admin dashboard in expanded and collapsed states. Staff dimensions remain unchanged. Added a regression test that failed before the routing fix. All 25 targeted sidebar, search, hover and UI-policy tests passed. Independent GPT review found a search focus-ring override; fixed it, then Biome, Stylelint and all 12 UI-policy checks passed. Browser appearance remains unverified. Existing clinic-tab edits were preserved.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
