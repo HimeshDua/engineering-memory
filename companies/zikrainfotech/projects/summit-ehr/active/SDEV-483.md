@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-483",
   "claimId": "e353911f-dd69-4dae-b1f7-99e176c41d81",
   "startedAt": "2026-11-03T17:59:35.2716581+05:00",
-  "updatedAt": "2026-11-04T16:56:42.8200528+05:00",
+  "updatedAt": "2026-11-04T12:29:58Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "himesh/sdev-483-chart-unbuilt-sections",
     "title": "SDEV-483: remove the AI pre-visit stub from the patient chart",
-    "updatedAt": "2026-11-04T11:56:31Z",
+    "updatedAt": "2026-11-04T12:29:58Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -79,6 +79,8 @@ No fixes recorded yet.
 - 2026-11-04T16:16:01.5651132+05:00 — Task resumed.
 - 2026-11-04T16:39:17.4717695+05:00 — PR 586 opened against dev: AI pre-visit, Flow sheets, Treatment plans and Care checklist removed; Requests kept for the Tasks PR.
 - 2026-11-04T16:56:42.8200528+05:00 — PR 586 cut down to the AI pre-visit stub only: finished visits feed Flow sheets and the Care checklist, so those sections and all their code were restored.
+- 2026-11-04T17:30:04.4043525+05:00 — Before screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-02\SDEV-483-before.png
+- 2026-11-04T17:30:10.1685743+05:00 — After screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-02\SDEV-483-after.png
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -90,4 +92,14 @@ It only ever showed "Not available yet". The pre-visit brief lives on the visit 
 Flow sheets, Treatment plans and the Care checklist stay, with all their code. An earlier commit on this branch removed them, and the second commit brings them back: finished visits feed Flow sheets and the Care checklist, and Treatment plans works today. Requests stays because the chart's Tasks section is being built in that slot.
 
 The net change is the rail entry in `chart-modules.ts`, its test expectations, one e2e list and one docs row.
+
+
+**Before and after**
+
+The chart rail on a seeded patient. AI pre-visit sat under Intake, and now only Paperwork does.
+
+| Before | After |
+| --- | --- |
+| ![Before](https://github.com/user-attachments/assets/28611958-099b-4cee-99ca-cddd9dd1b5f0) | ![After](https://github.com/user-attachments/assets/fdf62697-35f4-4379-8994-b725d3f933e6) |
+
 <!-- engineering-memory:change-description:end -->
