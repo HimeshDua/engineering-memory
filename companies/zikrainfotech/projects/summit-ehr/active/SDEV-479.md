@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-479",
   "claimId": "f0a29a5f-694c-4aad-ba58-5944dc892f29",
   "startedAt": "2026-11-04T20:21:39.9785978+05:00",
-  "updatedAt": "2026-11-04T21:01:58.2703368+05:00",
+  "updatedAt": "2026-11-04T21:12:50.5208217+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -66,6 +66,7 @@ No fixes recorded yet.
 - 2026-11-04T20:37:34.8985250+05:00 — Checks: biome check, tsc build, targeted core, api and web tests pass. No browser check, no make check, no push yet. Commit 5cb3c485f.
 - 2026-11-04T21:01:53.9086937+05:00 — Astra xhigh review: fixed membership events showing no person and added a note at the 10000 limit; rejected anchoring pages because a new event only repeats one row, nothing is lost.
 - 2026-11-04T21:01:58.2703368+05:00 — Side stack summit-sdev479 runs on 3002, 4311 and 8104. Real login and audit API checked for clinic admin and receptionist. Removed memberships stay Team membership.
+- 2026-11-04T21:12:50.5208217+05:00 — Performance check on the real Medplum query: GIN index plan, 37 ms busiest clinic, offset costs the same as cursor would, no index needed. API now sends only actor and subject; Refresh no longer reacts to page turns.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
