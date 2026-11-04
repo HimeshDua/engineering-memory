@@ -4,13 +4,13 @@
 
 ## SDEV-479: Make the audit log name real people and fill the screen
 
-- Status: In Progress
+- Status: Change Open
 - Related tasks: None
 - Branch: `fix/sdev-479-audit-log`
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-479`
-- Change request: Not opened
+- Change request: github #588 (open): https://github.com/Summit-EHR/summit-ehr/pull/588
 - Fixes recorded: 0
-- Updated: 2026-11-04T21:15:52.4974882+05:00
+- Updated: 2026-11-04T16:20:38Z
 
 ## SDEV-482: Create a clinic and its first admin in one step, then guide setup with a checklist and a cleaner Settings menu
 
