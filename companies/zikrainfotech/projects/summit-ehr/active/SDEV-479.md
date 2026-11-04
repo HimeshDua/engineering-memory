@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-479",
   "claimId": "f0a29a5f-694c-4aad-ba58-5944dc892f29",
   "startedAt": "2026-11-04T20:21:39.9785978+05:00",
-  "updatedAt": "2026-11-04T16:30:26Z",
+  "updatedAt": "2026-11-04T22:06:37.9699836+05:00",
   "completedAt": null,
   "fixCount": 5,
   "relatedTaskIds": [],
@@ -85,6 +85,7 @@ formatAuditEvent kept only the reference type, read entity[0] which is usually t
 - Codex reviews: Astra high found the repeated last page; Astra xhigh found member events unnamed and silent truncation. Both fixed; later small changes had no further review.
 - Not run: make check or the full suite; CI on PR 588 not yet checked.
 - CI on PR 588 passed at f5faca626 (validate and check), which runs the full unit suite. The first run failed on one stale source test, now fixed, and one test dev had already fixed.
+- Correction to the earlier Not run line: CI has now passed on PR 588 and it ran the full unit suite. make check was not run locally.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -101,6 +102,7 @@ formatAuditEvent kept only the reference type, read entity[0] which is usually t
 - 2026-11-04T21:21:36.0776726+05:00 — Before screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-02\SDEV-479-before.png
 - 2026-11-04T21:21:40.3409703+05:00 — After screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-02\SDEV-479-after.png
 - 2026-11-04T21:24:13.4464728+05:00 — Handoff: PR 588 open against dev, follow-ups are a date filter and storing the person on member events. Side stack summit-sdev479 still running on 3002.
+- 2026-11-04T22:06:37.9699836+05:00 — Handoff: PR 588 green at f5faca626, mergeable, awaiting review, not merged. After shot is in the PR description. Follow-ups: date filter, and storing the person on member events. Side stack summit-sdev479 still runs on 3002.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
