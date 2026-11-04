@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-479",
   "claimId": "f0a29a5f-694c-4aad-ba58-5944dc892f29",
   "startedAt": "2026-11-04T20:21:39.9785978+05:00",
-  "updatedAt": "2026-11-04T21:21:40.3409703+05:00",
+  "updatedAt": "2026-11-04T21:24:13.4464728+05:00",
   "completedAt": null,
-  "fixCount": 0,
+  "fixCount": 5,
   "relatedTaskIds": [],
   "overlapDecision": "Keyword noise from staff/member; no open PR changes the audit page or listAuditEvents except stale draft umbrellas 414 and 394",
   "changeRequest": {
@@ -50,22 +50,40 @@ formatAuditEvent kept only the reference type, read entity[0] which is usually t
 
 ## Decisions
 <!-- engineering-memory:decisions:start -->
-- None recorded.
+- Names are read when the log opens, not stored on events, so an erased patient's name does not stay in the trail.
+- Patient names are searched only inside the acting clinic; staff names use the API identity, like the chart Activity log.
+- Offset paging, not cursors: Medplum offers cursors only on _lastUpdated, numbered pages need offsets, and the query plan showed deep pages cost about the same.
+- Medplum caps offsets at 10000, so the total is capped there and the page says so. A date filter is the follow-up.
+- Rejected anchoring pages: a new event between page turns can repeat one row, but none is lost.
+- Full width dropped at the user's request; settings pages keep max-w-6xl.
+- No database index added: the query already uses Medplum's GIN indexes, and Medplum's schema is not ours to change.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
-No fixes recorded yet.
+1. By shows the person's name; Record shows the patient, the person behind a team membership, or the record type.
+2. GET /v1/audit-events takes page and size, returns total, and sends only who acted and the record shown.
+3. Events are sorted by date then id, and the last page stops exactly at the offset limit.
+4. DataTable takes an optional total for route-loaded pages, and its footer lines up with the table's text.
+5. Refresh no longer shows Refreshing on page turns.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
 <!-- engineering-memory:affected:start -->
-- None recorded.
+- Audit log page and hooks: apps/web/src/app/(staff)/settings/audit, components/settings/audit-model.ts.
+- API: management/audit-event-names.ts (new), management/service.ts, app.ts route, patients/activity.ts shares readNames.
+- Core: contracts/management.ts adds auditEventSubject, auditEventsQuerySchema, AUDIT_EVENT_LIMIT.
+- Shared DataTable footer padding moves slightly on every table that has one.
+- Limits: removed memberships stay Team membership; delete events and deleted patients keep no name; receptionists now see patient names here.
 <!-- engineering-memory:affected:end -->
 
 ## Verification performed
 <!-- engineering-memory:verification:start -->
-- None performed yet.
+- After merging dev: tsc build, biome lint and format on the 21 changed files, targeted api, core and web tests pass.
+- Local Medplum: all 658 events reached once, offset limit 10000 confirmed, patient ids return nothing through another clinic, EXPLAIN shows GIN plan at 37 ms on 515k rows.
+- Side stack on 3002: real logins and audit API checked for clinic admin and receptionist; user checked the page in the browser and supplied before and after screenshots.
+- Codex reviews: Astra high found the repeated last page; Astra xhigh found member events unnamed and silent truncation. Both fixed; later small changes had no further review.
+- Not run: make check or the full suite; CI on PR 588 not yet checked.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -81,6 +99,7 @@ No fixes recorded yet.
 - 2026-11-04T21:15:52.4974882+05:00 — User kept the settings page max width, so the full-width part of the ticket was removed. Table footer now lines up with the table text.
 - 2026-11-04T21:21:36.0776726+05:00 — Before screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-02\SDEV-479-before.png
 - 2026-11-04T21:21:40.3409703+05:00 — After screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-02\SDEV-479-after.png
+- 2026-11-04T21:24:13.4464728+05:00 — Handoff: PR 588 open against dev, follow-ups are a date filter and storing the person on member events. Side stack summit-sdev479 still running on 3002.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
