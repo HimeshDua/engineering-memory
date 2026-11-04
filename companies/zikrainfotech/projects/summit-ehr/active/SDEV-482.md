@@ -5,18 +5,29 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-482",
   "title": "Create a clinic and its first admin in one step, then guide setup with a checklist and a cleaner Settings menu",
-  "status": "in_progress",
+  "status": "change_open",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "feat/sdev-482-admin-console",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-482-admin",
   "claimId": "ba660c35-f54a-4302-8b07-872be60a00f1",
   "startedAt": "2026-11-02T17:20:16.0392688+05:00",
-  "updatedAt": "2026-11-04T22:30:15.5186358+05:00",
+  "updatedAt": "2026-11-04T22:57:50.0818631+05:00",
   "completedAt": null,
   "fixCount": 3,
   "relatedTaskIds": [],
   "overlapDecision": "Open PRs match only on broad words (settings, clinic); none touch the admin console, createClinic or the settings nav grouping",
-  "changeRequest": null
+  "changeRequest": {
+    "provider": "github",
+    "id": "599",
+    "url": "https://github.com/Summit-EHR/summit-ehr/pull/599",
+    "state": "open",
+    "isDraft": false,
+    "sourceBranch": "feat/sdev-482-admin-11-resend",
+    "title": "[11/11] SDEV-482: resend a pending invite",
+    "updatedAt": "2026-11-04T17:29:28Z",
+    "mergedAt": null,
+    "closedAt": null
+  }
 }
 engineering-memory:metadata:end -->
 
@@ -153,9 +164,37 @@ Not established yet.
 - 2026-11-04T22:30:01.6839325+05:00 — Backend split group 2 opened: PRs 592 Clinics, 593 Team, 594 History, 595 Visits, 596 Bookings, 597 Health, 598 Needs attention, 599 Resend. PR 589 gained both console migrations and ADMIN_SHARED_MS.
 - 2026-11-04T22:30:08.8151565+05:00 — Codex deep review of group 2 found real issues: stalled audits holding saves, resend sign-in link, retry overwriting the first admin, attention audit search. All fixed with failing tests first. Two findings accepted and stated in PR 592.
 - 2026-11-04T22:30:15.5186358+05:00 — Checks: per-branch lint, format, core and API types, targeted tests; web types on Visits only. All eleven branches merged with dev ee7337e68 passed types, lint and 571 tests with 26 skipped. CI pending at handoff. Review fixes are not yet on the admin branch.
+- 2026-11-04T22:57:05.5449699+05:00 — Live check 2026-11-04 23:00: clinic setup PRs 575 and 576 merged into dev today; umbrella 574 stays open for review only. Admin backend PRs 589-599 open, 589 and 599 checked green, no review yet; admin frontend stays on feat/sdev-482-admin-console with no PR.
+- 2026-11-04T22:57:50.0818631+05:00 — Change-request branch mismatch accepted: Admin backend ships as split PRs 589-599 with no umbrella PR; 599 is the last split, so the task is not treated as merged early; admin branch stays the source.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
-Not created yet.
+Part 11 of 11 of the Summit admin console backend, split by product area. No frontend is in these PRs.
+
+This adds `POST /v1/admin/clinics/:id/staff/:membershipId/resend-invite`. A Summit admin can email a clinic member their invitation again.
+
+- Only someone still invited to this clinic, who hasn't set a password, is emailed. Anyone else is refused in plain words.
+- Each resend is audited as `member-invite`.
+- Staging sends no email, so it hands the link back, as the existing invite does.
+- `invitationFor` now reads the invite the way Team does: the newest invite, and none if any request was used. Before, a later unused password reset hid the invite, and the person was sent a sign-in link with no password to use.
+
+Review notes
+
+- `invitationFor` also serves ordinary team invites, so that change is the part most worth reading.
+- #578 adds its own `resendInvitation` and `POST /v1/invitations/:membershipId/resend` in the same file, so these collide. #578 is open and doesn't merge cleanly yet.
+- If #578 merges first, this PR should become a thin route over that function. Its guard refuses a member of two clinics when one clinic is selected, so that case needs a look then.
+- If this merges first, #578 takes the rename and the conflict.
+
+Merge order
+
+Needs [1/11], and this PR's base is that branch. Retarget to `dev` once it merges. Independent of the other area PRs. Sibling PRs add routes on neighbouring lines in `app.ts`. The second to merge takes a small conflict, so keep both sides.
+
+<!-- codesmith:footer -->
+---
+<a href="https://backend.blacksmith.sh/track/enable-autofix?expires=1796405367&installation_model_id=432349&pr_number=599&ref=codesmith_pr_footer&repository=Summit-EHR%2Fsummit-ehr&return_to=https%3A%2F%2Fgithub.com%2FSummit-EHR%2Fsummit-ehr%2Fpull%2F599&signature=f3fb2db981781686043d0e044acb8b616cb3ca3738e9edc473a73489f32ebabf"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-light.svg"><img alt="Autofix with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark-3x.png" width="190" height="28"></picture></a>
+<sup><a href="https://app.blacksmith.sh/Summit-EHR/codesmith/summit-ehr/pr/599?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
+
+<!-- codesmith:autofix:disabled -->
+<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->
