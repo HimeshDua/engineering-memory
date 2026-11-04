@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-482-admin",
   "claimId": "ba660c35-f54a-4302-8b07-872be60a00f1",
   "startedAt": "2026-11-02T17:20:16.0392688+05:00",
-  "updatedAt": "2026-11-04T15:59:36.3674722+05:00",
+  "updatedAt": "2026-11-04T16:20:03.1930171+05:00",
   "completedAt": null,
-  "fixCount": 2,
+  "fixCount": 3,
   "relatedTaskIds": [],
   "overlapDecision": "Open PRs match only on broad words (settings, clinic); none touch the admin console, createClinic or the settings nav grouping",
   "changeRequest": null
@@ -51,12 +51,14 @@ Not established yet.
 - Clinic is live when all 6 setup steps are done; Live since = first finished visit
 - Delete clinic only for incomplete clinics with no patients; archive covers the rest
 - Built an isolated side stack (web :3010, api :4319, own database with migrations through 0043) because the shared stack is on dev and is used by other sessions.
+- Rejected the agent's staff-tab change: no lines saved and a nested ternary. Kept per-clinic failure behaviour in bookings and overview pending a product decision.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
 1. Visits chart collapsed to zero height: the chart container's flex-1 and min-h-0 beat h-56 inside a column flex parent; fixed with flex-none.
 2. Codex deep review found six real UI state bugs, all fixed: resumed create hid admin fields, failed health read said Off, short filtered lists lost controls, overview failure loaded forever, template update stayed stale, empty platform loaded forever.
+3. Failed setup read left Locations loading forever; two quick submits sent two clinic saves. Both tests shown failing on the old code.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -69,6 +71,8 @@ Not established yet.
 - Targeted checks on the commit tree: biome check on 39 edited files, web and API typecheck, stylelint, 11 test files passing, each run alone. No full suite or build.
 - Browser passes on real and synthetic data on the side stack; failure states forced with route mocks. Second opinion: gpt-6-astra high found 6 real issues; fixes rechecked by tests and browser, no second full review.
 - Edit dialog: biome check, web typecheck, 6 new hook tests and related test files pass. Codex focused review found one real issue, short-screen overflow, fixed in both dialogs.
+- Correction: the earlier edit-dialog entry claimed web typecheck passed, but it failed at db6f038f8 on a late phone-label edit; fixed in c08f0bb65 and the typecheck passed from there.
+- Dedupe audit: biome check on 19 files, web and API typecheck, 19 test files each run alone; admin-routes pin passes on old and new app.ts. No browser, build or full suite.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -107,6 +111,7 @@ Not established yet.
 - 2026-11-04T01:21:54.5826416+05:00 — Seed data renamed to realistic fictional names (bfafca497, pushed); local Medplum re-seeded, PR-check leftovers erased with JSON backups in main checkout .tmp/cleanup-backup-20261104-0109
 - 2026-11-04T15:38:23.6206843+05:00 — Platform admin console UI built on feat/sdev-482-admin-console (a8485ea35, not pushed): Dashboard, Clinics list, Create clinic dialog, clinic page with five tabs, faxes read.
 - 2026-11-04T15:59:31.1857460+05:00 — Added Edit details dialog so a platform admin edits a clinic's basic details from the console; committed locally, web-only, reuses the profile route. Not browser-checked: side stack stopped by request.
+- 2026-11-04T16:19:52.9790792+05:00 — Dedupe pass: Sol 6.1 xhigh on web and Sonnet high on API in separate worktrees, Opus audited every diff; 12 commits accepted on the feature branch, not pushed; production code 56 lines smaller.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
