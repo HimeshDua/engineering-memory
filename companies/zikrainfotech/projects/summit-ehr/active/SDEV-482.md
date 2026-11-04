@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-482-admin",
   "claimId": "ba660c35-f54a-4302-8b07-872be60a00f1",
   "startedAt": "2026-11-02T17:20:16.0392688+05:00",
-  "updatedAt": "2026-11-04T16:20:03.1930171+05:00",
+  "updatedAt": "2026-11-04T16:37:01.3871614+05:00",
   "completedAt": null,
   "fixCount": 3,
   "relatedTaskIds": [],
@@ -52,6 +52,8 @@ Not established yet.
 - Delete clinic only for incomplete clinics with no patients; archive covers the rest
 - Built an isolated side stack (web :3010, api :4319, own database with migrations through 0043) because the shared stack is on dev and is used by other sessions.
 - Rejected the agent's staff-tab change: no lines saved and a nested ternary. Kept per-clinic failure behaviour in bookings and overview pending a product decision.
+- PR 575 review: a resend keeps its requestId; a new id after a lost answer would make a second clinic. The form compares the returned clinic after an unanswered send and says the first version was kept.
+- PR 575 review: phone type had no home in the clinic profile, so it is a urn:summit:clinic:phone-type extension on the first phone ContactPoint, with DoseSpot's five values; FHIR use has no Primary or Fax. Slug not added: Summit derives and persists it.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -112,6 +114,8 @@ Not established yet.
 - 2026-11-04T15:38:23.6206843+05:00 — Platform admin console UI built on feat/sdev-482-admin-console (a8485ea35, not pushed): Dashboard, Clinics list, Create clinic dialog, clinic page with five tabs, faxes read.
 - 2026-11-04T15:59:31.1857460+05:00 — Added Edit details dialog so a platform admin edits a clinic's basic details from the console; committed locally, web-only, reuses the profile route. Not browser-checked: side stack stopped by request.
 - 2026-11-04T16:19:52.9790792+05:00 — Dedupe pass: Sol 6.1 xhigh on web and Sonnet high on API in separate worktrees, Opus audited every diff; 12 commits accepted on the feature branch, not pushed; production code 56 lines smaller.
+- 2026-11-04T16:36:58.5371592+05:00 — PR 575 review fixes pushed on feat/sdev-482-1-create at 173d0260a: invite retry with corrected admin, POC phone, type and office email, kept-first-version notice, failureMessage, shared locationResource with the 120 limit; ZIP hook left as the form is not on react-hook-form. Code was in worktree sdev-482-create; record stays bound to sdev-482-admin because the engine refuses a rebind while that worktree exists.
+- 2026-11-04T16:37:01.3871614+05:00 — Checks for 173d0260a: tsc core, api, web clean; biome errors-only clean except 3 import-order errors already on the base; bun tests API management, app and scheduling, web clinic create, status update, clinic profile, summit-api, core contracts, stack ui-policy and mira all pass; Medplum validator accepts the phone extension. No browser check and no e2e or integration run.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
