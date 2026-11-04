@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-447",
   "title": "MSG-07: Messages view in the Inbox (patient conversation)",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "feat/sdev-447-1-shared",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-447-stack",
   "claimId": "7c495039-5ada-494e-a5a3-a6757454c704",
   "startedAt": "2026-10-27T16:13:08.8732112+05:00",
-  "updatedAt": "2026-11-04T18:12:22.7262767+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-11-04T14:49:04Z",
+  "completedAt": "2026-11-04T14:49:04Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Only historical keyword matches (inbox/messages words); SDEV-403 inbox is the base, not overlapping work",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "533",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/533",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "feat/sdev-447-9-portal-messages",
     "title": "[9/9] SDEV-447: Patients message their clinic in the portal",
-    "updatedAt": "2026-11-04T13:09:10Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-11-04T14:49:07Z",
+    "mergedAt": "2026-11-04T14:49:04Z",
+    "closedAt": "2026-11-04T14:49:04Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -114,6 +114,7 @@ No fixes recorded yet.
 - 2026-11-04T18:06:01.0392722+05:00 — Review feedback fixes in PR order 528 then 533. Confirmed attachments are cached in module replies but only text persists, and closed portal threads hide the active message-change composer. PR 528 now has a cache-wide unload guard and 10 DOM regressions: baseline 2 pass/8 fail, fixed focused suite 37 pass/0 fail; targeted Biome and whitespace pass. Independent Claude Sonnet medium review underway. Browser/dev server checks excluded by repository execution limits. Task metadata remote sync remains pending user approval after prior auto-review rejection.
 - 2026-11-04T18:09:42.4556164+05:00 — Pushed review fixes in requested order: PR 528 commit 955df1203 protects cached attachment files/read operations on reload and tab-close; PR 533 commit 46eb6275e enables edit/withdraw composer on closed conversations. Verified red-to-green: 528 new tests 2 pass/8 fail before, focused suites 37 pass after; 533 regressions 0 pass/4 fail before, portal suite 29 pass after. Targeted Biome and whitespace checks passed. Independent Claude Sonnet 5.5 medium review of 528 found no blocking issues; tiny 533 render-condition change directly reviewed. Replied with evidence and resolved both Atika review threads. Awaiting post-push CI via T3 watches; no full local suite, build, typecheck, browser, server, or merges performed.
 - 2026-11-04T18:12:22.7262767+05:00 — PR 528 CI failed only token-usage.test.ts because its scanner interpreted text-only in the new test name as colour token only. Reproduced targeted failure, renamed test without changing scanner or product code, then token test plus attachment suite passed 11/11; targeted Biome and whitespace passed. Pushed correction 1aa273e9e. Existing T3 watches continue for 528 and 533.
+- 2026-11-04T14:49:04Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

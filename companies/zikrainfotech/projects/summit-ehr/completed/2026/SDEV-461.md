@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-461",
   "title": "Patient portal Frontend Improvements",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "feat/sdev-447-7-portal-shell",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-461-patient-portal",
   "claimId": "d04e02a7-8003-4028-a92c-2ccaaa1937c5",
   "startedAt": "2026-10-30T21:25:49.3114345+05:00",
-  "updatedAt": "2026-11-04T13:32:50Z",
-  "completedAt": null,
+  "updatedAt": "2026-11-04T14:47:48Z",
+  "completedAt": "2026-11-04T14:47:48Z",
   "fixCount": 7,
   "relatedTaskIds": [],
   "overlapDecision": "SDEV-461 owns the patient portal layers (#526, #531, #532) of the shared SDEV-447 stack; SDEV-447 owns the messaging layers; #524 and #525 are shared",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "531",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/531",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "feat/sdev-447-7-portal-shell",
     "title": "[7/9] SDEV-447: Patient portal shell, navigation and sign-in",
-    "updatedAt": "2026-11-04T13:32:50Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-11-04T14:47:52Z",
+    "mergedAt": "2026-11-04T14:47:48Z",
+    "closedAt": "2026-11-04T14:47:48Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -92,6 +92,7 @@ Not a defect: frontend improvement work on top of the PR #508 portal backend.
 - 2026-10-30T23:10:25.2220135+05:00 — Live check 2026-10-30 23:10: portal PRs #526, #531 and #532 open, CI green, no review yet.
 - 2026-11-02T14:38:15.5150632+05:00 — Merged dev up the SDEV-447 stack: #526 and #531 merged cleanly; #532 paperwork conflict resolved (branch 8 layout plus dev open flow without a second code and View responses; dev success toasts carried to the moved code). Pushed, CI running
 - 2026-11-02T14:46:53.8246086+05:00 — From the Codex review of the dev merge: Home paperwork Start/Continue now opens through the portal in the same tab (no second code), sharing useOpenPaperwork with the Paperwork page (#532, merged into #533)
+- 2026-11-04T14:47:48Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

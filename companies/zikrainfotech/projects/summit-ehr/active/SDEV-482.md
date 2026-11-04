@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-482-admin",
   "claimId": "ba660c35-f54a-4302-8b07-872be60a00f1",
   "startedAt": "2026-11-02T17:20:16.0392688+05:00",
-  "updatedAt": "2026-11-04T19:41:38.6200143+05:00",
+  "updatedAt": "2026-11-04T20:35:23.2295447+05:00",
   "completedAt": null,
   "fixCount": 3,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Summit admins can create a clinic and its first admin in one step, and clinic admins get a setup checklist that shows what is left before the clinic can take bookings.
+Admin console has layout-shaped skeletons, restrained motion, readable responsive text and accurate loading and empty states.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -143,6 +143,9 @@ Not established yet.
 - 2026-11-04T19:12:21.7233397+05:00 — Simplified admin stat typography: removed dashboard title icons, enlarged figures, and removed duplicate staff percentage and bar. Four targeted tests passed. Browser not checked.
 - 2026-11-04T19:17:08.4703351+05:00 — PR feedback pass: #575 pushed 1ad0db320 with invalid peer membership tolerance and Settings phone-type picker; #576 pushed 7cdfbd245 merging current dev with five conflicts resolved while preserving MFA offers and eligibility defaults. Addressed all 12 review threads with replies; extra POC fields deferred with rationale because current admin-console backend has no matching contract. Targeted checks: #575 82 tests plus 12 UI policy tests passed; #576 51 tests passed, eligibility 9 rechecked after fixing optional defaults. Biome passed on edited TS files; no typecheck, full build or browser checks. Sonnet independent review found optional form defaults access; fixed before push. CI still being checked.
 - 2026-11-04T19:28:07.5373828+05:00 — PR #575 merged into dev. Resolved resulting #576 test conflict by retaining both section-visibility and phone-type tests; phone-type control merged automatically into the split settings form. Pushed merge 6f3da682d. All 13 focused profile and eligibility tests passed, targeted Biome and whitespace checks passed. CI pending on the new head.
+- 2026-11-04T19:55:48.4507316+05:00 — Polished console skeletons, static metric counts, 200ms chart updates, reduced-motion skeleton treatment, responsive tabs and readable setup text. Corrected premature empty and unknown usage states. Codex Astra xhigh audit and independent review completed; findings resolved. Verified 53 admin tests, 12 UI policy tests, targeted Biome and CSS lint, diff check, and browser widths 320/390/1280/1440 including delayed reads, refresh and keyboard chart tabs. App reduced-motion override stopped all 72 skeletons; OS motion preference not emulated. No builds or typecheck. Changes synced into local web container and left uncommitted for visual review.
+- 2026-11-04T20:17:33.1107965+05:00 — Merged origin/dev 4b7802b2a into admin console as 3a28feca0. Resolved two conflicts preserving first-admin holder errors plus invalid-peer tolerance, and both profile form tests. Targeted Biome, 99 tests and diff checks passed. Independent Codex review found no issues. make rebuild succeeded; readiness passed for web, API, Medplum, Mailpit and agent runtime. Merge is local and not pushed; working tree clean.
+- 2026-11-04T20:35:23.2295447+05:00 — Clinic detail navigation now uses the approved flat row, shorter Services and Setup labels, a blue selected underline, 150 ms color transitions with reduced-motion support, and horizontal overflow on narrow screens. The change is confined to the clinic page. Targeted Biome and 19 existing primitive and UI-policy tests passed; browser appearance was not verified.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
