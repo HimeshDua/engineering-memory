@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "PROVIDER-AVAILABILITY",
   "title": "Trim provider Settings to My availability",
-  "status": "in_progress",
+  "status": "superseded",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "fix/provider-settings-trim2",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/provider-settings-trim2",
   "claimId": "aef2f1c0-1223-4cc1-a7eb-1cfad5c7522d",
   "startedAt": "2026-11-05T19:13:44.4969227+05:00",
-  "updatedAt": "2026-11-05T19:20:58.4722531+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-11-05T19:31:04.9660113+05:00",
+  "completedAt": "2026-11-05T19:31:04.9660113+05:00",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "SDEV-392 is closed history; this trims the provider Settings menu",
@@ -60,6 +60,7 @@ No fixes recorded yet.
 ## Progress and handoff
 <!-- engineering-memory:progress:start -->
 - 2026-11-05T19:13:44.4969227+05:00 — Task claimed.
+- 2026-11-05T19:31:04.9660113+05:00 — Task closed as superseded: Moved onto the SDEV-513 branch at the user's request
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

@@ -22,16 +22,6 @@
 - Fixes recorded: 3
 - Updated: 2026-11-05T19:23:04.0760221+05:00
 
-## PROVIDER-AVAILABILITY: Trim provider Settings to My availability
-
-- Status: In Progress
-- Related tasks: None
-- Branch: `fix/provider-settings-trim2`
-- Worktree: `/home/hems/projects/summit-ehr/.worktrees/provider-settings-trim2`
-- Change request: Not opened
-- Fixes recorded: 0
-- Updated: 2026-11-05T19:20:58.4722531+05:00
-
 ## SDEV-479: Make the audit log name real people and fill the screen
 
 - Status: Change Open
