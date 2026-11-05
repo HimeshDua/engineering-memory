@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-513-sidebar-ea",
   "claimId": "96a7abce-3957-4c67-b520-e1b51e47e15e",
   "startedAt": "2026-11-05T16:18:28.5836924+05:00",
-  "updatedAt": "2026-11-05T13:47:44Z",
+  "updatedAt": "2026-11-05T18:50:00.1366303+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-The sidebar now shows every main page, and Settings and the patient chart take it over with their own menus.
+All navigation now lives in one sidebar: Settings and the chart get their own menus there, and clinic switching, account actions and the admin link sit in an account menu at its foot.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -81,6 +81,7 @@ No fixes recorded yet.
 - 2026-11-05T18:48:54.4688201+05:00 — After screenshot (Settings menu): C:\Users\User\Pictures\demo-shots\week-of-2026-11-02\SDEV-513-after-2.png
 - 2026-11-05T18:48:58.1125100+05:00 — After screenshot (account menu with Admin panel): C:\Users\User\Pictures\demo-shots\week-of-2026-11-02\SDEV-513-after-3.png
 - 2026-11-05T18:49:01.7423915+05:00 — After screenshot (account menu close-up): C:\Users\User\Pictures\demo-shots\week-of-2026-11-02\SDEV-513-after-4.png
+- 2026-11-05T18:50:00.1366303+05:00 — Ready for review: PR 603 open against dev, CI green, mergeable, not merged. Open gaps: e2e specs not run, clinic switching not exercised in a browser.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
