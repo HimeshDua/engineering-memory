@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-482-admin",
   "claimId": "ba660c35-f54a-4302-8b07-872be60a00f1",
   "startedAt": "2026-11-02T17:20:16.0392688+05:00",
-  "updatedAt": "2026-11-05T20:38:13.1234181+05:00",
+  "updatedAt": "2026-11-05T23:00:34.4189392+05:00",
   "completedAt": null,
   "fixCount": 3,
   "relatedTaskIds": [],
@@ -177,6 +177,7 @@ Not established yet.
 - 2026-11-05T19:23:04.0760221+05:00 — Admin sidebar rebuilt as a soft raised panel on one console canvas; clinic detail page rebuilt from the Frisco ER design with a fixed identity card and raised panels. Uncommitted.
 - 2026-11-05T20:02:47.2138025+05:00 — Replaced the admin sidebar and header with one floating top bar (direction A); removed sidebar code and signsIn from ClinicSwitcher; clinic page sign-in moved to the bar
 - 2026-11-05T20:38:13.1234181+05:00 — Console moved to the clinic app sidebar, always collapsed; clinic page joined into one surface with tinted body; review fixes for phone table, NPI, setup bar, activity grouping, services quiet state
+- 2026-11-05T23:00:34.4189392+05:00 — Live check 2026-11-05 23:00: backend split PRs 589-599 all open, green and mergeable, no review yet; umbrella 574 stays open.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
