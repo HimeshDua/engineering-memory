@@ -10,7 +10,7 @@
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-513-sidebar-ea`
 - Change request: github #603 (open): https://github.com/Summit-EHR/summit-ehr/pull/603
 - Fixes recorded: 0
-- Updated: 2026-11-05T19:49:25.3218066+05:00
+- Updated: 2026-11-05T19:58:16.9050286+05:00
 
 ## SDEV-482: Create a clinic and its first admin in one step, then guide setup with a checklist and a cleaner Settings menu
 

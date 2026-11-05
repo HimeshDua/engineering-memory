@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-513-sidebar-ea",
   "claimId": "96a7abce-3957-4c67-b520-e1b51e47e15e",
   "startedAt": "2026-11-05T16:18:28.5836924+05:00",
-  "updatedAt": "2026-11-05T19:49:25.3218066+05:00",
+  "updatedAt": "2026-11-05T19:58:16.9050286+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/sdev-513-sidebar-ea",
     "title": "SDEV-513: move navigation into one sidebar",
-    "updatedAt": "2026-11-05T13:47:44Z",
+    "updatedAt": "2026-11-05T14:57:43Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -85,6 +85,7 @@ No fixes recorded yet.
 - 2026-11-05T19:30:24.7593222+05:00 — Provider Settings trim moved onto this branch at the user's request: provider menu shows My availability, with clinic and bookable hours on that page; not pushed yet.
 - 2026-11-05T19:46:18.5385971+05:00 — Account menu now a short fixed list; clinic switching moved to a searchable picker that shows 30 clinics and searches the rest. Not pushed yet.
 - 2026-11-05T19:49:25.3218066+05:00 — Finished Get started now redirects to the first settings page, or to Schedule from sign-in. Not pushed yet.
+- 2026-11-05T19:58:16.9050286+05:00 — Pushed provider Settings trim, clinic picker and Get started redirect to PR 603; PR text updated; none browser-checked. Role-by-role Settings prototype published as an artifact, no code.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -109,7 +110,10 @@ What changes for staff:
 - The workspace sits in a curved panel beside the sidebar, and the page title is the only thing left in the header.
 - Settings and the patient chart swap the main menu for their own menu, with a back row that stays in view. Settings lists every page under its group. The chart keeps its modules, waiting counts and views.
 - The main menu lists the Settings sections, each opening its first page the person may see.
-- Clinic switching, account settings, theme and sign out live in one account menu at the foot of the sidebar. Platform admins also get Admin panel there, because Settings and the chart replace the main menu that lists Organizations.
+- Account settings, theme and sign out live in one account menu at the foot of the sidebar. Platform admins also get Admin panel there, because Settings and the chart replace the main menu that lists Organizations.
+- Switch clinic in that menu opens a picker, so the menu stays the same length however many clinics someone has. It adds search from 7 clinics and shows 30 at a time, current clinic first.
+- A provider's Settings now holds only My availability and Fax. The page shows clinic hours beside the hours patients can book them.
+- Get started redirects once setup is complete: to the first Settings page the person can use, or to Schedule when they came from sign-in.
 - Collapsed, the sidebar becomes an icon rail that shows the same pages and scrolls when they are taller than the window.
 - Links inside the sidebar stay in the app and close the phone sheet.
 
@@ -122,7 +126,7 @@ Decisions worth checking:
 
 Review order: `nav.ts`, `section-nav.tsx`, `app-sidebar.tsx`, `account-menu.tsx`, then the Settings and chart call sites.
 
-Not covered yet: the edited e2e specs have not been run locally, and clinic switching has not been exercised in a browser.
+Not covered yet: the edited e2e specs have not been run locally, and clinic switching, the clinic picker, the provider Settings page and the Get started redirect have not been exercised in a browser.
 
 <!-- codesmith:footer -->
 ---
@@ -131,4 +135,5 @@ Not covered yet: the edited e2e specs have not been run locally, and clinic swit
 
 <!-- codesmith:autofix:disabled -->
 <!-- /codesmith:footer -->
+
 <!-- engineering-memory:change-description:end -->
