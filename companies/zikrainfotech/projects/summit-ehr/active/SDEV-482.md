@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-482-admin",
   "claimId": "ba660c35-f54a-4302-8b07-872be60a00f1",
   "startedAt": "2026-11-02T17:20:16.0392688+05:00",
-  "updatedAt": "2026-11-05T16:22:13.7005473+05:00",
+  "updatedAt": "2026-11-05T18:33:54.4751732+05:00",
   "completedAt": null,
   "fixCount": 3,
   "relatedTaskIds": [],
@@ -172,6 +172,8 @@ Not established yet.
 - 2026-11-05T15:28:40.4400100+05:00 — Admin Dashboard redesign in progress on the console branch, uncommitted: tinted canvas, raised panels with a shared panel shadow token, one-sentence brief, key figure ribbon, 8+4 grid, Evil Charts donut and bar; motion held until the user approves.
 - 2026-11-05T16:22:08.4819867+05:00 — Admin Dashboard redesign committed and pushed as 742d53e82: raised panels, key figures, takeaway headlines, Evil Charts bar and area visuals, raised sidebar pill.
 - 2026-11-05T16:22:13.7005473+05:00 — Codex second opinion on the dashboard found three real issues, all fixed: Brief claimed success on a failed attention read, change direction was silent for screen readers, hidden intake chart took keyboard focus.
+- 2026-11-05T18:33:51.7538018+05:00 — Clinics list matched to the artifact and a new dark floating admin sidebar built with Clinics views and a Needs attention count; uncommitted, awaiting review.
+- 2026-11-05T18:33:54.4751732+05:00 — Two Astra design review loops with screenshots: real fixes made for table fit, collapsed active state, mobile sheet close, zero-visit wording and a mislabelled usage column; three items rejected with reasons.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
