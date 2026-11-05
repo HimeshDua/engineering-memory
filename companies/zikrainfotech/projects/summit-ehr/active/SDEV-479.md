@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-479",
   "claimId": "f0a29a5f-694c-4aad-ba58-5944dc892f29",
   "startedAt": "2026-11-04T20:21:39.9785978+05:00",
-  "updatedAt": "2026-11-05T17:28:48Z",
+  "updatedAt": "2026-11-05T22:50:51.1193902+05:00",
   "completedAt": null,
   "fixCount": 5,
   "relatedTaskIds": [],
@@ -104,6 +104,8 @@ formatAuditEvent kept only the reference type, read entity[0] which is usually t
 - 2026-11-04T21:24:13.4464728+05:00 — Handoff: PR 588 open against dev, follow-ups are a date filter and storing the person on member events. Side stack summit-sdev479 still running on 3002.
 - 2026-11-04T22:06:37.9699836+05:00 — Handoff: PR 588 green at f5faca626, mergeable, awaiting review, not merged. After shot is in the PR description. Follow-ups: date filter, and storing the person on member events. Side stack summit-sdev479 still runs on 3002.
 - 2026-11-05T22:24:03.9277906+05:00 — Task resumed.
+- 2026-11-05T22:50:41.9641810+05:00 — Review feedback from abdullahz360 fixed and pushed at 763b403ec: export counts, deleted patients kept with stored name, Activity wording, clinic-admin-only log.
+- 2026-11-05T22:50:51.1193902+05:00 — Date range, action and staff filters committed locally, not pushed; Codex deep review found 2 real issues, both fixed. Side stack moved to port 3003.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
