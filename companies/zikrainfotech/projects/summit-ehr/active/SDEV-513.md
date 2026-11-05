@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-513-sidebar-ea",
   "claimId": "96a7abce-3957-4c67-b520-e1b51e47e15e",
   "startedAt": "2026-11-05T16:18:28.5836924+05:00",
-  "updatedAt": "2026-11-05T18:50:00.1366303+05:00",
+  "updatedAt": "2026-11-05T19:30:24.7593222+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -82,6 +82,7 @@ No fixes recorded yet.
 - 2026-11-05T18:48:58.1125100+05:00 — After screenshot (account menu with Admin panel): C:\Users\User\Pictures\demo-shots\week-of-2026-11-02\SDEV-513-after-3.png
 - 2026-11-05T18:49:01.7423915+05:00 — After screenshot (account menu close-up): C:\Users\User\Pictures\demo-shots\week-of-2026-11-02\SDEV-513-after-4.png
 - 2026-11-05T18:50:00.1366303+05:00 — Ready for review: PR 603 open against dev, CI green, mergeable, not merged. Open gaps: e2e specs not run, clinic switching not exercised in a browser.
+- 2026-11-05T19:30:24.7593222+05:00 — Provider Settings trim moved onto this branch at the user's request: provider menu shows My availability, with clinic and bookable hours on that page; not pushed yet.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

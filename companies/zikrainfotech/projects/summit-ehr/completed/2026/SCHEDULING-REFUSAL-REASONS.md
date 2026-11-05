@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "SCHEDULING-REFUSAL-REASONS",
   "title": "Show why a scheduling read was refused",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "fix/scheduling-refusal-reasons",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/scheduling-refusal-reasons",
   "claimId": "b80e23fa-ccbd-423d-81d3-bca5a05c4608",
   "startedAt": "2026-11-04T22:31:05.1197922+05:00",
-  "updatedAt": "2026-11-04T17:51:18Z",
-  "completedAt": null,
+  "updatedAt": "2026-11-05T13:51:44Z",
+  "completedAt": "2026-11-05T13:51:44Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Keyword matches only: no open PR edits these error-message files, and this changes only refusal wording",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "600",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/600",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "fix/scheduling-refusal-reasons",
     "title": "fix(scheduling): say why a refused times search was refused",
-    "updatedAt": "2026-11-04T17:51:18Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-11-05T13:51:47Z",
+    "mergedAt": "2026-11-05T13:51:44Z",
+    "closedAt": "2026-11-05T13:51:44Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -75,6 +75,7 @@ No fixes recorded yet.
 - 2026-11-04T22:31:05.1197922+05:00 — Task claimed.
 - 2026-11-04T22:35:08.1968176+05:00 — Opened PR 600 against dev. My change adds a conflict to PR 578 in booking-shared.ts and booking-access.test.ts.
 - 2026-11-04T22:35:18.6417218+05:00 — Before screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-02\scheduling-refusal-reasons-before.png
+- 2026-11-05T13:51:44Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

@@ -10,7 +10,7 @@
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-513-sidebar-ea`
 - Change request: github #603 (open): https://github.com/Summit-EHR/summit-ehr/pull/603
 - Fixes recorded: 0
-- Updated: 2026-11-05T18:50:00.1366303+05:00
+- Updated: 2026-11-05T19:30:24.7593222+05:00
 
 ## SDEV-482: Create a clinic and its first admin in one step, then guide setup with a checklist and a cleaner Settings menu
 
@@ -20,17 +20,17 @@
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-482-admin`
 - Change request: github #599 (open): https://github.com/Summit-EHR/summit-ehr/pull/599
 - Fixes recorded: 3
-- Updated: 2026-11-05T18:33:54.4751732+05:00
+- Updated: 2026-11-05T19:23:04.0760221+05:00
 
-## SCHEDULING-REFUSAL-REASONS: Show why a scheduling read was refused
+## PROVIDER-AVAILABILITY: Trim provider Settings to My availability
 
-- Status: Change Open
+- Status: In Progress
 - Related tasks: None
-- Branch: `fix/scheduling-refusal-reasons`
-- Worktree: `/home/hems/projects/summit-ehr/.worktrees/scheduling-refusal-reasons`
-- Change request: github #600 (open): https://github.com/Summit-EHR/summit-ehr/pull/600
+- Branch: `fix/provider-settings-trim2`
+- Worktree: `/home/hems/projects/summit-ehr/.worktrees/provider-settings-trim2`
+- Change request: Not opened
 - Fixes recorded: 0
-- Updated: 2026-11-04T17:51:18Z
+- Updated: 2026-11-05T19:20:58.4722531+05:00
 
 ## SDEV-479: Make the audit log name real people and fill the screen
 
