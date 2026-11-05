@@ -1,0 +1,68 @@
+<!-- engineering-memory:metadata:start
+{
+  "schemaVersion": 1,
+  "companyId": "zikrainfotech",
+  "projectId": "summit-ehr",
+  "taskId": "SDEV-513",
+  "title": "Sidebar drill-in navigation (EA)",
+  "status": "in_progress",
+  "repositoryKey": "github.com/summit-ehr/summit-ehr",
+  "branch": "feat/sdev-513-sidebar-ea",
+  "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-513-sidebar-ea",
+  "claimId": "96a7abce-3957-4c67-b520-e1b51e47e15e",
+  "startedAt": "2026-11-05T16:18:28.5836924+05:00",
+  "updatedAt": "2026-11-05T16:18:28.5836924+05:00",
+  "completedAt": null,
+  "fixCount": 0,
+  "relatedTaskIds": [],
+  "overlapDecision": "No open PR redesigns the sidebar; 579, 574 and 568 only share nav, settings shell and chart page files, so conflicts are possible but the work is different",
+  "changeRequest": null
+}
+engineering-memory:metadata:end -->
+
+# SDEV-513: Sidebar drill-in navigation (EA)
+
+## Summary
+<!-- engineering-memory:summary:start -->
+Not recorded yet.
+<!-- engineering-memory:summary:end -->
+
+## Problem
+<!-- engineering-memory:problem:start -->
+Not recorded yet.
+<!-- engineering-memory:problem:end -->
+
+## Root cause
+<!-- engineering-memory:root-cause:start -->
+Not established yet.
+<!-- engineering-memory:root-cause:end -->
+
+## Decisions
+<!-- engineering-memory:decisions:start -->
+- None recorded.
+<!-- engineering-memory:decisions:end -->
+
+## Fixes delivered
+<!-- engineering-memory:fixes:start -->
+No fixes recorded yet.
+<!-- engineering-memory:fixes:end -->
+
+## Affected behavior and files
+<!-- engineering-memory:affected:start -->
+- None recorded.
+<!-- engineering-memory:affected:end -->
+
+## Verification performed
+<!-- engineering-memory:verification:start -->
+- None performed yet.
+<!-- engineering-memory:verification:end -->
+
+## Progress and handoff
+<!-- engineering-memory:progress:start -->
+- 2026-11-05T16:18:28.5836924+05:00 — Task claimed.
+<!-- engineering-memory:progress:end -->
+
+## Change-request description
+<!-- engineering-memory:change-description:start -->
+Not created yet.
+<!-- engineering-memory:change-description:end -->

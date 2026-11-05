@@ -10,7 +10,17 @@
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-482-admin`
 - Change request: github #599 (open): https://github.com/Summit-EHR/summit-ehr/pull/599
 - Fixes recorded: 3
-- Updated: 2026-11-05T15:28:40.4400100+05:00
+- Updated: 2026-11-05T16:22:13.7005473+05:00
+
+## SDEV-513: Sidebar drill-in navigation (EA)
+
+- Status: In Progress
+- Related tasks: None
+- Branch: `feat/sdev-513-sidebar-ea`
+- Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-513-sidebar-ea`
+- Change request: Not opened
+- Fixes recorded: 0
+- Updated: 2026-11-05T16:18:28.5836924+05:00
 
 ## SCHEDULING-REFUSAL-REASONS: Show why a scheduling read was refused
 
