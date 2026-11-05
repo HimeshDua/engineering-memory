@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-482-admin",
   "claimId": "ba660c35-f54a-4302-8b07-872be60a00f1",
   "startedAt": "2026-11-02T17:20:16.0392688+05:00",
-  "updatedAt": "2026-11-04T18:05:09Z",
+  "updatedAt": "2026-11-05T14:16:10.4999257+05:00",
   "completedAt": null,
   "fixCount": 3,
   "relatedTaskIds": [],
@@ -168,6 +168,7 @@ Not established yet.
 - 2026-11-04T22:57:50.0818631+05:00 — Change-request branch mismatch accepted: Admin backend ships as split PRs 589-599 with no umbrella PR; 599 is the last split, so the task is not treated as merged early; admin branch stays the source.
 - 2026-11-04T23:05:12.5753301+05:00 — Astra xhigh audit of PRs 589 to 599 found 13 issues, no high severity. Ten fixed on their PRs with failing tests first where behaviour changed: logo write on a lost race, resend search, overview date axis and shared read, held follow-ups stamped only when confirmed, arrival patient match, guessed attention alerts. Three declined with reasons in the PRs.
 - 2026-11-04T23:05:16.1343637+05:00 — Checks after the audit: per-branch lint, format, types and targeted tests, then all eleven branches merged with dev 8fdaaeaa3 passed types, lint and 599 tests with 26 skipped. Astra rechecks found one gap, fixed, and then no findings. CI pending on the new heads. Audit fixes are not yet on the admin branch.
+- 2026-11-05T14:16:10.4999257+05:00 — Admin console source branch synced: merged dev 8fdaaeaa3, renumbered its migrations to 0043 and 0044, and brought over the review and audit fixes from PRs 589 to 599; kept its console-only test persona names.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
