@@ -5,18 +5,29 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-513",
   "title": "Sidebar drill-in navigation (EA)",
-  "status": "in_progress",
+  "status": "change_open",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "feat/sdev-513-sidebar-ea",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-513-sidebar-ea",
   "claimId": "96a7abce-3957-4c67-b520-e1b51e47e15e",
   "startedAt": "2026-11-05T16:18:28.5836924+05:00",
-  "updatedAt": "2026-11-05T18:04:36.3818492+05:00",
+  "updatedAt": "2026-11-05T13:14:33Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "No open PR redesigns the sidebar; 579, 574 and 568 only share nav, settings shell and chart page files, so conflicts are possible but the work is different",
-  "changeRequest": null
+  "changeRequest": {
+    "provider": "github",
+    "id": "603",
+    "url": "https://github.com/Summit-EHR/summit-ehr/pull/603",
+    "state": "open",
+    "isDraft": false,
+    "sourceBranch": "feat/sdev-513-sidebar-ea",
+    "title": "SDEV-513: move navigation into one sidebar",
+    "updatedAt": "2026-11-05T13:14:33Z",
+    "mergedAt": null,
+    "closedAt": null
+  }
 }
 engineering-memory:metadata:end -->
 
@@ -65,9 +76,42 @@ No fixes recorded yet.
 - 2026-11-05T17:21:40.1396233+05:00 — Group tiles for the Settings menu were tried and rejected by the user; kept the previous menu with taller rows and more room between groups.
 - 2026-11-05T17:44:55.6020248+05:00 — Restored the platform admin link dropped with the old header menu: Admin panel now sits in the account menu on every page.
 - 2026-11-05T18:04:36.3818492+05:00 — Roomier spacing limited to Settings after the 19-row Chart menu overflowed at 900px; branch pushed, no PR yet.
+- 2026-11-05T18:14:42.8768933+05:00 — Astra review of PR 603 found no runtime bug and two real test regressions (stack href check, stale e2e rows and narrow steps); fixed and pushed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
-Not created yet.
+My wording:
+
+Claude's wording:
+
+One sidebar now holds all navigation. The separate header menu and the chart's own rail are gone.
+
+What changes for staff:
+
+- The workspace sits in a curved panel beside the sidebar, and the page title is the only thing left in the header.
+- Settings and the patient chart swap the main menu for their own menu, with a back row that stays in view. Settings lists every page under its group. The chart keeps its modules, waiting counts and views.
+- The main menu lists the Settings sections, each opening its first page the person may see.
+- Clinic switching, account settings, theme and sign out live in one account menu at the foot of the sidebar. Platform admins also get Admin panel there, because Settings and the chart replace the main menu that lists Organizations.
+- Collapsed, the sidebar becomes an icon rail that shows the same pages and scrolls when they are taller than the window.
+- Links inside the sidebar stay in the app and close the phone sheet.
+
+Decisions worth checking:
+
+- A page publishes its menu through a small context, `section-nav.tsx`, the same pattern as `page-crumb.tsx`. There are two contexts so the setter stays stable and a page does not re-render itself.
+- Settings gets roomier rows through `roomy`. The chart has 19 rows and keeps the tighter spacing so all of them fit at 900px.
+- The chart rail's saved preferences are removed along with the rail.
+- The chart `page.tsx` keeps a fragment where the wrapper used to be, which holds the diff to 56 lines rather than re-indenting 822.
+
+Review order: `nav.ts`, `section-nav.tsx`, `app-sidebar.tsx`, `account-menu.tsx`, then the Settings and chart call sites.
+
+Not covered yet: the edited e2e specs have not been run locally, and clinic switching has not been exercised in a browser.
+
+<!-- codesmith:footer -->
+---
+<a href="https://backend.blacksmith.sh/track/enable-autofix?expires=1796475945&installation_model_id=432349&pr_number=603&ref=codesmith_pr_footer&repository=Summit-EHR%2Fsummit-ehr&return_to=https%3A%2F%2Fgithub.com%2FSummit-EHR%2Fsummit-ehr%2Fpull%2F603&signature=ec221da884a709f4bbc2a665ca850483431cfb20331294124cd419f2f50003ff"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-light.svg"><img alt="Autofix with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark-3x.png" width="190" height="28"></picture></a>
+<sup><a href="https://app.blacksmith.sh/Summit-EHR/codesmith/summit-ehr/pr/603?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
+
+<!-- codesmith:autofix:disabled -->
+<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->

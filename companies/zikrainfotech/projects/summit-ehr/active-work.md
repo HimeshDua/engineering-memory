@@ -4,13 +4,13 @@
 
 ## SDEV-513: Sidebar drill-in navigation (EA)
 
-- Status: In Progress
+- Status: Change Open
 - Related tasks: None
 - Branch: `feat/sdev-513-sidebar-ea`
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-513-sidebar-ea`
-- Change request: Not opened
+- Change request: github #603 (open): https://github.com/Summit-EHR/summit-ehr/pull/603
 - Fixes recorded: 0
-- Updated: 2026-11-05T18:04:36.3818492+05:00
+- Updated: 2026-11-05T13:14:33Z
 
 ## SDEV-482: Create a clinic and its first admin in one step, then guide setup with a checklist and a cleaner Settings menu
 
