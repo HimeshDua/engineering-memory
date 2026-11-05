@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-513-sidebar-ea",
   "claimId": "96a7abce-3957-4c67-b520-e1b51e47e15e",
   "startedAt": "2026-11-05T16:18:28.5836924+05:00",
-  "updatedAt": "2026-11-05T17:44:55.6020248+05:00",
+  "updatedAt": "2026-11-05T18:04:36.3818492+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -64,6 +64,7 @@ No fixes recorded yet.
 - 2026-11-05T17:02:35.9513148+05:00 — Browser check on a side web container at :3002 as clinic admin, provider and platform admin: main menu, Settings, Library views, chart, rail, phone sheet, account menu, dark mode and Organizations passed. Found and fixed the back row scrolling away on short windows. e2e specs still not run.
 - 2026-11-05T17:21:40.1396233+05:00 — Group tiles for the Settings menu were tried and rejected by the user; kept the previous menu with taller rows and more room between groups.
 - 2026-11-05T17:44:55.6020248+05:00 — Restored the platform admin link dropped with the old header menu: Admin panel now sits in the account menu on every page.
+- 2026-11-05T18:04:36.3818492+05:00 — Roomier spacing limited to Settings after the 19-row Chart menu overflowed at 900px; branch pushed, no PR yet.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
