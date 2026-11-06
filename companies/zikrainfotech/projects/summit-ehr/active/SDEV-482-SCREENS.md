@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-482-fe-shell",
   "claimId": "2a11171f-6114-4517-903f-d7706f6c7dde",
   "startedAt": "2026-11-06T21:23:06.2016715+05:00",
-  "updatedAt": "2026-11-06T21:26:04.5591275+05:00",
+  "updatedAt": "2026-11-06T16:35:19Z",
   "completedAt": null,
   "fixCount": 5,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/sdev-482-admin-fe-4-detail",
     "title": "[4/4] SDEV-482: clinic detail page",
-    "updatedAt": "2026-11-06T15:15:32Z",
+    "updatedAt": "2026-11-06T16:35:19Z",
     "mergedAt": null,
     "closedAt": null
   }
