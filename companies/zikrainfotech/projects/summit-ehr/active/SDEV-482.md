@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-482-admin",
   "claimId": "ba660c35-f54a-4302-8b07-872be60a00f1",
   "startedAt": "2026-11-02T17:20:16.0392688+05:00",
-  "updatedAt": "2026-11-06T19:15:11.6889448+05:00",
+  "updatedAt": "2026-11-06T14:19:23Z",
   "completedAt": null,
   "fixCount": 5,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/sdev-482-admin-11-resend",
     "title": "[11/11] SDEV-482: resend a pending invite",
-    "updatedAt": "2026-11-06T14:11:43Z",
+    "updatedAt": "2026-11-06T14:19:23Z",
     "mergedAt": null,
     "closedAt": null
   }
