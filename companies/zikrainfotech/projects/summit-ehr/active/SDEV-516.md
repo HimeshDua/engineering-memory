@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-516",
   "claimId": "777bc4c2-f30c-44dc-8822-ed569fa71d41",
   "startedAt": "2026-11-06T17:41:58.5316193+05:00",
-  "updatedAt": "2026-11-06T12:59:38Z",
+  "updatedAt": "2026-11-06T18:33:18.6249275+05:00",
   "completedAt": null,
   "fixCount": 3,
   "relatedTaskIds": [],
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-The New appointment popup now opens with the same quick fade as other dialogs and no longer changes height when dates load.
+The New appointment popup now opens with the quick shared fade, keeps its height while dates load, and closes without asking until a time is chosen.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -79,6 +79,7 @@ BookerDialog disabled the shared dialog fade while BookerFrame ran a 0.55s width
 - 2026-11-06T17:41:58.5316193+05:00 — Task claimed.
 - 2026-11-06T17:45:17.1059440+05:00 — Committed e5640430b on fix/sdev-516-appointment-popup-open; not pushed, awaiting review and a browser check.
 - 2026-11-06T18:02:57.5370106+05:00 — PR 618 updated with 32d1925ae; local stack moved to this branch; summit_app backup before db-fix is in the main checkout .tmp/db-backups.
+- 2026-11-06T18:33:18.6249275+05:00 — Ready for review: PR 618 open at 32d1925ae, CI check and validate passed; open items are the Chrome flicker check on the user's machine and no independent review of the close prompt commit.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

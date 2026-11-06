@@ -10,7 +10,7 @@
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-516`
 - Change request: github #618 (open): https://github.com/Summit-EHR/summit-ehr/pull/618
 - Fixes recorded: 3
-- Updated: 2026-11-06T12:59:38Z
+- Updated: 2026-11-06T18:33:18.6249275+05:00
 
 ## SDEV-482: Create a clinic and its first admin in one step, then guide setup with a checklist and a cleaner Settings menu
 
@@ -20,7 +20,7 @@
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-482-admin`
 - Change request: github #599 (open): https://github.com/Summit-EHR/summit-ehr/pull/599
 - Fixes recorded: 3
-- Updated: 2026-11-06T12:25:56Z
+- Updated: 2026-11-06T13:21:16Z
 
 ## DATE-PICKER-SCALE: Date exception fields and calendar at the normal compact scale
 
