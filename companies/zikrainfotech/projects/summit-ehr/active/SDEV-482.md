@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-482-admin",
   "claimId": "ba660c35-f54a-4302-8b07-872be60a00f1",
   "startedAt": "2026-11-02T17:20:16.0392688+05:00",
-  "updatedAt": "2026-11-06T14:56:49.7266372+05:00",
+  "updatedAt": "2026-11-06T15:00:23.3878110+05:00",
   "completedAt": null,
   "fixCount": 3,
   "relatedTaskIds": [],
@@ -180,6 +180,7 @@ Not established yet.
 - 2026-11-05T23:00:34.4189392+05:00 — Live check 2026-11-05 23:00: backend split PRs 589-599 all open, green and mergeable, no review yet; umbrella 574 stays open.
 - 2026-11-05T23:05:41.4735399+05:00 — Clinic pages and navigation refined, commit db6eafdb5, dev merged at 747ccaf6c and pushed. Astra review found 3 real defects (comma filters, unread services shown as quiet, empty column choice), all fixed.
 - 2026-11-06T14:56:49.7266372+05:00 — Merged dev again (invite refusal conflict kept dev wording and exact match), rebuilt web on :3000, clinic switcher now shows a building icon; pushed 6532c8b53.
+- 2026-11-06T15:00:23.3878110+05:00 — After screenshots: C:\Users\User\Pictures\demo-shots\week-of-2026-11-02\SDEV-482-activity-after.png, SDEV-482-edit-details-after.png, SDEV-482-overview-after.png (before shots beside them).
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

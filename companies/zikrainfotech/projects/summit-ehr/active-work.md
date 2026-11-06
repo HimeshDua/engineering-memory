@@ -10,7 +10,7 @@
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-482-admin`
 - Change request: github #599 (open): https://github.com/Summit-EHR/summit-ehr/pull/599
 - Fixes recorded: 3
-- Updated: 2026-11-06T14:56:49.7266372+05:00
+- Updated: 2026-11-06T15:00:23.3878110+05:00
 
 ## SETTINGS-BY-ROLE: Settings shaped per staff role
 
