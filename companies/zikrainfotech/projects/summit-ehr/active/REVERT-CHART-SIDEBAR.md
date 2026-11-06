@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/restore-chart-rail",
   "claimId": "b4e44907-dac8-411c-960e-20070cb5ea30",
   "startedAt": "2026-11-06T20:59:09.5732334+05:00",
-  "updatedAt": "2026-11-06T21:20:18.9093642+05:00",
+  "updatedAt": "2026-11-06T22:21:10.1959829+05:00",
   "completedAt": null,
   "fixCount": 2,
   "relatedTaskIds": [],
@@ -78,6 +78,7 @@ PR 612 merged the chart menu into the app sidebar along with the other navigatio
 - 2026-11-06T20:59:09.5732334+05:00 — Task claimed.
 - 2026-11-06T21:14:02.8435605+05:00 — After screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-02\revert-chart-sidebar-after.png
 - 2026-11-06T21:14:06.3645136+05:00 — PR 627 opened against dev, screenshot added at the top of its description. Checked locally: chart tests 788 pass, lint clean, typecheck clean in chart files; branch web served on :3004, user confirmed the rail in browser.
+- 2026-11-06T22:21:10.1959829+05:00 — Reviewer expected to review this PR in the week of 2026-11-09.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
