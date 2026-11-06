@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-479",
   "claimId": "f0a29a5f-694c-4aad-ba58-5944dc892f29",
   "startedAt": "2026-11-04T20:21:39.9785978+05:00",
-  "updatedAt": "2026-11-06T14:29:16.4328689+05:00",
+  "updatedAt": "2026-11-06T09:30:58Z",
   "completedAt": null,
   "fixCount": 5,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "fix/sdev-479-audit-log",
     "title": "SDEV-479: name real people in the audit log and reach older events",
-    "updatedAt": "2026-11-05T17:28:48Z",
+    "updatedAt": "2026-11-06T09:30:58Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -109,34 +109,55 @@ formatAuditEvent kept only the reference type, read entity[0] which is usually t
 - 2026-11-05T23:00:18.0323135+05:00 — Row click opens an event detail sheet from a new clinic-admin GET audit-events by id; committed locally, not pushed, no independent review yet.
 - 2026-11-05T23:00:44.7529378+05:00 — Live check 2026-11-05 23:00: PR 588 green and mergeable, no review yet; the 2 filter commits in .worktrees/sdev-479 are not pushed, so the PR does not hold them.
 - 2026-11-06T14:29:16.4328689+05:00 — Codex deep review of the detail sheet found a real cross-clinic leak on events spanning clinics; fixed by showing only the row record on those events. Still local, not pushed.
+- 2026-11-06T14:31:02.4782000+05:00 — After screenshot (filtered table): C:\Users\User\Pictures\demo-shots\week-of-2026-11-02\SDEV-479-after-2.png
+- 2026-11-06T14:31:07.4577107+05:00 — After screenshot (filter menu): C:\Users\User\Pictures\demo-shots\week-of-2026-11-02\SDEV-479-after-3.png
+- 2026-11-06T14:31:11.4188004+05:00 — After screenshot (detail sheet, taken before the Result line was removed): C:\Users\User\Pictures\demo-shots\week-of-2026-11-02\SDEV-479-after-4.png
+- 2026-11-06T14:31:15.8491941+05:00 — PR 588 description updated with filters, detail sheet, clinic-admin access and stored delete names; the filter and sheet commits are still local until pushed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
-The clinic audit log could not answer who did what. "By" said "Staff member" for everyone, "Record" said "Clinic" on most rows, and only the newest 100 events could be seen. Now it names the people involved and pages back through older events.
+The clinic audit log could not answer who did what. "By" said "Staff member" for everyone, "Record" said "Clinic" on most rows, and only the newest 100 events could be seen. Now it names the people involved, pages back through older events, filters by date, action and staff, and opens the full details of any event.
 
 ## Screenshot
 
 ![Audit log after this change, with staff names in the By column](https://github.com/user-attachments/assets/b19c9180-74eb-48fc-9e13-b6aaa5efbcd8)
 
+### Filters
+
+![Audit log filtered by a date range and by action, with the filter chip above the table](https://github.com/user-attachments/assets/7b34e1a7-99ed-418d-8c03-da7ede2356da)
+
+![Filter menu open on Action, with Created, Viewed, Updated, Deleted and Other](https://github.com/user-attachments/assets/0ef3da58-b58a-4630-aaf6-77373c17a76f)
+
+### Event details
+
+![Detail sheet for a chart opening, showing who did it and the patient](https://github.com/user-attachments/assets/b14664c9-9f78-4701-b182-39289d815655)
+
 ## What changed
 
 - **By** shows the person's name. **Record** shows the patient's name, the person behind a team membership, or the record type. It shows "Clinic" only when the event names nothing else.
 - `GET /v1/audit-events` takes `page` and `size`, and returns `total`. Events are cut down to who acted and the record shown, so an export no longer sends every listed patient to the browser.
-- `auditEventSubject` in `packages/core` picks the record to show. The API and the page share it, so what gets named is what gets shown.
+- The API picks the record each row shows. An export of several patients shows a count, such as "148 patients", and a deleted or erased patient keeps a "Patient" row.
+- Rows use the chart Activity's words, such as "Opened the chart", through `activityPhrase`. Events Activity has no words for show a readable form of their code.
+- The log has a date range (Today, Last 7, 30 or 90 days, or custom dates) and Action and By filters. `GET /v1/audit-events` takes `from`, `to`, `action`, `notAction`, `agent` and `notAgent`, and the page keeps them in the URL.
+- Clicking a row opens a sheet with the full event, read from the new `GET /v1/audit-events/:id`. `?event=<id>` opens it, so Back closes it.
+- `DateRangePicker` now shows a preset's name on its button when the range matches one.
 - `DataTable` takes an optional `total` for tables loaded a page at a time. Tables that do not pass it behave as before.
 - The `DataTable` footer now uses the same left and right padding as the table's cells. This moves the footer slightly on every table that has one.
 - The chart Activity log now shares the same name lookup, with no change in behaviour.
 
 ## Review notes
 
-- **Names are read when the log opens, not stored on events.** An erased patient's name does not stay in the trail.
+- **A patient delete event now stores the name.** Older rows fall back to it, so the log still says whose chart it was after the patient is deleted or erased. The name therefore stays in the audit trail after erasure. Patients deleted before this change stay as "Patient".
 - **Clinic isolation.** Names are read with the API's identity. Patients are searched only inside the acting clinic, so another clinic's patient stays unnamed.
-- **Receptionists can read this log**, so they now see patient names here. They already work with these patients in their clinic.
+- **The clinic-wide log is for clinic admins only**, in the API, the page and the navigation. Receptionists keep the chart Activity.
+- **Events that span clinics show less.** A change to a member of several clinics lists every clinic's records in one flat list, with nothing to say who owns which. When an event names another clinic, its sheet shows only this clinic and the record in the row.
+- **The sheet reads at most 100 records per event** and says how many more there are, because an export can name thousands.
 - **Paging uses offsets, not cursors.** Medplum only offers cursors on `_lastUpdated`, and numbered pages need offsets. In the query plan, a deep page cost about the same as the first. Sorting by date then id keeps events with equal timestamps in a stable order.
-- **Medplum caps offsets at 10,000.** The total is capped there, and the page says "Showing the newest 10,000 events." Older events need a date filter, which is a follow-up.
+- **Medplum caps offsets at 10,000.** The total is capped there, and the page says "Showing the newest 10,000 events." Choosing earlier dates reaches older events.
 - **A new event arriving between page turns can repeat one row on the next page.** No event is lost, so I left this as it is.
-- **Deleted records stay generic.** A removed team membership shows "Team membership", and a deleted patient shows "Patient". Naming removed staff would need the person stored on new events, which is a follow-up.
+- **Deleted records stay generic.** A removed team membership shows "Team membership". Naming removed staff would need the person stored on new events, which is a follow-up.
 - **"Fill the screen" from the ticket is dropped on purpose.** Settings pages keep their maximum width.
+
 
 <!-- engineering-memory:change-description:end -->
