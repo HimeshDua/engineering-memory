@@ -20,7 +20,7 @@
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-479`
 - Change request: github #588 (open): https://github.com/Summit-EHR/summit-ehr/pull/588
 - Fixes recorded: 5
-- Updated: 2026-11-06T15:16:48.4509185+05:00
+- Updated: 2026-11-06T10:16:46Z
 
 ## SETTINGS-BY-ROLE: Settings shaped per staff role
 
@@ -30,7 +30,7 @@
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/settings-by-role`
 - Change request: github #612 (open): https://github.com/Summit-EHR/summit-ehr/pull/612
 - Fixes recorded: 0
-- Updated: 2026-11-06T15:04:37.6567713+05:00
+- Updated: 2026-11-06T10:15:05Z
 
 ## DATE-PICKER-SCALE: Date exception fields and calendar at the normal compact scale
 

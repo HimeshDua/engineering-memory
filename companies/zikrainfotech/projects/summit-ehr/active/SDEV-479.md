@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-479",
   "claimId": "f0a29a5f-694c-4aad-ba58-5944dc892f29",
   "startedAt": "2026-11-04T20:21:39.9785978+05:00",
-  "updatedAt": "2026-11-06T15:16:48.4509185+05:00",
+  "updatedAt": "2026-11-06T10:16:46Z",
   "completedAt": null,
   "fixCount": 5,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "fix/sdev-479-audit-log",
     "title": "SDEV-479: name real people in the audit log and reach older events",
-    "updatedAt": "2026-11-06T09:46:42Z",
+    "updatedAt": "2026-11-06T10:16:46Z",
     "mergedAt": null,
     "closedAt": null
   }
