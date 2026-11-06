@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-479",
   "claimId": "f0a29a5f-694c-4aad-ba58-5944dc892f29",
   "startedAt": "2026-11-04T20:21:39.9785978+05:00",
-  "updatedAt": "2026-11-06T10:16:46Z",
+  "updatedAt": "2026-11-06T15:25:45.2944247+05:00",
   "completedAt": null,
   "fixCount": 5,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "fix/sdev-479-audit-log",
     "title": "SDEV-479: name real people in the audit log and reach older events",
-    "updatedAt": "2026-11-06T10:16:46Z",
+    "updatedAt": "2026-11-06T10:24:55Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -86,6 +86,7 @@ formatAuditEvent kept only the reference type, read entity[0] which is usually t
 - Not run: make check or the full suite; CI on PR 588 not yet checked.
 - CI on PR 588 passed at f5faca626 (validate and check), which runs the full unit suite. The first run failed on one stale source test, now fixed, and one test dev had already fixed.
 - Correction to the earlier Not run line: CI has now passed on PR 588 and it ran the full unit suite. make check was not run locally.
+- After the dev merge: targeted format, lint, typecheck and 90 API tests pass; CI check and validate pass on a899e2b64.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -119,6 +120,8 @@ formatAuditEvent kept only the reference type, read entity[0] which is usually t
 - 2026-11-06T15:04:13.7021478+05:00 — Event sheet now shows role, type, chart link, event ID copy and All events by; committed locally, not pushed.
 - 2026-11-06T15:04:21.0920882+05:00 — Codex deep review found one real issue: two memberships could show the wrong role. Fixed by leaving the role out; tests added.
 - 2026-11-06T15:16:48.4509185+05:00 — Merged dev, resolved the service test import conflict, pushed the richer sheet to PR 588.
+- 2026-11-06T15:25:40.3510679+05:00 — Ready for review: PR 588 is at a899e2b64, CI green, mergeable, all nine review comments from Abdullah answered.
+- 2026-11-06T15:25:42.8159742+05:00 — Sheet screenshot in the PR description is out of date; retake needs the side stack started.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
