@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/settings-by-role",
   "claimId": "5fed9b04-5eaa-4aba-9066-e744c15a7e5d",
   "startedAt": "2026-11-05T20:01:34.1897735+05:00",
-  "updatedAt": "2026-11-06T10:04:25Z",
+  "updatedAt": "2026-11-06T15:04:37.6567713+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -77,6 +77,7 @@ No fixes recorded yet.
 - 2026-11-05T22:23:34.4091501+05:00 — Layout corrected: merged sidebar kept, top right quick menu and Settings sub sidebar back, Settings row expands with an animation. Clinic picker rebuilt for 100+ clinics. Tests 1025 pass on edited areas; not browser-checked.
 - 2026-11-05T22:33:08.6933118+05:00 — PR 612 opened against dev, contains PR 603. Both menus compared for four role contexts with setup open and done: no mismatch. Codex Sol review found one IME Enter bug, fixed.
 - 2026-11-05T23:01:45.6466204+05:00 — Live check 2026-11-05 23:00: PR 612 head d4bc0ae71 is mergeable; check passed, validate failed; no review yet.
+- 2026-11-06T15:04:37.6567713+05:00 — Merged dev into PR 612 (no conflicts), removed duplicate sidebar and scheduling code, fixed stale packet usage stack test. Pushed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
