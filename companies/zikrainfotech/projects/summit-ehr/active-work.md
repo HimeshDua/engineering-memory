@@ -10,7 +10,7 @@
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-482-fe-shell`
 - Change request: github #623 (open): https://github.com/Summit-EHR/summit-ehr/pull/623
 - Fixes recorded: 6
-- Updated: 2026-11-06T22:09:14.3011492+05:00
+- Updated: 2026-11-06T22:09:45.7144838+05:00
 
 ## SDEV-514: Clinic Settings and Organization Logos: show staff photos
 

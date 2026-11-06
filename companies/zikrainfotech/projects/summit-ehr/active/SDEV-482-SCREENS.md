@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-482-fe-shell",
   "claimId": "2a11171f-6114-4517-903f-d7706f6c7dde",
   "startedAt": "2026-11-06T21:23:06.2016715+05:00",
-  "updatedAt": "2026-11-06T22:09:14.3011492+05:00",
+  "updatedAt": "2026-11-06T22:09:45.7144838+05:00",
   "completedAt": null,
   "fixCount": 6,
   "relatedTaskIds": [],
@@ -94,6 +94,7 @@ No root cause: this is new work. SDEV-482 closed itself at 19:46 on 6 Nov when i
 - 2026-11-06T22:08:50.6489309+05:00 — Validate on PR 621 hit the 20 minute limit once, stalled in a scripts/pr-video test this stack does not touch. A second run on the same commit passed, and so did the rerun.
 - 2026-11-06T22:08:53.1903949+05:00 — Demo mode is off. :3000 now runs next dev from .worktrees/sdev-482-demo at 39c425933, which does not have the dedupe. Agent runtime, Medplum app and LiveKit are still stopped.
 - 2026-11-06T22:09:14.3011492+05:00 — After screenshots: C:\Users\User\Pictures\demo-shots\week-of-2026-11-02\SDEV-482-clinics-after.png, SDEV-482-overview-after.png, SDEV-482-activity-after.png and SDEV-482-edit-details-after.png. They predate the dedupe.
+- 2026-11-06T22:09:45.7144838+05:00 — Review is planned for the week of 9 Nov 2026. PRs 620 to 623 wait for the reviewer until then.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
