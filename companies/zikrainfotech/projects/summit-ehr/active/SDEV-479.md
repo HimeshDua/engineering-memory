@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-479",
   "claimId": "f0a29a5f-694c-4aad-ba58-5944dc892f29",
   "startedAt": "2026-11-04T20:21:39.9785978+05:00",
-  "updatedAt": "2026-11-05T23:00:44.7529378+05:00",
+  "updatedAt": "2026-11-06T14:29:16.4328689+05:00",
   "completedAt": null,
   "fixCount": 5,
   "relatedTaskIds": [],
@@ -108,6 +108,7 @@ formatAuditEvent kept only the reference type, read entity[0] which is usually t
 - 2026-11-05T22:50:51.1193902+05:00 — Date range, action and staff filters committed locally, not pushed; Codex deep review found 2 real issues, both fixed. Side stack moved to port 3003.
 - 2026-11-05T23:00:18.0323135+05:00 — Row click opens an event detail sheet from a new clinic-admin GET audit-events by id; committed locally, not pushed, no independent review yet.
 - 2026-11-05T23:00:44.7529378+05:00 — Live check 2026-11-05 23:00: PR 588 green and mergeable, no review yet; the 2 filter commits in .worktrees/sdev-479 are not pushed, so the PR does not hold them.
+- 2026-11-06T14:29:16.4328689+05:00 — Codex deep review of the detail sheet found a real cross-clinic leak on events spanning clinics; fixed by showing only the row record on those events. Still local, not pushed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
