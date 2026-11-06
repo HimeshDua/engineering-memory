@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-482-admin",
   "claimId": "ba660c35-f54a-4302-8b07-872be60a00f1",
   "startedAt": "2026-11-02T17:20:16.0392688+05:00",
-  "updatedAt": "2026-11-06T10:34:08Z",
+  "updatedAt": "2026-11-06T12:25:56Z",
   "completedAt": null,
   "fixCount": 3,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/sdev-482-admin-11-resend",
     "title": "[11/11] SDEV-482: resend a pending invite",
-    "updatedAt": "2026-11-06T10:34:08Z",
+    "updatedAt": "2026-11-06T12:25:56Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -190,6 +190,9 @@ Not established yet.
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
+- [Watch the walkthrough video for parts 7 to 11](https://docs.google.com/videos/d/1eLfvJGi9xTpKFY8iic9IdgPztBk3WiLYfWGFfn3AOyc/play?usp=sharing)
+- [See all 11 PRs in the admin console comic](https://claude.ai/artifact/9cWXjNt2h2HUvVqjfPvCpD)
+
 Part 11 of 11 of the Summit admin console backend, split by product area. No frontend is in these PRs.
 
 This adds `POST /v1/admin/clinics/:id/staff/:membershipId/resend-invite`. A Summit admin can email a clinic member their invitation again.
@@ -199,15 +202,16 @@ This adds `POST /v1/admin/clinics/:id/staff/:membershipId/resend-invite`. A Summ
 - Staging sends no email, so it hands the link back, as the existing invite does.
 - `invitationFor` now reads the invite the way Team does: the newest invite, and none if any request was used. Before, a later unused password reset hid the invite, and the person was sent a sign-in link with no password to use.
 
-Review notes
+## Review notes
 
 - `invitationFor` also serves ordinary team invites, so that change is the part most worth reading. It and `invitationStatuses` now share one search, `securityRequests`, so they can't disagree.
 - #578 adds its own `resendInvitation` and `POST /v1/invitations/:membershipId/resend` in the same file, so these collide. #578 is open and doesn't merge cleanly yet.
 - If #578 merges first, this PR should become a thin route over that function. Its guard refuses a member of two clinics when one clinic is selected, so that case needs a look then.
 - If this merges first, #578 takes the rename and the conflict.
 
-Merge order
+## Merge order
 
 Needs [1/11], and this PR's base is that branch. Retarget to `dev` once it merges. Independent of the other area PRs. Sibling PRs add routes on neighbouring lines in `app.ts`. The second to merge takes a small conflict, so keep both sides.
+
 
 <!-- engineering-memory:change-description:end -->
