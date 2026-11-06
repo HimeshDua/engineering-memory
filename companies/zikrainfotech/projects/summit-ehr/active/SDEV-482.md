@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-482-admin",
   "claimId": "ba660c35-f54a-4302-8b07-872be60a00f1",
   "startedAt": "2026-11-02T17:20:16.0392688+05:00",
-  "updatedAt": "2026-11-06T18:39:23.1690104+05:00",
+  "updatedAt": "2026-11-06T14:11:43Z",
   "completedAt": null,
-  "fixCount": 3,
+  "fixCount": 5,
   "relatedTaskIds": [],
   "overlapDecision": "Open PRs match only on broad words (settings, clinic); none touch the admin console, createClinic or the settings nav grouping",
   "changeRequest": {
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/sdev-482-admin-11-resend",
     "title": "[11/11] SDEV-482: resend a pending invite",
-    "updatedAt": "2026-11-06T13:21:16Z",
+    "updatedAt": "2026-11-06T14:11:43Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -35,17 +35,17 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Summit admins can create a clinic with its first admin in one step, clinic admins get a Get started checklist, and a platform admin console is on the way.
+Summit admins can create a clinic with its first admin in one step, and clinic admins get a Get started checklist; both are merged. The admin console backend is in review as PRs 589 to 599, and its screens wait on a four-PR frontend split.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
 <!-- engineering-memory:problem:start -->
-Create clinic asks for a name only, with no location, timezone or admin. A template failure leaves a half made clinic and a 502. Organizations sits in the clinic menu, and the Settings order does not match setup.
+Create clinic asked for a name only, with no location, timezone or admin. A template failure left a half made clinic and a 502. Organizations sat in the clinic menu, and the Settings order did not match setup. Summit admins had no one place to see every clinic's setup, use and staff.
 <!-- engineering-memory:problem:end -->
 
 ## Root cause
 <!-- engineering-memory:root-cause:start -->
-Not established yet.
+Create had no ordered, repeatable steps, so a later failure left a half made clinic. The Get started and public link rules lived only in the web app, so the API could not judge a clinic's setup. The API had no reads across clinics for a console.
 <!-- engineering-memory:root-cause:end -->
 
 ## Decisions
@@ -65,6 +65,13 @@ Not established yet.
 - Rejected the agent's staff-tab change: no lines saved and a nested ternary. Kept per-clinic failure behaviour in bookings and overview pending a product decision.
 - PR 575 review: a resend keeps its requestId; a new id after a lost answer would make a second clinic. The form compares the returned clinic after an unanswered send and says the first version was kept.
 - PR 575 review: phone type had no home in the clinic profile, so it is a urn:summit:clinic:phone-type extension on the first phone ContactPoint, with DoseSpot's five values; FHIR use has no Primary or Fax. Slug not added: Summit derives and persists it.
+- Current scope on 2026-11-06: clinic create and the checklist are merged (575, 576). The console backend is 11 split PRs (589 to 599) with no umbrella. The console frontend follows as four linear PRs. Umbrella 574 stays open for review only.
+- Frontend split plan: [1/4] console shell and shared code, about +1,770/-810, 37 files; [2/4] Dashboard, about +2,930/-7; [3/4] Clinics list, create and edit, about +2,790/-650; [4/4] clinic detail, about +2,240/-0. Each needs the one before. No branches built yet, and sizes are hand-sorted estimates.
+- Seed names commit bfafca497 stays out of the four frontend PRs and on the admin branch only, so demo data keeps its names and split branches use the old names throughout. Seed data is not removed.
+- Evil Charts was trimmed from 4,217 to 1,021 lines in 4 files by dropping parts the console never uses (36d1f2b6d).
+- A first admin is found by the email they sign in with, in one lookup. Medplum refuses a second membership for one email in a project, and staff can change a contact email. Someone at another clinic gets this clinic too and keeps the other.
+- PR 592 uses the first finished visit, not a saved date, so a clinic at 6 of 6 with no patients can drop back to Setting up. PR 598 treats a failed history read as no claim and flags the list as possibly short.
+- PRs 592 and 598 use helper bases feat/sdev-482-admin-base-1-2 and feat/sdev-482-admin-base-4-9, so their diffs show only their own work. Retarget both to dev once their parents merge.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -72,11 +79,16 @@ Not established yet.
 1. Visits chart collapsed to zero height: the chart container's flex-1 and min-h-0 beat h-56 inside a column flex parent; fixed with flex-none.
 2. Codex deep review found six real UI state bugs, all fixed: resumed create hid admin fields, failed health read said Off, short filtered lists lost controls, overview failure loaded forever, template update stayed stale, empty platform loaded forever.
 3. Failed setup read left Locations loading forever; two quick submits sent two clinic saves. Both tests shown failing on the old code.
+4. First admin lookup moved to the exact sign-in email in one lookup, on PR 591 and the admin branch, so someone who changed their contact email is no longer refused.
+5. Three Codex findings fixed: a failed booking read could show a clinic as live (592), overlapping retries could save a stale first admin (594), and a failed history read claimed a stall (598).
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
 <!-- engineering-memory:affected:start -->
-- None recorded.
+- Merged with PRs 575 and 576: Create clinic dialog and API, Get started checklist, Settings menu order and its own pages.
+- Backend PRs 589 to 599: /v1/admin reads for clinics, overview, staff, activity, bookings, health and attention, the resend-invite route, booking source tags, and two console migrations.
+- PR 590 moves Get started and public link rules into packages/core and points the web app at them, so it is the one backend PR that touches the frontend.
+- Admin branch feat/sdev-482-admin-console only, in no PR yet: Dashboard, Clinics list, Create and Edit dialogs, clinic page, and the app sidebar for Summit admins.
 <!-- engineering-memory:affected:end -->
 
 ## Verification performed
@@ -89,6 +101,8 @@ Not established yet.
 - PR #576 CI follow-up: reproduced the to-fix missing-NPI failure locally. The test added on dev still expected Settings > Clinic while the branch correctly directs users to Insurance. Updated that one expectation and pushed 66157213b. All 20 to-fix tests, targeted Biome, and diff whitespace checks passed. Full CI rerun pending; no full local suite or typecheck run.
 - PR #576 validation at 6f3da682d exposed a conversation-rail test flake: fixtures use separate current timestamps, but selected-row assertions assumed input order despite recency sorting. Reproduced deterministically with a newer unselected thread; changed assertions to locate rows by content and verify aria-current plus selected styling. Pushed 1cb0e9cce. All 15 thread-list tests and targeted Biome/whitespace checks passed. No production changes. CI pending.
 - PR #576 at 1cb0e9cce: GitHub check passed in 40s and validate passed in 4m55s. Conversation-rail CI fix is green. Monitoring stopped at handoff; no merge performed.
+- Review check on 2026-11-06: all 37 of Abdullah's threads read against the code on each PR. 36 are done, and PR 599 comment 1 waits on #578. This was a code read, not a test rerun.
+- CI live check: PRs 589 to 597 and 599 pass check and validate. PR 598 validate was cancelled at its Test step after 20 minutes on 7e65737e3, so PR 598 has no full pass on its head.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -193,6 +207,14 @@ Not established yet.
 - 2026-11-06T18:36:49.4815686+05:00 — Independent Codex review of the backend PR fixes found three real medium issues: a failed booking read could show a clinic as live, a failed history read claimed a stall, and a lost invite race saved a stale first admin. All fixed on #592, #594 and #598; a focused Codex recheck found nothing.
 - 2026-11-06T18:36:53.3378641+05:00 — Admin branch feat/sdev-482-admin-console holds the same fixes as local commit 813f9de77, not pushed. Sibling PRs off the read base overlap in app.ts, index.ts and admin-routes.test.ts, so later ones need a small update as earlier ones merge.
 - 2026-11-06T18:39:23.1690104+05:00 — Admin branch feat/sdev-482-admin-console pushed at 813f9de77 with the backend review fixes. The progressive blur trial stays uncommitted until the user decides.
+- 2026-11-06T19:09:25.7095125+05:00 — Live check: backend PRs 589 to 599 are open and mergeable, nothing is merged and nobody has approved. All 37 review threads still show unresolved because no replies were posted. PR 593 has no review. Umbrella 574 has one open thread about a header chip that is already gone.
+- 2026-11-06T19:09:31.3484479+05:00 — PR 598 needs a CI rerun before merge: its validate run was cancelled, and GitHub shows it as failed. PR 599 waits on #578 for resendInvitation.
+- 2026-11-06T19:09:38.8759968+05:00 — PRs: umbrella https://github.com/Summit-EHR/summit-ehr/pull/574; merged https://github.com/Summit-EHR/summit-ehr/pull/575 and https://github.com/Summit-EHR/summit-ehr/pull/576; backend https://github.com/Summit-EHR/summit-ehr/pull/589 through https://github.com/Summit-EHR/summit-ehr/pull/599, one number per part from [1/11] to [11/11].
+- 2026-11-06T19:09:49.1679009+05:00 — Videos: clinic setup https://docs.google.com/videos/d/12hjcYo5wWkjlu37ThSNtw50qEN8m-QeoKTb9V0hgnS8/play ; parts 1 to 3 https://docs.google.com/videos/d/1HWgwVgw-34JkdmgZ5E739wBL77YD1J9bnCRML1fxMC8/play ; parts 4 to 6 https://docs.google.com/videos/d/165NCmbbVbeM1Ll0DpbnWWuqmIT0ViCd9ihIkuXZn5P8/play ; parts 7 to 11 https://docs.google.com/videos/d/1eLfvJGi9xTpKFY8iic9IdgPztBk3WiLYfWGFfn3AOyc/play
+- 2026-11-06T19:09:58.4252261+05:00 — Artifacts in use: backend PR comic, public, https://claude.ai/artifact/9cWXjNt2h2HUvVqjfPvCpD ; chosen A3 Triage https://claude.ai/artifact/G6CGv4uceLKW6fcm5DA4GC ; Admin Dashboard https://claude.ai/artifact/ArMhT9cFSGoGjaPwKNYXha ; Clinics list https://claude.ai/artifact/TaJcSZrN8ETEL2Jm1UH8pV ; Frisco ER clinic page https://claude.ai/artifact/QNSQAxKQaogC6yN7iyggzS and https://claude.ai/artifact/83iV5rx6oFmAxPQexnDhkG
+- 2026-11-06T19:10:06.7308226+05:00 — Artifacts explored: clinic header options https://claude.ai/artifact/Tj3oh1mMimfq2eGGBio1XS ; clinic detail directions https://claude.ai/artifact/WXeWX8ufpg5frBYQRHQRXu ; clinic page directions https://claude.ai/artifact/XEyHmATudnts7eArc4pkjD ; Mesa Verde clinic record https://claude.ai/artifact/EmGyL1o6iLuUv8zE5bfQsX ; Juniper Hill clinic chart https://claude.ai/artifact/FSVJu2QYyuGoZJGQai4yuw ; Summit Clinic Detail https://claude.ai/artifact/V4hwKrDtaqxWGKVkxBXELQ
+- 2026-11-06T19:10:15.6601762+05:00 — Artifacts for navigation and early rounds: sidebar directions https://claude.ai/artifact/Lps23zf9wFQ983UU67qZMt ; top bar directions https://claude.ai/artifact/QjodzQVn5VYt83Vezdif17 ; left sidebar directions https://claude.ai/artifact/Ga9a34nT7njXbfnzrMeNSy ; Summit Platform Admin https://claude.ai/artifact/Ayuwq41gfXdpGuvRkH7L72 ; Summit Admin Console https://claude.ai/artifact/SL8Dy2JpqMgSZfHfjVKF45 and https://claude.ai/artifact/WDENjRYRU84EkpqXdkFTnc ; Horizon, dropped, https://claude.ai/artifact/6VkkM6iSUXLnA1bMebKbki
+- 2026-11-06T19:12:08.1171710+05:00 — Merged dev into the split stack (#589, #592-#599): admin migrations renumbered to 0045 and 0046 after dev took 0044; #596 book.ts keeps dev visit reasons and the booking source tags.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

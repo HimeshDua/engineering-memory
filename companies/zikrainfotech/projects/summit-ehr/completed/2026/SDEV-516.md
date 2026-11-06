@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-516",
   "title": "Simplify how the New appointment popup opens",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "fix/sdev-516-appointment-popup-open",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-516",
   "claimId": "777bc4c2-f30c-44dc-8822-ed569fa71d41",
   "startedAt": "2026-11-06T17:41:58.5316193+05:00",
-  "updatedAt": "2026-11-06T18:33:18.6249275+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-11-06T14:08:19Z",
+  "completedAt": "2026-11-06T14:08:19Z",
   "fixCount": 3,
   "relatedTaskIds": [],
   "overlapDecision": "Only PR 608 (SDEV-481) touches booking UI files, in unrelated hunks; this task changes the dialog open animation and height under the calendar",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "618",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/618",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "fix/sdev-516-appointment-popup-open",
     "title": "SDEV-516: Simplify how the New appointment popup opens",
-    "updatedAt": "2026-11-06T12:59:38Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-11-06T14:08:23Z",
+    "mergedAt": "2026-11-06T14:08:19Z",
+    "closedAt": "2026-11-06T14:08:19Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -80,6 +80,8 @@ BookerDialog disabled the shared dialog fade while BookerFrame ran a 0.55s width
 - 2026-11-06T17:45:17.1059440+05:00 — Committed e5640430b on fix/sdev-516-appointment-popup-open; not pushed, awaiting review and a browser check.
 - 2026-11-06T18:02:57.5370106+05:00 — PR 618 updated with 32d1925ae; local stack moved to this branch; summit_app backup before db-fix is in the main checkout .tmp/db-backups.
 - 2026-11-06T18:33:18.6249275+05:00 — Ready for review: PR 618 open at 32d1925ae, CI check and validate passed; open items are the Chrome flicker check on the user's machine and no independent review of the close prompt commit.
+- 2026-11-06T19:06:35.9521966+05:00 — Live check: PR 618 open at 32d1925ae, check and validate green, mergeable, no review yet. The week folder has no before or after shots for this task; two images the user shared are archived under it.
+- 2026-11-06T14:08:19Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
