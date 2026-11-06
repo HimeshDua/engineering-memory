@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/settings-by-role",
   "claimId": "5fed9b04-5eaa-4aba-9066-e744c15a7e5d",
   "startedAt": "2026-11-05T20:01:34.1897735+05:00",
-  "updatedAt": "2026-11-06T10:51:24Z",
+  "updatedAt": "2026-11-06T10:59:27Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/settings-by-role",
     "title": "SDEV-513: give each role its own Settings and handle 100+ clinics",
-    "updatedAt": "2026-11-06T10:51:24Z",
+    "updatedAt": "2026-11-06T10:59:27Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -80,6 +80,7 @@ No fixes recorded yet.
 - 2026-11-06T15:04:37.6567713+05:00 — Merged dev into PR 612 (no conflicts), removed duplicate sidebar and scheduling code, fixed stale packet usage stack test. Pushed.
 - 2026-11-06T15:24:02.1057524+05:00 — Needs review: PR 612 open against dev at 0e66f6015, with dev merged and no conflicts. Fixed the date-dependent live visits test. CI had 1 passed and 1 running with no failures at last read; not confirmed green. Contains PR 603. After screenshot and the review video are still owed.
 - 2026-11-06T15:51:26.2196354+05:00 — Merged latest dev into PR 612. One conflict in use-navigation-context: kept the dev audit rule (clinic admins only) and this branch schedule fields. Pushed.
+- 2026-11-06T15:59:31.8420900+05:00 — Review fix: My availability now uses the same member and provider rule as the scheduling API, so a clinic admin tagged as a provider no longer gets it. Regression tests added. Pushed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -110,7 +111,7 @@ Also fixed from the Settings audit:
 Decisions worth checking:
 
 - The clinic list has no cap. Off screen rows use CSS content-visibility, logos load only when in view, and id reads go out in parallel batches of 50. This avoids a virtual list dependency. Several thousand clinics would still need server search.
-- `ownSchedule` in `schedulingAccess` is true only for provider assignments, and it is presentation only. The API still authorizes every request.
+- My availability follows the scheduling API's rule: only a clinic `member` who is a provider can keep a schedule. A clinic admin tagged as a provider does not get the page, because the API refuses their schedule. Supporting admin providers would need listing, saving and booking changed together.
 - Recent clinics live in localStorage, and a failed read falls back to no recent group.
 
 Review notes:
@@ -126,4 +127,5 @@ Review notes:
 
 <!-- codesmith:autofix:disabled -->
 <!-- /codesmith:footer -->
+
 <!-- engineering-memory:change-description:end -->

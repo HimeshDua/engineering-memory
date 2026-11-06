@@ -10,7 +10,7 @@
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/settings-by-role`
 - Change request: github #612 (open): https://github.com/Summit-EHR/summit-ehr/pull/612
 - Fixes recorded: 0
-- Updated: 2026-11-06T10:51:24Z
+- Updated: 2026-11-06T10:59:27Z
 
 ## SDEV-482: Create a clinic and its first admin in one step, then guide setup with a checklist and a cleaner Settings menu
 
