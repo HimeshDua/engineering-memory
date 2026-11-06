@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-514-staff-photos",
   "claimId": "f6bc99f0-1df4-4411-8b8e-95b0841b6cf1",
   "startedAt": "2026-11-06T19:06:13.1341763+05:00",
-  "updatedAt": "2026-11-06T20:43:50.7138700+05:00",
+  "updatedAt": "2026-11-06T21:20:26.7012377+05:00",
   "completedAt": null,
   "fixCount": 4,
   "relatedTaskIds": [],
@@ -91,6 +91,8 @@ Most staff access policies can read only their own Practitioner, so the browser 
 - 2026-11-06T20:43:03.8577004+05:00 — PR 626 is open and mergeable into dev. It adds conflicts only to teammate PRs 578 and 579, which already conflict with dev: today-workspace.tsx, and team-table.tsx for 579.
 - 2026-11-06T20:43:06.2706977+05:00 — Follow-ups: staging needs NEXT_PUBLIC_MEDPLUM_STORAGE_URL checked; part 2 is patient-side photos; part 3 is the Public links move, where the Online booking location is still undecided.
 - 2026-11-06T20:43:50.7138700+05:00 — PR 626 has no screenshots: the upload to GitHub was blocked by a permission check, so the user decides whether to add them by hand.
+- 2026-11-06T21:20:23.0723566+05:00 — Live check 6 Nov 21:20: PR 626 is mergeable, CI passes and nobody has reviewed it.
+- 2026-11-06T21:20:26.7012377+05:00 — User chose to keep PR 626 as one PR. A three-part split was started and stopped; branches feat/sdev-514-photos-1-api, -2-reader and -3-avatars exist only on this machine, and nothing from them was pushed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

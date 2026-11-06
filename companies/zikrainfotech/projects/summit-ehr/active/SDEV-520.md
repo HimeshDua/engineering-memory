@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-520",
   "claimId": "71d1521c-def7-4697-9e19-6038530108bb",
   "startedAt": "2026-11-06T19:56:08.6925627+05:00",
-  "updatedAt": "2026-11-06T21:02:59.1653122+05:00",
+  "updatedAt": "2026-11-06T21:20:30.2822949+05:00",
   "completedAt": null,
   "fixCount": 2,
   "relatedTaskIds": [],
@@ -84,6 +84,7 @@ AuthPixelField was mounted in AuthLayout (form side) and AuthStage (stage), so e
 - 2026-11-06T20:18:24.5613918+05:00 — After screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-02\SDEV-520-after.png
 - 2026-11-06T20:18:27.5062113+05:00 — Needs review: PR 625 is open against dev, not draft, with before and after images in its description; waiting for a reviewer.
 - 2026-11-06T21:02:59.1653122+05:00 — Both screenshots archived under SDEV-520 (safe, local only, not approved for export). Record is ready for review; PR 625 open and waiting for a reviewer.
+- 2026-11-06T21:20:30.2822949+05:00 — Live check 6 Nov 21:20: PR 625 is mergeable, CI passes and nobody has reviewed it.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

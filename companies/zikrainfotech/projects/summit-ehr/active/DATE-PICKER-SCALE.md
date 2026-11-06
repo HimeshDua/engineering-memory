@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/date-picker-scale",
   "claimId": "9b5ea4a6-2456-4d76-aa06-0f6e5d71f6c4",
   "startedAt": "2026-11-04T16:14:16.3992183+05:00",
-  "updatedAt": "2026-11-06T19:07:18.0947170+05:00",
+  "updatedAt": "2026-11-06T21:20:33.8327649+05:00",
   "completedAt": null,
   "fixCount": 1,
   "relatedTaskIds": [],
@@ -65,6 +65,7 @@ The date and time fields had no compact mode, so they took the 40px form height,
 - 2026-11-04T17:22:08.5646971+05:00 — Committed 9b874b0f4 on fix/date-picker-scale from dev, not pushed, no PR yet. Same change uncommitted in .worktrees/umb-482-ci for the running stack. Checks: date exception, hours and date picker tests, web typecheck; tests not rerun on the new branch. After screenshot still owed.
 - 2026-11-05T23:00:55.9465809+05:00 — Live check 2026-11-05 23:00: 9b874b0f4 still local only; branch is not on GitHub and the change is not in dev; no PR.
 - 2026-11-06T19:07:18.0947170+05:00 — Live check: 9b874b0f4 is still local with no PR. The branch is 320 commits behind dev, and a trial merge with dev is clean. After screenshot still owed.
+- 2026-11-06T21:20:33.8327649+05:00 — Live check 6 Nov 21:20: 9b874b0f4 is still local with no PR, and the branch is now 469 commits behind dev after the admin merges.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

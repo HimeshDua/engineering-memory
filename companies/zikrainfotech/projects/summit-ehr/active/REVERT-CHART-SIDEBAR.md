@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/restore-chart-rail",
   "claimId": "b4e44907-dac8-411c-960e-20070cb5ea30",
   "startedAt": "2026-11-06T20:59:09.5732334+05:00",
-  "updatedAt": "2026-11-06T16:13:51Z",
+  "updatedAt": "2026-11-06T21:20:18.9093642+05:00",
   "completedAt": null,
-  "fixCount": 0,
+  "fixCount": 2,
   "relatedTaskIds": [],
   "overlapDecision": "Undoes only the chart rail part of SDEV-513 after the team chose to keep the chart's own sidebar; those records are finished",
   "changeRequest": {
@@ -40,32 +40,37 @@ Staff see the patient chart's own sidebar rail again, as before the SDEV-513 sid
 
 ## Problem
 <!-- engineering-memory:problem:start -->
-Not recorded yet.
+The patient chart's section menu moved into the main app sidebar with SDEV-513 (PR 612), and the chart lost its own rail. That move was not meant for the chart.
 <!-- engineering-memory:problem:end -->
 
 ## Root cause
 <!-- engineering-memory:root-cause:start -->
-Not established yet.
+PR 612 merged the chart menu into the app sidebar along with the other navigation changes. The team chose to keep the chart's own sidebar.
 <!-- engineering-memory:root-cause:end -->
 
 ## Decisions
 <!-- engineering-memory:decisions:start -->
-- None recorded.
+- Reverse only the chart sidebar parts of PR 612, so later chart changes (paperwork, acting clinic) stay.
+- The merged app sidebar, top right quick menu and Settings stay as they are.
+- section-nav.tsx stays in the app shell with no page setting it; it can go in a follow-up.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
-No fixes recorded yet.
+1. The chart rail is back with its collapse toggle and remembered folded groups, plus the sections sheet below lg.
+2. The chart header measures itself for the rail again; matching tests and design notes are restored.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
 <!-- engineering-memory:affected:start -->
-- None recorded.
+- Patient chart navigation. The app sidebar now starts open, so it sits beside the chart rail on smaller screens.
 <!-- engineering-memory:affected:end -->
 
 ## Verification performed
 <!-- engineering-memory:verification:start -->
-- None performed yet.
+- Local: chart tests 788 pass, lint clean, typecheck clean in chart files.
+- User confirmed the rail in the browser on the :3004 branch web.
+- CI: validate and check pass on PR 627.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
