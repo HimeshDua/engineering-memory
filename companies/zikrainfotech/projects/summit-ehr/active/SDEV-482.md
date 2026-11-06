@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-482-admin",
   "claimId": "ba660c35-f54a-4302-8b07-872be60a00f1",
   "startedAt": "2026-11-02T17:20:16.0392688+05:00",
-  "updatedAt": "2026-11-06T14:11:43Z",
+  "updatedAt": "2026-11-06T19:15:11.6889448+05:00",
   "completedAt": null,
   "fixCount": 5,
   "relatedTaskIds": [],
@@ -103,6 +103,7 @@ Create had no ordered, repeatable steps, so a later failure left a half made cli
 - PR #576 at 1cb0e9cce: GitHub check passed in 40s and validate passed in 4m55s. Conversation-rail CI fix is green. Monitoring stopped at handoff; no merge performed.
 - Review check on 2026-11-06: all 37 of Abdullah's threads read against the code on each PR. 36 are done, and PR 599 comment 1 waits on #578. This was a code read, not a test rerun.
 - CI live check: PRs 589 to 597 and 599 pass check and validate. PR 598 validate was cancelled at its Test step after 20 minutes on 7e65737e3, so PR 598 has no full pass on its head.
+- Correction: dev was merged into PRs 589 and 592 to 599 at 19:12, so the CI live check above is out of date. Those new heads pass check, and validate is still running on them.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -215,6 +216,8 @@ Create had no ordered, repeatable steps, so a later failure left a half made cli
 - 2026-11-06T19:10:06.7308226+05:00 — Artifacts explored: clinic header options https://claude.ai/artifact/Tj3oh1mMimfq2eGGBio1XS ; clinic detail directions https://claude.ai/artifact/WXeWX8ufpg5frBYQRHQRXu ; clinic page directions https://claude.ai/artifact/XEyHmATudnts7eArc4pkjD ; Mesa Verde clinic record https://claude.ai/artifact/EmGyL1o6iLuUv8zE5bfQsX ; Juniper Hill clinic chart https://claude.ai/artifact/FSVJu2QYyuGoZJGQai4yuw ; Summit Clinic Detail https://claude.ai/artifact/V4hwKrDtaqxWGKVkxBXELQ
 - 2026-11-06T19:10:15.6601762+05:00 — Artifacts for navigation and early rounds: sidebar directions https://claude.ai/artifact/Lps23zf9wFQ983UU67qZMt ; top bar directions https://claude.ai/artifact/QjodzQVn5VYt83Vezdif17 ; left sidebar directions https://claude.ai/artifact/Ga9a34nT7njXbfnzrMeNSy ; Summit Platform Admin https://claude.ai/artifact/Ayuwq41gfXdpGuvRkH7L72 ; Summit Admin Console https://claude.ai/artifact/SL8Dy2JpqMgSZfHfjVKF45 and https://claude.ai/artifact/WDENjRYRU84EkpqXdkFTnc ; Horizon, dropped, https://claude.ai/artifact/6VkkM6iSUXLnA1bMebKbki
 - 2026-11-06T19:12:08.1171710+05:00 — Merged dev into the split stack (#589, #592-#599): admin migrations renumbered to 0045 and 0046 after dev took 0044; #596 book.ts keeps dev visit reasons and the booking source tags.
+- 2026-11-06T19:13:54.9294297+05:00 — Archive: 48 files now sit under this task in the work-file archive, including both plans, the latest comic, all console prototypes and the week's screenshots. All new entries stay unknown sensitivity.
+- 2026-11-06T19:15:11.6889448+05:00 — CI update: the dev merge gave PRs 589 and 592 to 599 new heads, with check green and validate running. PRs 590 and 591 keep their green heads. The PR 598 rerun note above no longer applies, because the new push runs CI again.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
