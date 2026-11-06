@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-479",
   "claimId": "f0a29a5f-694c-4aad-ba58-5944dc892f29",
   "startedAt": "2026-11-04T20:21:39.9785978+05:00",
-  "updatedAt": "2026-11-06T15:04:21.0920882+05:00",
+  "updatedAt": "2026-11-06T15:16:48.4509185+05:00",
   "completedAt": null,
   "fixCount": 5,
   "relatedTaskIds": [],
@@ -118,6 +118,7 @@ formatAuditEvent kept only the reference type, read entity[0] which is usually t
 - 2026-11-06T14:46:47.3654949+05:00 — Optimization pushed to PR 588 at 353484447; CI result for this commit not yet checked.
 - 2026-11-06T15:04:13.7021478+05:00 — Event sheet now shows role, type, chart link, event ID copy and All events by; committed locally, not pushed.
 - 2026-11-06T15:04:21.0920882+05:00 — Codex deep review found one real issue: two memberships could show the wrong role. Fixed by leaving the role out; tests added.
+- 2026-11-06T15:16:48.4509185+05:00 — Merged dev, resolved the service test import conflict, pushed the richer sheet to PR 588.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
