@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-482-admin",
   "claimId": "ba660c35-f54a-4302-8b07-872be60a00f1",
   "startedAt": "2026-11-02T17:20:16.0392688+05:00",
-  "updatedAt": "2026-11-06T15:16:53.2170574+05:00",
+  "updatedAt": "2026-11-06T15:19:19.5199198+05:00",
   "completedAt": null,
   "fixCount": 3,
   "relatedTaskIds": [],
@@ -183,6 +183,7 @@ Not established yet.
 - 2026-11-06T15:00:23.3878110+05:00 — After screenshots: C:\Users\User\Pictures\demo-shots\week-of-2026-11-02\SDEV-482-activity-after.png, SDEV-482-edit-details-after.png, SDEV-482-overview-after.png (before shots beside them).
 - 2026-11-06T15:04:17.6530914+05:00 — Before and after screenshots from :3003 (old console) and :3000: C:\Users\User\Pictures\demo-shots\week-of-2026-11-02\SDEV-482-clinics-before.png, SDEV-482-clinics-after.png, SDEV-482-edit-before-old-console.png, SDEV-482-edit-details-after.png, SDEV-482-activity-after.png, SDEV-482-overview-after.png. clinics-after shows real names and emails, so keep it out of PRs.
 - 2026-11-06T15:16:53.2170574+05:00 — Added admin console before and after screenshots to PR 574 description, First admin names hidden.
+- 2026-11-06T15:19:19.5199198+05:00 — Frontend dedupe of the admin console: shared visit goal, day constant and column list, unused exports dropped; pushed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
