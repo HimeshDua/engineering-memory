@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-482-admin",
   "claimId": "ba660c35-f54a-4302-8b07-872be60a00f1",
   "startedAt": "2026-11-02T17:20:16.0392688+05:00",
-  "updatedAt": "2026-11-06T15:21:47.8494099+05:00",
+  "updatedAt": "2026-11-06T10:34:08Z",
   "completedAt": null,
   "fixCount": 3,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/sdev-482-admin-11-resend",
     "title": "[11/11] SDEV-482: resend a pending invite",
-    "updatedAt": "2026-11-04T18:05:09Z",
+    "updatedAt": "2026-11-06T10:34:08Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -185,6 +185,7 @@ Not established yet.
 - 2026-11-06T15:16:53.2170574+05:00 — Added admin console before and after screenshots to PR 574 description, First admin names hidden.
 - 2026-11-06T15:19:19.5199198+05:00 — Frontend dedupe of the admin console: shared visit goal, day constant and column list, unused exports dropped; pushed.
 - 2026-11-06T15:21:47.8494099+05:00 — Merged dev (team deactivation and portal fixes) keeping account email lookup and dev return rules; pushed.
+- 2026-11-06T15:34:20.3788798+05:00 — Backend stack 589-599 brought up to date with dev; first admin name added to 592, invite conflict resolved in 591, HealthService dropped in 597; per-branch typecheck and management tests pass; CI pending at push.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
