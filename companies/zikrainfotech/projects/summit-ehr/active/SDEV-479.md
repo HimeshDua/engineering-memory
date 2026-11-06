@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-479",
   "claimId": "f0a29a5f-694c-4aad-ba58-5944dc892f29",
   "startedAt": "2026-11-04T20:21:39.9785978+05:00",
-  "updatedAt": "2026-11-06T14:46:03.8006848+05:00",
+  "updatedAt": "2026-11-06T09:46:42Z",
   "completedAt": null,
   "fixCount": 5,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "fix/sdev-479-audit-log",
     "title": "SDEV-479: name real people in the audit log and reach older events",
-    "updatedAt": "2026-11-06T09:32:21Z",
+    "updatedAt": "2026-11-06T09:46:42Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -115,10 +115,13 @@ formatAuditEvent kept only the reference type, read entity[0] which is usually t
 - 2026-11-06T14:31:15.8491941+05:00 — PR 588 description updated with filters, detail sheet, clinic-admin access and stored delete names; the filter and sheet commits are still local until pushed.
 - 2026-11-06T14:32:25.2596404+05:00 — Filters and detail sheet pushed to PR 588 at 27aae26e6; CI result not yet checked.
 - 2026-11-06T14:46:03.8006848+05:00 — Optimization commit local, not pushed: audit page payload 29.5 KB to 13.5 KB, team read moved off page load. Duplicate requests on hard load seen across session and audit calls; cause not confirmed.
+- 2026-11-06T14:46:47.3654949+05:00 — Optimization pushed to PR 588 at 353484447; CI result for this commit not yet checked.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
+https://docs.google.com/videos/d/1xida7qhO38x1N1c_e3cu3tlMX0GW9eWmlB8_xkMvPyw/play?usp=sharing
+
 The clinic audit log could not answer who did what. "By" said "Staff member" for everyone, "Record" said "Clinic" on most rows, and only the newest 100 events could be seen. Now it names the people involved, pages back through older events, filters by date, action and staff, and opens the full details of any event.
 
 ## Screenshot
