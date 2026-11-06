@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "DATE-PICKER-SCALE",
   "title": "Date exception fields and calendar at the normal compact scale",
-  "status": "in_progress",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "fix/date-picker-scale",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/date-picker-scale",
   "claimId": "9b5ea4a6-2456-4d76-aa06-0f6e5d71f6c4",
   "startedAt": "2026-11-04T16:14:16.3992183+05:00",
-  "updatedAt": "2026-11-06T21:20:33.8327649+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-11-06T22:17:28.8124691+05:00",
+  "completedAt": "2026-11-06T22:17:28.8124691+05:00",
   "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "Different files: only the shared date calendar size and the date exception fields; 441 and 563 do not touch them",
@@ -66,6 +66,8 @@ The date and time fields had no compact mode, so they took the 40px form height,
 - 2026-11-05T23:00:55.9465809+05:00 — Live check 2026-11-05 23:00: 9b874b0f4 still local only; branch is not on GitHub and the change is not in dev; no PR.
 - 2026-11-06T19:07:18.0947170+05:00 — Live check: 9b874b0f4 is still local with no PR. The branch is 320 commits behind dev, and a trial merge with dev is clean. After screenshot still owed.
 - 2026-11-06T21:20:33.8327649+05:00 — Live check 6 Nov 21:20: 9b874b0f4 is still local with no PR, and the branch is now 469 commits behind dev after the admin merges.
+- 2026-11-06T22:17:16.7380984+05:00 — Verified 2026-11-06: the change reached dev through PR 612 (SETTINGS-BY-ROLE copied it). date-calendar.tsx matches 9b874b0f4 exactly; all compact field changes in fields.tsx and settings-forms.tsx are in dev. No separate PR is needed.
+- 2026-11-06T22:17:28.8124691+05:00 — Task closed as completed: Delivered to dev through merged PR 612; verified against commit 9b874b0f4, so no separate PR is needed
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

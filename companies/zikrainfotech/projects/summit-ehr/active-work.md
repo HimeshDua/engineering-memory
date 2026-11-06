@@ -22,16 +22,6 @@
 - Fixes recorded: 4
 - Updated: 2026-11-06T22:05:11.4269033+05:00
 
-## DATE-PICKER-SCALE: Date exception fields and calendar at the normal compact scale
-
-- Status: In Progress
-- Related tasks: None
-- Branch: `fix/date-picker-scale`
-- Worktree: `/home/hems/projects/summit-ehr/.worktrees/date-picker-scale`
-- Change request: Not opened
-- Fixes recorded: 1
-- Updated: 2026-11-06T21:20:33.8327649+05:00
-
 ## SDEV-520: Remove animated grid texture from sign-in page
 
 - Status: Change Open
