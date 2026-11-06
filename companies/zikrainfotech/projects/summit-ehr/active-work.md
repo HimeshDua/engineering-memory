@@ -4,13 +4,13 @@
 
 ## SDEV-516: Simplify how the New appointment popup opens
 
-- Status: In Progress
+- Status: Change Open
 - Related tasks: None
 - Branch: `fix/sdev-516-appointment-popup-open`
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-516`
-- Change request: Not opened
-- Fixes recorded: 2
-- Updated: 2026-11-06T17:45:17.1059440+05:00
+- Change request: github #618 (open): https://github.com/Summit-EHR/summit-ehr/pull/618
+- Fixes recorded: 3
+- Updated: 2026-11-06T12:59:38Z
 
 ## SDEV-482: Create a clinic and its first admin in one step, then guide setup with a checklist and a cleaner Settings menu
 
