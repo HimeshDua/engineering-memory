@@ -10,7 +10,17 @@
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-520`
 - Change request: github #625 (open): https://github.com/Summit-EHR/summit-ehr/pull/625
 - Fixes recorded: 0
-- Updated: 2026-11-06T20:04:54.7970946+05:00
+- Updated: 2026-11-06T20:18:27.5062113+05:00
+
+## SDEV-514: Clinic Settings and Organization Logos: show staff photos
+
+- Status: In Progress
+- Related tasks: None
+- Branch: `feat/sdev-514-staff-photos`
+- Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-514-staff-photos`
+- Change request: Not opened
+- Fixes recorded: 2
+- Updated: 2026-11-06T20:14:24.9223650+05:00
 
 ## DATE-PICKER-SCALE: Date exception fields and calendar at the normal compact scale
 
@@ -21,13 +31,3 @@
 - Change request: Not opened
 - Fixes recorded: 1
 - Updated: 2026-11-06T19:07:18.0947170+05:00
-
-## SDEV-514: Clinic Settings and Organization Logos: show staff photos
-
-- Status: In Progress
-- Related tasks: None
-- Branch: `feat/sdev-514-staff-photos`
-- Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-514-staff-photos`
-- Change request: Not opened
-- Fixes recorded: 0
-- Updated: 2026-11-06T19:06:13.1341763+05:00

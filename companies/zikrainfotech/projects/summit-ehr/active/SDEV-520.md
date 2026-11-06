@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-520",
   "claimId": "71d1521c-def7-4697-9e19-6038530108bb",
   "startedAt": "2026-11-06T19:56:08.6925627+05:00",
-  "updatedAt": "2026-11-06T20:04:54.7970946+05:00",
+  "updatedAt": "2026-11-06T20:18:27.5062113+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "fix/sdev-520-remove-auth-grid-texture",
     "title": "SDEV-520: Remove the square texture from the sign-in pages",
-    "updatedAt": "2026-11-06T15:04:33Z",
+    "updatedAt": "2026-11-06T15:18:00Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -77,6 +77,8 @@ No fixes recorded yet.
 - 2026-11-06T20:00:04.1828457+05:00 — Committed eca794de7 on fix/sdev-520-remove-auth-grid-texture in .worktrees/sdev-520. Not pushed; no PR yet.
 - 2026-11-06T20:00:16.1216105+05:00 — Before screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-02\SDEV-520-before.png
 - 2026-11-06T20:04:54.7970946+05:00 — Pushed fdb9a4309 and opened PR 625 against dev. After screenshot still to come.
+- 2026-11-06T20:18:24.5613918+05:00 — After screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-02\SDEV-520-after.png
+- 2026-11-06T20:18:27.5062113+05:00 — Needs review: PR 625 is open against dev, not draft, with before and after images in its description; waiting for a reviewer.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -101,13 +103,12 @@ Review notes:
 - A new test renders the auth layout and fails if a square texture or any second canvas comes back.
 - A Codex review (gpt-6.1-sol, xhigh) found one leftover, the unused pause event, and it is fixed in this commit.
 
-The before screenshot is on the ticket. The after screenshot will follow.
+The sign-in page before and after. Before, a faint grid of squares showed behind the form and over the stage:
 
-<!-- codesmith:footer -->
----
-<a href="https://backend.blacksmith.sh/track/enable-autofix?expires=1796569473&installation_model_id=432349&pr_number=625&ref=codesmith_pr_footer&repository=Summit-EHR%2Fsummit-ehr&return_to=https%3A%2F%2Fgithub.com%2FSummit-EHR%2Fsummit-ehr%2Fpull%2F625&signature=bc3d3cb9697522f7dbb3facd7290dfcb0e5074636777e1e7e4c5894b8cb12bd1"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-light.svg"><img alt="Autofix with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark-3x.png" width="190" height="28"></picture></a>
-<sup><a href="https://app.blacksmith.sh/Summit-EHR/codesmith/summit-ehr/pr/625?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
+![Sign-in page before the change, with the square texture](https://github.com/user-attachments/assets/989a89f0-7307-4221-a492-5662f2236cf1)
 
-<!-- codesmith:autofix:disabled -->
-<!-- /codesmith:footer -->
+After, both halves are plain:
+
+![Sign-in page after the change, with no square texture](https://github.com/user-attachments/assets/c4621de9-0a47-4151-9915-a2ae36da7b59)
+
 <!-- engineering-memory:change-description:end -->
