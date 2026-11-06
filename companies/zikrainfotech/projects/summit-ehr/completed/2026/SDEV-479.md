@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-479",
   "title": "Make the audit log name real people and fill the screen",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "fix/sdev-479-audit-log",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-479",
   "claimId": "f0a29a5f-694c-4aad-ba58-5944dc892f29",
   "startedAt": "2026-11-04T20:21:39.9785978+05:00",
-  "updatedAt": "2026-11-06T10:26:47Z",
-  "completedAt": null,
+  "updatedAt": "2026-11-06T10:44:51Z",
+  "completedAt": "2026-11-06T10:44:51Z",
   "fixCount": 5,
   "relatedTaskIds": [],
   "overlapDecision": "Keyword noise from staff/member; no open PR changes the audit page or listAuditEvents except stale draft umbrellas 414 and 394",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "588",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/588",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "fix/sdev-479-audit-log",
     "title": "SDEV-479: name real people in the audit log and reach older events",
-    "updatedAt": "2026-11-06T10:26:47Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-11-06T10:44:54Z",
+    "mergedAt": "2026-11-06T10:44:51Z",
+    "closedAt": "2026-11-06T10:44:51Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -123,6 +123,7 @@ formatAuditEvent kept only the reference type, read entity[0] which is usually t
 - 2026-11-06T15:25:40.3510679+05:00 — Ready for review: PR 588 is at a899e2b64, CI green, mergeable, all nine review comments from Abdullah answered.
 - 2026-11-06T15:25:42.8159742+05:00 — Sheet screenshot in the PR description is out of date; retake needs the side stack started.
 - 2026-11-06T15:26:50.9744746+05:00 — After screenshot (richer detail sheet): C:\Users\User\Pictures\demo-shots\week-of-2026-11-02\SDEV-479-after-5.png
+- 2026-11-06T10:44:51Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

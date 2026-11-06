@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/settings-by-role",
   "claimId": "5fed9b04-5eaa-4aba-9066-e744c15a7e5d",
   "startedAt": "2026-11-05T20:01:34.1897735+05:00",
-  "updatedAt": "2026-11-06T15:24:02.1057524+05:00",
+  "updatedAt": "2026-11-06T10:51:24Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/settings-by-role",
     "title": "SDEV-513: give each role its own Settings and handle 100+ clinics",
-    "updatedAt": "2026-11-06T10:15:05Z",
+    "updatedAt": "2026-11-06T10:51:24Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -79,6 +79,7 @@ No fixes recorded yet.
 - 2026-11-05T23:01:45.6466204+05:00 — Live check 2026-11-05 23:00: PR 612 head d4bc0ae71 is mergeable; check passed, validate failed; no review yet.
 - 2026-11-06T15:04:37.6567713+05:00 — Merged dev into PR 612 (no conflicts), removed duplicate sidebar and scheduling code, fixed stale packet usage stack test. Pushed.
 - 2026-11-06T15:24:02.1057524+05:00 — Needs review: PR 612 open against dev at 0e66f6015, with dev merged and no conflicts. Fixed the date-dependent live visits test. CI had 1 passed and 1 running with no failures at last read; not confirmed green. Contains PR 603. After screenshot and the review video are still owed.
+- 2026-11-06T15:51:26.2196354+05:00 — Merged latest dev into PR 612. One conflict in use-navigation-context: kept the dev audit rule (clinic admins only) and this branch schedule fields. Pushed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
