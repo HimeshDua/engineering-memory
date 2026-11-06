@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-479",
   "claimId": "f0a29a5f-694c-4aad-ba58-5944dc892f29",
   "startedAt": "2026-11-04T20:21:39.9785978+05:00",
-  "updatedAt": "2026-11-06T15:25:45.2944247+05:00",
+  "updatedAt": "2026-11-06T15:26:05.6917254+05:00",
   "completedAt": null,
   "fixCount": 5,
   "relatedTaskIds": [],
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-The audit log now names the person who acted and the patient or record involved, and reaches events past the newest 100.
+Clinic admins get an audit log that names real people and records, pages past the newest 100, filters by date, action and person, and opens each event in a detail sheet.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
