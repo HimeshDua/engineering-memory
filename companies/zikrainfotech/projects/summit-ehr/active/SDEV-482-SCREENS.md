@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-482-fe-shell",
   "claimId": "2a11171f-6114-4517-903f-d7706f6c7dde",
   "startedAt": "2026-11-06T21:23:06.2016715+05:00",
-  "updatedAt": "2026-11-06T16:35:19Z",
+  "updatedAt": "2026-11-06T22:09:14.3011492+05:00",
   "completedAt": null,
-  "fixCount": 5,
+  "fixCount": 6,
   "relatedTaskIds": [],
   "overlapDecision": "Continues SDEV-482, which closed itself when backend PR 599 merged; PRs 620 to 623 are still open and need a live record",
   "changeRequest": {
@@ -62,6 +62,7 @@ No root cause: this is new work. SDEV-482 closed itself at 19:46 on 6 Nov when i
 3. Clinics table with status, setup and 30 day visits, plus one-step create and full edit dialogs (PR 622).
 4. Clinic page with Overview, Services, Staff, Setup and Activity (PR 623).
 5. All 7 Astra review findings fixed and pushed to their PRs, including the ZIP lookup timezone overwrite and clinic chart dates.
+6. Dedupe pass on all four PRs: 49 files, 746 fewer lines net. Added lines against dev went from 9,869 to 9,122.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -74,6 +75,10 @@ No root cause: this is new work. SDEV-482 closed itself at 19:46 on 6 Nov when i
 - CI: PRs 620 to 623 passed validate and check on their pushed heads on 6 Nov.
 - Astra xhigh review of the stack: 7 medium findings, each checked against code, then fixed and pushed.
 - Not done: nobody has reviewed PRs 620 to 623 yet. The dedupe commits below have not been through CI.
+- CI after the dedupe: PRs 620 to 623 passed validate and check on heads 04189238c, 00938f5fe, 9533cdc82 and 054f32dc8 on 6 Nov. This replaces the earlier line saying the dedupe commits had not been through CI.
+- Before the push, each branch passed typecheck, lint and biome check. Tests passed 167, 194, 234 and 258, with 0 failed.
+- Astra xhigh review of the dedupe pass found nothing. It read the code only and did not run it.
+- Not done: Dashboard charts have not been rechecked in light and dark since the last chart colour cut.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -85,6 +90,10 @@ No root cause: this is new work. SDEV-482 closed itself at 19:46 on 6 Nov when i
 - 2026-11-06T21:25:55.1455841+05:00 — PR 621 has no Dashboard screenshot yet. PRs 620, 622 and 623 reuse PR 574 shots with first admin names hidden.
 - 2026-11-06T21:25:59.8490545+05:00 — Demo mode serves the admin branch on :3000 from .worktrees/sdev-482-demo. The screens live in worktrees sdev-482-fe and sdev-482-fe1, not the worktree path in this record.
 - 2026-11-06T21:26:04.5591275+05:00 — Artifacts: Admin Console Backend Comic https://claude.ai/artifact/9cWXjNt2h2HUvVqjfPvCpD (public); prototypes are linked in closed record SDEV-482.
+- 2026-11-06T22:08:48.1749738+05:00 — Ready for review: PRs 620 to 623 are pushed, green and merge clean, and the dedupe is on all four. Nobody has reviewed them yet. Status stays change_open, the engine status for an open PR waiting on review; needs_review only means a PR closed without merge.
+- 2026-11-06T22:08:50.6489309+05:00 — Validate on PR 621 hit the 20 minute limit once, stalled in a scripts/pr-video test this stack does not touch. A second run on the same commit passed, and so did the rerun.
+- 2026-11-06T22:08:53.1903949+05:00 — Demo mode is off. :3000 now runs next dev from .worktrees/sdev-482-demo at 39c425933, which does not have the dedupe. Agent runtime, Medplum app and LiveKit are still stopped.
+- 2026-11-06T22:09:14.3011492+05:00 — After screenshots: C:\Users\User\Pictures\demo-shots\week-of-2026-11-02\SDEV-482-clinics-after.png, SDEV-482-overview-after.png, SDEV-482-activity-after.png and SDEV-482-edit-details-after.png. They predate the dedupe.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
