@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-482",
   "title": "Create a clinic and its first admin in one step, then guide setup with a checklist and a cleaner Settings menu",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "feat/sdev-482-admin-console",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-482-admin",
   "claimId": "ba660c35-f54a-4302-8b07-872be60a00f1",
   "startedAt": "2026-11-02T17:20:16.0392688+05:00",
-  "updatedAt": "2026-11-06T14:46:17Z",
-  "completedAt": null,
+  "updatedAt": "2026-11-06T14:46:46Z",
+  "completedAt": "2026-11-06T14:46:46Z",
   "fixCount": 5,
   "relatedTaskIds": [],
   "overlapDecision": "Open PRs match only on broad words (settings, clinic); none touch the admin console, createClinic or the settings nav grouping",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "599",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/599",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "feat/sdev-482-admin-11-resend",
     "title": "[11/11] SDEV-482: resend a pending invite",
-    "updatedAt": "2026-11-06T14:46:17Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-11-06T14:46:49Z",
+    "mergedAt": "2026-11-06T14:46:46Z",
+    "closedAt": "2026-11-06T14:46:46Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -231,6 +231,8 @@ Create had no ordered, repeatable steps, so a later failure left a half made cli
 - 2026-11-06T19:39:59.5259889+05:00 — Chained the remaining split PRs #592 > #595 > #596 > #597 > #598 > #599 so in-order merges cannot conflict; #592 retargeted to dev, Merge order sections updated; simulated in-order merge into dev is clean.
 - 2026-11-06T19:46:11.1929919+05:00 — Admin branch merged with dev at 39c425933, local only. Demo mode serves it on :3000 from .worktrees/sdev-482-demo. Backups: .tmp/backups/before-admin-demo-20261106-1919-*. Dropped 2 leftover duplicate indexes so migrations could run.
 - 2026-11-06T19:46:17.2703294+05:00 — PR descriptions for #620 to #623 rewritten with context; reused #574 screenshots (synthetic, First admin names hidden). No Dashboard screenshot exists yet, so #621 has none.
+- 2026-11-06T19:52:25.0275527+05:00 — CI test failures fixed on #620 to #623: stale initials checks and raw colours in the chart test. Astra xhigh review of the stack finished: 7 medium findings, not yet checked against code or fixed; none in sidebar, picker, access or shared table.
+- 2026-11-06T14:46:46Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
