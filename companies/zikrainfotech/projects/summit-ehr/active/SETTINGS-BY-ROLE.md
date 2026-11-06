@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/settings-by-role",
   "claimId": "5fed9b04-5eaa-4aba-9066-e744c15a7e5d",
   "startedAt": "2026-11-05T20:01:34.1897735+05:00",
-  "updatedAt": "2026-11-06T09:48:52Z",
+  "updatedAt": "2026-11-06T10:04:25Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/settings-by-role",
     "title": "SDEV-513: give each role its own Settings and handle 100+ clinics",
-    "updatedAt": "2026-11-06T09:48:52Z",
+    "updatedAt": "2026-11-06T10:04:25Z",
     "mergedAt": null,
     "closedAt": null
   }
