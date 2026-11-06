@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-482-admin",
   "claimId": "ba660c35-f54a-4302-8b07-872be60a00f1",
   "startedAt": "2026-11-02T17:20:16.0392688+05:00",
-  "updatedAt": "2026-11-06T14:39:53Z",
+  "updatedAt": "2026-11-06T14:46:17Z",
   "completedAt": null,
   "fixCount": 5,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/sdev-482-admin-11-resend",
     "title": "[11/11] SDEV-482: resend a pending invite",
-    "updatedAt": "2026-11-06T14:39:53Z",
+    "updatedAt": "2026-11-06T14:46:17Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -72,6 +72,11 @@ Create had no ordered, repeatable steps, so a later failure left a half made cli
 - A first admin is found by the email they sign in with, in one lookup. Medplum refuses a second membership for one email in a project, and staff can change a contact email. Someone at another clinic gets this clinic too and keeps the other.
 - PR 592 uses the first finished visit, not a saved date, so a clinic at 6 of 6 with no patients can drop back to Setting up. PR 598 treats a failed history read as no claim and flags the list as possibly short.
 - PRs 592 and 598 use helper bases feat/sdev-482-admin-base-1-2 and feat/sdev-482-admin-base-4-9, so their diffs show only their own work. Retarget both to dev once their parents merge.
+- Frontend split by page into 4 stacked PRs: #620 shell, #621 dashboard, #622 clinics, #623 detail. Base feat/sdev-482-admin-fe-base holds dev plus open backend PRs so each diff is frontend only.
+- Seed names commit bfafca497 and the blur trial stay out of the split. Seed data stays on the admin branch for the demo.
+- PR 1 keeps nav.ts whole and adds a tiny /admin redirect to Clinics; PR 2 replaces it with the Dashboard.
+- Console sign-in and Exit to Summit admin moved from a dropdown onto dev ClinicPicker, which gained optional title and exit props. Tinted clinic mark kept, with dev lazy logo reads.
+- Migrations renumbered to 0045 and 0046 after dev 0043 and 0044; dev now carries the same names.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -104,6 +109,7 @@ Create had no ordered, repeatable steps, so a later failure left a half made cli
 - Review check on 2026-11-06: all 37 of Abdullah's threads read against the code on each PR. 36 are done, and PR 599 comment 1 waits on #578. This was a code read, not a test rerun.
 - CI live check: PRs 589 to 597 and 599 pass check and validate. PR 598 validate was cancelled at its Test step after 20 minutes on 7e65737e3, so PR 598 has no full pass on its head.
 - Correction: dev was merged into PRs 589 and 592 to 599 at 19:12, so the CI live check above is out of date. Those new heads pass check, and validate is still running on them.
+- Frontend split: per-branch typecheck, lint errors and changed test files passed (80, 29, 66, 21 tests); 4/4 tip differs from admin source only in seed files. After the final backend merge only the tip typecheck was rerun. Astra xhigh review running.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -223,6 +229,8 @@ Create had no ordered, repeatable steps, so a later failure left a half made cli
 - 2026-11-06T19:35:54.7150404+05:00 — Frontend split built locally on feat/sdev-482-admin-fe-1-shell to 4-detail over fe-base; not pushed. Admin branch merged with dev at 39c425933, demo runs from .worktrees/sdev-482-demo.
 - 2026-11-06T19:39:10.3937586+05:00 — Frontend split PRs opened: #620 shell, #621 dashboard, #622 clinics, #623 detail, stacked on feat/sdev-482-admin-fe-base. #589, #590, #591, #593, #594 merged to dev by Abdullah.
 - 2026-11-06T19:39:59.5259889+05:00 — Chained the remaining split PRs #592 > #595 > #596 > #597 > #598 > #599 so in-order merges cannot conflict; #592 retargeted to dev, Merge order sections updated; simulated in-order merge into dev is clean.
+- 2026-11-06T19:46:11.1929919+05:00 — Admin branch merged with dev at 39c425933, local only. Demo mode serves it on :3000 from .worktrees/sdev-482-demo. Backups: .tmp/backups/before-admin-demo-20261106-1919-*. Dropped 2 leftover duplicate indexes so migrations could run.
+- 2026-11-06T19:46:17.2703294+05:00 — PR descriptions for #620 to #623 rewritten with context; reused #574 screenshots (synthetic, First admin names hidden). No Dashboard screenshot exists yet, so #621 has none.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
