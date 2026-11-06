@@ -10,7 +10,17 @@
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-482-admin`
 - Change request: github #599 (open): https://github.com/Summit-EHR/summit-ehr/pull/599
 - Fixes recorded: 3
-- Updated: 2026-11-06T18:36:53.3378641+05:00
+- Updated: 2026-11-06T18:39:23.1690104+05:00
+
+## SDEV-474: Duplicate Patient Title
+
+- Status: In Progress
+- Related tasks: None
+- Branch: `fix/sdev-474-duplicate-patients-title`
+- Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-474`
+- Change request: Not opened
+- Fixes recorded: 0
+- Updated: 2026-11-06T18:37:55.8886633+05:00
 
 ## SDEV-516: Simplify how the New appointment popup opens
 
