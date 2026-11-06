@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-482-admin",
   "claimId": "ba660c35-f54a-4302-8b07-872be60a00f1",
   "startedAt": "2026-11-02T17:20:16.0392688+05:00",
-  "updatedAt": "2026-11-06T14:39:01Z",
+  "updatedAt": "2026-11-06T14:39:53Z",
   "completedAt": null,
   "fixCount": 5,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/sdev-482-admin-11-resend",
     "title": "[11/11] SDEV-482: resend a pending invite",
-    "updatedAt": "2026-11-06T14:39:01Z",
+    "updatedAt": "2026-11-06T14:39:53Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -222,6 +222,7 @@ Create had no ordered, repeatable steps, so a later failure left a half made cli
 - 2026-11-06T19:30:38.9703457+05:00 — #589, #590, #591, #593, #594 merged to dev on 2026-11-06; merged dev into #595-#597, #599 and through base-4-9 into #598, keeping every route on both sides. #592 still targets base-1-2 and conflicts with dev.
 - 2026-11-06T19:35:54.7150404+05:00 — Frontend split built locally on feat/sdev-482-admin-fe-1-shell to 4-detail over fe-base; not pushed. Admin branch merged with dev at 39c425933, demo runs from .worktrees/sdev-482-demo.
 - 2026-11-06T19:39:10.3937586+05:00 — Frontend split PRs opened: #620 shell, #621 dashboard, #622 clinics, #623 detail, stacked on feat/sdev-482-admin-fe-base. #589, #590, #591, #593, #594 merged to dev by Abdullah.
+- 2026-11-06T19:39:59.5259889+05:00 — Chained the remaining split PRs #592 > #595 > #596 > #597 > #598 > #599 so in-order merges cannot conflict; #592 retargeted to dev, Merge order sections updated; simulated in-order merge into dev is clean.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -247,7 +248,8 @@ This adds `POST /v1/admin/clinics/:id/staff/:membershipId/resend-invite`. A Summ
 
 ## Merge order
 
-Needs [1/11], and this PR's base is that branch. Retarget to `dev` once it merges. Independent of the other area PRs. Sibling PRs add routes on neighbouring lines in `app.ts`. The second to merge takes a small conflict, so keep both sides.
+Merge after [10/11]. The six remaining PRs form a chain: [4/11] → [7/11] → [8/11] → [9/11] → [10/11] → [11/11]. This PR's base is the [10/11] branch, so the diff shows only this work, and GitHub moves it to `dev` when that branch is deleted. Merge in this order, with a merge commit, not squash.
+
 
 
 
