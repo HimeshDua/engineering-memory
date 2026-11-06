@@ -4,13 +4,13 @@
 
 ## SDEV-520: Remove animated grid texture from sign-in page
 
-- Status: In Progress
+- Status: Change Open
 - Related tasks: None
 - Branch: `fix/sdev-520-remove-auth-grid-texture`
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-520`
-- Change request: Not opened
+- Change request: github #625 (open): https://github.com/Summit-EHR/summit-ehr/pull/625
 - Fixes recorded: 0
-- Updated: 2026-11-06T20:00:16.1216105+05:00
+- Updated: 2026-11-06T20:04:54.7970946+05:00
 
 ## DATE-PICKER-SCALE: Date exception fields and calendar at the normal compact scale
 
