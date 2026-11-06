@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-513",
   "title": "Sidebar drill-in navigation (EA)",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "feat/sdev-513-sidebar-ea",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-513-sidebar-ea",
   "claimId": "96a7abce-3957-4c67-b520-e1b51e47e15e",
   "startedAt": "2026-11-05T16:18:28.5836924+05:00",
-  "updatedAt": "2026-11-05T19:58:16.9050286+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-11-06T11:11:32Z",
+  "completedAt": "2026-11-06T11:11:32Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "No open PR redesigns the sidebar; 579, 574 and 568 only share nav, settings shell and chart page files, so conflicts are possible but the work is different",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "603",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/603",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "feat/sdev-513-sidebar-ea",
     "title": "SDEV-513: move navigation into one sidebar",
-    "updatedAt": "2026-11-05T14:57:43Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-11-06T11:11:35Z",
+    "mergedAt": "2026-11-06T11:11:32Z",
+    "closedAt": "2026-11-06T11:11:32Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -86,6 +86,7 @@ No fixes recorded yet.
 - 2026-11-05T19:46:18.5385971+05:00 — Account menu now a short fixed list; clinic switching moved to a searchable picker that shows 30 clinics and searches the rest. Not pushed yet.
 - 2026-11-05T19:49:25.3218066+05:00 — Finished Get started now redirects to the first settings page, or to Schedule from sign-in. Not pushed yet.
 - 2026-11-05T19:58:16.9050286+05:00 — Pushed provider Settings trim, clinic picker and Get started redirect to PR 603; PR text updated; none browser-checked. Role-by-role Settings prototype published as an artifact, no code.
+- 2026-11-06T11:11:32Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

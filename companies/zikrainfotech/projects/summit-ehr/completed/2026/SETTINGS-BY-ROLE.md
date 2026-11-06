@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "SETTINGS-BY-ROLE",
   "title": "Settings shaped per staff role",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "feat/settings-by-role",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/settings-by-role",
   "claimId": "5fed9b04-5eaa-4aba-9066-e744c15a7e5d",
   "startedAt": "2026-11-05T20:01:34.1897735+05:00",
-  "updatedAt": "2026-11-06T10:59:27Z",
-  "completedAt": null,
+  "updatedAt": "2026-11-06T11:11:30Z",
+  "completedAt": "2026-11-06T11:11:30Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Follow-up to SDEV-513 on its own branch: new My availability and Clinic info pages, stacked on PR 603",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "612",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/612",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "feat/settings-by-role",
     "title": "SDEV-513: give each role its own Settings and handle 100+ clinics",
-    "updatedAt": "2026-11-06T10:59:27Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-11-06T11:11:33Z",
+    "mergedAt": "2026-11-06T11:11:30Z",
+    "closedAt": "2026-11-06T11:11:30Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -81,6 +81,7 @@ No fixes recorded yet.
 - 2026-11-06T15:24:02.1057524+05:00 — Needs review: PR 612 open against dev at 0e66f6015, with dev merged and no conflicts. Fixed the date-dependent live visits test. CI had 1 passed and 1 running with no failures at last read; not confirmed green. Contains PR 603. After screenshot and the review video are still owed.
 - 2026-11-06T15:51:26.2196354+05:00 — Merged latest dev into PR 612. One conflict in use-navigation-context: kept the dev audit rule (clinic admins only) and this branch schedule fields. Pushed.
 - 2026-11-06T15:59:31.8420900+05:00 — Review fix: My availability now uses the same member and provider rule as the scheduling API, so a clinic admin tagged as a provider no longer gets it. Regression tests added. Pushed.
+- 2026-11-06T11:11:30Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
