@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-514-staff-photos",
   "claimId": "f6bc99f0-1df4-4411-8b8e-95b0841b6cf1",
   "startedAt": "2026-11-06T19:06:13.1341763+05:00",
-  "updatedAt": "2026-11-06T15:41:48Z",
+  "updatedAt": "2026-11-06T20:43:50.7138700+05:00",
   "completedAt": null,
   "fixCount": 4,
   "relatedTaskIds": [],
@@ -78,6 +78,7 @@ Most staff access policies can read only their own Practitioner, so the browser 
 - Browser on port 3002 at the final commit, no workaround: 25 photos on Schedule, 2 on Team, none broken, no console errors; the user confirmed both pages in their own browser.
 - Astra xhigh review found two real medium issues, both fixed with failing tests first; its recheck of those two fixes found no defects. The later reshaping for PR 620 and the parser phone fix were not re-reviewed by Astra.
 - Not browser tested: a real staff message photo, the video call tile, and live refresh after a photo change, which has DOM test cover only.
+- Also not browser tested: the provider avatar in the booking picker.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -89,6 +90,7 @@ Most staff access policies can read only their own Practitioner, so the browser 
 - 2026-11-06T20:14:24.9223650+05:00 — After screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-02\SDEV-514-after-2.png
 - 2026-11-06T20:43:03.8577004+05:00 — PR 626 is open and mergeable into dev. It adds conflicts only to teammate PRs 578 and 579, which already conflict with dev: today-workspace.tsx, and team-table.tsx for 579.
 - 2026-11-06T20:43:06.2706977+05:00 — Follow-ups: staging needs NEXT_PUBLIC_MEDPLUM_STORAGE_URL checked; part 2 is patient-side photos; part 3 is the Public links move, where the Online booking location is still undecided.
+- 2026-11-06T20:43:50.7138700+05:00 — PR 626 has no screenshots: the upload to GitHub was blocked by a permission check, so the user decides whether to add them by hand.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
