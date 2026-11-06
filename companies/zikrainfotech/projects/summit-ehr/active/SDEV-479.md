@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-479",
   "claimId": "f0a29a5f-694c-4aad-ba58-5944dc892f29",
   "startedAt": "2026-11-04T20:21:39.9785978+05:00",
-  "updatedAt": "2026-11-06T09:46:42Z",
+  "updatedAt": "2026-11-06T15:04:13.7021478+05:00",
   "completedAt": null,
   "fixCount": 5,
   "relatedTaskIds": [],
@@ -116,6 +116,7 @@ formatAuditEvent kept only the reference type, read entity[0] which is usually t
 - 2026-11-06T14:32:25.2596404+05:00 — Filters and detail sheet pushed to PR 588 at 27aae26e6; CI result not yet checked.
 - 2026-11-06T14:46:03.8006848+05:00 — Optimization commit local, not pushed: audit page payload 29.5 KB to 13.5 KB, team read moved off page load. Duplicate requests on hard load seen across session and audit calls; cause not confirmed.
 - 2026-11-06T14:46:47.3654949+05:00 — Optimization pushed to PR 588 at 353484447; CI result for this commit not yet checked.
+- 2026-11-06T15:04:13.7021478+05:00 — Event sheet now shows role, type, chart link, event ID copy and All events by; committed locally, not pushed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

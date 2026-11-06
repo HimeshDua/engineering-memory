@@ -10,7 +10,17 @@
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-482-admin`
 - Change request: github #599 (open): https://github.com/Summit-EHR/summit-ehr/pull/599
 - Fixes recorded: 3
-- Updated: 2026-11-06T15:00:23.3878110+05:00
+- Updated: 2026-11-06T15:04:17.6530914+05:00
+
+## SDEV-479: Make the audit log name real people and fill the screen
+
+- Status: Change Open
+- Related tasks: None
+- Branch: `fix/sdev-479-audit-log`
+- Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-479`
+- Change request: github #588 (open): https://github.com/Summit-EHR/summit-ehr/pull/588
+- Fixes recorded: 5
+- Updated: 2026-11-06T15:04:13.7021478+05:00
 
 ## SETTINGS-BY-ROLE: Settings shaped per staff role
 
@@ -21,16 +31,6 @@
 - Change request: github #612 (open): https://github.com/Summit-EHR/summit-ehr/pull/612
 - Fixes recorded: 0
 - Updated: 2026-11-06T09:48:52Z
-
-## SDEV-479: Make the audit log name real people and fill the screen
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `fix/sdev-479-audit-log`
-- Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-479`
-- Change request: github #588 (open): https://github.com/Summit-EHR/summit-ehr/pull/588
-- Fixes recorded: 5
-- Updated: 2026-11-06T09:46:42Z
 
 ## DATE-PICKER-SCALE: Date exception fields and calendar at the normal compact scale
 
