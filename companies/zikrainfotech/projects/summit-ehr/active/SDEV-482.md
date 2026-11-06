@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-482-admin",
   "claimId": "ba660c35-f54a-4302-8b07-872be60a00f1",
   "startedAt": "2026-11-02T17:20:16.0392688+05:00",
-  "updatedAt": "2026-11-06T19:28:21.4938435+05:00",
+  "updatedAt": "2026-11-06T19:30:38.9703457+05:00",
   "completedAt": null,
   "fixCount": 5,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/sdev-482-admin-11-resend",
     "title": "[11/11] SDEV-482: resend a pending invite",
-    "updatedAt": "2026-11-06T14:19:23Z",
+    "updatedAt": "2026-11-06T14:28:47Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -219,6 +219,7 @@ Create had no ordered, repeatable steps, so a later failure left a half made cli
 - 2026-11-06T19:13:54.9294297+05:00 — Archive: 48 files now sit under this task in the work-file archive, including both plans, the latest comic, all console prototypes and the week's screenshots. All new entries stay unknown sensitivity.
 - 2026-11-06T19:15:11.6889448+05:00 — CI update: the dev merge gave PRs 589 and 592 to 599 new heads, with check green and validate running. PRs 590 and 591 keep their green heads. The PR 598 rerun note above no longer applies, because the new push runs CI again.
 - 2026-11-06T19:28:21.4938435+05:00 — Merge update: PRs 589, 590, 591, 593 and 594 merged to dev on 6 Nov. PRs 595, 596, 597 and 599 now conflict with dev. PRs 592 and 598 stay open on stack branches. PR 578 is still open.
+- 2026-11-06T19:30:38.9703457+05:00 — #589, #590, #591, #593, #594 merged to dev on 2026-11-06; merged dev into #595-#597, #599 and through base-4-9 into #598, keeping every route on both sides. #592 still targets base-1-2 and conflicts with dev.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
