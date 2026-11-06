@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-479",
   "claimId": "f0a29a5f-694c-4aad-ba58-5944dc892f29",
   "startedAt": "2026-11-04T20:21:39.9785978+05:00",
-  "updatedAt": "2026-11-06T09:30:58Z",
+  "updatedAt": "2026-11-06T09:32:21Z",
   "completedAt": null,
   "fixCount": 5,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "fix/sdev-479-audit-log",
     "title": "SDEV-479: name real people in the audit log and reach older events",
-    "updatedAt": "2026-11-06T09:30:58Z",
+    "updatedAt": "2026-11-06T09:32:21Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -113,6 +113,7 @@ formatAuditEvent kept only the reference type, read entity[0] which is usually t
 - 2026-11-06T14:31:07.4577107+05:00 — After screenshot (filter menu): C:\Users\User\Pictures\demo-shots\week-of-2026-11-02\SDEV-479-after-3.png
 - 2026-11-06T14:31:11.4188004+05:00 — After screenshot (detail sheet, taken before the Result line was removed): C:\Users\User\Pictures\demo-shots\week-of-2026-11-02\SDEV-479-after-4.png
 - 2026-11-06T14:31:15.8491941+05:00 — PR 588 description updated with filters, detail sheet, clinic-admin access and stored delete names; the filter and sheet commits are still local until pushed.
+- 2026-11-06T14:32:25.2596404+05:00 — Filters and detail sheet pushed to PR 588 at 27aae26e6; CI result not yet checked.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
