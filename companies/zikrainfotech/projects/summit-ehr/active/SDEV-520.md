@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-520",
   "claimId": "71d1521c-def7-4697-9e19-6038530108bb",
   "startedAt": "2026-11-06T19:56:08.6925627+05:00",
-  "updatedAt": "2026-11-06T20:18:27.5062113+05:00",
+  "updatedAt": "2026-11-06T21:02:59.1653122+05:00",
   "completedAt": null,
-  "fixCount": 0,
+  "fixCount": 2,
   "relatedTaskIds": [],
   "overlapDecision": "Keyword matches only: open PRs 393/441/489/524/620 are umbrella or unrelated edits and none touch auth-pixel-field; historical auth tasks are merged",
   "changeRequest": {
@@ -53,11 +53,13 @@ AuthPixelField was mounted in AuthLayout (form side) and AuthStage (stage), so e
 - Deleted AuthPixelField and its .auth-pixels CSS and removed relative isolate from the form column, which commit 9733adde2 added only for it.
 - Kept the stage WebGL colour field, its Pause button and auth-motion.ts (the pause choice is still used); the shader's static dither grain is not a grid and stays to avoid banding.
 - Marketing and landing pages have their own grid or dot backgrounds; left alone (hash-pinned files, colours untouchable) and reported instead.
+- 2026-11-06 the user reviewed the after screenshot and said everything is good; the faint static grain in the stage shader was flagged as possible leftover texture and left as it is.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
-No fixes recorded yet.
+1. Removed the square texture: deleted AuthPixelField and its two mounts (auth layout form side, auth stage), the .auth-pixels CSS and the relative isolate on the form column, so sign-in, forgot password, reset password and the session error page are plain.
+2. Removed the pause event in auth-motion.ts, found by the Codex review: the pixel field was its only listener. The Pause button and the saved choice still work.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -69,6 +71,8 @@ No fixes recorded yet.
 <!-- engineering-memory:verification:start -->
 - New test failed before the change and passes after; bun test of apps/web auth tests (42 pass); stack tests ui-policy, token-usage, ui-tokens, design-theme, signin-copy (22 pass); biome check, stylelint on globals.css and tsc --build all exit 0. No browser check: stack not started.
 - Codex gpt-6.1-sol xhigh review (read-only, 134s) found one real low issue: the pause event had no listener left. Removed it, amended the commit, reran biome, auth tests (42 pass) and tsc, all exit 0.
+- Update: the branch ran in a side web container on :3003 and /signin returned 200; the user's after screenshot of /signin shows no square texture. The agent's own browser capture did not complete (default profile redirected to /schedule), so that screenshot is the user's. Container stopped and removed afterwards.
+- CI on PR 625 head fdb9a4309: validate and check both succeeded; no review comments or reviews yet.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -79,6 +83,7 @@ No fixes recorded yet.
 - 2026-11-06T20:04:54.7970946+05:00 — Pushed fdb9a4309 and opened PR 625 against dev. After screenshot still to come.
 - 2026-11-06T20:18:24.5613918+05:00 — After screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-02\SDEV-520-after.png
 - 2026-11-06T20:18:27.5062113+05:00 — Needs review: PR 625 is open against dev, not draft, with before and after images in its description; waiting for a reviewer.
+- 2026-11-06T21:02:59.1653122+05:00 — Both screenshots archived under SDEV-520 (safe, local only, not approved for export). Record is ready for review; PR 625 open and waiting for a reviewer.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
