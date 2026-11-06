@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-479",
   "claimId": "f0a29a5f-694c-4aad-ba58-5944dc892f29",
   "startedAt": "2026-11-04T20:21:39.9785978+05:00",
-  "updatedAt": "2026-11-06T15:26:05.6917254+05:00",
+  "updatedAt": "2026-11-06T10:26:47Z",
   "completedAt": null,
   "fixCount": 5,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "fix/sdev-479-audit-log",
     "title": "SDEV-479: name real people in the audit log and reach older events",
-    "updatedAt": "2026-11-06T10:24:55Z",
+    "updatedAt": "2026-11-06T10:26:47Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -122,6 +122,7 @@ formatAuditEvent kept only the reference type, read entity[0] which is usually t
 - 2026-11-06T15:16:48.4509185+05:00 — Merged dev, resolved the service test import conflict, pushed the richer sheet to PR 588.
 - 2026-11-06T15:25:40.3510679+05:00 — Ready for review: PR 588 is at a899e2b64, CI green, mergeable, all nine review comments from Abdullah answered.
 - 2026-11-06T15:25:42.8159742+05:00 — Sheet screenshot in the PR description is out of date; retake needs the side stack started.
+- 2026-11-06T15:26:50.9744746+05:00 — After screenshot (richer detail sheet): C:\Users\User\Pictures\demo-shots\week-of-2026-11-02\SDEV-479-after-5.png
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -142,7 +143,7 @@ The clinic audit log could not answer who did what. "By" said "Staff member" for
 
 ### Event details
 
-![Detail sheet for a chart opening, showing who did it and the patient](https://github.com/user-attachments/assets/b14664c9-9f78-4701-b182-39289d815655)
+![Detail sheet for a schedule save, showing who did it, their role, the action type, the records and the event ID](https://github.com/user-attachments/assets/97397c40-ee35-4179-b977-ea261af0ec9b)
 
 ## What changed
 
@@ -152,6 +153,7 @@ The clinic audit log could not answer who did what. "By" said "Staff member" for
 - Rows use the chart Activity's words, such as "Opened the chart", through `activityPhrase`. Events Activity has no words for show a readable form of their code.
 - The log has a date range (Today, Last 7, 30 or 90 days, or custom dates) and Action and By filters. `GET /v1/audit-events` takes `from`, `to`, `action`, `notAction`, `agent` and `notAgent`, and the page keeps them in the URL.
 - Clicking a row opens a sheet with the full event, read from the new `GET /v1/audit-events/:id`. `?event=<id>` opens it, so Back closes it.
+- The sheet also shows the person's role in this clinic, the action type and the event ID with a copy button. A patient's name links to their chart when the viewer can open it, and "All events by" filters the log to that person. The role is left out when the person's membership is gone, unreadable or not the only match.
 - `DateRangePicker` now shows a preset's name on its button when the range matches one.
 - `DataTable` takes an optional `total` for tables loaded a page at a time. Tables that do not pass it behave as before.
 - The `DataTable` footer now uses the same left and right padding as the table's cells. This moves the footer slightly on every table that has one.
@@ -169,6 +171,5 @@ The clinic audit log could not answer who did what. "By" said "Staff member" for
 - **A new event arriving between page turns can repeat one row on the next page.** No event is lost, so I left this as it is.
 - **Deleted records stay generic.** A removed team membership shows "Team membership". Naming removed staff would need the person stored on new events, which is a follow-up.
 - **"Fill the screen" from the ticket is dropped on purpose.** Settings pages keep their maximum width.
-
 
 <!-- engineering-memory:change-description:end -->
