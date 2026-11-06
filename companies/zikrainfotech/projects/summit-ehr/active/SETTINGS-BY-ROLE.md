@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/settings-by-role",
   "claimId": "5fed9b04-5eaa-4aba-9066-e744c15a7e5d",
   "startedAt": "2026-11-05T20:01:34.1897735+05:00",
-  "updatedAt": "2026-11-06T10:15:05Z",
+  "updatedAt": "2026-11-06T15:24:02.1057524+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Not recorded yet.
+Each staff role now gets the Settings that fits their work, the clinic switcher handles 100+ clinics, and the merged sidebar keeps the top right quick menu and the Settings sub sidebar.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -78,6 +78,7 @@ No fixes recorded yet.
 - 2026-11-05T22:33:08.6933118+05:00 — PR 612 opened against dev, contains PR 603. Both menus compared for four role contexts with setup open and done: no mismatch. Codex Sol review found one IME Enter bug, fixed.
 - 2026-11-05T23:01:45.6466204+05:00 — Live check 2026-11-05 23:00: PR 612 head d4bc0ae71 is mergeable; check passed, validate failed; no review yet.
 - 2026-11-06T15:04:37.6567713+05:00 — Merged dev into PR 612 (no conflicts), removed duplicate sidebar and scheduling code, fixed stale packet usage stack test. Pushed.
+- 2026-11-06T15:24:02.1057524+05:00 — Needs review: PR 612 open against dev at 0e66f6015, with dev merged and no conflicts. Fixed the date-dependent live visits test. CI had 1 passed and 1 running with no failures at last read; not confirmed green. Contains PR 603. After screenshot and the review video are still owed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
