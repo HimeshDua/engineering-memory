@@ -82,6 +82,7 @@ After meaningful work, end with a short summary: what changed, why this way, whi
 - Run targeted checks only: typecheck, lint and tests for the files you edited.
 - Do not run full builds, the full test suite, dev servers or browser checks unless I ask. CI runs the full suite.
 - Report only the checks you actually ran. If you ran none, say so plainly.
+- My laptop's RAM fills up fast, so keep one web container running by default. If you start a branch web container for a check, stop it and its proxy when the check ends, unless I ask to keep it running. Do not stop containers you did not start.
 
 ## Git and PRs
 
