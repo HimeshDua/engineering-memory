@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-524-online-booking",
   "claimId": "cc1f1a58-c755-4f68-beb3-bf1deb1fe203",
   "startedAt": "2026-11-11T18:55:43.0282743+05:00",
-  "updatedAt": "2026-11-11T23:09:43.8005247+05:00",
+  "updatedAt": "2026-11-11T23:23:02.1196670+05:00",
   "completedAt": null,
   "fixCount": 4,
   "relatedTaskIds": [],
@@ -71,6 +71,7 @@ Not established yet.
 - Browser walk on :3002 side web at 320/375/414/640/1440: no sideways scroll, day tiles 38px at 320, paging inside the month sends only the new day's times search, back to clinic sends none, sticky Continue computed below 640, no console errors; 320px title clipping fixed in a follow-up commit
 - tsc, biome, 90 tests incl. kiosk, care, packet start, touch targets, ui-policy; browser: returning patient code check verified (Welcome back, no reload); user's reset traced to side-web rebuild mid-flow
 - Sheet/timezone/dialog pass: appointment-card (17), edit-visit, refresh, patient-appointments, public-booking, kiosk, schedule-calendar DOM suites pass; biome, web tsc, ui-policy, lint:css pass; not browser-checked (stack down)
+- Browser on :3002 after merging origin/dev (40e09d81b): sheet shows tile, length, zone, provider, place; Esc and outside click close the sheet (also on the cancel step) and the reschedule dialog; timezone list opens in 268 ms with 50 drawn, search finds Asia/Tokyo; no console errors. Phone width not checked
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
