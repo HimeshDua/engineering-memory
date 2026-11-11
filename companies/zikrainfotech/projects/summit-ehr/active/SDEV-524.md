@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-524-online-booking",
   "claimId": "cc1f1a58-c755-4f68-beb3-bf1deb1fe203",
   "startedAt": "2026-11-11T18:55:43.0282743+05:00",
-  "updatedAt": "2026-11-11T23:00:01.9629894+05:00",
+  "updatedAt": "2026-11-11T23:09:43.8005247+05:00",
   "completedAt": null,
   "fixCount": 4,
   "relatedTaskIds": [],
@@ -70,6 +70,7 @@ Not established yet.
 - tsc, biome, ui-policy (12), lint:css, booker tests 39 incl. fixtures 28+9 and cache tests 3; Codex focused review no findings; no browser check
 - Browser walk on :3002 side web at 320/375/414/640/1440: no sideways scroll, day tiles 38px at 320, paging inside the month sends only the new day's times search, back to clinic sends none, sticky Continue computed below 640, no console errors; 320px title clipping fixed in a follow-up commit
 - tsc, biome, 90 tests incl. kiosk, care, packet start, touch targets, ui-policy; browser: returning patient code check verified (Welcome back, no reload); user's reset traced to side-web rebuild mid-flow
+- Sheet/timezone/dialog pass: appointment-card (17), edit-visit, refresh, patient-appointments, public-booking, kiosk, schedule-calendar DOM suites pass; biome, web tsc, ui-policy, lint:css pass; not browser-checked (stack down)
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -86,6 +87,7 @@ Not established yet.
 - 2026-11-11T22:44:22.8708438+05:00 — Shared field fixes: empty typeable date rests its label inside (data-empty + globals.css), input-group text aligned at 1rem; Summit badge footer on booking pages
 - 2026-11-11T22:54:02.7970113+05:00 — 2026-11-11 handoff: the new booking flow is built locally on feat/sdev-524-online-booking (not pushed); it needs more testing tomorrow before any PR.
 - 2026-11-11T23:00:01.9629894+05:00 — Calendar DateTile (shared, portal too), visit type icons via PickerCombobox itemIcon, PhoneInput for returning mobile, em dashes removed from patient copy and booking payment labels (commit 98353d287); browser check blocked: :3000 stack stopped 17:56 UTC and rebuilt branch API failed DB startup check
+- 2026-11-11T23:09:40.5212528+05:00 — Patient visit sheet rebuilt as the booker summary (date tile, length, zone name, provider specialty, place, reason); timezone lists capped at 50 drawn with likely zones first; booker dialog and patient sheet close on Esc or outside click, guarded
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
