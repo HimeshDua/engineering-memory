@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-514",
   "title": "Clinic Settings and Organization Logos: show staff photos",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "feat/sdev-514-staff-photos",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-514-staff-photos",
   "claimId": "f6bc99f0-1df4-4411-8b8e-95b0841b6cf1",
   "startedAt": "2026-11-06T19:06:13.1341763+05:00",
-  "updatedAt": "2026-11-06T22:05:11.4269033+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-11-09T11:12:39Z",
+  "completedAt": "2026-11-09T11:12:39Z",
   "fixCount": 4,
   "relatedTaskIds": [],
   "overlapDecision": "No open PR adds staff photos; matches are keyword hits on provider and logo. PR 579 touches team-table only for staff profiles.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "626",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/626",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "feat/sdev-514-staff-photos",
     "title": "SDEV-514: Show staff photos across the staff app",
-    "updatedAt": "2026-11-06T15:41:48Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-11-09T11:12:42Z",
+    "mergedAt": "2026-11-09T11:12:39Z",
+    "closedAt": "2026-11-09T11:12:39Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -95,6 +95,7 @@ Most staff access policies can read only their own Practitioner, so the browser 
 - 2026-11-06T21:20:26.7012377+05:00 — User chose to keep PR 626 as one PR. A three-part split was started and stopped; branches feat/sdev-514-photos-1-api, -2-reader and -3-avatars exist only on this machine, and nothing from them was pushed.
 - 2026-11-06T22:04:18.7644711+05:00 — Ready for review: PR 626 is open, mergeable and green in CI. The user decided to keep one PR, so the split into three was dropped and nothing from it was pushed.
 - 2026-11-06T22:05:11.4269033+05:00 — Reviewer expected to review PR 626 in the week of 2026-11-09.
+- 2026-11-09T11:12:39Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

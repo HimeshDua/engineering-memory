@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-520",
   "title": "Remove animated grid texture from sign-in page",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "fix/sdev-520-remove-auth-grid-texture",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-520",
   "claimId": "71d1521c-def7-4697-9e19-6038530108bb",
   "startedAt": "2026-11-06T19:56:08.6925627+05:00",
-  "updatedAt": "2026-11-06T22:21:06.0706035+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-11-09T11:08:47Z",
+  "completedAt": "2026-11-09T11:08:47Z",
   "fixCount": 2,
   "relatedTaskIds": [],
   "overlapDecision": "Keyword matches only: open PRs 393/441/489/524/620 are umbrella or unrelated edits and none touch auth-pixel-field; historical auth tasks are merged",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "625",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/625",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "fix/sdev-520-remove-auth-grid-texture",
     "title": "SDEV-520: Remove the square texture from the sign-in pages",
-    "updatedAt": "2026-11-06T15:18:00Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-11-09T11:08:50Z",
+    "mergedAt": "2026-11-09T11:08:47Z",
+    "closedAt": "2026-11-09T11:08:47Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -86,6 +86,7 @@ AuthPixelField was mounted in AuthLayout (form side) and AuthStage (stage), so e
 - 2026-11-06T21:02:59.1653122+05:00 — Both screenshots archived under SDEV-520 (safe, local only, not approved for export). Record is ready for review; PR 625 open and waiting for a reviewer.
 - 2026-11-06T21:20:30.2822949+05:00 — Live check 6 Nov 21:20: PR 625 is mergeable, CI passes and nobody has reviewed it.
 - 2026-11-06T22:21:06.0706035+05:00 — Reviewer expected to review this PR in the week of 2026-11-09.
+- 2026-11-09T11:08:47Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

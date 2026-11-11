@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "REVERT-CHART-SIDEBAR",
   "title": "Restore the patient chart's own sidebar rail",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "fix/restore-chart-rail",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/restore-chart-rail",
   "claimId": "b4e44907-dac8-411c-960e-20070cb5ea30",
   "startedAt": "2026-11-06T20:59:09.5732334+05:00",
-  "updatedAt": "2026-11-06T22:21:10.1959829+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-11-09T11:06:57Z",
+  "completedAt": "2026-11-09T11:06:57Z",
   "fixCount": 2,
   "relatedTaskIds": [],
   "overlapDecision": "Undoes only the chart rail part of SDEV-513 after the team chose to keep the chart's own sidebar; those records are finished",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "627",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/627",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "fix/restore-chart-rail",
     "title": "fix(chart): bring back the chart's own sidebar rail",
-    "updatedAt": "2026-11-06T16:13:51Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-11-09T11:06:59Z",
+    "mergedAt": "2026-11-09T11:06:57Z",
+    "closedAt": "2026-11-09T11:06:57Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -79,6 +79,7 @@ PR 612 merged the chart menu into the app sidebar along with the other navigatio
 - 2026-11-06T21:14:02.8435605+05:00 — After screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-02\revert-chart-sidebar-after.png
 - 2026-11-06T21:14:06.3645136+05:00 — PR 627 opened against dev, screenshot added at the top of its description. Checked locally: chart tests 788 pass, lint clean, typecheck clean in chart files; branch web served on :3004, user confirmed the rail in browser.
 - 2026-11-06T22:21:10.1959829+05:00 — Reviewer expected to review this PR in the week of 2026-11-09.
+- 2026-11-09T11:06:57Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
