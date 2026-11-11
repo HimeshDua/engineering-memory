@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-524-online-booking",
   "claimId": "cc1f1a58-c755-4f68-beb3-bf1deb1fe203",
   "startedAt": "2026-11-11T18:55:43.0282743+05:00",
-  "updatedAt": "2026-11-11T21:33:17.1850143+05:00",
+  "updatedAt": "2026-11-11T21:42:03.0535012+05:00",
   "completedAt": null,
   "fixCount": 4,
   "relatedTaskIds": [],
@@ -68,6 +68,7 @@ Not established yet.
 - After 7611a99d3: public-booking DOM fixture 27/27 (2 new), model + closed tests pass, biome and web tsc clean; Codex focused review found 1 real issue (back-paging kept an off-strip day), fixed with a test. Not browser-checked.
 - After 214576152: 117 tests pass with bun test --isolate (booker fixtures, appointments, intake, wrapper); biome and web tsc clean; Codex deep review found 2 real issues (lookup inputs remounted on new-patient toggle; appointment dates hidden from screen readers), both fixed. Not browser-checked (user: no containers until asked).
 - tsc, biome, ui-policy (12), lint:css, booker tests 39 incl. fixtures 28+9 and cache tests 3; Codex focused review no findings; no browser check
+- Browser walk on :3002 side web at 320/375/414/640/1440: no sideways scroll, day tiles 38px at 320, paging inside the month sends only the new day's times search, back to clinic sends none, sticky Continue computed below 640, no console errors; 320px title clipping fixed in a follow-up commit
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
