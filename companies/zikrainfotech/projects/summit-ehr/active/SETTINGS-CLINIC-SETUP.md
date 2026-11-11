@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/settings-clinic-setup",
   "claimId": "22577e1b-3eb7-46fc-821b-424e56e6f131",
   "startedAt": "2026-11-11T18:34:48.8938394+05:00",
-  "updatedAt": "2026-11-11T22:20:51.7932696+05:00",
+  "updatedAt": "2026-11-11T22:31:44.8117480+05:00",
   "completedAt": null,
   "fixCount": 7,
   "relatedTaskIds": [],
@@ -51,6 +51,7 @@ Not established yet.
 - Kept dev features the artifact omits: FieldInfo help icons, Team table, Notifications tabs, open-in-new-tab icon, editable packet chips, table pagers, no Published chip.
 - User 2026-11-11: Features page stays out; no backend ticket for it.
 - Dev merged its own Chart sections page (PR 652, 2026-11-11 19:24) after this branch was cut at 17:02; it replaces the artifact Features page, comes in by merging dev.
+- User 2026-11-11: Settings fields back to dev's 40px floating labels; sidebar keeps only the grey fill (no blue icon, no bar); visit types show mode icons.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
