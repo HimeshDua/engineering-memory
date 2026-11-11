@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/settings-clinic-setup",
   "claimId": "22577e1b-3eb7-46fc-821b-424e56e6f131",
   "startedAt": "2026-11-11T18:34:48.8938394+05:00",
-  "updatedAt": "2026-11-11T22:40:45.4069773+05:00",
+  "updatedAt": "2026-11-11T22:54:11.2082215+05:00",
   "completedAt": null,
   "fixCount": 7,
   "relatedTaskIds": [],
@@ -98,6 +98,7 @@ Not established yet.
 - 2026-11-11T22:20:51.7932696+05:00 — Chart sections UI: load failure shows Try again not false rows, a panel per chart group, plain grey tags, short note; 9 page tests + UI policy pass; screenshots checked.
 - 2026-11-11T22:39:14.0047047+05:00 — Pushed feat/settings-clinic-setup to origin at ba731ca86 (77 commits over dev); no PR yet.
 - 2026-11-11T22:40:45.4069773+05:00 — Needs review: umbrella branch pushed at ba731ca86; waiting for review before the 4-PR split. No PR open yet, so the record stays in_progress until one is opened (then change_open).
+- 2026-11-11T22:54:11.2082215+05:00 — 2026-11-11 handoff: user plans to share the clinic setup and Settings PRs today; umbrella is on GitHub at ba731ca86 with no PR yet.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
