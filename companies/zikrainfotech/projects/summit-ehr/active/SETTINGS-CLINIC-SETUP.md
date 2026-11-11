@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/settings-clinic-setup",
   "claimId": "22577e1b-3eb7-46fc-821b-424e56e6f131",
   "startedAt": "2026-11-11T18:34:48.8938394+05:00",
-  "updatedAt": "2026-11-11T21:17:09.4417865+05:00",
+  "updatedAt": "2026-11-11T22:20:51.7932696+05:00",
   "completedAt": null,
   "fixCount": 7,
   "relatedTaskIds": [],
@@ -49,6 +49,8 @@ Not established yet.
 - Team stays a table; specialty folded under roles (no column of dashes). Wide-gap fix skipped (page capped at max-w-6xl); invite-button labels skipped (repeat words).
 - Settings pages turn floating labels off (data-field-labels=above on the Settings layout): labels above compact 28px fields, as the artifact; dialogs keep floating labels.
 - Kept dev features the artifact omits: FieldInfo help icons, Team table, Notifications tabs, open-in-new-tab icon, editable packet chips, table pagers, no Published chip.
+- User 2026-11-11: Features page stays out; no backend ticket for it.
+- Dev merged its own Chart sections page (PR 652, 2026-11-11 19:24) after this branch was cut at 17:02; it replaces the artifact Features page, comes in by merging dev.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -90,6 +92,8 @@ Not established yet.
 - 2026-11-11T21:17:01.2393895+05:00 — After screenshot (two-step dialog): C:\Users\User\Pictures\demo-shots\week-of-2026-11-09\SETTINGS-CLINIC-SETUP-after.png
 - 2026-11-11T21:17:05.2935839+05:00 — After screenshot (paused notifications, setup card, brand Get started): C:\Users\User\Pictures\demo-shots\week-of-2026-11-09\SETTINGS-CLINIC-SETUP-after-2.png
 - 2026-11-11T21:17:09.4417865+05:00 — After screenshot (setup card on Get started): C:\Users\User\Pictures\demo-shots\week-of-2026-11-09\SETTINGS-CLINIC-SETUP-after-3.png
+- 2026-11-11T22:08:46.8693758+05:00 — Merged origin/dev (128 commits, Chart sections page included) into the umbrella as 571672717; setup card moved under the main menu after dev removed section-nav; web tsc, layout + UI policy tests (111 pass), biome and stylelint clean; migrations 0049-0051 applied on the running stack; not pushed.
+- 2026-11-11T22:20:51.7932696+05:00 — Chart sections UI: load failure shows Try again not false rows, a panel per chart group, plain grey tags, short note; 9 page tests + UI policy pass; screenshots checked.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

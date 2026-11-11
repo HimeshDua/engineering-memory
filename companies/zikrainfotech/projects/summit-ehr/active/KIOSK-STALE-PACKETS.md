@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/kiosk-switch-stale-packets",
   "claimId": "85a022dd-8b1b-4e4b-af03-3d6470ff65bd",
   "startedAt": "2026-11-11T21:43:16.1470621+05:00",
-  "updatedAt": "2026-11-11T16:45:41Z",
+  "updatedAt": "2026-11-11T16:53:46Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "fix/kiosk-switch-stale-packets",
     "title": "Kiosk switch: turn on past packets no longer published",
-    "updatedAt": "2026-11-11T16:45:41Z",
+    "updatedAt": "2026-11-11T16:53:46Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -75,6 +75,9 @@ No fixes recorded yet.
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
+https://docs.google.com/videos/d/1vhgVYErmWy9s3mqWejHkA7yQBqj_Cr2_CQTFMIVIhCY/play?usp=sharing
+
+
 Turning the kiosk on from Settings › Public pages failed with "Kiosk couldn't be turned on or off" whenever the kiosk still held an intake packet the clinic no longer publishes.
 
 **Why it failed**
