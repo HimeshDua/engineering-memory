@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/settings-clinic-setup",
   "claimId": "22577e1b-3eb7-46fc-821b-424e56e6f131",
   "startedAt": "2026-11-11T18:34:48.8938394+05:00",
-  "updatedAt": "2026-11-11T22:39:14.0047047+05:00",
+  "updatedAt": "2026-11-11T22:40:45.4069773+05:00",
   "completedAt": null,
   "fixCount": 7,
   "relatedTaskIds": [],
@@ -52,6 +52,7 @@ Not established yet.
 - User 2026-11-11: Features page stays out; no backend ticket for it.
 - Dev merged its own Chart sections page (PR 652, 2026-11-11 19:24) after this branch was cut at 17:02; it replaces the artifact Features page, comes in by merging dev.
 - User 2026-11-11: Settings fields back to dev's 40px floating labels; sidebar keeps only the grey fill (no blue icon, no bar); visit types show mode icons.
+- Split plan (max 4, each from dev): 1 Chart sections (API access fix + page UI, ~120 lines); 2 Settings shell + Your account (sidebar list, setup card, Get started, two-step dialog, ~990); 3 Scheduling settings (My availability week, visit type icons, Clinic info, skeletons, ~1220, 436 test lines); 4 Settings page states and polish (audit, library, templates, note templates, patient messages, team, kiosk, public pages, notifications, clinic details, ~920).
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -96,6 +97,7 @@ Not established yet.
 - 2026-11-11T22:08:46.8693758+05:00 — Merged origin/dev (128 commits, Chart sections page included) into the umbrella as 571672717; setup card moved under the main menu after dev removed section-nav; web tsc, layout + UI policy tests (111 pass), biome and stylelint clean; migrations 0049-0051 applied on the running stack; not pushed.
 - 2026-11-11T22:20:51.7932696+05:00 — Chart sections UI: load failure shows Try again not false rows, a panel per chart group, plain grey tags, short note; 9 page tests + UI policy pass; screenshots checked.
 - 2026-11-11T22:39:14.0047047+05:00 — Pushed feat/settings-clinic-setup to origin at ba731ca86 (77 commits over dev); no PR yet.
+- 2026-11-11T22:40:45.4069773+05:00 — Needs review: umbrella branch pushed at ba731ca86; waiting for review before the 4-PR split. No PR open yet, so the record stays in_progress until one is opened (then change_open).
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
