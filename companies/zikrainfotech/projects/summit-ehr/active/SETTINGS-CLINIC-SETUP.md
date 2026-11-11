@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/settings-clinic-setup",
   "claimId": "22577e1b-3eb7-46fc-821b-424e56e6f131",
   "startedAt": "2026-11-11T18:34:48.8938394+05:00",
-  "updatedAt": "2026-11-11T19:40:24.0746448+05:00",
+  "updatedAt": "2026-11-11T19:53:17.4769379+05:00",
   "completedAt": null,
-  "fixCount": 6,
+  "fixCount": 7,
   "relatedTaskIds": [],
   "overlapDecision": "Only completed historical records overlap; this builds the new Settings proposal (Features page, notifications step, services, languages) that no active task covers.",
   "changeRequest": null
@@ -57,6 +57,7 @@ Not established yet.
 4. New clinic setup step turns on notifications by email only, skipped when a settings row exists, 409 counts as done.
 5. Languages on Your account through PUT /v1/profile into Practitioner.communication, kept entries the page does not list; shown on the public provider profile.
 6. My availability Next 7 days panel and a when-sent line on each patient notification row.
+7. Settings states: per-route scheduling skeletons; Try again on Clinic info, Note templates, Templates, Library, Patient messages, Audit; no false empty or endless loading; house load-error wording; skeletons for Account, Insurance, Kiosk; Team link on empty Provider schedules.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -72,6 +73,7 @@ Not established yet.
 - No browser check; containers were not started.
 - Codex deep review (gpt-6-astra high) found 2 real issues in the languages save: omitted field cleared languages, unchanged entries lost extra data; both fixed with failing-first tests.
 - After layout merge: tsc apps/web pass, biome lint 22 files clean, 294 web/core tests pass. No second cross-family review for the small UI-only layout commits; the earlier Codex review covered the rest.
+- States merge: tsc apps/web pass, biome lint 28 files clean, 409 tests pass across 78 files; each HIGH fix has a test that fails on old code; Codex focused review running.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff

@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-524-online-booking",
   "claimId": "cc1f1a58-c755-4f68-beb3-bf1deb1fe203",
   "startedAt": "2026-11-11T18:55:43.0282743+05:00",
-  "updatedAt": "2026-11-11T19:47:07.1814729+05:00",
+  "updatedAt": "2026-11-11T19:55:01.5914889+05:00",
   "completedAt": null,
   "fixCount": 4,
   "relatedTaskIds": [],
@@ -65,6 +65,7 @@ Not established yet.
 - core booking-contracts 10 and API public-appointments --isolate 10 pass; tsc web/api/core clean; biome lint + format on edited web files clean; lint:css clean
 - Codex gpt-6-astra high review found 4 real issues (lock during uncertain booking, stale slot after place change, address lost via Register, unsupported reason listed providers); all fixed with tests; DOM fixture now 25 pass
 - After 0894137cc: public-booking DOM fixture 25/25, booking-details-model + patient-booker-model + org-booking-closed pass; biome on changed files clean; web tsc clean; browser walk desktop + phone booked end to end.
+- After 7611a99d3: public-booking DOM fixture 27/27 (2 new), model + closed tests pass, biome and web tsc clean; Codex focused review found 1 real issue (back-paging kept an off-strip day), fixed with a test. Not browser-checked.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -74,6 +75,7 @@ Not established yet.
 - 2026-11-11T19:25:52.1250551+05:00 — Committed dfc31dbb5 on feat/sdev-524-online-booking (not pushed). Next: browser check, restyle identity forms and appointments view, clinic hours need a catalog field, remove BookingForm selfBooking code, then split PRs
 - 2026-11-11T19:46:45.8714552+05:00 — Browser walk on a branch web (:3002, seeded Frisco ER): desktop 1440 and phone 390 each booked a new patient end to end with the emailed code; no console errors; taken time dropped from the list.
 - 2026-11-11T19:46:52.8032829+05:00 — Commit 0894137cc fixes from the walk: hint above providers, 7-day strip (weekday on phones), short summary date, new patient email asked once and carried after the code, no phone-only card or subtitle.
+- 2026-11-11T19:54:57.9481916+05:00 — Commit 7611a99d3: tray-shaped skeletons, catalog error card, nothing-bookable empty state, no false "No open times" after a failed search, 30-day lookahead with next-open-day jump, muted weekday day tiles, phone header Call button, smaller phone titles, "Your visit" bar on phones.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
