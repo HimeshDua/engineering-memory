@@ -1,0 +1,86 @@
+<!-- engineering-memory:metadata:start
+{
+  "schemaVersion": 1,
+  "companyId": "zikrainfotech",
+  "projectId": "summit-ehr",
+  "taskId": "SETTINGS-CLINIC-SETUP",
+  "title": "Settings clinic setup proposal (umbrella)",
+  "status": "in_progress",
+  "repositoryKey": "github.com/summit-ehr/summit-ehr",
+  "branch": "feat/settings-clinic-setup",
+  "worktree": "/home/hems/projects/summit-ehr/.worktrees/settings-clinic-setup",
+  "claimId": "22577e1b-3eb7-46fc-821b-424e56e6f131",
+  "startedAt": "2026-11-11T18:34:48.8938394+05:00",
+  "updatedAt": "2026-11-11T19:22:26.8990412+05:00",
+  "completedAt": null,
+  "fixCount": 6,
+  "relatedTaskIds": [],
+  "overlapDecision": "Only completed historical records overlap; this builds the new Settings proposal (Features page, notifications step, services, languages) that no active task covers.",
+  "changeRequest": null
+}
+engineering-memory:metadata:end -->
+
+# SETTINGS-CLINIC-SETUP: Settings clinic setup proposal (umbrella)
+
+## Summary
+<!-- engineering-memory:summary:start -->
+My availability shows the next 7 days at a glance, each patient notification says when it goes out, Your account splits Provider profile into its own section, and Public pages rows end with their switch and say Copy link.
+<!-- engineering-memory:summary:end -->
+
+## Problem
+<!-- engineering-memory:problem:start -->
+Build the approved Settings proposal in code on one umbrella branch, then split into PRs later.
+<!-- engineering-memory:problem:end -->
+
+## Root cause
+<!-- engineering-memory:root-cause:start -->
+Not established yet.
+<!-- engineering-memory:root-cause:end -->
+
+## Decisions
+<!-- engineering-memory:decisions:start -->
+- In: Features page hides optional chart sections per clinic (Organization extension); clinic services list shown on booking page; Get started gains Patient notifications step and needs services; new clinics start with notifications on; Languages on Your account; My availability Next 7 days strip; when-sent line per notification; admin Create clinic lists US zones first.
+- Out: team roles as checkboxes and NPI self-edit (user said keep roles and permissions); clinic switcher setup progress (needs per-clinic reads for every member); visit-type mode chip (dev already shows mode).
+- Languages go through PUT /v1/profile like bio because the self policy keeps Practitioner.communication read-only; no policy change.
+- Dropped the Create clinic zone relabel: dev already lists only 7 US zones and zoneName gave worse labels (Mountain Standard time).
+- Panel note gives only visits booked; the open hours are already the headline above it.
+- User 2026-11-11: no custom backend unless needed; features come from dev; inform and ask. Languages removed (team informed). Features page, clinic services, notifications setup step and notifications-on default taken out (kept on worker branches).
+- Layouts on dev features only: Account split kept (identity and role chip kept); Public pages small row change kept; Notifications layout reverted (dev already groups Email and SMS per row; per-row labels repeat words); Visit types already match; Team stays a table pending user decision; floating labels kept (app-wide since fe81629a3).
+<!-- engineering-memory:decisions:end -->
+
+## Fixes delivered
+<!-- engineering-memory:fixes:start -->
+1. Features page: urn:summit:chart-section-hidden on Organization, PUT /v1/organizations/:id/chart-sections, chart hides those modules for everyone.
+2. Clinic services: urn:summit:clinic-service, PUT /v1/organizations/:id/services, editor on Public pages, list on /book/[orgSlug].
+3. Get started: notifications step; public-links step needs a service once booking is live; readClinic reads notifications enabled.
+4. New clinic setup step turns on notifications by email only, skipped when a settings row exists, 409 counts as done.
+5. Languages on Your account through PUT /v1/profile into Practitioner.communication, kept entries the page does not list; shown on the public provider profile.
+6. My availability Next 7 days panel and a when-sent line on each patient notification row.
+<!-- engineering-memory:fixes:end -->
+
+## Affected behavior and files
+<!-- engineering-memory:affected:start -->
+- None recorded.
+<!-- engineering-memory:affected:end -->
+
+## Verification performed
+<!-- engineering-memory:verification:start -->
+- tsc --noEmit for packages/core, apps/api, apps/web on the merged branch: pass.
+- biome lint on 81 changed files: clean; fixed import order only where this branch broke it.
+- bun test --isolate on touched tests: core 27 pass, api 266 (1 skip, 0 fail after a merge fix), web 122 pass.
+- No browser check; containers were not started.
+- Codex deep review (gpt-6-astra high) found 2 real issues in the languages save: omitted field cleared languages, unchanged entries lost extra data; both fixed with failing-first tests.
+- After layout merge: tsc apps/web pass, biome lint 22 files clean, 294 web/core tests pass. No second cross-family review for the small UI-only layout commits; the earlier Codex review covered the rest.
+<!-- engineering-memory:verification:end -->
+
+## Progress and handoff
+<!-- engineering-memory:progress:start -->
+- 2026-11-11T18:34:48.8938394+05:00 — Task claimed.
+- 2026-11-11T18:57:50.2480680+05:00 — Three worker branches reviewed and merged into feat/settings-clinic-setup (22 commits, 83 files); Codex deep review running; nothing pushed.
+- 2026-11-11T19:09:04.1255903+05:00 — Branch now differs from dev only in the Next 7 days panel and when-sent lines (18 files); tsc core/api/web pass, lint clean, 67 tests pass 1 skip.
+<!-- engineering-memory:progress:end -->
+
+## Change-request description
+<!-- engineering-memory:change-description:start -->
+Not created yet.
+<!-- engineering-memory:change-description:end -->

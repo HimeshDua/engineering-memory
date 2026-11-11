@@ -1,0 +1,79 @@
+<!-- engineering-memory:metadata:start
+{
+  "schemaVersion": 1,
+  "companyId": "zikrainfotech",
+  "projectId": "summit-ehr",
+  "taskId": "SDEV-524",
+  "title": "Online booking the Healow and Zocdoc way",
+  "status": "in_progress",
+  "repositoryKey": "github.com/summit-ehr/summit-ehr",
+  "branch": "feat/sdev-524-online-booking",
+  "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-524-online-booking",
+  "claimId": "cc1f1a58-c755-4f68-beb3-bf1deb1fe203",
+  "startedAt": "2026-11-11T18:55:43.0282743+05:00",
+  "updatedAt": "2026-11-11T19:25:52.1250551+05:00",
+  "completedAt": null,
+  "fixCount": 4,
+  "relatedTaskIds": [],
+  "overlapDecision": "Public /book patient flow redesign; open matches are other umbrellas (#441, #524) and staff intake review (#443), none edit the public booking page",
+  "changeRequest": null
+}
+engineering-memory:metadata:end -->
+
+# SDEV-524: Online booking the Healow and Zocdoc way
+
+## Summary
+<!-- engineering-memory:summary:start -->
+Patients book from a new clinic page: pick a reason, see providers with their next times, choose a time, then verify and book; new patients also give gender and home address.
+<!-- engineering-memory:summary:end -->
+
+## Problem
+<!-- engineering-memory:problem:start -->
+Not recorded yet.
+<!-- engineering-memory:problem:end -->
+
+## Root cause
+<!-- engineering-memory:root-cause:start -->
+Not established yet.
+<!-- engineering-memory:root-cause:end -->
+
+## Decisions
+<!-- engineering-memory:decisions:start -->
+- Public page now renders a new PatientBooker in place of the staff BookingForm selfBooking mode; dev identity, sessions, cap, appointments and VerifyAgain reused
+- Times show only after a reason: availability needs serviceId and visit length; first-available booking dropped, every time belongs to a provider
+- Lookup keeps dev's own guardian toggle; the who step asks only new vs returning, to avoid asking twice
+- New patients send gender + home address; core publicBookingPatientSchema with all-or-nothing address; no role or permission change
+- Portal Tray, Tile, DateTile moved to components/universal/layouts/tray.tsx; care-parts re-exports them
+<!-- engineering-memory:decisions:end -->
+
+## Fixes delivered
+<!-- engineering-memory:fixes:start -->
+1. Booking lock: Change time and Change reason hide while a booking is sending or uncertain
+2. A time is used only while it matches the visit, mode and site
+3. RegisterForm resubmit keeps the address given before the code
+4. A reason nobody takes online lists no providers and shows the clinic phone
+<!-- engineering-memory:fixes:end -->
+
+## Affected behavior and files
+<!-- engineering-memory:affected:start -->
+- None recorded.
+<!-- engineering-memory:affected:end -->
+
+## Verification performed
+<!-- engineering-memory:verification:start -->
+- web: patient-booker model tests 7, details model 4, public-booking DOM fixture 23, nearby scheduling 11, portal care + transport 55, ui-policy 12 - all pass
+- core booking-contracts 10 and API public-appointments --isolate 10 pass; tsc web/api/core clean; biome lint + format on edited web files clean; lint:css clean
+- Codex gpt-6-astra high review found 4 real issues (lock during uncertain booking, stale slot after place change, address lost via Register, unsupported reason listed providers); all fixed with tests; DOM fixture now 25 pass
+<!-- engineering-memory:verification:end -->
+
+## Progress and handoff
+<!-- engineering-memory:progress:start -->
+- 2026-11-11T18:55:43.0282743+05:00 — Task claimed.
+- 2026-11-11T19:19:39.4778587+05:00 — Umbrella slice 1 built on feat/sdev-524-online-booking: clinic page, provider page, place, time strip, who step, booked page with paperwork and calendar links; Codex deep review running
+- 2026-11-11T19:25:52.1250551+05:00 — Committed dfc31dbb5 on feat/sdev-524-online-booking (not pushed). Next: browser check, restyle identity forms and appointments view, clinic hours need a catalog field, remove BookingForm selfBooking code, then split PRs
+<!-- engineering-memory:progress:end -->
+
+## Change-request description
+<!-- engineering-memory:change-description:start -->
+Not created yet.
+<!-- engineering-memory:change-description:end -->
