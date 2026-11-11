@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-524-online-booking",
   "claimId": "cc1f1a58-c755-4f68-beb3-bf1deb1fe203",
   "startedAt": "2026-11-11T18:55:43.0282743+05:00",
-  "updatedAt": "2026-11-11T23:23:02.1196670+05:00",
+  "updatedAt": "2026-11-11T23:28:49.3605021+05:00",
   "completedAt": null,
   "fixCount": 4,
   "relatedTaskIds": [],
@@ -72,6 +72,7 @@ Not established yet.
 - tsc, biome, 90 tests incl. kiosk, care, packet start, touch targets, ui-policy; browser: returning patient code check verified (Welcome back, no reload); user's reset traced to side-web rebuild mid-flow
 - Sheet/timezone/dialog pass: appointment-card (17), edit-visit, refresh, patient-appointments, public-booking, kiosk, schedule-calendar DOM suites pass; biome, web tsc, ui-policy, lint:css pass; not browser-checked (stack down)
 - Browser on :3002 after merging origin/dev (40e09d81b): sheet shows tile, length, zone, provider, place; Esc and outside click close the sheet (also on the cancel step) and the reschedule dialog; timezone list opens in 268 ms with 50 drawn, search finds Asia/Tokyo; no console errors. Phone width not checked
+- Phone walk on :3002 at 390 and 320px: no page or sheet overflow, sheet buttons 44px, Esc/outside tap close sheet (cancel step too) and reschedule dialog, timezone list 268-308 ms with 50 drawn; 320px time wrap and small cancel buttons fixed (commit after 40e09d81b); walk bookings cancelled after
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
