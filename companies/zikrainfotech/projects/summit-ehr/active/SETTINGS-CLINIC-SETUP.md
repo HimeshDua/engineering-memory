@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/settings-clinic-setup",
   "claimId": "22577e1b-3eb7-46fc-821b-424e56e6f131",
   "startedAt": "2026-11-11T18:34:48.8938394+05:00",
-  "updatedAt": "2026-11-11T19:22:26.8990412+05:00",
+  "updatedAt": "2026-11-11T19:40:24.0746448+05:00",
   "completedAt": null,
   "fixCount": 6,
   "relatedTaskIds": [],
@@ -46,6 +46,7 @@ Not established yet.
 - Panel note gives only visits booked; the open hours are already the headline above it.
 - User 2026-11-11: no custom backend unless needed; features come from dev; inform and ask. Languages removed (team informed). Features page, clinic services, notifications setup step and notifications-on default taken out (kept on worker branches).
 - Layouts on dev features only: Account split kept (identity and role chip kept); Public pages small row change kept; Notifications layout reverted (dev already groups Email and SMS per row; per-row labels repeat words); Visit types already match; Team stays a table pending user decision; floating labels kept (app-wide since fe81629a3).
+- Team stays a table; specialty folded under roles (no column of dashes). Wide-gap fix skipped (page capped at max-w-6xl); invite-button labels skipped (repeat words).
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -78,6 +79,8 @@ Not established yet.
 - 2026-11-11T18:34:48.8938394+05:00 — Task claimed.
 - 2026-11-11T18:57:50.2480680+05:00 — Three worker branches reviewed and merged into feat/settings-clinic-setup (22 commits, 83 files); Codex deep review running; nothing pushed.
 - 2026-11-11T19:09:04.1255903+05:00 — Branch now differs from dev only in the Next 7 days panel and when-sent lines (18 files); tsc core/api/web pass, lint clean, 67 tests pass 1 skip.
+- 2026-11-11T19:37:37.9851061+05:00 — Visit types rows now use a mode icon (video for Telehealth, stethoscope for In person, calendar for both); all UI-only artifact items are now built; remaining items need backend or a team decision.
+- 2026-11-11T19:40:24.0746448+05:00 — Visit types settings copy renamed from appointment types (page, forms, errors, loading view); section heading screen-reader only since the page title says it; booking, kiosk and marketing copy untouched.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

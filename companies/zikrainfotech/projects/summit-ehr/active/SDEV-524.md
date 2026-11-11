@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-524-online-booking",
   "claimId": "cc1f1a58-c755-4f68-beb3-bf1deb1fe203",
   "startedAt": "2026-11-11T18:55:43.0282743+05:00",
-  "updatedAt": "2026-11-11T19:25:52.1250551+05:00",
+  "updatedAt": "2026-11-11T19:47:07.1814729+05:00",
   "completedAt": null,
   "fixCount": 4,
   "relatedTaskIds": [],
@@ -64,6 +64,7 @@ Not established yet.
 - web: patient-booker model tests 7, details model 4, public-booking DOM fixture 23, nearby scheduling 11, portal care + transport 55, ui-policy 12 - all pass
 - core booking-contracts 10 and API public-appointments --isolate 10 pass; tsc web/api/core clean; biome lint + format on edited web files clean; lint:css clean
 - Codex gpt-6-astra high review found 4 real issues (lock during uncertain booking, stale slot after place change, address lost via Register, unsupported reason listed providers); all fixed with tests; DOM fixture now 25 pass
+- After 0894137cc: public-booking DOM fixture 25/25, booking-details-model + patient-booker-model + org-booking-closed pass; biome on changed files clean; web tsc clean; browser walk desktop + phone booked end to end.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -71,6 +72,8 @@ Not established yet.
 - 2026-11-11T18:55:43.0282743+05:00 — Task claimed.
 - 2026-11-11T19:19:39.4778587+05:00 — Umbrella slice 1 built on feat/sdev-524-online-booking: clinic page, provider page, place, time strip, who step, booked page with paperwork and calendar links; Codex deep review running
 - 2026-11-11T19:25:52.1250551+05:00 — Committed dfc31dbb5 on feat/sdev-524-online-booking (not pushed). Next: browser check, restyle identity forms and appointments view, clinic hours need a catalog field, remove BookingForm selfBooking code, then split PRs
+- 2026-11-11T19:46:45.8714552+05:00 — Browser walk on a branch web (:3002, seeded Frisco ER): desktop 1440 and phone 390 each booked a new patient end to end with the emailed code; no console errors; taken time dropped from the list.
+- 2026-11-11T19:46:52.8032829+05:00 — Commit 0894137cc fixes from the walk: hint above providers, 7-day strip (weekday on phones), short summary date, new patient email asked once and carried after the code, no phone-only card or subtitle.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
