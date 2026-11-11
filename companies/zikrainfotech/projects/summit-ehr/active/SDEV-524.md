@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-524-online-booking",
   "claimId": "cc1f1a58-c755-4f68-beb3-bf1deb1fe203",
   "startedAt": "2026-11-11T18:55:43.0282743+05:00",
-  "updatedAt": "2026-11-11T22:54:02.7970113+05:00",
+  "updatedAt": "2026-11-11T23:00:01.9629894+05:00",
   "completedAt": null,
   "fixCount": 4,
   "relatedTaskIds": [],
@@ -85,6 +85,7 @@ Not established yet.
 - 2026-11-11T22:31:39.7136471+05:00 — Visit type picker beside reason and specialty, More times as filled button, 44px step actions, merged lookup hint, toggle track fix in shared patient-lookup-fields (also intake), read-only timezone row restores kiosk zone; kiosk test updated to providers-first design
 - 2026-11-11T22:44:22.8708438+05:00 — Shared field fixes: empty typeable date rests its label inside (data-empty + globals.css), input-group text aligned at 1rem; Summit badge footer on booking pages
 - 2026-11-11T22:54:02.7970113+05:00 — 2026-11-11 handoff: the new booking flow is built locally on feat/sdev-524-online-booking (not pushed); it needs more testing tomorrow before any PR.
+- 2026-11-11T23:00:01.9629894+05:00 — Calendar DateTile (shared, portal too), visit type icons via PickerCombobox itemIcon, PhoneInput for returning mobile, em dashes removed from patient copy and booking payment labels (commit 98353d287); browser check blocked: :3000 stack stopped 17:56 UTC and rebuilt branch API failed DB startup check
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
