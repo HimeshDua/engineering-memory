@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/settings-clinic-setup",
   "claimId": "22577e1b-3eb7-46fc-821b-424e56e6f131",
   "startedAt": "2026-11-11T18:34:48.8938394+05:00",
-  "updatedAt": "2026-11-11T19:53:17.4769379+05:00",
+  "updatedAt": "2026-11-11T21:17:09.4417865+05:00",
   "completedAt": null,
   "fixCount": 7,
   "relatedTaskIds": [],
@@ -47,6 +47,8 @@ Not established yet.
 - User 2026-11-11: no custom backend unless needed; features come from dev; inform and ask. Languages removed (team informed). Features page, clinic services, notifications setup step and notifications-on default taken out (kept on worker branches).
 - Layouts on dev features only: Account split kept (identity and role chip kept); Public pages small row change kept; Notifications layout reverted (dev already groups Email and SMS per row; per-row labels repeat words); Visit types already match; Team stays a table pending user decision; floating labels kept (app-wide since fe81629a3).
 - Team stays a table; specialty folded under roles (no column of dashes). Wide-gap fix skipped (page capped at max-w-6xl); invite-button labels skipped (repeat words).
+- Settings pages turn floating labels off (data-field-labels=above on the Settings layout): labels above compact 28px fields, as the artifact; dialogs keep floating labels.
+- Kept dev features the artifact omits: FieldInfo help icons, Team table, Notifications tabs, open-in-new-tab icon, editable packet chips, table pagers, no Published chip.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -74,6 +76,8 @@ Not established yet.
 - Codex deep review (gpt-6-astra high) found 2 real issues in the languages save: omitted field cleared languages, unchanged entries lost extra data; both fixed with failing-first tests.
 - After layout merge: tsc apps/web pass, biome lint 22 files clean, 294 web/core tests pass. No second cross-family review for the small UI-only layout commits; the earlier Codex review covered the rest.
 - States merge: tsc apps/web pass, biome lint 28 files clean, 409 tests pass across 78 files; each HIGH fix has a test that fails on old code; Codex focused review running.
+- Browser check 2026-11-11 on :3000 (umbrella): all changed Settings pages render; 14 pages forced to fail load each say why, offer Try again and recover.
+- 553 tests across restyled areas pass; tsc and biome lint clean on edited files.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -83,6 +87,9 @@ Not established yet.
 - 2026-11-11T19:09:04.1255903+05:00 — Branch now differs from dev only in the Next 7 days panel and when-sent lines (18 files); tsc core/api/web pass, lint clean, 67 tests pass 1 skip.
 - 2026-11-11T19:37:37.9851061+05:00 — Visit types rows now use a mode icon (video for Telehealth, stethoscope for In person, calendar for both); all UI-only artifact items are now built; remaining items need backend or a team decision.
 - 2026-11-11T19:40:24.0746448+05:00 — Visit types settings copy renamed from appointment types (page, forms, errors, loading view); section heading screen-reader only since the page title says it; booking, kiosk and marketing copy untouched.
+- 2026-11-11T21:17:01.2393895+05:00 — After screenshot (two-step dialog): C:\Users\User\Pictures\demo-shots\week-of-2026-11-09\SETTINGS-CLINIC-SETUP-after.png
+- 2026-11-11T21:17:05.2935839+05:00 — After screenshot (paused notifications, setup card, brand Get started): C:\Users\User\Pictures\demo-shots\week-of-2026-11-09\SETTINGS-CLINIC-SETUP-after-2.png
+- 2026-11-11T21:17:09.4417865+05:00 — After screenshot (setup card on Get started): C:\Users\User\Pictures\demo-shots\week-of-2026-11-09\SETTINGS-CLINIC-SETUP-after-3.png
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
