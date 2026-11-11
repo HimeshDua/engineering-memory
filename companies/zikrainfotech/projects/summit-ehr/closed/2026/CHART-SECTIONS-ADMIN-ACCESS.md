@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "CHART-SECTIONS-ADMIN-ACCESS",
   "title": "Chart sections load for a platform admin in any clinic",
-  "status": "in_progress",
+  "status": "superseded",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "fix/chart-sections-platform-admin",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/chart-sections-admin-access",
   "claimId": "4f88ebbe-c048-4363-913d-b67650146b71",
   "startedAt": "2026-11-11T22:15:09.2132125+05:00",
-  "updatedAt": "2026-11-11T22:21:52.2499432+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-11-11T23:05:03.1553250+05:00",
+  "completedAt": "2026-11-11T23:05:03.1553250+05:00",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Route-guard fix for /v1/clinic-features only; PRs 697/700-704 refactor app.ts mounts but keep the current members-only check for it",
@@ -61,6 +61,8 @@ No fixes recorded yet.
 <!-- engineering-memory:progress:start -->
 - 2026-11-11T22:15:09.2132125+05:00 — Task claimed.
 - 2026-11-11T22:20:47.9126940+05:00 — Commit bc82e8027 on fix/chart-sections-platform-admin, cherry-picked to the settings umbrella; not pushed. Knock-on: PR 697 route table lists clinic-features as assigned, becomes management.
+- 2026-11-11T23:00:13.7155301+05:00 — Shipped inside PR 710 ([1/4] Settings split) with the Chart sections page UI; branch fix/chart-sections-platform-admin kept local, not pushed.
+- 2026-11-11T23:05:03.1553250+05:00 — Task closed as superseded: Shipped inside SETTINGS-SPLIT-1, PR 710
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
