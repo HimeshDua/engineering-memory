@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-524-online-booking",
   "claimId": "cc1f1a58-c755-4f68-beb3-bf1deb1fe203",
   "startedAt": "2026-11-11T18:55:43.0282743+05:00",
-  "updatedAt": "2026-11-11T20:15:55.5691269+05:00",
+  "updatedAt": "2026-11-11T21:33:17.1850143+05:00",
   "completedAt": null,
   "fixCount": 4,
   "relatedTaskIds": [],
@@ -67,6 +67,7 @@ Not established yet.
 - After 0894137cc: public-booking DOM fixture 25/25, booking-details-model + patient-booker-model + org-booking-closed pass; biome on changed files clean; web tsc clean; browser walk desktop + phone booked end to end.
 - After 7611a99d3: public-booking DOM fixture 27/27 (2 new), model + closed tests pass, biome and web tsc clean; Codex focused review found 1 real issue (back-paging kept an off-strip day), fixed with a test. Not browser-checked.
 - After 214576152: 117 tests pass with bun test --isolate (booker fixtures, appointments, intake, wrapper); biome and web tsc clean; Codex deep review found 2 real issues (lookup inputs remounted on new-patient toggle; appointment dates hidden from screen readers), both fixed. Not browser-checked (user: no containers until asked).
+- tsc, biome, ui-policy (12), lint:css, booker tests 39 incl. fixtures 28+9 and cache tests 3; Codex focused review no findings; no browser check
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -78,6 +79,7 @@ Not established yet.
 - 2026-11-11T19:46:52.8032829+05:00 — Commit 0894137cc fixes from the walk: hint above providers, 7-day strip (weekday on phones), short summary date, new patient email asked once and carried after the code, no phone-only card or subtitle.
 - 2026-11-11T19:54:57.9481916+05:00 — Commit 7611a99d3: tray-shaped skeletons, catalog error card, nothing-bookable empty state, no false "No open times" after a failed search, 30-day lookahead with next-open-day jump, muted weekday day tiles, phone header Call button, smaller phone titles, "Your visit" bar on phones.
 - 2026-11-11T20:15:50.4719771+05:00 — Commit 214576152: identity forms to the approved design (About you fieldsets, names before DOB, Welcome back lookup, Enter the code, On file tray, insurance Picker), appointments restyled to trays + DateTile, shared TimezoneRow, PATIENT_PAGE 44px fields as on intake. Two helpers built identity and appointments; staff BookingForm selfBooking is NOT dead code (patient portal uses it).
+- 2026-11-11T21:33:11.2500979+05:00 — Booker speed and phone pass: one month strip search, 60 s availability cache cleared on a taken slot, arrows above the strip, sticky phone Continue, blur layer removed, today weekday off text-primary (ui-policy fix)
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
