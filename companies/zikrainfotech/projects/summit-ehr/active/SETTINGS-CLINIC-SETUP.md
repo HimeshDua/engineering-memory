@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/settings-clinic-setup",
   "claimId": "22577e1b-3eb7-46fc-821b-424e56e6f131",
   "startedAt": "2026-11-11T18:34:48.8938394+05:00",
-  "updatedAt": "2026-11-11T22:31:44.8117480+05:00",
+  "updatedAt": "2026-11-11T22:39:14.0047047+05:00",
   "completedAt": null,
   "fixCount": 7,
   "relatedTaskIds": [],
@@ -95,6 +95,7 @@ Not established yet.
 - 2026-11-11T21:17:09.4417865+05:00 — After screenshot (setup card on Get started): C:\Users\User\Pictures\demo-shots\week-of-2026-11-09\SETTINGS-CLINIC-SETUP-after-3.png
 - 2026-11-11T22:08:46.8693758+05:00 — Merged origin/dev (128 commits, Chart sections page included) into the umbrella as 571672717; setup card moved under the main menu after dev removed section-nav; web tsc, layout + UI policy tests (111 pass), biome and stylelint clean; migrations 0049-0051 applied on the running stack; not pushed.
 - 2026-11-11T22:20:51.7932696+05:00 — Chart sections UI: load failure shows Try again not false rows, a panel per chart group, plain grey tags, short note; 9 page tests + UI policy pass; screenshots checked.
+- 2026-11-11T22:39:14.0047047+05:00 — Pushed feat/settings-clinic-setup to origin at ba731ca86 (77 commits over dev); no PR yet.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
