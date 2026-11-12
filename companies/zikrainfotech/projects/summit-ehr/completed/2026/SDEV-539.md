@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-539",
   "title": "Resolve GitHub issues",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "fix/sdev-539-github-issues",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-539-github-issues",
   "claimId": "fbc61f94-9182-4bd8-a058-1b78be004fc4",
   "startedAt": "2026-11-12T14:45:51.4220081+05:00",
-  "updatedAt": "2026-11-12T15:28:47.1656316+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-11-12T10:22:27Z",
+  "completedAt": "2026-11-12T10:22:27Z",
   "fixCount": 4,
   "relatedTaskIds": [],
   "overlapDecision": "Styling-only scale fix in the notification popover; PR 629 touches only acknowledge logic there; other matches are keyword hits",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "731",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/731",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "fix/sdev-539-github-issues",
     "title": "fix(web): size the notification popover like other popovers and open it on Unread",
-    "updatedAt": "2026-11-12T10:15:43Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-11-12T10:22:30Z",
+    "mergedAt": "2026-11-12T10:22:27Z",
+    "closedAt": "2026-11-12T10:22:27Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -53,6 +53,7 @@ GitHub issue: the notification popover's scale is bigger than Summit's other com
 - Kept the tab order All then Unread; only the default changed. The filter keeps the last choice while the page stays open.
 - One branch and PR per GitHub issue, each from dev; :3002 serves a local-only preview/sdev-539-all merge of all three.
 - Portal banner kept on signed-out pages because nothing else names the clinic before sign-in.
+- Record linked to PR 738 so the task stays open until the last of 731, 737 and 738 merges.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -82,6 +83,10 @@ GitHub issue: the notification popover's scale is bigger than Summit's other com
 - 2026-11-12T14:48:21.3293199+05:00 — Before screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-09\SDEV-539-before.png
 - 2026-11-12T15:15:56.8409253+05:00 — After screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-09\SDEV-539-after.png
 - 2026-11-12T15:16:00.7140192+05:00 — PR 731 opened against dev for GitHub issue 693 (notification scale) plus the Unread default; before and after shots in the PR body.
+- 2026-11-12T15:38:45.4858049+05:00 — PR 737 (issue 692, portal) and PR 738 (issue 715, admin dashboard) opened against dev with before and after shots; PR 731 covers issue 693.
+- 2026-11-12T15:38:50.2012507+05:00 — Portal screenshots: C:\Users\User\Pictures\demo-shots\week-of-2026-11-09\SDEV-539-portal-before.png, -portal-before-2.png, -portal-after.png
+- 2026-11-12T15:38:53.8395771+05:00 — Dashboard screenshots: before is the image in issue 715; after C:\Users\User\Pictures\demo-shots\week-of-2026-11-09\SDEV-539-dashboard-after.png and -dashboard-after-2.png (full page, shows personal emails, kept out of the PR)
+- 2026-11-12T10:22:27Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-524-online-booking",
   "claimId": "cc1f1a58-c755-4f68-beb3-bf1deb1fe203",
   "startedAt": "2026-11-11T18:55:43.0282743+05:00",
-  "updatedAt": "2026-11-12T14:55:53.9725827+05:00",
+  "updatedAt": "2026-11-12T10:38:53Z",
   "completedAt": null,
   "fixCount": 4,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/sdev-524-online-booking",
     "title": "SDEV-524: Patient online booking (umbrella, do not merge)",
-    "updatedAt": "2026-11-12T09:55:34Z",
+    "updatedAt": "2026-11-12T10:38:53Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -106,6 +106,8 @@ Not established yet.
 - 2026-11-12T14:42:55.3600724+05:00 — Stack on :3000 now runs this worktree (dev server, no demo mode); :3002 side containers stopped. Booking ZIP fills city and state via shared useZipFill; phone pass: pickers 16px/40px rows, date tile labels 11px, 44px close buttons, reschedule panel 15px with 40px choices
 - 2026-11-12T14:47:11.0791362+05:00 — Umbrella branch feat/sdev-524-online-booking pushed to origin at 86f911ed6 (16 commits over dev); no PR yet
 - 2026-11-12T14:55:53.9725827+05:00 — Umbrella PR 730 opened against dev (do not merge); split PRs to follow
+- 2026-11-12T15:38:41.7619005+05:00 — Split into stacked PRs 733 (shared UI), 734 (API contract), 735 (booker steps), 736 (page switch); merge in that order; umbrella 730 stays open, do not merge
+- 2026-11-12T15:38:47.2631457+05:00 — Cross-family review (Astra xhigh) found 2 real issues in the time step: 100-slot cap and repeated DST times; both fixed with a test
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -149,15 +151,14 @@ Ticket: SDEV-524
 - **Speed:** the booker keeps each open-time search for 60 seconds, so stepping back or revisiting a day costs no new request. A failed search is never kept.
 - **Not in this branch:** clinic opening hours (needs a catalog field) and provider languages.
 
-## Split plan
+## Split
 
-This splits into smaller PRs, each against dev. The order is still to be agreed: time step, new and returning patient with the form and the API contract, confirmation and appointments, then the clinic page and shared UI polish.
+Split into 4 stacked PRs. Merge them in this order:
+- #733 [1/4] Shared booking parts and a fuller patient visit sheet (base `dev`)
+- #734 [2/4] Public booking API takes gender and home address
+- #735 [3/4] Patient booker steps
+- #736 [4/4] The clinic's public page books with the patient booker
 
-<!-- codesmith:footer -->
----
-<a href="https://backend.blacksmith.sh/track/enable-autofix?expires=1797069334&installation_model_id=432349&pr_number=730&ref=codesmith_pr_footer&repository=Summit-EHR%2Fsummit-ehr&return_to=https%3A%2F%2Fgithub.com%2FSummit-EHR%2Fsummit-ehr%2Fpull%2F730&signature=acb775933b3f6181741c1bb8b0ed5a9c89482f98d7e8fdcf1caba02e38f08112"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-light.svg"><img alt="Autofix with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark-3x.png" width="190" height="28"></picture></a>
-<sup><a href="https://app.blacksmith.sh/Summit-EHR/codesmith/summit-ehr/pr/730?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
+When #736 merges, dev holds the same code as this branch.
 
-<!-- codesmith:autofix:disabled -->
-<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->

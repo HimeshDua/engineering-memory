@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "SETTINGS-SPLIT-1",
   "title": "[1/4] Settings split PR 710",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "feat/settings-split-1-chart-sections",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/settings-split-1",
   "claimId": "8b256512-17e7-46d0-9da2-cb34ca09c84b",
   "startedAt": "2026-11-11T23:02:44.2793744+05:00",
-  "updatedAt": "2026-11-12T09:23:03Z",
-  "completedAt": null,
+  "updatedAt": "2026-11-12T10:19:38Z",
+  "completedAt": "2026-11-12T10:19:38Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Split PR 1 of 4 from umbrella SETTINGS-CLINIC-SETUP; disjoint files",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "710",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/710",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "feat/settings-split-1-chart-sections",
     "title": "[1/4] Settings: Chart sections load for a platform admin, one panel per chart group",
-    "updatedAt": "2026-11-12T09:23:03Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-11-12T10:19:41Z",
+    "mergedAt": "2026-11-12T10:19:38Z",
+    "closedAt": "2026-11-12T10:19:38Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -71,6 +71,7 @@ No fixes recorded yet.
 ## Progress and handoff
 <!-- engineering-memory:progress:start -->
 - 2026-11-11T23:02:44.2793744+05:00 — Task claimed.
+- 2026-11-12T10:19:38Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
