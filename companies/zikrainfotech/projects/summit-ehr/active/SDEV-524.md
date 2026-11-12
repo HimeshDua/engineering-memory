@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-524-online-booking",
   "claimId": "cc1f1a58-c755-4f68-beb3-bf1deb1fe203",
   "startedAt": "2026-11-11T18:55:43.0282743+05:00",
-  "updatedAt": "2026-11-12T14:20:48.7682043+05:00",
+  "updatedAt": "2026-11-12T14:43:21.2163114+05:00",
   "completedAt": null,
   "fixCount": 4,
   "relatedTaskIds": [],
@@ -73,6 +73,7 @@ Not established yet.
 - Sheet/timezone/dialog pass: appointment-card (17), edit-visit, refresh, patient-appointments, public-booking, kiosk, schedule-calendar DOM suites pass; biome, web tsc, ui-policy, lint:css pass; not browser-checked (stack down)
 - Browser on :3002 after merging origin/dev (40e09d81b): sheet shows tile, length, zone, provider, place; Esc and outside click close the sheet (also on the cancel step) and the reschedule dialog; timezone list opens in 268 ms with 50 drawn, search finds Asia/Tokyo; no console errors. Phone width not checked
 - Phone walk on :3002 at 390 and 320px: no page or sheet overflow, sheet buttons 44px, Esc/outside tap close sheet (cancel step too) and reschedule dialog, timezone list 268-308 ms with 50 drawn; 320px time wrap and small cancel buttons fixed (commit after 40e09d81b); walk bookings cancelled after
+- On :3000 at 390px: Northstar logo loads; ZIP 75201 fills Dallas/Texas; picker items 16px/40px, search 16px; both close buttons 44x44; provider menu 40px at 15px; no console errors. Tests: appointment-card, patient-appointments, refresh, public-booking, kiosk, admin clinic create/edit/list (43) pass; tsc, biome, ui-policy pass
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -91,6 +92,7 @@ Not established yet.
 - 2026-11-11T23:00:01.9629894+05:00 — Calendar DateTile (shared, portal too), visit type icons via PickerCombobox itemIcon, PhoneInput for returning mobile, em dashes removed from patient copy and booking payment labels (commit 98353d287); browser check blocked: :3000 stack stopped 17:56 UTC and rebuilt branch API failed DB startup check
 - 2026-11-11T23:09:40.5212528+05:00 — Patient visit sheet rebuilt as the booker summary (date tile, length, zone name, provider specialty, place, reason); timezone lists capped at 50 drawn with likely zones first; booker dialog and patient sheet close on Esc or outside click, guarded
 - 2026-11-12T14:20:48.7682043+05:00 — Reschedule panel (shared booking form, staff too, approved): former visit as weekday date and time range, zone shown by name over IANA id, clinic name not repeated; checked on :3002 at 1440 and 390px; new-patient, patient-appointments, refresh, schedule-calendar suites pass
+- 2026-11-12T14:42:55.3600724+05:00 — Stack on :3000 now runs this worktree (dev server, no demo mode); :3002 side containers stopped. Booking ZIP fills city and state via shared useZipFill; phone pass: pickers 16px/40px rows, date tile labels 11px, 44px close buttons, reschedule panel 15px with 40px choices
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
