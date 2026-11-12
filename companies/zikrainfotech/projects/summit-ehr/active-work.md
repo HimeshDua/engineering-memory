@@ -4,13 +4,13 @@
 
 ## SDEV-524: Online booking the Healow and Zocdoc way
 
-- Status: In Progress
+- Status: Change Open
 - Related tasks: None
 - Branch: `feat/sdev-524-online-booking`
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-524-online-booking`
-- Change request: Not opened
+- Change request: github #730 (open): https://github.com/Summit-EHR/summit-ehr/pull/730
 - Fixes recorded: 4
-- Updated: 2026-11-12T14:47:11.0791362+05:00
+- Updated: 2026-11-12T14:55:53.9725827+05:00
 
 ## SDEV-539: Resolve GitHub issues
 
@@ -19,8 +19,8 @@
 - Branch: `fix/sdev-539-github-issues`
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-539-github-issues`
 - Change request: Not opened
-- Fixes recorded: 0
-- Updated: 2026-11-12T14:45:51.4220081+05:00
+- Fixes recorded: 1
+- Updated: 2026-11-12T14:48:21.3293199+05:00
 
 ## SETTINGS-CLINIC-SETUP: Settings clinic setup proposal (umbrella)
 
