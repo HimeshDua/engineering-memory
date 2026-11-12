@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-539-PR2",
   "title": "Resolve GitHub issues 692 and 715",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "fix/sdev-539-admin-dashboard-cards",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-539-pr2",
   "claimId": "2d46fe21-e9a8-4be4-98ff-077658b876fa",
   "startedAt": "2026-11-12T15:40:57.1875912+05:00",
-  "updatedAt": "2026-11-12T11:21:27Z",
-  "completedAt": null,
+  "updatedAt": "2026-11-12T11:30:56Z",
+  "completedAt": "2026-11-12T11:30:56Z",
   "fixCount": 4,
   "relatedTaskIds": [],
   "overlapDecision": "Follow-up record for SDEV-539: its record closed when PR 731 merged; this tracks PRs 737 and 738",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "738",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/738",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "fix/sdev-539-admin-dashboard-cards",
     "title": "fix(web): cap the admin dashboard's Clinic setup list so the bottom cards keep their height",
-    "updatedAt": "2026-11-12T11:21:27Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-11-12T11:30:58Z",
+    "mergedAt": "2026-11-12T11:30:56Z",
+    "closedAt": "2026-11-12T11:30:56Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -81,6 +81,7 @@ GitHub issue 692: portal clinic name cut off and the whole page scrolled the sid
 - 2026-11-12T15:42:57.7200065+05:00 — Added an Issue section to PR 737 (issue 692), PR 738 (issue 715) and merged PR 731 (issue 693); each notes the issue needs a manual close because the PRs target dev.
 - 2026-11-12T15:43:00.7303982+05:00 — Handoff: PRs 737 and 738 open, CI not checked; issues 692, 693 and 715 still open on GitHub until closed by hand.
 - 2026-11-12T16:21:47.9074201+05:00 — All three review threads answered on GitHub; PR 737 and 738 descriptions updated to match. The :3000 preview container still has the earlier 738 version.
+- 2026-11-12T11:30:56Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

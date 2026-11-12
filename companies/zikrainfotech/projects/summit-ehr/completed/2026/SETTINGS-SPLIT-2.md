@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "SETTINGS-SPLIT-2",
   "title": "[2/4] Settings split PR 711",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "feat/settings-split-2-settings-shell-account",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/settings-split-2",
   "claimId": "b2e3a60d-36bb-42c5-bf7e-cb77cfb70dd3",
   "startedAt": "2026-11-11T23:03:07.9301610+05:00",
-  "updatedAt": "2026-11-12T10:33:07Z",
-  "completedAt": null,
+  "updatedAt": "2026-11-12T11:45:08Z",
+  "completedAt": "2026-11-12T11:45:08Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Split PR 2 of 4 from umbrella SETTINGS-CLINIC-SETUP; disjoint files",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "711",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/711",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "feat/settings-split-2-settings-shell-account",
     "title": "[2/4] Settings: sidebar Settings list, setup card and Your account sign in",
-    "updatedAt": "2026-11-12T10:33:07Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-11-12T11:45:11Z",
+    "mergedAt": "2026-11-12T11:45:08Z",
+    "closedAt": "2026-11-12T11:45:09Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -71,6 +71,7 @@ No fixes recorded yet.
 ## Progress and handoff
 <!-- engineering-memory:progress:start -->
 - 2026-11-11T23:03:07.9301610+05:00 — Task claimed.
+- 2026-11-12T11:45:08Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

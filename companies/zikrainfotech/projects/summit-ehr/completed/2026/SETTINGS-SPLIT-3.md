@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "SETTINGS-SPLIT-3",
   "title": "[3/4] Settings split PR 712",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "feat/settings-split-3-scheduling-settings",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/settings-split-3",
   "claimId": "2cedb874-6808-41d8-8a2f-b98d7313ef03",
   "startedAt": "2026-11-11T23:03:26.3400707+05:00",
-  "updatedAt": "2026-11-12T10:44:51Z",
-  "completedAt": null,
+  "updatedAt": "2026-11-12T11:45:18Z",
+  "completedAt": "2026-11-12T11:45:18Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Split PR 3 of 4 from umbrella SETTINGS-CLINIC-SETUP; disjoint files",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "712",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/712",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "feat/settings-split-3-scheduling-settings",
     "title": "[3/4] Settings: My availability week, visit type mode icons, Clinic info",
-    "updatedAt": "2026-11-12T10:44:51Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-11-12T11:45:21Z",
+    "mergedAt": "2026-11-12T11:45:18Z",
+    "closedAt": "2026-11-12T11:45:18Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -71,6 +71,7 @@ No fixes recorded yet.
 ## Progress and handoff
 <!-- engineering-memory:progress:start -->
 - 2026-11-11T23:03:26.3400707+05:00 — Task claimed.
+- 2026-11-12T11:45:18Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

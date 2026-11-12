@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-524-online-booking",
   "claimId": "cc1f1a58-c755-4f68-beb3-bf1deb1fe203",
   "startedAt": "2026-11-11T18:55:43.0282743+05:00",
-  "updatedAt": "2026-11-12T11:03:51Z",
+  "updatedAt": "2026-11-12T11:45:03Z",
   "completedAt": null,
   "fixCount": 4,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/sdev-524-online-booking",
     "title": "SDEV-524: Patient online booking (umbrella, do not merge)",
-    "updatedAt": "2026-11-12T11:03:51Z",
+    "updatedAt": "2026-11-12T11:45:03Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -108,6 +108,7 @@ Not established yet.
 - 2026-11-12T14:55:53.9725827+05:00 — Umbrella PR 730 opened against dev (do not merge); split PRs to follow
 - 2026-11-12T15:38:41.7619005+05:00 — Split into stacked PRs 733 (shared UI), 734 (API contract), 735 (booker steps), 736 (page switch); merge in that order; umbrella 730 stays open, do not merge
 - 2026-11-12T15:38:47.2631457+05:00 — Cross-family review (Astra xhigh) found 2 real issues in the time step: 100-slot cap and repeated DST times; both fixed with a test
+- 2026-11-12T16:45:10.1904643+05:00 — Booking cap fix: Book another visit now waits for the appointment list, so a patient at the 3-visit cap is never offered it (umbrella 5ff4ad436, PR 736 ea11e5379); gap also exists on dev
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "SETTINGS-SPLIT-4",
   "title": "[4/4] Settings split PR 713",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "feat/settings-split-4-settings-page-polish",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/settings-split-4",
   "claimId": "44361fa8-4378-4b50-b41d-861131e45766",
   "startedAt": "2026-11-11T23:03:45.4736658+05:00",
-  "updatedAt": "2026-11-12T11:06:00Z",
-  "completedAt": null,
+  "updatedAt": "2026-11-12T11:45:28Z",
+  "completedAt": "2026-11-12T11:45:28Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Split PR 4 of 4 from umbrella SETTINGS-CLINIC-SETUP; disjoint files",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "713",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/713",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "feat/settings-split-4-settings-page-polish",
     "title": "[4/4] Settings: page states and polish across Settings",
-    "updatedAt": "2026-11-12T11:06:00Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-11-12T11:45:32Z",
+    "mergedAt": "2026-11-12T11:45:28Z",
+    "closedAt": "2026-11-12T11:45:28Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -71,6 +71,7 @@ No fixes recorded yet.
 ## Progress and handoff
 <!-- engineering-memory:progress:start -->
 - 2026-11-11T23:03:45.4736658+05:00 — Task claimed.
+- 2026-11-12T11:45:28Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
