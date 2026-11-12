@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-539-PAPERWORK",
   "title": "Portal paperwork: drop repeated Completed label",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "fix/sdev-539-portal-paperwork-completed",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-539-paperwork",
   "claimId": "33343bf9-769b-4ce3-9442-7f3b9eb2354a",
   "startedAt": "2026-11-12T16:48:50.9320417+05:00",
-  "updatedAt": "2026-11-12T12:17:48Z",
-  "completedAt": null,
+  "updatedAt": "2026-11-12T12:39:13Z",
+  "completedAt": "2026-11-12T12:39:13Z",
   "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "SDEV-539 follow-up: copy-only change on the portal Paperwork Earlier rows",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "743",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/743",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "fix/sdev-539-portal-paperwork-completed",
     "title": "fix(portal): drop the repeated Completed label on earlier paperwork",
-    "updatedAt": "2026-11-12T12:17:48Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-11-12T12:39:16Z",
+    "mergedAt": "2026-11-12T12:39:13Z",
+    "closedAt": "2026-11-12T12:39:13Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -73,6 +73,7 @@ Not established yet.
 - 2026-11-12T16:48:50.9320417+05:00 — Task claimed.
 - 2026-11-12T16:52:24.2711680+05:00 — PR 743 opened against dev. Before screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-09\SDEV-539-paperwork-before.png; after shot still owed.
 - 2026-11-12T17:18:01.1988120+05:00 — After screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-09\SDEV-539-paperwork-after.png (added to PR 743)
+- 2026-11-12T12:39:13Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
