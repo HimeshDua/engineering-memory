@@ -10,17 +10,7 @@
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-539-paperwork`
 - Change request: github #743 (open): https://github.com/Summit-EHR/summit-ehr/pull/743
 - Fixes recorded: 1
-- Updated: 2026-11-12T11:52:15Z
-
-## SDEV-524: Online booking the Healow and Zocdoc way
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `feat/sdev-524-online-booking`
-- Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-524-online-booking`
-- Change request: github #730 (open): https://github.com/Summit-EHR/summit-ehr/pull/730
-- Fixes recorded: 4
-- Updated: 2026-11-12T11:45:03Z
+- Updated: 2026-11-12T12:17:48Z
 
 ## SDEV-539-695: Portal video visit Join (issue 695)
 
@@ -30,7 +20,17 @@
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-539-695`
 - Change request: github #739 (open): https://github.com/Summit-EHR/summit-ehr/pull/739
 - Fixes recorded: 1
-- Updated: 2026-11-12T11:38:58Z
+- Updated: 2026-11-12T12:17:45Z
+
+## SDEV-524: Online booking the Healow and Zocdoc way
+
+- Status: Change Open
+- Related tasks: None
+- Branch: `feat/sdev-524-online-booking`
+- Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-524-online-booking`
+- Change request: github #730 (open): https://github.com/Summit-EHR/summit-ehr/pull/730
+- Fixes recorded: 4
+- Updated: 2026-11-12T12:13:33Z
 
 ## SETTINGS-CLINIC-SETUP: Settings clinic setup proposal (umbrella)
 

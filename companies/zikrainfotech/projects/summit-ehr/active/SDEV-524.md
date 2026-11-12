@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-524-online-booking",
   "claimId": "cc1f1a58-c755-4f68-beb3-bf1deb1fe203",
   "startedAt": "2026-11-11T18:55:43.0282743+05:00",
-  "updatedAt": "2026-11-12T11:45:03Z",
+  "updatedAt": "2026-11-12T12:13:33Z",
   "completedAt": null,
   "fixCount": 4,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/sdev-524-online-booking",
     "title": "SDEV-524: Patient online booking (umbrella, do not merge)",
-    "updatedAt": "2026-11-12T11:45:03Z",
+    "updatedAt": "2026-11-12T12:13:33Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -113,6 +113,8 @@ Not established yet.
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
+video: https://docs.google.com/videos/d/1dWfcUCHaV44oLny82GpzqqjlOyih40HLj8dhnCL_7_U/play?usp=sharing
+
 ## Screenshots
 Taken on this branch's production build (local, Central Time).
 
@@ -172,6 +174,7 @@ Split into 4 stacked PRs. Merge them in this order:
 - #736 [4/4] The clinic's public page books with the patient booker
 
 When #736 merges, dev holds the same code as this branch.
+
 
 
 <!-- engineering-memory:change-description:end -->

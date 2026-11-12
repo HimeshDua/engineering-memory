@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-539-paperwork",
   "claimId": "33343bf9-769b-4ce3-9442-7f3b9eb2354a",
   "startedAt": "2026-11-12T16:48:50.9320417+05:00",
-  "updatedAt": "2026-11-12T11:52:15Z",
+  "updatedAt": "2026-11-12T12:17:48Z",
   "completedAt": null,
   "fixCount": 1,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "fix/sdev-539-portal-paperwork-completed",
     "title": "fix(portal): drop the repeated Completed label on earlier paperwork",
-    "updatedAt": "2026-11-12T11:52:15Z",
+    "updatedAt": "2026-11-12T12:17:48Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -72,6 +72,7 @@ Not established yet.
 <!-- engineering-memory:progress:start -->
 - 2026-11-12T16:48:50.9320417+05:00 — Task claimed.
 - 2026-11-12T16:52:24.2711680+05:00 — PR 743 opened against dev. Before screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-09\SDEV-539-paperwork-before.png; after shot still owed.
+- 2026-11-12T17:18:01.1988120+05:00 — After screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-09\SDEV-539-paperwork-after.png (added to PR 743)
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -83,6 +84,10 @@ Earlier paperwork on the patient portal no longer says "Completed" next to the g
 Before: each done form shows a green check and the word "Completed" before View responses.
 
 <img width="760" alt="Portal Paperwork before: Completed beside each checked form" src="https://github.com/user-attachments/assets/37ab88fa-6329-416d-9ad2-d3534935bb08" />
+
+After: done forms show only the green check and View responses.
+
+<img width="760" alt="Portal Paperwork after: no Completed text beside the check" src="https://github.com/user-attachments/assets/5de0bafc-7516-43bc-ab4f-5f963a66ac56" />
 
 ## What changed
 
@@ -101,4 +106,5 @@ Before: each done form shows a green check and the word "Completed" before View 
 
 <!-- codesmith:autofix:disabled -->
 <!-- /codesmith:footer -->
+
 <!-- engineering-memory:change-description:end -->
