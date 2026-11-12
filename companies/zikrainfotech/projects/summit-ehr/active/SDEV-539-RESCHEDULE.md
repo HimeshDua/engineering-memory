@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-539-reschedule-planned",
   "claimId": "67d18243-563f-4153-9082-57ca4ef8c867",
   "startedAt": "2026-11-12T20:45:47.8627588+05:00",
-  "updatedAt": "2026-11-12T21:19:06.4487464+05:00",
+  "updatedAt": "2026-11-12T15:58:59Z",
   "completedAt": null,
   "fixCount": 4,
   "relatedTaskIds": [],
