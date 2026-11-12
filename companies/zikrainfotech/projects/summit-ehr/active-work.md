@@ -4,10 +4,10 @@
 
 ## SDEV-539-RESCHEDULE: Reschedule and staff booking confirmation on the shared visit card
 
-- Status: In Progress
+- Status: Change Open
 - Related tasks: None
 - Branch: `fix/sdev-539-reschedule-confirmation`
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-539-reschedule-planned`
-- Change request: Not opened
+- Change request: github #761 (open): https://github.com/Summit-EHR/summit-ehr/pull/761
 - Fixes recorded: 4
-- Updated: 2026-11-12T20:56:54.5726765+05:00
+- Updated: 2026-11-12T15:58:59Z
