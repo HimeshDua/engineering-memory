@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-539-pr2",
   "claimId": "2d46fe21-e9a8-4be4-98ff-077658b876fa",
   "startedAt": "2026-11-12T15:40:57.1875912+05:00",
-  "updatedAt": "2026-11-12T15:41:36.9702400+05:00",
+  "updatedAt": "2026-11-12T10:42:39Z",
   "completedAt": null,
   "fixCount": 2,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "fix/sdev-539-admin-dashboard-cards",
     "title": "fix(web): cap the admin dashboard's Clinic setup list so the bottom cards keep their height",
-    "updatedAt": "2026-11-12T10:38:36Z",
+    "updatedAt": "2026-11-12T10:42:39Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -75,11 +75,19 @@ GitHub issue 692: portal clinic name cut off and the whole page scrolled the sid
 - 2026-11-12T15:41:27.6462638+05:00 — Follow-up to SDEV-539, which closed when PR 731 merged. Real worktree is .worktrees/sdev-539-github-issues; the recorded one is a placeholder.
 - 2026-11-12T15:41:30.7882231+05:00 — Portal screenshots: C:\Users\User\Pictures\demo-shots\week-of-2026-11-09\SDEV-539-portal-before.png, -portal-before-2.png, -portal-after.png
 - 2026-11-12T15:41:33.8825798+05:00 — Dashboard screenshots: before is the image in issue 715; after C:\Users\User\Pictures\demo-shots\week-of-2026-11-09\SDEV-539-dashboard-after.png and -dashboard-after-2.png (full page with personal emails, kept out of the PR)
+- 2026-11-12T15:42:57.7200065+05:00 — Added an Issue section to PR 737 (issue 692), PR 738 (issue 715) and merged PR 731 (issue 693); each notes the issue needs a manual close because the PRs target dev.
+- 2026-11-12T15:43:00.7303982+05:00 — Handoff: PRs 737 and 738 open, CI not checked; issues 692, 693 and 715 still open on GitHub until closed by hand.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
-The admin dashboard's bottom row keeps a sensible height: the Clinic setup list scrolls instead of stretching the booking and intake charts. Fixes #715. Part of SDEV-539 (GitHub issues).
+The admin dashboard's bottom row keeps a sensible height: the Clinic setup list scrolls instead of stretching the booking and intake charts.
+
+## Issue
+
+Fixes #715: Admin Dashaboard UI Issue. Part of SDEV-539.
+
+This PR merges into `dev`, so GitHub will not close #715 on merge. Close it by hand once the fix ships.
 
 ## Screenshots
 
@@ -105,4 +113,5 @@ The admin dashboard's bottom row keeps a sensible height: the Clinic setup list 
 
 <!-- codesmith:autofix:disabled -->
 <!-- /codesmith:footer -->
+
 <!-- engineering-memory:change-description:end -->
