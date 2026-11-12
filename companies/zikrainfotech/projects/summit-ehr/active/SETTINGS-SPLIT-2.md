@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/settings-split-2",
   "claimId": "b2e3a60d-36bb-42c5-bf7e-cb77cfb70dd3",
   "startedAt": "2026-11-11T23:03:07.9301610+05:00",
-  "updatedAt": "2026-11-11T23:04:17.0100472+05:00",
+  "updatedAt": "2026-11-12T09:32:05Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/settings-split-2-settings-shell-account",
     "title": "[2/4] Settings: sidebar Settings list, setup card and Your account sign in",
-    "updatedAt": "2026-11-11T17:59:33Z",
+    "updatedAt": "2026-11-12T09:32:05Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -75,6 +75,8 @@ No fixes recorded yet.
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
+Video: https://docs.google.com/videos/d/1InMpUtocH1Okodq3EXOnxLnxQ21jOtiNxll8gCJFXoo/play?usp=sharing
+
 The main menu's Settings list now marks the group you are in, and clinics that aren't set up see their progress from any page. On Your account, two-step sign in moves into a focused dialog.
 
 ## Changes
@@ -105,4 +107,5 @@ One of 4 PRs split from the Settings umbrella branch `feat/settings-clinic-setup
 
 <!-- codesmith:autofix:disabled -->
 <!-- /codesmith:footer -->
+
 <!-- engineering-memory:change-description:end -->

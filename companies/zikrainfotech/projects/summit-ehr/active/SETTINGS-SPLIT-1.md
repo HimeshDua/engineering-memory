@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/settings-split-1",
   "claimId": "8b256512-17e7-46d0-9da2-cb34ca09c84b",
   "startedAt": "2026-11-11T23:02:44.2793744+05:00",
-  "updatedAt": "2026-11-11T23:04:04.6909319+05:00",
+  "updatedAt": "2026-11-12T09:23:03Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/settings-split-1-chart-sections",
     "title": "[1/4] Settings: Chart sections load for a platform admin, one panel per chart group",
-    "updatedAt": "2026-11-11T17:59:30Z",
+    "updatedAt": "2026-11-12T09:23:03Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -75,6 +75,8 @@ No fixes recorded yet.
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
+Video: https://docs.google.com/videos/d/1InMpUtocH1Okodq3EXOnxLnxQ21jOtiNxll8gCJFXoo/play?usp=sharing
+
 Chart sections said "couldn't be loaded" for a platform admin working in a clinic they don't belong to. The API answered 403, because `/v1/clinic-features` used the members-only clinic check. Kiosk, Notifications and Fax use the management check, which lets a verified platform admin in. This PR gives Chart sections the same check, and tidies the page.
 
 ## Changes
@@ -102,4 +104,5 @@ One of 4 PRs split from the Settings umbrella branch `feat/settings-clinic-setup
 
 <!-- codesmith:autofix:disabled -->
 <!-- /codesmith:footer -->
+
 <!-- engineering-memory:change-description:end -->

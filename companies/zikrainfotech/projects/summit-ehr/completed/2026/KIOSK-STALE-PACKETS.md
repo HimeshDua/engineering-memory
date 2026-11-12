@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "KIOSK-STALE-PACKETS",
   "title": "Kiosk switch fails on saved packets that are no longer published",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "fix/kiosk-switch-stale-packets",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/kiosk-switch-stale-packets",
   "claimId": "85a022dd-8b1b-4e4b-af03-3d6470ff65bd",
   "startedAt": "2026-11-11T21:43:16.1470621+05:00",
-  "updatedAt": "2026-11-11T22:54:26.8375953+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-11-11T18:11:26Z",
+  "completedAt": "2026-11-11T18:11:26Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "602 is a python dependency bump; SETTINGS-CLINIC-SETUP does not touch the Public pages kiosk switch save; this fixes only that save",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "699",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/699",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "fix/kiosk-switch-stale-packets",
     "title": "Kiosk switch: turn on past packets no longer published",
-    "updatedAt": "2026-11-11T16:53:46Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-11-11T18:11:28Z",
+    "mergedAt": "2026-11-11T18:11:26Z",
+    "closedAt": "2026-11-11T18:11:26Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -72,6 +72,7 @@ No fixes recorded yet.
 <!-- engineering-memory:progress:start -->
 - 2026-11-11T21:43:16.1470621+05:00 — Task claimed.
 - 2026-11-11T22:54:26.8375953+05:00 — Live check 2026-11-11 22:55: PR 699 open against dev, CI green, mergeable, no review yet.
+- 2026-11-11T18:11:26Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

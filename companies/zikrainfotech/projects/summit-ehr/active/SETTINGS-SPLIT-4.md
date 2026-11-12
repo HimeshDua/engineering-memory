@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/settings-split-4",
   "claimId": "44361fa8-4378-4b50-b41d-861131e45766",
   "startedAt": "2026-11-11T23:03:45.4736658+05:00",
-  "updatedAt": "2026-11-11T23:04:42.6111547+05:00",
+  "updatedAt": "2026-11-12T09:23:17Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/settings-split-4-settings-page-polish",
     "title": "[4/4] Settings: page states and polish across Settings",
-    "updatedAt": "2026-11-11T17:59:41Z",
+    "updatedAt": "2026-11-12T09:23:17Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -75,6 +75,8 @@ No fixes recorded yet.
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
+Video: https://docs.google.com/videos/d/1InMpUtocH1Okodq3EXOnxLnxQ21jOtiNxll8gCJFXoo/play?usp=sharing
+
 Settings pages no longer show a false empty state or an endless spinner when a load fails. Notifications show their choices more clearly.
 
 ## Changes
@@ -106,4 +108,5 @@ One of 4 PRs split from the Settings umbrella branch `feat/settings-clinic-setup
 
 <!-- codesmith:autofix:disabled -->
 <!-- /codesmith:footer -->
+
 <!-- engineering-memory:change-description:end -->

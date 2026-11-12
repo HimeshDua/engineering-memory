@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/settings-split-3",
   "claimId": "2cedb874-6808-41d8-8a2f-b98d7313ef03",
   "startedAt": "2026-11-11T23:03:26.3400707+05:00",
-  "updatedAt": "2026-11-11T23:04:29.2444729+05:00",
+  "updatedAt": "2026-11-12T09:32:09Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/settings-split-3-scheduling-settings",
     "title": "[3/4] Settings: My availability week, visit type mode icons, Clinic info",
-    "updatedAt": "2026-11-11T17:59:37Z",
+    "updatedAt": "2026-11-12T09:32:09Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -75,6 +75,8 @@ No fixes recorded yet.
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
+Video: https://docs.google.com/videos/d/1InMpUtocH1Okodq3EXOnxLnxQ21jOtiNxll8gCJFXoo/play?usp=sharing
+
 Providers see their next 7 days at a glance, and visit types show their mode as icons.
 
 ## Changes
@@ -101,4 +103,5 @@ One of 4 PRs split from the Settings umbrella branch `feat/settings-clinic-setup
 
 <!-- codesmith:autofix:disabled -->
 <!-- /codesmith:footer -->
+
 <!-- engineering-memory:change-description:end -->
