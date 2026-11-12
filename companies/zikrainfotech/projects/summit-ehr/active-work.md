@@ -4,10 +4,10 @@
 
 ## SDEV-539-682: Show wide clinic logos at a readable size
 
-- Status: In Progress
+- Status: Change Open
 - Related tasks: None
 - Branch: `fix/sdev-539-wide-logos`
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-539-682-planned`
-- Change request: Not opened
+- Change request: github #760 (open): https://github.com/Summit-EHR/summit-ehr/pull/760
 - Fixes recorded: 5
-- Updated: 2026-11-12T20:38:43.8399435+05:00
+- Updated: 2026-11-12T15:42:50Z
