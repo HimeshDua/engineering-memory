@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-524",
   "title": "Online booking the Healow and Zocdoc way",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "feat/sdev-524-online-booking",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-524-online-booking",
   "claimId": "cc1f1a58-c755-4f68-beb3-bf1deb1fe203",
   "startedAt": "2026-11-11T18:55:43.0282743+05:00",
-  "updatedAt": "2026-11-12T20:30:59.7961264+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-11-12T20:34:02.3800059+05:00",
+  "completedAt": "2026-11-12T20:34:02.3800059+05:00",
   "fixCount": 10,
   "relatedTaskIds": [],
   "overlapDecision": "Public /book patient flow redesign; open matches are other umbrellas (#441, #524) and staff intake review (#443), none edit the public booking page",
@@ -122,6 +122,9 @@ Not established yet.
 - 2026-11-12T16:45:10.1904643+05:00 — Booking cap fix: Book another visit now waits for the appointment list, so a patient at the 3-visit cap is never offered it (umbrella 5ff4ad436, PR 736 ea11e5379); gap also exists on dev
 - 2026-11-12T17:58:34.6242187+05:00 — Review round 1 (abdullahz360, 9 threads on 733/735/736) fixed and resolved: zoneName dedupe, 911 dropped, past times disabled + focus refresh, too-many-providers notice, TimezonePicker, VIRTUAL_JOINING, toIdentity after taken, newPatient session asks who; SlotPicker grid kept (portal self-booking uses it); dev merged into stack and umbrella
 - 2026-11-12T18:29:51.6635974+05:00 — Review round 2 (4 threads on 735/736) fixed and resolved: past clinic-page times dropped, chosen time must still be listed and ahead, focus clears the one-minute search cache, dead new-patient box removed, newPatient kept through session expiry; 4 tests added
+- 2026-11-12T20:31:05.7758009+05:00 — Handoff: split PRs 733-736 green, all review threads resolved; merge them in order 733, 734, 735, 736; umbrella 730 stays open and never merges
+- 2026-11-12T20:33:54.7618326+05:00 — After screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-09\SDEV-524-after.png
+- 2026-11-12T20:34:02.3800059+05:00 — Task closed as completed: Split PRs 733-736 green and all review threads resolved; they merge in order. Umbrella 730 is review-only and never merges.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
