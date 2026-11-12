@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/settings-clinic-setup",
   "claimId": "22577e1b-3eb7-46fc-821b-424e56e6f131",
   "startedAt": "2026-11-11T18:34:48.8938394+05:00",
-  "updatedAt": "2026-11-12T14:32:34.5055781+05:00",
+  "updatedAt": "2026-11-12T14:35:02.2995816+05:00",
   "completedAt": null,
   "fixCount": 7,
   "relatedTaskIds": [],
@@ -102,6 +102,7 @@ Not established yet.
 - 2026-11-11T23:00:22.7654818+05:00 — Split PRs opened against dev: 710 [1/4] Chart sections, 711 [2/4] shell + Your account, 712 [3/4] scheduling, 713 [4/4] page polish; each typechecked, linted and tested alone; 13 screenshots in the PR bodies (audit shot left out: real name). Record linked to 713.
 - 2026-11-12T14:32:28.9560083+05:00 — Dedupe: setup card uses nav Get started link; Next 7 days uses shared plural helper (PRs 711, 712)
 - 2026-11-12T14:32:34.5055781+05:00 — Astra xhigh review found 4 real issues, fixed: two-step dialog closable mid-check, narrow code field (711); clinic-wide bookings read, overnight visits lost (712). Loading strip shows hours as open: deferred
+- 2026-11-12T14:35:02.2995816+05:00 — Fixed deferred review item: Next 7 days shows neutral Hours until visits are read (712)
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
