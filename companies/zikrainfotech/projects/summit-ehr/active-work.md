@@ -4,13 +4,13 @@
 
 ## SDEV-539-644: Drop the Settings sub-links from the main sidebar (issue 644)
 
-- Status: In Progress
+- Status: Change Open
 - Related tasks: None
 - Branch: `fix/sdev-539-settings-sublinks`
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-539-644-planned`
-- Change request: Not opened
+- Change request: github #755 (open): https://github.com/Summit-EHR/summit-ehr/pull/755
 - Fixes recorded: 1
-- Updated: 2026-11-12T19:34:00.0078985+05:00
+- Updated: 2026-11-12T19:37:49.4895130+05:00
 
 ## SDEV-524: Online booking the Healow and Zocdoc way
 
