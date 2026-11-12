@@ -4,23 +4,13 @@
 
 ## SDEV-539-698: Specialty and bio only for providers (issue 698)
 
-- Status: In Progress
+- Status: Change Open
 - Related tasks: None
 - Branch: `fix/sdev-539-specialty-providers-only`
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-539-698-planned`
-- Change request: Not opened
+- Change request: github #753 (open): https://github.com/Summit-EHR/summit-ehr/pull/753
 - Fixes recorded: 1
-- Updated: 2026-11-12T19:07:15.8842912+05:00
-
-## SDEV-539-639: Setup Sign in to finish opens the step's page (issue 639)
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `fix/sdev-539-setup-sign-in-target`
-- Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-539-639-planned`
-- Change request: github #751 (open): https://github.com/Summit-EHR/summit-ehr/pull/751
-- Fixes recorded: 11
-- Updated: 2026-11-12T18:53:44.3291095+05:00
+- Updated: 2026-11-12T19:15:09.0191145+05:00
 
 ## SDEV-524: Online booking the Healow and Zocdoc way
 
