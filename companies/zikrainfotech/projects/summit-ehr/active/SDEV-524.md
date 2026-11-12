@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-524-online-booking",
   "claimId": "cc1f1a58-c755-4f68-beb3-bf1deb1fe203",
   "startedAt": "2026-11-11T18:55:43.0282743+05:00",
-  "updatedAt": "2026-11-11T23:28:49.3605021+05:00",
+  "updatedAt": "2026-11-12T14:20:48.7682043+05:00",
   "completedAt": null,
   "fixCount": 4,
   "relatedTaskIds": [],
@@ -90,6 +90,7 @@ Not established yet.
 - 2026-11-11T22:54:02.7970113+05:00 — 2026-11-11 handoff: the new booking flow is built locally on feat/sdev-524-online-booking (not pushed); it needs more testing tomorrow before any PR.
 - 2026-11-11T23:00:01.9629894+05:00 — Calendar DateTile (shared, portal too), visit type icons via PickerCombobox itemIcon, PhoneInput for returning mobile, em dashes removed from patient copy and booking payment labels (commit 98353d287); browser check blocked: :3000 stack stopped 17:56 UTC and rebuilt branch API failed DB startup check
 - 2026-11-11T23:09:40.5212528+05:00 — Patient visit sheet rebuilt as the booker summary (date tile, length, zone name, provider specialty, place, reason); timezone lists capped at 50 drawn with likely zones first; booker dialog and patient sheet close on Esc or outside click, guarded
+- 2026-11-12T14:20:48.7682043+05:00 — Reschedule panel (shared booking form, staff too, approved): former visit as weekday date and time range, zone shown by name over IANA id, clinic name not repeated; checked on :3002 at 1440 and 390px; new-patient, patient-appointments, refresh, schedule-calendar suites pass
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
