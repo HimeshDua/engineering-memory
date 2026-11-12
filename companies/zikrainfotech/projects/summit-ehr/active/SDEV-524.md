@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-524-online-booking",
   "claimId": "cc1f1a58-c755-4f68-beb3-bf1deb1fe203",
   "startedAt": "2026-11-11T18:55:43.0282743+05:00",
-  "updatedAt": "2026-11-12T10:38:53Z",
+  "updatedAt": "2026-11-12T11:03:51Z",
   "completedAt": null,
   "fixCount": 4,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/sdev-524-online-booking",
     "title": "SDEV-524: Patient online booking (umbrella, do not merge)",
-    "updatedAt": "2026-11-12T10:38:53Z",
+    "updatedAt": "2026-11-12T11:03:51Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -112,6 +112,17 @@ Not established yet.
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
+## Screenshots
+Taken on this branch's production build (local, Central Time).
+
+<img width="900" alt="Clinic page: reason, specialty, providers with soonest times" src="https://github.com/user-attachments/assets/203c098e-bedb-465d-9890-f90b64723ad0" />
+<img width="900" alt="Time step: week strip and open times" src="https://github.com/user-attachments/assets/dc0499c3-66c4-49e7-85ac-4c654b527f04" />
+<img width="900" alt="New patient form with gender and home address" src="https://github.com/user-attachments/assets/dfca68ae-d722-45d2-b561-5ff3f977b68f" />
+<img width="900" alt="Confirmation" src="https://github.com/user-attachments/assets/b372d263-f926-4d14-86be-dd58a7a1eadc" />
+<img width="900" alt="Patient visit sheet" src="https://github.com/user-attachments/assets/2c57c07d-acb6-495d-9165-8e4a048d026e" />
+<img width="900" alt="Reschedule panel with the old visit and zone name" src="https://github.com/user-attachments/assets/ceb596f7-5ea3-4382-8162-129e4c23ba4d" />
+<img width="320" alt="Time step on a phone, Continue pinned" src="https://github.com/user-attachments/assets/b20b52c8-b525-4fd6-8e33-ce555f936153" />
+
 Patients can now book a visit from the clinic's public page in a booker built for them. Until now `/book` reused the staff booking form. This is the umbrella branch for reviewing the whole change in one diff. **Do not merge.** Smaller PRs split from it will merge.
 
 Ticket: SDEV-524
@@ -160,5 +171,6 @@ Split into 4 stacked PRs. Merge them in this order:
 - #736 [4/4] The clinic's public page books with the patient booker
 
 When #736 merges, dev holds the same code as this branch.
+
 
 <!-- engineering-memory:change-description:end -->

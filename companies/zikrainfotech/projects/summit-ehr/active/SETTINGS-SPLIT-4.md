@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/settings-split-4",
   "claimId": "44361fa8-4378-4b50-b41d-861131e45766",
   "startedAt": "2026-11-11T23:03:45.4736658+05:00",
-  "updatedAt": "2026-11-12T10:45:08Z",
+  "updatedAt": "2026-11-12T11:06:00Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/settings-split-4-settings-page-polish",
     "title": "[4/4] Settings: page states and polish across Settings",
-    "updatedAt": "2026-11-12T10:45:08Z",
+    "updatedAt": "2026-11-12T11:06:00Z",
     "mergedAt": null,
     "closedAt": null
   }
