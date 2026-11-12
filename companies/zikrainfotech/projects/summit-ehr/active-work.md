@@ -10,7 +10,7 @@
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-539-639-planned`
 - Change request: Not opened
 - Fixes recorded: 0
-- Updated: 2026-11-12T18:13:57.2539904+05:00
+- Updated: 2026-11-12T18:26:48.9909573+05:00
 
 ## SDEV-524: Online booking the Healow and Zocdoc way
 
@@ -21,16 +21,6 @@
 - Change request: github #730 (draft): https://github.com/Summit-EHR/summit-ehr/pull/730
 - Fixes recorded: 4
 - Updated: 2026-11-12T17:58:34.6242187+05:00
-
-## SDEV-539-637: Clinics list shows only key columns at first (issue 637)
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `fix/sdev-539-clinics-columns`
-- Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-539-637-planned`
-- Change request: github #750 (open): https://github.com/Summit-EHR/summit-ehr/pull/750
-- Fixes recorded: 0
-- Updated: 2026-11-12T17:56:30.8254859+05:00
 
 ## SETTINGS-CLINIC-SETUP: Settings clinic setup proposal (umbrella)
 
