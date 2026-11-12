@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-524-online-booking",
   "claimId": "cc1f1a58-c755-4f68-beb3-bf1deb1fe203",
   "startedAt": "2026-11-11T18:55:43.0282743+05:00",
-  "updatedAt": "2026-11-12T14:43:21.2163114+05:00",
+  "updatedAt": "2026-11-12T14:47:11.0791362+05:00",
   "completedAt": null,
   "fixCount": 4,
   "relatedTaskIds": [],
@@ -93,6 +93,7 @@ Not established yet.
 - 2026-11-11T23:09:40.5212528+05:00 — Patient visit sheet rebuilt as the booker summary (date tile, length, zone name, provider specialty, place, reason); timezone lists capped at 50 drawn with likely zones first; booker dialog and patient sheet close on Esc or outside click, guarded
 - 2026-11-12T14:20:48.7682043+05:00 — Reschedule panel (shared booking form, staff too, approved): former visit as weekday date and time range, zone shown by name over IANA id, clinic name not repeated; checked on :3002 at 1440 and 390px; new-patient, patient-appointments, refresh, schedule-calendar suites pass
 - 2026-11-12T14:42:55.3600724+05:00 — Stack on :3000 now runs this worktree (dev server, no demo mode); :3002 side containers stopped. Booking ZIP fills city and state via shared useZipFill; phone pass: pickers 16px/40px rows, date tile labels 11px, 44px close buttons, reschedule panel 15px with 40px choices
+- 2026-11-12T14:47:11.0791362+05:00 — Umbrella branch feat/sdev-524-online-booking pushed to origin at 86f911ed6 (16 commits over dev); no PR yet
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

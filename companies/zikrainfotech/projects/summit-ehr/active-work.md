@@ -10,7 +10,17 @@
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-524-online-booking`
 - Change request: Not opened
 - Fixes recorded: 4
-- Updated: 2026-11-12T14:43:21.2163114+05:00
+- Updated: 2026-11-12T14:47:11.0791362+05:00
+
+## SDEV-539: Resolve GitHub issues
+
+- Status: In Progress
+- Related tasks: None
+- Branch: `fix/sdev-539-github-issues`
+- Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-539-github-issues`
+- Change request: Not opened
+- Fixes recorded: 0
+- Updated: 2026-11-12T14:45:51.4220081+05:00
 
 ## SETTINGS-CLINIC-SETUP: Settings clinic setup proposal (umbrella)
 
