@@ -4,13 +4,13 @@
 
 ## SDEV-539-759: Message thread lists show a file-type indicator, not the file name
 
-- Status: In Progress
+- Status: Change Open
 - Related tasks: None
 - Branch: `fix/sdev-539-message-file-preview`
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-539-759-planned`
-- Change request: Not opened
+- Change request: github #762 (open): https://github.com/Summit-EHR/summit-ehr/pull/762
 - Fixes recorded: 1
-- Updated: 2026-11-12T21:12:07.6834884+05:00
+- Updated: 2026-11-12T16:13:10Z
 
 ## SDEV-539-RESCHEDULE: Reschedule and staff booking confirmation on the shared visit card
 
