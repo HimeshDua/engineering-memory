@@ -4,13 +4,13 @@
 
 ## SDEV-539-639: Setup Sign in to finish opens the step's page (issue 639)
 
-- Status: In Progress
+- Status: Change Open
 - Related tasks: None
 - Branch: `fix/sdev-539-setup-sign-in-target`
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-539-639-planned`
-- Change request: Not opened
+- Change request: github #751 (open): https://github.com/Summit-EHR/summit-ehr/pull/751
 - Fixes recorded: 0
-- Updated: 2026-11-12T18:26:48.9909573+05:00
+- Updated: 2026-11-12T13:31:00Z
 
 ## SDEV-524: Online booking the Healow and Zocdoc way
 
@@ -20,7 +20,7 @@
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-524-online-booking`
 - Change request: github #730 (draft): https://github.com/Summit-EHR/summit-ehr/pull/730
 - Fixes recorded: 4
-- Updated: 2026-11-12T17:58:34.6242187+05:00
+- Updated: 2026-11-12T13:29:45Z
 
 ## SETTINGS-CLINIC-SETUP: Settings clinic setup proposal (umbrella)
 

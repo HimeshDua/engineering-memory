@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-524-online-booking",
   "claimId": "cc1f1a58-c755-4f68-beb3-bf1deb1fe203",
   "startedAt": "2026-11-11T18:55:43.0282743+05:00",
-  "updatedAt": "2026-11-12T17:58:34.6242187+05:00",
+  "updatedAt": "2026-11-12T13:29:45Z",
   "completedAt": null,
   "fixCount": 4,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": true,
     "sourceBranch": "feat/sdev-524-online-booking",
     "title": "SDEV-524: Patient online booking (umbrella, do not merge)",
-    "updatedAt": "2026-11-12T12:57:49Z",
+    "updatedAt": "2026-11-12T13:29:45Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -110,6 +110,7 @@ Not established yet.
 - 2026-11-12T15:38:47.2631457+05:00 — Cross-family review (Astra xhigh) found 2 real issues in the time step: 100-slot cap and repeated DST times; both fixed with a test
 - 2026-11-12T16:45:10.1904643+05:00 — Booking cap fix: Book another visit now waits for the appointment list, so a patient at the 3-visit cap is never offered it (umbrella 5ff4ad436, PR 736 ea11e5379); gap also exists on dev
 - 2026-11-12T17:58:34.6242187+05:00 — Review round 1 (abdullahz360, 9 threads on 733/735/736) fixed and resolved: zoneName dedupe, 911 dropped, past times disabled + focus refresh, too-many-providers notice, TimezonePicker, VIRTUAL_JOINING, toIdentity after taken, newPatient session asks who; SlotPicker grid kept (portal self-booking uses it); dev merged into stack and umbrella
+- 2026-11-12T18:29:51.6635974+05:00 — Review round 2 (4 threads on 735/736) fixed and resolved: past clinic-page times dropped, chosen time must still be listed and ahead, focus clears the one-minute search cache, dead new-patient box removed, newPatient kept through session expiry; 4 tests added
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
