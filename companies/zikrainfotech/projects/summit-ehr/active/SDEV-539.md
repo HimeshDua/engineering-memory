@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-539-github-issues",
   "claimId": "fbc61f94-9182-4bd8-a058-1b78be004fc4",
   "startedAt": "2026-11-12T14:45:51.4220081+05:00",
-  "updatedAt": "2026-11-12T10:15:43Z",
+  "updatedAt": "2026-11-12T15:28:47.1656316+05:00",
   "completedAt": null,
-  "fixCount": 2,
+  "fixCount": 4,
   "relatedTaskIds": [],
   "overlapDecision": "Styling-only scale fix in the notification popover; PR 629 touches only acknowledge logic there; other matches are keyword hits",
   "changeRequest": {
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-The notification popover now matches the compact size of other Summit popovers instead of looking oversized.
+Notifications match the compact popover size and open on Unread; the portal shows the full clinic name with a fixed sidebar; the admin dashboard's bottom cards keep a sane height with a scrolling setup list.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -45,29 +45,35 @@ GitHub issue: the notification popover's scale is bigger than Summit's other com
 
 ## Root cause
 <!-- engineering-memory:root-cause:start -->
-Notification center and rows were styled at form scale (text-sm, size-9 tiles, px-4 py-3, w-28rem) instead of the Mira compact popover scale (text-xs, 28px controls).
+693: notification popover styled at form scale, not the compact popover scale. 692: portal brand link had no width cap so the name ran past the sidebar and clipped; the org layout banner sat above an h-svh shell, so the page overflowed and the window scrolled. 715: Clinic setup list had no height cap, stretching the shared grid row and the flex-1 charts beside it.
 <!-- engineering-memory:root-cause:end -->
 
 ## Decisions
 <!-- engineering-memory:decisions:start -->
 - Kept the tab order All then Unread; only the default changed. The filter keeps the last choice while the page stays open.
+- One branch and PR per GitHub issue, each from dev; :3002 serves a local-only preview/sdev-539-all merge of all three.
+- Portal banner kept on signed-out pages because nothing else names the clinic before sign-in.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
 1. Notification popover, rows, row actions and empty/error/loading states moved to compact scale: 12px text, 28px tiles, 24px row actions, 352px width (commit d9f2f6bbe).
 2. Notification popover opens on Unread instead of All, and a clinic switch resets it to Unread (commit a851473dd).
+3. Issue 692: portal sidebar clinic name wraps to two lines instead of clipping; the clinic banner shows only on sign-in and signed-out pages, so the signed-in shell no longer overflows and scrolls the sidebar (branch fix/sdev-539-portal-clinic-name, eac066228).
+4. Issue 715: admin dashboard Clinic setup list capped at 25rem and scrolls, so the booking and intake charts no longer stretch (branch fix/sdev-539-admin-dashboard-cards, 4268a9f81).
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
 <!-- engineering-memory:affected:start -->
 - apps/web/src/components/notifications/notification-center.tsx and notification-row.tsx
+- Portal: [orgSlug]/layout.tsx, portal-shell.tsx, portal-navigation.tsx, universal clinic-brand.tsx (new wrap prop, default off). Admin: (admin)/admin/page.tsx SetupPanel.
 <!-- engineering-memory:affected:end -->
 
 ## Verification performed
 <!-- engineering-memory:verification:start -->
 - biome check on both files, web tsc --noEmit, notifications.test.tsx (3 pass), ui-policy.test.ts (13 pass); not checked in a browser.
 - Unread default: biome check, web tsc, notifications.test.tsx (3 pass); served on the :3002 side web for the user to view.
+- 692: biome, web tsc, portal-shell/routing/states/ssr tests (17 pass). 715: biome, web tsc, dashboard-loading test (13 pass). Not checked in a browser by me.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
