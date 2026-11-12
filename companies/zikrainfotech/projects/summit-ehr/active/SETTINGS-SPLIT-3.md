@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/settings-split-3",
   "claimId": "2cedb874-6808-41d8-8a2f-b98d7313ef03",
   "startedAt": "2026-11-11T23:03:26.3400707+05:00",
-  "updatedAt": "2026-11-12T10:20:03Z",
+  "updatedAt": "2026-11-12T10:44:51Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/settings-split-3-scheduling-settings",
     "title": "[3/4] Settings: My availability week, visit type mode icons, Clinic info",
-    "updatedAt": "2026-11-12T10:20:03Z",
+    "updatedAt": "2026-11-12T10:44:51Z",
     "mergedAt": null,
     "closedAt": null
   }
