@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-524-online-booking",
   "claimId": "cc1f1a58-c755-4f68-beb3-bf1deb1fe203",
   "startedAt": "2026-11-11T18:55:43.0282743+05:00",
-  "updatedAt": "2026-11-12T12:13:33Z",
+  "updatedAt": "2026-11-12T12:54:13Z",
   "completedAt": null,
   "fixCount": 4,
   "relatedTaskIds": [],
@@ -20,11 +20,11 @@
     "provider": "github",
     "id": "730",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/730",
-    "state": "open",
-    "isDraft": false,
+    "state": "draft",
+    "isDraft": true,
     "sourceBranch": "feat/sdev-524-online-booking",
     "title": "SDEV-524: Patient online booking (umbrella, do not merge)",
-    "updatedAt": "2026-11-12T12:13:33Z",
+    "updatedAt": "2026-11-12T12:54:13Z",
     "mergedAt": null,
     "closedAt": null
   }
