@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "SETTINGS-CLINIC-SETUP",
   "title": "Settings clinic setup proposal (umbrella)",
-  "status": "in_progress",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "feat/settings-clinic-setup",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/settings-clinic-setup",
   "claimId": "22577e1b-3eb7-46fc-821b-424e56e6f131",
   "startedAt": "2026-11-11T18:34:48.8938394+05:00",
-  "updatedAt": "2026-11-12T15:46:00.5114938+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-11-12T20:30:56.3678697+05:00",
+  "completedAt": "2026-11-12T20:30:56.3678697+05:00",
   "fixCount": 7,
   "relatedTaskIds": [],
   "overlapDecision": "Only completed historical records overlap; this builds the new Settings proposal (Features page, notifications step, services, languages) that no active task covers.",
@@ -24,7 +24,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-My availability shows the next 7 days at a glance, each patient notification says when it goes out, Your account splits Provider profile into its own section, and Public pages rows end with their switch and say Copy link.
+Settings got a clearer layout: Chart sections work for platform admins, Your account has a focused two-step dialog, providers see their next 7 days, and failed loads say why with Try again only when it helps.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -82,6 +82,7 @@ Not established yet.
 - States merge: tsc apps/web pass, biome lint 28 files clean, 409 tests pass across 78 files; each HIGH fix has a test that fails on old code; Codex focused review running.
 - Browser check 2026-11-11 on :3000 (umbrella): all changed Settings pages render; 14 pages forced to fail load each say why, offer Try again and recover.
 - 553 tests across restyled areas pass; tsc and biome lint clean on edited files.
+- Per split branch: typecheck, root Biome on edited files, affected tests and tests/stack; CI green on 710-713; PR 710 merged 2026-11-12, 711-713 open and green at close
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -104,6 +105,8 @@ Not established yet.
 - 2026-11-12T14:32:34.5055781+05:00 — Astra xhigh review found 4 real issues, fixed: two-step dialog closable mid-check, narrow code field (711); clinic-wide bookings read, overnight visits lost (712). Loading strip shows hours as open: deferred
 - 2026-11-12T14:35:02.2995816+05:00 — Fixed deferred review item: Next 7 days shows neutral Hours until visits are read (712)
 - 2026-11-12T15:46:00.5114938+05:00 — Review round 1 (abdullahz360, 17 threads on 711-713) all fixed and resolved: shared settings LoadError (fax moved to it), shared visit-mode icons, useNow moved to hooks/, Clinic closed vs Day off, no TwoStepSettings remount
+- 2026-11-12T20:30:51.8297858+05:00 — CI fix on 713: Library empty state under a failed source, and referral alert from dev given whenSent null after merging dev
+- 2026-11-12T20:30:56.3678697+05:00 — Task closed as completed: All 4 split PRs built, reviewed (Astra + abdullahz360 round 1, all threads resolved) and green; 710 merged, 711-713 await merge
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-524-online-booking",
   "claimId": "cc1f1a58-c755-4f68-beb3-bf1deb1fe203",
   "startedAt": "2026-11-11T18:55:43.0282743+05:00",
-  "updatedAt": "2026-11-12T13:29:45Z",
+  "updatedAt": "2026-11-12T20:30:59.7961264+05:00",
   "completedAt": null,
-  "fixCount": 4,
+  "fixCount": 10,
   "relatedTaskIds": [],
   "overlapDecision": "Public /book patient flow redesign; open matches are other umbrellas (#441, #524) and staff intake review (#443), none edit the public booking page",
   "changeRequest": {
@@ -40,7 +40,7 @@ Patients book from a new clinic page: pick a reason, see providers with their ne
 
 ## Problem
 <!-- engineering-memory:problem:start -->
-Not recorded yet.
+The public /book page reused the staff booking form, so patients met staff controls, could not see providers with times before choosing, and new patients could not give a home address.
 <!-- engineering-memory:problem:end -->
 
 ## Root cause
@@ -63,11 +63,20 @@ Not established yet.
 2. A time is used only while it matches the visit, mode and site
 3. RegisterForm resubmit keeps the address given before the code
 4. A reason nobody takes online lists no providers and shows the clinic phone
+5. Book another visit waits for the appointment list, so a patient at the 3-visit cap is never offered it
+6. Time step loads every page of a day and tells repeated clock-change times apart
+7. Past times dropped or disabled on the clinic page and time step; a chosen time counts only while still listed and ahead
+8. Returning to the tab clears the one-minute search cache and reads times again
+9. Too many providers to search together shows a narrow-down notice instead of a failing Retry
+10. New patient keeps their form after a taken time and stays new through session expiry; no-match session asks who
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
 <!-- engineering-memory:affected:start -->
-- None recorded.
+- Shared: universal tray parts, PickerCombobox itemIcon and limit, timezone lists, BookerDialog outside close, appointment sheet, reschedule panel, useZipFill
+- Core publicBookingPatientSchema: optional all-or-nothing home address; API saves it through the existing registration mapping
+- Admin console zoneName now calls the scheduling helper
+- Public booking page /book/[orgSlug] and provider pages: new PatientBooker in apps/web/src/components/scheduling/patient
 <!-- engineering-memory:affected:end -->
 
 ## Verification performed
@@ -85,6 +94,8 @@ Not established yet.
 - Browser on :3002 after merging origin/dev (40e09d81b): sheet shows tile, length, zone, provider, place; Esc and outside click close the sheet (also on the cancel step) and the reschedule dialog; timezone list opens in 268 ms with 50 drawn, search finds Asia/Tokyo; no console errors. Phone width not checked
 - Phone walk on :3002 at 390 and 320px: no page or sheet overflow, sheet buttons 44px, Esc/outside tap close sheet (cancel step too) and reschedule dialog, timezone list 268-308 ms with 50 drawn; 320px time wrap and small cancel buttons fixed (commit after 40e09d81b); walk bookings cancelled after
 - On :3000 at 390px: Northstar logo loads; ZIP 75201 fills Dallas/Texas; picker items 16px/40px, search 16px; both close buttons 44x44; provider menu 40px at 15px; no console errors. Tests: appointment-card, patient-appointments, refresh, public-booking, kiosk, admin clinic create/edit/list (43) pass; tsc, biome, ui-policy pass
+- Review round 1 (9 threads) and round 2 (4 threads) from abdullahz360 fixed, answered and resolved; booker DOM fixture 35/35, each new test fails without its fix
+- All 5 PRs (733, 734, 735, 736, umbrella 730) green on check and validate and mergeable on 2026-11-12; dev merged into the stack, umbrella equals branch 4
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
