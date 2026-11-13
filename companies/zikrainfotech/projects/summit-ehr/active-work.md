@@ -10,7 +10,7 @@
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-539-810`
 - Change request: github #834 (open): https://github.com/Summit-EHR/summit-ehr/pull/834
 - Fixes recorded: 3
-- Updated: 2026-11-13T17:16:49Z
+- Updated: 2026-11-13T22:17:49.8648939+05:00
 
 ## SDEV-539-680: Portal booking uses the patient booker; no Change while a code is out
 
