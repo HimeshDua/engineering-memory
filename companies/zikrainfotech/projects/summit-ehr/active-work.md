@@ -9,8 +9,8 @@
 - Branch: `fix/sdev-539-797-video-lobby`
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-539-797`
 - Change request: github #821 (open): https://github.com/Summit-EHR/summit-ehr/pull/821
-- Fixes recorded: 5
-- Updated: 2026-11-13T20:46:42.7287917+05:00
+- Fixes recorded: 6
+- Updated: 2026-11-13T15:59:47Z
 
 ## SDEV-539-680: Portal booking uses the patient booker; no Change while a code is out
 
@@ -20,7 +20,7 @@
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-539-github-issues`
 - Change request: github #818 (open): https://github.com/Summit-EHR/summit-ehr/pull/818
 - Fixes recorded: 5
-- Updated: 2026-11-13T20:37:31.5462670+05:00
+- Updated: 2026-11-13T20:57:16.5748240+05:00
 
 ## SDEV-539-681: Booking review: left panel shows only the visit; no Change once a code is out
 
