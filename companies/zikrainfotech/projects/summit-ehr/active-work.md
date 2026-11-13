@@ -9,8 +9,8 @@
 - Branch: `fix/sdev-539-816-fax-error`
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-539-816`
 - Change request: github #827 (open): https://github.com/Summit-EHR/summit-ehr/pull/827
-- Fixes recorded: 1
-- Updated: 2026-11-13T16:28:34Z
+- Fixes recorded: 5
+- Updated: 2026-11-13T21:43:57.1005412+05:00
 
 ## SDEV-539-797: Video visit lobby: camera off lets go of the camera; tidier devices and consent
 
