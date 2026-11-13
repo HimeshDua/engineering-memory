@@ -4,13 +4,13 @@
 
 ## SDEV-539-810: Fix the Add visit type dialog layout and number fields
 
-- Status: In Progress
+- Status: Change Open
 - Related tasks: None
 - Branch: `fix/sdev-539-810-visit-type`
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-539-810`
-- Change request: Not opened
+- Change request: github #834 (open): https://github.com/Summit-EHR/summit-ehr/pull/834
 - Fixes recorded: 3
-- Updated: 2026-11-13T22:11:04.8967429+05:00
+- Updated: 2026-11-13T17:16:49Z
 
 ## SDEV-539-680: Portal booking uses the patient booker; no Change while a code is out
 
