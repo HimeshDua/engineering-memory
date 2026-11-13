@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-539-RESCHEDULE",
   "title": "Reschedule and staff booking confirmation on the shared visit card",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "fix/sdev-539-reschedule-confirmation",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-539-reschedule-planned",
   "claimId": "67d18243-563f-4153-9082-57ca4ef8c867",
   "startedAt": "2026-11-12T20:45:47.8627588+05:00",
-  "updatedAt": "2026-11-12T15:58:59Z",
-  "completedAt": null,
+  "updatedAt": "2026-11-12T16:26:40Z",
+  "completedAt": "2026-11-12T16:26:40Z",
   "fixCount": 4,
   "relatedTaskIds": [],
   "overlapDecision": "Separate change in the shared SDEV-539 worktree; follows #760 feedback on the old booking form's confirmation",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "761",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/761",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "fix/sdev-539-reschedule-confirmation",
     "title": "SDEV-539: End every booking on one clean confirmation",
-    "updatedAt": "2026-11-12T15:58:59Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-11-12T16:26:43Z",
+    "mergedAt": "2026-11-12T16:26:40Z",
+    "closedAt": "2026-11-12T16:26:40Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -84,6 +84,7 @@ BookingConfirmation used BookedVisit with displayInstant for the former start, a
 - 2026-11-12T20:59:13.5447461+05:00 — PR 761 opened into dev; five commits plus one dev merge, not squashed.
 - 2026-11-12T21:00:34.6159717+05:00 — CI on PR 761: check passed (1m11s); validate still running.
 - 2026-11-12T21:19:06.4487464+05:00 — PR 761 green and waiting for review.
+- 2026-11-12T16:26:40Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
