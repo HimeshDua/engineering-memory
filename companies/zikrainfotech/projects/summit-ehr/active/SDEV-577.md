@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-577-hours-row",
   "claimId": "65478fe4-df37-4525-a2a2-3e50793e689e",
   "startedAt": "2026-11-17T20:56:49.1426337+05:00",
-  "updatedAt": "2026-11-17T21:14:52.8944288+05:00",
+  "updatedAt": "2026-11-17T16:14:32Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "fix/sdev-577-hours-row",
     "title": "SDEV-577: Settings hours read 9 AM–5 PM and Central Time",
-    "updatedAt": "2026-11-17T16:09:54Z",
+    "updatedAt": "2026-11-17T16:14:32Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -86,6 +86,14 @@ No fixes recorded yet.
 <!-- engineering-memory:change-description:start -->
 SDEV-577 (A-5). Settings → Hours read "Mon – Fri 09:00–17:00 · America/Chicago". The Clinic hours row now reads "Mon – Fri 9 AM–5 PM · Central Time". Provider schedules on Settings now read the same way.
 
+## Screenshots
+
+Settings → Hours, for a clinic in Asia/Karachi.
+
+| Before | After |
+|---|---|
+| <img alt="Before: Mon – Sun 09:00–17:00 · Asia/Karachi" src="https://github.com/user-attachments/assets/3e804643-e37e-4c0d-a2f9-5fc5e95e6063" /> | <img alt="After: Mon – Sun 9 AM–5 PM · Pakistan Standard Time" src="https://github.com/user-attachments/assets/1dc3122d-0897-4e4c-bc4e-0a312adf8144" /> |
+
 ## What changed
 
 - The Clinic hours row names the zone with `zoneName`, the helper the booking page already uses (#870, #871). A clinic with no time zone still reads "Timezone not set".
@@ -97,5 +105,6 @@ SDEV-577 (A-5). Settings → Hours read "Mon – Fri 09:00–17:00 · America/Ch
 - Still showing raw zone IDs, left for a follow-up: the time zone picker in the hours editor, and its "such as America/New_York" error. Patient booking uses the same picker. Several zones share one spoken name, so the picker needs its own design call. The error should change with the picker, so the two match.
 - Also left as they were: day lines read "9 AM – 5 PM" but week lines read "9 AM–5 PM", and the app spells both "Timezone" and "Time zone".
 - New tests: provider hours and exceptions, the Clinic hours row before hours are set (with and without a zone), and the updated formatter cases.
+
 
 <!-- engineering-memory:change-description:end -->
