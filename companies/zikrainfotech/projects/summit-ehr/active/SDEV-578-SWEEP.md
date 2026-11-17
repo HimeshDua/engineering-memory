@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-578-sweep",
   "claimId": "e30b8087-989e-459e-9271-3895cf961467",
   "startedAt": "2026-11-17T17:33:54.7068865+05:00",
-  "updatedAt": "2026-11-17T14:04:46Z",
+  "updatedAt": "2026-11-17T14:10:56Z",
   "completedAt": null,
   "fixCount": 2,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "fix/sdev-578-sweep",
     "title": "SDEV-578: Show visit times in the clinic's zone on patient links, and dial every phone link in full",
-    "updatedAt": "2026-11-17T14:04:46Z",
+    "updatedAt": "2026-11-17T14:10:56Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -85,6 +85,7 @@ The link APIs sent no zone, so pages fell back to the device; the sign list used
 - 2026-11-17T18:48:01.7104680+05:00 — Before screenshots: C:\Users\User\Pictures\demo-shots\week-of-2026-11-16\SDEV-578-SWEEP-before.png and -before-2.png
 - 2026-11-17T18:48:09.5566665+05:00 — After screenshots: C:\Users\User\Pictures\demo-shots\week-of-2026-11-16\SDEV-578-SWEEP-after.png and -after-2.png
 - 2026-11-17T19:02:48.8351796+05:00 — Pushed fix/sdev-578-sweep at 9d4a42e9a (stacked on SDEV-578); no PR yet.
+- 2026-11-17T19:11:04.0177041+05:00 — 5db48573f: video visits add the patient's own time when their zone differs (Himesh asked); in-person stays clinic time. Tests pass with TZ Tokyo, Chicago, UTC.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -105,7 +106,7 @@ Visit update page, before and after:
 
 <img width="700" alt="Visit page after: 1:16 PM GMT+5, Clinic time" src="https://github.com/user-attachments/assets/604abac1-4fb5-40ab-9f8a-711cfc08ca5e" />
 
-Video visit page, before and after:
+Video visit page, before and after (taken before the "your time" line was added):
 
 <img width="700" alt="Video visit page before: local time" src="https://github.com/user-attachments/assets/94a3c0c4-408b-4de9-910f-fb2e2b43cec9" />
 
@@ -114,6 +115,7 @@ Video visit page, before and after:
 ## What changed
 
 - Visit update and video visit pages: the API now sends the visit's zone. That is the zone stamped on it when it was booked, else the clinic's. The pages show times there, with "Clinic time". Without a zone they keep the reader's local time, as before. The check-in card's "opens at" time follows the same rule.
+- Video visits: the patient joins from wherever they are, so when their device's clock reads differently from the clinic's, the time line adds their own time ("Clinic time · 2:16 AM your time", with the day too when it differs). In-person visits show the clinic's time only, since that is when the patient must be there.
 - Sign list: a held follow-up reads like "Jan 7, 10:00 AM" in the zone it was booked in, not the browser's full date string.
 - Phone links: one helper, `telHref`, now builds all of the app's `tel:` links (about 20). It dials the full E.164 number and keeps an extension apart (`;ext=`), so the extension is not dialled as part of the number.
 - Phone numbers now read formatted in the staff booking form, the fax retry detail and the inbox detail.
@@ -126,11 +128,4 @@ Video visit page, before and after:
 - One small behaviour change in the shared-visit message text: a visit with a bad stored zone now shows its time in UTC, in the usual format. Before, that code fell back to a raw UTC string.
 - Several visit-time tests used to assume the machine runs in UTC. They now pass in any zone.
 
-<!-- codesmith:footer -->
----
-<a href="https://backend.blacksmith.sh/track/enable-autofix?expires=1797516286&installation_model_id=432349&pr_number=871&ref=codesmith_pr_footer&repository=Summit-EHR%2Fsummit-ehr&return_to=https%3A%2F%2Fgithub.com%2FSummit-EHR%2Fsummit-ehr%2Fpull%2F871&signature=d65833b50783d2ea98a981a14f92d71dc92efb02c8ff2af090c67040395ce8ab"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-light.svg"><img alt="Autofix with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark-3x.png" width="190" height="28"></picture></a>
-<sup><a href="https://app.blacksmith.sh/Summit-EHR/codesmith/summit-ehr/pr/871?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
-
-<!-- codesmith:autofix:disabled -->
-<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->

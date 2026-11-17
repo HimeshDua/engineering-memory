@@ -10,7 +10,7 @@
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-578-sweep`
 - Change request: github #871 (open): https://github.com/Summit-EHR/summit-ehr/pull/871
 - Fixes recorded: 2
-- Updated: 2026-11-17T14:04:46Z
+- Updated: 2026-11-17T14:10:56Z
 
 ## SDEV-578: Use the clinic's time zone on the booking page
 
