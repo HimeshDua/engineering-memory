@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-578-sweep",
   "claimId": "e30b8087-989e-459e-9271-3895cf961467",
   "startedAt": "2026-11-17T17:33:54.7068865+05:00",
-  "updatedAt": "2026-11-17T18:48:09.5566665+05:00",
+  "updatedAt": "2026-11-17T19:02:48.8351796+05:00",
   "completedAt": null,
   "fixCount": 2,
   "relatedTaskIds": [],
@@ -73,6 +73,7 @@ The link APIs sent no zone, so pages fell back to the device; the sign list used
 - 2026-11-17T18:18:14.2519170+05:00 — Dedupe pass 9d4a42e9a: core validTimezone + appointmentTimezone replace 9 hand-rolled zone checks; dead catch in share text removed; booking test setup shared. Checks: biome, tsc, core+API 140 pass 4 skip, web 14 pass.
 - 2026-11-17T18:48:01.7104680+05:00 — Before screenshots: C:\Users\User\Pictures\demo-shots\week-of-2026-11-16\SDEV-578-SWEEP-before.png and -before-2.png
 - 2026-11-17T18:48:09.5566665+05:00 — After screenshots: C:\Users\User\Pictures\demo-shots\week-of-2026-11-16\SDEV-578-SWEEP-after.png and -after-2.png
+- 2026-11-17T19:02:48.8351796+05:00 — Pushed fix/sdev-578-sweep at 9d4a42e9a (stacked on SDEV-578); no PR yet.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
