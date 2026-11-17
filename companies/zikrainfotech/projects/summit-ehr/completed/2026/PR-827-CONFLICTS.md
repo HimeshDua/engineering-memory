@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "PR-827-CONFLICTS",
   "title": "Resolve merge conflicts on PR 827",
-  "status": "in_progress",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "fix/pr-827-conflicts",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/pr-827-conflicts",
   "claimId": "1a3b152c-29d6-4c3e-b695-58d1214ba7b4",
   "startedAt": "2026-11-17T14:38:09.9299011+05:00",
-  "updatedAt": "2026-11-17T14:47:54.8571919+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-11-17T14:48:19.7753217+05:00",
+  "completedAt": "2026-11-17T14:48:19.7753217+05:00",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Conflict-only update for PR 827 (SDEV-539-816, completed); fax feature work is unchanged.",
@@ -63,6 +63,7 @@ No fixes recorded yet.
 - 2026-11-17T14:39:54.6219492+05:00 — Merged dev into PR 827; one conflict in send-fax-dialog.tsx, kept dev side (same change plus comment),Dev fixed #816 on 2026-11-14 (3773121d4); its new test used the old message, updated to NOT_IN_CHART,Checks: 49 tests in send-fax-dialog and referral-draft DOM tests pass; biome lint/format on 5 files clean; tsc apps/web clean
 - 2026-11-17T14:40:27.9900315+05:00 — Pushed merge 3206be0a5 to fix/sdev-539-816-fax-error; watching CI
 - 2026-11-17T14:47:19.8254014+05:00 — CI green on 3206be0a5 (check, validate); PR mergeable and clean
+- 2026-11-17T14:48:19.7753217+05:00 — Task closed as completed: Conflict-only task done: merge pushed and CI green; PR 827 merge is tracked by SDEV-539-816
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
