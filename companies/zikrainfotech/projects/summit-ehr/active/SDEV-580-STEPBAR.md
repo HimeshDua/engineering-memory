@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/stepbar-current-tint",
   "claimId": "60825928-b165-4557-bc20-1a0120a637af",
   "startedAt": "2026-11-17T19:22:37.4837072+05:00",
-  "updatedAt": "2026-11-17T19:32:30.8558464+05:00",
+  "updatedAt": "2026-11-17T19:33:04.7353650+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-In task, referral and intake progress bars, the current step now shows as a light tint, so only steps already passed look complete.
+In the Inbox task and referral progress bars, the current step now shows as a light tint, so only steps already passed look complete.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
