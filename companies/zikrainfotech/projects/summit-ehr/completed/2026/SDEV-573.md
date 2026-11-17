@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-573",
   "title": "Fit the booking page on a phone",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "fix/sdev-573-booking-phone-width",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-573",
   "claimId": "00d0613a-a30d-4a30-b8c9-44df900b3fbb",
   "startedAt": "2026-11-17T21:19:33.0016524+05:00",
-  "updatedAt": "2026-11-17T17:19:51Z",
-  "completedAt": null,
+  "updatedAt": "2026-11-17T17:23:38Z",
+  "completedAt": "2026-11-17T17:23:38Z",
   "fixCount": 6,
   "relatedTaskIds": [],
   "overlapDecision": "Open booking PRs 877 (provider photo) and 878 (patient match) change other behaviour; none fixes the sideways scroll on a phone",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "890",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/890",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "fix/sdev-573-booking-phone-width",
     "title": "SDEV-573: The booking page fits a phone from the time step on",
-    "updatedAt": "2026-11-17T17:19:51Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-11-17T17:23:41Z",
+    "mergedAt": "2026-11-17T17:23:38Z",
+    "closedAt": "2026-11-17T17:23:38Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -102,6 +102,7 @@ The booker's step grid set its columns only from lg up. Below lg its one implici
 - 2026-11-17T22:15:34.2669762+05:00 — Before screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-16\SDEV-573-before-3.png (header Call button, 360px)
 - 2026-11-17T22:15:37.6474949+05:00 — After screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-16\SDEV-573-after-3.png (header phone icon, 360px)
 - 2026-11-17T22:20:55.8960788+05:00 — Retook the after screenshots on the rebuilt :3000 branch web (head 7bf9d883e, same James Whitfield view, header phone icon); replaced SDEV-573-after.png and -after-2.png, the PR images and the before-and-after page. 0px sideways scroll on every step at 320, 360 and 390px.
+- 2026-11-17T17:23:38Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

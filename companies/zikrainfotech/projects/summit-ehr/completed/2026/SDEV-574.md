@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-574",
   "title": "Fix the clinic is ready email message",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "fix/sdev-574-invite-email-message",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-574",
   "claimId": "5b31b540-915d-4e07-a45f-664a670d18ff",
   "startedAt": "2026-11-17T19:32:03.6049471+05:00",
-  "updatedAt": "2026-11-17T22:18:02.4388904+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-11-17T22:25:16.8158377+05:00",
+  "completedAt": "2026-11-17T22:25:16.8158377+05:00",
   "fixCount": 4,
   "relatedTaskIds": [],
   "overlapDecision": "Keyword matches only; open PRs checked by diff: #868 edits a template step label in the same dialog, none touches the invite link gating",
@@ -103,6 +103,8 @@ inviteFirstAdmin and resendClinicInvitation in service.ts returned invitationLin
 - 2026-11-17T22:17:41.4341586+05:00 — PR 879 [1/2] merged 2026-11-17 (merge cf08fad72); the ticket's wrong staging message is fixed on dev.
 - 2026-11-17T22:17:51.8013226+05:00 — PR 880 [2/2] still open at completion, CI green, merges cleanly with dev after 879; umbrella 873 stays open by design.
 - 2026-11-17T22:18:02.4388904+05:00 — Archived the four review reports (Sol medium, Astra API, Astra UI, Astra recheck) to this task.
+- 2026-11-17T22:25:08.1092077+05:00 — Closed as completed at the user's request, without an after screenshot (fix shows only on staging after deploy).
+- 2026-11-17T22:25:16.8158377+05:00 — Task closed as completed: Ticket fix merged in PR 879; PR 880 (dead-link fix) open and green; closed at the user's request.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
