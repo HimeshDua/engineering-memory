@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-571",
   "claimId": "ee231255-f294-4093-96a0-a24cf3b0d3d9",
   "startedAt": "2026-11-17T16:51:46.4568398+05:00",
-  "updatedAt": "2026-11-17T17:36:51.6808975+05:00",
+  "updatedAt": "2026-11-17T17:37:21.1387065+05:00",
   "completedAt": null,
-  "fixCount": 4,
+  "fixCount": 5,
   "relatedTaskIds": [],
   "overlapDecision": "No open PR touches default-template copying or clinic-setup's templates step; matches are older merged work in the same area.",
   "changeRequest": null
@@ -42,6 +42,7 @@ The setup step works (local clinics got all locked default copies at creation), 
 - Setup adds the Primary care set (all default intake forms and packets) as clinic-own, published; note templates stay opt-in (Himesh chose this 2026-11-17).
 - Console Update default templates stays provision-only; existing clinics keep their own Library choices.
 - Step is required; done when an active visit type sends a published packet. Console step renamed Fill the template Library.
+- Superseded the auto-add plan: team (Himesh, Maryam, Abdullah) chose a Get started step; clinics choose from the Library. Auto-add commit kept on local branch backup/sdev-571-auto-add.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -50,11 +51,13 @@ The setup step works (local clinics got all locked default copies at creation), 
 2. 2. Optional internal guard hook in lifecycleForm and mutatePacket, run after the clinic read, so the already-added check and the write are atomic under the clinic ifMatch.
 3. 2. use-setup-data reads the clinic published packets so an archived or removed picked packet does not count (Codex finding).
 4. 3. Console create step and failure messages renamed to Fill the template Library.
+5. Current fix 1: core checklist Intake paperwork step (id templates) after Visit types; Add from Library (Primary care set) when no own packet, else Pick a packet. Earlier auto-add fixes are superseded.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
 <!-- engineering-memory:affected:start -->
 - apps/api default-templates/starter.ts, management/clinic-setup.ts, management/default-templates.ts, forms/service.ts+types.ts, intake-packets/service.ts+types.ts, and tests.
+- Current: packages/core clinic-setup/checklist.ts; web get-started/use-setup-data.ts, console-model.ts, clinic-create-dialog.tsx; api management/clinic-setup.ts message; tests.
 <!-- engineering-memory:affected:end -->
 
 ## Verification performed
@@ -63,6 +66,7 @@ The setup step works (local clinics got all locked default copies at creation), 
 - Live local Medplum: one run added 19 forms and 7 packets in 3.9 s, rerun added 0; two runs at once added 26 and 0 with 26 distinct origins.
 - Codex second opinion: first review found a real concurrent double-add (fixed); re-review approved with no findings.
 - Codex review found an archived-packet gap and a weak test (both fixed); re-review approved. No browser check run.
+- Current: tsc and biome clean; 187 tests pass across core checklist, web get-started/setup-card/settings-nav/admin, and API clinic-setup/organizations/admin-clinics.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
