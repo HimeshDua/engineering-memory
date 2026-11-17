@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-571",
   "claimId": "ee231255-f294-4093-96a0-a24cf3b0d3d9",
   "startedAt": "2026-11-17T16:51:46.4568398+05:00",
-  "updatedAt": "2026-11-17T18:27:44.9409746+05:00",
+  "updatedAt": "2026-11-17T18:36:28.9887548+05:00",
   "completedAt": null,
-  "fixCount": 6,
+  "fixCount": 7,
   "relatedTaskIds": [],
   "overlapDecision": "No open PR touches default-template copying or clinic-setup's templates step; matches are older merged work in the same area.",
   "changeRequest": null
@@ -53,6 +53,7 @@ The setup step works (local clinics got all locked default copies at creation), 
 4. 3. Console create step and failure messages renamed to Fill the template Library.
 5. Current fix 1: core checklist Intake paperwork step (id templates) after Visit types; Add from Library (Primary care set) when no own packet, else Pick a packet. Earlier auto-add fixes are superseded.
 6. Current fix 4: use-setup-data claims completion only after the newest reload finishes (stale packets on Try again, and overlapping retries; Astra findings).
+7. Dedupe (0e7fe1f0f): booking, kiosk, the visit type picker and the checklist share core isPublishedPacket; the checklist now also needs a packet's url and version, as booking does
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -69,6 +70,7 @@ The setup step works (local clinics got all locked default copies at creation), 
 - Codex review found an archived-packet gap and a weak test (both fixed); re-review approved. No browser check run.
 - Current: tsc and biome clean; 187 tests pass across core checklist, web get-started/setup-card/settings-nav/admin, and API clinic-setup/organizations/admin-clinics.
 - Astra/high found the stale-reload and overlapping-retry bugs (both fixed, mutation-tested); Luna copy review had no findings. Related tests 114-188 pass, tsc and biome clean.
+- Dedupe: tsc build clean; biome clean on touched files (index.ts error predates the branch); 204 related tests pass
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
