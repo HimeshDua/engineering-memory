@@ -9,8 +9,8 @@
 - Branch: `fix/sdev-573-booking-phone-width`
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-573`
 - Change request: github #890 (open): https://github.com/Summit-EHR/summit-ehr/pull/890
-- Fixes recorded: 5
-- Updated: 2026-11-17T22:05:32.6456047+05:00
+- Fixes recorded: 6
+- Updated: 2026-11-17T17:14:21Z
 
 ## SDEV-583: Write handbook pages for clinic setup, booking and the portal
 
@@ -21,16 +21,6 @@
 - Change request: Not opened
 - Fixes recorded: 0
 - Updated: 2026-11-17T21:59:49.3976157+05:00
-
-## SDEV-577: Show friendly time zones and 12-hour times on Settings Hours
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `fix/sdev-577-hours-row`
-- Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-577-hours-row`
-- Change request: github #889 (open): https://github.com/Summit-EHR/summit-ehr/pull/889
-- Fixes recorded: 0
-- Updated: 2026-11-17T16:14:32Z
 
 ## SDEV-574: Fix the clinic is ready email message
 

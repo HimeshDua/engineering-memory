@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-577",
   "title": "Show friendly time zones and 12-hour times on Settings Hours",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "fix/sdev-577-hours-row",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-577-hours-row",
   "claimId": "65478fe4-df37-4525-a2a2-3e50793e689e",
   "startedAt": "2026-11-17T20:56:49.1426337+05:00",
-  "updatedAt": "2026-11-17T16:14:32Z",
-  "completedAt": null,
+  "updatedAt": "2026-11-17T17:14:25Z",
+  "completedAt": "2026-11-17T17:14:25Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Only the Settings Hours summary row; open PRs 730/828/875 and merged SDEV-578 do not change it",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "889",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/889",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "fix/sdev-577-hours-row",
     "title": "SDEV-577: Settings hours read 9 AM–5 PM and Central Time",
-    "updatedAt": "2026-11-17T16:14:32Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-11-17T17:14:27Z",
+    "mergedAt": "2026-11-17T17:14:25Z",
+    "closedAt": "2026-11-17T17:14:25Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -80,6 +80,7 @@ No fixes recorded yet.
 - 2026-11-17T21:14:44.0081218+05:00 — Before screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-16\SDEV-577-before.png
 - 2026-11-17T21:14:48.7365655+05:00 — After screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-16\SDEV-577-after.png
 - 2026-11-17T21:14:52.8944288+05:00 — PR 889 body has before/after shots of Settings > Hours, taken on a side web on :3000 (dev merge base vs branch), container stopped after.
+- 2026-11-17T17:14:25Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

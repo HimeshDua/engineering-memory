@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-573",
   "claimId": "00d0613a-a30d-4a30-b8c9-44df900b3fbb",
   "startedAt": "2026-11-17T21:19:33.0016524+05:00",
-  "updatedAt": "2026-11-17T22:05:32.6456047+05:00",
+  "updatedAt": "2026-11-17T17:14:21Z",
   "completedAt": null,
-  "fixCount": 5,
+  "fixCount": 6,
   "relatedTaskIds": [],
   "overlapDecision": "Open booking PRs 877 (provider photo) and 878 (patient match) change other behaviour; none fixes the sideways scroll on a phone",
   "changeRequest": {
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "fix/sdev-573-booking-phone-width",
     "title": "SDEV-573: The booking page fits a phone from the time step on",
-    "updatedAt": "2026-11-17T16:51:45Z",
+    "updatedAt": "2026-11-17T17:14:21Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-On a phone the booking page no longer scrolls sideways from the time step to the review step, or on a provider's page with a long visit reason.
+On a phone the booking page no longer scrolls sideways on any step, long names, emails and bio links break at the edge, and the header's Call is a phone icon.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -53,6 +53,7 @@ The booker's step grid set its columns only from lg up. Below lg its one implici
 - Fix the grid's column, not min-w-0 on each child: one class protects every child now and later. The clinic page grid is left alone because each of its children already sets min-w-0.
 - Long visit reasons in choice rows now truncate on a phone instead of widening the page; letting them wrap is a separate design follow-up (ChoiceRow is shared by four steps).
 - Refactor and header commits built in a detached worktree (.worktrees/sdev-573-dedupe) while four Astra reviews read the PR worktree; they move onto the branch after the reviews finish.
+- Four Astra xhigh reviews: fixed both confirmed MEDIUMs (picker grid, long email or name in headings) and the provider bio wrap the reviewer called a follow-up (one class, same bug). Kept the class-based phone test and ran it through the code and review steps instead of adding data markers.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -62,6 +63,7 @@ The booker's step grid set its columns only from lg up. Below lg its one implici
 3. 3. booker-parts.tsx: BOOKER_COLUMNS holds the booker page's grid (phone column, then 340/380px side column from lg); patient-booker, booker-clinic and booker-skeletons use it.
 4. 4. public-booking.dom.tsx: five copies of the Continue-with lookup now use continueWith() and continueWithTime(); heading() and the phone test share stepHeading().
 5. 5. org-booking-entry.tsx: the phone header's Call is a bare phone icon (ghost, PATIENT_ICON_ACTION 44px tap area, -my-2 keeps the header at 41px, -me-3 lines the glyph up with the header edge); aria-label Call <clinic> kept.
+6. booker-clinic.tsx picker grid sets grid-cols-1; StepHeading heading and lead, and the provider bios in booker-steps.tsx and provider-profile-page.tsx, set wrap-anywhere so one long word breaks at the edge.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -69,6 +71,11 @@ The booker's step grid set its columns only from lg up. Below lg its one implici
 - apps/web/src/components/scheduling/patient/patient-booker.tsx
 - apps/web/src/components/scheduling/patient/booker-steps.tsx
 - apps/web/src/components/scheduling/__tests__/fixtures/public-booking.dom.tsx
+- apps/web/src/components/scheduling/patient/booker-parts.tsx
+- apps/web/src/components/scheduling/patient/booker-clinic.tsx
+- apps/web/src/components/scheduling/patient/booker-skeletons.tsx
+- apps/web/src/components/scheduling/patient/org-booking-entry.tsx
+- apps/web/src/components/scheduling/patient/provider-profile-page.tsx
 <!-- engineering-memory:affected:end -->
 
 ## Verification performed
@@ -79,6 +86,7 @@ The booker's step grid set its columns only from lg up. Below lg its one implici
 - Branch web on :3000 (project summit-sdev573, API from the main checkout): real walk at 320, 360 and 390px showed 0px sideways scroll on the clinic, time, who and About you steps, with the visit summary open and closed.
 - Refactor: class-token equivalence check (flow grid identical; clinic and skeleton grids gain only grid-cols-1, whose children all set min-w-0); 46 booking tests pass; Biome, ui-policy and web tsc pass.
 - Header: new test failed first (text Call) then passed; real header components rendered with the app CSS at 360/390px light and dark: 44x44 tap, 20px icon, header height 41px unchanged, 0px overflow.
+- Review fixes: phone test failed first on the clinic page's picker grid, then all 46 booking tests pass; Biome on edited files, ui-policy and web tsc pass. wrap-anywhere was not measured in a browser.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -90,13 +98,16 @@ The booker's step grid set its columns only from lg up. Below lg its one implici
 - 2026-11-17T21:44:04.7979700+05:00 — Before screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-16\SDEV-573-before-2.png (dev, About you at 320px, scrolled sideways 21px)
 - 2026-11-17T21:44:08.6116086+05:00 — After screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-16\SDEV-573-after-2.png (branch, same view, fits the screen)
 - 2026-11-17T21:50:59.6102220+05:00 — Pushed and opened PR #890 against dev with before and after screenshots; CI and review pending.
+- 2026-11-17T22:15:30.2185428+05:00 — Pushed BOOKER_COLUMNS, test helpers, header phone icon and review fixes to PR #890 (head 7bf9d883e); PR description updated with header shots.
+- 2026-11-17T22:15:34.2669762+05:00 — Before screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-16\SDEV-573-before-3.png (header Call button, 360px)
+- 2026-11-17T22:15:37.6474949+05:00 — After screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-16\SDEV-573-after-3.png (header phone icon, 360px)
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
 Before and after page: https://claude.ai/artifact/S2GN6uhvS6yKxXK6AxyCTy
 
-SDEV-573 (C-2). On a phone, from the time step to the review step, the booking page grew wider than the screen and scrolled sideways. Each step now stays inside the screen. When the one-line "Your visit" summary is too long, it ends in "…".
+SDEV-573 (C-2). On a phone, from the time step to the review step, the booking page grew wider than the screen and scrolled sideways. Each step now stays inside the screen. When the one-line "Your visit" summary is too long, it ends in "…". On a phone, the header's Call button is now a bare phone icon.
 
 ## Screenshots
 
@@ -114,18 +125,27 @@ Frisco ER, James Whitfield, Emergency evaluation.
 |---|---|
 | <img width="267" alt="Before: About you slid 21px sideways; the cards no longer line up with the header" src="https://github.com/user-attachments/assets/9d67733f-a823-45a8-a6a2-6d6d1f03bbfe" /> | <img width="267" alt="After: About you fits the screen" src="https://github.com/user-attachments/assets/9cf4c6ed-006b-44de-8259-94ca3ce2e9d3" /> |
 
+**Header, 360px phone**
+
+| Before: Call button | After: phone icon |
+|---|---|
+| <img width="300" alt="Before: the header shows an outlined Call button beside Frisco ER" src="https://github.com/user-attachments/assets/44761379-b475-4a97-bbdf-1895f1b5f685" /> | <img width="300" alt="After: the header shows a phone icon with no border or text" src="https://github.com/user-attachments/assets/684574f4-b0f9-45d9-bf66-2f7c97517977" /> |
+
 ## What changed
 
-- The booker's step grid in `patient-booker.tsx` now sets `grid-cols-1` below `lg`. The place, time, who and identity steps all use this grid. It used to set columns only from `lg` up. So on a phone, its one implicit column grew to fit its widest unbroken line: the "Your visit" summary. `truncate` keeps that line on one row, and a column with no set width counts the line's full length.
-- The provider page grid in `booker-steps.tsx` gets the same class. A long visit reason widened the page there in the same way.
-- New test: on the provider page, the time step and the who step, the step's grid sets its phone column.
+- `BOOKER_COLUMNS` in `booker-parts.tsx` is now the one class list for the booker page's columns. It sets `grid-cols-1` below `lg`. The steps in `patient-booker.tsx`, the clinic page and its loading skeleton use it. The steps' grid used to set columns only from `lg` up. So on a phone, its one implicit column grew to fit its widest unbroken line: the "Your visit" summary. `truncate` keeps that line on one row, and a column with no set width counts the line's full length.
+- The provider page grid in `booker-steps.tsx` and the clinic page's picker grid also get `grid-cols-1`. A long visit reason or a long specialty widened the page there in the same way.
+- Step headings, their lead line and provider bios now break a long word at the screen's edge (`wrap-anywhere`). A long email in "We sent it to", a long first name in "Welcome back", or a link in a bio has no space to break at.
+- On a phone, the header's call link is a phone icon with a 44px tap area. Screen readers still hear "Call" and the clinic's name.
+- Tests: the phone-width test now runs from the clinic page through the code and review steps. A new test checks that the header's call link is an icon named for the clinic. The fixture shares one helper for the step heading and one for the time step's Continue.
 
 ## Review notes
 
 - Why the time step shows it first: its sticky Continue bar reaches 16px past the column, to both screen edges. So any growth of the column scrolls the page. Later steps scroll only once the line is more than 16px too wide.
-- The fix goes on the grid, not as `min-w-0` on each child, so anything added to the grid later is covered too. The clinic page grid is unchanged, because each of its children already sets `min-w-0`.
+- The fix goes on the grids, not as `min-w-0` on each child. So text in a child added later can't widen them. A child with a fixed width wider than the screen still would.
+- On the clinic page, `BOOKER_COLUMNS` adds `grid-cols-1` with no visible change, because each of its children already sets `min-w-0`.
 - On a phone, a long visit reason in a choice row now ends in "…" instead of widening the page. Letting it wrap is a separate design choice and is not in this PR, because four steps share that row.
-- happy-dom has no layout, so the test checks the grid's class, as `chart-overview.test.tsx` does.
+- happy-dom has no layout, so the tests check the grids' classes, as `chart-overview.test.tsx` does.
 
 <!-- codesmith:footer -->
 ---
@@ -134,5 +154,6 @@ Frisco ER, James Whitfield, Emergency evaluation.
 
 <!-- codesmith:autofix:disabled -->
 <!-- /codesmith:footer -->
+
 
 <!-- engineering-memory:change-description:end -->
