@@ -13,7 +13,7 @@
   "startedAt": "2026-11-17T19:32:03.6049471+05:00",
   "updatedAt": "2026-11-17T15:15:33Z",
   "completedAt": null,
-  "fixCount": 0,
+  "fixCount": 4,
   "relatedTaskIds": [],
   "overlapDecision": "Keyword matches only; open PRs checked by diff: #868 edits a template step label in the same dialog, none touches the invite link gating",
   "changeRequest": {
@@ -50,22 +50,34 @@ inviteFirstAdmin and resendClinicInvitation in service.ts returned invitationLin
 
 ## Decisions
 <!-- engineering-memory:decisions:start -->
-- None recorded.
+- Fix the API, not only the dialog copy: the API signalled no email when the email had gone out.
+- Replace ClinicSetupResult.invitationLink with invite: FirstAdminInvite (emailed, link, joined), because a missing link cannot tell emailed from sent nothing.
+- Keep the rule that a retry after the admin has joined emails nobody; report joined instead of resending.
+- invitationFor follows invitationLinkState: the newest unused invite or reset request is the live link; SETS_PASSWORD now lives in invitation-email.ts.
+- Split umbrella 873 into two independent PRs off dev by cherry-pick, unsquashed.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
-No fixes recorded yet.
+1. 1. inviteFirstAdmin and resendClinicInvitation return delivery.invitationLink (service.ts).
+2. 2. invitationFor emails the newest live password link (invitation-email.ts, invitations.ts).
+3. 3. FirstAdminInvite outcome drives the clinic-ready dialog and toast (core contract, clinic-setup.ts, use-clinic-create.ts, clinic-create-dialog.tsx).
+4. 4. Staff tab resend warns Email not sent with Copy link on staging, and closes a stale warning on the next resend (staff-tab.tsx).
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
 <!-- engineering-memory:affected:start -->
-- None recorded.
+- Admin console clinic create dialog and its closing toast (staging wording; joined outcome everywhere).
+- Admin console clinic Staff tab resend toast.
+- First admin and Team invite emails after a fresh link: the retry now carries a working link (production too).
 <!-- engineering-memory:affected:end -->
 
 ## Verification performed
 <!-- engineering-memory:verification:start -->
-- None performed yet.
+- Each fix has a failing test committed before it.
+- Split 879: 658 pass of 661 with --isolate, tsc clean; split 880: 651 pass of 654, tsc and biome clean.
+- Reviews: Codex gpt-6.1-sol medium (no defects); two Astra xhigh scoped reviews (four older defects, fixed); Astra xhigh recheck (one defect in a fix, fixed).
+- Not run: staging or browser checks; CI on 879 and 880 pending at handoff.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -84,6 +96,9 @@ No fixes recorded yet.
 - 2026-11-17T19:59:48.4806802+05:00 — Astra xhigh recheck of the fixes found one defect: a stale Staff tab warning kept a replaced link; fixed by closing it on the next resend, test first.
 - 2026-11-17T20:15:45.5836940+05:00 — Split from umbrella 873 (kept, never merges): 879 [1/2] invite messages (branch fix/sdev-574-1-invite-message), 880 [2/2] live invite link (fix/sdev-574-2-live-invite-link); both base dev, independent, cherry-picked unsquashed.
 - 2026-11-17T20:15:48.7451558+05:00 — Split checks per branch: 879 tests 658 pass of 661 with --isolate, tsc clean; 880 tests 651 pass of 654, tsc and biome clean; splits merge pairwise and with 868 and 804; combined splits equal the umbrella apart from dev's changes.
+- 2026-11-17T20:20:59.7268582+05:00 — Vercel React best-practices pass on the 879 React diff: no changes needed (refs for toast ids, logic in handlers, type-only core import).
+- 2026-11-17T20:21:02.6393902+05:00 — Shared PRs 879, 880 and umbrella 873 for review; all three branches pushed with no local changes.
+- 2026-11-17T20:21:20.0868196+05:00 — Handoff: awaiting review and CI on 879 and 880 (independent, base dev, either order); 873 is the umbrella and never merges. After a split reaches staging, take the after screenshot of the clinic-ready window. The record links 873, so close it by hand once both splits merge.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
