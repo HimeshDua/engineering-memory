@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-573",
   "claimId": "00d0613a-a30d-4a30-b8c9-44df900b3fbb",
   "startedAt": "2026-11-17T21:19:33.0016524+05:00",
-  "updatedAt": "2026-11-17T21:28:07.2226319+05:00",
+  "updatedAt": "2026-11-17T21:37:48.8010680+05:00",
   "completedAt": null,
   "fixCount": 2,
   "relatedTaskIds": [],
@@ -61,6 +61,7 @@ The booker's step grid set its columns only from lg up. Below lg its one implici
 - New DOM test failed before the fix and passes after; the public booking fixture passes (45 tests).
 - Headless Chromium repro with the app's Tailwind classes and Inter at 320-414px: dev overflowed 6-46px with typical names and 29-140px with long ones; with grid-cols-1 the overflow is 0 at every width.
 - Biome on the edited files, scripts/ui-policy.mjs and tsc for apps/web passed. No check on the running app: no web container was running.
+- Branch web on :3000 (project summit-sdev573, API from the main checkout): real walk at 320, 360 and 390px showed 0px sideways scroll on the clinic, time, who and About you steps, with the visit summary open and closed.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
