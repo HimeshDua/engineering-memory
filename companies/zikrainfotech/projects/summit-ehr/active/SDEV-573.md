@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-573",
   "claimId": "00d0613a-a30d-4a30-b8c9-44df900b3fbb",
   "startedAt": "2026-11-17T21:19:33.0016524+05:00",
-  "updatedAt": "2026-11-17T21:50:59.6102220+05:00",
+  "updatedAt": "2026-11-17T16:51:45Z",
   "completedAt": null,
   "fixCount": 2,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "fix/sdev-573-booking-phone-width",
     "title": "SDEV-573: The booking page fits a phone from the time step on",
-    "updatedAt": "2026-11-17T16:50:39Z",
+    "updatedAt": "2026-11-17T16:51:45Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -88,6 +88,8 @@ The booker's step grid set its columns only from lg up. Below lg its one implici
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
+Before and after page: https://claude.ai/artifact/S2GN6uhvS6yKxXK6AxyCTy
+
 SDEV-573 (C-2). On a phone, from the time step to the review step, the booking page grew wider than the screen and scrolled sideways. Each step now stays inside the screen. When the one-line "Your visit" summary is too long, it ends in "…".
 
 ## Screenshots
@@ -126,4 +128,5 @@ Frisco ER, James Whitfield, Emergency evaluation.
 
 <!-- codesmith:autofix:disabled -->
 <!-- /codesmith:footer -->
+
 <!-- engineering-memory:change-description:end -->
