@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-571",
   "claimId": "ee231255-f294-4093-96a0-a24cf3b0d3d9",
   "startedAt": "2026-11-17T16:51:46.4568398+05:00",
-  "updatedAt": "2026-11-17T18:52:01.1333157+05:00",
+  "updatedAt": "2026-11-17T19:03:07.0435186+05:00",
   "completedAt": null,
   "fixCount": 7,
   "relatedTaskIds": [],
@@ -91,6 +91,7 @@ The setup step works (local clinics got all locked default copies at creation), 
 - 2026-11-17T17:36:51.6808975+05:00 — Plan changed to Get started step; committed 82d0cfd5a on fix/sdev-571-new-clinic-templates; not pushed, no PR yet.
 - 2026-11-17T18:27:44.9409746+05:00 — Commits 82d0cfd5a, 39ce90d87, 8dd3ae141 on fix/sdev-571-new-clinic-templates; branch web runs on :3000 (stack web stopped) for browser review; not pushed.
 - 2026-11-17T18:52:01.1333157+05:00 — After screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-16\SDEV-571-after.png
+- 2026-11-17T19:03:07.0435186+05:00 — Ready for review: PR 868 open against dev, waiting on reviewers
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
