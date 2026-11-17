@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-578-sweep",
   "claimId": "e30b8087-989e-459e-9271-3895cf961467",
   "startedAt": "2026-11-17T17:33:54.7068865+05:00",
-  "updatedAt": "2026-11-17T14:10:56Z",
+  "updatedAt": "2026-11-17T19:14:44.4862017+05:00",
   "completedAt": null,
   "fixCount": 2,
   "relatedTaskIds": [],
@@ -86,6 +86,7 @@ The link APIs sent no zone, so pages fell back to the device; the sign list used
 - 2026-11-17T18:48:09.5566665+05:00 — After screenshots: C:\Users\User\Pictures\demo-shots\week-of-2026-11-16\SDEV-578-SWEEP-after.png and -after-2.png
 - 2026-11-17T19:02:48.8351796+05:00 — Pushed fix/sdev-578-sweep at 9d4a42e9a (stacked on SDEV-578); no PR yet.
 - 2026-11-17T19:11:04.0177041+05:00 — 5db48573f: video visits add the patient's own time when their zone differs (Himesh asked); in-person stays clinic time. Tests pass with TZ Tokyo, Chicago, UTC.
+- 2026-11-17T19:14:44.4862017+05:00 — After screenshots with the your-time line: C:\Users\User\Pictures\demo-shots\week-of-2026-11-16\SDEV-578-SWEEP-after-3.png (visit page) and -after-4.png (video page); PR 871 body updated.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
