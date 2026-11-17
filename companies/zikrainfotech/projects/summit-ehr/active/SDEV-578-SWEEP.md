@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-578-sweep",
   "claimId": "e30b8087-989e-459e-9271-3895cf961467",
   "startedAt": "2026-11-17T17:33:54.7068865+05:00",
-  "updatedAt": "2026-11-17T19:25:26.6003645+05:00",
+  "updatedAt": "2026-11-17T14:25:23Z",
   "completedAt": null,
   "fixCount": 2,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "fix/sdev-578-sweep",
     "title": "SDEV-578: Show visit times in the clinic's zone on patient links, and dial every phone link in full",
-    "updatedAt": "2026-11-17T14:15:08Z",
+    "updatedAt": "2026-11-17T14:25:23Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -118,7 +118,7 @@ Video visit page, before and after:
 
 - Visit update and video visit pages: the API now sends the visit's zone. That is the zone stamped on it when it was booked, else the clinic's. The pages show times there, with "Clinic time". Without a zone they keep the reader's local time, as before. The check-in card's "opens at" time follows the same rule.
 - Video visits: the patient joins from wherever they are, so when their device's clock reads differently from the clinic's, the time line adds their own time ("Clinic time · 2:16 AM your time", with the day too when it differs). In-person visits show the clinic's time only, since that is when the patient must be there.
-- Sign list: a held follow-up reads like "Jan 7, 10:00 AM" in the zone it was booked in, not the browser's full date string.
+- Sign list: a held follow-up reads like "Jan 7, 10:00 AM" in the zone it was booked in, else the clinic's, not the browser's full date string.
 - Phone links: one helper, `telHref`, now builds all of the app's `tel:` links (about 20). It dials the full E.164 number and keeps an extension apart (`;ext=`), so the extension is not dialled as part of the number.
 - Phone numbers now read formatted in the staff booking form, the fax retry detail and the inbox detail.
 - Core gains `validTimezone` and `appointmentTimezone`. Every place that checked a stored zone by hand now uses them.

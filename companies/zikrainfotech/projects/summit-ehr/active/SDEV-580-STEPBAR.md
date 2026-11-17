@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/stepbar-current-tint",
   "claimId": "60825928-b165-4557-bc20-1a0120a637af",
   "startedAt": "2026-11-17T19:22:37.4837072+05:00",
-  "updatedAt": "2026-11-17T19:22:37.4837072+05:00",
+  "updatedAt": "2026-11-17T19:32:30.8558464+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,12 +24,12 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Not recorded yet.
+In task, referral and intake progress bars, the current step now shows as a light tint, so only steps already passed look complete.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
 <!-- engineering-memory:problem:start -->
-Not recorded yet.
+The current step's segment was solid blue, so a task waiting for Done looked done; the user saw it right after pressing Undo.
 <!-- engineering-memory:problem:end -->
 
 ## Root cause
@@ -39,7 +39,7 @@ Not established yet.
 
 ## Decisions
 <!-- engineering-memory:decisions:start -->
-- None recorded.
+- Tint mixed into --color-border, not transparent, so the opening sweep gradient never paints the segment twice (Sol review finding).
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -49,17 +49,20 @@ No fixes recorded yet.
 
 ## Affected behavior and files
 <!-- engineering-memory:affected:start -->
-- None recorded.
+- apps/web/src/components/universal/intake/session-status.tsx (labelled StepBar only)
 <!-- engineering-memory:affected:end -->
 
 ## Verification performed
 <!-- engineering-memory:verification:start -->
-- None performed yet.
+- New session-status tests (3) and 310 caller tests pass; biome lint, ui-policy, web tsc clean; import-order error pre-exists on dev.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
 <!-- engineering-memory:progress:start -->
 - 2026-11-17T19:22:37.4837072+05:00 — Task claimed.
+- 2026-11-17T19:32:23.9468625+05:00 — Before screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-16\SDEV-580-STEPBAR-before.png
+- 2026-11-17T19:32:27.1639432+05:00 — After screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-16\SDEV-580-STEPBAR-after.png
+- 2026-11-17T19:32:30.8558464+05:00 — After-dark screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-16\SDEV-580-STEPBAR-after-dark.png
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
