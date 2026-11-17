@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-577-hours-row",
   "claimId": "65478fe4-df37-4525-a2a2-3e50793e689e",
   "startedAt": "2026-11-17T20:56:49.1426337+05:00",
-  "updatedAt": "2026-11-17T16:09:54Z",
+  "updatedAt": "2026-11-17T21:14:52.8944288+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -77,6 +77,9 @@ No fixes recorded yet.
 - 2026-11-17T21:06:07.2057530+05:00 — Review: 4 Astra xhigh reviews (correctness, completeness, tests, copy). Fix 2: shared hours formatter defaults to clockTime, so provider Own hours and Date exceptions read 12-hour with dates in words; tests added for these and the unconfigured row. Checks: 5 targeted test files pass, biome check, tsc apps/web clean.
 - 2026-11-17T21:06:11.4354928+05:00 — Follow-ups: time zone picker and its validation copy still show IANA ids; range dash spacing and Timezone vs Time zone wording are inconsistent app-wide.
 - 2026-11-17T21:09:08.4172614+05:00 — Dedupe: removed the hours formatter's unused time option and redundant clockTime args in clinic-info and booker-clinic; shared test helpers. Checks: 5 targeted test files pass, biome, tsc clean. Committed locally, not pushed.
+- 2026-11-17T21:14:44.0081218+05:00 — Before screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-16\SDEV-577-before.png
+- 2026-11-17T21:14:48.7365655+05:00 — After screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-16\SDEV-577-after.png
+- 2026-11-17T21:14:52.8944288+05:00 — PR 889 body has before/after shots of Settings > Hours, taken on a side web on :3000 (dev merge base vs branch), container stopped after.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
