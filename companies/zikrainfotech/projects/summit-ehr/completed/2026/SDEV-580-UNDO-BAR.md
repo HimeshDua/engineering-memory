@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-580-UNDO-BAR",
   "title": "Toasts with an action show how long it is left",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "fix/sdev-580-undo-progress",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-580-undo-bar",
   "claimId": "a353581a-78a3-4cf0-8af6-95499bc503ca",
   "startedAt": "2026-11-17T18:33:37.2716790+05:00",
-  "updatedAt": "2026-11-17T16:00:35Z",
-  "completedAt": null,
+  "updatedAt": "2026-11-17T16:57:09Z",
+  "completedAt": "2026-11-17T16:57:09Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Follow-up to SDEV-580 on its own branch: visual countdown in the shared toast; SDEV-580 changes only save timing",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "875",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/875",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "fix/sdev-580-undo-progress",
     "title": "SDEV-580: Undo shows how long it is left",
-    "updatedAt": "2026-11-17T16:00:35Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-11-17T16:57:11Z",
+    "mergedAt": "2026-11-17T16:57:09Z",
+    "closedAt": "2026-11-17T16:57:09Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -79,6 +79,7 @@ No fixes recorded yet.
 - 2026-11-17T19:32:34.0241853+05:00 — Astra xhigh review: one medium (rail contrast 2.3:1); fixed with solid fill. Dedupe: rail now uses shared summit-drain keyframes.
 - 2026-11-17T19:32:37.8941699+05:00 — After screenshot (solid rail): C:\Users\User\Pictures\demo-shots\week-of-2026-11-16\SDEV-580-UNDO-BAR-after-2.png
 - 2026-11-17T19:38:33.6600414+05:00 — PR 875 opened against dev; lint, typecheck and combined tests pass locally; CI pending.
+- 2026-11-17T16:57:09Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

@@ -9,8 +9,18 @@
 - Branch: `fix/sdev-573-booking-phone-width`
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-573`
 - Change request: github #890 (open): https://github.com/Summit-EHR/summit-ehr/pull/890
-- Fixes recorded: 2
-- Updated: 2026-11-17T16:51:45Z
+- Fixes recorded: 5
+- Updated: 2026-11-17T22:05:32.6456047+05:00
+
+## SDEV-583: Write handbook pages for clinic setup, booking and the portal
+
+- Status: In Progress
+- Related tasks: None
+- Branch: `docs/sdev-583-handbook`
+- Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-583-handbook`
+- Change request: Not opened
+- Fixes recorded: 0
+- Updated: 2026-11-17T21:59:49.3976157+05:00
 
 ## SDEV-577: Show friendly time zones and 12-hour times on Settings Hours
 
@@ -22,46 +32,6 @@
 - Fixes recorded: 0
 - Updated: 2026-11-17T16:14:32Z
 
-## SDEV-572: Show a provider's schedule as saved
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `fix/sdev-572-catalog-after-save`
-- Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-572-catalog-after-save`
-- Change request: github #885 (open): https://github.com/Summit-EHR/summit-ehr/pull/885
-- Fixes recorded: 3
-- Updated: 2026-11-17T16:10:29Z
-
-## SDEV-580: Task marked Done comes back after a reload
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `fix/sdev-580-done-survives-reload`
-- Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-580`
-- Change request: github #874 (open): https://github.com/Summit-EHR/summit-ehr/pull/874
-- Fixes recorded: 2
-- Updated: 2026-11-17T16:09:10Z
-
-## SDEV-575: Fix the red Patient texts Failing tile
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `fix/sdev-575-texts-tile`
-- Worktree: `/home/hems/projects/summit-ehr/.worktrees/fix/sdev-575-texts-tile`
-- Change request: github #888 (open): https://github.com/Summit-EHR/summit-ehr/pull/888
-- Fixes recorded: 3
-- Updated: 2026-11-17T16:02:24Z
-
-## SDEV-580-UNDO-BAR: Toasts with an action show how long it is left
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `fix/sdev-580-undo-progress`
-- Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-580-undo-bar`
-- Change request: github #875 (open): https://github.com/Summit-EHR/summit-ehr/pull/875
-- Fixes recorded: 0
-- Updated: 2026-11-17T16:00:35Z
-
 ## SDEV-574: Fix the clinic is ready email message
 
 - Status: Change Open
@@ -71,13 +41,3 @@
 - Change request: github #873 (open): https://github.com/Summit-EHR/summit-ehr/pull/873
 - Fixes recorded: 4
 - Updated: 2026-11-17T20:23:10.8667871+05:00
-
-## SDEV-571: Copy the default templates to a new clinic
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `fix/sdev-571-new-clinic-templates`
-- Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-571`
-- Change request: github #868 (open): https://github.com/Summit-EHR/summit-ehr/pull/868
-- Fixes recorded: 7
-- Updated: 2026-11-17T19:03:07.0435186+05:00

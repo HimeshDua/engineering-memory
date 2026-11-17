@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-573",
   "claimId": "00d0613a-a30d-4a30-b8c9-44df900b3fbb",
   "startedAt": "2026-11-17T21:19:33.0016524+05:00",
-  "updatedAt": "2026-11-17T16:51:45Z",
+  "updatedAt": "2026-11-17T22:05:32.6456047+05:00",
   "completedAt": null,
-  "fixCount": 2,
+  "fixCount": 5,
   "relatedTaskIds": [],
   "overlapDecision": "Open booking PRs 877 (provider photo) and 878 (patient match) change other behaviour; none fixes the sideways scroll on a phone",
   "changeRequest": {
@@ -52,12 +52,16 @@ The booker's step grid set its columns only from lg up. Below lg its one implici
 <!-- engineering-memory:decisions:start -->
 - Fix the grid's column, not min-w-0 on each child: one class protects every child now and later. The clinic page grid is left alone because each of its children already sets min-w-0.
 - Long visit reasons in choice rows now truncate on a phone instead of widening the page; letting them wrap is a separate design follow-up (ChoiceRow is shared by four steps).
+- Refactor and header commits built in a detached worktree (.worktrees/sdev-573-dedupe) while four Astra reviews read the PR worktree; they move onto the branch after the reviews finish.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
 1. 1. patient-booker.tsx: the step grid sets grid-cols-1 below lg, so the time, who and identity/review steps keep to the screen and the summary line ends in an ellipsis.
 2. 2. booker-steps.tsx: the provider page grid sets grid-cols-1 below lg, so a long visit reason no longer widens the page.
+3. 3. booker-parts.tsx: BOOKER_COLUMNS holds the booker page's grid (phone column, then 340/380px side column from lg); patient-booker, booker-clinic and booker-skeletons use it.
+4. 4. public-booking.dom.tsx: five copies of the Continue-with lookup now use continueWith() and continueWithTime(); heading() and the phone test share stepHeading().
+5. 5. org-booking-entry.tsx: the phone header's Call is a bare phone icon (ghost, PATIENT_ICON_ACTION 44px tap area, -my-2 keeps the header at 41px, -me-3 lines the glyph up with the header edge); aria-label Call <clinic> kept.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -73,6 +77,8 @@ The booker's step grid set its columns only from lg up. Below lg its one implici
 - Headless Chromium repro with the app's Tailwind classes and Inter at 320-414px: dev overflowed 6-46px with typical names and 29-140px with long ones; with grid-cols-1 the overflow is 0 at every width.
 - Biome on the edited files, scripts/ui-policy.mjs and tsc for apps/web passed. No check on the running app: no web container was running.
 - Branch web on :3000 (project summit-sdev573, API from the main checkout): real walk at 320, 360 and 390px showed 0px sideways scroll on the clinic, time, who and About you steps, with the visit summary open and closed.
+- Refactor: class-token equivalence check (flow grid identical; clinic and skeleton grids gain only grid-cols-1, whose children all set min-w-0); 46 booking tests pass; Biome, ui-policy and web tsc pass.
+- Header: new test failed first (text Call) then passed; real header components rendered with the app CSS at 360/390px light and dark: 44x44 tap, 20px icon, header height 41px unchanged, 0px overflow.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff

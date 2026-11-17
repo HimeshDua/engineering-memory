@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-571",
   "title": "Copy the default templates to a new clinic",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "fix/sdev-571-new-clinic-templates",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-571",
   "claimId": "ee231255-f294-4093-96a0-a24cf3b0d3d9",
   "startedAt": "2026-11-17T16:51:46.4568398+05:00",
-  "updatedAt": "2026-11-17T19:03:07.0435186+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-11-17T22:07:44.4216362+05:00",
+  "completedAt": "2026-11-17T22:07:44.4216362+05:00",
   "fixCount": 7,
   "relatedTaskIds": [],
   "overlapDecision": "No open PR touches default-template copying or clinic-setup's templates step; matches are older merged work in the same area.",
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Get started now has a required Intake paperwork step that sends a new clinic to the Library and then to Visit types, and the console no longer calls templates ready.
+A new clinic's Get started now has an Intake paperwork step that sends it to the Library's Primary care set and then to Visit types, so the empty packet picker no longer leaves clinics stuck.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -71,6 +71,7 @@ The setup step works (local clinics got all locked default copies at creation), 
 <!-- engineering-memory:affected:start -->
 - apps/api default-templates/starter.ts, management/clinic-setup.ts, management/default-templates.ts, forms/service.ts+types.ts, intake-packets/service.ts+types.ts, and tests.
 - Current: packages/core clinic-setup/checklist.ts; web get-started/use-setup-data.ts, console-model.ts, clinic-create-dialog.tsx; api management/clinic-setup.ts message; tests.
+- Dedupe: core intake/packet-contract.ts isPublishedPacket, used by api kiosk/catalog.ts, scheduling/booking-intake.ts, web settings-forms.tsx and use-setup-data.ts.
 <!-- engineering-memory:affected:end -->
 
 ## Verification performed
@@ -92,6 +93,9 @@ The setup step works (local clinics got all locked default copies at creation), 
 - 2026-11-17T18:27:44.9409746+05:00 — Commits 82d0cfd5a, 39ce90d87, 8dd3ae141 on fix/sdev-571-new-clinic-templates; branch web runs on :3000 (stack web stopped) for browser review; not pushed.
 - 2026-11-17T18:52:01.1333157+05:00 — After screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-16\SDEV-571-after.png
 - 2026-11-17T19:03:07.0435186+05:00 — Ready for review: PR 868 open against dev, waiting on reviewers
+- 2026-11-17T22:07:16.4132696+05:00 — PR 868 merged into dev on 2026-11-17 with CI green; task complete.
+- 2026-11-17T22:07:19.6705846+05:00 — Follow-up, not in scope: once a clinic has one own packet nothing links to the Primary care set; the Library banner and Starter sets menu entry show only with 2+ sets. Proposed: show the Add the rest banner with one set. Needs a product call.
+- 2026-11-17T22:07:44.4216362+05:00 — Task closed as completed: PR 868 merged into dev
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

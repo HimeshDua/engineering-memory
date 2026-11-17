@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-572",
   "title": "Show a provider's schedule as saved",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "fix/sdev-572-catalog-after-save",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-572-catalog-after-save",
   "claimId": "2fb19e87-48c8-4565-9e88-3fda4e6acfac",
   "startedAt": "2026-11-17T20:26:30.4011048+05:00",
-  "updatedAt": "2026-11-17T16:10:29Z",
-  "completedAt": null,
+  "updatedAt": "2026-11-17T17:03:44Z",
+  "completedAt": "2026-11-17T17:03:44Z",
   "fixCount": 3,
   "relatedTaskIds": [],
   "overlapDecision": "Checked open PRs 877, 868, 730, 574, 441 at their heads: none clears the 60s public booking catalog cache on a settings save. The rest are keyword matches (deps, video, undo, emails).",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "885",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/885",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "fix/sdev-572-catalog-after-save",
     "title": "Get started no longer says nobody can be booked right after a provider is linked",
-    "updatedAt": "2026-11-17T16:10:29Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-11-17T17:03:47Z",
+    "mergedAt": "2026-11-17T17:03:44Z",
+    "closedAt": "2026-11-17T17:03:44Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -82,6 +82,7 @@ The checklist counts clinicians from the public booking catalog, which the API c
 - 2026-11-17T20:26:30.4011048+05:00 — Task claimed.
 - 2026-11-17T20:50:22.2121172+05:00 — PR 885 pushed at 824e72846 with five commits; description updated.
 - 2026-11-17T21:10:39.7539035+05:00 — Fresh-flag redesign pushed to PR 885 at b4c3d274b; PR description updated; merges cleanly with latest dev and PR 868.
+- 2026-11-17T17:03:44Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

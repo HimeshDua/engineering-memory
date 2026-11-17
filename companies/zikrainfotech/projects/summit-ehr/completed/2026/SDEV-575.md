@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-575",
   "title": "Fix the red Patient texts Failing tile",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "fix/sdev-575-texts-tile",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/fix/sdev-575-texts-tile",
   "claimId": "e959e41e-2e9b-44e5-a5cb-8342ab95b063",
   "startedAt": "2026-11-17T20:37:02.4442780+05:00",
-  "updatedAt": "2026-11-17T16:02:24Z",
-  "completedAt": null,
+  "updatedAt": "2026-11-17T17:00:22Z",
+  "completedAt": "2026-11-17T17:00:22Z",
   "fixCount": 3,
   "relatedTaskIds": [],
   "overlapDecision": "No open PR touches admin health or the Telnyx transport; possible overlaps are unrelated branches",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "888",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/888",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "fix/sdev-575-texts-tile",
     "title": "SDEV-575: Patient texts no longer read as Failing when Telnyx refuses a made-up number",
-    "updatedAt": "2026-11-17T16:02:24Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-11-17T17:00:25Z",
+    "mergedAt": "2026-11-17T17:00:22Z",
+    "closedAt": "2026-11-17T17:00:22Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -77,6 +77,7 @@ Staging texts went to fake or foreign numbers (+1 453, +1 555, +1 246). Telnyx r
 - 2026-11-17T20:37:02.4442780+05:00 — Task claimed.
 - 2026-11-17T20:41:26.2039985+05:00 — Committed 613b148fa on fix/sdev-575-texts-tile; not pushed, awaiting approval.
 - 2026-11-17T20:48:20.8278627+05:00 — Pushed fix/sdev-575-texts-tile and opened PR 888 against dev.
+- 2026-11-17T17:00:22Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

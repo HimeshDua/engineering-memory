@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-580",
   "title": "Task marked Done comes back after a reload",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "fix/sdev-580-done-survives-reload",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-580",
   "claimId": "99458432-7c64-497d-b2d2-98be4630de85",
   "startedAt": "2026-11-17T17:39:59.4038527+05:00",
-  "updatedAt": "2026-11-17T16:09:10Z",
-  "completedAt": null,
+  "updatedAt": "2026-11-17T16:57:05Z",
+  "completedAt": "2026-11-17T16:57:05Z",
   "fixCount": 2,
   "relatedTaskIds": [],
   "overlapDecision": "Open PRs 804, 842, 857, 860 touch no undo-window, work-actions or fax-detail files; historical records are closed inbox work",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "874",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/874",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "fix/sdev-580-done-survives-reload",
     "title": "SDEV-580: A task marked Done stays done when the page reloads",
-    "updatedAt": "2026-11-17T16:09:10Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-11-17T16:57:09Z",
+    "mergedAt": "2026-11-17T16:57:05Z",
+    "closedAt": "2026-11-17T16:57:06Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -83,6 +83,7 @@ holdForUndo saved only on its timer or on React unmount; a reload or close runs 
 - 2026-11-17T18:03:28.0161363+05:00 — 4 local commits on fix/sdev-580-done-survives-reload; not pushed; Himesh reviews before push.
 - 2026-11-17T19:38:16.6955619+05:00 — PR 874 opened against dev; lint, typecheck and combined tests pass locally; CI pending.
 - 2026-11-17T21:09:29.9182801+05:00 — PR 874 review fixes: held saves on page leave sent with keepalive within a shared 60 KB budget (lib/page-leaving.ts); failed refresh no longer rejects the write queue. Codex Sol review found 2 real issues (shared quota, Request inputs), both fixed.,PR 875 CI fix: Countdown moved from components/ui (shadcn provenance rule) to components/universal/feedback.
+- 2026-11-17T16:57:05Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
