@@ -5,18 +5,29 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-580",
   "title": "Task marked Done comes back after a reload",
-  "status": "in_progress",
+  "status": "change_open",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "fix/sdev-580-done-survives-reload",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-580",
   "claimId": "99458432-7c64-497d-b2d2-98be4630de85",
   "startedAt": "2026-11-17T17:39:59.4038527+05:00",
-  "updatedAt": "2026-11-17T18:03:28.0161363+05:00",
+  "updatedAt": "2026-11-17T19:38:16.6955619+05:00",
   "completedAt": null,
   "fixCount": 2,
   "relatedTaskIds": [],
   "overlapDecision": "Open PRs 804, 842, 857, 860 touch no undo-window, work-actions or fax-detail files; historical records are closed inbox work",
-  "changeRequest": null
+  "changeRequest": {
+    "provider": "github",
+    "id": "874",
+    "url": "https://github.com/Summit-EHR/summit-ehr/pull/874",
+    "state": "open",
+    "isDraft": false,
+    "sourceBranch": "fix/sdev-580-done-survives-reload",
+    "title": "SDEV-580: A task marked Done stays done when the page reloads",
+    "updatedAt": "2026-11-17T14:37:41Z",
+    "mergedAt": null,
+    "closedAt": null
+  }
 }
 engineering-memory:metadata:end -->
 
@@ -70,9 +81,32 @@ holdForUndo saved only on its timer or on React unmount; a reload or close runs 
 - 2026-11-17T17:50:18.1720533+05:00 — Committed on fix/sdev-580-done-survives-reload; not pushed, waiting for approval.
 - 2026-11-17T18:03:19.0073666+05:00 — Astra/high reviews: found several-held-Dones queue gap, then same-task race and dropped returnValue; all fixed; final recheck APPROVE.
 - 2026-11-17T18:03:28.0161363+05:00 — 4 local commits on fix/sdev-580-done-survives-reload; not pushed; Himesh reviews before push.
+- 2026-11-17T19:38:16.6955619+05:00 — PR 874 opened against dev; lint, typecheck and combined tests pass locally; CI pending.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
-Not created yet.
+Marking a task Done, or discarding a fax, waits 10 seconds so Undo can take it back. A reload or a closed tab in those 10 seconds used to drop the save, so the task came back not done. Now the save starts as soon as the page means to go, and the browser asks the reader to stay while it is sent.
+
+## What changed
+
+- `holdForUndo` (`inbox/_lib/undo-window.ts`) starts its write on `beforeunload` and asks the browser to keep the page (the "Leave site?" prompt). `pagehide` is the fallback for pages that go without asking, such as a closed phone tab.
+- Done and Discard fax both get this from the shared helper. The fax workspace's own leave warning is removed, because the helper now gives the same one over the same window.
+- On leave, a held Done skips the Inbox write queue, so several held Dones are all sent. A Done whose own task still has a change on its way waits for it, so the two never carry the same version.
+
+## Review notes
+
+- Why `beforeunload` and not `pagehide` alone: the leave prompt pauses the page, so only a write already sent survives. With a fresh sign-in token, a plain Done reaches its request before the prompt opens, and a test pins that.
+- Trade-off: pressing Stay on the prompt no longer keeps Undo, because the save has already started.
+- Known limit: no page code can promise delivery once the reader picks Leave. A Done that reads first (Call patient, Send referral) or needs a token refresh can still be cut off. The full fix is a server-side delayed command, which is a design decision outside this PR.
+- Rejected: saving at once and making Undo reopen the task. Done can release a held lab result or mark a referral sent, which a reopen cannot take back.
+- The fax workspace is owned by another engineer. The change there is only the removed duplicate warning and one split test.
+
+<!-- codesmith:footer -->
+---
+<a href="https://backend.blacksmith.sh/track/enable-autofix?expires=1797518261&installation_model_id=432349&pr_number=874&ref=codesmith_pr_footer&repository=Summit-EHR%2Fsummit-ehr&return_to=https%3A%2F%2Fgithub.com%2FSummit-EHR%2Fsummit-ehr%2Fpull%2F874&signature=61f138c3b182a2176bf60ff0fa7c62b09d18fb38b23cc0cda5646c77fe72772c"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-light.svg"><img alt="Autofix with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark-3x.png" width="190" height="28"></picture></a>
+<sup><a href="https://app.blacksmith.sh/Summit-EHR/codesmith/summit-ehr/pr/874?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
+
+<!-- codesmith:autofix:disabled -->
+<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->
