@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-578-sweep",
   "claimId": "e30b8087-989e-459e-9271-3895cf961467",
   "startedAt": "2026-11-17T17:33:54.7068865+05:00",
-  "updatedAt": "2026-11-17T19:14:44.4862017+05:00",
+  "updatedAt": "2026-11-17T19:25:26.6003645+05:00",
   "completedAt": null,
   "fixCount": 2,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "fix/sdev-578-sweep",
     "title": "SDEV-578: Show visit times in the clinic's zone on patient links, and dial every phone link in full",
-    "updatedAt": "2026-11-17T14:10:56Z",
+    "updatedAt": "2026-11-17T14:15:08Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -87,6 +87,7 @@ The link APIs sent no zone, so pages fell back to the device; the sign list used
 - 2026-11-17T19:02:48.8351796+05:00 — Pushed fix/sdev-578-sweep at 9d4a42e9a (stacked on SDEV-578); no PR yet.
 - 2026-11-17T19:11:04.0177041+05:00 — 5db48573f: video visits add the patient's own time when their zone differs (Himesh asked); in-person stays clinic time. Tests pass with TZ Tokyo, Chicago, UTC.
 - 2026-11-17T19:14:44.4862017+05:00 — After screenshots with the your-time line: C:\Users\User\Pictures\demo-shots\week-of-2026-11-16\SDEV-578-SWEEP-after-3.png (visit page) and -after-4.png (video page); PR 871 body updated.
+- 2026-11-17T19:25:26.6003645+05:00 — Astra xhigh final review (gpt-6-astra, 425 s): one real medium finding, Sign list fell back to reader time instead of clinic zone for unstamped follow-ups; fixed in 8110831ac via clinicZone prop from visit-workspace. Tests pass in TZ Tokyo, Chicago, UTC.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -105,13 +106,13 @@ Visit update page, before and after:
 
 <img width="700" alt="Visit page before: 2:16 AM CST, Shown in your local time" src="https://github.com/user-attachments/assets/3a69571d-33e1-47c3-a954-d8457ac2c6e5" />
 
-<img width="700" alt="Visit page after: 1:16 PM GMT+5, Clinic time" src="https://github.com/user-attachments/assets/604abac1-4fb5-40ab-9f8a-711cfc08ca5e" />
+<img width="700" alt="Visit page after: 1:16 PM GMT+5, Clinic time, 2:16 AM your time" src="https://github.com/user-attachments/assets/7a7abf42-59d6-423d-b75c-a79968b35986" />
 
-Video visit page, before and after (taken before the "your time" line was added):
+Video visit page, before and after:
 
 <img width="700" alt="Video visit page before: local time" src="https://github.com/user-attachments/assets/94a3c0c4-408b-4de9-910f-fb2e2b43cec9" />
 
-<img width="700" alt="Video visit page after: Clinic time" src="https://github.com/user-attachments/assets/ec1f31a4-4147-40e9-9c73-21428163de35" />
+<img width="700" alt="Video visit page after: Clinic time, 2:16 AM your time" src="https://github.com/user-attachments/assets/8c83de19-af7c-4a80-a507-574c38cc316b" />
 
 ## What changed
 

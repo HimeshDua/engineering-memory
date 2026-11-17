@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-580-undo-bar",
   "claimId": "a353581a-78a3-4cf0-8af6-95499bc503ca",
   "startedAt": "2026-11-17T18:33:37.2716790+05:00",
-  "updatedAt": "2026-11-17T18:45:28.3119438+05:00",
+  "updatedAt": "2026-11-17T19:17:49.9938434+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -62,6 +62,9 @@ No fixes recorded yet.
 <!-- engineering-memory:progress:start -->
 - 2026-11-17T18:33:37.2716790+05:00 — Task claimed.
 - 2026-11-17T18:45:28.3119438+05:00 — Committed on fix/sdev-580-undo-progress, merges clean with SDEV-580 branch; not pushed; no browser check yet.
+- 2026-11-17T19:17:43.8049853+05:00 — Before screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-16\SDEV-580-UNDO-BAR-before.png
+- 2026-11-17T19:17:46.7377337+05:00 — After screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-16\SDEV-580-UNDO-BAR-after.png
+- 2026-11-17T19:17:49.9938434+05:00 — After-dark screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-16\SDEV-580-UNDO-BAR-after-dark.png
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

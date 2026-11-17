@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-578",
   "title": "Use the clinic's time zone on the booking page",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "fix/sdev-578-clinic-timezone",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-578",
   "claimId": "72d6fbdd-1bd5-4fde-9ce6-56ed1c899be6",
   "startedAt": "2026-11-17T17:15:10.9586909+05:00",
-  "updatedAt": "2026-11-17T14:04:39Z",
-  "completedAt": null,
+  "updatedAt": "2026-11-17T14:10:53Z",
+  "completedAt": "2026-11-17T14:10:53Z",
   "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "No open PR changes the public booking page's time zone, hours or phone; 730 is the merged-by-splits booking umbrella and SDEV-571 is template copying.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "870",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/870",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "fix/sdev-578-clinic-timezone",
     "title": "SDEV-578: Show the clinic's time zone, hours and phone on the booking page",
-    "updatedAt": "2026-11-17T14:04:39Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-11-17T14:10:57Z",
+    "mergedAt": "2026-11-17T14:10:53Z",
+    "closedAt": "2026-11-17T14:10:53Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -79,6 +79,7 @@ OrgBooking seeded its zone from browserTimezone() although the catalog already c
 - 2026-11-17T18:47:50.4766463+05:00 — Before screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-16\SDEV-578-before.png
 - 2026-11-17T18:47:54.1144045+05:00 — After screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-16\SDEV-578-after.png
 - 2026-11-17T19:02:45.4800144+05:00 — Pushed fix/sdev-578-clinic-timezone at d7785d589; no PR yet.
+- 2026-11-17T14:10:53Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

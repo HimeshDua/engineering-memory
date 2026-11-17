@@ -10,17 +10,27 @@
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-578-sweep`
 - Change request: github #871 (open): https://github.com/Summit-EHR/summit-ehr/pull/871
 - Fixes recorded: 2
-- Updated: 2026-11-17T19:14:44.4862017+05:00
+- Updated: 2026-11-17T19:25:26.6003645+05:00
 
-## SDEV-578: Use the clinic's time zone on the booking page
+## SDEV-580-STEPBAR: Progress bars show the current step as a tint, not solid
 
-- Status: Change Open
+- Status: In Progress
 - Related tasks: None
-- Branch: `fix/sdev-578-clinic-timezone`
-- Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-578`
-- Change request: github #870 (open): https://github.com/Summit-EHR/summit-ehr/pull/870
-- Fixes recorded: 1
-- Updated: 2026-11-17T14:04:39Z
+- Branch: `fix/stepbar-current-tint`
+- Worktree: `/home/hems/projects/summit-ehr/.worktrees/stepbar-current-tint`
+- Change request: Not opened
+- Fixes recorded: 0
+- Updated: 2026-11-17T19:22:37.4837072+05:00
+
+## SDEV-580-UNDO-BAR: Toasts with an action show how long it is left
+
+- Status: In Progress
+- Related tasks: None
+- Branch: `fix/sdev-580-undo-progress`
+- Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-580-undo-bar`
+- Change request: Not opened
+- Fixes recorded: 0
+- Updated: 2026-11-17T19:17:49.9938434+05:00
 
 ## SDEV-571: Copy the default templates to a new clinic
 
@@ -31,16 +41,6 @@
 - Change request: github #868 (open): https://github.com/Summit-EHR/summit-ehr/pull/868
 - Fixes recorded: 7
 - Updated: 2026-11-17T19:03:07.0435186+05:00
-
-## SDEV-580-UNDO-BAR: Toasts with an action show how long it is left
-
-- Status: In Progress
-- Related tasks: None
-- Branch: `fix/sdev-580-undo-progress`
-- Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-580-undo-bar`
-- Change request: Not opened
-- Fixes recorded: 0
-- Updated: 2026-11-17T18:45:28.3119438+05:00
 
 ## SDEV-580: Task marked Done comes back after a reload
 
