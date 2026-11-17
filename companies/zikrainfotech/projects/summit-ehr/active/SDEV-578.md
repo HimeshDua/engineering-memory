@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-578",
   "claimId": "72d6fbdd-1bd5-4fde-9ce6-56ed1c899be6",
   "startedAt": "2026-11-17T17:15:10.9586909+05:00",
-  "updatedAt": "2026-11-17T17:55:16.8050267+05:00",
+  "updatedAt": "2026-11-17T18:04:05.7075929+05:00",
   "completedAt": null,
   "fixCount": 1,
   "relatedTaskIds": [],
@@ -57,6 +57,7 @@ OrgBooking seeded its zone from browserTimezone() although the catalog already c
 <!-- engineering-memory:verification:start -->
 - Codex review (Sol/medium) found two real issues: an invalid stored zone failed the catalog, and tests missed a cross-zone today; both fixed with tests.
 - Targeted bun tests (booking fixture 42, public catalog 37, portal and kiosk), biome on edited files, tsc --build: all pass.
+- Deep Codex review (Astra/high) found a closed day lost the zone label; fixed in d7785d589 with a test.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff

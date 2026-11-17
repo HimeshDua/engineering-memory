@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-578-sweep",
   "claimId": "e30b8087-989e-459e-9271-3895cf961467",
   "startedAt": "2026-11-17T17:33:54.7068865+05:00",
-  "updatedAt": "2026-11-17T17:55:13.5124570+05:00",
+  "updatedAt": "2026-11-17T18:05:16.2423001+05:00",
   "completedAt": null,
   "fixCount": 2,
   "relatedTaskIds": [],
@@ -59,12 +59,16 @@ The link APIs sent no zone, so pages fell back to the device; the sign list used
 ## Verification performed
 <!-- engineering-memory:verification:start -->
 - Codex review of zone commit approved; 314 web tests together, API scheduling and video tests, biome and tsc pass.
+- Deep Codex review (Astra/high) found extensions joined to dialled numbers; telHref now keeps ;ext= apart (827b75d63).
+- Sol/medium review of the telHref commit found no defects.
+- Astra/high re-check of both fixes approved; no findings remain.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
 <!-- engineering-memory:progress:start -->
 - 2026-11-17T17:33:54.7068865+05:00 — Task claimed.
 - 2026-11-17T17:41:35.9476611+05:00 — Record title reads x after a debug claim; real title is in the summary.
+- 2026-11-17T18:05:16.2423001+05:00 — Handoff: both branches local, awaiting Himesh's own review before any push or PR.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
