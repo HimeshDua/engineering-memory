@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-572-catalog-after-save",
   "claimId": "2fb19e87-48c8-4565-9e88-3fda4e6acfac",
   "startedAt": "2026-11-17T20:26:30.4011048+05:00",
-  "updatedAt": "2026-11-17T15:49:57Z",
+  "updatedAt": "2026-11-17T21:08:00.3806557+05:00",
   "completedAt": null,
-  "fixCount": 2,
+  "fixCount": 3,
   "relatedTaskIds": [],
   "overlapDecision": "Checked open PRs 877, 868, 730, 574, 441 at their heads: none clears the 60s public booking catalog cache on a settings save. The rest are keyword matches (deps, video, undo, emails).",
   "changeRequest": {
@@ -52,12 +52,14 @@ The checklist counts clinicians from the public booking catalog, which the API c
 <!-- engineering-memory:decisions:start -->
 - Staff pages send the settings (Organization) version with the catalog request; the cache rebuilds only when a fresh Organization read confirms it moved on. Clear-on-save was rejected: it cannot reach other API tasks.
 - The 'Visit types: None' half was not reproducible; likely a provider invited before any visit type existed. Deferred by the user.
+- Superseded the ?settings=<version> design: staff pages now send ?fresh=1 and the API compares the stored clinic version with the cached build, because a page that read before another tab saved sent an old version that matched the cache (Kiosk focus re-ask).
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
 1. Kiosk settings read the clinic's scheduling version and send it with their catalog read.
 2. Dedupe: catalogForPatients strips photos and version for both catalog routes; schedulingIdSchema replaces a new id regex; catalogPath builds the staff catalog request; CatalogReader unexported.
+3. Replaced version plumbing with a fresh flag: removed schedulingVersion from the Kiosk settings response and the version params from the web hooks; FRESH_CATALOG_PATH in transport.ts; cache takes a stored-version reader.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -71,6 +73,7 @@ The checklist counts clinicians from the public booking catalog, which the API c
 - API: public-org-booking, catalog, calendar tests pass (56). Web: setup-landing, public-booking-transport, public-links-page tests pass. tsc --build clean. biome lint clean.
 - Four Codex Astra xhigh reviews (cache, security, web, premise): cache and security approved; web found Kiosk settings still unversioned (real, fixed); premise found no test that a save advances the version (real, added).
 - Live proof on local Medplum with branch code: after a provider save, a staff read with the new version returned 1 clinician at once; patient reads kept the cached 0 until then; a made-up version forced no build.
+- Fresh-flag redesign: failing route test committed first (73344ba38), then the fix (1720c8756); API scheduling and kiosk tests, three web tests run singly, biome lint, tsc for core, api and web; live run on local Medplum showed the other-tab re-ask stale (0) before and 1 clinician with ?fresh=1 after, one clinic read when unchanged, none for patients; mutation check confirmed the shared-rebuild guard is pinned.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff

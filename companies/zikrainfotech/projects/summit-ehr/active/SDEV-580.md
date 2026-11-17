@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-580",
   "claimId": "99458432-7c64-497d-b2d2-98be4630de85",
   "startedAt": "2026-11-17T17:39:59.4038527+05:00",
-  "updatedAt": "2026-11-17T15:49:56Z",
+  "updatedAt": "2026-11-17T16:09:10Z",
   "completedAt": null,
   "fixCount": 2,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "fix/sdev-580-done-survives-reload",
     "title": "SDEV-580: A task marked Done stays done when the page reloads",
-    "updatedAt": "2026-11-17T15:49:56Z",
+    "updatedAt": "2026-11-17T16:09:10Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -82,6 +82,7 @@ holdForUndo saved only on its timer or on React unmount; a reload or close runs 
 - 2026-11-17T18:03:19.0073666+05:00 — Astra/high reviews: found several-held-Dones queue gap, then same-task race and dropped returnValue; all fixed; final recheck APPROVE.
 - 2026-11-17T18:03:28.0161363+05:00 — 4 local commits on fix/sdev-580-done-survives-reload; not pushed; Himesh reviews before push.
 - 2026-11-17T19:38:16.6955619+05:00 — PR 874 opened against dev; lint, typecheck and combined tests pass locally; CI pending.
+- 2026-11-17T21:09:29.9182801+05:00 — PR 874 review fixes: held saves on page leave sent with keepalive within a shared 60 KB budget (lib/page-leaving.ts); failed refresh no longer rejects the write queue. Codex Sol review found 2 real issues (shared quota, Request inputs), both fixed.,PR 875 CI fix: Countdown moved from components/ui (shadcn provenance rule) to components/universal/feedback.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
