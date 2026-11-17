@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-578-SWEEP",
   "title": "x",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "fix/sdev-578-sweep",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-578-sweep",
   "claimId": "e30b8087-989e-459e-9271-3895cf961467",
   "startedAt": "2026-11-17T17:33:54.7068865+05:00",
-  "updatedAt": "2026-11-17T19:36:19.5601197+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-11-17T14:42:45Z",
+  "completedAt": "2026-11-17T14:42:45Z",
   "fixCount": 5,
   "relatedTaskIds": [],
   "overlapDecision": "y",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "871",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/871",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "fix/sdev-578-sweep",
     "title": "SDEV-578: Show visit times in the clinic's zone on patient links, and dial every phone link in full",
-    "updatedAt": "2026-11-17T14:25:23Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-11-17T14:42:48Z",
+    "mergedAt": "2026-11-17T14:42:45Z",
+    "closedAt": "2026-11-17T14:42:45Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -95,6 +95,7 @@ The link APIs sent no zone, so pages fell back to the device; the sign list used
 - 2026-11-17T19:14:44.4862017+05:00 — After screenshots with the your-time line: C:\Users\User\Pictures\demo-shots\week-of-2026-11-16\SDEV-578-SWEEP-after-3.png (visit page) and -after-4.png (video page); PR 871 body updated.
 - 2026-11-17T19:25:26.6003645+05:00 — Astra xhigh final review (gpt-6-astra, 425 s): one real medium finding, Sign list fell back to reader time instead of clinic zone for unstamped follow-ups; fixed in 8110831ac via clinicZone prop from visit-workspace. Tests pass in TZ Tokyo, Chicago, UTC.
 - 2026-11-17T19:36:19.5601197+05:00 — Needs review: PR 871 open, CI green on 8110831ac, base retargeted to dev after PR 870 was merged by abdullahz360 at 14:10 UTC.
+- 2026-11-17T14:42:45Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

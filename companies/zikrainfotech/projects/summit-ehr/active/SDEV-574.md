@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-574",
   "claimId": "5b31b540-915d-4e07-a45f-664a670d18ff",
   "startedAt": "2026-11-17T19:32:03.6049471+05:00",
-  "updatedAt": "2026-11-17T19:37:24.3410201+05:00",
+  "updatedAt": "2026-11-17T14:59:40Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "fix/sdev-574-invite-email-message",
     "title": "SDEV-574: The clinic-ready dialog says the invite was emailed when it was",
-    "updatedAt": "2026-11-17T14:37:00Z",
+    "updatedAt": "2026-11-17T14:59:40Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -76,32 +76,39 @@ No fixes recorded yet.
 - 2026-11-17T19:35:27.1836709+05:00 — Checks: clinic-setup.test.ts 52 pass; service + invitations tests 131 pass (--isolate); web clinic-create.test.tsx 23 pass; biome check on edited files and tsc build for api and web clean.
 - 2026-11-17T19:37:20.3181815+05:00 — Codex gpt-6.1-sol review: no defects found.
 - 2026-11-17T19:37:24.3410201+05:00 — PR 873 opened against dev.
+- 2026-11-17T19:52:03.0732074+05:00 — Two Astra xhigh reviews (API scope, UI scope): no defect in the original diff; found three older defects and one test gap, all fixed.
+- 2026-11-17T19:52:06.2560364+05:00 — Fix 2: invitationFor emails the newest unused invite-or-reset link, so a retry after a fresh link no longer emails a replaced one (also Team's fresh:false invites).
+- 2026-11-17T19:52:09.3408271+05:00 — Fix 3: ClinicSetupResult.invitationLink became invite: FirstAdminInvite (emailed, link, joined); a retry for someone already joined no longer claims an invite is on its way.
+- 2026-11-17T19:52:12.5130432+05:00 — Fix 4: the admin Staff tab resend warns and offers Copy link when staging's email fails, instead of saying Invite sent again.
+- 2026-11-17T19:52:15.6188776+05:00 — Checks: affected API and web tests with --isolate 457 pass of 460; tsc for core, api, web clean; biome check on changed files clean; core tests 1078 pass.
+- 2026-11-17T19:59:48.4806802+05:00 — Astra xhigh recheck of the fixes found one defect: a stale Staff tab warning kept a replaced link; fixed by closing it on the next resend, test first.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
 On staging, a Summit admin who creates a clinic now sees "The invite is on its way to …" when the invite email goes out. Before, the dialog always said staging sends no email and offered **Copy invite link**, even though the email arrived within a minute.
 
-The link and the Copy button still appear when the email fails on staging. The words for that case now say the email didn't go out.
+Two reviews of this PR also found older bugs on the same path. They are fixed here too, so every message about the first admin's invite now says what really happened.
 
 ## What changed
 
-- `inviteFirstAdmin` and `resendClinicInvitation` in `apps/api/src/management/service.ts` now return `delivery.invitationLink`. That is the link `deliverInvitation` gives back only when the email failed on staging. Before, both rebuilt the link from `SUMMIT_ENV` alone and ignored whether the email was sent.
-- The clinic create dialog's text for the link case is now "The invite email didn't go out. Copy the invite link and send it to the first admin."
-- Two comments that said staging sends no email now describe the real rule.
-- New API tests in `clinic-setup.test.ts` cover staging with a sent email, for create and for resend. They are in the first commit and fail without the fix.
+- **Staging link only when needed.** `inviteFirstAdmin` and `resendClinicInvitation` in `apps/api/src/management/service.ts` now use the link `deliverInvitation` returns. It comes back only when the email failed on staging. Before, both rebuilt it from `SUMMIT_ENV` alone.
+- **The result says what happened.** `ClinicSetupResult.invitationLink` is now `invite: FirstAdminInvite`, with outcome `emailed`, `link` or `joined`. `joined` means the admin had already signed up, so nothing was sent. Before, a retry for someone who had joined emailed nobody, yet the dialog said "The invite is on its way".
+- **Dialog and toast.** The finished dialog speaks from the outcome:
+  - emailed: "The invite is on its way to …"
+  - link: "The invite email didn't go out. Copy the invite link and send it to the first admin."
+  - joined: "No email went out. … can sign in now."
+  
+  The closing toast says "Invite sent to …" only for `emailed`.
+- **No dead links on retry.** `invitationFor` in `invitation-email.ts` now emails the newest unused invite or reset link. That is the one `invitationLinkState` accepts. Before, a retry after a fresh link emailed the older invite, and the set-password page refused it as replaced. This also covers Team invites that resend an existing link.
+- **Staff tab resend.** On the admin console's Staff tab, a resend whose email fails on staging now says "Email not sent" and offers **Copy link**, as Team does. Before, it said "Invite sent again". A second resend closes the earlier warning, because its link no longer works.
 
 ## Review notes
 
-- The root cause was in the API, not in the dialog. The dialog reads "a link came back" as "no email was sent", and that is still a fair reading once the API stops sending the link every time. So the dialog logic stays as it is.
-- Staging now hands a password-setting link to the creator only when it is needed. Production behaviour does not change, because it never returns the link.
-- Not in this PR: when a resend email fails on staging, the admin Staff tab still shows "Invite sent again". It ignores the link the API returns. That is a separate, smaller issue.
+- Each fix has its own failing-test commit first, then the fix commit.
+- `SETS_PASSWORD` moved from `invitations.ts` to `invitation-email.ts`, so `invitationFor` and `invitationLinkState` share one rule for which link is live.
+- Production never gets a link back, so the `link` outcome and the Staff tab warning appear only on staging.
+- The contract field is renamed, not kept beside the old one. During a deploy where the web app is ahead of the API, the dialog shows "… is the first admin." until the API catches up.
+- Umbrella PRs #730 and #574 touch `use-clinic-create.ts` and the dialog. They don't merge, but anyone rebasing them will need `invite` in place of `invitationLink`.
 
-<!-- codesmith:footer -->
----
-<a href="https://backend.blacksmith.sh/track/enable-autofix?expires=1797518219&installation_model_id=432349&pr_number=873&ref=codesmith_pr_footer&repository=Summit-EHR%2Fsummit-ehr&return_to=https%3A%2F%2Fgithub.com%2FSummit-EHR%2Fsummit-ehr%2Fpull%2F873&signature=0964d95ccb1d20a2b7a3e05637a4c9b31ef1ae82840f3b42c0d76901561fcbd9"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-light.svg"><img alt="Autofix with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark-3x.png" width="190" height="28"></picture></a>
-<sup><a href="https://app.blacksmith.sh/Summit-EHR/codesmith/summit-ehr/pr/873?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
-
-<!-- codesmith:autofix:disabled -->
-<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->
