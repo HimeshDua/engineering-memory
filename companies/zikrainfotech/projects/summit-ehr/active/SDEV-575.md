@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/fix/sdev-575-texts-tile",
   "claimId": "e959e41e-2e9b-44e5-a5cb-8342ab95b063",
   "startedAt": "2026-11-17T20:37:02.4442780+05:00",
-  "updatedAt": "2026-11-17T15:54:14Z",
+  "updatedAt": "2026-11-17T21:02:34.5355768+05:00",
   "completedAt": null,
-  "fixCount": 2,
+  "fixCount": 3,
   "relatedTaskIds": [],
   "overlapDecision": "No open PR touches admin health or the Telnyx transport; possible overlaps are unrelated branches",
   "changeRequest": {
@@ -58,6 +58,7 @@ Staging texts went to fake or foreign numbers (+1 453, +1 555, +1 246). Telnyx r
 <!-- engineering-memory:fixes:start -->
 1. 1. Telnyx number refusals recorded as SMS_DESTINATION_UNSUPPORTED; staff see a check-the-number reason.
 2. 2. Review (4x Astra xhigh): 40309 stays a service failure; 40300 STOP saved as SMS_OPT_OUT and left out of health; staff copy "Summit couldn't text this number".
+3. 3. Dedupe: SMS transport and delivery-receipt parser share one telnyxErrors zod schema; refusal tests table-driven.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -68,6 +69,7 @@ Staging texts went to fake or foreign numbers (+1 453, +1 555, +1 246). Telnyx r
 ## Verification performed
 <!-- engineering-memory:verification:start -->
 - bun test telnyx, admin-health, delivery-history pass; new transport test fails without the fix; biome check and api/web tsc clean.
+- After dedupe: telnyx + admin-health tests pass; full API suite ran by mistake (3260 pass, 0 fail); biome and api tsc clean.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
