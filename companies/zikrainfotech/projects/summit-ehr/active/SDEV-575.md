@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/fix/sdev-575-texts-tile",
   "claimId": "e959e41e-2e9b-44e5-a5cb-8342ab95b063",
   "startedAt": "2026-11-17T20:37:02.4442780+05:00",
-  "updatedAt": "2026-11-17T21:02:34.5355768+05:00",
+  "updatedAt": "2026-11-17T16:02:24Z",
   "completedAt": null,
   "fixCount": 3,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "fix/sdev-575-texts-tile",
     "title": "SDEV-575: Patient texts no longer read as Failing when Telnyx refuses a made-up number",
-    "updatedAt": "2026-11-17T15:54:14Z",
+    "updatedAt": "2026-11-17T16:02:24Z",
     "mergedAt": null,
     "closedAt": null
   }

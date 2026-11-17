@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-577-hours-row",
   "claimId": "65478fe4-df37-4525-a2a2-3e50793e689e",
   "startedAt": "2026-11-17T20:56:49.1426337+05:00",
-  "updatedAt": "2026-11-17T16:00:14Z",
+  "updatedAt": "2026-11-17T16:06:03Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "fix/sdev-577-hours-row",
     "title": "SDEV-577: Settings hours read 9 AM–5 PM and Central Time",
-    "updatedAt": "2026-11-17T16:00:14Z",
+    "updatedAt": "2026-11-17T16:06:03Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -74,28 +74,24 @@ No fixes recorded yet.
 - 2026-11-17T20:58:36.1127489+05:00 — Verified SDEV-578 PRs 870/871 fixed booking and Clinic info; only the Settings > Hours summary row still used 24-hour times and the raw zone id.
 - 2026-11-17T20:58:39.3674481+05:00 — Fix 1: settings-workspace.tsx Hours row uses clockTime and zoneName; fixture test asserts 9 AM–5 PM · Eastern Time. Checks: fixture test 18 pass, biome check, tsc apps/web clean.
 - 2026-11-17T20:58:43.5908060+05:00 — Deferred: time zone picker options still list IANA ids; shared with patient booking, needs its own design call.
+- 2026-11-17T21:06:07.2057530+05:00 — Review: 4 Astra xhigh reviews (correctness, completeness, tests, copy). Fix 2: shared hours formatter defaults to clockTime, so provider Own hours and Date exceptions read 12-hour with dates in words; tests added for these and the unconfigured row. Checks: 5 targeted test files pass, biome check, tsc apps/web clean.
+- 2026-11-17T21:06:11.4354928+05:00 — Follow-ups: time zone picker and its validation copy still show IANA ids; range dash spacing and Timezone vs Time zone wording are inconsistent app-wide.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
-SDEV-577 (A-5). Settings → Hours read "Mon – Fri 09:00–17:00 · America/Chicago". The Clinic hours row now reads "Mon – Fri 9 AM–5 PM · Central Time".
+SDEV-577 (A-5). Settings → Hours read "Mon – Fri 09:00–17:00 · America/Chicago". The Clinic hours row now reads "Mon – Fri 9 AM–5 PM · Central Time". Provider schedules on Settings now read the same way.
 
 ## What changed
 
-- The Clinic hours row in `settings-workspace.tsx` formats times with `clockTime` and names the zone with `zoneName`. These are the helpers the booking page and Clinic info already use (#870, #871), so all three read the same way.
-- A clinic with no time zone still reads "Timezone not set".
+- The Clinic hours row names the zone with `zoneName`, the helper the booking page already uses (#870, #871). A clinic with no time zone still reads "Timezone not set".
+- The shared hours formatter in `settings-summary.tsx` now uses `clockTime` by default, not the stored "HH:MM". This also fixes a provider's Own hours and Date exceptions, which still read "09:00–17:00". Exception dates now read "Jan 7, 2030", not "2030-01-07".
 
 ## Review notes
 
-- Clinic info's Today card and the hours editor's time wheel were already on a 12-hour clock. This row was the last place on Settings with 24-hour times and a raw zone ID.
-- Out of scope: the time zone picker still lists IDs such as "America/Chicago". Patient booking shares that picker, and several zones share one spoken name, so it needs its own design call.
-- The Settings page test now checks for "9 AM–5 PM · Eastern Time" and that "America/New_York" is gone.
+- Clinic info's Today card, the booking page and the hours editor's time wheel were already on a 12-hour clock.
+- Still showing raw zone IDs, left for a follow-up: the time zone picker in the hours editor, and its "such as America/New_York" error. Patient booking uses the same picker. Several zones share one spoken name, so the picker needs its own design call. The error should change with the picker, so the two match.
+- Also left as they were: day lines read "9 AM – 5 PM" but week lines read "9 AM–5 PM", and the app spells both "Timezone" and "Time zone".
+- New tests: provider hours and exceptions, the Clinic hours row before hours are set (with and without a zone), and the updated formatter cases.
 
-<!-- codesmith:footer -->
----
-<a href="https://backend.blacksmith.sh/track/enable-autofix?expires=1797523214&installation_model_id=432349&pr_number=889&ref=codesmith_pr_footer&repository=Summit-EHR%2Fsummit-ehr&return_to=https%3A%2F%2Fgithub.com%2FSummit-EHR%2Fsummit-ehr%2Fpull%2F889&signature=64e53b6350e2baa8cf9aae87564f9a1b06a5b499988841b187b633fd6e78c681"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-light.svg"><img alt="Autofix with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark-3x.png" width="190" height="28"></picture></a>
-<sup><a href="https://app.blacksmith.sh/Summit-EHR/codesmith/summit-ehr/pr/889?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
-
-<!-- codesmith:autofix:disabled -->
-<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->

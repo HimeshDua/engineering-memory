@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-580-undo-bar",
   "claimId": "a353581a-78a3-4cf0-8af6-95499bc503ca",
   "startedAt": "2026-11-17T18:33:37.2716790+05:00",
-  "updatedAt": "2026-11-17T15:50:15Z",
+  "updatedAt": "2026-11-17T16:00:35Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "fix/sdev-580-undo-progress",
     "title": "SDEV-580: Undo shows how long it is left",
-    "updatedAt": "2026-11-17T15:50:15Z",
+    "updatedAt": "2026-11-17T16:00:35Z",
     "mergedAt": null,
     "closedAt": null
   }
