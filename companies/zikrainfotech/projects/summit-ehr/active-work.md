@@ -10,7 +10,7 @@
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-574`
 - Change request: github #873 (open): https://github.com/Summit-EHR/summit-ehr/pull/873
 - Fixes recorded: 0
-- Updated: 2026-11-17T14:59:40Z
+- Updated: 2026-11-17T15:15:33Z
 
 ## SDEV-580-STEPBAR: Progress bars show the current step as a tint, not solid
 

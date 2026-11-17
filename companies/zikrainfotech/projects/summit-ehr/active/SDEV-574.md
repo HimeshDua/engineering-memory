@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-574",
   "claimId": "5b31b540-915d-4e07-a45f-664a670d18ff",
   "startedAt": "2026-11-17T19:32:03.6049471+05:00",
-  "updatedAt": "2026-11-17T14:59:40Z",
+  "updatedAt": "2026-11-17T15:15:33Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -23,8 +23,8 @@
     "state": "open",
     "isDraft": false,
     "sourceBranch": "fix/sdev-574-invite-email-message",
-    "title": "SDEV-574: The clinic-ready dialog says the invite was emailed when it was",
-    "updatedAt": "2026-11-17T14:59:40Z",
+    "title": "SDEV-574: The clinic-ready dialog says the invite was emailed when it was (umbrella, do not merge)",
+    "updatedAt": "2026-11-17T15:15:33Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -82,10 +82,19 @@ No fixes recorded yet.
 - 2026-11-17T19:52:12.5130432+05:00 — Fix 4: the admin Staff tab resend warns and offers Copy link when staging's email fails, instead of saying Invite sent again.
 - 2026-11-17T19:52:15.6188776+05:00 — Checks: affected API and web tests with --isolate 457 pass of 460; tsc for core, api, web clean; biome check on changed files clean; core tests 1078 pass.
 - 2026-11-17T19:59:48.4806802+05:00 — Astra xhigh recheck of the fixes found one defect: a stale Staff tab warning kept a replaced link; fixed by closing it on the next resend, test first.
+- 2026-11-17T20:15:45.5836940+05:00 — Split from umbrella 873 (kept, never merges): 879 [1/2] invite messages (branch fix/sdev-574-1-invite-message), 880 [2/2] live invite link (fix/sdev-574-2-live-invite-link); both base dev, independent, cherry-picked unsquashed.
+- 2026-11-17T20:15:48.7451558+05:00 — Split checks per branch: 879 tests 658 pass of 661 with --isolate, tsc clean; 880 tests 651 pass of 654, tsc and biome clean; splits merge pairwise and with 868 and 804; combined splits equal the umbrella apart from dev's changes.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
+**Umbrella for review, do not merge.** It merges through its split PRs:
+
+1. #879 [1/2] The first admin's invite messages say what really happened
+2. #880 [2/2] A retried invite emails the link that still works
+
+---
+
 On staging, a Summit admin who creates a clinic now sees "The invite is on its way to …" when the invite email goes out. Before, the dialog always said staging sends no email and offered **Copy invite link**, even though the email arrived within a minute.
 
 Two reviews of this PR also found older bugs on the same path. They are fixed here too, so every message about the first admin's invite now says what really happened.
