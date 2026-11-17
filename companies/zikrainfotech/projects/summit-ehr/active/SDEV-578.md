@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-578",
   "claimId": "72d6fbdd-1bd5-4fde-9ce6-56ed1c899be6",
   "startedAt": "2026-11-17T17:15:10.9586909+05:00",
-  "updatedAt": "2026-11-17T18:04:05.7075929+05:00",
+  "updatedAt": "2026-11-17T18:47:54.1144045+05:00",
   "completedAt": null,
   "fixCount": 1,
   "relatedTaskIds": [],
@@ -65,6 +65,8 @@ OrgBooking seeded its zone from browserTimezone() although the catalog already c
 - 2026-11-17T17:15:10.9586909+05:00 — Task claimed.
 - 2026-11-17T17:26:40.5376599+05:00 — Sweep for similar issues app-wide: notification pages show device time, two staff visit times lack a zone, staff booking form phone unformatted.
 - 2026-11-17T17:55:16.8050267+05:00 — Booking-page zone test no longer assumes the device runs in UTC (care.test sets TZ).
+- 2026-11-17T18:47:50.4766463+05:00 — Before screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-16\SDEV-578-before.png
+- 2026-11-17T18:47:54.1144045+05:00 — After screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-16\SDEV-578-after.png
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
