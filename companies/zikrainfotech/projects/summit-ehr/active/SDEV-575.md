@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/fix/sdev-575-texts-tile",
   "claimId": "e959e41e-2e9b-44e5-a5cb-8342ab95b063",
   "startedAt": "2026-11-17T20:37:02.4442780+05:00",
-  "updatedAt": "2026-11-17T20:48:20.8278627+05:00",
+  "updatedAt": "2026-11-17T15:54:14Z",
   "completedAt": null,
-  "fixCount": 1,
+  "fixCount": 2,
   "relatedTaskIds": [],
   "overlapDecision": "No open PR touches admin health or the Telnyx transport; possible overlaps are unrelated branches",
   "changeRequest": {
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "fix/sdev-575-texts-tile",
     "title": "SDEV-575: Patient texts no longer read as Failing when Telnyx refuses a made-up number",
-    "updatedAt": "2026-11-17T15:48:04Z",
+    "updatedAt": "2026-11-17T15:54:14Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -51,11 +51,13 @@ Staging texts went to fake or foreign numbers (+1 453, +1 555, +1 246). Telnyx r
 ## Decisions
 <!-- engineering-memory:decisions:start -->
 - Map Telnyx 4xx codes 40309, 40310, 40319 to SMS_DESTINATION_UNSUPPORTED; keep key, sender and 10DLC refusals as service failures. Keep PROVIDER_UNAVAILABLE counted as failing (missing config is an outage).
+- Deferred: keep Telnyx code on delivery-failed webhooks (needs notification_feedback column); no body size cap (trusted provider, tiny error bodies).
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
 1. 1. Telnyx number refusals recorded as SMS_DESTINATION_UNSUPPORTED; staff see a check-the-number reason.
+2. 2. Review (4x Astra xhigh): 40309 stays a service failure; 40300 STOP saved as SMS_OPT_OUT and left out of health; staff copy "Summit couldn't text this number".
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -85,15 +87,18 @@ On staging, the refused texts all went to numbers with an area code that is not 
 
 ## What changed
 
-- On a 4xx, the Telnyx transport reads the error code in Telnyx's reply. Codes 40309 (region not allowed), 40310 (invalid "to" number) and 40319 (that kind of number can't take texts) are saved as `SMS_DESTINATION_UNSUPPORTED`. Service health already leaves that code out, the same as a sender that can't reach the number.
-- Every other refusal stays `SMS_PROVIDER_REJECTION`, for example a bad API key, a bad sender or an unregistered sender. A 5xx stays `unknown`. A reply that can't be read falls back to the old code.
-- On a visit's patient messages, staff now see "This number can't get texts. Check the patient's mobile number." Before, it said "The texting service refused it."
+- On a 4xx, the Telnyx transport reads the error code in Telnyx's reply. Codes 40310 (invalid "to" number) and 40319 (that kind of number can't take texts) are saved as `SMS_DESTINATION_UNSUPPORTED`. Service health already leaves that code out, the same as a sender that can't reach the number.
+- Code 40300 (the patient sent STOP) is saved as `SMS_OPT_OUT`, and service health leaves it out too.
+- Every other refusal stays `SMS_PROVIDER_REJECTION`, for example a bad API key, a bad sender, an unregistered sender or 40309. A 5xx stays `unknown`. A reply that can't be read falls back to the old code.
+- On a visit's patient messages, staff now see "Summit couldn't text this number. Check the patient's mobile number." Before, it said "The texting service refused it."
 
 ## Review notes
 
 - The core phone helpers (`toE164`, `optionalUsPhoneSchema`) accept any 10 digits after +1, so they pass all three bad numbers. Only Telnyx can tell, so the fix reads Telnyx's code rather than checking the number in Summit.
+- 40309 (the destination's region is not on the messaging profile's list) stays a service failure. A profile that lost the US would refuse every patient, and the tile must show that. So a foreign number such as Barbados can still count as failed.
+- A STOP refusal still reads as a failed message in the visit's history, with "The patient opted out of texts." Only Summit's own suppressions read as settled; that is left as is.
 - Texts that are never sent because texting is not set up (`PROVIDER_UNAVAILABLE`) still count as failing, on purpose. If a deployment loses its texting setup, the tile should go red.
-- Out of scope: Telnyx can also accept a text and report later that it could not be delivered (codes 40001, 40012). That path still saves a generic code. Staging showed none of those.
+- Out of scope: Telnyx can also accept a text and report later that it could not be delivered (codes 40001, 40012). That path still saves a generic code (`SMS_DELIVERY_FAILED`), so a fake number refused that way can still turn the tile red. Keeping Telnyx's code there needs a column on `notification_feedback`, so it is left for a follow-up. Staging showed none of those.
 - Callers check only the result's state, which stays `failed`, so portal sign-in codes and patient links behave as before.
 
 <!-- codesmith:footer -->
@@ -103,4 +108,5 @@ On staging, the refused texts all went to numbers with an area code that is not 
 
 <!-- codesmith:autofix:disabled -->
 <!-- /codesmith:footer -->
+
 <!-- engineering-memory:change-description:end -->
