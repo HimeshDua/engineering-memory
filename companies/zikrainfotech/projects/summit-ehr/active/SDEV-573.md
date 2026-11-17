@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-573",
   "claimId": "00d0613a-a30d-4a30-b8c9-44df900b3fbb",
   "startedAt": "2026-11-17T21:19:33.0016524+05:00",
-  "updatedAt": "2026-11-17T21:37:48.8010680+05:00",
+  "updatedAt": "2026-11-17T21:44:08.6116086+05:00",
   "completedAt": null,
   "fixCount": 2,
   "relatedTaskIds": [],
@@ -68,6 +68,10 @@ The booker's step grid set its columns only from lg up. Below lg its one implici
 <!-- engineering-memory:progress:start -->
 - 2026-11-17T21:19:33.0016524+05:00 — Task claimed.
 - 2026-11-17T21:28:07.2226319+05:00 — Fix committed on fix/sdev-573-booking-phone-width; not pushed, no PR yet.
+- 2026-11-17T21:43:57.9653507+05:00 — Before screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-16\SDEV-573-before.png (dev, Frisco ER time step at 360px, scrolled sideways 15px)
+- 2026-11-17T21:44:01.5530567+05:00 — After screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-16\SDEV-573-after.png (branch, same view, fits the screen)
+- 2026-11-17T21:44:04.7979700+05:00 — Before screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-16\SDEV-573-before-2.png (dev, About you at 320px, scrolled sideways 21px)
+- 2026-11-17T21:44:08.6116086+05:00 — After screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-16\SDEV-573-after-2.png (branch, same view, fits the screen)
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
