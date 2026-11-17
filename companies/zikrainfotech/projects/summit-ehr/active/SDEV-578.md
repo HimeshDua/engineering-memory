@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-578",
   "claimId": "72d6fbdd-1bd5-4fde-9ce6-56ed1c899be6",
   "startedAt": "2026-11-17T17:15:10.9586909+05:00",
-  "updatedAt": "2026-11-17T17:15:10.9586909+05:00",
+  "updatedAt": "2026-11-17T17:26:40.5376599+05:00",
   "completedAt": null,
-  "fixCount": 0,
+  "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "No open PR changes the public booking page's time zone, hours or phone; 730 is the merged-by-splits booking umbrella and SDEV-571 is template copying.",
   "changeRequest": null
@@ -24,27 +24,28 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Not recorded yet.
+The public booking page now shows times in the clinic's time zone by default, with the clinic's hours and a formatted phone number.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
 <!-- engineering-memory:problem:start -->
-Not recorded yet.
+The booking page started in the visitor's browser zone, had no clinic hours, and showed the phone unformatted.
 <!-- engineering-memory:problem:end -->
 
 ## Root cause
 <!-- engineering-memory:root-cause:start -->
-Not established yet.
+OrgBooking seeded its zone from browserTimezone() although the catalog already carried the clinic's zone; the catalog sent no hours.
 <!-- engineering-memory:root-cause:end -->
 
 ## Decisions
 <!-- engineering-memory:decisions:start -->
-- None recorded.
+- Default to the clinic zone, then the browser zone; the patient can still change it.
+- Public catalog adds weekly hours and coming dated hours so today's line respects days off.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
-No fixes recorded yet.
+1. 1. Booking page opens in the clinic zone and names it; catalog sends hours and dated hours; phone formatted with E.164 links.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -54,12 +55,14 @@ No fixes recorded yet.
 
 ## Verification performed
 <!-- engineering-memory:verification:start -->
-- None performed yet.
+- Codex review (Sol/medium) found two real issues: an invalid stored zone failed the catalog, and tests missed a cross-zone today; both fixed with tests.
+- Targeted bun tests (booking fixture 42, public catalog 37, portal and kiosk), biome on edited files, tsc --build: all pass.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
 <!-- engineering-memory:progress:start -->
 - 2026-11-17T17:15:10.9586909+05:00 — Task claimed.
+- 2026-11-17T17:26:40.5376599+05:00 — Sweep for similar issues app-wide: notification pages show device time, two staff visit times lack a zone, staff booking form phone unformatted.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
