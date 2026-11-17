@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-578-sweep",
   "claimId": "e30b8087-989e-459e-9271-3895cf961467",
   "startedAt": "2026-11-17T17:33:54.7068865+05:00",
-  "updatedAt": "2026-11-17T17:34:28.1451829+05:00",
+  "updatedAt": "2026-11-17T17:41:35.9476611+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -29,17 +29,18 @@ Show visit times in the clinic's zone on patient links and staff screens: patien
 
 ## Problem
 <!-- engineering-memory:problem:start -->
-Not recorded yet.
+Patient pages from email and SMS links showed visit times in the device's zone; a held follow-up showed in the reader's zone; two clinic phones showed raw.
 <!-- engineering-memory:problem:end -->
 
 ## Root cause
 <!-- engineering-memory:root-cause:start -->
-Not established yet.
+The link APIs sent no zone, so pages fell back to the device; the sign list used toLocaleString with no zone.
 <!-- engineering-memory:root-cause:end -->
 
 ## Decisions
 <!-- engineering-memory:decisions:start -->
-- None recorded.
+- Visit zone is the one stamped on the appointment at booking, else the clinic's, matching the portal.
+- Chart-wide VisitTime (labs, notes, visits) left in the reader's zone; changing only the visit panel would show two times for one visit.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -60,6 +61,7 @@ No fixes recorded yet.
 ## Progress and handoff
 <!-- engineering-memory:progress:start -->
 - 2026-11-17T17:33:54.7068865+05:00 — Task claimed.
+- 2026-11-17T17:41:35.9476611+05:00 — Record title reads x after a debug claim; real title is in the summary.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
