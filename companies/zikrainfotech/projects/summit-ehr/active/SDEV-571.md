@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-571",
   "claimId": "ee231255-f294-4093-96a0-a24cf3b0d3d9",
   "startedAt": "2026-11-17T16:51:46.4568398+05:00",
-  "updatedAt": "2026-11-17T17:37:21.1387065+05:00",
+  "updatedAt": "2026-11-17T18:27:44.9409746+05:00",
   "completedAt": null,
-  "fixCount": 5,
+  "fixCount": 6,
   "relatedTaskIds": [],
   "overlapDecision": "No open PR touches default-template copying or clinic-setup's templates step; matches are older merged work in the same area.",
   "changeRequest": null
@@ -52,6 +52,7 @@ The setup step works (local clinics got all locked default copies at creation), 
 3. 2. use-setup-data reads the clinic published packets so an archived or removed picked packet does not count (Codex finding).
 4. 3. Console create step and failure messages renamed to Fill the template Library.
 5. Current fix 1: core checklist Intake paperwork step (id templates) after Visit types; Add from Library (Primary care set) when no own packet, else Pick a packet. Earlier auto-add fixes are superseded.
+6. Current fix 4: use-setup-data claims completion only after the newest reload finishes (stale packets on Try again, and overlapping retries; Astra findings).
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -67,6 +68,7 @@ The setup step works (local clinics got all locked default copies at creation), 
 - Codex second opinion: first review found a real concurrent double-add (fixed); re-review approved with no findings.
 - Codex review found an archived-packet gap and a weak test (both fixed); re-review approved. No browser check run.
 - Current: tsc and biome clean; 187 tests pass across core checklist, web get-started/setup-card/settings-nav/admin, and API clinic-setup/organizations/admin-clinics.
+- Astra/high found the stale-reload and overlapping-retry bugs (both fixed, mutation-tested); Luna copy review had no findings. Related tests 114-188 pass, tsc and biome clean.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -74,6 +76,7 @@ The setup step works (local clinics got all locked default copies at creation), 
 - 2026-11-17T16:51:46.4568398+05:00 — Task claimed.
 - 2026-11-17T17:17:36.9170815+05:00 — Committed f4ce2bd57 on fix/sdev-571-new-clinic-templates; not pushed, no PR yet (awaiting approval).
 - 2026-11-17T17:36:51.6808975+05:00 — Plan changed to Get started step; committed 82d0cfd5a on fix/sdev-571-new-clinic-templates; not pushed, no PR yet.
+- 2026-11-17T18:27:44.9409746+05:00 — Commits 82d0cfd5a, 39ce90d87, 8dd3ae141 on fix/sdev-571-new-clinic-templates; branch web runs on :3000 (stack web stopped) for browser review; not pushed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

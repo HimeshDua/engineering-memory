@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-578-sweep",
   "claimId": "e30b8087-989e-459e-9271-3895cf961467",
   "startedAt": "2026-11-17T17:33:54.7068865+05:00",
-  "updatedAt": "2026-11-17T18:05:16.2423001+05:00",
+  "updatedAt": "2026-11-17T18:26:55.6766136+05:00",
   "completedAt": null,
   "fixCount": 2,
   "relatedTaskIds": [],
@@ -43,6 +43,7 @@ The link APIs sent no zone, so pages fell back to the device; the sign list used
 - Chart-wide VisitTime (labs, notes, visits) left in the reader's zone; changing only the visit panel would show two times for one visit.
 - Emails and SMS carry no visit time or phone by design (privacy); times live on the linked pages.
 - Branch stacked on fix/sdev-578-clinic-timezone so booking-page phone links share telHref; merge SDEV-578 first.
+- Row 2 closed: chart times stay in the reader own zone (Himesh, by design); no chart-wide clinic-zone change.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -69,6 +70,7 @@ The link APIs sent no zone, so pages fell back to the device; the sign list used
 - 2026-11-17T17:33:54.7068865+05:00 — Task claimed.
 - 2026-11-17T17:41:35.9476611+05:00 — Record title reads x after a debug claim; real title is in the summary.
 - 2026-11-17T18:05:16.2423001+05:00 — Handoff: both branches local, awaiting Himesh's own review before any push or PR.
+- 2026-11-17T18:18:14.2519170+05:00 — Dedupe pass 9d4a42e9a: core validTimezone + appointmentTimezone replace 9 hand-rolled zone checks; dead catch in share text removed; booking test setup shared. Checks: biome, tsc, core+API 140 pass 4 skip, web 14 pass.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
