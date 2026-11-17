@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-578-sweep",
   "claimId": "e30b8087-989e-459e-9271-3895cf961467",
   "startedAt": "2026-11-17T17:33:54.7068865+05:00",
-  "updatedAt": "2026-11-17T17:41:35.9476611+05:00",
+  "updatedAt": "2026-11-17T17:55:13.5124570+05:00",
   "completedAt": null,
-  "fixCount": 0,
+  "fixCount": 2,
   "relatedTaskIds": [],
   "overlapDecision": "y",
   "changeRequest": null
@@ -41,11 +41,14 @@ The link APIs sent no zone, so pages fell back to the device; the sign list used
 <!-- engineering-memory:decisions:start -->
 - Visit zone is the one stamped on the appointment at booking, else the clinic's, matching the portal.
 - Chart-wide VisitTime (labs, notes, visits) left in the reader's zone; changing only the visit panel would show two times for one visit.
+- Emails and SMS carry no visit time or phone by design (privacy); times live on the linked pages.
+- Branch stacked on fix/sdev-578-clinic-timezone so booking-page phone links share telHref; merge SDEV-578 first.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
-No fixes recorded yet.
+1. 1. Link pages and sign list show visit times in the clinic's zone; API sends the visit zone (visitTimezone).
+2. 2. telHref in web lib/phone: every tel: link dials E.164; booking form, fax retry and inbox phones formatted.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -55,7 +58,7 @@ No fixes recorded yet.
 
 ## Verification performed
 <!-- engineering-memory:verification:start -->
-- None performed yet.
+- Codex review of zone commit approved; 314 web tests together, API scheduling and video tests, biome and tsc pass.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff

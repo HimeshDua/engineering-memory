@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-580",
   "claimId": "99458432-7c64-497d-b2d2-98be4630de85",
   "startedAt": "2026-11-17T17:39:59.4038527+05:00",
-  "updatedAt": "2026-11-17T17:50:18.1720533+05:00",
+  "updatedAt": "2026-11-17T18:03:28.0161363+05:00",
   "completedAt": null,
-  "fixCount": 0,
+  "fixCount": 2,
   "relatedTaskIds": [],
   "overlapDecision": "Open PRs 804, 842, 857, 860 touch no undo-window, work-actions or fax-detail files; historical records are closed inbox work",
   "changeRequest": null
@@ -47,7 +47,8 @@ holdForUndo saved only on its timer or on React unmount; a reload or close runs 
 
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
-No fixes recorded yet.
+1. Fax workspace's duplicate leave warning removed; holdForUndo owns it, with returnValue for older browsers.
+2. On leave, held Dones skip the write queue unless their own task has a change queued, so several held Dones are all sent.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -58,6 +59,7 @@ No fixes recorded yet.
 ## Verification performed
 <!-- engineering-memory:verification:start -->
 - undo-window, inbox and file-fax tests pass (78); new inbox test fails without the fix; biome check and web tsc clean.
+- 82 tests pass across undo-window, inbox and file-fax files; new tests failed before their fixes; biome and web tsc clean.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -66,6 +68,8 @@ No fixes recorded yet.
 - 2026-11-17T17:50:09.0319677+05:00 — Codex review (sol/medium) found a real issue twice: pagehide-only save can be cut off, and the prompt pauses async steps; fixed by starting on beforeunload and testing the write is sent within microtasks.
 - 2026-11-17T17:50:12.9050887+05:00 — Known gap: Done that needs a read first (call-patient, send-referral), waits behind another write, or needs a token refresh can still be cut off if the reader picks Leave.
 - 2026-11-17T17:50:18.1720533+05:00 — Committed on fix/sdev-580-done-survives-reload; not pushed, waiting for approval.
+- 2026-11-17T18:03:19.0073666+05:00 — Astra/high reviews: found several-held-Dones queue gap, then same-task race and dropped returnValue; all fixed; final recheck APPROVE.
+- 2026-11-17T18:03:28.0161363+05:00 — 4 local commits on fix/sdev-580-done-survives-reload; not pushed; Himesh reviews before push.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

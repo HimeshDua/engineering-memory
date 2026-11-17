@@ -9,8 +9,18 @@
 - Branch: `fix/sdev-580-done-survives-reload`
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-580`
 - Change request: Not opened
-- Fixes recorded: 0
-- Updated: 2026-11-17T17:50:18.1720533+05:00
+- Fixes recorded: 2
+- Updated: 2026-11-17T18:03:28.0161363+05:00
+
+## SDEV-578: Use the clinic's time zone on the booking page
+
+- Status: In Progress
+- Related tasks: None
+- Branch: `fix/sdev-578-clinic-timezone`
+- Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-578`
+- Change request: Not opened
+- Fixes recorded: 1
+- Updated: 2026-11-17T17:55:16.8050267+05:00
 
 ## SDEV-578-SWEEP: x
 
@@ -19,8 +29,8 @@
 - Branch: `fix/sdev-578-sweep`
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-578-sweep`
 - Change request: Not opened
-- Fixes recorded: 0
-- Updated: 2026-11-17T17:41:35.9476611+05:00
+- Fixes recorded: 2
+- Updated: 2026-11-17T17:55:13.5124570+05:00
 
 ## SDEV-571: Copy the default templates to a new clinic
 
@@ -31,13 +41,3 @@
 - Change request: Not opened
 - Fixes recorded: 5
 - Updated: 2026-11-17T17:37:21.1387065+05:00
-
-## SDEV-578: Use the clinic's time zone on the booking page
-
-- Status: In Progress
-- Related tasks: None
-- Branch: `fix/sdev-578-clinic-timezone`
-- Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-578`
-- Change request: Not opened
-- Fixes recorded: 1
-- Updated: 2026-11-17T17:26:40.5376599+05:00
