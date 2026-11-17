@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-573",
   "claimId": "00d0613a-a30d-4a30-b8c9-44df900b3fbb",
   "startedAt": "2026-11-17T21:19:33.0016524+05:00",
-  "updatedAt": "2026-11-17T17:14:21Z",
+  "updatedAt": "2026-11-17T17:19:51Z",
   "completedAt": null,
   "fixCount": 6,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "fix/sdev-573-booking-phone-width",
     "title": "SDEV-573: The booking page fits a phone from the time step on",
-    "updatedAt": "2026-11-17T17:14:21Z",
+    "updatedAt": "2026-11-17T17:19:51Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -101,6 +101,7 @@ The booker's step grid set its columns only from lg up. Below lg its one implici
 - 2026-11-17T22:15:30.2185428+05:00 — Pushed BOOKER_COLUMNS, test helpers, header phone icon and review fixes to PR #890 (head 7bf9d883e); PR description updated with header shots.
 - 2026-11-17T22:15:34.2669762+05:00 — Before screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-16\SDEV-573-before-3.png (header Call button, 360px)
 - 2026-11-17T22:15:37.6474949+05:00 — After screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-16\SDEV-573-after-3.png (header phone icon, 360px)
+- 2026-11-17T22:20:55.8960788+05:00 — Retook the after screenshots on the rebuilt :3000 branch web (head 7bf9d883e, same James Whitfield view, header phone icon); replaced SDEV-573-after.png and -after-2.png, the PR images and the before-and-after page. 0px sideways scroll on every step at 320, 360 and 390px.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -117,13 +118,13 @@ Frisco ER, James Whitfield, Emergency evaluation.
 
 | Before: scrolls 15px sideways | After: fits the screen |
 |---|---|
-| <img width="300" alt="Before: the time step slid 15px sideways; the clinic logo and the left edge are cut off" src="https://github.com/user-attachments/assets/528f9cbb-d82b-4517-9411-f1158e02f200" /> | <img width="300" alt="After: the time step fits the screen with equal margins" src="https://github.com/user-attachments/assets/13f18b0e-c61f-46f0-acd6-aebc97c5ef85" /> |
+| <img width="300" alt="Before: the time step slid 15px sideways; the clinic logo and the left edge are cut off" src="https://github.com/user-attachments/assets/528f9cbb-d82b-4517-9411-f1158e02f200" /> | <img width="300" alt="After: the time step fits the screen with equal margins; the header shows a phone icon" src="https://github.com/user-attachments/assets/b1737c85-5414-469c-8b4a-c3cdc6b8fc9b" /> |
 
 **About you, 320px phone**
 
 | Before: scrolls 21px sideways | After: fits the screen |
 |---|---|
-| <img width="267" alt="Before: About you slid 21px sideways; the cards no longer line up with the header" src="https://github.com/user-attachments/assets/9d67733f-a823-45a8-a6a2-6d6d1f03bbfe" /> | <img width="267" alt="After: About you fits the screen" src="https://github.com/user-attachments/assets/9cf4c6ed-006b-44de-8259-94ca3ce2e9d3" /> |
+| <img width="267" alt="Before: About you slid 21px sideways; the cards no longer line up with the header" src="https://github.com/user-attachments/assets/9d67733f-a823-45a8-a6a2-6d6d1f03bbfe" /> | <img width="267" alt="After: About you fits the screen; the header shows a phone icon" src="https://github.com/user-attachments/assets/c1e8285f-f38e-45db-876b-d8e8de49dba0" /> |
 
 **Header, 360px phone**
 
@@ -154,6 +155,7 @@ Frisco ER, James Whitfield, Emergency evaluation.
 
 <!-- codesmith:autofix:disabled -->
 <!-- /codesmith:footer -->
+
 
 
 <!-- engineering-memory:change-description:end -->

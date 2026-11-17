@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-574",
   "claimId": "5b31b540-915d-4e07-a45f-664a670d18ff",
   "startedAt": "2026-11-17T19:32:03.6049471+05:00",
-  "updatedAt": "2026-11-17T20:23:10.8667871+05:00",
+  "updatedAt": "2026-11-17T22:18:02.4388904+05:00",
   "completedAt": null,
   "fixCount": 4,
   "relatedTaskIds": [],
@@ -100,6 +100,9 @@ inviteFirstAdmin and resendClinicInvitation in service.ts returned invitationLin
 - 2026-11-17T20:21:02.6393902+05:00 — Shared PRs 879, 880 and umbrella 873 for review; all three branches pushed with no local changes.
 - 2026-11-17T20:21:20.0868196+05:00 — Handoff: awaiting review and CI on 879 and 880 (independent, base dev, either order); 873 is the umbrella and never merges. After a split reaches staging, take the after screenshot of the clinic-ready window. The record links 873, so close it by hand once both splits merge.
 - 2026-11-17T20:23:10.8667871+05:00 — Status: needs review. PRs 879 and 880 wait for reviewer approval; umbrella 873 is for reading the whole diff.
+- 2026-11-17T22:17:41.4341586+05:00 — PR 879 [1/2] merged 2026-11-17 (merge cf08fad72); the ticket's wrong staging message is fixed on dev.
+- 2026-11-17T22:17:51.8013226+05:00 — PR 880 [2/2] still open at completion, CI green, merges cleanly with dev after 879; umbrella 873 stays open by design.
+- 2026-11-17T22:18:02.4388904+05:00 — Archived the four review reports (Sol medium, Astra API, Astra UI, Astra recheck) to this task.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
