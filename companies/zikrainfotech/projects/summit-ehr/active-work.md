@@ -4,13 +4,23 @@
 
 ## SDEV-579: Fix the guardian heading in booking
 
-- Status: In Progress
+- Status: Change Open
 - Related tasks: None
 - Branch: `fix/sdev-579-guardian-heading`
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-579`
+- Change request: github #884 (open): https://github.com/Summit-EHR/summit-ehr/pull/884
+- Fixes recorded: 0
+- Updated: 2026-11-17T15:37:10Z
+
+## SDEV-575: Fix the red Patient texts Failing tile
+
+- Status: In Progress
+- Related tasks: None
+- Branch: `fix/sdev-575-texts-tile`
+- Worktree: `/home/hems/projects/summit-ehr/.worktrees/fix/sdev-575-texts-tile`
 - Change request: Not opened
 - Fixes recorded: 0
-- Updated: 2026-11-17T20:33:04.1763989+05:00
+- Updated: 2026-11-17T20:37:02.4442780+05:00
 
 ## SDEV-572: Show a provider's schedule as saved
 
@@ -20,7 +30,7 @@
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-572-catalog-after-save`
 - Change request: Not opened
 - Fixes recorded: 0
-- Updated: 2026-11-17T20:26:30.4011048+05:00
+- Updated: 2026-11-17T20:35:56.2143481+05:00
 
 ## SDEV-574: Fix the clinic is ready email message
 
