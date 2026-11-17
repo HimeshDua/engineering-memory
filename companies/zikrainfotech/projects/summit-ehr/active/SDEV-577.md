@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-577-hours-row",
   "claimId": "65478fe4-df37-4525-a2a2-3e50793e689e",
   "startedAt": "2026-11-17T20:56:49.1426337+05:00",
-  "updatedAt": "2026-11-17T21:09:08.4172614+05:00",
+  "updatedAt": "2026-11-17T16:09:54Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "fix/sdev-577-hours-row",
     "title": "SDEV-577: Settings hours read 9 AM–5 PM and Central Time",
-    "updatedAt": "2026-11-17T16:06:03Z",
+    "updatedAt": "2026-11-17T16:09:54Z",
     "mergedAt": null,
     "closedAt": null
   }

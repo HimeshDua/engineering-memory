@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-572-catalog-after-save",
   "claimId": "2fb19e87-48c8-4565-9e88-3fda4e6acfac",
   "startedAt": "2026-11-17T20:26:30.4011048+05:00",
-  "updatedAt": "2026-11-17T21:08:00.3806557+05:00",
+  "updatedAt": "2026-11-17T16:10:29Z",
   "completedAt": null,
   "fixCount": 3,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "fix/sdev-572-catalog-after-save",
     "title": "Get started no longer says nobody can be booked right after a provider is linked",
-    "updatedAt": "2026-11-17T15:49:57Z",
+    "updatedAt": "2026-11-17T16:10:29Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -74,17 +74,19 @@ The checklist counts clinicians from the public booking catalog, which the API c
 - Four Codex Astra xhigh reviews (cache, security, web, premise): cache and security approved; web found Kiosk settings still unversioned (real, fixed); premise found no test that a save advances the version (real, added).
 - Live proof on local Medplum with branch code: after a provider save, a staff read with the new version returned 1 clinician at once; patient reads kept the cached 0 until then; a made-up version forced no build.
 - Fresh-flag redesign: failing route test committed first (73344ba38), then the fix (1720c8756); API scheduling and kiosk tests, three web tests run singly, biome lint, tsc for core, api and web; live run on local Medplum showed the other-tab re-ask stale (0) before and 1 clinician with ?fresh=1 after, one clinic read when unchanged, none for patients; mutation check confirmed the shared-rebuild guard is pinned.
+- Codex Sol/medium review of the fresh-flag commits: no runtime defects; one real test gap (Public links page mock answered only /catalog, so the booking row silently errored); fixed in b4c3d274b with a Send-enabled assertion that fails on the old mock.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
 <!-- engineering-memory:progress:start -->
 - 2026-11-17T20:26:30.4011048+05:00 — Task claimed.
 - 2026-11-17T20:50:22.2121172+05:00 — PR 885 pushed at 824e72846 with five commits; description updated.
+- 2026-11-17T21:10:39.7539035+05:00 — Fresh-flag redesign pushed to PR 885 at b4c3d274b; PR description updated; merges cleanly with latest dev and PR 868.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
-SDEV-572 (A-4). Right after an admin linked a provider to an online visit type, Get started and Patient pages said "No clinician can be booked online yet", and Kiosk settings said no clinician is bookable online, although the booking page already offered that provider. These staff pages now read a catalog no older than the settings they just read, so the message clears as soon as the save does.
+SDEV-572 (A-4). Right after an admin linked a provider to an online visit type, Get started and Patient pages said "No clinician can be booked online yet", and Kiosk settings said no clinician is bookable online, although the booking page already offered that provider. These staff pages now ask for a fresh catalog, so the message clears as soon as the save does, from any tab.
 
 ## Why it happened
 
@@ -93,17 +95,18 @@ Both pages count bookable clinicians from the public booking catalog. Each API t
 ## What changed
 
 - Every scheduling settings save already advances the clinic's Organization version (the write-version tag in `commitSettings`). The catalog now remembers the version it was built from.
-- Get started and Patient pages send the version they read with the catalog request, as `?settings=<version>`. Kiosk settings do the same: the kiosk settings read now gives the clinic's version, which it already reads fresh.
-- A task whose cached catalog has a different version reads the clinic once. It builds the catalog again only if the stored version has moved on, so a made-up value costs one read and never forces a build. If that read fails, the cached catalog is served as before.
-- Patients send no version and keep the cached catalog. `catalogForPatients` decides, for the public page and the portal alike, what patients see: no photo bytes and no version.
-- The API checks the version with core's `schedulingIdSchema`. On the web, `catalogPath` builds the request beside the transport rule that admits only this one query on `/catalog`.
+- Get started, Patient pages and Kiosk settings ask for the catalog with `?fresh=1`. The API then reads the clinic's stored version once, and builds the catalog again only if that version differs from the cached build. If the read fails, the cached catalog is served as before.
+- Patients send no flag. They keep the cached catalog, with no extra read. `catalogForPatients` decides, for the public page and the portal alike, what patients see: no photo bytes and no version.
+- On the web, `FRESH_CATALOG_PATH` sits beside the transport rule that admits only this one query on `/catalog`.
 
 ## Review notes
 
-- The check runs after the rate limit in `admit()`, so the new parameter adds at most one Organization read per allowed request.
-- Bookings that advance the Organization version also make the next staff read rebuild. That costs one build and is never wrong.
+- An earlier version of this PR sent the settings version each page had read. Kiosk settings re-ask when the tab regains focus, so after a save in another tab they sent an old version that matched the cache, and still showed the old catalog. A plain flag has no such gap. It also removes the version from the Kiosk settings response and from the web hooks.
+- The commits show the failing test for that case before the fix.
+- Anyone can send `?fresh=1`. It costs at most one Organization read per request, and the check runs after the rate limit in `admit()`. The version parameter cost the same for a made-up value, so the exposure is unchanged.
+- Bookings that advance the Organization version also make the next fresh read rebuild. That costs one build and is never wrong.
 - Out of scope: "Visit types: None" from the same report could not be reproduced. The likely cause is a provider invited before any visit type existed, and it is left for a separate decision. A Team change that makes a provider unbookable does not go through a settings save, so the catalog can still list them for up to a minute, as today.
 - A test pins that every settings commit writes the clinic with a new stamp. Medplum keeps no new version for an identical write, so without it the check would never see a save.
-- Merges cleanly beside #868, which edits the same Get started test file.
+- Merges cleanly with the latest `dev` and beside #868, which edits the same Get started test file.
 
 <!-- engineering-memory:change-description:end -->
