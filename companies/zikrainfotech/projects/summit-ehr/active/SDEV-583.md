@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-583-handbook",
   "claimId": "4412baa1-b718-478f-829e-4278cd6e26bb",
   "startedAt": "2026-11-17T21:52:25.3447198+05:00",
-  "updatedAt": "2026-11-17T22:52:05.6129655+05:00",
+  "updatedAt": "2026-11-17T22:53:46.7000831+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -69,6 +69,7 @@ No fixes recorded yet.
 - 2026-11-17T22:20:19.9253289+05:00 — PR 1 built on docs/sdev-583-handbook: guard, contract, clinic setup, online booking, patient portal (6 commits from 0f1785808 to 41a0274ee).
 - 2026-11-17T22:37:53.3981656+05:00 — PR 2 (docs/sdev-583-handbook-clinical) has five pages: schedule-and-visits, patient-chart, encounters-and-notes, intake-and-paperwork, kiosk-and-check-in. Blind test 10/10. Codex review found 8 real claim errors, all fixed.
 - 2026-11-17T22:52:05.6129655+05:00 — Live status 2026-11-17: no PR opened yet; branches docs/sdev-583-handbook and docs/sdev-583-handbook-clinical exist, and the worktree is on docs/sdev-583-handbook-operations (PR 3 in progress).
+- 2026-11-17T22:53:46.7000831+05:00 — Ticket name is "Write Developer Guides for Core Modules". On 2026-11-17 the user confirmed it is the only ticket of the week still open; every other ticket is completed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
