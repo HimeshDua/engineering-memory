@@ -4,13 +4,13 @@
 
 ## SDEV-573: Fit the booking page on a phone
 
-- Status: In Progress
+- Status: Change Open
 - Related tasks: None
 - Branch: `fix/sdev-573-booking-phone-width`
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-573`
-- Change request: Not opened
+- Change request: github #890 (open): https://github.com/Summit-EHR/summit-ehr/pull/890
 - Fixes recorded: 2
-- Updated: 2026-11-17T21:44:08.6116086+05:00
+- Updated: 2026-11-17T21:50:59.6102220+05:00
 
 ## SDEV-577: Show friendly time zones and 12-hour times on Settings Hours
 

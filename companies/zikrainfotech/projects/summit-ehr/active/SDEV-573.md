@@ -5,18 +5,29 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-573",
   "title": "Fit the booking page on a phone",
-  "status": "in_progress",
+  "status": "change_open",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "fix/sdev-573-booking-phone-width",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-573",
   "claimId": "00d0613a-a30d-4a30-b8c9-44df900b3fbb",
   "startedAt": "2026-11-17T21:19:33.0016524+05:00",
-  "updatedAt": "2026-11-17T21:44:08.6116086+05:00",
+  "updatedAt": "2026-11-17T21:50:59.6102220+05:00",
   "completedAt": null,
   "fixCount": 2,
   "relatedTaskIds": [],
   "overlapDecision": "Open booking PRs 877 (provider photo) and 878 (patient match) change other behaviour; none fixes the sideways scroll on a phone",
-  "changeRequest": null
+  "changeRequest": {
+    "provider": "github",
+    "id": "890",
+    "url": "https://github.com/Summit-EHR/summit-ehr/pull/890",
+    "state": "open",
+    "isDraft": false,
+    "sourceBranch": "fix/sdev-573-booking-phone-width",
+    "title": "SDEV-573: The booking page fits a phone from the time step on",
+    "updatedAt": "2026-11-17T16:50:39Z",
+    "mergedAt": null,
+    "closedAt": null
+  }
 }
 engineering-memory:metadata:end -->
 
@@ -72,9 +83,47 @@ The booker's step grid set its columns only from lg up. Below lg its one implici
 - 2026-11-17T21:44:01.5530567+05:00 — After screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-16\SDEV-573-after.png (branch, same view, fits the screen)
 - 2026-11-17T21:44:04.7979700+05:00 — Before screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-16\SDEV-573-before-2.png (dev, About you at 320px, scrolled sideways 21px)
 - 2026-11-17T21:44:08.6116086+05:00 — After screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-16\SDEV-573-after-2.png (branch, same view, fits the screen)
+- 2026-11-17T21:50:59.6102220+05:00 — Pushed and opened PR #890 against dev with before and after screenshots; CI and review pending.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
-Not created yet.
+SDEV-573 (C-2). On a phone, from the time step to the review step, the booking page grew wider than the screen and scrolled sideways. Each step now stays inside the screen. When the one-line "Your visit" summary is too long, it ends in "…".
+
+## Screenshots
+
+Frisco ER, James Whitfield, Emergency evaluation.
+
+**Pick a time, 360px phone**
+
+| Before: scrolls 15px sideways | After: fits the screen |
+|---|---|
+| <img width="300" alt="Before: the time step slid 15px sideways; the clinic logo and the left edge are cut off" src="https://github.com/user-attachments/assets/528f9cbb-d82b-4517-9411-f1158e02f200" /> | <img width="300" alt="After: the time step fits the screen with equal margins" src="https://github.com/user-attachments/assets/13f18b0e-c61f-46f0-acd6-aebc97c5ef85" /> |
+
+**About you, 320px phone**
+
+| Before: scrolls 21px sideways | After: fits the screen |
+|---|---|
+| <img width="267" alt="Before: About you slid 21px sideways; the cards no longer line up with the header" src="https://github.com/user-attachments/assets/9d67733f-a823-45a8-a6a2-6d6d1f03bbfe" /> | <img width="267" alt="After: About you fits the screen" src="https://github.com/user-attachments/assets/9cf4c6ed-006b-44de-8259-94ca3ce2e9d3" /> |
+
+## What changed
+
+- The booker's step grid in `patient-booker.tsx` now sets `grid-cols-1` below `lg`. The place, time, who and identity steps all use this grid. It used to set columns only from `lg` up. So on a phone, its one implicit column grew to fit its widest unbroken line: the "Your visit" summary. `truncate` keeps that line on one row, and a column with no set width counts the line's full length.
+- The provider page grid in `booker-steps.tsx` gets the same class. A long visit reason widened the page there in the same way.
+- New test: on the provider page, the time step and the who step, the step's grid sets its phone column.
+
+## Review notes
+
+- Why the time step shows it first: its sticky Continue bar reaches 16px past the column, to both screen edges. So any growth of the column scrolls the page. Later steps scroll only once the line is more than 16px too wide.
+- The fix goes on the grid, not as `min-w-0` on each child, so anything added to the grid later is covered too. The clinic page grid is unchanged, because each of its children already sets `min-w-0`.
+- On a phone, a long visit reason in a choice row now ends in "…" instead of widening the page. Letting it wrap is a separate design choice and is not in this PR, because four steps share that row.
+- happy-dom has no layout, so the test checks the grid's class, as `chart-overview.test.tsx` does.
+
+<!-- codesmith:footer -->
+---
+<a href="https://backend.blacksmith.sh/track/enable-autofix?expires=1797526239&installation_model_id=432349&pr_number=890&ref=codesmith_pr_footer&repository=Summit-EHR%2Fsummit-ehr&return_to=https%3A%2F%2Fgithub.com%2FSummit-EHR%2Fsummit-ehr%2Fpull%2F890&signature=21418eb15571f67095a487290ac453cd680d6482433d8d456e112c6f8c6bfe38"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-light.svg"><img alt="Autofix with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark-3x.png" width="190" height="28"></picture></a>
+<sup><a href="https://app.blacksmith.sh/Summit-EHR/codesmith/summit-ehr/pr/890?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
+
+<!-- codesmith:autofix:disabled -->
+<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->
