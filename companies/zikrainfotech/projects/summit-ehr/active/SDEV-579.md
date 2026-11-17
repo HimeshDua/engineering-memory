@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-579",
   "claimId": "f9ef5150-56da-4813-a32e-17824ed4d58f",
   "startedAt": "2026-11-17T20:31:17.4287543+05:00",
-  "updatedAt": "2026-11-17T15:37:10Z",
+  "updatedAt": "2026-11-17T15:41:45Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -23,8 +23,8 @@
     "state": "open",
     "isDraft": false,
     "sourceBranch": "fix/sdev-579-guardian-heading",
-    "title": "SDEV-579: A guardian registering their child reads \"You're registering Ava\"",
-    "updatedAt": "2026-11-17T15:37:10Z",
+    "title": "SDEV-579: Booking speaks to a guardian, not as their child",
+    "updatedAt": "2026-11-17T15:41:45Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-A parent registering a child now sees You're registering Ava, not You're registering as Ava.
+A parent booking for their child now sees headings meant for them on the found, not-found and registered steps.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -73,27 +73,26 @@ No fixes recorded yet.
 - 2026-11-17T20:31:17.4287543+05:00 — Task claimed.
 - 2026-11-17T20:32:45.5496397+05:00 — Fix committed on fix/sdev-579-guardian-heading; guardian DOM test now asserts the guardian heading.
 - 2026-11-17T20:32:48.7222348+05:00 — Checks: public-booking DOM test, biome lint on 2 files, web tsc --noEmit all pass.
+- 2026-11-17T20:42:02.4889189+05:00 — Four Astra xhigh reviews: flag correctness and tests clean; added guardian Welcome back and Register your child headings (92eb3baf5); confirmation page wording left for a follow-up.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
-A parent booking for their new child saw "You're registering as Ava", as if the parent were the patient. They now see "You're registering Ava". A patient booking for themselves still sees "You're registering as Ava".
+A parent booking for their child was spoken to as if they were the patient. They now see headings meant for them. A patient booking for themselves sees no change.
 
 ## What changed
 
-- The heading after a new patient registers checks whether the lookup was made as a parent or guardian.
-- The guardian booking test expected the old wording, so it had locked the bug in. It now expects the guardian heading.
+| Step | Guardian saw | Guardian now sees |
+|---|---|---|
+| Child has a record | Welcome back, Ava | Welcome back. You're booking for Ava. |
+| Child has no record | Register as a new patient | Register your child |
+| After registering | You're registering as Ava | You're registering Ava |
+
+- All three use the guardian choice already in the booking draft, so no new state is needed.
+- The guardian test expected the old wording, so it had locked the bug in. It now expects the guardian headings, and a new test covers a guardian whose child has a record.
 
 ## Review notes
 
-- The guardian choice was already in the booking draft, so no new state is needed.
-- Not in scope: a guardian whose child is a returning patient sees "Welcome back, Ava", which greets the child. That can be a follow-up if wanted.
-
-<!-- codesmith:footer -->
----
-<a href="https://backend.blacksmith.sh/track/enable-autofix?expires=1797521830&installation_model_id=432349&pr_number=884&ref=codesmith_pr_footer&repository=Summit-EHR%2Fsummit-ehr&return_to=https%3A%2F%2Fgithub.com%2FSummit-EHR%2Fsummit-ehr%2Fpull%2F884&signature=c9aadb293c012466f5cc564d2bfa2f197aad8e2cfc723ab7ad8d8db045594fa6"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-light.svg"><img alt="Autofix with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark-3x.png" width="190" height="28"></picture></a>
-<sup><a href="https://app.blacksmith.sh/Summit-EHR/codesmith/summit-ehr/pr/884?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
-
-<!-- codesmith:autofix:disabled -->
-<!-- /codesmith:footer -->
+- The wording follows strings already in this flow, such as "About your child" and "Welcome back. Let's find your child."
+- Not in scope: the confirmation page says "You're booked, Ava". The guardian choice does not reach that page, so the fix needs extra plumbing. It fits a follow-up.
 <!-- engineering-memory:change-description:end -->
