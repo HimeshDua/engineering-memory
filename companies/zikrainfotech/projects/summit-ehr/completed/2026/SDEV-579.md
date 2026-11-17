@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-579",
   "title": "Fix the guardian heading in booking",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "fix/sdev-579-guardian-heading",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-579",
   "claimId": "f9ef5150-56da-4813-a32e-17824ed4d58f",
   "startedAt": "2026-11-17T20:31:17.4287543+05:00",
-  "updatedAt": "2026-11-17T15:46:50Z",
-  "completedAt": null,
+  "updatedAt": "2026-11-17T15:58:15Z",
+  "completedAt": "2026-11-17T15:58:15Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Web heading copy for guardian bookings; open PRs 868/878 touch Library onboarding and API identity lookup only",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "884",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/884",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "fix/sdev-579-guardian-heading",
     "title": "SDEV-579: Booking speaks to a guardian, not as their child",
-    "updatedAt": "2026-11-17T15:46:50Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-11-17T15:58:17Z",
+    "mergedAt": "2026-11-17T15:58:15Z",
+    "closedAt": "2026-11-17T15:58:15Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -75,6 +75,7 @@ No fixes recorded yet.
 - 2026-11-17T20:32:48.7222348+05:00 — Checks: public-booking DOM test, biome lint on 2 files, web tsc --noEmit all pass.
 - 2026-11-17T20:42:02.4889189+05:00 — Four Astra xhigh reviews: flag correctness and tests clean; added guardian Welcome back and Register your child headings (92eb3baf5); confirmation page wording left for a follow-up.
 - 2026-11-17T20:46:51.2980980+05:00 — Shared the guardian lookup between the two guardian tests (007693f13); 44 booking DOM tests, biome, web tsc pass.
+- 2026-11-17T15:58:15Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

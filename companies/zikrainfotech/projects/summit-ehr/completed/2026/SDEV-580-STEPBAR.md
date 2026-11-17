@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-580-STEPBAR",
   "title": "Progress bars show the current step as a tint, not solid",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "fix/stepbar-current-tint",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/stepbar-current-tint",
   "claimId": "60825928-b165-4557-bc20-1a0120a637af",
   "startedAt": "2026-11-17T19:22:37.4837072+05:00",
-  "updatedAt": "2026-11-17T19:38:47.3470858+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-11-17T15:50:59Z",
+  "completedAt": "2026-11-17T15:50:59Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Follow-up from SDEV-580 review: only the shared StepBar's current-step fill; no undo or toast code",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "876",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/876",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "fix/stepbar-current-tint",
     "title": "SDEV-580: Progress bars fill only the steps already passed",
-    "updatedAt": "2026-11-17T14:37:50Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-11-17T15:51:02Z",
+    "mergedAt": "2026-11-17T15:50:59Z",
+    "closedAt": "2026-11-17T15:50:59Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -75,6 +75,7 @@ No fixes recorded yet.
 - 2026-11-17T19:32:27.1639432+05:00 — After screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-16\SDEV-580-STEPBAR-after.png
 - 2026-11-17T19:32:30.8558464+05:00 — After-dark screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-16\SDEV-580-STEPBAR-after-dark.png
 - 2026-11-17T19:38:47.3470858+05:00 — PR 876 opened against dev; lint, typecheck and combined tests pass locally; CI pending.
+- 2026-11-17T15:50:59Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
