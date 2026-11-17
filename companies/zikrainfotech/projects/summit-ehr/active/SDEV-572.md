@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-572-catalog-after-save",
   "claimId": "2fb19e87-48c8-4565-9e88-3fda4e6acfac",
   "startedAt": "2026-11-17T20:26:30.4011048+05:00",
-  "updatedAt": "2026-11-17T15:38:33Z",
+  "updatedAt": "2026-11-17T15:49:57Z",
   "completedAt": null,
-  "fixCount": 0,
+  "fixCount": 2,
   "relatedTaskIds": [],
   "overlapDecision": "Checked open PRs 877, 868, 730, 574, 441 at their heads: none clears the 60s public booking catalog cache on a settings save. The rest are keyword matches (deps, video, undo, emails).",
   "changeRequest": {
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "fix/sdev-572-catalog-after-save",
     "title": "Get started no longer says nobody can be booked right after a provider is linked",
-    "updatedAt": "2026-11-17T15:38:33Z",
+    "updatedAt": "2026-11-17T15:49:57Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -56,7 +56,8 @@ The checklist counts clinicians from the public booking catalog, which the API c
 
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
-No fixes recorded yet.
+1. Kiosk settings read the clinic's scheduling version and send it with their catalog read.
+2. Dedupe: catalogForPatients strips photos and version for both catalog routes; schedulingIdSchema replaces a new id regex; catalogPath builds the staff catalog request; CatalogReader unexported.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -68,16 +69,19 @@ No fixes recorded yet.
 <!-- engineering-memory:verification:start -->
 - Live repro on local stack (dev code): catalog showed 0 clinicians for 60 s after linking. Open PRs 877, 868, 730, 574, 441 checked: none fix it.
 - API: public-org-booking, catalog, calendar tests pass (56). Web: setup-landing, public-booking-transport, public-links-page tests pass. tsc --build clean. biome lint clean.
+- Four Codex Astra xhigh reviews (cache, security, web, premise): cache and security approved; web found Kiosk settings still unversioned (real, fixed); premise found no test that a save advances the version (real, added).
+- Live proof on local Medplum with branch code: after a provider save, a staff read with the new version returned 1 clinician at once; patient reads kept the cached 0 until then; a made-up version forced no build.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
 <!-- engineering-memory:progress:start -->
 - 2026-11-17T20:26:30.4011048+05:00 — Task claimed.
+- 2026-11-17T20:50:22.2121172+05:00 — PR 885 pushed at 824e72846 with five commits; description updated.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
-SDEV-572 (A-4). Right after an admin linked a provider to an online visit type, Get started and Patient pages said "No clinician can be booked online yet", although the booking page already offered that provider. They now count clinicians from a catalog no older than the settings they just read, so the message clears as soon as the save does.
+SDEV-572 (A-4). Right after an admin linked a provider to an online visit type, Get started and Patient pages said "No clinician can be booked online yet", and Kiosk settings said no clinician is bookable online, although the booking page already offered that provider. These staff pages now read a catalog no older than the settings they just read, so the message clears as soon as the save does.
 
 ## Why it happened
 
@@ -86,23 +90,17 @@ Both pages count bookable clinicians from the public booking catalog. Each API t
 ## What changed
 
 - Every scheduling settings save already advances the clinic's Organization version (the write-version tag in `commitSettings`). The catalog now remembers the version it was built from.
-- Get started and Patient pages send the version they read with the catalog request, as `?settings=<version>`.
+- Get started and Patient pages send the version they read with the catalog request, as `?settings=<version>`. Kiosk settings do the same: the kiosk settings read now gives the clinic's version, which it already reads fresh.
 - A task whose cached catalog has a different version reads the clinic once. It builds the catalog again only if the stored version has moved on, so a made-up value costs one read and never forces a build. If that read fails, the cached catalog is served as before.
-- Patients send no version and keep the cached catalog. The version stays out of the public and portal catalog responses.
-- The web booking transport allows only this one query on `/catalog`.
+- Patients send no version and keep the cached catalog. `catalogForPatients` decides, for the public page and the portal alike, what patients see: no photo bytes and no version.
+- The API checks the version with core's `schedulingIdSchema`. On the web, `catalogPath` builds the request beside the transport rule that admits only this one query on `/catalog`.
 
 ## Review notes
 
 - The check runs after the rate limit in `admit()`, so the new parameter adds at most one Organization read per allowed request.
 - Bookings that advance the Organization version also make the next staff read rebuild. That costs one build and is never wrong.
 - Out of scope: "Visit types: None" from the same report could not be reproduced. The likely cause is a provider invited before any visit type existed, and it is left for a separate decision. A Team change that makes a provider unbookable does not go through a settings save, so the catalog can still list them for up to a minute, as today.
+- A test pins that every settings commit writes the clinic with a new stamp. Medplum keeps no new version for an identical write, so without it the check would never see a save.
 - Merges cleanly beside #868, which edits the same Get started test file.
 
-<!-- codesmith:footer -->
----
-<a href="https://backend.blacksmith.sh/track/enable-autofix?expires=1797521913&installation_model_id=432349&pr_number=885&ref=codesmith_pr_footer&repository=Summit-EHR%2Fsummit-ehr&return_to=https%3A%2F%2Fgithub.com%2FSummit-EHR%2Fsummit-ehr%2Fpull%2F885&signature=efee916153e3d8554d8f5f937969bd63f20fdc6ceb83e0c2123c0436d91964bd"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-light.svg"><img alt="Autofix with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark-3x.png" width="190" height="28"></picture></a>
-<sup><a href="https://app.blacksmith.sh/Summit-EHR/codesmith/summit-ehr/pr/885?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
-
-<!-- codesmith:autofix:disabled -->
-<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->

@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-580",
   "claimId": "99458432-7c64-497d-b2d2-98be4630de85",
   "startedAt": "2026-11-17T17:39:59.4038527+05:00",
-  "updatedAt": "2026-11-17T19:38:16.6955619+05:00",
+  "updatedAt": "2026-11-17T15:49:56Z",
   "completedAt": null,
   "fixCount": 2,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "fix/sdev-580-done-survives-reload",
     "title": "SDEV-580: A task marked Done stays done when the page reloads",
-    "updatedAt": "2026-11-17T14:37:41Z",
+    "updatedAt": "2026-11-17T15:49:56Z",
     "mergedAt": null,
     "closedAt": null
   }
