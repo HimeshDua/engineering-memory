@@ -4,13 +4,13 @@
 
 ## SDEV-577: Show friendly time zones and 12-hour times on Settings Hours
 
-- Status: In Progress
+- Status: Change Open
 - Related tasks: None
 - Branch: `fix/sdev-577-hours-row`
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-577-hours-row`
-- Change request: Not opened
+- Change request: github #889 (open): https://github.com/Summit-EHR/summit-ehr/pull/889
 - Fixes recorded: 0
-- Updated: 2026-11-17T20:58:43.5908060+05:00
+- Updated: 2026-11-17T16:00:14Z
 
 ## SDEV-575: Fix the red Patient texts Failing tile
 
