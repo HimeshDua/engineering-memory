@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-578-sweep",
   "claimId": "e30b8087-989e-459e-9271-3895cf961467",
   "startedAt": "2026-11-17T17:33:54.7068865+05:00",
-  "updatedAt": "2026-11-17T14:25:23Z",
+  "updatedAt": "2026-11-17T19:36:19.5601197+05:00",
   "completedAt": null,
-  "fixCount": 2,
+  "fixCount": 5,
   "relatedTaskIds": [],
   "overlapDecision": "y",
   "changeRequest": {
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Show visit times in the clinic's zone on patient links and staff screens: patient pages from email and SMS links show clinic time, and clinic phones read formatted.
+Patient visit link pages show times in the clinic's zone (video visits add the patient's own time where it differs), held follow-ups read in the clinic's zone, and every phone link dials the full +1 number.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -55,17 +55,22 @@ The link APIs sent no zone, so pages fell back to the device; the sign list used
 - Emails and SMS carry no visit time or phone by design (privacy); times live on the linked pages.
 - Branch stacked on fix/sdev-578-clinic-timezone so booking-page phone links share telHref; merge SDEV-578 first.
 - Row 2 closed: chart times stay in the reader own zone (Himesh, by design); no chart-wide clinic-zone change.
+- Video visits show clinic time plus the patient's own time where it differs; in-person visits show clinic time only (Himesh).
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
 1. 1. Link pages and sign list show visit times in the clinic's zone; API sends the visit zone (visitTimezone).
 2. 2. telHref in web lib/phone: every tel: link dials E.164; booking form, fax retry and inbox phones formatted.
+3. Dedupe: core validTimezone and appointmentTimezone replace hand-rolled zone checks in 9 callers (9d4a42e9a).
+4. Video visits add the patient's own time where their zone differs; in-person stays clinic time (5db48573f).
+5. Sign list falls back to the clinic's zone for a follow-up with no stamped zone (8110831ac, Astra finding).
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
 <!-- engineering-memory:affected:start -->
-- None recorded.
+- Patient pages: appointment-update and video-visit (VisitDateTime in notifications/appointment-update.tsx); API notification-public-routes and video-visits routes send the zone.
+- Staff: Sign list held follow-up time (use-sign-list.ts, post-canvas, visit-workspace); tel: links app-wide via lib/phone telHref.
 <!-- engineering-memory:affected:end -->
 
 ## Verification performed
@@ -74,6 +79,7 @@ The link APIs sent no zone, so pages fell back to the device; the sign list used
 - Deep Codex review (Astra/high) found extensions joined to dialled numbers; telHref now keeps ;ext= apart (827b75d63).
 - Sol/medium review of the telHref commit found no defects.
 - Astra/high re-check of both fixes approved; no findings remain.
+- Astra xhigh final review of both PRs: one medium finding (Sign list fallback), fixed; no other defects. PR 871 CI green on 8110831ac (check, validate).
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -88,6 +94,7 @@ The link APIs sent no zone, so pages fell back to the device; the sign list used
 - 2026-11-17T19:11:04.0177041+05:00 — 5db48573f: video visits add the patient's own time when their zone differs (Himesh asked); in-person stays clinic time. Tests pass with TZ Tokyo, Chicago, UTC.
 - 2026-11-17T19:14:44.4862017+05:00 — After screenshots with the your-time line: C:\Users\User\Pictures\demo-shots\week-of-2026-11-16\SDEV-578-SWEEP-after-3.png (visit page) and -after-4.png (video page); PR 871 body updated.
 - 2026-11-17T19:25:26.6003645+05:00 — Astra xhigh final review (gpt-6-astra, 425 s): one real medium finding, Sign list fell back to reader time instead of clinic zone for unstamped follow-ups; fixed in 8110831ac via clinicZone prop from visit-workspace. Tests pass in TZ Tokyo, Chicago, UTC.
+- 2026-11-17T19:36:19.5601197+05:00 — Needs review: PR 871 open, CI green on 8110831ac, base retargeted to dev after PR 870 was merged by abdullahz360 at 14:10 UTC.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
