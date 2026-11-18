@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-583",
   "title": "Write handbook pages for clinic setup, booking and the portal",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "docs/sdev-583-handbook",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-583-handbook",
   "claimId": "4412baa1-b718-478f-829e-4278cd6e26bb",
   "startedAt": "2026-11-17T21:52:25.3447198+05:00",
-  "updatedAt": "2026-11-18T12:26:18Z",
-  "completedAt": null,
+  "updatedAt": "2026-11-18T12:26:26Z",
+  "completedAt": "2026-11-18T12:26:26Z",
   "fixCount": 4,
   "relatedTaskIds": [],
   "overlapDecision": "All matches are closed historical tasks that built these features; SDEV-583 only documents them in a new docs/handbook tree",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "900",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/900",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "docs/sdev-583-handbook-operations",
     "title": "[3/3] SDEV-583: Handbook pages for operations and the platform",
-    "updatedAt": "2026-11-18T12:26:18Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-11-18T12:26:26Z",
+    "mergedAt": "2026-11-18T12:26:26Z",
+    "closedAt": "2026-11-18T12:26:26Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -103,6 +103,7 @@ Not established yet.
 - 2026-11-18T15:11:42.8291465+05:00 — Pushed the review fixes to PRs 898, 899 and 900.
 - 2026-11-18T15:14:16.5934487+05:00 — Needs review: PRs 898, 899 and 900 are pushed and ready for a reviewer, merge in order 898 then 899 then 900 with regular merge commits. All branches are committed and pushed; nothing local is pending.
 - 2026-11-18T17:26:15.1017533+05:00 — Waiting on re-review from abdullahz360. Once approved, merge 898, then 899, then 900, with regular merge commits. Open question for the user: whether the vendor-name rule also covers Stedi on the billing page.
+- 2026-11-18T12:26:26Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
