@@ -10,7 +10,7 @@
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-539-891`
 - Change request: github #902 (open): https://github.com/Summit-EHR/summit-ehr/pull/902
 - Fixes recorded: 0
-- Updated: 2026-11-18T15:26:50.5716088+05:00
+- Updated: 2026-11-18T10:25:55Z
 
 ## SDEV-583: Write handbook pages for clinic setup, booking and the portal
 
