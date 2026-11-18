@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-583-handbook",
   "claimId": "4412baa1-b718-478f-829e-4278cd6e26bb",
   "startedAt": "2026-11-17T21:52:25.3447198+05:00",
-  "updatedAt": "2026-11-18T10:11:24Z",
+  "updatedAt": "2026-11-18T15:14:19.8728640+05:00",
   "completedAt": null,
   "fixCount": 2,
   "relatedTaskIds": [],
@@ -57,6 +57,7 @@ Not established yet.
 - Not done yet lists real gaps only; shipped behavior, design choices, out-of-scope work and deployment settings go in other sections.
 - A PR 2 chart page error found during PR 3 was fixed on the PR 2 branch and merged into PR 3, not rebased, so no history was rewritten.
 - The access and tenancy page was written on Opus because a wrong permission rule could mislead an agent into a security mistake.
+- Ran the five Astra xhigh reviews on distinct page slices instead of five full passes, so each reviewer could check every claim in its slice.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -95,6 +96,7 @@ Not established yet.
 - 2026-11-18T14:53:41.7616084+05:00 — Change-request branch mismatch accepted: Stacked split PRs 898-900 share one task; each PR has its own branch.
 - 2026-11-18T14:54:08.7470552+05:00 — Pushed the three branches and opened PRs 898, 899 and 900 (stacked, regular merges, no squash).
 - 2026-11-18T15:11:42.8291465+05:00 — Pushed the review fixes to PRs 898, 899 and 900.
+- 2026-11-18T15:14:16.5934487+05:00 — Needs review: PRs 898, 899 and 900 are pushed and ready for a reviewer, merge in order 898 then 899 then 900 with regular merge commits. All branches are committed and pushed; nothing local is pending.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
