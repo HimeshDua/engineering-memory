@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-539-908",
   "claimId": "17b60163-c26a-4c33-a47a-795578366ef0",
   "startedAt": "2026-11-18T22:49:50.3141774+05:00",
-  "updatedAt": "2026-11-18T17:53:48Z",
+  "updatedAt": "2026-11-18T22:54:47.4798721+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -80,6 +80,7 @@ No fixes recorded yet.
 - 2026-11-18T22:51:59.4756641+05:00 — Before screenshots: C:\Users\User\Pictures\demo-shots\week-of-2026-11-16\SDEV-611-before.png and -before-2.png (from issue 908).
 - 2026-11-18T22:52:03.7012172+05:00 — After screenshots: C:\Users\User\Pictures\demo-shots\week-of-2026-11-16\SDEV-611-after.png and -after-2.png, also in PR 938. Six gpt-6.2-astra max reviews running.
 - 2026-11-18T22:54:25.0312003+05:00 — Live status 2026-11-18: PR #938 open, checks green, waiting for review.
+- 2026-11-18T22:54:47.4798721+05:00 — Needs review: PR 938 at 9f51dd983 is ready for lead review (CI fix for the vendor-name check pushed; CI rerunning).
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
