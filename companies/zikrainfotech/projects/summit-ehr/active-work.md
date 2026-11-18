@@ -9,8 +9,8 @@
 - Branch: `fix/sdev-539-862-chart-not-in-clinic`
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-539-862`
 - Change request: github #915 (open): https://github.com/Summit-EHR/summit-ehr/pull/915
-- Fixes recorded: 1
-- Updated: 2026-11-18T12:29:50Z
+- Fixes recorded: 2
+- Updated: 2026-11-18T12:33:58Z
 
 ## SDEV-539-833: Get started in a practical order, one page per step
 
