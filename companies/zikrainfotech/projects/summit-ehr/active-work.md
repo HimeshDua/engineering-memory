@@ -10,7 +10,7 @@
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-539-830`
 - Change request: github #927 (open): https://github.com/Summit-EHR/summit-ehr/pull/927
 - Fixes recorded: 2
-- Updated: 2026-11-18T19:54:43.7592743+05:00
+- Updated: 2026-11-18T14:59:07Z
 
 ## SDEV-539-824: Schedule offers Send reminder when the clinic sends none
 
@@ -19,5 +19,5 @@
 - Branch: `fix/sdev-539-824-reminder-settings-link`
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-539-824`
 - Change request: github #929 (open): https://github.com/Summit-EHR/summit-ehr/pull/929
-- Fixes recorded: 4
-- Updated: 2026-11-18T19:50:29.0746105+05:00
+- Fixes recorded: 5
+- Updated: 2026-11-18T14:58:50Z
