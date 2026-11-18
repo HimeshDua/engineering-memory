@@ -4,10 +4,10 @@
 
 ## SDEV-539-908: Reset password: live breach check and a clear refusal
 
-- Status: In Progress
+- Status: Change Open
 - Related tasks: None
 - Branch: `fix/sdev-539-908-password-breach`
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-539-908`
-- Change request: Not opened
+- Change request: github #938 (open): https://github.com/Summit-EHR/summit-ehr/pull/938
 - Fixes recorded: 0
-- Updated: 2026-11-18T22:39:53.4580775+05:00
+- Updated: 2026-11-18T22:42:23.7825232+05:00
