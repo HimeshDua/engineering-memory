@@ -9,8 +9,8 @@
 - Branch: `fix/sdev-539-824-reminder-settings-link`
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-539-824`
 - Change request: github #929 (open): https://github.com/Summit-EHR/summit-ehr/pull/929
-- Fixes recorded: 0
-- Updated: 2026-11-18T14:48:12Z
+- Fixes recorded: 4
+- Updated: 2026-11-18T19:50:29.0746105+05:00
 
 ## SDEV-539-830: Patient chart field validation (issue 830)
 
