@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-539-SETTINGS-REDIRECT",
   "title": "Send staff from Settings pages they can't use to one they can",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "fix/sdev-539-settings-redirect",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-539-settings",
   "claimId": "f30bd961-5a7e-409f-9974-88a66ec3f0ea",
   "startedAt": "2026-11-18T16:58:40.4868568+05:00",
-  "updatedAt": "2026-11-18T12:14:47Z",
-  "completedAt": null,
+  "updatedAt": "2026-11-18T12:27:18Z",
+  "completedAt": "2026-11-18T12:27:18Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Follow-up to SDEV-539-865 found by its role sweep; touches settings-shell and the navigation context only",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "914",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/914",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "fix/sdev-539-settings-redirect",
     "title": "SDEV-539: Send staff from a Settings page they can't open to one they can",
-    "updatedAt": "2026-11-18T12:14:47Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-11-18T12:27:18Z",
+    "mergedAt": "2026-11-18T12:27:18Z",
+    "closedAt": "2026-11-18T12:27:18Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -78,6 +78,7 @@ No fixes recorded yet.
 - 2026-11-18T16:58:40.4868568+05:00 — Task claimed.
 - 2026-11-18T17:10:21.3057241+05:00 — Before screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-16\SDEV-539-settings-redirect-before.png
 - 2026-11-18T17:10:25.9275808+05:00 — After screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-16\SDEV-539-settings-redirect-after.png
+- 2026-11-18T12:27:18Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
