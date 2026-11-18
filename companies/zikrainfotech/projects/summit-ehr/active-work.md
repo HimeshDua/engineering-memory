@@ -10,7 +10,7 @@
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-539-864`
 - Change request: github #907 (open): https://github.com/Summit-EHR/summit-ehr/pull/907
 - Fixes recorded: 2
-- Updated: 2026-11-18T12:02:19Z
+- Updated: 2026-11-18T12:11:04Z
 
 ## SDEV-539-SETTINGS-REDIRECT: Send staff from Settings pages they can't use to one they can
 
@@ -20,7 +20,7 @@
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-539-settings`
 - Change request: Not opened
 - Fixes recorded: 0
-- Updated: 2026-11-18T16:58:40.4868568+05:00
+- Updated: 2026-11-18T17:10:30.3301960+05:00
 
 ## SDEV-583: Write handbook pages for clinic setup, booking and the portal
 
