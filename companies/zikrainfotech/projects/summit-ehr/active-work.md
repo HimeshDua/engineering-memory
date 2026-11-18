@@ -4,13 +4,13 @@
 
 ## SDEV-539-891: Remove Insurance tab from Schedule (issue 891)
 
-- Status: In Progress
+- Status: Change Open
 - Related tasks: None
 - Branch: `fix/sdev-539-891-schedule-insurance-tab`
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-539-891`
-- Change request: Not opened
+- Change request: github #902 (open): https://github.com/Summit-EHR/summit-ehr/pull/902
 - Fixes recorded: 0
-- Updated: 2026-11-18T15:26:11.4461646+05:00
+- Updated: 2026-11-18T15:26:50.5716088+05:00
 
 ## SDEV-583: Write handbook pages for clinic setup, booking and the portal
 
