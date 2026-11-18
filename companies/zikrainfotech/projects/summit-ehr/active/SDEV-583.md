@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-583-handbook",
   "claimId": "4412baa1-b718-478f-829e-4278cd6e26bb",
   "startedAt": "2026-11-17T21:52:25.3447198+05:00",
-  "updatedAt": "2026-11-18T12:14:42Z",
+  "updatedAt": "2026-11-18T12:26:18Z",
   "completedAt": null,
   "fixCount": 4,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "docs/sdev-583-handbook-operations",
     "title": "[3/3] SDEV-583: Handbook pages for operations and the platform",
-    "updatedAt": "2026-11-18T12:14:42Z",
+    "updatedAt": "2026-11-18T12:26:18Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -85,6 +85,7 @@ Not established yet.
 - After the dev sync: handbook guard test passes on each branch; merge-tree with origin/dev is clean for all three; every backticked path, link and anchor resolves in the merged trees. No second Codex review of the sync edits; three Sonnet drift checks plus lead spot-checks against the code.
 - Five gpt-6-astra xhigh reviews (one slice of pages each) found 34 issues; all checked against the code; 33 real and fixed, 1 rejected (guard nested-parenthesis link case: Next route groups never nest). Codex sandbox could not reach GitHub, so PR states rest on the lead check of 2026-11-18.
 - After the review fixes: handbook guard passes on all three branches, every path, link and anchor resolves, and each branch merges cleanly with dev and with 902.
+- CI green on all three PRs after review round 1 and the dev sync: 898 at 6f678f475, 899 at 809de0f04, 900 at 0789d2c6f, check and validate pass, all mergeable, no open threads.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -101,6 +102,7 @@ Not established yet.
 - 2026-11-18T14:54:08.7470552+05:00 — Pushed the three branches and opened PRs 898, 899 and 900 (stacked, regular merges, no squash).
 - 2026-11-18T15:11:42.8291465+05:00 — Pushed the review fixes to PRs 898, 899 and 900.
 - 2026-11-18T15:14:16.5934487+05:00 — Needs review: PRs 898, 899 and 900 are pushed and ready for a reviewer, merge in order 898 then 899 then 900 with regular merge commits. All branches are committed and pushed; nothing local is pending.
+- 2026-11-18T17:26:15.1017533+05:00 — Waiting on re-review from abdullahz360. Once approved, merge 898, then 899, then 900, with regular merge commits. Open question for the user: whether the vendor-name rule also covers Stedi on the billing page.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
