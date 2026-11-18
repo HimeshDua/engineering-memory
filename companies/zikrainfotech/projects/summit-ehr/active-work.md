@@ -4,13 +4,13 @@
 
 ## SDEV-539-833: Get started in a practical order, one page per step
 
-- Status: In Progress
+- Status: Change Open
 - Related tasks: None
 - Branch: `dev`
 - Worktree: `/home/hems/projects/summit-ehr`
-- Change request: Not opened
+- Change request: github #919 (open): https://github.com/Summit-EHR/summit-ehr/pull/919
 - Fixes recorded: 5
-- Updated: 2026-11-18T18:17:57.3781034+05:00
+- Updated: 2026-11-18T18:18:39.6579253+05:00
 
 ## SDEV-539-832: Chart referrals open in Inbox instead of a cramped side panel
 
