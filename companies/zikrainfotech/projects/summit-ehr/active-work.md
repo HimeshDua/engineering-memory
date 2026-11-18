@@ -10,17 +10,7 @@
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-539-830`
 - Change request: github #927 (open): https://github.com/Summit-EHR/summit-ehr/pull/927
 - Fixes recorded: 5
-- Updated: 2026-11-18T20:53:52.4154371+05:00
-
-## SDEV-539-768: Send box keeps spinning after a message is sent (issue 768)
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `fix/sdev-539-768-send-spinner`
-- Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-539-768`
-- Change request: github #931 (open): https://github.com/Summit-EHR/summit-ehr/pull/931
-- Fixes recorded: 3
-- Updated: 2026-11-18T15:38:44Z
+- Updated: 2026-11-18T20:59:26.3357742+05:00
 
 ## SDEV-539-824: Schedule offers Send reminder when the clinic sends none
 
