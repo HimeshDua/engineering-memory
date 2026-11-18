@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-539-908",
   "claimId": "17b60163-c26a-4c33-a47a-795578366ef0",
   "startedAt": "2026-11-18T22:49:50.3141774+05:00",
-  "updatedAt": "2026-11-18T22:52:03.7012172+05:00",
+  "updatedAt": "2026-11-18T17:53:48Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "fix/sdev-539-908-password-breach",
     "title": "fix(auth): say why Medplum refused a new password",
-    "updatedAt": "2026-11-18T17:46:10Z",
+    "updatedAt": "2026-11-18T17:53:48Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -79,6 +79,7 @@ No fixes recorded yet.
 - 2026-11-18T22:51:42.0237476+05:00 — Continues superseded SDEV-539-908 (same PR 938, branch fix/sdev-539-908-password-breach, worktree .worktrees/sdev-539-908).
 - 2026-11-18T22:51:59.4756641+05:00 — Before screenshots: C:\Users\User\Pictures\demo-shots\week-of-2026-11-16\SDEV-611-before.png and -before-2.png (from issue 908).
 - 2026-11-18T22:52:03.7012172+05:00 — After screenshots: C:\Users\User\Pictures\demo-shots\week-of-2026-11-16\SDEV-611-after.png and -after-2.png, also in PR 938. Six gpt-6.2-astra max reviews running.
+- 2026-11-18T22:54:25.0312003+05:00 — Live status 2026-11-18: PR #938 open, checks green, waiting for review.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
