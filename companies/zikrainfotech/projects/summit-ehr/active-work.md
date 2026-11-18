@@ -4,10 +4,20 @@
 
 ## SDEV-539-862: Chart for a patient in another clinic shows the mascot page
 
-- Status: In Progress
+- Status: Change Open
 - Related tasks: None
 - Branch: `fix/sdev-539-862-chart-not-in-clinic`
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-539-862`
+- Change request: github #915 (open): https://github.com/Summit-EHR/summit-ehr/pull/915
+- Fixes recorded: 1
+- Updated: 2026-11-18T12:29:50Z
+
+## SDEV-539-833: Get started in a practical order, one page per step
+
+- Status: In Progress
+- Related tasks: None
+- Branch: `fix/sdev-539-833-get-started-order`
+- Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-539-833`
 - Change request: Not opened
 - Fixes recorded: 0
-- Updated: 2026-11-18T17:26:07.3473177+05:00
+- Updated: 2026-11-18T17:29:13.9088022+05:00
