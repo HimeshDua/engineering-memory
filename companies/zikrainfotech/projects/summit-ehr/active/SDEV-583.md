@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-583-handbook",
   "claimId": "4412baa1-b718-478f-829e-4278cd6e26bb",
   "startedAt": "2026-11-17T21:52:25.3447198+05:00",
-  "updatedAt": "2026-11-18T15:14:19.8728640+05:00",
+  "updatedAt": "2026-11-18T11:45:46Z",
   "completedAt": null,
   "fixCount": 2,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "docs/sdev-583-handbook-operations",
     "title": "[3/3] SDEV-583: Handbook pages for operations and the platform",
-    "updatedAt": "2026-11-18T10:11:24Z",
+    "updatedAt": "2026-11-18T11:45:46Z",
     "mergedAt": null,
     "closedAt": null
   }
