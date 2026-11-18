@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-583-handbook",
   "claimId": "4412baa1-b718-478f-829e-4278cd6e26bb",
   "startedAt": "2026-11-17T21:52:25.3447198+05:00",
-  "updatedAt": "2026-11-18T11:56:50Z",
+  "updatedAt": "2026-11-18T12:14:42Z",
   "completedAt": null,
-  "fixCount": 3,
+  "fixCount": 4,
   "relatedTaskIds": [],
   "overlapDecision": "All matches are closed historical tasks that built these features; SDEV-583 only documents them in a new docs/handbook tree",
   "changeRequest": {
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "docs/sdev-583-handbook-operations",
     "title": "[3/3] SDEV-583: Handbook pages for operations and the platform",
-    "updatedAt": "2026-11-18T11:56:50Z",
+    "updatedAt": "2026-11-18T12:14:42Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -66,6 +66,7 @@ Not established yet.
 1. Synced the stack with dev on 2026-11-18 by merge commits; updated ten pages for #828, #835, #861, #868, #879, #880, #885, #889, #890, #892, #894 and the e-prescribing API (#802 to #806), and moved the video page path to the (visit) route group.
 2. Review round: portal switch and notification settings also allow platform admins; intake identity secret stays required; portal exchange returns a pre-authorized code; section switches gate only a few API routes; held routine orders; self-harm review; worker in consume.ts; TELNYX_PUBLIC_KEY; video link issued on delivery; staff vs portal memberships; X-Summit-Clinic omitted on console reads; guard accepts anchored README links.
 3. Review round 1 (abdullahz360, 22 comments on 898, 899 and 900): all fixed and resolved. Vendor name dropped from e-prescribing prose, merged e-prescribing screens listed, Insurance to fix tab references removed ahead of 902, platform admin rule stated both ways, and several wrong file pointers corrected.
+4. Dev sync after review round 1: 877 and 878 merged, so the booking page drops those two gaps, its match rule names anyHolder, and a new rule says which provider photos the page publishes.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
