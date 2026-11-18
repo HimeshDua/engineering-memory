@@ -9,8 +9,8 @@
 - Branch: `dev`
 - Worktree: `/home/hems/projects/summit-ehr`
 - Change request: Not opened
-- Fixes recorded: 4
-- Updated: 2026-11-18T18:01:37.5102896+05:00
+- Fixes recorded: 5
+- Updated: 2026-11-18T18:17:57.3781034+05:00
 
 ## SDEV-539-832: Chart referrals open in Inbox instead of a cramped side panel
 
