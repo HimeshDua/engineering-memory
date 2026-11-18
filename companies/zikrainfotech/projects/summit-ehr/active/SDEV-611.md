@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-539-908",
   "claimId": "17b60163-c26a-4c33-a47a-795578366ef0",
   "startedAt": "2026-11-18T22:49:50.3141774+05:00",
-  "updatedAt": "2026-11-18T22:54:47.4798721+05:00",
+  "updatedAt": "2026-11-18T18:01:48Z",
   "completedAt": null,
-  "fixCount": 0,
+  "fixCount": 2,
   "relatedTaskIds": [],
   "overlapDecision": "Continues superseded SDEV-539-908 (same PR 938, branch and worktree). Historical 411 (auth design), 424 (short-screen layout), 509 (links stay open) are done and distinct. Change 873 and the branch matches are this same work or unrelated.",
   "changeRequest": {
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "fix/sdev-539-908-password-breach",
     "title": "fix(auth): say why Medplum refused a new password",
-    "updatedAt": "2026-11-18T17:53:48Z",
+    "updatedAt": "2026-11-18T18:01:48Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -57,7 +57,8 @@ The page dropped Medplum outcome text. Medplum setpassword always checks Have I 
 
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
-No fixes recorded yet.
+1. a615676df: count the password as Medplum does (characters for the 8 minimum, UTF-8 bytes for the 72 maximum, with a too-long message); 410 deleted link is a dead link; submit reads the fields it sends (autofill); stale alert cleared on submit; fallback no longer claims nothing changed; breach line shortened.
+2. 9f51dd983: test titles no longer name the record vendor (CI ui-foundation check).
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -71,6 +72,9 @@ No fixes recorded yet.
 - Real local Medplum: malformed link id gives 400 expression id Invalid request ID; unknown id gives 404 not-found; both classified as a dead link.
 - Codex Sol medium review: one real finding (breach hint not announced, focus before render); fixed with a role=alert line and a focus assertion.
 - Real app on :3000 (PR page copied into the dev container): real reset link from Mailpit; 123456789 shows the red breach line, field focused and aria-invalid; wrong secret opens This link no longer works. Real link left unused.
+- Six gpt-6.2-astra max reviews (classification, state, a11y, security, tests, product): real findings were the Medplum length mismatch (3 reviewers), 410 deleted link, autofill state, stale alert, fallback wording, breach copy repeat, test gaps; all fixed with tests.
+- Rejected review findings: proxy HTML 404 (speculative), focus-before-render speech order (same pattern as the page confirmation error), silent same-password retry, stripping the fragment on a dead link (secret is worthless; would turn used into expired on refresh), pre-existing expired-link copy, unstubbed invite lookup (answers current on failure).
+- After a615676df: 29 auth tests pass, ui-foundation 10 pass, typecheck and biome clean; mutation check: removing each fix fails its test.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -81,6 +85,7 @@ No fixes recorded yet.
 - 2026-11-18T22:52:03.7012172+05:00 — After screenshots: C:\Users\User\Pictures\demo-shots\week-of-2026-11-16\SDEV-611-after.png and -after-2.png, also in PR 938. Six gpt-6.2-astra max reviews running.
 - 2026-11-18T22:54:25.0312003+05:00 — Live status 2026-11-18: PR #938 open, checks green, waiting for review.
 - 2026-11-18T22:54:47.4798721+05:00 — Needs review: PR 938 at 9f51dd983 is ready for lead review (CI fix for the vendor-name check pushed; CI rerunning).
+- 2026-11-18T23:02:13.6878076+05:00 — Needs review: PR 938 at a615676df. Local stack was stopped by someone else; the after shot shows the earlier breach wording, retake once the stack is up.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -91,10 +96,11 @@ Staff setting a password on the invite or reset page saw one message for every f
 
 ## What changed
 
-- **Breached password.** Medplum checks every new password against Have I Been Pwned on save, and refuses one it finds. The line under the field that already explains this now turns red and is read out: "This password is in a known data breach. Choose one you don't use anywhere else." The field is focused. The same password isn't sent again, and editing it clears the error. The link stays usable.
+- **Breached password.** Medplum checks every new password against Have I Been Pwned on save, and refuses one it finds. The line under the field that already explains this now turns red and is read out: "This password is in a known data breach. Choose a different one." The field is focused. The same password isn't sent again, and editing it clears the error. The link stays usable.
 - **Used link.** "Already used" now opens the page's existing "already used, sign in" view. A reset link says "link" there, not "invite".
-- **Broken or unknown link.** A wrong secret, a malformed link or an unknown link now opens the existing "This link no longer works" view.
-- **Anything else.** Server faults, and Medplum failing to reach Have I Been Pwned, say "That didn't go through. Try again." Nothing blames the password, and the alert no longer offers a new link.
+- **Broken or unknown link.** A wrong secret, a malformed, unknown or deleted link now opens the existing "This link no longer works" view.
+- **Length counted as Medplum counts it.** Medplum's 8 minimum is in characters (an emoji is one) and its 72 maximum is in bytes (an accented letter is two). The page now counts the same way, so these passwords are stopped on the page with a clear message instead of failing on save.
+- **Anything else.** Server faults, and Medplum failing to reach Have I Been Pwned, say "We couldn't confirm your new password. Try again." A timeout can follow a save that went through, so it doesn't claim nothing changed; trying again then reaches the "already used" view. Nothing blames the password, and the alert no longer offers a new link.
 
 ## Before
 
@@ -102,7 +108,7 @@ Staff setting a password on the invite or reset page saw one message for every f
 
 ## After
 
-Taken on the local stack with a real reset link. `123456789` is refused by Medplum, and the page says why on the field:
+Taken on the local stack with a real reset link. `123456789` is refused by Medplum, and the page says why on the field. Since this shot the line reads "Choose a different one." in place of the longer advice:
 
 ![After: breached password flagged on the field](https://github.com/user-attachments/assets/15dfd74a-4b1c-4760-b52e-916e5c4cab07)
 
