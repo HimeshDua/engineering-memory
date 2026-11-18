@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-583-handbook",
   "claimId": "4412baa1-b718-478f-829e-4278cd6e26bb",
   "startedAt": "2026-11-17T21:52:25.3447198+05:00",
-  "updatedAt": "2026-11-18T14:54:08.7470552+05:00",
+  "updatedAt": "2026-11-18T10:11:24Z",
   "completedAt": null,
-  "fixCount": 1,
+  "fixCount": 2,
   "relatedTaskIds": [],
   "overlapDecision": "All matches are closed historical tasks that built these features; SDEV-583 only documents them in a new docs/handbook tree",
   "changeRequest": {
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "docs/sdev-583-handbook-operations",
     "title": "[3/3] SDEV-583: Handbook pages for operations and the platform",
-    "updatedAt": "2026-11-18T09:53:07Z",
+    "updatedAt": "2026-11-18T10:11:24Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -62,6 +62,7 @@ Not established yet.
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
 1. Synced the stack with dev on 2026-11-18 by merge commits; updated ten pages for #828, #835, #861, #868, #879, #880, #885, #889, #890, #892, #894 and the e-prescribing API (#802 to #806), and moved the video page path to the (visit) route group.
+2. Review round: portal switch and notification settings also allow platform admins; intake identity secret stays required; portal exchange returns a pre-authorized code; section switches gate only a few API routes; held routine orders; self-harm review; worker in consume.ts; TELNYX_PUBLIC_KEY; video link issued on delivery; staff vs portal memberships; X-Summit-Clinic omitted on console reads; guard accepts anchored README links.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -78,6 +79,7 @@ Not established yet.
 - PR 3: guard 2 pass on all three branch tips; Codex gpt-6.1-sol medium review found 2 real access-rule errors (reception asked work, staff-started thread patient), both fixed; Haiku blind test 12/14 exact, 2 partials fixed.
 - No merge conflicts with origin/dev (37 commits ahead of PR 1 base); every path the pages name exists on origin/dev except the guard test PR 1 adds.
 - After the dev sync: handbook guard test passes on each branch; merge-tree with origin/dev is clean for all three; every backticked path, link and anchor resolves in the merged trees. No second Codex review of the sync edits; three Sonnet drift checks plus lead spot-checks against the code.
+- Five gpt-6-astra xhigh reviews (one slice of pages each) found 34 issues; all checked against the code; 33 real and fixed, 1 rejected (guard nested-parenthesis link case: Next route groups never nest). Codex sandbox could not reach GitHub, so PR states rest on the lead check of 2026-11-18.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -92,6 +94,7 @@ Not established yet.
 - 2026-11-17T23:00:24.8310484+05:00 — Handoff: three branches verified locally and waiting for Himesh to approve push and PRs. PR body drafts are in .tmp/pr-drafts/sdev-583 in the main checkout.
 - 2026-11-18T14:53:41.7616084+05:00 — Change-request branch mismatch accepted: Stacked split PRs 898-900 share one task; each PR has its own branch.
 - 2026-11-18T14:54:08.7470552+05:00 — Pushed the three branches and opened PRs 898, 899 and 900 (stacked, regular merges, no squash).
+- 2026-11-18T15:11:42.8291465+05:00 — Pushed the review fixes to PRs 898, 899 and 900.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

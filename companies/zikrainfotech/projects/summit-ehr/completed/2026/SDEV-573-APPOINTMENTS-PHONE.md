@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-573-APPOINTMENTS-PHONE",
   "title": "Keep an appointment's time readable on a phone",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "fix/sdev-573-appointments-phone",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-573-appointments",
   "claimId": "ead5f09c-f642-4212-a968-ad58f7db027c",
   "startedAt": "2026-11-18T14:33:53.6734722+05:00",
-  "updatedAt": "2026-11-18T09:57:37Z",
-  "completedAt": null,
+  "updatedAt": "2026-11-18T10:10:24Z",
+  "completedAt": "2026-11-18T10:10:24Z",
   "fixCount": 2,
   "relatedTaskIds": [],
   "overlapDecision": "Only umbrella PR 730 (never merges) touches these files; SDEV-583 is handbook docs. This fixes the appointments row and provider profile heading on phones, found by the SDEV-573 responsive sweep.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "901",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/901",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "fix/sdev-573-appointments-phone",
     "title": "SDEV-573: Keep appointments and the provider profile readable on a phone",
-    "updatedAt": "2026-11-18T09:57:37Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-11-18T10:10:26Z",
+    "mergedAt": "2026-11-18T10:10:24Z",
+    "closedAt": "2026-11-18T10:10:24Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -85,6 +85,7 @@ Both were width stolen in a flex row: the appointment status sat beside the min-
 - 2026-11-18T14:33:53.6734722+05:00 — Task claimed.
 - 2026-11-18T14:58:40.1120948+05:00 — PR 901 opened against dev as an extra-effort follow-up to merged PR 890.
 - 2026-11-18T14:58:44.5176939+05:00 — Before/after screenshots: C:\Users\User\Pictures\demo-shots\week-of-2026-11-16\SDEV-573-APPOINTMENTS-PHONE-before.png and -after.png (appointments 320px), -before-2/-after-2 (profile 390px), -before-3/-after-3 (long-name profile 280px).
+- 2026-11-18T10:10:24Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
