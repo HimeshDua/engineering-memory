@@ -4,13 +4,13 @@
 
 ## SDEV-539-768: Send box keeps spinning after a message is sent (issue 768)
 
-- Status: In Progress
+- Status: Change Open
 - Related tasks: None
 - Branch: `fix/sdev-539-768-send-spinner`
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-539-768`
-- Change request: Not opened
+- Change request: github #931 (open): https://github.com/Summit-EHR/summit-ehr/pull/931
 - Fixes recorded: 1
-- Updated: 2026-11-18T20:20:03.7132948+05:00
+- Updated: 2026-11-18T15:27:27Z
 
 ## SDEV-539-830: Patient chart field validation (issue 830)
 
