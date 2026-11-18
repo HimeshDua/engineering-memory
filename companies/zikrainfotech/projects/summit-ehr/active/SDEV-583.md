@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-583-handbook",
   "claimId": "4412baa1-b718-478f-829e-4278cd6e26bb",
   "startedAt": "2026-11-17T21:52:25.3447198+05:00",
-  "updatedAt": "2026-11-18T11:45:46Z",
+  "updatedAt": "2026-11-18T11:56:50Z",
   "completedAt": null,
-  "fixCount": 2,
+  "fixCount": 3,
   "relatedTaskIds": [],
   "overlapDecision": "All matches are closed historical tasks that built these features; SDEV-583 only documents them in a new docs/handbook tree",
   "changeRequest": {
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "docs/sdev-583-handbook-operations",
     "title": "[3/3] SDEV-583: Handbook pages for operations and the platform",
-    "updatedAt": "2026-11-18T11:45:46Z",
+    "updatedAt": "2026-11-18T11:56:50Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -58,12 +58,14 @@ Not established yet.
 - A PR 2 chart page error found during PR 3 was fixed on the PR 2 branch and merged into PR 3, not rebased, so no history was rewritten.
 - The access and tenancy page was written on Opus because a wrong permission rule could mislead an agent into a security mistake.
 - Ran the five Astra xhigh reviews on distinct page slices instead of five full passes, so each reviewer could check every claim in its slice.
+- Kept real identifiers that contain the vendor name (DOSESPOT_CONFIG, /webhooks/eprescribing/dosespot, the roles doc anchor) and removed the name only from prose, as the reviewer asked.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
 1. Synced the stack with dev on 2026-11-18 by merge commits; updated ten pages for #828, #835, #861, #868, #879, #880, #885, #889, #890, #892, #894 and the e-prescribing API (#802 to #806), and moved the video page path to the (visit) route group.
 2. Review round: portal switch and notification settings also allow platform admins; intake identity secret stays required; portal exchange returns a pre-authorized code; section switches gate only a few API routes; held routine orders; self-harm review; worker in consume.ts; TELNYX_PUBLIC_KEY; video link issued on delivery; staff vs portal memberships; X-Summit-Clinic omitted on console reads; guard accepts anchored README links.
+3. Review round 1 (abdullahz360, 22 comments on 898, 899 and 900): all fixed and resolved. Vendor name dropped from e-prescribing prose, merged e-prescribing screens listed, Insurance to fix tab references removed ahead of 902, platform admin rule stated both ways, and several wrong file pointers corrected.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -81,6 +83,7 @@ Not established yet.
 - No merge conflicts with origin/dev (37 commits ahead of PR 1 base); every path the pages name exists on origin/dev except the guard test PR 1 adds.
 - After the dev sync: handbook guard test passes on each branch; merge-tree with origin/dev is clean for all three; every backticked path, link and anchor resolves in the merged trees. No second Codex review of the sync edits; three Sonnet drift checks plus lead spot-checks against the code.
 - Five gpt-6-astra xhigh reviews (one slice of pages each) found 34 issues; all checked against the code; 33 real and fixed, 1 rejected (guard nested-parenthesis link case: Next route groups never nest). Codex sandbox could not reach GitHub, so PR states rest on the lead check of 2026-11-18.
+- After the review fixes: handbook guard passes on all three branches, every path, link and anchor resolves, and each branch merges cleanly with dev and with 902.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff

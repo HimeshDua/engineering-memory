@@ -10,7 +10,17 @@
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-539-864`
 - Change request: github #907 (open): https://github.com/Summit-EHR/summit-ehr/pull/907
 - Fixes recorded: 2
-- Updated: 2026-11-18T11:53:37Z
+- Updated: 2026-11-18T11:57:38Z
+
+## SDEV-583: Write handbook pages for clinic setup, booking and the portal
+
+- Status: Change Open
+- Related tasks: None
+- Branch: `docs/sdev-583-handbook`
+- Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-583-handbook`
+- Change request: github #900 (open): https://github.com/Summit-EHR/summit-ehr/pull/900
+- Fixes recorded: 3
+- Updated: 2026-11-18T11:56:50Z
 
 ## SDEV-539-891: Remove Insurance tab from Schedule (issue 891)
 
@@ -21,16 +31,6 @@
 - Change request: github #902 (open): https://github.com/Summit-EHR/summit-ehr/pull/902
 - Fixes recorded: 0
 - Updated: 2026-11-18T11:45:54Z
-
-## SDEV-583: Write handbook pages for clinic setup, booking and the portal
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `docs/sdev-583-handbook`
-- Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-583-handbook`
-- Change request: github #900 (open): https://github.com/Summit-EHR/summit-ehr/pull/900
-- Fixes recorded: 2
-- Updated: 2026-11-18T11:45:46Z
 
 ## SDEV-539-865: Send staff away from the platform admin pages
 
