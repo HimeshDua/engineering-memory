@@ -4,10 +4,20 @@
 
 ## SDEV-583: Write handbook pages for clinic setup, booking and the portal
 
-- Status: In Progress
+- Status: Change Open
 - Related tasks: None
 - Branch: `docs/sdev-583-handbook`
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-583-handbook`
+- Change request: github #900 (open): https://github.com/Summit-EHR/summit-ehr/pull/900
+- Fixes recorded: 1
+- Updated: 2026-11-18T14:54:08.7470552+05:00
+
+## SDEV-573-APPOINTMENTS-PHONE: Keep an appointment's time readable on a phone
+
+- Status: In Progress
+- Related tasks: None
+- Branch: `fix/sdev-573-appointments-phone`
+- Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-573-appointments`
 - Change request: Not opened
 - Fixes recorded: 0
-- Updated: 2026-11-17T23:00:43.2128400+05:00
+- Updated: 2026-11-18T14:53:35.5729384+05:00

@@ -5,18 +5,29 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-583",
   "title": "Write handbook pages for clinic setup, booking and the portal",
-  "status": "in_progress",
+  "status": "change_open",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "docs/sdev-583-handbook",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-583-handbook",
   "claimId": "4412baa1-b718-478f-829e-4278cd6e26bb",
   "startedAt": "2026-11-17T21:52:25.3447198+05:00",
-  "updatedAt": "2026-11-17T23:00:43.2128400+05:00",
+  "updatedAt": "2026-11-18T14:54:08.7470552+05:00",
   "completedAt": null,
-  "fixCount": 0,
+  "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "All matches are closed historical tasks that built these features; SDEV-583 only documents them in a new docs/handbook tree",
-  "changeRequest": null
+  "changeRequest": {
+    "provider": "github",
+    "id": "900",
+    "url": "https://github.com/Summit-EHR/summit-ehr/pull/900",
+    "state": "open",
+    "isDraft": false,
+    "sourceBranch": "docs/sdev-583-handbook-operations",
+    "title": "[3/3] SDEV-583: Handbook pages for operations and the platform",
+    "updatedAt": "2026-11-18T09:53:07Z",
+    "mergedAt": null,
+    "closedAt": null
+  }
 }
 engineering-memory:metadata:end -->
 
@@ -50,7 +61,7 @@ Not established yet.
 
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
-No fixes recorded yet.
+1. Synced the stack with dev on 2026-11-18 by merge commits; updated ten pages for #828, #835, #861, #868, #879, #880, #885, #889, #890, #892, #894 and the e-prescribing API (#802 to #806), and moved the video page path to the (visit) route group.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -66,6 +77,7 @@ No fixes recorded yet.
 - PR 2: handbook guard test 2 pass; Codex gpt-6.1-sol medium review of the PR 2 diff found 8 real issues, all fixed; Haiku blind test 10/10.
 - PR 3: guard 2 pass on all three branch tips; Codex gpt-6.1-sol medium review found 2 real access-rule errors (reception asked work, staff-started thread patient), both fixed; Haiku blind test 12/14 exact, 2 partials fixed.
 - No merge conflicts with origin/dev (37 commits ahead of PR 1 base); every path the pages name exists on origin/dev except the guard test PR 1 adds.
+- After the dev sync: handbook guard test passes on each branch; merge-tree with origin/dev is clean for all three; every backticked path, link and anchor resolves in the merged trees. No second Codex review of the sync edits; three Sonnet drift checks plus lead spot-checks against the code.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -78,9 +90,36 @@ No fixes recorded yet.
 - 2026-11-17T22:53:46.7000831+05:00 — Ticket name is "Write Developer Guides for Core Modules". On 2026-11-17 the user confirmed it is the only ticket of the week still open; every other ticket is completed.
 - 2026-11-17T22:59:08.8293278+05:00 — PR 3 (docs/sdev-583-handbook-operations) has seven pages: inbox-and-tasks, messaging, notifications, billing-and-eligibility, video-visits, admin-console, access-and-tenancy. 15 pages in all across three stacked branches, none pushed.
 - 2026-11-17T23:00:24.8310484+05:00 — Handoff: three branches verified locally and waiting for Himesh to approve push and PRs. PR body drafts are in .tmp/pr-drafts/sdev-583 in the main checkout.
+- 2026-11-18T14:53:41.7616084+05:00 — Change-request branch mismatch accepted: Stacked split PRs 898-900 share one task; each PR has its own branch.
+- 2026-11-18T14:54:08.7470552+05:00 — Pushed the three branches and opened PRs 898, 899 and 900 (stacked, regular merges, no squash).
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
-Three stacked PRs, none open yet. [1/3] SDEV-583: Handbook pages for clinic setup, booking and the portal (base dev): README contract, checkHandbook CI guard and test, AGENTS.md pointer, three pages. [2/3] SDEV-583: Handbook pages for the clinical day (base docs/sdev-583-handbook): five pages. [3/3] SDEV-583: Handbook pages for operations and the platform (base docs/sdev-583-handbook-clinical): seven pages.
+The last seven handbook pages, for operations and the platform: inbox and tasks, messaging, notifications, billing and eligibility, video visits, admin console, and access and tenancy. With this PR every main area has a page.
+
+## What changed
+
+- `inbox-and-tasks.md`, `messaging.md`, `notifications.md`, `billing-and-eligibility.md`, `video-visits.md`, `admin-console.md`, `access-and-tenancy.md`.
+- README rows and cross-links, including links back from the PR 1 and PR 2 pages.
+- Merges of #899 carry a chart page fix that the admin console page brought up, and the dev sync.
+- The video page drops its four gaps, because #828, #835 and #892 shipped them.
+
+## Review notes
+
+- The access page says, for each rule, whether Medplum's access policy or the Summit API enforces it. Please read it with the most care, because agents will act on it.
+- Messages and portal access are kept features. The pages describe them and never treat them as candidates for removal.
+- The agent runtime and fax and referrals have no page. The README lists them under "Areas without a page".
+
+## Stack and merge order
+
+Base is `docs/sdev-583-handbook-clinical` (#899). Merge last, after #898 and #899. Do not squash.
+
+<!-- codesmith:footer -->
+---
+<a href="https://dashboardbackend.blacksmith.sh/track/enable-autofix?expires=1797587586&installation_model_id=432349&pr_number=900&ref=codesmith_pr_footer&repository=Summit-EHR%2Fsummit-ehr&return_to=https%3A%2F%2Fgithub.com%2FSummit-EHR%2Fsummit-ehr%2Fpull%2F900&signature=e42231b4f5b149c1d47d2f82430e589f5579a48f9591445f078504504e6a64dd"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-light.svg"><img alt="Autofix with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark-3x.png" width="190" height="28"></picture></a>
+<sup><a href="https://app.blacksmith.sh/Summit-EHR/codesmith/summit-ehr/pr/900?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
+
+<!-- codesmith:autofix:disabled -->
+<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->
