@@ -4,13 +4,13 @@
 
 ## SDEV-539-905: Provider sees admin-only schedule setup steps as links (#905)
 
-- Status: In Progress
+- Status: Change Open
 - Related tasks: None
 - Branch: `fix/sdev-539-905-setup-steps`
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-539-905`
-- Change request: Not opened
+- Change request: github #935 (open): https://github.com/Summit-EHR/summit-ehr/pull/935
 - Fixes recorded: 3
-- Updated: 2026-11-18T21:15:51.9863140+05:00
+- Updated: 2026-11-18T16:32:27Z
 
 ## SDEV-539-824: Schedule offers Send reminder when the clinic sends none
 
