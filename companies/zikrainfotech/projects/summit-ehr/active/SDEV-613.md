@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr",
   "claimId": "bc3d1086-3c7e-4690-8af8-acd4fb79eea4",
   "startedAt": "2026-11-19T15:33:37.7268699+05:00",
-  "updatedAt": "2026-11-19T18:20:04.5358539+05:00",
+  "updatedAt": "2026-11-19T18:24:35.3669061+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -52,6 +52,7 @@ Not established yet.
 - Front desk now reads Patient.photo (dropped from hiddenFields); photo stays readonly for direct FHIR writes so only the API writes it.
 - Staff upload stays full (summit-poc does the same); patients and guardians can add, replace and remove; last change wins.
 - Paperwork photo deferred: summit-poc removed its paperwork photo question in Frisco feedback round 2 (a74a54ce); ask the team why before building it.
+- Portal desktop: no Profile photo dialog (user, 2026-11-19). The sidebar row opens the file picker, or a Change/Remove menu once a photo is set.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -83,6 +84,7 @@ No fixes recorded yet.
 - 2026-11-19T18:19:56.2528881+05:00 — After screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-16\SDEV-613-after.png
 - 2026-11-19T18:20:00.6389066+05:00 — Browser checks on the local :3000 stack with branch code: staff add, menu provenance, patient list photo and remove; portal phone add and desktop Profile photo dialog with remove; staff sees Added by the patient. No 5xx.
 - 2026-11-19T18:20:04.5358539+05:00 — Not checked in a browser: guardian upload (seeded guardian email is sealed), front desk view (stored access policies need a reseed or super-admin patch).
+- 2026-11-19T18:24:35.3669061+05:00 — Desktop sidebar dialog replaced by a direct picker and menu; DOM tests, lint and web typecheck pass. Not browser-checked: the :3000 web container was stopped outside this session.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
