@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-613-patient-photo",
   "claimId": "bc3d1086-3c7e-4690-8af8-acd4fb79eea4",
   "startedAt": "2026-11-19T15:33:37.7268699+05:00",
-  "updatedAt": "2026-11-19T15:41:27.6125069+05:00",
+  "updatedAt": "2026-11-19T16:00:09.4254077+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -45,6 +45,8 @@ Not established yet.
 - Upload goes through the Summit API: staff roles may create Binary only for their own Practitioner, so the API stores the image with the patient as securityContext, like the clinic logo.
 - Medplum 5.1.36 rewrites signed attachment links back to Binary/<id> on update, so Edit patient saves keep the photo intact.
 - Planned API: PUT and DELETE /v1/patients/:id/photo; checks clinic and patient as the staff member, raw createBinary with Patient securityContext, then Patient update with If-Match plus an AuditEvent in one transaction; patient expunge must also remove photo Binaries.
+- Direction A only (user, 2026-11-19): the chart banner avatar is the photo control; no photo row in Edit patient.
+- Patient-side upload kept out of SDEV-613: paperwork selfie recommended as a follow-up reusing the same API save; portal upload deferred (patients' own Patient is read only today).
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
