@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr",
   "claimId": "bc3d1086-3c7e-4690-8af8-acd4fb79eea4",
   "startedAt": "2026-11-19T15:33:37.7268699+05:00",
-  "updatedAt": "2026-11-19T20:34:23.3909722+05:00",
+  "updatedAt": "2026-11-19T21:17:20.2072635+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -101,6 +101,7 @@ No fixes recorded yet.
 - 2026-11-19T20:34:17.3318638+05:00 — Fix (found by Codex deep role review, reproduced live): permanent delete left photo files stored, because Medplum 5.1.36 reads a Binary securityContext on read and the soft-deleted patient answers 410. Expunge now reads the newest Binary version on 410 to check the owner; live probe erases current and replaced photos.
 - 2026-11-19T20:34:20.3812829+05:00 — Staging needs no manual policy step: the deploy runs migrate-staging-roles.mjs, which reconciles every role policy and the service policy. Platform admin opens charts only after picking a clinic (unchanged code), so the chart photo control is not reachable without that.
 - 2026-11-19T20:34:23.3909722+05:00 — Pushed to 967-970 as forward merges (no force-push). Checks: core 1117 pass, API patients 132 pass, stack tip 1874 pass (api patients, portal, core, tests/stack), tsc and biome lint clean, merge-tree clean against dev.
+- 2026-11-19T21:17:20.2072635+05:00 — CI fixed on 967-970: photo routes added to route-table snapshots; settings-archive fixture opens the packet Picker from its chevron (a dev break from #954 plus the Picker combobox change, not caused by SDEV-613). All four PRs green; 968 needed one rerun of a flaky today-list timeout.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
