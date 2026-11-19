@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-613",
   "title": "Upload patient profile picture",
-  "status": "in_progress",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "dev",
   "worktree": "/home/hems/projects/summit-ehr",
   "claimId": "bc3d1086-3c7e-4690-8af8-acd4fb79eea4",
   "startedAt": "2026-11-19T15:33:37.7268699+05:00",
-  "updatedAt": "2026-11-19T22:30:08.6739541+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-11-19T22:33:01.6104489+05:00",
+  "completedAt": "2026-11-19T22:33:01.6104489+05:00",
   "fixCount": 6,
   "relatedTaskIds": [],
   "overlapDecision": "No open PR or branch sets Patient.photo; matches are keyword hits (inbox, booking, release notes) and the merged ID/card photo work, which files DocumentReferences, not the patient's own photo.",
@@ -114,6 +114,8 @@ Not established yet.
 - 2026-11-19T21:29:04.7135044+05:00 — Task resumed.
 - 2026-11-19T22:14:30.5884012+05:00 — Review fixes for abdullahz360 (6 threads, all resolved): one readClinicPatient check (968); chart save failure as toast, stored image cache capped at 200, unused cn removed (969); portal photo calls via shared portalSend and session send with 401 sign-out and 429 Retry-After, save failure as toast (970). Dev merged into the stack, keeping dev own settings-archive fixture fix.
 - 2026-11-19T22:28:02.7206824+05:00 — Handoff: all four PRs green and review threads resolved; merge 968, 969, 970 in order with regular merge commits; 967 never merges. Open: paperwork photo and patient-replaces-staff-photo questions for the team. All local containers stopped at the user request; the stack still points at the umbrella worktree.
+- 2026-11-19T22:32:55.1171221+05:00 — Live status 2026-11-19: split PRs #968, #969 and #970 merged; umbrella #967 stays open and never merges.
+- 2026-11-19T22:33:01.6104489+05:00 — Task closed as completed: All three split PRs (#968, #969, #970) merged on 2026-11-19.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
