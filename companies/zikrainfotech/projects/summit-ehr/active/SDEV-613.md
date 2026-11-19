@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr",
   "claimId": "bc3d1086-3c7e-4690-8af8-acd4fb79eea4",
   "startedAt": "2026-11-19T15:33:37.7268699+05:00",
-  "updatedAt": "2026-11-19T19:09:01.8677441+05:00",
+  "updatedAt": "2026-11-19T19:42:22.3027845+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -56,6 +56,7 @@ Not established yet.
 - E2E finding fixed: photo refusals threw plain Error, so the portal toast said Choose a different photo. validateProfilePhoto now throws UserFacingError.
 - E2E finding fixed: guardian desktop row read as the guardian own photo; it now names the child (Riley photo), like the home page.
 - E2E finding fixed: a guardian upload was saved with source patient; source is now guardian and staff see Added by a parent or guardian.
+- Paperwork photo upload waits for a team answer on why summit-poc dropped it (Frisco feedback round 2). If built: fourth PR, photo applies to the chart only after staff review.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
