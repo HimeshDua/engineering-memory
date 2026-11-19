@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-611",
   "title": "Weak Password",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "fix/sdev-539-908-password-breach",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-539-908",
   "claimId": "17b60163-c26a-4c33-a47a-795578366ef0",
   "startedAt": "2026-11-18T22:49:50.3141774+05:00",
-  "updatedAt": "2026-11-18T18:01:48Z",
-  "completedAt": null,
+  "updatedAt": "2026-11-18T18:13:11Z",
+  "completedAt": "2026-11-18T18:13:11Z",
   "fixCount": 2,
   "relatedTaskIds": [],
   "overlapDecision": "Continues superseded SDEV-539-908 (same PR 938, branch and worktree). Historical 411 (auth design), 424 (short-screen layout), 509 (links stay open) are done and distinct. Change 873 and the branch matches are this same work or unrelated.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "938",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/938",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "fix/sdev-539-908-password-breach",
     "title": "fix(auth): say why Medplum refused a new password",
-    "updatedAt": "2026-11-18T18:01:48Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-11-18T18:13:14Z",
+    "mergedAt": "2026-11-18T18:13:11Z",
+    "closedAt": "2026-11-18T18:13:11Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -86,6 +86,7 @@ The page dropped Medplum outcome text. Medplum setpassword always checks Have I 
 - 2026-11-18T22:54:25.0312003+05:00 — Live status 2026-11-18: PR #938 open, checks green, waiting for review.
 - 2026-11-18T22:54:47.4798721+05:00 — Needs review: PR 938 at 9f51dd983 is ready for lead review (CI fix for the vendor-name check pushed; CI rerunning).
 - 2026-11-18T23:02:13.6878076+05:00 — Needs review: PR 938 at a615676df. Local stack was stopped by someone else; the after shot shows the earlier breach wording, retake once the stack is up.
+- 2026-11-18T18:13:11Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
