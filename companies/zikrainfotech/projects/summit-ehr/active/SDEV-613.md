@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr",
   "claimId": "bc3d1086-3c7e-4690-8af8-acd4fb79eea4",
   "startedAt": "2026-11-19T15:33:37.7268699+05:00",
-  "updatedAt": "2026-11-19T18:24:35.3669061+05:00",
+  "updatedAt": "2026-11-19T19:09:01.8677441+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -53,6 +53,9 @@ Not established yet.
 - Staff upload stays full (summit-poc does the same); patients and guardians can add, replace and remove; last change wins.
 - Paperwork photo deferred: summit-poc removed its paperwork photo question in Frisco feedback round 2 (a74a54ce); ask the team why before building it.
 - Portal desktop: no Profile photo dialog (user, 2026-11-19). The sidebar row opens the file picker, or a Change/Remove menu once a photo is set.
+- E2E finding fixed: photo refusals threw plain Error, so the portal toast said Choose a different photo. validateProfilePhoto now throws UserFacingError.
+- E2E finding fixed: guardian desktop row read as the guardian own photo; it now names the child (Riley photo), like the home page.
+- E2E finding fixed: a guardian upload was saved with source patient; source is now guardian and staff see Added by a parent or guardian.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -85,6 +88,9 @@ No fixes recorded yet.
 - 2026-11-19T18:20:00.6389066+05:00 — Browser checks on the local :3000 stack with branch code: staff add, menu provenance, patient list photo and remove; portal phone add and desktop Profile photo dialog with remove; staff sees Added by the patient. No 5xx.
 - 2026-11-19T18:20:04.5358539+05:00 — Not checked in a browser: guardian upload (seeded guardian email is sealed), front desk view (stored access policies need a reseed or super-admin patch).
 - 2026-11-19T18:24:35.3669061+05:00 — Desktop sidebar dialog replaced by a direct picker and menu; DOM tests, lint and web typecheck pass. Not browser-checked: the :3000 web container was stopped outside this session.
+- 2026-11-19T19:08:46.0811069+05:00 — Merged origin/dev (33 commits); local stack now runs from this worktree, reseeded so the front-desk and service photo rules are live.
+- 2026-11-19T19:08:49.2309201+05:00 — E2E: 7 browser scenarios with cursor videos, 47/47 checks pass (staff add/change/list, front desk change/remove, portal phone and desktop, guardian, staff views of patient and guardian photos). Harness and videos in .tmp/e2e-sdev-613; videos archived under this task.
+- 2026-11-19T19:09:01.8677441+05:00 — Checks: portal photo, portal shell, chart photo, core contract and API photo tests pass; biome on changed files; tsc for core, api and web clean. No new cross-family review for these small fixes.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
