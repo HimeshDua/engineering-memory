@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-613-patient-photo",
   "claimId": "bc3d1086-3c7e-4690-8af8-acd4fb79eea4",
   "startedAt": "2026-11-19T15:33:37.7268699+05:00",
-  "updatedAt": "2026-11-19T15:34:44.4304132+05:00",
+  "updatedAt": "2026-11-19T15:41:27.6125069+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -44,6 +44,7 @@ Not established yet.
 - File upload only; desktop webcam capture is a follow-up (user, 2026-11-19).
 - Upload goes through the Summit API: staff roles may create Binary only for their own Practitioner, so the API stores the image with the patient as securityContext, like the clinic logo.
 - Medplum 5.1.36 rewrites signed attachment links back to Binary/<id> on update, so Edit patient saves keep the photo intact.
+- Planned API: PUT and DELETE /v1/patients/:id/photo; checks clinic and patient as the staff member, raw createBinary with Patient securityContext, then Patient update with If-Match plus an AuditEvent in one transaction; patient expunge must also remove photo Binaries.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -64,6 +65,8 @@ No fixes recorded yet.
 ## Progress and handoff
 <!-- engineering-memory:progress:start -->
 - 2026-11-19T15:33:37.7268699+05:00 — Task claimed.
+- 2026-11-19T15:41:15.8709187+05:00 — Design canvas prototype for review: https://claude.ai/artifact/GpGRiEjVmwd4Lh4Rajsphs (A chart banner avatar, recommended; B Edit patient photo row; shared crop dialog; where photos show). Source in .tmp/sdev-613-canvas.
+- 2026-11-19T15:41:20.7726591+05:00 — Before screenshot not taken: starting the local stack was refused by the permission check; the chart banner is unchanged until code lands.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
