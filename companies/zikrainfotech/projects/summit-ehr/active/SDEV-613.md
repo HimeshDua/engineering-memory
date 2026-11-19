@@ -7,11 +7,11 @@
   "title": "Upload patient profile picture",
   "status": "in_progress",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
-  "branch": "feat/sdev-613-patient-photo",
-  "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-613-patient-photo",
+  "branch": "dev",
+  "worktree": "/home/hems/projects/summit-ehr",
   "claimId": "bc3d1086-3c7e-4690-8af8-acd4fb79eea4",
   "startedAt": "2026-11-19T15:33:37.7268699+05:00",
-  "updatedAt": "2026-11-19T16:13:32.2811531+05:00",
+  "updatedAt": "2026-11-19T17:30:53.0021956+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -71,6 +71,7 @@ No fixes recorded yet.
 - 2026-11-19T15:41:15.8709187+05:00 — Design canvas prototype for review: https://claude.ai/artifact/GpGRiEjVmwd4Lh4Rajsphs (A chart banner avatar, recommended; B Edit patient photo row; shared crop dialog; where photos show). Source in .tmp/sdev-613-canvas.
 - 2026-11-19T15:41:20.7726591+05:00 — Before screenshot not taken: starting the local stack was refused by the permission check; the chart banner is unchanged until code lands.
 - 2026-11-19T16:13:32.2811531+05:00 — Canvas row 3 added: paperwork photo on the Photo ID step (phone, with crop) and portal Account sheet (self and guardian); staff photo menu shows who added the photo.
+- 2026-11-19T17:30:53.0021956+05:00 — Task rebound: Code phase starts in the planned worktree after the prototype phase in the main checkout
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

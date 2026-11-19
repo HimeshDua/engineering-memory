@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-614",
   "title": "Remove context section from patient chart messaging",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "fix/sdev-614-chart-messages-context",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-614",
   "claimId": "b7fb677b-3f79-4c96-8c6f-3e6f933a510f",
   "startedAt": "2026-11-19T15:38:26.0777114+05:00",
-  "updatedAt": "2026-11-19T11:24:52Z",
-  "completedAt": null,
+  "updatedAt": "2026-11-19T11:30:03Z",
+  "completedAt": "2026-11-19T11:30:03Z",
   "fixCount": 2,
   "relatedTaskIds": [],
   "overlapDecision": "No open PR touches chart messages, thread-context or conversation-row; matches are keyword-only",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "956",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/956",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "fix/sdev-614-chart-messages-context",
     "title": "fix(chart): drop the reply context beside chart messages, and stop a picked thread jumping (SDEV-614)",
-    "updatedAt": "2026-11-19T11:24:52Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-11-19T11:30:05Z",
+    "mergedAt": "2026-11-19T11:30:03Z",
+    "closedAt": "2026-11-19T11:30:03Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -77,6 +77,7 @@ The chart view passed the picked threadId to sortThreads as held, which ranks he
 - 2026-11-19T15:40:56.5892888+05:00 — Before screenshots: C:\Users\User\Pictures\demo-shots\week-of-2026-11-16\SDEV-614-before.png, SDEV-614-before-2.png
 - 2026-11-19T15:41:52.6446197+05:00 — Committed 83b01c727 on fix/sdev-614-chart-messages-context; not pushed. Independent review skipped as the change is small; regression test covers the sort fix.
 - 2026-11-19T16:25:09.9749360+05:00 — After screenshots: C:\Users\User\Pictures\demo-shots\week-of-2026-11-16\SDEV-614-after.png, SDEV-614-after-2.png (dark), SDEV-614-before-3.png (same view on dev). Added to PR 956.
+- 2026-11-19T11:30:03Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

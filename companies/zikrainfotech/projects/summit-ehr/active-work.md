@@ -9,8 +9,18 @@
 - Branch: `fix/sdev-539-922-packet-hint`
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-539-922`
 - Change request: github #954 (open): https://github.com/Summit-EHR/summit-ehr/pull/954
-- Fixes recorded: 3
-- Updated: 2026-11-19T17:28:43.2558284+05:00
+- Fixes recorded: 4
+- Updated: 2026-11-19T12:44:21Z
+
+## SDEV-613: Upload patient profile picture
+
+- Status: In Progress
+- Related tasks: None
+- Branch: `dev`
+- Worktree: `/home/hems/projects/summit-ehr`
+- Change request: Not opened
+- Fixes recorded: 0
+- Updated: 2026-11-19T17:30:53.0021956+05:00
 
 ## SDEV-539-924-FOLLOWUP: Get started and the sidebar card read again together
 
@@ -21,23 +31,3 @@
 - Change request: github #959 (open): https://github.com/Summit-EHR/summit-ehr/pull/959
 - Fixes recorded: 1
 - Updated: 2026-11-19T16:28:54.0038738+05:00
-
-## SDEV-614: Remove context section from patient chart messaging
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `fix/sdev-614-chart-messages-context`
-- Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-614`
-- Change request: github #956 (open): https://github.com/Summit-EHR/summit-ehr/pull/956
-- Fixes recorded: 2
-- Updated: 2026-11-19T11:24:52Z
-
-## SDEV-613: Upload patient profile picture
-
-- Status: In Progress
-- Related tasks: None
-- Branch: `feat/sdev-613-patient-photo`
-- Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-613-patient-photo`
-- Change request: Not opened
-- Fixes recorded: 0
-- Updated: 2026-11-19T16:13:32.2811531+05:00
