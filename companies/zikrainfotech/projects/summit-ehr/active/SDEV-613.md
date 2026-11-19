@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr",
   "claimId": "bc3d1086-3c7e-4690-8af8-acd4fb79eea4",
   "startedAt": "2026-11-19T15:33:37.7268699+05:00",
-  "updatedAt": "2026-11-19T22:14:30.5884012+05:00",
+  "updatedAt": "2026-11-19T22:28:02.7206824+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -104,6 +104,7 @@ No fixes recorded yet.
 - 2026-11-19T21:17:20.2072635+05:00 — CI fixed on 967-970: photo routes added to route-table snapshots; settings-archive fixture opens the packet Picker from its chevron (a dev break from #954 plus the Picker combobox change, not caused by SDEV-613). All four PRs green; 968 needed one rerun of a flaky today-list timeout.
 - 2026-11-19T21:29:04.7135044+05:00 — Task resumed.
 - 2026-11-19T22:14:30.5884012+05:00 — Review fixes for abdullahz360 (6 threads, all resolved): one readClinicPatient check (968); chart save failure as toast, stored image cache capped at 200, unused cn removed (969); portal photo calls via shared portalSend and session send with 401 sign-out and 429 Retry-After, save failure as toast (970). Dev merged into the stack, keeping dev own settings-archive fixture fix.
+- 2026-11-19T22:28:02.7206824+05:00 — Handoff: all four PRs green and review threads resolved; merge 968, 969, 970 in order with regular merge commits; 967 never merges. Open: paperwork photo and patient-replaces-staff-photo questions for the team. All local containers stopped at the user request; the stack still points at the umbrella worktree.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
