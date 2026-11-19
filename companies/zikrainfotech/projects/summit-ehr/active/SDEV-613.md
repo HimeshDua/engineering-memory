@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/summit-ehr",
   "claimId": "bc3d1086-3c7e-4690-8af8-acd4fb79eea4",
   "startedAt": "2026-11-19T15:33:37.7268699+05:00",
-  "updatedAt": "2026-11-19T22:29:14.7542393+05:00",
+  "updatedAt": "2026-11-19T22:30:08.6739541+05:00",
   "completedAt": null,
-  "fixCount": 5,
+  "fixCount": 6,
   "relatedTaskIds": [],
   "overlapDecision": "No open PR or branch sets Patient.photo; matches are keyword hits (inbox, booking, release notes) and the merged ID/card photo work, which files DocumentReferences, not the patient's own photo.",
   "changeRequest": null
@@ -66,12 +66,14 @@ Not established yet.
 3. 4. Front desk reads photos; every staff Patient rule keeps photo read only, so only the API writes it.
 4. 5. Permanent delete erases every photo file: pages all history and reads a Binary history when Medplum answers 410.
 5. 6. Review fixes: one readClinicPatient check; failed saves shown in toasts; stored image cache capped at 200; portal photo calls via shared portalSend with 401 sign-out and 429 Retry-After.
+6. Staff add, change and remove a patient photo from the chart banner avatar (all 5 staff roles in the patient clinic).
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
 <!-- engineering-memory:affected:start -->
 - Portal Account sheet and desktop sidebar row add, change or remove the selected patient photo; guardian rows name the child.
 - Files: packages/core (photo contract, role policies), apps/api/src/patients (photo, photo-routes, clinic-patient, deletion/expunge), apps/api/src/portal/records/photo.ts, apps/web chart-photo, patient-avatar, use-stored-image, portal-api, portal-context, portal-photo, portal-photo-controls, shared photo editor.
+- Staff chart banner avatar becomes the photo control; photo shows on patient cards, patient table and visit header.
 <!-- engineering-memory:affected:end -->
 
 ## Verification performed
