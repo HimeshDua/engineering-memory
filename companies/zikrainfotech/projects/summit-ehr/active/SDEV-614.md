@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-614",
   "claimId": "b7fb677b-3f79-4c96-8c6f-3e6f933a510f",
   "startedAt": "2026-11-19T15:38:26.0777114+05:00",
-  "updatedAt": "2026-11-19T10:58:26Z",
+  "updatedAt": "2026-11-19T11:24:52Z",
   "completedAt": null,
   "fixCount": 2,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "fix/sdev-614-chart-messages-context",
     "title": "fix(chart): drop the reply context beside chart messages, and stop a picked thread jumping (SDEV-614)",
-    "updatedAt": "2026-11-19T10:58:26Z",
+    "updatedAt": "2026-11-19T11:24:52Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -68,6 +68,7 @@ The chart view passed the picked threadId to sortThreads as held, which ranks he
 <!-- engineering-memory:verification:start -->
 - bun test chart-messages, inbox messages-view, conversation: 47 pass; the new order test fails on the old code.
 - tsc -p apps/web --noEmit clean; biome check on changed files clean; biome lint apps/web/src no errors.
+- Browser check on :3002 side web vs :3000 dev, Northstar patient: before, picking the bottom waiting thread moved it to the top and the context card showed; after, it kept its place and no card.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -75,11 +76,28 @@ The chart view passed the picked threadId to sortThreads as held, which ranks he
 - 2026-11-19T15:38:26.0777114+05:00 — Task claimed.
 - 2026-11-19T15:40:56.5892888+05:00 — Before screenshots: C:\Users\User\Pictures\demo-shots\week-of-2026-11-16\SDEV-614-before.png, SDEV-614-before-2.png
 - 2026-11-19T15:41:52.6446197+05:00 — Committed 83b01c727 on fix/sdev-614-chart-messages-context; not pushed. Independent review skipped as the change is small; regression test covers the sort fix.
+- 2026-11-19T16:25:09.9749360+05:00 — After screenshots: C:\Users\User\Pictures\demo-shots\week-of-2026-11-16\SDEV-614-after.png, SDEV-614-after-2.png (dark), SDEV-614-before-3.png (same view on dev). Added to PR 956.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
 In a patient's chart, Messages no longer shows the "Context for the reply" card beside a conversation. Picking a thread in the list no longer moves it to an odd place.
+
+## Screenshots
+
+Same patient and view. Before is `dev` on the shared stack; after is this branch. In both, the bottom thread ("Personal Msg!", waiting on the patient) was picked.
+
+**Before:** the picked thread jumps to the top, and the context card sits on the right.
+
+<img width="1920" alt="Before: picked thread jumps to the top, context card on the right" src="https://github.com/user-attachments/assets/f0f1e73e-4b9d-452d-9a95-cafe9e75f804" />
+
+**After:** the picked thread stays where it was, and the conversation takes the full width.
+
+<img width="1920" alt="After, light: picked thread keeps its place, no context card" src="https://github.com/user-attachments/assets/f2004d4a-98a3-457d-bfb2-b6f04ad8c847" />
+
+<img width="1920" alt="After, dark" src="https://github.com/user-attachments/assets/c0d81a53-33d7-47dc-a542-b58aabe9ae5c" />
+
+Photos show as file cards in the after shots because the branch preview could not load stored files. That is not part of this change.
 
 ## What changed
 
@@ -101,4 +119,5 @@ SDEV-614
 
 <!-- codesmith:autofix:disabled -->
 <!-- /codesmith:footer -->
+
 <!-- engineering-memory:change-description:end -->
