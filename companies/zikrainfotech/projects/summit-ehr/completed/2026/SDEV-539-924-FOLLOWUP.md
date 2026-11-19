@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-539-924-FOLLOWUP",
   "title": "Get started and the sidebar card read again together",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "fix/sdev-539-924-get-started-refresh",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-539-924b",
   "claimId": "b211b188-d4c6-4a75-b2be-a1cfe6e96fe9",
   "startedAt": "2026-11-19T16:20:17.3130867+05:00",
-  "updatedAt": "2026-11-19T16:28:54.0038738+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-11-19T12:32:39Z",
+  "completedAt": "2026-11-19T12:32:39Z",
   "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "Follow-up to merged PR 953 for Astra review findings; SDEV-539-924 is closed on merge.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "959",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/959",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "fix/sdev-539-924-get-started-refresh",
     "title": "SDEV-539: Read Get started again with the sidebar setup card",
-    "updatedAt": "2026-11-19T11:25:40Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-11-19T12:32:41Z",
+    "mergedAt": "2026-11-19T12:32:39Z",
+    "closedAt": "2026-11-19T12:32:39Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -72,6 +72,7 @@ Not established yet.
 <!-- engineering-memory:progress:start -->
 - 2026-11-19T16:20:17.3130867+05:00 — Task claimed.
 - 2026-11-19T16:28:54.0038738+05:00 — PR 959 open against dev.
+- 2026-11-19T12:32:39Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

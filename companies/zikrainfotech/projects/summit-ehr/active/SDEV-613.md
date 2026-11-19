@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr",
   "claimId": "bc3d1086-3c7e-4690-8af8-acd4fb79eea4",
   "startedAt": "2026-11-19T15:33:37.7268699+05:00",
-  "updatedAt": "2026-11-19T17:30:53.0021956+05:00",
+  "updatedAt": "2026-11-19T17:56:47.6262128+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Staff will be able to add, replace and remove a patient's photo, and see it where initials show today.
+Staff can add, change and remove a patient's photo from the chart, and patients or guardians can do the same in the portal; the photo shows on cards, the patient table and the visit header.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -48,6 +48,10 @@ Not established yet.
 - Direction A only (user, 2026-11-19): the chart banner avatar is the photo control; no photo row in Edit patient.
 - Patient-side upload kept out of SDEV-613: paperwork selfie recommended as a follow-up reusing the same API save; portal upload deferred (patients' own Patient is read only today).
 - Scope (user, 2026-11-19): SDEV-613 is the single ticket for staff upload (A), patient upload in paperwork, and patient upload in the portal. Supersedes the earlier follow-up/deferral split.
+- Photo writes go through apps/api as the service identity: one transaction with a tagged Binary, the Patient (If-Match) and an AuditEvent; a 512 KB JPEG cap keeps it under Medplum's 1 MB JSON body.
+- Front desk now reads Patient.photo (dropped from hiddenFields); photo stays readonly for direct FHIR writes so only the API writes it.
+- Staff upload stays full (summit-poc does the same); patients and guardians can add, replace and remove; last change wins.
+- Paperwork photo deferred: summit-poc removed its paperwork photo question in Frisco feedback round 2 (a74a54ce); ask the team why before building it.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -62,7 +66,8 @@ No fixes recorded yet.
 
 ## Verification performed
 <!-- engineering-memory:verification:start -->
-- None performed yet.
+- Targeted tests: API 55 (photo, photo routes, portal photo, deletion, documents), core 26, seed policy 23, web 162 isolated; tsc api/core/web clean; biome check and ui-policy clean on changed files.
+- Codex deep review (gpt-6-astra high) found one real issue: expunge read only the newest 100 history versions; fixed with paging and a test with a photo on page two.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -72,6 +77,8 @@ No fixes recorded yet.
 - 2026-11-19T15:41:20.7726591+05:00 — Before screenshot not taken: starting the local stack was refused by the permission check; the chart banner is unchanged until code lands.
 - 2026-11-19T16:13:32.2811531+05:00 — Canvas row 3 added: paperwork photo on the Photo ID step (phone, with crop) and portal Account sheet (self and guardian); staff photo menu shows who added the photo.
 - 2026-11-19T17:30:53.0021956+05:00 — Task rebound: Code phase starts in the planned worktree after the prototype phase in the main checkout
+- 2026-11-19T17:47:19.0638418+05:00 — Before screenshot not taken: the user said not to run checks on the :3000 stack; a side web on :3002 needs the user's OK.
+- 2026-11-19T17:56:47.6262128+05:00 — Branch feat/sdev-613-patient-photo has 5 local commits (core contract, API, staff web, portal web, expunge fix); not pushed; no browser check yet.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
