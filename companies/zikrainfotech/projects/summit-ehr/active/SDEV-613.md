@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr",
   "claimId": "bc3d1086-3c7e-4690-8af8-acd4fb79eea4",
   "startedAt": "2026-11-19T15:33:37.7268699+05:00",
-  "updatedAt": "2026-11-19T18:06:48.2814701+05:00",
+  "updatedAt": "2026-11-19T18:20:04.5358539+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -80,6 +80,9 @@ No fixes recorded yet.
 - 2026-11-19T17:47:19.0638418+05:00 — Before screenshot not taken: the user said not to run checks on the :3000 stack; a side web on :3002 needs the user's OK.
 - 2026-11-19T17:56:47.6262128+05:00 — Branch feat/sdev-613-patient-photo has 5 local commits (core contract, API, staff web, portal web, expunge fix); not pushed; no browser check yet.
 - 2026-11-19T18:06:48.2814701+05:00 — Before screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-16\SDEV-613-before.png
+- 2026-11-19T18:19:56.2528881+05:00 — After screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-16\SDEV-613-after.png
+- 2026-11-19T18:20:00.6389066+05:00 — Browser checks on the local :3000 stack with branch code: staff add, menu provenance, patient list photo and remove; portal phone add and desktop Profile photo dialog with remove; staff sees Added by the patient. No 5xx.
+- 2026-11-19T18:20:04.5358539+05:00 — Not checked in a browser: guardian upload (seeded guardian email is sealed), front desk view (stored access policies need a reseed or super-admin patch).
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
