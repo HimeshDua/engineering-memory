@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-614",
   "claimId": "b7fb677b-3f79-4c96-8c6f-3e6f933a510f",
   "startedAt": "2026-11-19T15:38:26.0777114+05:00",
-  "updatedAt": "2026-11-19T15:41:36.7976508+05:00",
+  "updatedAt": "2026-11-19T15:41:52.6446197+05:00",
   "completedAt": null,
   "fixCount": 2,
   "relatedTaskIds": [],
@@ -55,13 +55,15 @@ The chart view passed the picked threadId to sortThreads as held, which ranks he
 
 ## Verification performed
 <!-- engineering-memory:verification:start -->
-- None performed yet.
+- bun test chart-messages, inbox messages-view, conversation: 47 pass; the new order test fails on the old code.
+- tsc -p apps/web --noEmit clean; biome check on changed files clean; biome lint apps/web/src no errors.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
 <!-- engineering-memory:progress:start -->
 - 2026-11-19T15:38:26.0777114+05:00 — Task claimed.
 - 2026-11-19T15:40:56.5892888+05:00 — Before screenshots: C:\Users\User\Pictures\demo-shots\week-of-2026-11-16\SDEV-614-before.png, SDEV-614-before-2.png
+- 2026-11-19T15:41:52.6446197+05:00 — Committed 83b01c727 on fix/sdev-614-chart-messages-context; not pushed. Independent review skipped as the change is small; regression test covers the sort fix.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
