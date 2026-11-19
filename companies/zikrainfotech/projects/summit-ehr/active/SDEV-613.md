@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr",
   "claimId": "bc3d1086-3c7e-4690-8af8-acd4fb79eea4",
   "startedAt": "2026-11-19T15:33:37.7268699+05:00",
-  "updatedAt": "2026-11-19T20:06:04.2205305+05:00",
+  "updatedAt": "2026-11-19T20:34:23.3909722+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -96,6 +96,11 @@ No fixes recorded yet.
 - 2026-11-19T20:05:57.8629025+05:00 — Split check found a real gap: tests/stack/patients-ui.test.ts (Door 1) did not list chart-photo.tsx as an API caller. Fixed on 969 and the umbrella. Docs line now names a guardian as a photo source.
 - 2026-11-19T20:06:01.0820431+05:00 — Seven e2e videos (WebM) uploaded as GitHub attachments and embedded: all 7 on 967, 4 staff videos on 969, 3 portal videos on 970.
 - 2026-11-19T20:06:04.2205305+05:00 — Checks per split branch: tsc --build 0 errors, biome lint clean on changed files; tests 1938 pass (part 1 areas), 3016 of 3019 (part 2, the 2 schedule list fails pass alone 61/61 with a 60 s timeout, Door 1 fixed after), 675 pass (part 3 areas); tests/stack 535 pass on parts 1 and 2; merge-tree clean against dev.
+- 2026-11-19T20:34:11.5172141+05:00 — Role check (user asked): API matrix run live for all 5 staff roles (save, show, edit-save, direct write, remove, other patient, other clinic) plus browser checks for provider and support staff; portal self and guardian covered by the e2e videos.
+- 2026-11-19T20:34:14.4407152+05:00 — Fix: admins, providers and support staff could change or remove Patient.photo by a direct FHIR write, skipping the API checks and audit event. Every staff Patient rule now keeps photo read only (withReadOnlyPhoto in role-policies.ts); verified live after a local policy reconcile.
+- 2026-11-19T20:34:17.3318638+05:00 — Fix (found by Codex deep role review, reproduced live): permanent delete left photo files stored, because Medplum 5.1.36 reads a Binary securityContext on read and the soft-deleted patient answers 410. Expunge now reads the newest Binary version on 410 to check the owner; live probe erases current and replaced photos.
+- 2026-11-19T20:34:20.3812829+05:00 — Staging needs no manual policy step: the deploy runs migrate-staging-roles.mjs, which reconciles every role policy and the service policy. Platform admin opens charts only after picking a clinic (unchanged code), so the chart photo control is not reachable without that.
+- 2026-11-19T20:34:23.3909722+05:00 — Pushed to 967-970 as forward merges (no force-push). Checks: core 1117 pass, API patients 132 pass, stack tip 1874 pass (api patients, portal, core, tests/stack), tsc and biome lint clean, merge-tree clean against dev.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
