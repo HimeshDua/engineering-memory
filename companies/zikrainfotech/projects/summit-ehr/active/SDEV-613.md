@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr",
   "claimId": "bc3d1086-3c7e-4690-8af8-acd4fb79eea4",
   "startedAt": "2026-11-19T15:33:37.7268699+05:00",
-  "updatedAt": "2026-11-19T17:56:47.6262128+05:00",
+  "updatedAt": "2026-11-19T18:06:48.2814701+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -79,6 +79,7 @@ No fixes recorded yet.
 - 2026-11-19T17:30:53.0021956+05:00 — Task rebound: Code phase starts in the planned worktree after the prototype phase in the main checkout
 - 2026-11-19T17:47:19.0638418+05:00 — Before screenshot not taken: the user said not to run checks on the :3000 stack; a side web on :3002 needs the user's OK.
 - 2026-11-19T17:56:47.6262128+05:00 — Branch feat/sdev-613-patient-photo has 5 local commits (core contract, API, staff web, portal web, expunge fix); not pushed; no browser check yet.
+- 2026-11-19T18:06:48.2814701+05:00 — Before screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-16\SDEV-613-before.png
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
