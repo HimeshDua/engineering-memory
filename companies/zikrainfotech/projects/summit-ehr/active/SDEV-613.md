@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr",
   "claimId": "bc3d1086-3c7e-4690-8af8-acd4fb79eea4",
   "startedAt": "2026-11-19T15:33:37.7268699+05:00",
-  "updatedAt": "2026-11-19T19:42:22.3027845+05:00",
+  "updatedAt": "2026-11-19T20:06:04.2205305+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -92,9 +92,13 @@ No fixes recorded yet.
 - 2026-11-19T19:08:46.0811069+05:00 — Merged origin/dev (33 commits); local stack now runs from this worktree, reseeded so the front-desk and service photo rules are live.
 - 2026-11-19T19:08:49.2309201+05:00 — E2E: 7 browser scenarios with cursor videos, 47/47 checks pass (staff add/change/list, front desk change/remove, portal phone and desktop, guardian, staff views of patient and guardian photos). Harness and videos in .tmp/e2e-sdev-613; videos archived under this task.
 - 2026-11-19T19:09:01.8677441+05:00 — Checks: portal photo, portal shell, chart photo, core contract and API photo tests pass; biome on changed files; tsc for core, api and web clean. No new cross-family review for these small fixes.
+- 2026-11-19T20:05:54.8501887+05:00 — PRs opened: umbrella 967 (do not merge), splits 968 [1/3] API, 969 [2/3] staff chart, 970 [3/3] portal; stacked, merge in order with regular merge commits. set-change refused: the task is bound to the main checkout on dev, so no PR is linked in this record.
+- 2026-11-19T20:05:57.8629025+05:00 — Split check found a real gap: tests/stack/patients-ui.test.ts (Door 1) did not list chart-photo.tsx as an API caller. Fixed on 969 and the umbrella. Docs line now names a guardian as a photo source.
+- 2026-11-19T20:06:01.0820431+05:00 — Seven e2e videos (WebM) uploaded as GitHub attachments and embedded: all 7 on 967, 4 staff videos on 969, 3 portal videos on 970.
+- 2026-11-19T20:06:04.2205305+05:00 — Checks per split branch: tsc --build 0 errors, biome lint clean on changed files; tests 1938 pass (part 1 areas), 3016 of 3019 (part 2, the 2 schedule list fails pass alone 61/61 with a 60 s timeout, Door 1 fixed after), 675 pass (part 3 areas); tests/stack 535 pass on parts 1 and 2; merge-tree clean against dev.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
-Not created yet.
+Umbrella PR 967 (do not merge) plus 3 stacked splits to merge in order with regular merge commits: 968 [1/3] API saves and removes patient photos (base dev), 969 [2/3] staff chart photo (base 968), 970 [3/3] portal photo for patients and guardians (base 969). Each body has the relevant e2e videos; the umbrella has all 7.
 <!-- engineering-memory:change-description:end -->
