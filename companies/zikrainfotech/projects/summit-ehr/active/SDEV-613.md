@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/summit-ehr",
   "claimId": "bc3d1086-3c7e-4690-8af8-acd4fb79eea4",
   "startedAt": "2026-11-19T15:33:37.7268699+05:00",
-  "updatedAt": "2026-11-19T22:28:02.7206824+05:00",
+  "updatedAt": "2026-11-19T22:29:14.7542393+05:00",
   "completedAt": null,
-  "fixCount": 0,
+  "fixCount": 5,
   "relatedTaskIds": [],
   "overlapDecision": "No open PR or branch sets Patient.photo; matches are keyword hits (inbox, booking, release notes) and the merged ID/card photo work, which files DocumentReferences, not the patient's own photo.",
   "changeRequest": null
@@ -61,18 +61,25 @@ Not established yet.
 
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
-No fixes recorded yet.
+1. 2. Patients and guardians add, change and remove the photo in the portal (phone Account sheet, desktop sidebar row and menu).
+2. 3. API photo routes write a tagged Binary, the Patient (If-Match) and an AuditEvent in one transaction; JPEG cap 512 KB; source staff, patient or guardian.
+3. 4. Front desk reads photos; every staff Patient rule keeps photo read only, so only the API writes it.
+4. 5. Permanent delete erases every photo file: pages all history and reads a Binary history when Medplum answers 410.
+5. 6. Review fixes: one readClinicPatient check; failed saves shown in toasts; stored image cache capped at 200; portal photo calls via shared portalSend with 401 sign-out and 429 Retry-After.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
 <!-- engineering-memory:affected:start -->
-- None recorded.
+- Portal Account sheet and desktop sidebar row add, change or remove the selected patient photo; guardian rows name the child.
+- Files: packages/core (photo contract, role policies), apps/api/src/patients (photo, photo-routes, clinic-patient, deletion/expunge), apps/api/src/portal/records/photo.ts, apps/web chart-photo, patient-avatar, use-stored-image, portal-api, portal-context, portal-photo, portal-photo-controls, shared photo editor.
 <!-- engineering-memory:affected:end -->
 
 ## Verification performed
 <!-- engineering-memory:verification:start -->
 - Targeted tests: API 55 (photo, photo routes, portal photo, deletion, documents), core 26, seed policy 23, web 162 isolated; tsc api/core/web clean; biome check and ui-policy clean on changed files.
 - Codex deep review (gpt-6-astra high) found one real issue: expunge read only the newest 100 history versions; fixed with paging and a test with a photo on page two.
+- After review fixes: API photo tests 82, portal 119 plus portal photo 12, chart photo 7, stored image cache 1, tests/stack patients-ui 15 pass; bun run typecheck clean on splits 1-3; biome clean on changed files.
+- CI green on 967, 968, 969 and 970 (validate, check, release-notes) on 2026-11-19 after the review fixes.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
