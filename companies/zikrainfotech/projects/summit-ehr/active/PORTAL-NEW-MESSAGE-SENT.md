@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/portal-new-message-sent",
   "claimId": "cfdcc4f6-f99d-4855-964e-3ab06aa60035",
   "startedAt": "2026-11-20T16:05:16.2860027+05:00",
-  "updatedAt": "2026-11-20T16:36:06.2971504+05:00",
+  "updatedAt": "2026-11-20T12:14:28Z",
   "completedAt": null,
   "fixCount": 2,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "fix/portal-new-message-sent",
     "title": "fix(portal): keep the Sent screen after a patient's first message on a phone",
-    "updatedAt": "2026-11-20T11:35:44Z",
+    "updatedAt": "2026-11-20T12:14:28Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -70,6 +70,7 @@ MessagesPage rendered NewThreadDialog inside WholePage in the empty-list branch 
 <!-- engineering-memory:verification:start -->
 - bun test messages.test.tsx: 33 pass; new test fails on the pre-fix messages-page.tsx.
 - biome check --diagnostic-level=error on both edited files: clean; apps/web tsc --noEmit: 0 errors.
+- Real app, phone 390px: stack API + side web on :3002 serving dev then the fix; fresh Northstar synthetic patients with no threads. Dev: POST 201, dialog shows empty form. Fix: POST 201, dialog shows Sent to your care team.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -77,11 +78,26 @@ MessagesPage rendered NewThreadDialog inside WholePage in the empty-list branch 
 - 2026-11-20T16:05:16.2860027+05:00 — Task claimed.
 - 2026-11-20T16:09:09.7463563+05:00 — Committed e1a5982a8 on fix/portal-new-message-sent (from dev). Not pushed; no PR yet.
 - 2026-11-20T16:36:06.2971504+05:00 — Pushed fix/portal-new-message-sent and opened PR 989 to dev.
+- 2026-11-20T17:15:16.9654539+05:00 — Before screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-16\PORTAL-NEW-MESSAGE-SENT-before.png
+- 2026-11-20T17:15:21.3393049+05:00 — After screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-16\PORTAL-NEW-MESSAGE-SENT-after.png
+- 2026-11-20T17:15:26.4992390+05:00 — Added before/after phone screenshots to PR 989 body; stopped the side web and stack services started for the shots.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
 On a phone, a patient with no conversations yet now sees "Sent to your care team" after their first message. Before, the request went through but the New conversation dialog stayed open with an empty form, so the patient could think it failed and send again.
+
+## Screenshots
+
+Phone width (390 px), a patient with no conversations yet, on the local stack. Same steps on dev and on this branch: Messages, New message, fill in, Send. Both sends returned 201.
+
+| No messages yet | Filled in |
+| --- | --- |
+| <img src="https://github.com/user-attachments/assets/98e85bfa-b7fe-49f6-9d68-73e28f29757b" width="260" alt="Messages page with no messages yet"> | <img src="https://github.com/user-attachments/assets/92181016-f5d7-4e6f-b837-15ad660cd4b1" width="260" alt="New conversation form filled in"> |
+
+| After Send: before (dev) | After Send: after (this PR) |
+| --- | --- |
+| <img src="https://github.com/user-attachments/assets/c0c530fb-231e-4b5b-ae41-2c21194ac36e" width="260" alt="Empty New conversation form after a successful send"> | <img src="https://github.com/user-attachments/assets/9d737131-05fa-4fcb-8154-05ff5270d328" width="260" alt="Sent to your care team screen"> |
 
 ## What changed
 
@@ -96,11 +112,4 @@ On a phone, a patient with no conversations yet now sees "Sent to your care team
 - The "couldn't load your messages" page now carries the dialog too. A `?to=<provider>` link that lands there can open it, which it could not do before.
 - Desktop is unchanged: from `sm` up the dialog closes and opens the new conversation, as before.
 
-<!-- codesmith:footer -->
----
-<a href="https://dashboardbackend.blacksmith.sh/track/enable-autofix?expires=1797766544&installation_model_id=432349&pr_number=989&ref=codesmith_pr_footer&repository=Summit-EHR%2Fsummit-ehr&return_to=https%3A%2F%2Fgithub.com%2FSummit-EHR%2Fsummit-ehr%2Fpull%2F989&signature=25b17fb1bde411e3904573ef8e22b2cb61dc825c210f2aec0d124547fa4b299e"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-light.svg"><img alt="Autofix with [code]smith" src="https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark-3x.png" width="190" height="28"></picture></a>
-<sup><a href="https://app.blacksmith.sh/Summit-EHR/codesmith/summit-ehr/pr/989?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
-
-<!-- codesmith:autofix:disabled -->
-<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->
