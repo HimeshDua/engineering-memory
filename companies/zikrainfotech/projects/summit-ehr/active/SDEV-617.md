@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-617",
   "claimId": "9dc38f91-b265-47e5-a1e4-80dc3c49ce93",
   "startedAt": "2026-11-20T17:35:26.7304520+05:00",
-  "updatedAt": "2026-11-20T17:56:56.5097287+05:00",
+  "updatedAt": "2026-11-20T13:09:48Z",
   "completedAt": null,
-  "fixCount": 4,
+  "fixCount": 7,
   "relatedTaskIds": [],
   "overlapDecision": "Only the patient booking selector (booker-clinic, picker-combobox); PR 977 is guide-video scripts",
   "changeRequest": {
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "fix/sdev-617-booking-selector",
     "title": "fix(booking): filter icons, provider photos, and Any as a placeholder (SDEV-617)",
-    "updatedAt": "2026-11-20T12:56:18Z",
+    "updatedAt": "2026-11-20T13:09:48Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -59,6 +59,9 @@ PR 944 dropped the BookerField icons; Any was a real selected item, and the newe
 2. booker-clinic: provider rows draw ProviderMark (photo or initials) and AnyoneMark for Any provider.
 3. booker-clinic: Any maps to a null value with an empty label, so the field is empty with a muted Any placeholder and picking Any never fills it.
 4. specialty-icon.ts: keyword match from NUCC label to a Hugeicons icon, stethoscope fallback; used in the Specialty list and the closed field.
+5. booking-form: portal self-booking Specialty uses the null-value placeholder and shared SpecialtyOption (booker-meta).
+6. booker-meta BOOKER_LIST: combobox list overrides no-scrollbar with scrollbar-width thin, so the app's hover scrollbar shows.
+7. booker-clinic LaterProviderTimes: cards past the six-provider preview read their own times via IntersectionObserver when near the screen.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -70,6 +73,7 @@ PR 944 dropped the BookerField icons; Any was a real selected item, and the newe
 <!-- engineering-memory:verification:start -->
 - biome check and apps/web tsc clean; public-booking.dom fixture 50 pass, with new placeholder and photo assertions.
 - specialty-icon unit test passes; biome and tsc clean; public-booking.dom 50 pass after the icon change.
+- biome and tsc clean; public-booking.dom 51 pass incl. new later-card test; scrollbar checked headless on :3000. No test renders the portal self-booking form.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -79,6 +83,7 @@ PR 944 dropped the BookerField icons; Any was a real selected item, and the newe
 - 2026-11-20T17:42:25.2460448+05:00 — Commit a6a3e0ba2 on fix/sdev-617-booking-selector; stack on :3000 runs from .worktrees/sdev-617; not pushed.
 - 2026-11-20T17:56:51.8736327+05:00 — After screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-16\SDEV-617-after.png
 - 2026-11-20T17:56:56.5097287+05:00 — PR 993 opened against dev with 7 screenshots; awaiting review.
+- 2026-11-20T18:10:34.1132597+05:00 — Commit 84f2cd479 pushed to PR 993; description updated with the three fixes and a scrollbar shot.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -90,7 +95,11 @@ SDEV-617. Fixes the patient booker's Provider name and Specialty filters.
 - **"Any" is a placeholder.** It used to be a real selected value, so the field showed "Any specialty" as text you could edit. Now "Any" means nothing is selected: the field is empty with a faded "Any …" placeholder, and clicking it gives an empty box to type in. The "Any" rows have an empty label, so picking one never puts "Any …" in the field, not even for a moment.
 - **Specialty icons.** Specialties are free NUCC labels, so `specialty-icon.ts` matches keywords (emergency, radiology, pediatrics, and so on). General care falls back to a stethoscope.
 
-Only the patient booker changes. The staff booking form's Specialty field still shows "Any specialty" as editable text. That is a follow-up.
+- **Portal self-booking Specialty.** The same field in the portal's Book a visit form (`booking-form.tsx`, self-booking only; staff never see it) gets the same placeholder and icons. Both forms draw a specialty row through one shared `SpecialtyOption`.
+- **Dropdown scrollbar.** The shared combobox list hides its scrollbar. The booker's lists now show the app's own thin scrollbar on hover, so a long provider list reads as one that scrolls. The shared combobox is unchanged.
+- **Times past the first six providers.** The page previews open times for six providers at once, to cap requests. Providers 7 and later used to show "Choose More times to check availability". Now each later card reads its own times when it scrolls near the screen, so requests still go only to cards a patient reaches.
+
+There is no test that renders the portal self-booking form; that field is checked through the shared `SpecialtyOption` and the public page tests.
 
 ### Screenshots
 
@@ -109,5 +118,9 @@ Only the patient booker changes. The staff booking form's Specialty field still 
 | Chosen specialty shows its icon |
 |---|
 | <img src="https://github.com/user-attachments/assets/a34bb758-fcfb-4602-b738-7d962c00054b" width="420" alt="Emergency Medicine chosen, ambulance icon in the field"> |
+
+| Long list shows its scrollbar on hover |
+|---|
+| <img src="https://github.com/user-attachments/assets/685cfb52-06a7-444a-aa6b-c8797cb275ab" width="420" alt="Provider list with a thin scrollbar on hover"> |
 
 <!-- engineering-memory:change-description:end -->
