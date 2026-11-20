@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-617",
   "title": "Booking UI fix: selector icons, provider photos, placeholder",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "fix/sdev-617-booking-selector",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-617",
   "claimId": "9dc38f91-b265-47e5-a1e4-80dc3c49ce93",
   "startedAt": "2026-11-20T17:35:26.7304520+05:00",
-  "updatedAt": "2026-11-20T13:18:16Z",
-  "completedAt": null,
+  "updatedAt": "2026-11-20T13:57:23Z",
+  "completedAt": "2026-11-20T13:57:23Z",
   "fixCount": 8,
   "relatedTaskIds": [],
   "overlapDecision": "Only the patient booking selector (booker-clinic, picker-combobox); PR 977 is guide-video scripts",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "993",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/993",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "fix/sdev-617-booking-selector",
     "title": "fix(booking): filter icons, provider photos, and Any as a placeholder (SDEV-617)",
-    "updatedAt": "2026-11-20T13:18:16Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-11-20T13:57:26Z",
+    "mergedAt": "2026-11-20T13:57:23Z",
+    "closedAt": "2026-11-20T13:57:23Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -87,6 +87,7 @@ PR 944 dropped the BookerField icons; Any was a real selected item, and the newe
 - 2026-11-20T17:56:56.5097287+05:00 — PR 993 opened against dev with 7 screenshots; awaiting review.
 - 2026-11-20T18:10:34.1132597+05:00 — Commit 84f2cd479 pushed to PR 993; description updated with the three fixes and a scrollbar shot.
 - 2026-11-20T18:18:37.4251723+05:00 — Commit a56f03d64 pushed to PR 993 with a reopen screenshot.
+- 2026-11-20T13:57:23Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
