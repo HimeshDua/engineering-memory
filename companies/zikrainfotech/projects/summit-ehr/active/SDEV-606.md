@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-606",
   "claimId": "f6a98769-ee3e-4fc5-8aa6-7d46f5665f90",
   "startedAt": "2026-11-19T22:31:57.9475278+05:00",
-  "updatedAt": "2026-11-20T15:19:32.8935308+05:00",
+  "updatedAt": "2026-11-20T16:11:16.3230863+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Guide videos 1 (create a clinic), 2 (set up your clinic) and 9 (patient portal) for the Cedar Ridge series, made with the guide video kit.
+Support and clinic staff get three narrated guide videos: creating a clinic, setting it up, and the patient portal.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -63,6 +63,11 @@ No fixes recorded yet.
 - 2026-11-19T22:31:57.9475278+05:00 — Task claimed.
 - 2026-11-19T22:50:23.5616250+05:00 — Dry runs pass for Video 1 (create clinic, Setup tab) and Video 2 (invite, password, TOTP two-step, all settings pages). Scripts drafted, waiting for approval.
 - 2026-11-20T15:19:32.8935308+05:00 — Video 1 cut done (1 min 44 s), review page published privately; seed script with tests; next Video 2.
+- 2026-11-20T16:10:51.5607380+05:00 — Videos 1, 2 and 9 recorded on the kit stack (production build on :3000) and published as private review pages; Video 1 104 s, Video 2 166 s, Video 9 75 s
+- 2026-11-20T16:10:55.2488919+05:00 — Kit: per-video snapshots from a clean base snapshot, and login false for desk scenes that sign someone in themselves
+- 2026-11-20T16:10:59.8796945+05:00 — Seed scripts/seed-cedar-ridge-demo.mjs has stages created, progress and portal, plus --resend-invite; 20 tests pass
+- 2026-11-20T16:11:04.2474469+05:00 — Found portal bug: on a phone a patient's first message never shows the Sent screen because MessagesPage remounts NewThreadDialog; flagged as a separate task, Video 9 taps Close after Send
+- 2026-11-20T16:11:08.4686124+05:00 — Checks run: bun test scripts/guide-video/tests (14 pass), biome on edited files; nothing pushed; Video 3 check waits for Mariam's draft link
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
