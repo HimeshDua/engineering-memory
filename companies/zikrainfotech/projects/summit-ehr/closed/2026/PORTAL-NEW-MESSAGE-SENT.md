@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "PORTAL-NEW-MESSAGE-SENT",
   "title": "Portal: phone New message shows Sent after the first conversation",
-  "status": "change_open",
+  "status": "superseded",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "fix/portal-new-message-sent",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/portal-new-message-sent",
   "claimId": "cfdcc4f6-f99d-4855-964e-3ab06aa60035",
   "startedAt": "2026-11-20T16:05:16.2860027+05:00",
-  "updatedAt": "2026-11-20T12:21:47Z",
-  "completedAt": null,
+  "updatedAt": "2026-11-20T17:32:09.7592763+05:00",
+  "completedAt": "2026-11-20T17:32:09.7592763+05:00",
   "fixCount": 2,
   "relatedTaskIds": [],
   "overlapDecision": "Listed PRs are a release bump (986), guide video kit (977) and older unrelated work; none touch portal messages-page.tsx",
@@ -82,6 +82,7 @@ MessagesPage rendered NewThreadDialog inside WholePage in the empty-list branch 
 - 2026-11-20T17:15:21.3393049+05:00 — After screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-16\PORTAL-NEW-MESSAGE-SENT-after.png
 - 2026-11-20T17:15:26.4992390+05:00 — Added before/after phone screenshots to PR 989 body; stopped the side web and stack services started for the shots.
 - 2026-11-20T17:21:59.7569874+05:00 — PR 989 Screenshots rebuilt as two titled three-step flows (Before dev, After this PR) with a caption per step.
+- 2026-11-20T17:32:09.7592763+05:00 — Task closed as superseded: Moved under ticket SDEV-539 as record SDEV-539-PORTAL-FIRST-MESSAGE (same branch and PR 989)
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
