@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-606",
   "title": "Record guide videos 1, 2 and 9",
-  "status": "in_progress",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "feat/sdev-606-guide-videos",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-606",
   "claimId": "f6a98769-ee3e-4fc5-8aa6-7d46f5665f90",
   "startedAt": "2026-11-19T22:31:57.9475278+05:00",
-  "updatedAt": "2026-11-20T16:11:16.3230863+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-11-20T21:47:20.3538888+05:00",
+  "completedAt": "2026-11-20T21:47:20.3538888+05:00",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "New guide videos 1, 2 and 9 on the guide video kit; earlier tasks were product fixes, not recordings",
@@ -68,6 +68,8 @@ No fixes recorded yet.
 - 2026-11-20T16:10:59.8796945+05:00 — Seed scripts/seed-cedar-ridge-demo.mjs has stages created, progress and portal, plus --resend-invite; 20 tests pass
 - 2026-11-20T16:11:04.2474469+05:00 — Found portal bug: on a phone a patient's first message never shows the Sent screen because MessagesPage remounts NewThreadDialog; flagged as a separate task, Video 9 taps Close after Send
 - 2026-11-20T16:11:08.4686124+05:00 — Checks run: bun test scripts/guide-video/tests (14 pass), biome on edited files; nothing pushed; Video 3 check waits for Mariam's draft link
+- 2026-11-20T21:47:14.9792747+05:00 — User confirmed videos 1, 2 and 9 complete; shown as done on the week-of-2026-11-16 demo page
+- 2026-11-20T21:47:20.3538888+05:00 — Task closed as completed: Guide videos 1, 2 and 9 recorded and confirmed complete by the user
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
