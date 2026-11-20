@@ -10,7 +10,7 @@
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/portal-new-message-sent`
 - Change request: github #989 (open): https://github.com/Summit-EHR/summit-ehr/pull/989
 - Fixes recorded: 2
-- Updated: 2026-11-20T12:14:28Z
+- Updated: 2026-11-20T12:21:47Z
 
 ## SDEV-606: Record guide videos 1, 2 and 9
 

@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/portal-new-message-sent",
   "claimId": "cfdcc4f6-f99d-4855-964e-3ab06aa60035",
   "startedAt": "2026-11-20T16:05:16.2860027+05:00",
-  "updatedAt": "2026-11-20T12:14:28Z",
+  "updatedAt": "2026-11-20T12:21:47Z",
   "completedAt": null,
   "fixCount": 2,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "fix/portal-new-message-sent",
     "title": "fix(portal): keep the Sent screen after a patient's first message on a phone",
-    "updatedAt": "2026-11-20T12:14:28Z",
+    "updatedAt": "2026-11-20T12:21:47Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -81,6 +81,7 @@ MessagesPage rendered NewThreadDialog inside WholePage in the empty-list branch 
 - 2026-11-20T17:15:16.9654539+05:00 — Before screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-16\PORTAL-NEW-MESSAGE-SENT-before.png
 - 2026-11-20T17:15:21.3393049+05:00 — After screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-16\PORTAL-NEW-MESSAGE-SENT-after.png
 - 2026-11-20T17:15:26.4992390+05:00 — Added before/after phone screenshots to PR 989 body; stopped the side web and stack services started for the shots.
+- 2026-11-20T17:21:59.7569874+05:00 — PR 989 Screenshots rebuilt as two titled three-step flows (Before dev, After this PR) with a caption per step.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -89,15 +90,21 @@ On a phone, a patient with no conversations yet now sees "Sent to your care team
 
 ## Screenshots
 
-Phone width (390 px), a patient with no conversations yet, on the local stack. Same steps on dev and on this branch: Messages, New message, fill in, Send. Both sends returned 201.
+Patient portal on a phone (390 px), for a patient with no conversations yet. Both flows use the same steps, and both sends reached the care team.
 
-| No messages yet | Filled in |
-| --- | --- |
-| <img src="https://github.com/user-attachments/assets/98e85bfa-b7fe-49f6-9d68-73e28f29757b" width="260" alt="Messages page with no messages yet"> | <img src="https://github.com/user-attachments/assets/92181016-f5d7-4e6f-b837-15ad660cd4b1" width="260" alt="New conversation form filled in"> |
+### Before (dev): the form stays open, empty
 
-| After Send: before (dev) | After Send: after (this PR) |
-| --- | --- |
-| <img src="https://github.com/user-attachments/assets/c0c530fb-231e-4b5b-ae41-2c21194ac36e" width="260" alt="Empty New conversation form after a successful send"> | <img src="https://github.com/user-attachments/assets/9d737131-05fa-4fcb-8154-05ff5270d328" width="260" alt="Sent to your care team screen"> |
+| 1. Messages: no messages yet | 2. New message, filled in | 3. After Send |
+| :---: | :---: | :---: |
+| <img src="https://github.com/user-attachments/assets/98e85bfa-b7fe-49f6-9d68-73e28f29757b" width="240" alt="Messages page: no messages yet"> | <img src="https://github.com/user-attachments/assets/92181016-f5d7-4e6f-b837-15ad660cd4b1" width="240" alt="New conversation form filled in"> | <img src="https://github.com/user-attachments/assets/c0c530fb-231e-4b5b-ae41-2c21194ac36e" width="240" alt="After Send: the form is empty and still open"> |
+| Patient taps **New message**. | Topic and message, then **Send**. | ❌ Form is empty and still open. Nothing says it was sent. |
+
+### After (this PR): the patient sees it was sent
+
+| 1. Messages: no messages yet | 2. New message, filled in | 3. After Send |
+| :---: | :---: | :---: |
+| <img src="https://github.com/user-attachments/assets/87cb4b2f-a2cb-4778-abe1-9a35cb3308ed" width="240" alt="Messages page: no messages yet"> | <img src="https://github.com/user-attachments/assets/fbb39ea4-afb5-447b-9dd4-f9c4bfcd3d45" width="240" alt="New conversation form filled in"> | <img src="https://github.com/user-attachments/assets/9d737131-05fa-4fcb-8154-05ff5270d328" width="240" alt="After Send: Sent to your care team"> |
+| Patient taps **New message**. | Topic and message, then **Send**. | ✅ **Sent to your care team.** **Open conversation** opens it. Close shows the list with the new conversation. |
 
 ## What changed
 
@@ -111,5 +118,6 @@ Phone width (390 px), a patient with no conversations yet, on the local stack. S
 - The dialog renders through a portal, so its place in the tree does not change the layout. Only its position for React matters.
 - The "couldn't load your messages" page now carries the dialog too. A `?to=<provider>` link that lands there can open it, which it could not do before.
 - Desktop is unchanged: from `sm` up the dialog closes and opens the new conversation, as before.
+
 
 <!-- engineering-memory:change-description:end -->
