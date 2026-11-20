@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-606",
   "claimId": "f6a98769-ee3e-4fc5-8aa6-7d46f5665f90",
   "startedAt": "2026-11-19T22:31:57.9475278+05:00",
-  "updatedAt": "2026-11-19T22:31:57.9475278+05:00",
+  "updatedAt": "2026-11-20T15:19:32.8935308+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Not recorded yet.
+Guide videos 1 (create a clinic), 2 (set up your clinic) and 9 (patient portal) for the Cedar Ridge series, made with the guide video kit.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -39,7 +39,8 @@ Not established yet.
 
 ## Decisions
 <!-- engineering-memory:decisions:start -->
-- None recorded.
+- Recorded on the kit's own stack (summit-guide-video project, production web on :3000), so the user's summit-ehr data stays untouched.
+- Kit: one snapshot per video (stack.sh save/restore <video>), and desk scenes may set login false to sign in someone who is not a test login.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -60,6 +61,8 @@ No fixes recorded yet.
 ## Progress and handoff
 <!-- engineering-memory:progress:start -->
 - 2026-11-19T22:31:57.9475278+05:00 — Task claimed.
+- 2026-11-19T22:50:23.5616250+05:00 — Dry runs pass for Video 1 (create clinic, Setup tab) and Video 2 (invite, password, TOTP two-step, all settings pages). Scripts drafted, waiting for approval.
+- 2026-11-20T15:19:32.8935308+05:00 — Video 1 cut done (1 min 44 s), review page published privately; seed script with tests; next Video 2.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
