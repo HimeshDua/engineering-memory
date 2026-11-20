@@ -9,8 +9,8 @@
 - Branch: `fix/sdev-617-booking-selector`
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-617`
 - Change request: Not opened
-- Fixes recorded: 0
-- Updated: 2026-11-20T17:35:26.7304520+05:00
+- Fixes recorded: 3
+- Updated: 2026-11-20T17:42:25.2460448+05:00
 
 ## SDEV-606: Record guide videos 1, 2 and 9
 
