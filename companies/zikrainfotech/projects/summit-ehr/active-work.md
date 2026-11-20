@@ -4,13 +4,13 @@
 
 ## SDEV-539-972: Visit summaries table: overlap and clutter (issue 972)
 
-- Status: In Progress
+- Status: Change Open
 - Related tasks: None
 - Branch: `fix/sdev-539-972-summary-table`
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-539-972`
-- Change request: Not opened
+- Change request: github #995 (open): https://github.com/Summit-EHR/summit-ehr/pull/995
 - Fixes recorded: 3
-- Updated: 2026-11-20T22:29:08.5582973+05:00
+- Updated: 2026-11-20T22:30:29.0277422+05:00
 
 ## SDEV-618: Setup Social Media
 
