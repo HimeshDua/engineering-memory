@@ -5,18 +5,29 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-617",
   "title": "Booking UI fix: selector icons, provider photos, placeholder",
-  "status": "in_progress",
+  "status": "change_open",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "fix/sdev-617-booking-selector",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-617",
   "claimId": "9dc38f91-b265-47e5-a1e4-80dc3c49ce93",
   "startedAt": "2026-11-20T17:35:26.7304520+05:00",
-  "updatedAt": "2026-11-20T17:42:25.2460448+05:00",
+  "updatedAt": "2026-11-20T17:56:56.5097287+05:00",
   "completedAt": null,
-  "fixCount": 3,
+  "fixCount": 4,
   "relatedTaskIds": [],
   "overlapDecision": "Only the patient booking selector (booker-clinic, picker-combobox); PR 977 is guide-video scripts",
-  "changeRequest": null
+  "changeRequest": {
+    "provider": "github",
+    "id": "993",
+    "url": "https://github.com/Summit-EHR/summit-ehr/pull/993",
+    "state": "open",
+    "isDraft": false,
+    "sourceBranch": "fix/sdev-617-booking-selector",
+    "title": "fix(booking): filter icons, provider photos, and Any as a placeholder (SDEV-617)",
+    "updatedAt": "2026-11-20T12:56:18Z",
+    "mergedAt": null,
+    "closedAt": null
+  }
 }
 engineering-memory:metadata:end -->
 
@@ -47,6 +58,7 @@ PR 944 dropped the BookerField icons; Any was a real selected item, and the newe
 1. booker-clinic: StethoscopeIcon and Doctor01Icon back on the two BookerFields.
 2. booker-clinic: provider rows draw ProviderMark (photo or initials) and AnyoneMark for Any provider.
 3. booker-clinic: Any maps to a null value with an empty label, so the field is empty with a muted Any placeholder and picking Any never fills it.
+4. specialty-icon.ts: keyword match from NUCC label to a Hugeicons icon, stethoscope fallback; used in the Specialty list and the closed field.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -57,6 +69,7 @@ PR 944 dropped the BookerField icons; Any was a real selected item, and the newe
 ## Verification performed
 <!-- engineering-memory:verification:start -->
 - biome check and apps/web tsc clean; public-booking.dom fixture 50 pass, with new placeholder and photo assertions.
+- specialty-icon unit test passes; biome and tsc clean; public-booking.dom 50 pass after the icon change.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -64,9 +77,37 @@ PR 944 dropped the BookerField icons; Any was a real selected item, and the newe
 - 2026-11-20T17:35:26.7304520+05:00 — Task claimed.
 - 2026-11-20T17:42:17.9289623+05:00 — Before screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-16\SDEV-617-before.png
 - 2026-11-20T17:42:25.2460448+05:00 — Commit a6a3e0ba2 on fix/sdev-617-booking-selector; stack on :3000 runs from .worktrees/sdev-617; not pushed.
+- 2026-11-20T17:56:51.8736327+05:00 — After screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-16\SDEV-617-after.png
+- 2026-11-20T17:56:56.5097287+05:00 — PR 993 opened against dev with 7 screenshots; awaiting review.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
-Not created yet.
+SDEV-617. Fixes the patient booker's Provider name and Specialty filters.
+
+- **Icons back.** PR #944 dropped the field icons but kept their padding, so the text sat indented next to empty space. Provider name has its stethoscope again. Specialty shows the chosen specialty's icon.
+- **Provider photos.** Each provider in the list shows a photo, or initials when there is none. "Any provider" shows a group mark. These are the same marks the staff booking form uses.
+- **"Any" is a placeholder.** It used to be a real selected value, so the field showed "Any specialty" as text you could edit. Now "Any" means nothing is selected: the field is empty with a faded "Any …" placeholder, and clicking it gives an empty box to type in. The "Any" rows have an empty label, so picking one never puts "Any …" in the field, not even for a moment.
+- **Specialty icons.** Specialties are free NUCC labels, so `specialty-icon.ts` matches keywords (emergency, radiology, pediatrics, and so on). General care falls back to a stethoscope.
+
+Only the patient booker changes. The staff booking form's Specialty field still shows "Any specialty" as editable text. That is a follow-up.
+
+### Screenshots
+
+| Before | After |
+|---|---|
+| <img src="https://github.com/user-attachments/assets/c0092f21-1694-4100-a167-fc0b99b75b84" width="420" alt="Before: no field icons, Any as text"> | <img src="https://github.com/user-attachments/assets/f4a6f442-65a9-4a99-8f40-b4922baa314b" width="420" alt="After: field icons and faded Any placeholders"> |
+
+| Provider list with photos | Search picks out the match |
+|---|---|
+| <img src="https://github.com/user-attachments/assets/62358bce-3c63-4af9-a79f-d4b381e53146" width="420" alt="Provider list with photos"> | <img src="https://github.com/user-attachments/assets/28fd5384-97f1-4f9e-b8a0-c05f0e6aee05" width="420" alt="Typing rac shows Rachel Donovan"> |
+
+| No match | Specialty list with icons |
+|---|---|
+| <img src="https://github.com/user-attachments/assets/d5fe0c2f-5a02-402e-aa52-6bc3ea7d46e2" width="420" alt="No matching providers"> | <img src="https://github.com/user-attachments/assets/c7d2da21-2b34-45ad-82bf-f7f414012daf" width="420" alt="Specialty list, each with an icon"> |
+
+| Chosen specialty shows its icon |
+|---|
+| <img src="https://github.com/user-attachments/assets/a34bb758-fcfb-4602-b738-7d962c00054b" width="420" alt="Emergency Medicine chosen, ambulance icon in the field"> |
+
 <!-- engineering-memory:change-description:end -->

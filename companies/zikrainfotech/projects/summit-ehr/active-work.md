@@ -4,13 +4,13 @@
 
 ## SDEV-617: Booking UI fix: selector icons, provider photos, placeholder
 
-- Status: In Progress
+- Status: Change Open
 - Related tasks: None
 - Branch: `fix/sdev-617-booking-selector`
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-617`
-- Change request: Not opened
-- Fixes recorded: 3
-- Updated: 2026-11-20T17:42:25.2460448+05:00
+- Change request: github #993 (open): https://github.com/Summit-EHR/summit-ehr/pull/993
+- Fixes recorded: 4
+- Updated: 2026-11-20T17:56:56.5097287+05:00
 
 ## SDEV-606: Record guide videos 1, 2 and 9
 
