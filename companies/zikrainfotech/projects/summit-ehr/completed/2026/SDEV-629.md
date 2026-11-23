@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-629",
   "title": "Improve the Create clinic dialog",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "feat/sdev-629-create-clinic-dialog",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-629",
   "claimId": "8805d7e3-6c68-4272-b0b9-de97c170f879",
   "startedAt": "2026-11-23T17:32:13.7532103+05:00",
-  "updatedAt": "2026-11-23T14:50:57Z",
-  "completedAt": null,
+  "updatedAt": "2026-11-23T15:34:48Z",
+  "completedAt": "2026-11-23T15:34:48Z",
   "fixCount": 6,
   "relatedTaskIds": [],
   "overlapDecision": "No open PR touches the admin Create clinic dialog; matches are unrelated branches",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "998",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/998",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "feat/sdev-629-create-clinic-dialog",
     "title": "SDEV-629: Create clinic dialog in sections with even rows and a pinned footer",
-    "updatedAt": "2026-11-23T14:50:57Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-11-23T15:34:51Z",
+    "mergedAt": "2026-11-23T15:34:48Z",
+    "closedAt": "2026-11-23T15:34:48Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -83,6 +83,7 @@ The dialog reused Settings field widths but left out Phone type and Website, so 
 - 2026-11-23T17:50:12.2504748+05:00 — Local stack had been started from the removed sdev-617 worktree; recreated postgres, garage and medplum-server from the main checkout compose (data in named volumes kept).
 - 2026-11-23T18:24:58.0520083+05:00 — Ready for review: PR 998, CI green on d33d256.
 - 2026-11-23T19:51:11.9363376+05:00 — Review comment from abdullahz360 fixed in cf66f0323 and replied; CI watch on.
+- 2026-11-23T15:34:48Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

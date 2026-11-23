@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-623",
   "claimId": "a985c738-eb6e-412b-9a11-ae13f1953856",
   "startedAt": "2026-11-23T17:41:46.8090925+05:00",
-  "updatedAt": "2026-11-23T19:45:57.1986081+05:00",
+  "updatedAt": "2026-11-23T22:31:15.3762704+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -82,6 +82,19 @@ No fixes recorded yet.
 - 2026-11-23T19:38:55.8075845+05:00 — Codex review (Sol/medium) of the composer: fixed a lookup error hidden by No patient and missing focus rings on Title and Details; rejected the Next week change, which would make it equal Tomorrow on Sundays
 - 2026-11-23T19:38:59.7506871+05:00 — Composer committed as cec79fec8; tsc, biome and inbox + tasks-module DOM tests (79) pass
 - 2026-11-23T19:39:03.8705226+05:00 — Referral list prototype published with Today, A quiet rows, B by next step (pick) and C progress rows
+- 2026-11-23T20:03:12.1020587+05:00 — Commit b68555e55: referral list grouped by next step (Needs action, Waiting, Drafts, Closed folded) and the referral detail next-step card; Cancel moved to a menu; letter starts closed.
+- 2026-11-23T20:03:20.1736081+05:00 — Codex focused review found 2 real issues (Closed fold hid the auto-opened row; row slides replayed after the narrow-screen detail); both fixed. Checks: tsc, biome, 149 referral DOM tests and 60 referral logic tests pass.
+- 2026-11-23T20:10:57.4975026+05:00 — After screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-23\SDEV-623-referrals-after.png
+- 2026-11-23T20:11:03.9690186+05:00 — After screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-23\SDEV-623-referrals-after-2.png
+- 2026-11-23T20:12:18.2726296+05:00 — Commit 69e05cf94: an incoming referral waiting to be accepted now says a provider or clinic admin accepts it, for readers who cannot (found in the after screenshot).
+- 2026-11-23T20:24:02.3278516+05:00 — Commit f4edb4ef3: Faxes list grouped by next step (Needs action, Sending, Done folded), sharing the referral section header and row slides; Codex review found 3 real issues (focus return from a folded row, missing status, page count in the row name), all fixed; 85 list tests pass.
+- 2026-11-23T20:24:11.4934153+05:00 — Referral detail calmer prototype for review: https://claude.ai/artifact/SB9M6GV92PCF75zmh74mQE (one amber line, document picker for Attach report, Change visit date in the menu).
+- 2026-11-23T20:35:38.7323916+05:00 — Commit 724de6b17: calmer referral next step (grey or amber card, Attach report as a chart-document list with drop zone, Change visit date in the menu, Urgent flag, outline Call, no repeated late date); Codex review found 1 real issue (unsupported dropped files vanished), fixed; 112 tests pass.
+- 2026-11-23T20:35:44.3760687+05:00 — Fax detail calmer prototype for review: https://claude.ai/artifact/3n8bEycQeuhbvWPj8MUZjp (next-step card on fax pages, File fax in the card, Done newest first).
+- 2026-11-23T20:41:55.9886653+05:00 — Fax detail next-step card (to file, not confirmed, not delivered, sending); header calmer; Done newest first with grey flag; Codex found one real issue (double cards on odd inbound statuses), fixed; commit a46dd8463, on :3000
+- 2026-11-23T21:06:14.3926056+05:00 — Tasks moved into the fax/referral frame: no tiles, flag rows, amber late, Needs action/In progress/Waiting/Done sections, RecordSummary header, next-step card, self-harm alert with Hand off to a clinician; Codex found 2 real issues (Done view hidden from j/k, hidden tabbable link in chart), fixed; commit aaecc9c99, on :3000
+- 2026-11-23T22:17:43.8721817+05:00 — Detail frame from the v8 prototype: shared detail-frame.tsx (action bar with path, n/N, prev/next, primary last with E; facts column with Property rows). Tasks use it via InboxDetail frame prop; chart keeps the old layout. Faxes and referrals in progress.
+- 2026-11-23T22:31:15.3762704+05:00 — Committed 8273f3259 (side menu) and 112f53aa1 (detail frame for tasks, faxes, referrals). Codex review: real bug fixed (keys acted on picked, not shown task); referral strong action left in its next-step card on purpose. Checks: tsc, biome, 374/374 inbox DOM tests. Copied to :3000 at the user request; backup in .tmp/scratch/backup-3000-sdev-623-2224.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
