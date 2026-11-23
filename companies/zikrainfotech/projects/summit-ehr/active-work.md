@@ -4,13 +4,13 @@
 
 ## SDEV-539-984: Highlight minor patients in the list and chart (issue 984)
 
-- Status: In Progress
+- Status: Change Open
 - Related tasks: None
 - Branch: `fix/sdev-539-984-minor-patients`
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-539-984`
-- Change request: Not opened
+- Change request: github #1001 (open): https://github.com/Summit-EHR/summit-ehr/pull/1001
 - Fixes recorded: 4
-- Updated: 2026-11-23T18:38:56.5329470+05:00
+- Updated: 2026-11-23T13:52:54Z
 
 ## SDEV-629: Improve the Create clinic dialog
 
