@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-623",
   "claimId": "a985c738-eb6e-412b-9a11-ae13f1953856",
   "startedAt": "2026-11-23T17:41:46.8090925+05:00",
-  "updatedAt": "2026-11-23T17:41:46.8090925+05:00",
+  "updatedAt": "2026-11-23T17:45:33.2226893+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -29,7 +29,7 @@ Not recorded yet.
 
 ## Problem
 <!-- engineering-memory:problem:start -->
-Not recorded yet.
+Inbox navigation is a tab bar plus a row of view chips plus per-record chips; views are hard to scan and the head wraps.
 <!-- engineering-memory:problem:end -->
 
 ## Root cause
@@ -39,7 +39,10 @@ Not established yet.
 
 ## Decisions
 <!-- engineering-memory:decisions:start -->
-- None recorded.
+- Follow the Summit Inbox Redesign canvas: views column (New, Mine, My role, Waiting, Asked by me, Records with sub-filters, Closed, Task kinds, Away), list head = title, count, search.
+- User chose full canvas scope: record filters move into the column via a filter URL param, touching faxes, referrals and messages views.
+- Main menu folds to its rail on /inbox; opening it there is a page-local choice, not persisted.
+- Inbox opens on Mine when it has open work, else My role.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
