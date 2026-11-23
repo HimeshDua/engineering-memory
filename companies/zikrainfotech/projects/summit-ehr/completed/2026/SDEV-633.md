@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-633",
   "title": "Changelog UI improve: timeline layout for What's new",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "feat/sdev-633-changelog-timeline",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-633",
   "claimId": "96aa52b2-1971-4f76-b8f2-72c7c3e8527a",
   "startedAt": "2026-11-23T17:57:29.9768660+05:00",
-  "updatedAt": "2026-11-23T18:23:10.3154088+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-11-23T14:37:48Z",
+  "completedAt": "2026-11-23T14:37:48Z",
   "fixCount": 4,
   "relatedTaskIds": [],
   "overlapDecision": "No open PR or active task touches apps/web changelog or whats-new; matches are unrelated branches",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "999",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/999",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "feat/sdev-633-changelog-timeline",
     "title": "SDEV-633: What's new as a timeline, with bold note titles and a version list on wide screens",
-    "updatedAt": "2026-11-23T13:07:24Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-11-23T14:37:51Z",
+    "mergedAt": "2026-11-23T14:37:48Z",
+    "closedAt": "2026-11-23T14:37:48Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -87,6 +87,8 @@ Not established yet.
 - 2026-11-23T18:08:48.0810810+05:00 — Dialog before/after: C:\Users\User\Pictures\demo-shots\week-of-2026-11-23\SDEV-633-before-dialog.png and SDEV-633-after-dialog.png
 - 2026-11-23T18:08:51.6562896+05:00 — PR 999 opened with before/after screenshots in the description
 - 2026-11-23T18:23:10.3154088+05:00 — Ready for review: PR 999 waits on a reviewer
+- 2026-11-23T19:51:42.9984144+05:00 — PR 999 merged into dev on 2026-11-23; task complete
+- 2026-11-23T14:37:48Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

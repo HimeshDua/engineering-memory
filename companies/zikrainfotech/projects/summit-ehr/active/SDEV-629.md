@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-629",
   "claimId": "8805d7e3-6c68-4272-b0b9-de97c170f879",
   "startedAt": "2026-11-23T17:32:13.7532103+05:00",
-  "updatedAt": "2026-11-23T19:51:11.9363376+05:00",
+  "updatedAt": "2026-11-23T14:50:57Z",
   "completedAt": null,
   "fixCount": 6,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/sdev-629-create-clinic-dialog",
     "title": "SDEV-629: Create clinic dialog in sections with even rows and a pinned footer",
-    "updatedAt": "2026-11-23T12:49:47Z",
+    "updatedAt": "2026-11-23T14:50:57Z",
     "mergedAt": null,
     "closedAt": null
   }

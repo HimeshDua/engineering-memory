@@ -10,7 +10,7 @@
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-629`
 - Change request: github #998 (open): https://github.com/Summit-EHR/summit-ehr/pull/998
 - Fixes recorded: 6
-- Updated: 2026-11-23T19:51:11.9363376+05:00
+- Updated: 2026-11-23T14:50:57Z
 
 ## SDEV-623: Inbox Improvements
 
@@ -30,17 +30,7 @@
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-539-984`
 - Change request: github #1001 (open): https://github.com/Summit-EHR/summit-ehr/pull/1001
 - Fixes recorded: 4
-- Updated: 2026-11-23T18:56:31.9955750+05:00
-
-## SDEV-633: Changelog UI improve: timeline layout for What's new
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `feat/sdev-633-changelog-timeline`
-- Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-633`
-- Change request: github #999 (open): https://github.com/Summit-EHR/summit-ehr/pull/999
-- Fixes recorded: 4
-- Updated: 2026-11-23T18:23:10.3154088+05:00
+- Updated: 2026-11-23T14:37:37Z
 
 ## SDEV-618: Setup Social Media
 
