@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-629",
   "claimId": "8805d7e3-6c68-4272-b0b9-de97c170f879",
   "startedAt": "2026-11-23T17:32:13.7532103+05:00",
-  "updatedAt": "2026-11-23T18:24:58.0520083+05:00",
+  "updatedAt": "2026-11-23T19:51:11.9363376+05:00",
   "completedAt": null,
-  "fixCount": 5,
+  "fixCount": 6,
   "relatedTaskIds": [],
   "overlapDecision": "No open PR touches the admin Create clinic dialog; matches are unrelated branches",
   "changeRequest": {
@@ -60,6 +60,7 @@ The dialog reused Settings field widths but left out Phone type and Website, so 
 3. Focus moves to the first invalid field after Create or Retry
 4. Closing with typed details opens the existing UnsavedWorkDialog, nested in the dialog
 5. Dialog widened to 48rem so a long office email fits beside its check
+6. Review: closing guard now uses useUnsavedWork, so Back, links, clinic switch and reload also ask
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -81,6 +82,7 @@ The dialog reused Settings field widths but left out Phone type and Website, so 
 - 2026-11-23T17:49:51.3997773+05:00 — After screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-23\SDEV-629-after.png
 - 2026-11-23T17:50:12.2504748+05:00 — Local stack had been started from the removed sdev-617 worktree; recreated postgres, garage and medplum-server from the main checkout compose (data in named volumes kept).
 - 2026-11-23T18:24:58.0520083+05:00 — Ready for review: PR 998, CI green on d33d256.
+- 2026-11-23T19:51:11.9363376+05:00 — Review comment from abdullahz360 fixed in cf66f0323 and replied; CI watch on.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
