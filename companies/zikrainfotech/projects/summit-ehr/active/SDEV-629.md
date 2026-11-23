@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-629",
   "claimId": "8805d7e3-6c68-4272-b0b9-de97c170f879",
   "startedAt": "2026-11-23T17:32:13.7532103+05:00",
-  "updatedAt": "2026-11-23T12:49:47Z",
+  "updatedAt": "2026-11-23T18:24:58.0520083+05:00",
   "completedAt": null,
   "fixCount": 5,
   "relatedTaskIds": [],
@@ -80,6 +80,7 @@ The dialog reused Settings field widths but left out Phone type and Website, so 
 - 2026-11-23T17:42:18.4122961+05:00 — Before screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-23\SDEV-629-before.png
 - 2026-11-23T17:49:51.3997773+05:00 — After screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-23\SDEV-629-after.png
 - 2026-11-23T17:50:12.2504748+05:00 — Local stack had been started from the removed sdev-617 worktree; recreated postgres, garage and medplum-server from the main checkout compose (data in named volumes kept).
+- 2026-11-23T18:24:58.0520083+05:00 — Ready for review: PR 998, CI green on d33d256.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
