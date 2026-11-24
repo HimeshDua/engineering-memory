@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-623",
   "claimId": "a985c738-eb6e-412b-9a11-ae13f1953856",
   "startedAt": "2026-11-23T17:41:46.8090925+05:00",
-  "updatedAt": "2026-11-24T21:16:06.8865071+05:00",
+  "updatedAt": "2026-11-24T23:10:27.9725525+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -137,6 +137,12 @@ No fixes recorded yet.
 - 2026-11-24T20:34:38.3502663+05:00 — PR video published to PR 1010 description (head 9a5931fc3)
 - 2026-11-24T21:16:00.1298203+05:00 — Away banner fix committed on umbrella (428983cbb), not pushed: stacked line, note and End early in the narrow column.
 - 2026-11-24T21:16:06.8865071+05:00 — Split paused: local branches feat/sdev-623-split-1-tasks, -2-composers, -3-records, -4-views; tip equals umbrella; nothing pushed, no PRs yet.
+- 2026-11-24T21:50:35.8712826+05:00 — Task pane says each fact once (feee872d6): kicker, two-step bar, Created, patient name and lone history line dropped in the framed pane; referral task uses the shared attachments list and an Open referral link. Codex review found nothing; inbox and referral-job tests pass.
+- 2026-11-24T22:07:44.0689722+05:00 — Record actions moved beside the title; breadcrumb strip and 1/1 arrows removed (b044d0070); user approved on :3000
+- 2026-11-24T22:44:45.8900882+05:00 — Calmer layout (1944741c4): views fold to an icon rail ([), facts row under the title with Details panel on request (i), search icon (/); one ListHead replaces 4 list heads; Codex review found 3 issues (remount lost note, search hid New, Esc focus), all fixed; 403 inbox tests pass
+- 2026-11-24T23:00:06.0818852+05:00 — User approved on :3000 (785cf6da2): views column open by default (fold kept), facts as plain text under the title line, Details panel on request (i), search field beside the open column and icon only when folded/narrow
+- 2026-11-24T23:09:50.5603175+05:00 — User approved (198759a8d): Details panel opens by default at 2200px+ until the reader chooses, animates its column width, and gives way to the facts row on narrow record panes
+- 2026-11-24T23:10:27.9725525+05:00 — Live status 2026-11-24: PR 1010 open, checks green, waiting for review.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
