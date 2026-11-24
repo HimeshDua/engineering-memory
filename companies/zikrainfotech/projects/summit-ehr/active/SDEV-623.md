@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-623",
   "claimId": "a985c738-eb6e-412b-9a11-ae13f1953856",
   "startedAt": "2026-11-23T17:41:46.8090925+05:00",
-  "updatedAt": "2026-11-24T17:42:43.9590274+05:00",
+  "updatedAt": "2026-11-24T14:48:06Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/sdev-623-inbox-views",
     "title": "SDEV-623: Inbox redesign",
-    "updatedAt": "2026-11-24T12:42:26Z",
+    "updatedAt": "2026-11-24T14:48:06Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -123,6 +123,15 @@ No fixes recorded yet.
 - 2026-11-24T16:50:55.4154095+05:00 — Referral bar Call is an icon link with the number in its tooltip and name.
 - 2026-11-24T17:40:37.7086381+05:00 — Pushed feat/sdev-623-inbox-views (39 commits): filter chips, message header, tinted Status chips; no PR yet
 - 2026-11-24T17:42:43.9590274+05:00 — Opened umbrella PR 1010 into dev; to be split before merge
+- 2026-11-24T18:02:40.1513717+05:00 — Views column: record statuses now open and fold with a 200 ms Base UI height transition (option D picked from the views-column prototype); measured smooth on :3000.
+- 2026-11-24T18:06:32.8025709+05:00 — CI validate failed on 2 unhandled errors after fax-note-picker.dom.test (popover close rendered after teardown); test now flushes and asserts the picker closed. Pushed e7f903ebd.
+- 2026-11-24T18:16:12.5353209+05:00 — Referral stepper option A: Report short label in the stepper, dates never wrap, step marks top-aligned, current strip solid in its tone (shared StepBar; dark tint read grey). Checked on :3000 in both themes.
+- 2026-11-24T18:27:11.9376489+05:00 — Away from messages polish: header and rows share one edge, regular-weight choices, month named once (Nov 24-25), calendar view sized by the calendar with an inset footer. Hand off menu unchanged: the duplicate name is two separate local staff profiles.
+- 2026-11-24T19:05:29.2355180+05:00 — Hand off menu: people show their staff photo (initials until one is added) and teams show the Settings role icon at the same 20px size.
+- 2026-11-24T19:45:56.4501818+05:00 — Empty states: wide Inbox pane shows Summi card with reason and next step; list keeps one line; narrow unchanged (tasks, faxes, referrals, messages)
+- 2026-11-24T19:46:01.3824236+05:00 — New task now opens a view that lists it (current, own queue, Asked by me, All) and clears search and filters; referrals already landed in their status
+- 2026-11-24T19:46:05.8348017+05:00 — Codex focused review found 2 real issues (hidden refresh error, filtered-out new task); both fixed. Checks: tsc, biome, inbox tests 389 pass, :3000 shots and a real task and referral create
+- 2026-11-24T19:48:17.8427587+05:00 — Pushed e14496981 and 9cfce023e to PR 1010; PR body lists empty states, new-task landing and Hand off photos
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -131,14 +140,32 @@ The Inbox gets one layout for every kind of work. A views column sits beside the
 
 This is the umbrella PR for reviewing the whole redesign in one diff. It will be split into smaller PRs, and only those merge.
 
+## Screenshots
+
+Filters that are on, as chips under the search:
+
+<img width="1440" alt="Referrals list with two filter chips, Clear and 8 of 8" src="https://github.com/user-attachments/assets/6ffc70ae-fb30-4bff-a999-1a25ce090308" />
+
+A task's facts, with Status as a tinted label and a late due date in dark text:
+
+<img width="1440" alt="Open task with a grey Not started status and 6 days late" src="https://github.com/user-attachments/assets/c56d1dcf-f3c4-4069-ba1b-326295905e11" />
+
+The conversation header in the Inbox: topic and wait, an empty face, the padlock, then Take:
+
+<img width="734" alt="Conversation header with Waiting 4 d, an unassigned face, a padlock and Take" src="https://github.com/user-attachments/assets/ecf92363-9a03-44fb-8709-2ca13b1d64bf" />
+
 ## What changed
 
 **Navigation and lists**
 - A views column replaces the tab bar and view chips. Each view shows its count, and a record's statuses live there too. The main menu starts as its rail on /inbox.
+- A record's statuses grow open under it as it opens, and fold away as another opens, instead of snapping.
+- Away from messages: its text lines up on one edge, a span names its month once (Nov 24–25), and the Other dates view is as wide as its calendar.
 - One New menu replaces the per-view New buttons. New task, Send fax and New referral open as composers.
 - Rows for tasks, faxes and referrals share one layout: the patient first, then the task or office, with who has it as a face. Late reads dark and bold; amber is kept for urgent.
 - Lists have no group headings. Rows say where they stand on their own, and closed work waits behind one "Show N closed" button.
 - Messages list the longest wait first, then answered conversations, newest first.
+- Empty lists: on a wide Inbox the pane beside the list shows Summi on a card with the reason and the next step, and the list keeps one short line. A narrow Inbox keeps the full empty state in the list.
+- A new task opens in a view that lists it (this one, its own queue, Asked by me, or All), with search and filters cleared.
 
 **Filters**
 - The filter sits beside search and covers tasks, faxes and referrals. A record status chosen in the views column is kept in the address.
@@ -149,7 +176,9 @@ This is the umbrella PR for reviewing the whole redesign in one diff. It will be
 - Tasks, faxes and referrals share a frame: an action bar with the one strong next step (on E), and the facts in a column beside the record.
 - Referrals and faxes are grouped by next step, with a next-step card. A referral says each fact once, and its history and letter are folded.
 - Status in the facts is a tinted label: grey not started, blue under way, amber waiting, green done. List rows keep their quiet mark.
+- The referral stepper keeps each step's name and date on one line ("Report" under the stepper), and its current step reads blue in both themes.
 - Quiet actions (Cancel, Waiting on, Change visit date, Call) are icon buttons named by tooltips.
+- Hand off shows each person's photo and each team's role mark, so names start on one edge.
 
 **Conversation header (Inbox only)**
 - Under the patient's name: the topic and how long they have waited. A link opens their chart.
@@ -164,6 +193,9 @@ This is the umbrella PR for reviewing the whole redesign in one diff. It will be
 - A message row counts the wait from the reply Task's `authoredOn`. A closed conversation shows no wait.
 - `waited()` moved from the Inbox message row to `components/messaging/message-time.ts`, so the shared conversation header can use it without importing from the app folder.
 - Handbook pages for the Inbox and messaging are updated to match.
+- The shared step bar now fills the current step solid in its tone, not a 40% tint. In dark mode the tint mixed into a translucent track and read grey. This also changes intake, paperwork and visit review steps.
+- The fax note picker test now waits for the picker to close, so no render runs after its window is torn down.
+- The empty pane shows only when the detail pane has a width, the same check Messages uses to open its first conversation. Tests have no layout, so they keep the narrow path; one fax test stubs a width to cover the wide one.
 
 <!-- codesmith:footer -->
 ---
@@ -172,4 +204,7 @@ This is the umbrella PR for reviewing the whole redesign in one diff. It will be
 
 <!-- codesmith:autofix:disabled -->
 <!-- /codesmith:footer -->
+
+
+
 <!-- engineering-memory:change-description:end -->
