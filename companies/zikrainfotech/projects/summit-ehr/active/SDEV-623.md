@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-623",
   "claimId": "a985c738-eb6e-412b-9a11-ae13f1953856",
   "startedAt": "2026-11-23T17:41:46.8090925+05:00",
-  "updatedAt": "2026-11-24T14:48:06Z",
+  "updatedAt": "2026-11-24T15:07:16Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/sdev-623-inbox-views",
     "title": "SDEV-623: Inbox redesign",
-    "updatedAt": "2026-11-24T14:48:06Z",
+    "updatedAt": "2026-11-24T15:07:16Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -132,6 +132,7 @@ No fixes recorded yet.
 - 2026-11-24T19:46:01.3824236+05:00 — New task now opens a view that lists it (current, own queue, Asked by me, All) and clears search and filters; referrals already landed in their status
 - 2026-11-24T19:46:05.8348017+05:00 — Codex focused review found 2 real issues (hidden refresh error, filtered-out new task); both fixed. Checks: tsc, biome, inbox tests 389 pass, :3000 shots and a real task and referral create
 - 2026-11-24T19:48:17.8427587+05:00 — Pushed e14496981 and 9cfce023e to PR 1010; PR body lists empty states, new-task landing and Hand off photos
+- 2026-11-24T20:03:48.9903807+05:00 — Dedupe 9a5931fc3: useDetailPane, loadFailed, durationWords, isLongWait, UrgentFlag, ComposerHeader in New task, unused exports dropped; 140+/209-; 443 tests pass; Codex focused review no findings
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
