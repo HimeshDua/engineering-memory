@@ -4,13 +4,13 @@
 
 ## SDEV-623: Inbox Improvements
 
-- Status: In Progress
+- Status: Change Open
 - Related tasks: None
 - Branch: `feat/sdev-623-inbox-views`
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-623`
-- Change request: Not opened
+- Change request: github #1010 (open): https://github.com/Summit-EHR/summit-ehr/pull/1010
 - Fixes recorded: 0
-- Updated: 2026-11-23T22:31:15.3762704+05:00
+- Updated: 2026-11-24T17:42:43.9590274+05:00
 
 ## SDEV-618: Setup Social Media
 

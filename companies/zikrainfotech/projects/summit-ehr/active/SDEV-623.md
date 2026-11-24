@@ -5,18 +5,29 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-623",
   "title": "Inbox Improvements",
-  "status": "in_progress",
+  "status": "change_open",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "feat/sdev-623-inbox-views",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-623",
   "claimId": "a985c738-eb6e-412b-9a11-ae13f1953856",
   "startedAt": "2026-11-23T17:41:46.8090925+05:00",
-  "updatedAt": "2026-11-23T22:31:15.3762704+05:00",
+  "updatedAt": "2026-11-24T17:42:43.9590274+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "No open PR touches the inbox; matching branches are merged past work. New views-column navigation.",
-  "changeRequest": null
+  "changeRequest": {
+    "provider": "github",
+    "id": "1010",
+    "url": "https://github.com/Summit-EHR/summit-ehr/pull/1010",
+    "state": "open",
+    "isDraft": false,
+    "sourceBranch": "feat/sdev-623-inbox-views",
+    "title": "SDEV-623: Inbox redesign",
+    "updatedAt": "2026-11-24T12:42:26Z",
+    "mergedAt": null,
+    "closedAt": null
+  }
 }
 engineering-memory:metadata:end -->
 
@@ -95,9 +106,70 @@ No fixes recorded yet.
 - 2026-11-23T21:06:14.3926056+05:00 — Tasks moved into the fax/referral frame: no tiles, flag rows, amber late, Needs action/In progress/Waiting/Done sections, RecordSummary header, next-step card, self-harm alert with Hand off to a clinician; Codex found 2 real issues (Done view hidden from j/k, hidden tabbable link in chart), fixed; commit aaecc9c99, on :3000
 - 2026-11-23T22:17:43.8721817+05:00 — Detail frame from the v8 prototype: shared detail-frame.tsx (action bar with path, n/N, prev/next, primary last with E; facts column with Property rows). Tasks use it via InboxDetail frame prop; chart keeps the old layout. Faxes and referrals in progress.
 - 2026-11-23T22:31:15.3762704+05:00 — Committed 8273f3259 (side menu) and 112f53aa1 (detail frame for tasks, faxes, referrals). Codex review: real bug fixed (keys acted on picked, not shown task); referral strong action left in its next-step card on purpose. Checks: tsc, biome, 374/374 inbox DOM tests. Copied to :3000 at the user request; backup in .tmp/scratch/backup-3000-sdev-623-2224.
+- 2026-11-23T22:54:42.2958046+05:00 — f01ed51e0 referral strong step in bar; calmer referral record and rows committed after Codex review (real finding fixed: inbound letter had no attachment row). Referral tests all pass. On :3000.
+- 2026-11-23T23:24:17.7184969+05:00 — Long lists: statuses moved into the views column (one status per list), filter menu beside search with facet counts; Codex review found 4 real issues (link status past loaded pages, new record under old status, Only counts, Specialty hiding), all fixed with tests; 203 affected tests pass
+- 2026-11-23T23:34:31.6074504+05:00 — Task list gets the same filter button (Kind, Assigned to, Urgent/Overdue), per-view picks; Task kinds fold removed from views column; Codex found 1 real issue (picks returned on revisiting a view), fixed with test
+- 2026-11-24T00:46:00.2040453+05:00 — Task bar: Cancel task and Booked elsewhere are quiet word buttons, no more-menu (8c2f56a04)
+- 2026-11-24T00:46:05.9668642+05:00 — Referral bar: Change visit date and Cancel referral are quiet word buttons, no more-menu (b325f78dc)
+- 2026-11-24T14:21:12.2778726+05:00 — Prototype: Send fax and New referral as composers (A compact, B paper beside), https://claude.ai/artifact/JwkzvazUYKzu7B6uoxUerk; no code yet
+- 2026-11-24T14:58:56.1980907+05:00 — Send fax and New referral rebuilt as compact composers (layout A) sharing composer-parts.tsx; Codex review found 2 real issues (hidden documents load failure, dangling aria-describedby), both fixed; 210 tests pass across 7 suites; copied to :3000.,Task bar Cancel task / Waiting on and referral bar Change visit date / Cancel referral are icon buttons with tooltips.
+- 2026-11-24T15:18:28.2951250+05:00 — Prototype: a late task says late 3 times (row, amber next-step card, Due); 4 options to say it once in the detail, published as an artifact; awaiting pick.
+- 2026-11-24T15:55:00.0422987+05:00 — Fax and referral rows now share the task row layout (shared LIST_ROW classes, one blue selection, late in amber); a fax with a patient leads with them and says From/To office below.
+- 2026-11-24T16:04:51.1776043+05:00 — Late times in Inbox and chart task lists and referral rows now read dark and bold (option A); amber kept for the urgent flag. Detail Due property unchanged.
+- 2026-11-24T16:06:05.5727291+05:00 — Fax rows: Not confirmed status word reads dark in the list, not amber; red kept for Not delivered, amber for the urgent flag.
+- 2026-11-24T16:15:54.6304089+05:00 — Fax rows say how late their open job is (file-fax, retry-fax), dark like tasks; unconfirmed faxes have no job and keep their date. List titles hidden beside the views column; narrow screens keep the views button.
+- 2026-11-24T16:38:07.5404935+05:00 — Inbox task lists no longer draw group headings (decision: no in-list separators in any Inbox list); rows say In progress / Waiting themselves; closed work behind one Show N closed button.
+- 2026-11-24T16:50:50.7872931+05:00 — Messages list: longest wait first (reply-owed Task, open threads only), then answered newest first; two-line MessageRow with owner face; chart keeps the shared ConversationRow. Codex review found 3 real issues (closed threads waiting, partial previews, auto-open timing), all fixed.
+- 2026-11-24T16:50:55.4154095+05:00 — Referral bar Call is an icon link with the number in its tooltip and name.
+- 2026-11-24T17:40:37.7086381+05:00 — Pushed feat/sdev-623-inbox-views (39 commits): filter chips, message header, tinted Status chips; no PR yet
+- 2026-11-24T17:42:43.9590274+05:00 — Opened umbrella PR 1010 into dev; to be split before merge
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
-Not created yet.
+The Inbox gets one layout for every kind of work. A views column sits beside the list, each list row reads the same way, and each open record has an action bar above it with its facts in a column beside it. Staff see what needs them first and act on it in one place.
+
+This is the umbrella PR for reviewing the whole redesign in one diff. It will be split into smaller PRs, and only those merge.
+
+## What changed
+
+**Navigation and lists**
+- A views column replaces the tab bar and view chips. Each view shows its count, and a record's statuses live there too. The main menu starts as its rail on /inbox.
+- One New menu replaces the per-view New buttons. New task, Send fax and New referral open as composers.
+- Rows for tasks, faxes and referrals share one layout: the patient first, then the task or office, with who has it as a face. Late reads dark and bold; amber is kept for urgent.
+- Lists have no group headings. Rows say where they stand on their own, and closed work waits behind one "Show N closed" button.
+- Messages list the longest wait first, then answered conversations, newest first.
+
+**Filters**
+- The filter sits beside search and covers tasks, faxes and referrals. A record status chosen in the views column is kept in the address.
+- Filters that are on show as chips under the search, each with an x. Clear appears with two or more. The row stays on one line: chips shorten, and more than three are counted as "+N".
+- The menu uses checkboxes on the left with counts beside them.
+
+**Open records**
+- Tasks, faxes and referrals share a frame: an action bar with the one strong next step (on E), and the facts in a column beside the record.
+- Referrals and faxes are grouped by next step, with a next-step card. A referral says each fact once, and its history and letter are folded.
+- Status in the facts is a tinted label: grey not started, blue under way, amber waiting, green done. List rows keep their quiet mark.
+- Quiet actions (Cancel, Waiting on, Change visit date, Call) are icon buttons named by tooltips.
+
+**Conversation header (Inbox only)**
+- Under the patient's name: the topic and how long they have waited. A link opens their chart.
+- On the right: who has the reply (an empty face when no one does), a padlock for Close, then Take.
+- The patient chart's Messages tab keeps its header. It shares the new Take and padlock icons.
+
+## Review notes
+
+- The filter's shared menu rule tints checked items blue and paints their icons blue. The filter overrides that inside its own menu only, so its tick stays visible. Other menus are unchanged.
+- The Status label and "Not started" apply only where an Assigned to fact sits beside it. The word comes from the existing `standing()` helper, called with `named` set to false.
+- A referral's sent, delivered and booked stages read blue, not amber: they are normal progress, not trouble.
+- A message row counts the wait from the reply Task's `authoredOn`. A closed conversation shows no wait.
+- `waited()` moved from the Inbox message row to `components/messaging/message-time.ts`, so the shared conversation header can use it without importing from the app folder.
+- Handbook pages for the Inbox and messaging are updated to match.
+
+<!-- codesmith:footer -->
+---
+<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1798116146&installation_model_id=432349&pr_number=1010&ref=codesmith_pr_footer&repository=Summit-EHR%2Fsummit-ehr&return_to=https%3A%2F%2Fgithub.com%2FSummit-EHR%2Fsummit-ehr%2Fpull%2F1010&variant=start_proof&signature=e799cc71c6308aeb19d96dd9338ab8ebec4f78af2a77f79ef714257cd1f95455"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-start-proof-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-start-proof-v2-light.svg"><img alt="Start Proof" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-start-proof-v2-dark-3x.png" width="108" height="28"></picture></a>
+<sup><a href="https://app.blacksmith.sh/Summit-EHR/codesmith/summit-ehr/pr/1010?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
+
+<!-- codesmith:autofix:disabled -->
+<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->
