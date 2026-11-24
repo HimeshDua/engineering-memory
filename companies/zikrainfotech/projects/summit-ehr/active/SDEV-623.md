@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-623",
   "claimId": "a985c738-eb6e-412b-9a11-ae13f1953856",
   "startedAt": "2026-11-23T17:41:46.8090925+05:00",
-  "updatedAt": "2026-11-24T15:34:29Z",
+  "updatedAt": "2026-11-24T21:16:06.8865071+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -135,6 +135,8 @@ No fixes recorded yet.
 - 2026-11-24T20:03:48.9903807+05:00 — Dedupe 9a5931fc3: useDetailPane, loadFailed, durationWords, isLongWait, UrgentFlag, ComposerHeader in New task, unused exports dropped; 140+/209-; 443 tests pass; Codex focused review no findings
 - 2026-11-24T20:30:20.4691597+05:00 — PR video (kit, head 9a5931fc3): views column motion + New task lands, both passed; 40 s with drawn cursor; not published yet
 - 2026-11-24T20:34:38.3502663+05:00 — PR video published to PR 1010 description (head 9a5931fc3)
+- 2026-11-24T21:16:00.1298203+05:00 — Away banner fix committed on umbrella (428983cbb), not pushed: stacked line, note and End early in the narrow column.
+- 2026-11-24T21:16:06.8865071+05:00 — Split paused: local branches feat/sdev-623-split-1-tasks, -2-composers, -3-records, -4-views; tip equals umbrella; nothing pushed, no PRs yet.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
