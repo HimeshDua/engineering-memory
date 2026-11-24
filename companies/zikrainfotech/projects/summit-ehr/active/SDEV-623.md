@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-623",
   "claimId": "a985c738-eb6e-412b-9a11-ae13f1953856",
   "startedAt": "2026-11-23T17:41:46.8090925+05:00",
-  "updatedAt": "2026-11-24T15:07:16Z",
+  "updatedAt": "2026-11-24T15:34:29Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/sdev-623-inbox-views",
     "title": "SDEV-623: Inbox redesign",
-    "updatedAt": "2026-11-24T15:07:16Z",
+    "updatedAt": "2026-11-24T15:34:29Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -133,10 +133,21 @@ No fixes recorded yet.
 - 2026-11-24T19:46:05.8348017+05:00 — Codex focused review found 2 real issues (hidden refresh error, filtered-out new task); both fixed. Checks: tsc, biome, inbox tests 389 pass, :3000 shots and a real task and referral create
 - 2026-11-24T19:48:17.8427587+05:00 — Pushed e14496981 and 9cfce023e to PR 1010; PR body lists empty states, new-task landing and Hand off photos
 - 2026-11-24T20:03:48.9903807+05:00 — Dedupe 9a5931fc3: useDetailPane, loadFailed, durationWords, isLongWait, UrgentFlag, ComposerHeader in New task, unused exports dropped; 140+/209-; 443 tests pass; Codex focused review no findings
+- 2026-11-24T20:30:20.4691597+05:00 — PR video (kit, head 9a5931fc3): views column motion + New task lands, both passed; 40 s with drawn cursor; not published yet
+- 2026-11-24T20:34:38.3502663+05:00 — PR video published to PR 1010 description (head 9a5931fc3)
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
+<!-- summit-pr-video:c2db60429f25636f:start -->
+### PR acceptance review
+PR head: 9a5931fc3d8f6db168370f8641f80fde255dc617
+Result: **PASSED** · 2 scenarios · 40.4 seconds
+Scope: web behavior against the shared local backend
+
+https://github.com/user-attachments/assets/4c3f30a9-3e1b-4c59-9733-9fa68aead313
+<!-- summit-pr-video:c2db60429f25636f:end -->
+
 The Inbox gets one layout for every kind of work. A views column sits beside the list, each list row reads the same way, and each open record has an action bar above it with its facts in a column beside it. Staff see what needs them first and act on it in one place.
 
 This is the umbrella PR for reviewing the whole redesign in one diff. It will be split into smaller PRs, and only those merge.
