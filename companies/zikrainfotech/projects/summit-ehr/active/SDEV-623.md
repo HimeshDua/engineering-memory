@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-623",
   "claimId": "a985c738-eb6e-412b-9a11-ae13f1953856",
   "startedAt": "2026-11-23T17:41:46.8090925+05:00",
-  "updatedAt": "2026-11-24T23:10:27.9725525+05:00",
+  "updatedAt": "2026-11-25T15:05:13.5586554+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -74,7 +74,8 @@ No fixes recorded yet.
 
 ## Verification performed
 <!-- engineering-memory:verification:start -->
-- None performed yet.
+- B head: tsc clean, biome clean on 8 files, 395/395 Inbox+tasks tests, then 80/80 inbox.dom after the name fix; Codex review found one real issue (title name read "Faxes : Needs action"), fixed with an aria-label
+- Views tidy: tsc clean, biome clean on 3 files, 396/396 Inbox tests incl. new Clinic group test; no Codex review (small change)
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -143,6 +144,8 @@ No fixes recorded yet.
 - 2026-11-24T23:00:06.0818852+05:00 — User approved on :3000 (785cf6da2): views column open by default (fold kept), facts as plain text under the title line, Details panel on request (i), search field beside the open column and icon only when folded/narrow
 - 2026-11-24T23:09:50.5603175+05:00 — User approved (198759a8d): Details panel opens by default at 2200px+ until the reader chooses, animates its column width, and gives way to the facts row on narrow record panes
 - 2026-11-24T23:10:27.9725525+05:00 — Live status 2026-11-24: PR 1010 open, checks green, waiting for review.
+- 2026-11-25T14:48:21.6904021+05:00 — List head direction B built (b3ae90f33): every head control 28px, New after search and filter, title shows the view bold and its status quieter; prototype https://claude.ai/artifact/H6FTNKgUGipFDBn8Q29Ybh
+- 2026-11-25T15:05:05.9237126+05:00 — Views column tidied: Messages count in ink like other waiting counts, last group renamed Clinic with All tasks first, Away from messages is a 28px views row; prototype https://claude.ai/artifact/ErZdPE8kKFXvgdyv45psrd
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
