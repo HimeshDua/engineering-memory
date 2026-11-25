@@ -9,8 +9,8 @@
 - Branch: `fix/sdev-636-collapsed-sidebar`
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-636`
 - Change request: github #1023 (open): https://github.com/Summit-EHR/summit-ehr/pull/1023
-- Fixes recorded: 0
-- Updated: 2026-11-25T15:26:50.8545460+05:00
+- Fixes recorded: 5
+- Updated: 2026-11-25T10:26:35Z
 
 ## SDEV-623: Inbox Improvements
 
