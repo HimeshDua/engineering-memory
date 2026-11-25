@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-636",
   "title": "Fix Layout Sidebar UI",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "fix/sdev-636-collapsed-sidebar",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-636",
   "claimId": "c43a9f0c-50ef-4c41-877a-7ab948485370",
   "startedAt": "2026-11-25T15:18:58.1885072+05:00",
-  "updatedAt": "2026-11-25T10:26:35Z",
-  "completedAt": null,
+  "updatedAt": "2026-11-25T11:35:52Z",
+  "completedAt": "2026-11-25T11:35:52Z",
   "fixCount": 5,
   "relatedTaskIds": [],
   "overlapDecision": "Historical sidebar tasks are closed. PR 1010 (SDEV-623) touches app-shell/nav/main-menu-state, but this only restyles the collapsed rail in app-sidebar and rail-link; will check merge with 1010.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "1023",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/1023",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "fix/sdev-636-collapsed-sidebar",
     "title": "fix(sidebar): calmer collapsed rail, icons only with names in tooltips (SDEV-636)",
-    "updatedAt": "2026-11-25T10:26:35Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-11-25T11:35:56Z",
+    "mergedAt": "2026-11-25T11:35:52Z",
+    "closedAt": "2026-11-25T11:35:52Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -92,6 +92,7 @@ The rail was designed to name each page under its icon (RailLabel, 5rem rail), a
 - 2026-11-25T15:25:23.6807996+05:00 — After screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-23\SDEV-636-after.png (open state: SDEV-636-after-open.png)
 - 2026-11-25T15:26:50.8545460+05:00 — PR 1023 opened to dev with before/after screenshots; focus now follows the toggle between states.
 - 2026-11-25T15:30:36.6505848+05:00 — Handoff: PR 1023 open against dev, Auto-fix off by user choice. :3000 still runs copied branch files; originals backed up in .worktrees/sdev-636/.tmp/scratch/c3000.
+- 2026-11-25T11:35:52Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -124,7 +125,6 @@ The open sidebar is unchanged:
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1798194395&installation_model_id=432349&pr_number=1023&ref=codesmith_pr_footer&repository=Summit-EHR%2Fsummit-ehr&return_to=https%3A%2F%2Fgithub.com%2FSummit-EHR%2Fsummit-ehr%2Fpull%2F1023&variant=see_it_in_action&signature=00f729f64c2497257dcc6b04b49da068244676c9e4f0d85b2f8ece3a371b5b2e"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-see-it-in-action-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-see-it-in-action-v2-light.svg"><img alt="See it in action" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-see-it-in-action-v2-dark-3x.png" width="132" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/Summit-EHR/codesmith/summit-ehr/pr/1023?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
