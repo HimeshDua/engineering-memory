@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-623",
   "claimId": "a985c738-eb6e-412b-9a11-ae13f1953856",
   "startedAt": "2026-11-23T17:41:46.8090925+05:00",
-  "updatedAt": "2026-11-25T16:40:46.2757935+05:00",
+  "updatedAt": "2026-11-25T17:13:20Z",
   "completedAt": null,
-  "fixCount": 0,
+  "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "No open PR touches the inbox; matching branches are merged past work. New views-column navigation.",
   "changeRequest": {
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/sdev-623-inbox-views",
     "title": "SDEV-623: Inbox redesign",
-    "updatedAt": "2026-11-24T15:34:29Z",
+    "updatedAt": "2026-11-25T17:13:20Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -60,11 +60,12 @@ Not established yet.
 - Referral list B: Closed referrals stay in the list, folded by default
 - Referral list B: sections sort the loaded page (100), like search; no server sort
 - Faxes list moves to the same rows after the referral list ships
+- Full one-list Inbox redesign dropped; adapted only Status-in-Filter and a Display button (order + Show closed, per browser) into the current lists,No group headings; views column keeps one row per record with a needs-action count
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
-No fixes recorded yet.
+1. One InboxRowsSkeleton (inbox-row.tsx) in a thread row shape now loads Tasks, Messages, Faxes and Referrals; plain Loading text and the round-avatar conversation skeleton are gone (a74d4fbeb)
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -77,6 +78,10 @@ No fixes recorded yet.
 - B head: tsc clean, biome clean on 8 files, 395/395 Inbox+tasks tests, then 80/80 inbox.dom after the name fix; Codex review found one real issue (title name read "Faxes : Needs action"), fixed with an aria-label
 - Views tidy: tsc clean, biome clean on 3 files, 396/396 Inbox tests incl. new Clinic group test; no Codex review (small change)
 - Header and width change: inbox.dom.test 81 pass; 8 related inbox and chart DOM files 151 pass; biome and tsc clean on edited files
+- Referral progress: biome and tsc clean on edited files; referral-progress, referral-stepper, referrals-view and inbox DOM tests pass (bun test --isolate).
+- tsc web clean; biome check errors clean on changed files; bun test --isolate inbox/faxes/referrals/messages view tests 196 pass; after review fixes inbox+messages 98 pass
+- Codex gpt-6.1-sol review: 3 real issues (task Show closed stuck after Back, closed message link hidden, closed load error shown as empty), all fixed with tests
+- Loading skeleton: biome on edited files, web tsc clean, faxes/referrals/messages/inbox dom tests 191 pass
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -148,6 +153,18 @@ No fixes recorded yet.
 - 2026-11-25T14:48:21.6904021+05:00 — List head direction B built (b3ae90f33): every head control 28px, New after search and filter, title shows the view bold and its status quieter; prototype https://claude.ai/artifact/H6FTNKgUGipFDBn8Q29Ybh
 - 2026-11-25T15:05:05.9237126+05:00 — Views column tidied: Messages count in ink like other waiting counts, last group renamed Clinic with All tasks first, Away from messages is a 28px views row; prototype https://claude.ai/artifact/ErZdPE8kKFXvgdyv45psrd
 - 2026-11-25T16:40:29.5866006+05:00 — Header: self-harm is a short red flag beside Urgent (role alert), not a sentence line; intake review title shows its kind alone; open task, fax and referral records drop max-w-2xl (967dae8c3)
+- 2026-11-25T17:17:13.3524014+05:00 — Referral record: the centre step bar is gone in the Inbox; the Details panel leads with a Progress list (done steps dated, awaited step ringed, Late in amber) and drops Status and Report due. The row under the title and the chart keep the old status chip and stepper.
+- 2026-11-25T17:21:08.5225204+05:00 — Referral Progress list animates like the step bar: the green line sweeps down step by step on open, marks crossfade (ring, disc, tick, dot), reduced motion honoured.
+- 2026-11-25T17:23:50.6230880+05:00 — Referral Progress polish: rows match Details inset and pitch, done steps in foreground, not-delivered is a red X mark with later steps dimmed, failed date as day with time in tooltip.
+- 2026-11-25T17:32:55.2296759+05:00 — Fax next-step notes: FactNote takes a tone (warning or danger); a failed fax shows its reason in red, without repeating the Not delivered chip; the icon carries the tone over body text; the Call button is small and sits under the sentence.
+- 2026-11-25T18:28:36.6625395+05:00 — Before screenshot (status rows in views column): C:\Users\User\Pictures\demo-shots\week-of-2026-11-23\SDEV-623-before.png
+- 2026-11-25T18:52:12.0821220+05:00 — Records are one screen: Details panel removed; facts in a row under the title, referral step bar shown in the Inbox (88a266ce8). Panel toggle, i key and 2200px auto-open gone.
+- 2026-11-25T18:54:40.3309781+05:00 — Committed b965f09ee: Status in each record list Filter, Display button (order + Show closed), views column status rows removed; not pushed
+- 2026-11-25T19:10:26.0986607+05:00 — Pushed feat/sdev-623-inbox-views to d631d91bc (PR 1010), includes b965f09ee Status filter + Display
+- 2026-11-25T22:00:36.8508207+05:00 — Rule builder (is/is not, all/any, rules in URL) and saved views API (0061_inbox_views, /v1/inbox-views) committed 687c62ac2, 98c16fe13; Codex deep review found 3 real web bugs, all fixed
+- 2026-11-25T22:10:50.1852675+05:00 — Rule builder and saved views dropped at Himeshs request; reverted (ea1f11f1a, 624b52602, 2589920c5); local inbox_views table and 0061 history row removed
+- 2026-11-25T22:13:51.2502482+05:00 — Safety call closes only through Reached (53c0ca163); reply tasks left out of task lists (49460e2f7),Codex review (Astra/high) of both: one real issue, the sidebar count still includes reply tasks, so a reply-only reader sees 1 and an empty task list
+- 2026-11-25T23:03:53.1682672+05:00 — Live status 2026-11-25: PR 1010 still open, checks green, waiting for review.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -161,7 +178,7 @@ Scope: web behavior against the shared local backend
 https://github.com/user-attachments/assets/4c3f30a9-3e1b-4c59-9733-9fa68aead313
 <!-- summit-pr-video:c2db60429f25636f:end -->
 
-The Inbox gets one layout for every kind of work. A views column sits beside the list, each list row reads the same way, and each open record has an action bar above it with its facts in a column beside it. Staff see what needs them first and act on it in one place.
+The Inbox gets one layout for every kind of work. A views column sits beside the list, each list row reads the same way, and each open record is one screen: an action bar over it and its facts in a row under its title. Staff see what needs them first and act on it in one place.
 
 This is the umbrella PR for reviewing the whole redesign in one diff. It will be split into smaller PRs, and only those merge.
 
@@ -182,26 +199,34 @@ The conversation header in the Inbox: topic and wait, an empty face, the padlock
 ## What changed
 
 **Navigation and lists**
-- A views column replaces the tab bar and view chips. Each view shows its count, and a record's statuses live there too. The main menu starts as its rail on /inbox.
-- A record's statuses grow open under it as it opens, and fold away as another opens, instead of snapping.
-- Away from messages: its text lines up on one edge, a span names its month once (Nov 24–25), and the Other dates view is as wide as its calendar.
+- A views column replaces the tab bar and view chips. Each view shows its count, and Away is a row in it. The main menu starts as its rail on /inbox.
+- The views toggle is a list icon, so it never looks like the main menu's panel toggle beside it.
+- The views column follows the screen's width (open from 1440px) until the reader opens or folds it, and it eases open and shut over 300 ms. Pulling the list's edge well past its limits also folds or opens it.
+- Folded views show their counts as corner badges: dark for the reader's work, blue for messages that need them.
+- Away: its text lines up on one edge, a span names its month once (Nov 24–25), and its calendar keeps the list's width and previews the range.
 - One New menu replaces the per-view New buttons. New task, Send fax and New referral open as composers.
-- Rows for tasks, faxes and referrals share one layout: the patient first, then the task or office, with who has it as a face. Late reads dark and bold; amber is kept for urgent.
+- Rows for tasks, messages, faxes and referrals share one layout. Each starts with a soft tile for its thread type, with the patient's photo on the tile's corner. Then the patient, the task or office, and who has it as a face. Late reads dark and bold; amber is kept for urgent.
+- A row says where it stands as a small icon badge in its tone (red when it failed, amber when held). The words are its tooltip and are still read to screen readers. The record itself spells the status out.
 - Lists have no group headings. Rows say where they stand on their own, and closed work waits behind one "Show N closed" button.
 - Messages list the longest wait first, then answered conversations, newest first.
 - Empty lists: on a wide Inbox the pane beside the list shows Summi on a card with the reason and the next step, and the list keeps one short line. A narrow Inbox keeps the full empty state in the list.
 - A new task opens in a view that lists it (this one, its own queue, Asked by me, or All), with search and filters cleared.
 
-**Filters**
-- The filter sits beside search and covers tasks, faxes and referrals. A record status chosen in the views column is kept in the address.
+**Filters and Display**
+- The filter sits beside search and covers tasks, faxes, referrals and messages. A record list's statuses live in its Filter menu. A Display button sets the order and whether closed records show.
+- The menu works like Linear's: a search at the top ("Add filter…", F opens the menu), then one row per field with an icon. Pointing at a field opens its choices beside it at once. A field with more than six choices has its own search.
+- A choice's box shows on hover or once picked, with its count beside it.
 - Filters that are on show as chips under the search, each with an x. Clear appears with two or more. The row stays on one line: chips shorten, and more than three are counted as "+N".
-- The menu uses checkboxes on the left with counts beside them.
 
 **Open records**
-- Tasks, faxes and referrals share a frame: an action bar with the one strong next step (on E), and the facts in a column beside the record.
-- Referrals and faxes are grouped by next step, with a next-step card. A referral says each fact once, and its history and letter are folded.
-- Status in the facts is a tinted label: grey not started, blue under way, amber waiting, green done. List rows keep their quiet mark.
-- The referral stepper keeps each step's name and date on one line ("Report" under the stepper), and its current step reads blue in both themes.
+- A record is one screen. There is no Details panel. Its facts sit in a row under the title, and an open referral shows its step bar there.
+- One bar over every open record holds its actions: the way up and down on the left, the one strong next step (on E) last on the right. Fax again sits in the bar behind a confirm.
+- Referrals and faxes are grouped by next step, with a next-step card. A late card keeps its amber fill but has no border. A referral says each fact once, and its history and letter are folded.
+- A fax that didn't arrive gives its reason in red beside its red status. A failed fax task names the office and the number it went to, and links the fax record.
+- Self-harm is one red flag beside Urgent over the title, said once. An intake review's title is its kind alone.
+- Status in the facts is a tinted label: grey not started, blue under way, amber waiting, green done.
+- The referral step bar keeps each step's name and date on one line ("Report" under the bar), and its current step reads blue in both themes.
+- New referral picks its specialty from a searchable list of common referral specialties. Words the list lacks, such as an office's own specialty, can still be used as typed.
 - Quiet actions (Cancel, Waiting on, Change visit date, Call) are icon buttons named by tooltips.
 - Hand off shows each person's photo and each team's role mark, so names start on one edge.
 
@@ -210,16 +235,24 @@ The conversation header in the Inbox: topic and wait, an empty face, the padlock
 - On the right: who has the reply (an empty face when no one does), a padlock for Close, then Take.
 - The patient chart's Messages tab keeps its header. It shares the new Take and padlock icons.
 
+**Menus everywhere**
+- Menus open as one piece, fading and dropping 6px into place, instead of their rows cascading in one after another. A submenu opens quicker and slides out from its row.
+
 ## Review notes
 
+- The layout store (`use-inbox-layout.ts`) now holds only the views column. It follows a 1440px media query until the reader toggles it, then keeps their pick. The old `details` key is dropped from storage.
+- Easing turns on two frames after mount, so a stored or screen-based layout never animates on load.
+- `RowStatus` is icon-only now. Its icon comes from one word map in `inbox-row.tsx`. Words outside the map (a task's free-text Waiting on, or a closed task whose loop is still open) fall back to an hourglass, or a progress mark for In progress.
+- The filter's field icons are picked by field id in `list-filter.tsx`, so the list views did not change. Filter tests open a field's submenu before ticking a choice.
 - The filter's shared menu rule tints checked items blue and paints their icons blue. The filter overrides that inside its own menu only, so its tick stays visible. Other menus are unchanged.
 - The Status label and "Not started" apply only where an Assigned to fact sits beside it. The word comes from the existing `standing()` helper, called with `named` set to false.
 - A referral's sent, delivered and booked stages read blue, not amber: they are normal progress, not trouble.
 - A message row counts the wait from the reply Task's `authoredOn`. A closed conversation shows no wait.
 - `waited()` moved from the Inbox message row to `components/messaging/message-time.ts`, so the shared conversation header can use it without importing from the app folder.
 - Handbook pages for the Inbox and messaging are updated to match.
-- The shared step bar now fills the current step solid in its tone, not a 40% tint. In dark mode the tint mixed into a translucent track and read grey. This also changes intake, paperwork and visit review steps.
-- The fax note picker test now waits for the picker to close, so no render runs after its window is torn down.
+- The shared step bar fills the current step solid in its tone, not a 40% tint. In dark mode the tint read grey. This also changes intake, paperwork and visit review steps.
+- The referral specialty list is a short curated list in `new-referral-dialog.tsx`, not the NUCC table: NUCC names provider types ("Cardiovascular Disease Physician"), not the kind of care a referral asks for. The value is still free text, so nothing changes on the API.
+- `referral-progress.tsx` and its test are no longer used, since the Details panel is gone. They are left in place for now.
 - The empty pane shows only when the detail pane has a width, the same check Messages uses to open its first conversation. Tests have no layout, so they keep the narrow path; one fax test stubs a width to cover the wide one.
 
 <!-- codesmith:footer -->
@@ -229,6 +262,8 @@ The conversation header in the Inbox: topic and wait, an empty face, the padlock
 
 <!-- codesmith:autofix:disabled -->
 <!-- /codesmith:footer -->
+
+
 
 
 
