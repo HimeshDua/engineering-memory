@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-623",
   "claimId": "a985c738-eb6e-412b-9a11-ae13f1953856",
   "startedAt": "2026-11-23T17:41:46.8090925+05:00",
-  "updatedAt": "2026-11-26T14:49:48.9538550+05:00",
+  "updatedAt": "2026-11-26T14:57:43.5921604+05:00",
   "completedAt": null,
-  "fixCount": 3,
+  "fixCount": 4,
   "relatedTaskIds": [],
   "overlapDecision": "No open PR touches the inbox; matching branches are merged past work. New views-column navigation.",
   "changeRequest": {
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/sdev-623-inbox-views",
     "title": "SDEV-623: Inbox redesign",
-    "updatedAt": "2026-11-26T09:12:16Z",
+    "updatedAt": "2026-11-26T09:52:26Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -68,6 +68,7 @@ Not established yet.
 1. One InboxRowsSkeleton (inbox-row.tsx) in a thread row shape now loads Tasks, Messages, Faxes and Referrals; plain Loading text and the round-avatar conversation skeleton are gone (a74d4fbeb)
 2. Empty views: list pane hides on wide (BLANK_LIST), EmptyPane is a grey Summi card with two guide rows and the view action (Send fax, New referral, New task, Open My role); narrow lists show the same card (8510a34ea)
 3. Commit bar: a form commit (File fax, referral job save/send, Fax again) sits in a raised bar at the foot of the record pane; record actions stay in the top bar
+4. FactNote: fax failure and unconfirmed notes are a tinted tray aligned with Open tasks, Call at the row end (was indented under the icon)
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
