@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-623",
   "title": "Inbox Improvements",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "feat/sdev-623-inbox-views",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-623",
   "claimId": "a985c738-eb6e-412b-9a11-ae13f1953856",
   "startedAt": "2026-11-23T17:41:46.8090925+05:00",
-  "updatedAt": "2026-11-26T22:27:30.9775251+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-11-26T22:54:59.6868756+05:00",
+  "completedAt": "2026-11-26T22:54:59.6868756+05:00",
   "fixCount": 11,
   "relatedTaskIds": [],
   "overlapDecision": "No open PR touches the inbox; matching branches are merged past work. New views-column navigation.",
@@ -196,6 +196,8 @@ Not established yet.
 - 2026-11-26T22:15:24.2943246+05:00 — Open: canReviewReferral platform-admin access left as a team decision; filter-bar merge and New referral file flow deferred to follow-ups; two localhost:3000 SUMMIT_WEB_URL fallbacks remain in apps/api/src/index.ts
 - 2026-11-26T22:27:25.7520932+05:00 — PR 1083 opened: platform admins may accept or decline referrals (canReviewReferral); Codex deep review approved with no findings
 - 2026-11-26T22:27:30.9775251+05:00 — Fixed on 1074 and merged into 1066: an empty Inbox list stays when the views column is folded, so its title can reopen the views
+- 2026-11-26T22:54:55.3445245+05:00 — Live status 2026-11-26: all split PRs merged into dev (1069, 1071, 1072, 1073, 1074, 1066) plus fix PR 1083; umbrella PR 1010 stays as a draft and never merges.
+- 2026-11-26T22:54:59.6868756+05:00 — Task closed as completed: All SDEV-623 split PRs (1069, 1071-1074, 1066) and fix PR 1083 merged into dev on 2026-11-26; umbrella 1010 is review-only.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

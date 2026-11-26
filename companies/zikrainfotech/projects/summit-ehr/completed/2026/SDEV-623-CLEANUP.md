@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-623-CLEANUP",
   "title": "Inbox code cleanup: remove duplicated and dead code across the inbox module",
-  "status": "in_progress",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "refactor/sdev-623-inbox-cleanup",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-623-cleanup",
   "claimId": "a9e3892a-1258-437d-a04e-f7b3d368f0b8",
   "startedAt": "2026-11-26T16:44:40.0633286+05:00",
-  "updatedAt": "2026-11-26T17:30:49.6890292+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-11-26T22:55:06.5227830+05:00",
+  "completedAt": "2026-11-26T22:55:06.5227830+05:00",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Behaviour-preserving cleanup of the SDEV-623 inbox code on its own branch stacked on feat/sdev-623-inbox-views; no new features",
@@ -65,6 +65,8 @@ No fixes recorded yet.
 - 2026-11-26T17:22:00.2843011+05:00 — Pass 4 committed (4290c6ced): shared test fixtures, menu helpers, query wrapper; inbox-views tests folded into one file; 23 files, -137 lines.,Merged umbrella f9169c4e5 into cleanup; one conflict in send-fax-dialog resolved (kept documentsSettled and the umbrella adding-files errors). Biome, web tsc, 66 fax tests and 358 inbox/referral tests pass.
 - 2026-11-26T17:25:23.2256916+05:00 — Pushed cleanup into umbrella PR 1010 as a fast-forward (f9169c4e5..ef1d10605). Split session told it can start.
 - 2026-11-26T17:30:49.6890292+05:00 — Release check failed on PR 1010: dev release PR 991 moved @summit/web to 0.3.0. Merged dev into umbrella and pushed b8164f0ec; local release check and web tsc pass.
+- 2026-11-26T22:55:02.4654496+05:00 — Cleanup commit ef1d10605 is in dev through the merged SDEV-623 split PRs.
+- 2026-11-26T22:55:06.5227830+05:00 — Task closed as completed: Cleanup reached dev through the merged SDEV-623 split PRs on 2026-11-26.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
