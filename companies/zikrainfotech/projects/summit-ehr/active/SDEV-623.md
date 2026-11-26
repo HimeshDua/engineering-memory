@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-623",
   "claimId": "a985c738-eb6e-412b-9a11-ae13f1953856",
   "startedAt": "2026-11-23T17:41:46.8090925+05:00",
-  "updatedAt": "2026-11-26T15:14:00.9165142+05:00",
+  "updatedAt": "2026-11-26T10:16:35Z",
   "completedAt": null,
   "fixCount": 8,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/sdev-623-inbox-views",
     "title": "SDEV-623: Inbox redesign",
-    "updatedAt": "2026-11-26T09:52:26Z",
+    "updatedAt": "2026-11-26T10:16:35Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -180,6 +180,7 @@ Not established yet.
 - 2026-11-26T15:05:09.1298029+05:00 — Local fix (not code): fax_resends was owned by summit_local_admin so resends failed with permission denied; ALTER TABLE owner to summit_app on local postgres
 - 2026-11-26T15:05:28.2820829+05:00 — Phone layout A built in 220123c02: record Back + steps on top, 44px action dock, views/New as bottom sheets, swipe right to finish plain Done jobs with Undo; blocked rows spring back with a toast.
 - 2026-11-26T15:05:32.8232228+05:00 — Codex review (sol/medium) found 4 real issues (empty dock, unwrapped dock buttons, viewport vs Inbox width, second-finger swipe); all fixed. Checks: tsc, biome check on edited files, 5 inbox test files 205 tests pass.
+- 2026-11-26T15:16:42.2279354+05:00 — Pushed feat/sdev-623-inbox-views up to 81e3c9ee6 (commit bar, fax notes, commit buttons, intake bar and blink fix)
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
