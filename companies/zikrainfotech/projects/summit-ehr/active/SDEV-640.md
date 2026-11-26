@@ -3,19 +3,19 @@
   "schemaVersion": 1,
   "companyId": "zikrainfotech",
   "projectId": "summit-ehr",
-  "taskId": "APPOINTMENT-CARD-B",
-  "title": "Calmer appointment card on the schedule",
+  "taskId": "SDEV-640",
+  "title": "Improve Appointment Sheet",
   "status": "change_open",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "feat/appointment-card-b",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/appointment-card-b",
-  "claimId": "7e44a35f-ac49-4fa3-81b8-7abf45b047c5",
-  "startedAt": "2026-11-26T19:47:37.5930198+05:00",
-  "updatedAt": "2026-11-26T16:26:54Z",
+  "claimId": "d6b7c358-a276-46da-9e24-b662190e0df7",
+  "startedAt": "2026-11-26T21:56:48.1642604+05:00",
+  "updatedAt": "2026-11-26T21:59:29.1216555+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
-  "overlapDecision": "Only historical, finished tasks match; this redesigns the schedule card layout approved 2026-11-26",
+  "overlapDecision": "Same work as the superseded local record APPOINTMENT-CARD-B, now under ticket SDEV-640",
   "changeRequest": {
     "provider": "github",
     "id": "1081",
@@ -31,16 +31,16 @@
 }
 engineering-memory:metadata:end -->
 
-# APPOINTMENT-CARD-B: Calmer appointment card on the schedule
+# SDEV-640: Improve Appointment Sheet
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-The Today visit card shows the visit facts, then only what needs a look, with messages one line away.
+The schedule List view's visit card shows the visit facts, then only what needs a look, with messages one line away.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
 <!-- engineering-memory:problem:start -->
-The schedule list's visit card was busy: a three-line test-mode paragraph, two insurance links, and six or more message rows pushed the buttons off the card.
+The visit card was busy: a three-line test-mode paragraph, two insurance links, and six or more message rows pushed the buttons off the card.
 <!-- engineering-memory:problem:end -->
 
 ## Root cause
@@ -50,8 +50,9 @@ Not established yet.
 
 ## Decisions
 <!-- engineering-memory:decisions:start -->
-- Changed the Today card (visit-card.tsx), which the user's screenshots showed; the calendar AppointmentDetails card is left as is.
-- Skipped from the prototype: merging repeat messages, an All in chart link, and a separate failed-message row; the existing not-delivered chip stays on the messages line.
+- Changed the List view card (visit-card.tsx), which the user's screenshots showed; the calendar AppointmentDetails card is left as is.
+- Skipped from the prototype: merging repeat messages, an All in chart link, and a separate failed-message row; the not-delivered chip stays on the messages line.
+- Started as local record APPOINTMENT-CARD-B, superseded by SDEV-640 on 2026-11-26.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -66,15 +67,16 @@ No fixes recorded yet.
 
 ## Verification performed
 <!-- engineering-memory:verification:start -->
-- biome check and tsc clean; today-sheet.dom 20 pass (2 new), delivery-history + today-list tests pass, ui-policy 13 pass.
+- biome check and tsc clean; today-sheet.dom 20 pass (2 new), delivery-history, today-list and coverage-lines tests pass, ui-policy 13 pass.
 - Codex second opinion (gpt-6.1-sol medium) found 2 real bugs: resend form hidden by the 5-row cap, facts hidden when list loads empty; both fixed.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
 <!-- engineering-memory:progress:start -->
-- 2026-11-26T19:47:37.5930198+05:00 — Task claimed.
-- 2026-11-26T19:59:03.9997201+05:00 — PR 1081 opened against dev; no browser check, no containers touched.
-- 2026-11-26T21:26:57.9484166+05:00 — Dedupe pass pushed to PR 1081: shared checkedWords/insuranceHref and ProblemTile; dead CoverageLines photos link and its test removed.
+- 2026-11-26T21:56:48.1642604+05:00 — Task claimed.
+- 2026-11-26T21:58:05.0579036+05:00 — PR 1081 opened against dev; no browser check, no containers touched.
+- 2026-11-26T21:58:10.9780840+05:00 — Dedupe pass pushed to PR 1081: shared checkedWords, insuranceHref and ProblemTile; dead CoverageLines photos link and its test removed.
+- 2026-11-26T21:59:29.1216555+05:00 — Prototype artifact linked: https://claude.ai/artifact/DqD2QZH8SBgR6i3u1ahiwT
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
