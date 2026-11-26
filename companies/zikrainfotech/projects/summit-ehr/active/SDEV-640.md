@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/appointment-card-b",
   "claimId": "d6b7c358-a276-46da-9e24-b662190e0df7",
   "startedAt": "2026-11-26T21:56:48.1642604+05:00",
-  "updatedAt": "2026-11-26T21:59:29.1216555+05:00",
+  "updatedAt": "2026-11-26T22:00:35.2996595+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -77,6 +77,7 @@ No fixes recorded yet.
 - 2026-11-26T21:58:05.0579036+05:00 — PR 1081 opened against dev; no browser check, no containers touched.
 - 2026-11-26T21:58:10.9780840+05:00 — Dedupe pass pushed to PR 1081: shared checkedWords, insuranceHref and ProblemTile; dead CoverageLines photos link and its test removed.
 - 2026-11-26T21:59:29.1216555+05:00 — Prototype artifact linked: https://claude.ai/artifact/DqD2QZH8SBgR6i3u1ahiwT
+- 2026-11-26T22:00:35.2996595+05:00 — CI green on PR 1081 head 1da1d94b0 (3 pass, 1 skipped); PR open, awaiting review.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
