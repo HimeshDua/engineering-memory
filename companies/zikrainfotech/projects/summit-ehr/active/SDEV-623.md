@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-623",
   "claimId": "a985c738-eb6e-412b-9a11-ae13f1953856",
   "startedAt": "2026-11-23T17:41:46.8090925+05:00",
-  "updatedAt": "2026-11-25T17:13:20Z",
+  "updatedAt": "2026-11-26T14:44:18.8839562+05:00",
   "completedAt": null,
-  "fixCount": 1,
+  "fixCount": 3,
   "relatedTaskIds": [],
   "overlapDecision": "No open PR touches the inbox; matching branches are merged past work. New views-column navigation.",
   "changeRequest": {
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/sdev-623-inbox-views",
     "title": "SDEV-623: Inbox redesign",
-    "updatedAt": "2026-11-25T17:13:20Z",
+    "updatedAt": "2026-11-26T09:12:16Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -66,6 +66,8 @@ Not established yet.
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
 1. One InboxRowsSkeleton (inbox-row.tsx) in a thread row shape now loads Tasks, Messages, Faxes and Referrals; plain Loading text and the round-avatar conversation skeleton are gone (a74d4fbeb)
+2. Empty views: list pane hides on wide (BLANK_LIST), EmptyPane is a grey Summi card with two guide rows and the view action (Send fax, New referral, New task, Open My role); narrow lists show the same card (8510a34ea)
+3. Commit bar: a form commit (File fax, referral job save/send, Fax again) sits in a raised bar at the foot of the record pane; record actions stay in the top bar
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -82,6 +84,8 @@ Not established yet.
 - tsc web clean; biome check errors clean on changed files; bun test --isolate inbox/faxes/referrals/messages view tests 196 pass; after review fixes inbox+messages 98 pass
 - Codex gpt-6.1-sol review: 3 real issues (task Show closed stuck after Back, closed message link hidden, closed load error shown as empty), all fixed with tests
 - Loading skeleton: biome on edited files, web tsc clean, faxes/referrals/messages/inbox dom tests 191 pass
+- Empty states: biome + web tsc clean; faxes/referrals/messages/inbox dom tests 195 pass after one referral test update
+- Commit bar: tsc clean; biome clean on 4 files; bun test --isolate faxes-view, file-fax, referral-job, retry-fax dom tests 92 pass
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -165,6 +169,8 @@ Not established yet.
 - 2026-11-25T22:10:50.1852675+05:00 — Rule builder and saved views dropped at Himeshs request; reverted (ea1f11f1a, 624b52602, 2589920c5); local inbox_views table and 0061 history row removed
 - 2026-11-25T22:13:51.2502482+05:00 — Safety call closes only through Reached (53c0ca163); reply tasks left out of task lists (49460e2f7),Codex review (Astra/high) of both: one real issue, the sidebar count still includes reply tasks, so a reply-only reader sees 1 and an empty task list
 - 2026-11-25T23:03:53.1682672+05:00 — Live status 2026-11-25: PR 1010 still open, checks green, waiting for review.
+- 2026-11-26T14:10:47.9033427+05:00 — Reply count fix (dc6dfc5b3): empty Mine/My role names replies owed and opens Messages; staff work read returns replies; toast says new items.
+- 2026-11-26T14:12:21.8972570+05:00 — Pushed: All tasks count and every role named (05ef2bd68), composer file-kind icons and calmer upload row (0df0d4333), c/a Inbox shortcuts (6d6bf19f1), Assigned to filter photos (f554addf6).
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
