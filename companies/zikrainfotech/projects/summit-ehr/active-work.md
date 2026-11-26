@@ -10,17 +10,7 @@
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-623`
 - Change request: github #1010 (open): https://github.com/Summit-EHR/summit-ehr/pull/1010
 - Fixes recorded: 8
-- Updated: 2026-11-26T10:16:35Z
-
-## SDEV-619: Settings pages without a menu entry get no access guard
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `fix/sdev-619-settings-guard`
-- Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-619`
-- Change request: github #1054 (open): https://github.com/Summit-EHR/summit-ehr/pull/1054
-- Fixes recorded: 0
-- Updated: 2026-11-26T15:14:54.4189172+05:00
+- Updated: 2026-11-26T10:30:57Z
 
 ## SDEV-618: Setup Social Media
 
