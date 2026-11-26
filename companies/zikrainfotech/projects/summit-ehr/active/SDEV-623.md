@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-623",
   "claimId": "a985c738-eb6e-412b-9a11-ae13f1953856",
   "startedAt": "2026-11-23T17:41:46.8090925+05:00",
-  "updatedAt": "2026-11-26T12:25:09Z",
+  "updatedAt": "2026-11-26T12:40:07Z",
   "completedAt": null,
   "fixCount": 11,
   "relatedTaskIds": [],
@@ -20,11 +20,11 @@
     "provider": "github",
     "id": "1010",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/1010",
-    "state": "open",
-    "isDraft": false,
+    "state": "draft",
+    "isDraft": true,
     "sourceBranch": "feat/sdev-623-inbox-views",
-    "title": "SDEV-623: Inbox redesign",
-    "updatedAt": "2026-11-26T12:25:09Z",
+    "title": "SDEV-623: Inbox redesign (Draft)",
+    "updatedAt": "2026-11-26T12:40:07Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -190,6 +190,8 @@ Not established yet.
 - 2026-11-26T16:54:25.3768714+05:00 — Send fax: Attach documents and Add signed note moved into the upload tray as From chart / Signed note; file question widened to two columns. Commit c8528d641, not pushed; copied to :3000.
 - 2026-11-26T16:59:32.6496558+05:00 — Send fax upload: picking a type closes the question at once; the file uploads from an Adding… row in the attached list, with Retry/Remove on failure; Send waits. Commit e1b33a524, not pushed; copied to :3000.
 - 2026-11-26T17:03:49.4097135+05:00 — Pushed fax upload commits 43cdda22e, c8528d641, e1b33a524 to PR 1010.
+- 2026-11-26T17:59:45.3423142+05:00 — Split umbrella 1010 (b8164f0ec, after the cleanup merge) into 5 stacked PRs: 1069 API (base dev), 1071 shared parts, 1072 composers, then record pieces and the switch; 1066 portal invite becomes the sixth on top of the switch.,Split built by a file-group script from the umbrella; the tip tree equals the umbrella. Three intermediate test-only patches: faxes-view Medplum mock spread (part 2), note-picker act flush (part 2), fax-readiness WORK_REFRESH_MS mock (part 4).
+- 2026-11-26T18:03:57.9354295+05:00 — Split PRs open: [1/5] 1069, [2/5] 1071, [3/5] 1072, [4/5] 1073, [5/5] 1074 (stacked, base dev for 1069); 1066 retargeted onto feat/sdev-623-5-switch as [6/6]. Umbrella 1010 stays open.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
