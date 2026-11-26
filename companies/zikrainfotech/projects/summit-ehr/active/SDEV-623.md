@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-623",
   "claimId": "a985c738-eb6e-412b-9a11-ae13f1953856",
   "startedAt": "2026-11-23T17:41:46.8090925+05:00",
-  "updatedAt": "2026-11-26T15:31:38.9093633+05:00",
+  "updatedAt": "2026-11-26T15:46:11.9712553+05:00",
   "completedAt": null,
-  "fixCount": 9,
+  "fixCount": 10,
   "relatedTaskIds": [],
   "overlapDecision": "No open PR touches the inbox; matching branches are merged past work. New views-column navigation.",
   "changeRequest": {
@@ -74,6 +74,7 @@ Not established yet.
 7. Mark reviewed blink: chart-updates locked on background refetch; now only on a decision and its awaited re-read; pending reported in a layout effect
 8. Commit bar: intake Mark reviewed, Add to chart/Skip and missing-pages Record/Complete move to the bar in the Inbox via a commit render prop
 9. SectionLink: Open full intake / Open fax record moved to the section heading row; New menu keys F (Send fax) and R (New referral) beside C
+10. Shortcuts menu: C popover chosen (artifact VL3mmrytLSTeq6D5193rc1); row under Away, ? key in the column, phone sheet at 15px scale
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files

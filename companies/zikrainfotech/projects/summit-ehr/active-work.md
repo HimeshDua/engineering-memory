@@ -9,8 +9,18 @@
 - Branch: `feat/sdev-623-inbox-views`
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-623`
 - Change request: github #1010 (open): https://github.com/Summit-EHR/summit-ehr/pull/1010
-- Fixes recorded: 9
-- Updated: 2026-11-26T15:31:38.9093633+05:00
+- Fixes recorded: 10
+- Updated: 2026-11-26T15:46:11.9712553+05:00
+
+## SDEV-619-719: Chart change Activity log can name someone who didn't make the change
+
+- Status: In Progress
+- Related tasks: None
+- Branch: `fix/sdev-619-719-chart-change-author`
+- Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-619-719`
+- Change request: Not opened
+- Fixes recorded: 0
+- Updated: 2026-11-26T15:45:11.8922556+05:00
 
 ## SDEV-618: Setup Social Media
 
