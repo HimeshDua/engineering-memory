@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-623",
   "claimId": "a985c738-eb6e-412b-9a11-ae13f1953856",
   "startedAt": "2026-11-23T17:41:46.8090925+05:00",
-  "updatedAt": "2026-11-26T16:10:55.9691410+05:00",
+  "updatedAt": "2026-11-26T11:16:31Z",
   "completedAt": null,
   "fixCount": 11,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/sdev-623-inbox-views",
     "title": "SDEV-623: Inbox redesign",
-    "updatedAt": "2026-11-26T10:51:54Z",
+    "updatedAt": "2026-11-26T11:16:31Z",
     "mergedAt": null,
     "closedAt": null
   }
