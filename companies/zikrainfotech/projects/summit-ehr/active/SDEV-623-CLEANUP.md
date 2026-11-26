@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-623-cleanup",
   "claimId": "a9e3892a-1258-437d-a04e-f7b3d368f0b8",
   "startedAt": "2026-11-26T16:44:40.0633286+05:00",
-  "updatedAt": "2026-11-26T16:49:09.7157044+05:00",
+  "updatedAt": "2026-11-26T17:25:23.2256916+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -62,6 +62,8 @@ No fixes recorded yet.
 - 2026-11-26T16:44:40.0633286+05:00 — Task claimed.
 - 2026-11-26T16:48:47.0587234+05:00 — Read-only audit by 6 Sonnet + 3 GPT Sol agents; five passes chosen (uncertain-send rule, web cleanup, dialog parts, test fixtures, backend).
 - 2026-11-26T16:48:50.6956179+05:00 — Pass 1 committed 149cd66a5: isUncertainOutcome + UNCONFIRMED_SEND in lib/fax/errors; retry-fax-detail now counts 408 as uncertain.
+- 2026-11-26T17:22:00.2843011+05:00 — Pass 4 committed (4290c6ced): shared test fixtures, menu helpers, query wrapper; inbox-views tests folded into one file; 23 files, -137 lines.,Merged umbrella f9169c4e5 into cleanup; one conflict in send-fax-dialog resolved (kept documentsSettled and the umbrella adding-files errors). Biome, web tsc, 66 fax tests and 358 inbox/referral tests pass.
+- 2026-11-26T17:25:23.2256916+05:00 — Pushed cleanup into umbrella PR 1010 as a fast-forward (f9169c4e5..ef1d10605). Split session told it can start.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
