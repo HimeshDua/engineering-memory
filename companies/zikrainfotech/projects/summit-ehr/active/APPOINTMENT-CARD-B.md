@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/appointment-card-b",
   "claimId": "7e44a35f-ac49-4fa3-81b8-7abf45b047c5",
   "startedAt": "2026-11-26T19:47:37.5930198+05:00",
-  "updatedAt": "2026-11-26T19:59:03.9997201+05:00",
+  "updatedAt": "2026-11-26T16:26:54Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/appointment-card-b",
     "title": "feat(schedule): calmer visit card, with problems only and messages one line away",
-    "updatedAt": "2026-11-26T14:58:42Z",
+    "updatedAt": "2026-11-26T16:26:54Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -74,6 +74,7 @@ No fixes recorded yet.
 <!-- engineering-memory:progress:start -->
 - 2026-11-26T19:47:37.5930198+05:00 — Task claimed.
 - 2026-11-26T19:59:03.9997201+05:00 — PR 1081 opened against dev; no browser check, no containers touched.
+- 2026-11-26T21:26:57.9484166+05:00 — Dedupe pass pushed to PR 1081: shared checkedWords/insuranceHref and ProblemTile; dead CoverageLines photos link and its test removed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
