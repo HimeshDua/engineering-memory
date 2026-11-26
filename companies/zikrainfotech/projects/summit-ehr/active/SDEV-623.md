@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-623",
   "claimId": "a985c738-eb6e-412b-9a11-ae13f1953856",
   "startedAt": "2026-11-23T17:41:46.8090925+05:00",
-  "updatedAt": "2026-11-26T12:40:07Z",
+  "updatedAt": "2026-11-26T22:15:24.2943246+05:00",
   "completedAt": null,
   "fixCount": 11,
   "relatedTaskIds": [],
@@ -192,6 +192,8 @@ Not established yet.
 - 2026-11-26T17:03:49.4097135+05:00 — Pushed fax upload commits 43cdda22e, c8528d641, e1b33a524 to PR 1010.
 - 2026-11-26T17:59:45.3423142+05:00 — Split umbrella 1010 (b8164f0ec, after the cleanup merge) into 5 stacked PRs: 1069 API (base dev), 1071 shared parts, 1072 composers, then record pieces and the switch; 1066 portal invite becomes the sixth on top of the switch.,Split built by a file-group script from the umbrella; the tip tree equals the umbrella. Three intermediate test-only patches: faxes-view Medplum mock spread (part 2), note-picker act flush (part 2), fax-readiness WORK_REFRESH_MS mock (part 4).
 - 2026-11-26T18:03:57.9354295+05:00 — Split PRs open: [1/5] 1069, [2/5] 1071, [3/5] 1072, [4/5] 1073, [5/5] 1074 (stacked, base dev for 1069); 1066 retargeted onto feat/sdev-623-5-switch as [6/6]. Umbrella 1010 stays open.
+- 2026-11-26T22:15:19.8483241+05:00 — Review pass on split PRs 1069-1074 and 1066: 23 comments answered, 20 fixed, merged upward without rewriting history; one Inbox release note extended per PR
+- 2026-11-26T22:15:24.2943246+05:00 — Open: canReviewReferral platform-admin access left as a team decision; filter-bar merge and New referral file flow deferred to follow-ups; two localhost:3000 SUMMIT_WEB_URL fallbacks remain in apps/api/src/index.ts
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
