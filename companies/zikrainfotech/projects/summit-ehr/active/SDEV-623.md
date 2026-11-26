@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-623",
   "claimId": "a985c738-eb6e-412b-9a11-ae13f1953856",
   "startedAt": "2026-11-23T17:41:46.8090925+05:00",
-  "updatedAt": "2026-11-26T15:05:09.1298029+05:00",
+  "updatedAt": "2026-11-26T15:05:32.8232228+05:00",
   "completedAt": null,
   "fixCount": 6,
   "relatedTaskIds": [],
@@ -176,6 +176,8 @@ Not established yet.
 - 2026-11-26T14:12:21.8972570+05:00 — Pushed: All tasks count and every role named (05ef2bd68), composer file-kind icons and calmer upload row (0df0d4333), c/a Inbox shortcuts (6d6bf19f1), Assigned to filter photos (f554addf6).
 - 2026-11-26T14:49:48.9538550+05:00 — Away control: once time away is saved, the trigger's plane flies a loop with a dashed trail and fades (1.9 s); skipped under reduced motion. Committed on feat/sdev-623-inbox-views, not pushed. Checks: away-control dom test 5 pass, biome, stylelint, tsc clean; ui-policy fails only on another session's uncommitted detail-frame.tsx.
 - 2026-11-26T15:05:09.1298029+05:00 — Local fix (not code): fax_resends was owned by summit_local_admin so resends failed with permission denied; ALTER TABLE owner to summit_app on local postgres
+- 2026-11-26T15:05:28.2820829+05:00 — Phone layout A built in 220123c02: record Back + steps on top, 44px action dock, views/New as bottom sheets, swipe right to finish plain Done jobs with Undo; blocked rows spring back with a toast.
+- 2026-11-26T15:05:32.8232228+05:00 — Codex review (sol/medium) found 4 real issues (empty dock, unwrapped dock buttons, viewport vs Inbox width, second-finger swipe); all fixed. Checks: tsc, biome check on edited files, 5 inbox test files 205 tests pass.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
