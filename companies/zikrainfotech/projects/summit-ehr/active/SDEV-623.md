@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-623",
   "claimId": "a985c738-eb6e-412b-9a11-ae13f1953856",
   "startedAt": "2026-11-23T17:41:46.8090925+05:00",
-  "updatedAt": "2026-11-26T22:15:24.2943246+05:00",
+  "updatedAt": "2026-11-26T22:27:30.9775251+05:00",
   "completedAt": null,
   "fixCount": 11,
   "relatedTaskIds": [],
@@ -194,6 +194,8 @@ Not established yet.
 - 2026-11-26T18:03:57.9354295+05:00 — Split PRs open: [1/5] 1069, [2/5] 1071, [3/5] 1072, [4/5] 1073, [5/5] 1074 (stacked, base dev for 1069); 1066 retargeted onto feat/sdev-623-5-switch as [6/6]. Umbrella 1010 stays open.
 - 2026-11-26T22:15:19.8483241+05:00 — Review pass on split PRs 1069-1074 and 1066: 23 comments answered, 20 fixed, merged upward without rewriting history; one Inbox release note extended per PR
 - 2026-11-26T22:15:24.2943246+05:00 — Open: canReviewReferral platform-admin access left as a team decision; filter-bar merge and New referral file flow deferred to follow-ups; two localhost:3000 SUMMIT_WEB_URL fallbacks remain in apps/api/src/index.ts
+- 2026-11-26T22:27:25.7520932+05:00 — PR 1083 opened: platform admins may accept or decline referrals (canReviewReferral); Codex deep review approved with no findings
+- 2026-11-26T22:27:30.9775251+05:00 — Fixed on 1074 and merged into 1066: an empty Inbox list stays when the views column is folded, so its title can reopen the views
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

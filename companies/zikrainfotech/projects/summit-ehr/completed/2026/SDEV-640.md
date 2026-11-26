@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-640",
   "title": "Improve Appointment Sheet",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "feat/appointment-card-b",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/appointment-card-b",
   "claimId": "d6b7c358-a276-46da-9e24-b662190e0df7",
   "startedAt": "2026-11-26T21:56:48.1642604+05:00",
-  "updatedAt": "2026-11-26T22:00:35.2996595+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-11-26T17:23:42Z",
+  "completedAt": "2026-11-26T17:23:42Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Same work as the superseded local record APPOINTMENT-CARD-B, now under ticket SDEV-640",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "1081",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/1081",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "feat/appointment-card-b",
     "title": "feat(schedule): calmer visit card, with problems only and messages one line away",
-    "updatedAt": "2026-11-26T16:26:54Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-11-26T17:23:45Z",
+    "mergedAt": "2026-11-26T17:23:42Z",
+    "closedAt": "2026-11-26T17:23:42Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -78,6 +78,7 @@ No fixes recorded yet.
 - 2026-11-26T21:58:10.9780840+05:00 — Dedupe pass pushed to PR 1081: shared checkedWords, insuranceHref and ProblemTile; dead CoverageLines photos link and its test removed.
 - 2026-11-26T21:59:29.1216555+05:00 — Prototype artifact linked: https://claude.ai/artifact/DqD2QZH8SBgR6i3u1ahiwT
 - 2026-11-26T22:00:35.2996595+05:00 — CI green on PR 1081 head 1da1d94b0 (3 pass, 1 skipped); PR open, awaiting review.
+- 2026-11-26T17:23:42Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -108,7 +109,6 @@ The calendar's appointment card is unchanged. Its messages list uses the non-com
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1798297122&installation_model_id=432349&pr_number=1081&ref=codesmith_pr_footer&repository=Summit-EHR%2Fsummit-ehr&return_to=https%3A%2F%2Fgithub.com%2FSummit-EHR%2Fsummit-ehr%2Fpull%2F1081&variant=run_proof_on_this_pr&signature=160b8ea280da24494549e561e12d4e20fa575c51a3efa2e1c03011380fd1fbfc"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-run-proof-on-this-pr-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-run-proof-on-this-pr-v2-light.svg"><img alt="Run Proof on this PR" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-run-proof-on-this-pr-v2-dark-3x.png" width="168" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/Summit-EHR/codesmith/summit-ehr/pr/1081?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->

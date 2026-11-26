@@ -10,17 +10,7 @@
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-623`
 - Change request: github #1010 (draft): https://github.com/Summit-EHR/summit-ehr/pull/1010
 - Fixes recorded: 11
-- Updated: 2026-11-26T22:15:24.2943246+05:00
-
-## SDEV-640: Improve Appointment Sheet
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `feat/appointment-card-b`
-- Worktree: `/home/hems/projects/summit-ehr/.worktrees/appointment-card-b`
-- Change request: github #1081 (open): https://github.com/Summit-EHR/summit-ehr/pull/1081
-- Fixes recorded: 0
-- Updated: 2026-11-26T22:00:35.2996595+05:00
+- Updated: 2026-11-26T22:27:30.9775251+05:00
 
 ## SDEV-623-CLEANUP: Inbox code cleanup: remove duplicated and dead code across the inbox module
 
