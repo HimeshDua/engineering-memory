@@ -10,7 +10,17 @@
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-623`
 - Change request: github #1010 (open): https://github.com/Summit-EHR/summit-ehr/pull/1010
 - Fixes recorded: 11
-- Updated: 2026-11-26T11:42:33Z
+- Updated: 2026-11-26T17:03:49.4097135+05:00
+
+## SDEV-623-CLEANUP: Inbox code cleanup: remove duplicated and dead code across the inbox module
+
+- Status: In Progress
+- Related tasks: None
+- Branch: `refactor/sdev-623-inbox-cleanup`
+- Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-623-cleanup`
+- Change request: Not opened
+- Fixes recorded: 0
+- Updated: 2026-11-26T16:49:09.7157044+05:00
 
 ## SDEV-618: Setup Social Media
 

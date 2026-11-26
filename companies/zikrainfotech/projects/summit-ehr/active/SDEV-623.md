@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-623",
   "claimId": "a985c738-eb6e-412b-9a11-ae13f1953856",
   "startedAt": "2026-11-23T17:41:46.8090925+05:00",
-  "updatedAt": "2026-11-26T11:42:33Z",
+  "updatedAt": "2026-11-26T17:03:49.4097135+05:00",
   "completedAt": null,
   "fixCount": 11,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/sdev-623-inbox-views",
     "title": "SDEV-623: Inbox redesign",
-    "updatedAt": "2026-11-26T11:42:33Z",
+    "updatedAt": "2026-11-26T12:03:26Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -186,6 +186,10 @@ Not established yet.
 - 2026-11-26T15:16:42.2279354+05:00 — Pushed feat/sdev-623-inbox-views up to 81e3c9ee6 (commit bar, fax notes, commit buttons, intake bar and blink fix)
 - 2026-11-26T15:31:05.6400057+05:00 — Phone polish pushed (b93815094, ab7972229): list and record at 1.2x patient-page scale, Hand off beside the form commit in one dock, views/New sheets fixed (width read before mount), steps fold to one thin bar, attachment grids kept to one column.
 - 2026-11-26T15:51:56.1233155+05:00 — Pushed feat/sdev-623-inbox-views up to 889bdd6ba (section link, New menu keys, Shortcuts menu)
+- 2026-11-26T16:47:00.7159779+05:00 — Send fax upload: Browse files drop zone; a nested What is this file? dialog (name + icon type list) over the dimmed fax; tap a type to add to chart. Commit 43cdda22e, not pushed. Checks: send-fax-dialog tests 29/29, fax-mutations 7/7, tsc, biome.
+- 2026-11-26T16:54:25.3768714+05:00 — Send fax: Attach documents and Add signed note moved into the upload tray as From chart / Signed note; file question widened to two columns. Commit c8528d641, not pushed; copied to :3000.
+- 2026-11-26T16:59:32.6496558+05:00 — Send fax upload: picking a type closes the question at once; the file uploads from an Adding… row in the attached list, with Retry/Remove on failure; Send waits. Commit e1b33a524, not pushed; copied to :3000.
+- 2026-11-26T17:03:49.4097135+05:00 — Pushed fax upload commits 43cdda22e, c8528d641, e1b33a524 to PR 1010.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
