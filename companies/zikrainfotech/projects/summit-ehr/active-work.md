@@ -9,8 +9,8 @@
 - Branch: `feat/sdev-623-inbox-views`
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-623`
 - Change request: github #1010 (open): https://github.com/Summit-EHR/summit-ehr/pull/1010
-- Fixes recorded: 4
-- Updated: 2026-11-26T14:57:43.5921604+05:00
+- Fixes recorded: 5
+- Updated: 2026-11-26T15:00:36.5204613+05:00
 
 ## SDEV-619: Settings pages without a menu entry get no access guard
 
