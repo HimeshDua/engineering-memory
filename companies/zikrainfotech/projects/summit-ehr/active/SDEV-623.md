@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-623",
   "claimId": "a985c738-eb6e-412b-9a11-ae13f1953856",
   "startedAt": "2026-11-23T17:41:46.8090925+05:00",
-  "updatedAt": "2026-11-26T14:44:18.8839562+05:00",
+  "updatedAt": "2026-11-26T14:49:48.9538550+05:00",
   "completedAt": null,
   "fixCount": 3,
   "relatedTaskIds": [],
@@ -171,6 +171,7 @@ Not established yet.
 - 2026-11-25T23:03:53.1682672+05:00 — Live status 2026-11-25: PR 1010 still open, checks green, waiting for review.
 - 2026-11-26T14:10:47.9033427+05:00 — Reply count fix (dc6dfc5b3): empty Mine/My role names replies owed and opens Messages; staff work read returns replies; toast says new items.
 - 2026-11-26T14:12:21.8972570+05:00 — Pushed: All tasks count and every role named (05ef2bd68), composer file-kind icons and calmer upload row (0df0d4333), c/a Inbox shortcuts (6d6bf19f1), Assigned to filter photos (f554addf6).
+- 2026-11-26T14:49:48.9538550+05:00 — Away control: once time away is saved, the trigger's plane flies a loop with a dashed trail and fades (1.9 s); skipped under reduced motion. Committed on feat/sdev-623-inbox-views, not pushed. Checks: away-control dom test 5 pass, biome, stylelint, tsc clean; ui-policy fails only on another session's uncommitted detail-frame.tsx.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
