@@ -14,13 +14,13 @@
 
 ## SDEV-619: Settings pages without a menu entry get no access guard
 
-- Status: In Progress
+- Status: Change Open
 - Related tasks: None
 - Branch: `fix/sdev-619-settings-guard`
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-619`
-- Change request: Not opened
+- Change request: github #1054 (open): https://github.com/Summit-EHR/summit-ehr/pull/1054
 - Fixes recorded: 0
-- Updated: 2026-11-26T15:03:51.5684930+05:00
+- Updated: 2026-11-26T10:05:05Z
 
 ## SDEV-618: Setup Social Media
 
