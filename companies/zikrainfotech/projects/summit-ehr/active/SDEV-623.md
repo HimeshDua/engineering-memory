@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-623",
   "claimId": "a985c738-eb6e-412b-9a11-ae13f1953856",
   "startedAt": "2026-11-23T17:41:46.8090925+05:00",
-  "updatedAt": "2026-11-26T15:46:11.9712553+05:00",
+  "updatedAt": "2026-11-26T10:51:54Z",
   "completedAt": null,
   "fixCount": 10,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/sdev-623-inbox-views",
     "title": "SDEV-623: Inbox redesign",
-    "updatedAt": "2026-11-26T10:30:57Z",
+    "updatedAt": "2026-11-26T10:51:54Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -184,6 +184,7 @@ Not established yet.
 - 2026-11-26T15:05:32.8232228+05:00 — Codex review (sol/medium) found 4 real issues (empty dock, unwrapped dock buttons, viewport vs Inbox width, second-finger swipe); all fixed. Checks: tsc, biome check on edited files, 5 inbox test files 205 tests pass.
 - 2026-11-26T15:16:42.2279354+05:00 — Pushed feat/sdev-623-inbox-views up to 81e3c9ee6 (commit bar, fax notes, commit buttons, intake bar and blink fix)
 - 2026-11-26T15:31:05.6400057+05:00 — Phone polish pushed (b93815094, ab7972229): list and record at 1.2x patient-page scale, Hand off beside the form commit in one dock, views/New sheets fixed (width read before mount), steps fold to one thin bar, attachment grids kept to one column.
+- 2026-11-26T15:51:56.1233155+05:00 — Pushed feat/sdev-623-inbox-views up to 889bdd6ba (section link, New menu keys, Shortcuts menu)
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
