@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-623",
   "claimId": "a985c738-eb6e-412b-9a11-ae13f1953856",
   "startedAt": "2026-11-23T17:41:46.8090925+05:00",
-  "updatedAt": "2026-11-26T15:00:36.5204613+05:00",
+  "updatedAt": "2026-11-26T15:05:09.1298029+05:00",
   "completedAt": null,
-  "fixCount": 5,
+  "fixCount": 6,
   "relatedTaskIds": [],
   "overlapDecision": "No open PR touches the inbox; matching branches are merged past work. New views-column navigation.",
   "changeRequest": {
@@ -70,6 +70,7 @@ Not established yet.
 3. Commit bar: a form commit (File fax, referral job save/send, Fax again) sits in a raised bar at the foot of the record pane; record actions stay in the top bar
 4. FactNote: fax failure and unconfirmed notes are a tinted tray aligned with Open tasks, Call at the row end (was indented under the icon)
 5. Retry-fax task: recipient row with Open fax record at its end; failure reason in the FactNote tray with Call; Why helper removed
+6. CommitButton: icon + Ctrl/Cmd Enter on File fax, Fax again and referral job commits; retry error shown in the commit bar
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -174,6 +175,7 @@ Not established yet.
 - 2026-11-26T14:10:47.9033427+05:00 — Reply count fix (dc6dfc5b3): empty Mine/My role names replies owed and opens Messages; staff work read returns replies; toast says new items.
 - 2026-11-26T14:12:21.8972570+05:00 — Pushed: All tasks count and every role named (05ef2bd68), composer file-kind icons and calmer upload row (0df0d4333), c/a Inbox shortcuts (6d6bf19f1), Assigned to filter photos (f554addf6).
 - 2026-11-26T14:49:48.9538550+05:00 — Away control: once time away is saved, the trigger's plane flies a loop with a dashed trail and fades (1.9 s); skipped under reduced motion. Committed on feat/sdev-623-inbox-views, not pushed. Checks: away-control dom test 5 pass, biome, stylelint, tsc clean; ui-policy fails only on another session's uncommitted detail-frame.tsx.
+- 2026-11-26T15:05:09.1298029+05:00 — Local fix (not code): fax_resends was owned by summit_local_admin so resends failed with permission denied; ALTER TABLE owner to summit_app on local postgres
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
