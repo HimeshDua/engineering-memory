@@ -1,0 +1,104 @@
+<!-- engineering-memory:metadata:start
+{
+  "schemaVersion": 1,
+  "companyId": "zikrainfotech",
+  "projectId": "summit-ehr",
+  "taskId": "SDEV-644-EDGE",
+  "title": "Patient edge pages: paperwork links, portal refused, not found, provider gone, crash",
+  "status": "change_open",
+  "repositoryKey": "github.com/summit-ehr/summit-ehr",
+  "branch": "feat/sdev-644-patient-edge-pages",
+  "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-644-edge",
+  "claimId": "47e038df-560b-45a6-910a-e3b77e9073bf",
+  "startedAt": "2026-11-27T15:27:47.9970922+05:00",
+  "updatedAt": "2026-11-27T11:00:07Z",
+  "completedAt": null,
+  "fixCount": 0,
+  "relatedTaskIds": [],
+  "overlapDecision": "Follow-up of the SDEV-644 audit (PR 1103); own branch and worktree",
+  "changeRequest": {
+    "provider": "github",
+    "id": "1112",
+    "url": "https://github.com/Summit-EHR/summit-ehr/pull/1112",
+    "state": "open",
+    "isDraft": false,
+    "sourceBranch": "feat/sdev-644-patient-edge-pages",
+    "title": "feat(patient): calm screens for broken links, missing pages and crashes (SDEV-644)",
+    "updatedAt": "2026-11-27T11:00:07Z",
+    "mergedAt": null,
+    "closedAt": null
+  }
+}
+engineering-memory:metadata:end -->
+
+# SDEV-644-EDGE: Patient edge pages: paperwork links, portal refused, not found, provider gone, crash
+
+## Summary
+<!-- engineering-memory:summary:start -->
+Patients who hit a broken link, missing page or crash see a calm Summi card with a next step.
+<!-- engineering-memory:summary:end -->
+
+## Problem
+<!-- engineering-memory:problem:start -->
+Not recorded yet.
+<!-- engineering-memory:problem:end -->
+
+## Root cause
+<!-- engineering-memory:root-cause:start -->
+Not established yet.
+<!-- engineering-memory:root-cause:end -->
+
+## Decisions
+<!-- engineering-memory:decisions:start -->
+- None recorded.
+<!-- engineering-memory:decisions:end -->
+
+## Fixes delivered
+<!-- engineering-memory:fixes:start -->
+No fixes recorded yet.
+<!-- engineering-memory:fixes:end -->
+
+## Affected behavior and files
+<!-- engineering-memory:affected:start -->
+- None recorded.
+<!-- engineering-memory:affected:end -->
+
+## Verification performed
+<!-- engineering-memory:verification:start -->
+- Biome, tsc (no new errors), ui-policy and touched bun tests pass; Codex gpt-6.1-sol review, findings fixed
+<!-- engineering-memory:verification:end -->
+
+## Progress and handoff
+<!-- engineering-memory:progress:start -->
+- 2026-11-27T15:27:47.9970922+05:00 — Task claimed.
+<!-- engineering-memory:progress:end -->
+
+## Change-request description
+<!-- engineering-memory:change-description:start -->
+Follow-up to #1103 (SDEV-644), which is merged.
+
+Patients who hit a broken paperwork link, a missing page, a crash, or a provider that is gone now see the same calm Summi card as the unavailable pages, with a next step. Before, most of these were one line of text, the staff 404, or the full-page global error.
+
+Prototype: https://claude.ai/artifact/1SgJXnGEph9FMmRU5RTSih
+
+## What changed
+
+- **Paperwork links.** A missing link says it isn't complete. A used or expired code (404 or 410, now `IntakeLinkInactiveError`) says the link isn't active and to ask the clinic for a new one. Any other failure to open shows an oops card with Try again, never the raw error. The loading line becomes a quiet status.
+- **Refused portal account.** Now drawn in the portal's auth frame with Summi, the clinic name, the reason and Sign out.
+- **Not found.** New `not-found.tsx` for the portal clinic segment, booking and kiosk, with a way back (portal home, the clinic's booking page, or the front desk). The paperwork code routes get the "isn't active" card.
+- **Provider gone.** A removed provider shows "This provider isn't listed anymore" with See all providers, from both the route and `ProviderProfileEntry`.
+- **Crashes.** New `error.tsx` for portal, booking and kiosk. Try again uses the boundary's `retry`, so the server content reloads, not just the boundary.
+
+## Review notes
+
+- Three catch-all pages (`portal/[orgSlug]/[...rest]`, `book/[orgSlug]/[...rest]`, `kiosk/[code]/[...rest]`) only call `notFound()`. Without them a mistyped path skips the segment's not-found and lands on the global one. Real routes still win over them.
+- The paperwork notices use `StateAction` from the portal folder. Moving it to `universal` would be cleaner; left out to keep this PR small.
+
+<!-- codesmith:footer -->
+---
+<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1798369206&installation_model_id=432349&pr_number=1112&ref=codesmith_pr_footer&repository=Summit-EHR%2Fsummit-ehr&return_to=https%3A%2F%2Fgithub.com%2FSummit-EHR%2Fsummit-ehr%2Fpull%2F1112&variant=run_proof&signature=769313e3941dfefd2774315734da05f5f284753d710d3430c61455b790f12cd7"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-run-proof-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-run-proof-v2-light.svg"><img alt="Run Proof" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-run-proof-v2-dark-3x.png" width="102" height="28"></picture></a>
+<sup><a href="https://app.blacksmith.sh/Summit-EHR/codesmith/summit-ehr/pr/1112?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
+
+<!-- codesmith:autofix:disabled -->
+<!-- /codesmith:footer -->
+<!-- engineering-memory:change-description:end -->
