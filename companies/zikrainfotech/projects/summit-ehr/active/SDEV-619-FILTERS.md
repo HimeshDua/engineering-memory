@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-619-instant-filter",
   "claimId": "40d93ecb-0b12-40f9-8152-0417d50712c5",
   "startedAt": "2026-11-27T17:44:54.2373687+05:00",
-  "updatedAt": "2026-11-27T18:03:00.3186455+05:00",
+  "updatedAt": "2026-11-27T18:46:42.9269781+05:00",
   "completedAt": null,
   "fixCount": 2,
   "relatedTaskIds": [],
@@ -75,6 +75,7 @@ Not established yet.
 - 2026-11-27T17:44:54.2373687+05:00 — Task claimed.
 - 2026-11-27T18:02:55.7084113+05:00 — Issue 1131 and PR 1132 opened against dev; six after screenshots uploaded to both bodies.
 - 2026-11-27T18:03:00.3186455+05:00 — Submenus now open toward the page and the Filter button is outlined, after live shots showed overlap.
+- 2026-11-27T18:46:42.9269781+05:00 — Dedupe pass: typed filter values share useInstantCommit; pushed 443f72c70 to PR 1132. Inbox copies left as reported.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
