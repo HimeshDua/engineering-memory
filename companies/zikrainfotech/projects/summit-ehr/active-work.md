@@ -9,8 +9,8 @@
 - Branch: `feat/sdev-644-staff-states`
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-644-staff`
 - Change request: github #1110 (open): https://github.com/Summit-EHR/summit-ehr/pull/1110
-- Fixes recorded: 5
-- Updated: 2026-11-27T11:46:37Z
+- Fixes recorded: 6
+- Updated: 2026-11-27T16:59:48.8634328+05:00
 
 ## SDEV-644-EDGE: Patient edge pages: paperwork links, portal refused, not found, provider gone, crash
 
@@ -19,8 +19,18 @@
 - Branch: `feat/sdev-644-patient-edge-pages`
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-644-edge`
 - Change request: github #1112 (open): https://github.com/Summit-EHR/summit-ehr/pull/1112
-- Fixes recorded: 4
-- Updated: 2026-11-27T11:46:26Z
+- Fixes recorded: 5
+- Updated: 2026-11-27T11:57:00Z
+
+## PATIENT-MESSAGE-SETTINGS-LIST: Patient message recipient settings list
+
+- Status: Change Open
+- Related tasks: None
+- Branch: `codex/patient-message-settings-list`
+- Worktree: `/home/hems/projects/summit-ehr/.worktrees/patient-message-settings-list`
+- Change request: github #1121 (open): https://github.com/Summit-EHR/summit-ehr/pull/1121
+- Fixes recorded: 0
+- Updated: 2026-11-27T11:56:57Z
 
 ## SDEV-644-SIGN-IN: Portal sign-in code card: clinic logo, email chip, one resend line
 
@@ -29,8 +39,8 @@
 - Branch: `feat/sdev-644-sign-in-card`
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-644-sign-in`
 - Change request: github #1111 (open): https://github.com/Summit-EHR/summit-ehr/pull/1111
-- Fixes recorded: 4
-- Updated: 2026-11-27T11:46:25Z
+- Fixes recorded: 5
+- Updated: 2026-11-27T11:53:29Z
 
 ## SDEV-619-1108: Patient list loses filters after a chart, long search overflows
 
@@ -41,26 +51,6 @@
 - Change request: github #1122 (open): https://github.com/Summit-EHR/summit-ehr/pull/1122
 - Fixes recorded: 0
 - Updated: 2026-11-27T16:44:31.4581702+05:00
-
-## SDEV-619-1119: Portal Medicines tab hides the empty Allergies card
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `fix/sdev-619-1119-empty-allergies`
-- Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-619-1119`
-- Change request: github #1123 (open): https://github.com/Summit-EHR/summit-ehr/pull/1123
-- Fixes recorded: 1
-- Updated: 2026-11-27T11:44:17Z
-
-## PATIENT-MESSAGE-SETTINGS-LIST: Patient message recipient settings list
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `codex/patient-message-settings-list`
-- Worktree: `/home/hems/projects/summit-ehr/.worktrees/patient-message-settings-list`
-- Change request: github #1121 (open): https://github.com/Summit-EHR/summit-ehr/pull/1121
-- Fixes recorded: 0
-- Updated: 2026-11-27T11:41:24Z
 
 ## SDEV-618: Setup Social Media
 

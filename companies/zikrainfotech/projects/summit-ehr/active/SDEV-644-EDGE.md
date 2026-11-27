@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-644-edge",
   "claimId": "47e038df-560b-45a6-910a-e3b77e9073bf",
   "startedAt": "2026-11-27T15:27:47.9970922+05:00",
-  "updatedAt": "2026-11-27T11:46:26Z",
+  "updatedAt": "2026-11-27T11:57:00Z",
   "completedAt": null,
-  "fixCount": 4,
+  "fixCount": 5,
   "relatedTaskIds": [],
   "overlapDecision": "Follow-up of the SDEV-644 audit (PR 1103); own branch and worktree",
   "changeRequest": {
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/sdev-644-patient-edge-pages",
     "title": "feat(patient): calm screens for broken links, missing pages and crashes (SDEV-644)",
-    "updatedAt": "2026-11-27T11:46:26Z",
+    "updatedAt": "2026-11-27T11:57:00Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -53,6 +53,7 @@ Patient areas had no not-found or error boundaries of their own, and the shared 
 - areaHome(pathname) picks home by area: portal home, booking page, kiosk start, none for standalone links, / for staff.
 - Catch-all [...rest] pages call notFound() so mistyped paths reach the segment not-found.
 - StateAction stays in the portal folder to keep the PR small.
+- StateAction stays in the portal folder: 18 importers, so moving it is a follow-up PR.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -61,6 +62,7 @@ Patient areas had no not-found or error boundaries of their own, and the shared 
 2. Summi notices for paperwork links, refused portal account, not found, provider gone and crashes
 3. Provider-gone card centred
 4. CI: dev merged for web 0.4.0; release note added; start test hash token renamed so the colour policy passes
+5. Review: SummiNoticePage replaces four copies of the page wrapper; Refused uses PortalNotice with an eyebrow line
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -79,6 +81,7 @@ Patient areas had no not-found or error boundaries of their own, and the shared 
 <!-- engineering-memory:progress:start -->
 - 2026-11-27T15:27:47.9970922+05:00 — Task claimed.
 - 2026-11-27T16:32:53.6327634+05:00 — CI fix: dev merged in (web 0.4.0); release note added; start page test token no longer looks like a hex colour.
+- 2026-11-27T16:59:35.8359449+05:00 — Review feedback (2 threads) fixed, pushed and resolved.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

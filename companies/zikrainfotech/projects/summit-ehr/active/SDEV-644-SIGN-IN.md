@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-644-sign-in",
   "claimId": "6b70a265-65a8-4cf7-acee-bd2a205af41a",
   "startedAt": "2026-11-27T15:27:31.6976711+05:00",
-  "updatedAt": "2026-11-27T11:46:25Z",
+  "updatedAt": "2026-11-27T11:53:29Z",
   "completedAt": null,
-  "fixCount": 4,
+  "fixCount": 5,
   "relatedTaskIds": [],
   "overlapDecision": "Follow-up of the SDEV-644 audit (PR 1103); own branch and worktree",
   "changeRequest": {
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/sdev-644-sign-in-card",
     "title": "feat(portal): name the clinic on the sign-in card and calm the code step (SDEV-644)",
-    "updatedAt": "2026-11-27T11:46:25Z",
+    "updatedAt": "2026-11-27T11:53:29Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -61,6 +61,7 @@ GET /portal/organization returned only the name, and the clinic name lived in a 
 2. Portal organization route returns the public logo
 3. Code step: email chip, pill resend with a 12px gap, Email it instead
 4. CI: dev merged for web 0.4.0; release note added
+5. Review: ClinicIdentity reuses ClinicMark with a new fallback prop, so a broken logo falls back to the cross tile
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -79,6 +80,7 @@ GET /portal/organization returned only the name, and the clinic name lived in a 
 <!-- engineering-memory:progress:start -->
 - 2026-11-27T15:27:31.6976711+05:00 — Task claimed.
 - 2026-11-27T16:32:49.0250856+05:00 — CI fix: dev merged in (web 0.4.0) so the release check passes; release note added.
+- 2026-11-27T16:59:21.8718418+05:00 — Review feedback (1 thread) fixed, pushed and resolved.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-644-staff",
   "claimId": "84bcb904-ed3a-44f7-950b-40f418c204ff",
   "startedAt": "2026-11-27T15:28:05.6295276+05:00",
-  "updatedAt": "2026-11-27T11:46:37Z",
+  "updatedAt": "2026-11-27T16:59:48.8634328+05:00",
   "completedAt": null,
-  "fixCount": 5,
+  "fixCount": 6,
   "relatedTaskIds": [],
   "overlapDecision": "Follow-up of the SDEV-644 audit (PR 1103); own branch and worktree",
   "changeRequest": {
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/sdev-644-staff-states",
     "title": "feat(staff): clear session errors, real empty states and in-shell crash pages (SDEV-644)",
-    "updatedAt": "2026-11-27T11:46:37Z",
+    "updatedAt": "2026-11-27T11:58:25Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -62,6 +62,7 @@ auth-provider kept no failure cause, so the guard could not tell a 403 from an o
 3. Changelog, notes and summaries use the shared empty state
 4. (staff) and (admin)/admin error.tsx keep the shell
 5. CI: auth-experience tests updated; dev merged for web 0.4.0; release note added
+6. Review: refused title is 'Your account can't open Summit'; empty Settings says there's nothing to change and to ask the admin
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -80,6 +81,7 @@ auth-provider kept no failure cause, so the guard could not tell a 403 from an o
 <!-- engineering-memory:progress:start -->
 - 2026-11-27T15:28:05.6295276+05:00 — Task claimed.
 - 2026-11-27T16:32:44.3956265+05:00 — CI fix: session error tests updated to the split by cause; dev merged in (web 0.4.0); release note added.
+- 2026-11-27T16:59:48.8634328+05:00 — Review feedback (2 threads) fixed, pushed and resolved; PR body updated.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -102,8 +104,8 @@ From the prototype. These states need a refused account, an unreachable server o
 
 ## What changed
 
-- **Session check.** "Session could not be verified" is split by cause. A 403 shows "Your account can't open this clinic" with only Sign out, since a retry won't help. A network error or 5xx shows "We can't reach Summit" with Try again. Anything else gets a plain fallback with both.
-- **Settings.** The bare "No organization settings…" line is now a row in a settings section.
+- **Session check.** "Session could not be verified" is split by cause. A 403 shows "Your account can't open Summit" with only Sign out, since a retry won't help. A network error or 5xx shows "We can't reach Summit" with Try again. Anything else gets a plain fallback with both.
+- **Settings.** The bare "No organization settings…" line is now a row in a settings section that says there's nothing to change and to ask the clinic admin for access.
 - **Team editor.** "Clinic list didn't load" sits in the Clinics section with a real Reload, and the form refills its roles when the list arrives.
 - **Changelog, visit summaries, notes.** Empty states match their peers: icon tile, title, one line.
 - **Crash pages.** New `error.tsx` for `(staff)` and `(admin)/admin`, inside each shell. Try again uses the boundary's `retry`.
@@ -121,6 +123,7 @@ From the prototype. These states need a refused account, an unreachable server o
 
 <!-- codesmith:autofix:disabled -->
 <!-- /codesmith:footer -->
+
 
 
 <!-- engineering-memory:change-description:end -->
