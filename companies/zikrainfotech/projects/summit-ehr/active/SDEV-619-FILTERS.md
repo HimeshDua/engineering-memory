@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-619-instant-filter",
   "claimId": "40d93ecb-0b12-40f9-8152-0417d50712c5",
   "startedAt": "2026-11-27T17:44:54.2373687+05:00",
-  "updatedAt": "2026-11-27T19:32:00.8390236+05:00",
+  "updatedAt": "2026-11-27T22:15:45.0922900+05:00",
   "completedAt": null,
-  "fixCount": 3,
+  "fixCount": 4,
   "relatedTaskIds": [],
   "overlapDecision": "New universal instant-filter component used only by Patients and Audit; does not edit filter-bar.tsx (touched by 1122 and 1019) and leaves Inbox, Schedule, Admin and catalogs unchanged",
   "changeRequest": {
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/sdev-619-instant-filter",
     "title": "SDEV-619: Instant filters for Patients and Audit log",
-    "updatedAt": "2026-11-27T13:46:36Z",
+    "updatedAt": "2026-11-27T16:55:58Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -55,6 +55,7 @@ Not a defect: the old shared FilterMenu was built around a draft-then-Apply mode
 - On 2026-11-27 the user kept typed Location boxes (option C) and dropped both a State checklist and typed-place matches in Add filter.
 - Submenus open inline-start because the Filter button sits at the toolbar end; the button is outline with a muted fill when active.
 - Inbox list-filter copies of MenuSearch, CheckBox and keepKeys left untouched at the user request; a later PR can move the Inbox onto the universal pieces.
+- Reviewer asked to share Inbox copies; done with CheckBox empty shown/faint/hover so each menu keeps its look, superseding the earlier leave-Inbox-alone note.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -62,6 +63,7 @@ Not a defect: the old shared FilterMenu was built around a draft-then-Apply mode
 1. New universal instant filter in components/universal/data/filter-bar/instant-filter.tsx (choice, panel and group fields, Add filter search, chips, motion)
 2. Patients and Audit log moved onto it; Inbox, Schedule, Admin and Settings catalogs unchanged; filter-bar.tsx untouched to avoid PR 1019
 3. Dedupe: one useInstantCommit hook for typed filter values and shared keepMenuKeys (443f72c70)
+4. Review fix: Inbox list-filter and display-options import MenuSearch, CheckBox, matchesQuery and SEARCH_FROM from instant-filter.tsx (6fa77eed3)
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -89,6 +91,7 @@ Not a defect: the old shared FilterMenu was built around a draft-then-Apply mode
 - 2026-11-27T18:46:42.9269781+05:00 — Dedupe pass: typed filter values share useInstantCommit; pushed 443f72c70 to PR 1132. Inbox copies left as reported.
 - 2026-11-27T18:52:19.9979139+05:00 — Handoff: PR 1132 open on 443f72c70, check and release-notes pass, validate pending; Auto-fix not enabled. :3000 runs the three branch files from 1d4ed399e for the user check.
 - 2026-11-27T19:32:00.8390236+05:00 — Live status 2026-11-27: PR 1132 open, all checks green, no reviews yet.
+- 2026-11-27T22:15:45.0922900+05:00 — Resolved the one review thread on PR 1132 and pushed 6fa77eed3; gh watcher running on CI.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
