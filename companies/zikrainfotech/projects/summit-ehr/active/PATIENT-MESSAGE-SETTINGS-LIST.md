@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/patient-message-settings-list",
   "claimId": "cbb97367-ccca-46e1-a1db-542a29001523",
   "startedAt": "2026-11-27T16:28:53.9609020+05:00",
-  "updatedAt": "2026-11-27T16:28:53.9609020+05:00",
+  "updatedAt": "2026-11-27T16:39:04.8285560+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Not recorded yet.
+Staff can switch providers on or off and edit the name patients see in Patient messages settings.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -54,7 +54,7 @@ No fixes recorded yet.
 
 ## Verification performed
 <!-- engineering-memory:verification:start -->
-- None performed yet.
+- Targeted web DOM, API route and PostgreSQL tests, Biome, release note and diff whitespace checks passed.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -64,5 +64,5 @@ No fixes recorded yet.
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
-Not created yet.
+Replace provider add and remove actions with switches and public-name editing. The care team remains available and existing patient conversations stay intact.
 <!-- engineering-memory:change-description:end -->
