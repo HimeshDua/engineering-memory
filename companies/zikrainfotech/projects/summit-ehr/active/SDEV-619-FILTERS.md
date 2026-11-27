@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-619-instant-filter",
   "claimId": "40d93ecb-0b12-40f9-8152-0417d50712c5",
   "startedAt": "2026-11-27T17:44:54.2373687+05:00",
-  "updatedAt": "2026-11-27T13:46:36Z",
+  "updatedAt": "2026-11-27T19:32:00.8390236+05:00",
   "completedAt": null,
   "fixCount": 3,
   "relatedTaskIds": [],
@@ -78,6 +78,7 @@ Not a defect: the old shared FilterMenu was built around a draft-then-Apply mode
 - biome check, tsc, 20 targeted DOM tests, ui-policy and lint:css pass
 - Live :3002 screenshots after the submenu and button fix; no console errors; URL updates at once
 - After dedupe: biome, tsc and 12 filter DOM tests pass
+- PR 1132 CI on 443f72c70: check, validate and release-notes pass (read 2026-11-27).
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -87,6 +88,7 @@ Not a defect: the old shared FilterMenu was built around a draft-then-Apply mode
 - 2026-11-27T18:03:00.3186455+05:00 — Submenus now open toward the page and the Filter button is outlined, after live shots showed overlap.
 - 2026-11-27T18:46:42.9269781+05:00 — Dedupe pass: typed filter values share useInstantCommit; pushed 443f72c70 to PR 1132. Inbox copies left as reported.
 - 2026-11-27T18:52:19.9979139+05:00 — Handoff: PR 1132 open on 443f72c70, check and release-notes pass, validate pending; Auto-fix not enabled. :3000 runs the three branch files from 1d4ed399e for the user check.
+- 2026-11-27T19:32:00.8390236+05:00 — Live status 2026-11-27: PR 1132 open, all checks green, no reviews yet.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

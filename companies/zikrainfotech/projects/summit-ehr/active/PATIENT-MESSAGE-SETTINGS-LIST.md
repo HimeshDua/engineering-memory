@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/patient-message-settings-list",
   "claimId": "cbb97367-ccca-46e1-a1db-542a29001523",
   "startedAt": "2026-11-27T16:28:53.9609020+05:00",
-  "updatedAt": "2026-11-27T12:15:12Z",
+  "updatedAt": "2026-11-27T19:31:24.7928656+05:00",
   "completedAt": null,
-  "fixCount": 0,
+  "fixCount": 3,
   "relatedTaskIds": [],
   "overlapDecision": "New approved provider switch and rename settings design. Historical SDEV-447 added the old workflow and SDEV-644-EDGE is patient-facing edge UI.",
   "changeRequest": {
@@ -40,37 +40,48 @@ Staff can switch providers on or off and edit the name patients see in Patient m
 
 ## Problem
 <!-- engineering-memory:problem:start -->
-Not recorded yet.
+Patient messages settings showed only providers someone had added through an Add provider dialog, so staff could not see every provider or switch who patients may reach at a glance (issue 1125).
 <!-- engineering-memory:problem:end -->
 
 ## Root cause
 <!-- engineering-memory:root-cause:start -->
-Not established yet.
+Not a defect: the old settings stored only published destinations, so a provider existed there only after it was added.
 <!-- engineering-memory:root-cause:end -->
 
 ## Decisions
 <!-- engineering-memory:decisions:start -->
-- None recorded.
+- A list of every clinic provider, each with a switch and a pencil to edit the name patients see; built in Codex from an approved interactive artifact.
+- Public names save separately from on/off; patients can always message the care team; switching a provider off stops only new conversations.
+- Renaming an enabled provider keeps its recipient ID, so the patient picker contract and existing conversations stay intact.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
-No fixes recorded yet.
+1. Destination settings API: GET and PATCH /v1/portal-messages/destinations/settings, backed by a new destination-store.ts with a per-provider row lock.
+2. Settings page lists every clinic provider with a switch and an Edit name dialog; the Add provider dialog is removed.
+3. Core contracts: providerDestinationSettingSchema, changeDestinationSettingSchema and an 80-character public name limit.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
 <!-- engineering-memory:affected:start -->
-- None recorded.
+- Settings > Patient messages for clinic admins, front desk and platform admins; the patient recipient picker is unchanged.
+- apps/api/src/messaging: destination-store.ts (new), destinations.ts, recipients.ts, routes.ts, store.ts; route-table snapshot; two new API tests.
+- apps/web settings/patient-messages: patient-messages-page.tsx, edit-provider-name-dialog.tsx (new), add-provider-dialog.tsx (removed), use-destinations.ts, DOM test.
+- packages/core/src/messaging/contracts.ts, docs/handbook/messaging.md, changeset calm-recipient-list.md.
 <!-- engineering-memory:affected:end -->
 
 ## Verification performed
 <!-- engineering-memory:verification:start -->
 - Targeted web DOM, API route and PostgreSQL tests, Biome, release note and diff whitespace checks passed.
+- PR 1121 CI on 9be248cb0: check, validate and release-notes pass (read 2026-11-27).
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
 <!-- engineering-memory:progress:start -->
 - 2026-11-27T16:28:53.9609020+05:00 — Task claimed.
+- 2026-11-27T19:31:16.9751817+05:00 — PR 1121 opened from Codex (one commit 9be248cb0), closes issue 1125; record filled from the PR diff on 2026-11-27.
+- 2026-11-27T19:31:20.7682360+05:00 — On hold: Abdullah (reviewer) wants Settings kept to moves and tidy-ups for now. If picked up later, start from a ticket and drop the old add and remove routes in the same change.
+- 2026-11-27T19:31:24.7928656+05:00 — Handoff: PR 1121 stays open and unmerged; no work planned until the team picks it up.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
