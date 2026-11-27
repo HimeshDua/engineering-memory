@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-644-sign-in",
   "claimId": "6b70a265-65a8-4cf7-acee-bd2a205af41a",
   "startedAt": "2026-11-27T15:27:31.6976711+05:00",
-  "updatedAt": "2026-11-27T16:32:49.0250856+05:00",
+  "updatedAt": "2026-11-27T16:44:47.8329937+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -40,7 +40,7 @@ Patients see their clinic's logo and name on the portal sign-in card, and a calm
 
 ## Problem
 <!-- engineering-memory:problem:start -->
-Not recorded yet.
+The portal sign-in card did not show the clinic, and the code step had a spam box and two naked links.
 <!-- engineering-memory:problem:end -->
 
 ## Root cause

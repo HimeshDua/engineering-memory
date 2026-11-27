@@ -5,18 +5,29 @@
   "projectId": "summit-ehr",
   "taskId": "PATIENT-MESSAGE-SETTINGS-LIST",
   "title": "Patient message recipient settings list",
-  "status": "in_progress",
+  "status": "change_open",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "codex/patient-message-settings-list",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/patient-message-settings-list",
   "claimId": "cbb97367-ccca-46e1-a1db-542a29001523",
   "startedAt": "2026-11-27T16:28:53.9609020+05:00",
-  "updatedAt": "2026-11-27T16:39:04.8285560+05:00",
+  "updatedAt": "2026-11-27T11:41:24Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "New approved provider switch and rename settings design. Historical SDEV-447 added the old workflow and SDEV-644-EDGE is patient-facing edge UI.",
-  "changeRequest": null
+  "changeRequest": {
+    "provider": "github",
+    "id": "1121",
+    "url": "https://github.com/Summit-EHR/summit-ehr/pull/1121",
+    "state": "open",
+    "isDraft": false,
+    "sourceBranch": "codex/patient-message-settings-list",
+    "title": "feat(settings): manage patient message recipients in a list",
+    "updatedAt": "2026-11-27T11:41:24Z",
+    "mergedAt": null,
+    "closedAt": null
+  }
 }
 engineering-memory:metadata:end -->
 
@@ -64,5 +75,27 @@ No fixes recorded yet.
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
-Replace provider add and remove actions with switches and public-name editing. The care team remains available and existing patient conversations stay intact.
+## Why
+
+Staff can see every provider in Settings → Patient messages and choose who can receive new conversations from patients.
+
+## Scope
+
+- Replace the provider picker with a settings list. Each provider has a switch and an edit button for the name patients see.
+- Save public names independently of availability. Patients can always message the care team.
+- Keep the patient picker contract and existing conversations intact. Renaming an enabled provider keeps their current recipient ID.
+
+## Verification
+
+- Targeted settings DOM, route, and PostgreSQL tests passed.
+- Targeted Biome checks, the release note check, and `git diff --check` passed.
+- The full gate and browser check were outside this local verification pass.
+
+<!-- codesmith:footer -->
+---
+<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1798371684&installation_model_id=432349&pr_number=1121&ref=codesmith_pr_footer&repository=Summit-EHR%2Fsummit-ehr&return_to=https%3A%2F%2Fgithub.com%2FSummit-EHR%2Fsummit-ehr%2Fpull%2F1121&variant=run_proof_on_this_pr&signature=ef93a47678aead44dde31e53b47d1b673856100b90115348e21bae0e9baee0d7"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-run-proof-on-this-pr-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-run-proof-on-this-pr-v2-light.svg"><img alt="Run Proof on this PR" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-run-proof-on-this-pr-v2-dark-3x.png" width="168" height="28"></picture></a>
+<sup><a href="https://app.blacksmith.sh/Summit-EHR/codesmith/summit-ehr/pr/1121?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
+
+<!-- codesmith:autofix:disabled -->
+<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->

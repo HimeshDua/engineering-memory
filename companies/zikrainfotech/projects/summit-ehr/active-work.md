@@ -10,27 +10,37 @@
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-619-1119`
 - Change request: Not opened
 - Fixes recorded: 1
-- Updated: 2026-11-27T16:41:11.8175159+05:00
+- Updated: 2026-11-27T16:44:43.0113911+05:00
+
+## SDEV-644-STAFF: Staff states: session check split, empty states, area error pages
+
+- Status: Change Open
+- Related tasks: None
+- Branch: `feat/sdev-644-staff-states`
+- Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-644-staff`
+- Change request: github #1110 (open): https://github.com/Summit-EHR/summit-ehr/pull/1110
+- Fixes recorded: 5
+- Updated: 2026-11-27T16:44:38.6110416+05:00
 
 ## SDEV-619-1108: Patient list loses filters after a chart, long search overflows
 
-- Status: In Progress
+- Status: Change Open
 - Related tasks: None
 - Branch: `fix/sdev-619-1108-patient-list-return`
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-619-1108`
-- Change request: Not opened
+- Change request: github #1122 (open): https://github.com/Summit-EHR/summit-ehr/pull/1122
 - Fixes recorded: 0
-- Updated: 2026-11-27T16:40:24.8234271+05:00
+- Updated: 2026-11-27T16:44:31.4581702+05:00
 
 ## PATIENT-MESSAGE-SETTINGS-LIST: Patient message recipient settings list
 
-- Status: In Progress
+- Status: Change Open
 - Related tasks: None
 - Branch: `codex/patient-message-settings-list`
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/patient-message-settings-list`
-- Change request: Not opened
+- Change request: github #1121 (open): https://github.com/Summit-EHR/summit-ehr/pull/1121
 - Fixes recorded: 0
-- Updated: 2026-11-27T16:39:04.8285560+05:00
+- Updated: 2026-11-27T11:41:24Z
 
 ## SDEV-644-SIGN-IN: Portal sign-in code card: clinic logo, email chip, one resend line
 
@@ -41,16 +51,6 @@
 - Change request: github #1111 (open): https://github.com/Summit-EHR/summit-ehr/pull/1111
 - Fixes recorded: 0
 - Updated: 2026-11-27T16:32:49.0250856+05:00
-
-## SDEV-644-STAFF: Staff states: session check split, empty states, area error pages
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `feat/sdev-644-staff-states`
-- Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-644-staff`
-- Change request: github #1110 (open): https://github.com/Summit-EHR/summit-ehr/pull/1110
-- Fixes recorded: 0
-- Updated: 2026-11-27T16:32:44.3956265+05:00
 
 ## SDEV-644-EDGE: Patient edge pages: paperwork links, portal refused, not found, provider gone, crash
 

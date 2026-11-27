@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-644-staff",
   "claimId": "84bcb904-ed3a-44f7-950b-40f418c204ff",
   "startedAt": "2026-11-27T15:28:05.6295276+05:00",
-  "updatedAt": "2026-11-27T16:32:44.3956265+05:00",
+  "updatedAt": "2026-11-27T16:44:38.6110416+05:00",
   "completedAt": null,
-  "fixCount": 0,
+  "fixCount": 5,
   "relatedTaskIds": [],
   "overlapDecision": "Follow-up of the SDEV-644 audit (PR 1103); own branch and worktree",
   "changeRequest": {
@@ -40,27 +40,35 @@ Staff see why a session failed, real empty states, and crash pages that keep the
 
 ## Problem
 <!-- engineering-memory:problem:start -->
-Not recorded yet.
+Staff saw one vague 'Session could not be verified' for every failure, bare empty lines, and crash pages that dropped the sidebar.
 <!-- engineering-memory:problem:end -->
 
 ## Root cause
 <!-- engineering-memory:root-cause:start -->
-Not established yet.
+auth-provider kept no failure cause, so the guard could not tell a 403 from an outage; staff areas had no error.tsx of their own.
 <!-- engineering-memory:root-cause:end -->
 
 ## Decisions
 <!-- engineering-memory:decisions:start -->
-- None recorded.
+- Split session failure into refused (403, Sign out only), unreachable (5xx or network) and unknown.
+- Error boundaries call retry ?? reset, since reset reuses the failed server content.
+- Signed-out screen, Switch clinic and Copy details left out: nothing triggers or calls them.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
-No fixes recorded yet.
+1. Session errors say why and offer only the actions that can work
+2. Settings and team editor failures sit in their sections with a real Reload
+3. Changelog, notes and summaries use the shared empty state
+4. (staff) and (admin)/admin error.tsx keep the shell
+5. CI: auth-experience tests updated; dev merged for web 0.4.0; release note added
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
 <!-- engineering-memory:affected:start -->
-- None recorded.
+- apps/web/src/components/auth/auth-state.ts, auth-provider.tsx, auth-guard.tsx
+- apps/web/src/components/errors/page-error.tsx; app/(staff)/error.tsx; app/(admin)/admin/error.tsx
+- Settings rows, team editor (MemberEditorForm), changelog, notes and summaries empty states
 <!-- engineering-memory:affected:end -->
 
 ## Verification performed
