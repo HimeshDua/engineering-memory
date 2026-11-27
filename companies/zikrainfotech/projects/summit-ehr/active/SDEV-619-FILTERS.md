@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-619-instant-filter",
   "claimId": "40d93ecb-0b12-40f9-8152-0417d50712c5",
   "startedAt": "2026-11-27T17:44:54.2373687+05:00",
-  "updatedAt": "2026-11-27T18:46:42.9269781+05:00",
+  "updatedAt": "2026-11-27T13:46:36Z",
   "completedAt": null,
-  "fixCount": 2,
+  "fixCount": 3,
   "relatedTaskIds": [],
   "overlapDecision": "New universal instant-filter component used only by Patients and Audit; does not edit filter-bar.tsx (touched by 1122 and 1019) and leaves Inbox, Schedule, Admin and catalogs unchanged",
   "changeRequest": {
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/sdev-619-instant-filter",
     "title": "SDEV-619: Instant filters for Patients and Audit log",
-    "updatedAt": "2026-11-27T13:02:33Z",
+    "updatedAt": "2026-11-27T13:46:36Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -40,34 +40,44 @@ Patients and Audit log filters apply as you pick, with the Inbox-style menu, sea
 
 ## Problem
 <!-- engineering-memory:problem:start -->
-Not recorded yet.
+Patient and audit log filters needed an Apply press inside a popover, so filtering felt slow and easy to get wrong; the Inbox already applied picks at once.
 <!-- engineering-memory:problem:end -->
 
 ## Root cause
 <!-- engineering-memory:root-cause:start -->
-Not established yet.
+Not a defect: the old shared FilterMenu was built around a draft-then-Apply model.
 <!-- engineering-memory:root-cause:end -->
 
 ## Decisions
 <!-- engineering-memory:decisions:start -->
-- None recorded.
+- New universal InstantFilterMenu beside the old FilterMenu; only Patients and Audit log use it, other filters stay as they are.
+- No new API: Location stays City, State and ZIP code "starts with" text under one Location submenu.
+- On 2026-11-27 the user kept typed Location boxes (option C) and dropped both a State checklist and typed-place matches in Add filter.
+- Submenus open inline-start because the Filter button sits at the toolbar end; the button is outline with a muted fill when active.
+- Inbox list-filter copies of MenuSearch, CheckBox and keepKeys left untouched at the user request; a later PR can move the Inbox onto the universal pieces.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
 1. New universal instant filter in components/universal/data/filter-bar/instant-filter.tsx (choice, panel and group fields, Add filter search, chips, motion)
 2. Patients and Audit log moved onto it; Inbox, Schedule, Admin and Settings catalogs unchanged; filter-bar.tsx untouched to avoid PR 1019
+3. Dedupe: one useInstantCommit hook for typed filter values and shared keepMenuKeys (443f72c70)
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
 <!-- engineering-memory:affected:start -->
-- None recorded.
+- apps/web/src/components/universal/data/filter-bar/instant-filter.tsx (new)
+- apps/web/src/app/(staff)/patients/_components/patient-filters.tsx
+- apps/web/src/app/(staff)/settings/audit/_components/audit-toolbar.tsx
+- Tests patient-filter-editor.dom.test.tsx and audit-filter-menu.dom.test.tsx; changeset instant-patient-audit-filters.md
 <!-- engineering-memory:affected:end -->
 
 ## Verification performed
 <!-- engineering-memory:verification:start -->
 - Codex focused review found 2 real debounce bugs (typed value lost on submenu switch; pending value reapplied after reset); fixed with regression tests
 - biome check, tsc, 20 targeted DOM tests, ui-policy and lint:css pass
+- Live :3002 screenshots after the submenu and button fix; no console errors; URL updates at once
+- After dedupe: biome, tsc and 12 filter DOM tests pass
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -76,6 +86,7 @@ Not established yet.
 - 2026-11-27T18:02:55.7084113+05:00 — Issue 1131 and PR 1132 opened against dev; six after screenshots uploaded to both bodies.
 - 2026-11-27T18:03:00.3186455+05:00 — Submenus now open toward the page and the Filter button is outlined, after live shots showed overlap.
 - 2026-11-27T18:46:42.9269781+05:00 — Dedupe pass: typed filter values share useInstantCommit; pushed 443f72c70 to PR 1132. Inbox copies left as reported.
+- 2026-11-27T18:52:19.9979139+05:00 — Handoff: PR 1132 open on 443f72c70, check and release-notes pass, validate pending; Auto-fix not enabled. :3000 runs the three branch files from 1d4ed399e for the user check.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
