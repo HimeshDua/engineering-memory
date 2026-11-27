@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-644-sign-in",
   "claimId": "6b70a265-65a8-4cf7-acee-bd2a205af41a",
   "startedAt": "2026-11-27T15:27:31.6976711+05:00",
-  "updatedAt": "2026-11-27T16:44:47.8329937+05:00",
+  "updatedAt": "2026-11-27T16:44:56.2842478+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -45,7 +45,7 @@ The portal sign-in card did not show the clinic, and the code step had a spam bo
 
 ## Root cause
 <!-- engineering-memory:root-cause:start -->
-Not established yet.
+GET /portal/organization returned only the name, and the clinic name lived in a thin banner above the card.
 <!-- engineering-memory:root-cause:end -->
 
 ## Decisions
