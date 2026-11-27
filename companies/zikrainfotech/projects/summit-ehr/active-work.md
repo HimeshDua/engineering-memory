@@ -10,7 +10,7 @@
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-619-1095`
 - Change request: github #1143 (open): https://github.com/Summit-EHR/summit-ehr/pull/1143
 - Fixes recorded: 1
-- Updated: 2026-11-27T22:44:12.9686749+05:00
+- Updated: 2026-11-27T22:52:38.1812954+05:00
 
 ## SDEV-619-1128: Order-set optional tests show the same tick on both sides
 
