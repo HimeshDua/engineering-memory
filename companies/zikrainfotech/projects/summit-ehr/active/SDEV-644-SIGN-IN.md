@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-644-sign-in",
   "claimId": "6b70a265-65a8-4cf7-acee-bd2a205af41a",
   "startedAt": "2026-11-27T15:27:31.6976711+05:00",
-  "updatedAt": "2026-11-27T16:45:23.2876089+05:00",
+  "updatedAt": "2026-11-27T11:46:25Z",
   "completedAt": null,
-  "fixCount": 0,
+  "fixCount": 4,
   "relatedTaskIds": [],
   "overlapDecision": "Follow-up of the SDEV-644 audit (PR 1103); own branch and worktree",
   "changeRequest": {
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/sdev-644-sign-in-card",
     "title": "feat(portal): name the clinic on the sign-in card and calm the code step (SDEV-644)",
-    "updatedAt": "2026-11-27T11:24:03Z",
+    "updatedAt": "2026-11-27T11:46:25Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -57,12 +57,17 @@ GET /portal/organization returned only the name, and the clinic name lived in a 
 
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
-No fixes recorded yet.
+1. ClinicIdentity on the sign-in and signed-out cards; banner removed
+2. Portal organization route returns the public logo
+3. Code step: email chip, pill resend with a 12px gap, Email it instead
+4. CI: dev merged for web 0.4.0; release note added
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
 <!-- engineering-memory:affected:start -->
-- None recorded.
+- apps/api/src/portal/routes.ts and organization-routes.test.ts
+- apps/web/src/components/portal/auth/clinic-identity.tsx, sign-in.tsx, portal-signed-out.tsx
+- apps/web/src/components/portal/portal-clinic-name.tsx; app/(portal)/portal/[orgSlug]/layout.tsx
 <!-- engineering-memory:affected:end -->
 
 ## Verification performed

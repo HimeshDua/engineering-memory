@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-644-staff",
   "claimId": "84bcb904-ed3a-44f7-950b-40f418c204ff",
   "startedAt": "2026-11-27T15:28:05.6295276+05:00",
-  "updatedAt": "2026-11-27T16:44:38.6110416+05:00",
+  "updatedAt": "2026-11-27T11:46:37Z",
   "completedAt": null,
   "fixCount": 5,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/sdev-644-staff-states",
     "title": "feat(staff): clear session errors, real empty states and in-shell crash pages (SDEV-644)",
-    "updatedAt": "2026-11-27T11:23:59Z",
+    "updatedAt": "2026-11-27T11:46:37Z",
     "mergedAt": null,
     "closedAt": null
   }

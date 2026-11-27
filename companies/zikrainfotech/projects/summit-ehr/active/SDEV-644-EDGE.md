@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-644-edge",
   "claimId": "47e038df-560b-45a6-910a-e3b77e9073bf",
   "startedAt": "2026-11-27T15:27:47.9970922+05:00",
-  "updatedAt": "2026-11-27T11:32:29Z",
+  "updatedAt": "2026-11-27T11:46:26Z",
   "completedAt": null,
-  "fixCount": 1,
+  "fixCount": 4,
   "relatedTaskIds": [],
   "overlapDecision": "Follow-up of the SDEV-644 audit (PR 1103); own branch and worktree",
   "changeRequest": {
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/sdev-644-patient-edge-pages",
     "title": "feat(patient): calm screens for broken links, missing pages and crashes (SDEV-644)",
-    "updatedAt": "2026-11-27T11:32:29Z",
+    "updatedAt": "2026-11-27T11:46:26Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -40,27 +40,34 @@ Patients who hit a broken link, missing page or crash see a calm Summi card with
 
 ## Problem
 <!-- engineering-memory:problem:start -->
-Not recorded yet.
+Broken paperwork links, refused portal accounts, missing pages, removed providers and crashes showed raw or staff-style screens; home links sent patients to /.
 <!-- engineering-memory:problem:end -->
 
 ## Root cause
 <!-- engineering-memory:root-cause:start -->
-Not established yet.
+Patient areas had no not-found or error boundaries of their own, and the shared fallbacks hard-coded the staff home.
 <!-- engineering-memory:root-cause:end -->
 
 ## Decisions
 <!-- engineering-memory:decisions:start -->
-- None recorded.
+- areaHome(pathname) picks home by area: portal home, booking page, kiosk start, none for standalone links, / for staff.
+- Catch-all [...rest] pages call notFound() so mistyped paths reach the segment not-found.
+- StateAction stays in the portal folder to keep the PR small.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
 1. Error and not-found home links now go to the patient's own portal, booking or kiosk page instead of the staff app
+2. Summi notices for paperwork links, refused portal account, not found, provider gone and crashes
+3. Provider-gone card centred
+4. CI: dev merged for web 0.4.0; release note added; start test hash token renamed so the colour policy passes
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
 <!-- engineering-memory:affected:start -->
-- None recorded.
+- apps/web/src/components/errors/area-home.ts, not-found-fallback.tsx; app/global-error.tsx
+- Portal, booking and kiosk not-found.tsx, error.tsx and [...rest] catch-alls
+- Paperwork, portal, booking and kiosk edge notices; lib/intake/patient.ts IntakeLinkInactiveError
 <!-- engineering-memory:affected:end -->
 
 ## Verification performed
