@@ -9,8 +9,8 @@
 - Branch: `feat/sdev-644-patient-edge-pages`
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-644-edge`
 - Change request: github #1112 (open): https://github.com/Summit-EHR/summit-ehr/pull/1112
-- Fixes recorded: 0
-- Updated: 2026-11-27T11:00:07Z
+- Fixes recorded: 1
+- Updated: 2026-11-27T11:08:48Z
 
 ## SDEV-644-SIGN-IN: Portal sign-in code card: clinic logo, email chip, one resend line
 

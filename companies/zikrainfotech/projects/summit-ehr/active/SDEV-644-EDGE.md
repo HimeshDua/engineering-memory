@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-644-edge",
   "claimId": "47e038df-560b-45a6-910a-e3b77e9073bf",
   "startedAt": "2026-11-27T15:27:47.9970922+05:00",
-  "updatedAt": "2026-11-27T11:00:07Z",
+  "updatedAt": "2026-11-27T11:08:48Z",
   "completedAt": null,
-  "fixCount": 0,
+  "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "Follow-up of the SDEV-644 audit (PR 1103); own branch and worktree",
   "changeRequest": {
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/sdev-644-patient-edge-pages",
     "title": "feat(patient): calm screens for broken links, missing pages and crashes (SDEV-644)",
-    "updatedAt": "2026-11-27T11:00:07Z",
+    "updatedAt": "2026-11-27T11:08:48Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -55,7 +55,7 @@ Not established yet.
 
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
-No fixes recorded yet.
+1. Error and not-found home links now go to the patient's own portal, booking or kiosk page instead of the staff app
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -75,6 +75,8 @@ No fixes recorded yet.
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
+Closes #1114.
+
 Follow-up to #1103 (SDEV-644), which is merged.
 
 Patients who hit a broken paperwork link, a missing page, a crash, or a provider that is gone now see the same calm Summi card as the unavailable pages, with a next step. Before, most of these were one line of text, the staff 404, or the full-page global error.
@@ -88,6 +90,7 @@ Prototype: https://claude.ai/artifact/1SgJXnGEph9FMmRU5RTSih
 - **Not found.** New `not-found.tsx` for the portal clinic segment, booking and kiosk, with a way back (portal home, the clinic's booking page, or the front desk). The paperwork code routes get the "isn't active" card.
 - **Provider gone.** A removed provider shows "This provider isn't listed anymore" with See all providers, from both the route and `ProviderProfileEntry`.
 - **Crashes.** New `error.tsx` for portal, booking and kiosk. Try again uses the boundary's `retry`, so the server content reloads, not just the boundary.
+- **Home goes to the right place.** The shared not-found and the global error screen used to send everyone to `/`, the staff app. They now choose home by area: portal home, the clinic's booking page, or the kiosk start for patients; nothing for standalone paperwork, payment and visit links; `/` for staff. The portal, booking and kiosk error screens offer that home next to Try again.
 
 ## Review notes
 
@@ -101,4 +104,5 @@ Prototype: https://claude.ai/artifact/1SgJXnGEph9FMmRU5RTSih
 
 <!-- codesmith:autofix:disabled -->
 <!-- /codesmith:footer -->
+
 <!-- engineering-memory:change-description:end -->
