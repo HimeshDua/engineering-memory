@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-619-instant-filter",
   "claimId": "40d93ecb-0b12-40f9-8152-0417d50712c5",
   "startedAt": "2026-11-27T17:44:54.2373687+05:00",
-  "updatedAt": "2026-11-27T22:15:45.0922900+05:00",
+  "updatedAt": "2026-11-27T17:15:04Z",
   "completedAt": null,
   "fixCount": 4,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/sdev-619-instant-filter",
     "title": "SDEV-619: Instant filters for Patients and Audit log",
-    "updatedAt": "2026-11-27T16:55:58Z",
+    "updatedAt": "2026-11-27T17:15:04Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -81,6 +81,7 @@ Not a defect: the old shared FilterMenu was built around a draft-then-Apply mode
 - Live :3002 screenshots after the submenu and button fix; no console errors; URL updates at once
 - After dedupe: biome, tsc and 12 filter DOM tests pass
 - PR 1132 CI on 443f72c70: check, validate and release-notes pass (read 2026-11-27).
+- Review fix 6fa77eed3: CI green (check, release-notes, validate); local Inbox tests 89+62+31+16 and filter-bar 8 pass
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
