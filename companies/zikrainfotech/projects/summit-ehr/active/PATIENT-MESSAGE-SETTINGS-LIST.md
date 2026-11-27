@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/patient-message-settings-list",
   "claimId": "cbb97367-ccca-46e1-a1db-542a29001523",
   "startedAt": "2026-11-27T16:28:53.9609020+05:00",
-  "updatedAt": "2026-11-27T11:56:57Z",
+  "updatedAt": "2026-11-27T12:15:12Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "codex/patient-message-settings-list",
     "title": "feat(settings): manage patient message recipients in a list",
-    "updatedAt": "2026-11-27T11:56:57Z",
+    "updatedAt": "2026-11-27T12:15:12Z",
     "mergedAt": null,
     "closedAt": null
   }

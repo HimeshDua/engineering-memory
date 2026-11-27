@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-644-STAFF",
   "title": "Staff states: session check split, empty states, area error pages",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "feat/sdev-644-staff-states",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-644-staff",
   "claimId": "84bcb904-ed3a-44f7-950b-40f418c204ff",
   "startedAt": "2026-11-27T15:28:05.6295276+05:00",
-  "updatedAt": "2026-11-27T16:59:48.8634328+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-11-27T12:42:52Z",
+  "completedAt": "2026-11-27T12:42:52Z",
   "fixCount": 6,
   "relatedTaskIds": [],
   "overlapDecision": "Follow-up of the SDEV-644 audit (PR 1103); own branch and worktree",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "1110",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/1110",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "feat/sdev-644-staff-states",
     "title": "feat(staff): clear session errors, real empty states and in-shell crash pages (SDEV-644)",
-    "updatedAt": "2026-11-27T11:58:25Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-11-27T12:42:55Z",
+    "mergedAt": "2026-11-27T12:42:52Z",
+    "closedAt": "2026-11-27T12:42:52Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -82,6 +82,7 @@ auth-provider kept no failure cause, so the guard could not tell a 403 from an o
 - 2026-11-27T15:28:05.6295276+05:00 — Task claimed.
 - 2026-11-27T16:32:44.3956265+05:00 — CI fix: session error tests updated to the split by cause; dev merged in (web 0.4.0); release note added.
 - 2026-11-27T16:59:48.8634328+05:00 — Review feedback (2 threads) fixed, pushed and resolved; PR body updated.
+- 2026-11-27T12:42:52Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -118,7 +119,6 @@ From the prototype. These states need a refused account, an unreachable server o
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1798369177&installation_model_id=432349&pr_number=1110&ref=codesmith_pr_footer&repository=Summit-EHR%2Fsummit-ehr&return_to=https%3A%2F%2Fgithub.com%2FSummit-EHR%2Fsummit-ehr%2Fpull%2F1110&variant=get_evidence&signature=028ef65425cb1be0aeb3049f846e3ef502f09f344f8f486437011605eefa5ce4"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-get-evidence-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-get-evidence-v2-light.svg"><img alt="Get evidence" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-get-evidence-v2-dark-3x.png" width="123" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/Summit-EHR/codesmith/summit-ehr/pr/1110?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->

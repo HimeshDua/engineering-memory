@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-644-EDGE",
   "title": "Patient edge pages: paperwork links, portal refused, not found, provider gone, crash",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "feat/sdev-644-patient-edge-pages",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-644-edge",
   "claimId": "47e038df-560b-45a6-910a-e3b77e9073bf",
   "startedAt": "2026-11-27T15:27:47.9970922+05:00",
-  "updatedAt": "2026-11-27T11:57:00Z",
-  "completedAt": null,
+  "updatedAt": "2026-11-27T12:43:10Z",
+  "completedAt": "2026-11-27T12:43:10Z",
   "fixCount": 5,
   "relatedTaskIds": [],
   "overlapDecision": "Follow-up of the SDEV-644 audit (PR 1103); own branch and worktree",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "1112",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/1112",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "feat/sdev-644-patient-edge-pages",
     "title": "feat(patient): calm screens for broken links, missing pages and crashes (SDEV-644)",
-    "updatedAt": "2026-11-27T11:57:00Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-11-27T12:43:13Z",
+    "mergedAt": "2026-11-27T12:43:10Z",
+    "closedAt": "2026-11-27T12:43:10Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -82,6 +82,7 @@ Patient areas had no not-found or error boundaries of their own, and the shared 
 - 2026-11-27T15:27:47.9970922+05:00 — Task claimed.
 - 2026-11-27T16:32:53.6327634+05:00 — CI fix: dev merged in (web 0.4.0); release note added; start page test token no longer looks like a hex colour.
 - 2026-11-27T16:59:35.8359449+05:00 — Review feedback (2 threads) fixed, pushed and resolved.
+- 2026-11-27T12:43:10Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -124,7 +125,6 @@ The other states (refused account, used or expired link, failed to open, crash),
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1798369206&installation_model_id=432349&pr_number=1112&ref=codesmith_pr_footer&repository=Summit-EHR%2Fsummit-ehr&return_to=https%3A%2F%2Fgithub.com%2FSummit-EHR%2Fsummit-ehr%2Fpull%2F1112&variant=run_proof&signature=769313e3941dfefd2774315734da05f5f284753d710d3430c61455b790f12cd7"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-run-proof-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-run-proof-v2-light.svg"><img alt="Run Proof" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-run-proof-v2-dark-3x.png" width="102" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/Summit-EHR/codesmith/summit-ehr/pr/1112?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->

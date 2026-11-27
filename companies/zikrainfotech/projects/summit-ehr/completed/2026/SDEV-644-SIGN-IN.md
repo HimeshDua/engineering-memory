@@ -5,14 +5,14 @@
   "projectId": "summit-ehr",
   "taskId": "SDEV-644-SIGN-IN",
   "title": "Portal sign-in code card: clinic logo, email chip, one resend line",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/summit-ehr/summit-ehr",
   "branch": "feat/sdev-644-sign-in-card",
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-644-sign-in",
   "claimId": "6b70a265-65a8-4cf7-acee-bd2a205af41a",
   "startedAt": "2026-11-27T15:27:31.6976711+05:00",
-  "updatedAt": "2026-11-27T11:53:29Z",
-  "completedAt": null,
+  "updatedAt": "2026-11-27T12:43:02Z",
+  "completedAt": "2026-11-27T12:43:02Z",
   "fixCount": 5,
   "relatedTaskIds": [],
   "overlapDecision": "Follow-up of the SDEV-644 audit (PR 1103); own branch and worktree",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "1111",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/1111",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "feat/sdev-644-sign-in-card",
     "title": "feat(portal): name the clinic on the sign-in card and calm the code step (SDEV-644)",
-    "updatedAt": "2026-11-27T11:53:29Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-11-27T12:43:05Z",
+    "mergedAt": "2026-11-27T12:43:02Z",
+    "closedAt": "2026-11-27T12:43:02Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -81,6 +81,7 @@ GET /portal/organization returned only the name, and the clinic name lived in a 
 - 2026-11-27T15:27:31.6976711+05:00 — Task claimed.
 - 2026-11-27T16:32:49.0250856+05:00 — CI fix: dev merged in (web 0.4.0) so the release check passes; release note added.
 - 2026-11-27T16:59:21.8718418+05:00 — Review feedback (1 thread) fixed, pushed and resolved.
+- 2026-11-27T12:43:02Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -120,7 +121,6 @@ Before and after, from the prototype:
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1798369201&installation_model_id=432349&pr_number=1111&ref=codesmith_pr_footer&repository=Summit-EHR%2Fsummit-ehr&return_to=https%3A%2F%2Fgithub.com%2FSummit-EHR%2Fsummit-ehr%2Fpull%2F1111&variant=see_it_in_action&signature=304fecb536108954aa546021bc42e4244b876ac7957e7a140225b75a184edddd"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-see-it-in-action-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-see-it-in-action-v2-light.svg"><img alt="See it in action" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-see-it-in-action-v2-dark-3x.png" width="132" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/Summit-EHR/codesmith/summit-ehr/pr/1111?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
