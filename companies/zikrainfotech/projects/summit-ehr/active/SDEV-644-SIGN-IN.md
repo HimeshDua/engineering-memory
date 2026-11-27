@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-644-sign-in",
   "claimId": "6b70a265-65a8-4cf7-acee-bd2a205af41a",
   "startedAt": "2026-11-27T15:27:31.6976711+05:00",
-  "updatedAt": "2026-11-27T16:44:56.2842478+05:00",
+  "updatedAt": "2026-11-27T16:45:23.2876089+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -50,7 +50,9 @@ GET /portal/organization returned only the name, and the clinic name lived in a 
 
 ## Decisions
 <!-- engineering-memory:decisions:start -->
-- None recorded.
+- Design A trimmed: clinic logo or blue cross tile, email chip with pencil, one 'Didn't get it?' line.
+- Copy keeps 'If … has a portal' so the screen never says whether an account exists.
+- Spam tip dropped to keep the card short.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered

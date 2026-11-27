@@ -10,17 +10,7 @@
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-644-sign-in`
 - Change request: github #1111 (open): https://github.com/Summit-EHR/summit-ehr/pull/1111
 - Fixes recorded: 0
-- Updated: 2026-11-27T16:44:56.2842478+05:00
-
-## SDEV-619-1119: Portal Medicines tab hides the empty Allergies card
-
-- Status: In Progress
-- Related tasks: None
-- Branch: `fix/sdev-619-1119-empty-allergies`
-- Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-619-1119`
-- Change request: Not opened
-- Fixes recorded: 1
-- Updated: 2026-11-27T16:44:43.0113911+05:00
+- Updated: 2026-11-27T16:45:23.2876089+05:00
 
 ## SDEV-644-STAFF: Staff states: session check split, empty states, area error pages
 
@@ -41,6 +31,16 @@
 - Change request: github #1122 (open): https://github.com/Summit-EHR/summit-ehr/pull/1122
 - Fixes recorded: 0
 - Updated: 2026-11-27T16:44:31.4581702+05:00
+
+## SDEV-619-1119: Portal Medicines tab hides the empty Allergies card
+
+- Status: Change Open
+- Related tasks: None
+- Branch: `fix/sdev-619-1119-empty-allergies`
+- Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-619-1119`
+- Change request: github #1123 (open): https://github.com/Summit-EHR/summit-ehr/pull/1123
+- Fixes recorded: 1
+- Updated: 2026-11-27T11:44:17Z
 
 ## PATIENT-MESSAGE-SETTINGS-LIST: Patient message recipient settings list
 
