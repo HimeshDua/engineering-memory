@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-644-staff",
   "claimId": "84bcb904-ed3a-44f7-950b-40f418c204ff",
   "startedAt": "2026-11-27T15:28:05.6295276+05:00",
-  "updatedAt": "2026-11-27T10:59:37Z",
+  "updatedAt": "2026-11-27T16:32:44.3956265+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/sdev-644-staff-states",
     "title": "feat(staff): clear session errors, real empty states and in-shell crash pages (SDEV-644)",
-    "updatedAt": "2026-11-27T10:59:37Z",
+    "updatedAt": "2026-11-27T11:23:59Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -71,15 +71,26 @@ No fixes recorded yet.
 ## Progress and handoff
 <!-- engineering-memory:progress:start -->
 - 2026-11-27T15:28:05.6295276+05:00 — Task claimed.
+- 2026-11-27T16:32:44.3956265+05:00 — CI fix: session error tests updated to the split by cause; dev merged in (web 0.4.0); release note added.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
+Closes #1115.
+
 Follow-up to SDEV-644's audit of weak screens, for the staff side.
 
 Staff now see what went wrong and what to do: the session check names its cause, empty pages and panels use the app's own empty rows, and a crash keeps the sidebar instead of replacing the whole app.
 
 Prototype: https://claude.ai/artifact/1SgJXnGEph9FMmRU5RTSih
+
+## Screenshots
+
+From the prototype. These states need a refused account, an unreachable server or a crash to show in the app, so they are not app captures. Three prototype details were not built: the "You've been signed out" screen (an expired session already goes to sign-in), the "Switch clinic" button (nothing to call) and "Copy details" on the crash page.
+
+<img width="900" alt="Prototype: staff session screens for signed out, can't reach Summit and access refused" src="https://github.com/user-attachments/assets/af702277-d368-4d19-8877-982b1fdaf93a" />
+
+<img width="900" alt="Prototype: Settings, team editor, chart summaries and crash page states" src="https://github.com/user-attachments/assets/31cf8137-09e6-404e-899e-f590d827119d" />
 
 ## What changed
 
@@ -102,4 +113,6 @@ Prototype: https://claude.ai/artifact/1SgJXnGEph9FMmRU5RTSih
 
 <!-- codesmith:autofix:disabled -->
 <!-- /codesmith:footer -->
+
+
 <!-- engineering-memory:change-description:end -->

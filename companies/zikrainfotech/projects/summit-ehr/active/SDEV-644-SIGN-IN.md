@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-644-sign-in",
   "claimId": "6b70a265-65a8-4cf7-acee-bd2a205af41a",
   "startedAt": "2026-11-27T15:27:31.6976711+05:00",
-  "updatedAt": "2026-11-27T11:00:02Z",
+  "updatedAt": "2026-11-27T16:32:49.0250856+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/sdev-644-sign-in-card",
     "title": "feat(portal): name the clinic on the sign-in card and calm the code step (SDEV-644)",
-    "updatedAt": "2026-11-27T11:00:02Z",
+    "updatedAt": "2026-11-27T11:24:03Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -71,15 +71,30 @@ No fixes recorded yet.
 ## Progress and handoff
 <!-- engineering-memory:progress:start -->
 - 2026-11-27T15:27:31.6976711+05:00 — Task claimed.
+- 2026-11-27T16:32:49.0250856+05:00 — CI fix: dev merged in (web 0.4.0) so the release check passes; release note added.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
+Closes #1113.
+
 Follow-up to #1103 (SDEV-644), which is merged.
 
 The portal's sign-in card now names the clinic at its top: the clinic's logo, or a soft blue cross when it has none, then its name. The code step is calmer: the email is a chip with a pencil to change it, and one help line under Sign in offers Resend with its wait, then Email it instead.
 
 Prototype: https://claude.ai/artifact/1SgJXnGEph9FMmRU5RTSih
+
+## Screenshots
+
+From the app (local, Maple Grove Family Clinic, no logo uploaded so the blue cross shows):
+
+<img width="900" alt="Sign-in code step on desktop: clinic tile and name, email chip, Resend in 59s" src="https://github.com/user-attachments/assets/103fad34-bfb6-42c9-a576-aaddb8e4a322" />
+
+<img width="320" alt="Sign-in code step on a phone" src="https://github.com/user-attachments/assets/d267c532-84ca-48e2-968e-00a4f9f96e18" />
+
+Before and after, from the prototype:
+
+<img width="900" alt="Prototype: today's code step beside the new one" src="https://github.com/user-attachments/assets/377ef3f8-89f0-4117-a1c3-414b6e769cd2" />
 
 ## What changed
 
@@ -101,4 +116,5 @@ Prototype: https://claude.ai/artifact/1SgJXnGEph9FMmRU5RTSih
 
 <!-- codesmith:autofix:disabled -->
 <!-- /codesmith:footer -->
+
 <!-- engineering-memory:change-description:end -->

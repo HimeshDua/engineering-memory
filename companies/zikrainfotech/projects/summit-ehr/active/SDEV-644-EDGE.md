@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-644-edge",
   "claimId": "47e038df-560b-45a6-910a-e3b77e9073bf",
   "startedAt": "2026-11-27T15:27:47.9970922+05:00",
-  "updatedAt": "2026-11-27T11:08:48Z",
+  "updatedAt": "2026-11-27T11:32:29Z",
   "completedAt": null,
   "fixCount": 1,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/sdev-644-patient-edge-pages",
     "title": "feat(patient): calm screens for broken links, missing pages and crashes (SDEV-644)",
-    "updatedAt": "2026-11-27T11:08:48Z",
+    "updatedAt": "2026-11-27T11:32:29Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -71,6 +71,7 @@ Not established yet.
 ## Progress and handoff
 <!-- engineering-memory:progress:start -->
 - 2026-11-27T15:27:47.9970922+05:00 — Task claimed.
+- 2026-11-27T16:32:53.6327634+05:00 — CI fix: dev merged in (web 0.4.0); release note added; start page test token no longer looks like a hex colour.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -82,6 +83,20 @@ Follow-up to #1103 (SDEV-644), which is merged.
 Patients who hit a broken paperwork link, a missing page, a crash, or a provider that is gone now see the same calm Summi card as the unavailable pages, with a next step. Before, most of these were one line of text, the staff 404, or the full-page global error.
 
 Prototype: https://claude.ai/artifact/1SgJXnGEph9FMmRU5RTSih
+
+## Screenshots
+
+From the app (local):
+
+<img width="640" alt="Portal: We can't find that page, Go to portal home" src="https://github.com/user-attachments/assets/b7561022-2295-406f-80b1-81ba0305c1b1" /> <img width="640" alt="Booking: We can't find that page, Book a visit" src="https://github.com/user-attachments/assets/2a897cce-18c5-4fbe-b350-1a5edae829db" />
+
+<img width="640" alt="Booking: This provider isn't listed anymore, See all providers" src="https://github.com/user-attachments/assets/03da5112-1c9d-417b-8326-df4f1e150ab0" /> <img width="640" alt="Paperwork: This paperwork link isn't complete" src="https://github.com/user-attachments/assets/be0707c3-b57e-4d35-88a0-d71e77ea9611" />
+
+The other states (refused account, used or expired link, failed to open, crash), from the prototype:
+
+<img width="900" alt="Prototype: paperwork link states" src="https://github.com/user-attachments/assets/9cb9d0c2-21bd-4ebd-b251-3210fda6bc43" />
+
+<img width="900" alt="Prototype: portal, booking and kiosk states" src="https://github.com/user-attachments/assets/f60f3704-83a5-4de9-9bdb-cdca9b9b2fa3" />
 
 ## What changed
 
@@ -104,5 +119,6 @@ Prototype: https://claude.ai/artifact/1SgJXnGEph9FMmRU5RTSih
 
 <!-- codesmith:autofix:disabled -->
 <!-- /codesmith:footer -->
+
 
 <!-- engineering-memory:change-description:end -->
