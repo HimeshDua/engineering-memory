@@ -4,13 +4,13 @@
 
 ## SDEV-619-FILTERS: Universal instant filter for Patients and Audit log
 
-- Status: In Progress
+- Status: Change Open
 - Related tasks: None
 - Branch: `feat/sdev-619-instant-filter`
 - Worktree: `/home/hems/projects/summit-ehr/.worktrees/sdev-619-instant-filter`
-- Change request: Not opened
-- Fixes recorded: 0
-- Updated: 2026-11-27T17:44:54.2373687+05:00
+- Change request: github #1132 (open): https://github.com/Summit-EHR/summit-ehr/pull/1132
+- Fixes recorded: 2
+- Updated: 2026-11-27T18:03:00.3186455+05:00
 
 ## PATIENT-MESSAGE-SETTINGS-LIST: Patient message recipient settings list
 
