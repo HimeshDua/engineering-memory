@@ -1,0 +1,16 @@
+{
+  "companyId": "zikrainfotech",
+  "projectId": "marzigo",
+  "displayName": "Marzigo (The CMO by Z360)",
+  "status": "active",
+  "provider": "github",
+  "remoteName": "origin",
+  "repositoryKey": "github.com/marzigo/marzigo",
+  "localAliases": [
+    "/home/hems/projects/marzigo"
+  ],
+  "taskIdPattern": null,
+  "vaultRelativePath": "companies/zikrainfotech/projects/marzigo",
+  "createdAt": "2026-12-01T16:55:24.8619988+05:00",
+  "updatedAt": "2026-12-01T16:55:24.8619988+05:00"
+}

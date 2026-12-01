@@ -1,50 +1,66 @@
 {
-    "schemaVersion": 1,
-    "companies": [
-        {
-            "companyId": "zikrainfotech",
-            "displayName": "Zikra Infotech",
-            "status": "active",
-            "createdAt": "2026-08-18T17:17:40.5958992+05:00",
-            "updatedAt": "2026-08-18T17:17:40.5958992+05:00"
-        }
-    ],
-    "projects": [
-        {
-            "companyId": "zikrainfotech",
-            "projectId": "summit-poc",
-            "displayName": "Summit POC (existing client production project)",
-            "status": "active",
-            "provider": "github",
-            "remoteName": "origin",
-            "repositoryKey": "github.com/summit-ehr/summit-poc",
-            "localAliases": [
-                "/home/hems/projects/summit-poc"
-            ],
-            "taskIdPattern": null,
-            "vaultRelativePath": "companies/zikrainfotech/projects/summit-poc",
-            "createdAt": "2026-08-18T17:17:41.926025+05:00",
-            "updatedAt": "2026-09-13T00:13:10.3531386+05:00"
-        },
-        {
-            "companyId": "zikrainfotech",
-            "projectId": "summit-ehr",
-            "displayName": "Summit EHR (Medplum migration)",
-            "status": "active",
-            "provider": "github",
-            "remoteName": "origin",
-            "repositoryKey": "github.com/summit-ehr/summit-ehr",
-            "localAliases": [
-                "/home/hems/projects/summit-ehr"
-            ],
-            "taskIdPattern": null,
-            "vaultRelativePath": "companies/zikrainfotech/projects/summit-ehr",
-            "createdAt": "2026-09-14T19:45:03.2886412+05:00",
-            "updatedAt": "2026-09-14T19:45:03.2886412+05:00"
-        }
-    ],
-    "ignoredRepositories": [
-        "/mnt/c/Users/User/Programming/zikrainfotech/summit-hct-landing-page",
-        "github.com/summit-ehr/summit-hct"
-    ]
+  "schemaVersion": 1,
+  "companies": [
+    {
+      "companyId": "zikrainfotech",
+      "displayName": "Zikra Infotech",
+      "status": "active",
+      "createdAt": "2026-08-18T17:17:40.5958992+05:00",
+      "updatedAt": "2026-08-18T17:17:40.5958992+05:00"
+    }
+  ],
+  "projects": [
+    {
+      "companyId": "zikrainfotech",
+      "projectId": "summit-poc",
+      "displayName": "Summit POC (existing client production project)",
+      "status": "active",
+      "provider": "github",
+      "remoteName": "origin",
+      "repositoryKey": "github.com/summit-ehr/summit-poc",
+      "localAliases": [
+        "/home/hems/projects/summit-poc"
+      ],
+      "taskIdPattern": null,
+      "vaultRelativePath": "companies/zikrainfotech/projects/summit-poc",
+      "createdAt": "2026-08-18T17:17:41.926025+05:00",
+      "updatedAt": "2026-09-13T00:13:10.3531386+05:00"
+    },
+    {
+      "companyId": "zikrainfotech",
+      "projectId": "summit-ehr",
+      "displayName": "Summit EHR (Medplum migration)",
+      "status": "active",
+      "provider": "github",
+      "remoteName": "origin",
+      "repositoryKey": "github.com/summit-ehr/summit-ehr",
+      "localAliases": [
+        "/home/hems/projects/summit-ehr"
+      ],
+      "taskIdPattern": null,
+      "vaultRelativePath": "companies/zikrainfotech/projects/summit-ehr",
+      "createdAt": "2026-09-14T19:45:03.2886412+05:00",
+      "updatedAt": "2026-09-14T19:45:03.2886412+05:00"
+    },
+    {
+      "companyId": "zikrainfotech",
+      "projectId": "marzigo",
+      "displayName": "Marzigo (The CMO by Z360)",
+      "status": "active",
+      "provider": "github",
+      "remoteName": "origin",
+      "repositoryKey": "github.com/marzigo/marzigo",
+      "localAliases": [
+        "/home/hems/projects/marzigo"
+      ],
+      "taskIdPattern": null,
+      "vaultRelativePath": "companies/zikrainfotech/projects/marzigo",
+      "createdAt": "2026-12-01T16:55:24.8619988+05:00",
+      "updatedAt": "2026-12-01T16:55:24.8619988+05:00"
+    }
+  ],
+  "ignoredRepositories": [
+    "/mnt/c/Users/User/Programming/zikrainfotech/summit-hct-landing-page",
+    "github.com/summit-ehr/summit-hct"
+  ]
 }
