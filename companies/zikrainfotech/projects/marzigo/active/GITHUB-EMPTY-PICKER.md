@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/github-empty-picker",
   "claimId": "e824a62a-9ad4-42e5-89ef-9dda60110239",
   "startedAt": "2026-12-02T21:34:19.2695145+05:00",
-  "updatedAt": "2026-12-02T21:43:20.9825436+05:00",
+  "updatedAt": "2026-12-02T17:00:22Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": true,
     "sourceBranch": "github/empty-picker",
     "title": "GitHub picker: say when an account has no repository (D858)",
-    "updatedAt": "2026-12-02T16:42:23Z",
+    "updatedAt": "2026-12-02T17:00:22Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -66,6 +66,7 @@ No fixes recorded yet.
 ## Verification performed
 <!-- engineering-memory:verification:start -->
 - biome on changed files; tsc web, app, tests: pass,vitest apps/app github.test.ts: 49 pass,e2e github-shared on a local branch stack: 13 pass, axe light and dark at 1440 and 375
+- Two Codex gpt-6-astra xhigh reviews of PR 558: no issues found
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -133,4 +134,11 @@ The "after" images come from the e2e run on a local stack with no GitHub app key
 - The "request sent to the organization's owners" state is shown once from the return address and is not stored. After a reload, the page reads "Not connected". Showing "Waiting for approval" needs a stored pending request. That is a separate pull request.
 - People who do not administer the repository get no fallback today. That needs a product decision first.
 
+<!-- codesmith:footer -->
+---
+<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1798822822&installation_model_id=444514&pr_number=558&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F558&variant=get_evidence&signature=6c87f702042983b2272df8707c78e0b5e2e2f63b18d33924f945d6374a13408e"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-get-evidence-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-get-evidence-v2-light.svg"><img alt="Get evidence" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-get-evidence-v2-dark-3x.png" width="123" height="28"></picture></a>
+<sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/558?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
+
+<!-- codesmith:autofix:disabled -->
+<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->
