@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/github-install-request",
   "claimId": "26924d76-a91f-4e2a-8460-6f817ea725a8",
   "startedAt": "2026-12-02T21:48:29.0444991+05:00",
-  "updatedAt": "2026-12-02T17:46:04Z",
+  "updatedAt": "2026-12-02T23:30:24.2806282+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -74,6 +74,7 @@ No fixes recorded yet.
 - 2026-12-02T21:48:29.0444991+05:00 — Task claimed.
 - 2026-12-02T22:16:47.2660698+05:00 — Draft PR 559 open with before and after screenshots on pr-assets/559; diff is about 240 lines plus the 14,750-line generated drizzle snapshot.
 - 2026-12-02T23:06:39.7821610+05:00 — Live status 2026-12-02: PR 559 marked ready for review; only skipped checks reported so far.
+- 2026-12-02T23:30:24.2806282+05:00 — Split at the user's request: PR 561 (db/github-install-request) holds the table, core 0084, snapshot, move script and .gitattributes; PR 559 merged that branch in and is stacked on it (+213 -6). Merge 561 first, then retarget 559 to main by hand (repo keeps merged branches).
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
