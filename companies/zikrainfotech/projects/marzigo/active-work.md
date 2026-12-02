@@ -8,9 +8,9 @@
 - Related tasks: None
 - Branch: `home/first-report-card`
 - Worktree: `/home/hems/projects/marzigo/.claude/worktrees/first-report-card`
-- Change request: github #556 (draft): https://github.com/marzigo/marzigo/pull/556
+- Change request: github #556 (open): https://github.com/marzigo/marzigo/pull/556
 - Fixes recorded: 0
-- Updated: 2026-12-02T14:58:18Z
+- Updated: 2026-12-02T15:17:14Z
 
 ## MARZIGO-CI-RUNNERS: Move Marzigo CI from Blacksmith to AWS runners
 
