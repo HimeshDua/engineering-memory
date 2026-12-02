@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/github-empty-picker",
   "claimId": "e824a62a-9ad4-42e5-89ef-9dda60110239",
   "startedAt": "2026-12-02T21:34:19.2695145+05:00",
-  "updatedAt": "2026-12-02T17:00:22Z",
+  "updatedAt": "2026-12-02T17:46:08Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -20,11 +20,11 @@
     "provider": "github",
     "id": "558",
     "url": "https://github.com/marzigo/marzigo/pull/558",
-    "state": "draft",
-    "isDraft": true,
+    "state": "open",
+    "isDraft": false,
     "sourceBranch": "github/empty-picker",
     "title": "GitHub picker: say when an account has no repository (D858)",
-    "updatedAt": "2026-12-02T17:00:22Z",
+    "updatedAt": "2026-12-02T17:46:08Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -73,6 +73,7 @@ No fixes recorded yet.
 <!-- engineering-memory:progress:start -->
 - 2026-12-02T21:34:19.2695145+05:00 — Task claimed.
 - 2026-12-02T21:43:20.9825436+05:00 — Draft PR 558 open with before and after screenshots on pr-assets/558. Follow-ups: stored waiting-for-approval state; fallback for non-admins (needs product decision).
+- 2026-12-02T23:06:37.3831037+05:00 — Live status 2026-12-02: PR 558 marked ready for review, checks green.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
