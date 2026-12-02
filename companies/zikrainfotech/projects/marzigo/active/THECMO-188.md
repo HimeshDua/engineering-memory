@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/first-report-card",
   "claimId": "d2492c84-5f16-4d84-b572-86cb7d2ffd62",
   "startedAt": "2026-12-02T20:26:19.5913913+05:00",
-  "updatedAt": "2026-12-02T20:27:28.8370157+05:00",
+  "updatedAt": "2026-12-02T16:01:47Z",
   "completedAt": null,
   "fixCount": 3,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "home/first-report-card",
     "title": "Home: hide the first report card once the Library has newer items",
-    "updatedAt": "2026-12-02T15:17:14Z",
+    "updatedAt": "2026-12-02T16:01:47Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -86,6 +86,7 @@ firstReportState returned ready for as long as the report item lived, and the Ho
 - 2026-12-02T20:27:23.6825753+05:00 — Before screenshot (local test business): C:\Users\User\Pictures\demo-shots\week-of-2026-11-30\THECMO-188-before-2.png
 - 2026-12-02T20:27:26.2601973+05:00 — After screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-30\THECMO-188-after.png
 - 2026-12-02T20:27:28.8370157+05:00 — PR 556 ready for review at 334dccd3 with screenshots in the body (branch pr-assets/556); CI watcher running.
+- 2026-12-02T21:07:24.8349225+05:00 — Merged origin/main (decisions.md D856 and D857 conflict kept both); CI green on 5f399d67 (check, Preview, MCP Inspector, e2e); PR mergeable and clean, not merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
