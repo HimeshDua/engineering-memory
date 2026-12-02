@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/first-report-card",
   "claimId": "d2492c84-5f16-4d84-b572-86cb7d2ffd62",
   "startedAt": "2026-12-02T20:26:19.5913913+05:00",
-  "updatedAt": "2026-12-02T23:06:34.7394986+05:00",
+  "updatedAt": "2026-12-02T20:12:54Z",
   "completedAt": null,
   "fixCount": 3,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "home/first-report-card",
     "title": "Home: hide the first report card once the Library has newer items",
-    "updatedAt": "2026-12-02T16:01:47Z",
+    "updatedAt": "2026-12-02T20:12:54Z",
     "mergedAt": null,
     "closedAt": null
   }

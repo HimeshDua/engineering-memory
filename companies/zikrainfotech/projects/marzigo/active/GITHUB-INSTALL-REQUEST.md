@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/github-install-request",
   "claimId": "26924d76-a91f-4e2a-8460-6f817ea725a8",
   "startedAt": "2026-12-02T21:48:29.0444991+05:00",
-  "updatedAt": "2026-12-02T23:30:24.2806282+05:00",
+  "updatedAt": "2026-12-02T18:56:18Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "github/install-request",
     "title": "GitHub: show a request to an organization's owners as waiting (D859)",
-    "updatedAt": "2026-12-02T17:46:04Z",
+    "updatedAt": "2026-12-02T18:56:18Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -91,16 +91,17 @@ Some people cannot install apps on their GitHub organization. When they connect,
 - The note stays after a reload. It goes away when the business connects, or after 30 days.
 - The one-time red error is gone, because the note says the same thing and stays.
 
+> **Stacked on [PR 561](https://github.com/marzigo/marzigo/pull/561)**, which adds the table and migration core 0084 (with drizzle's 14,750-line schema copy). Merge PR 561 first. This PR then shows only the feature code.
+
 **How:**
-- New table `github_install_request` (migration **core 0084**): org id, the Marzigo user who asked, and when. One row per business, replaced by a newer request. The callback files it only after the existing state, nonce, session and role checks.
+- The table `github_install_request` comes from PR 561: org id, the Marzigo user who asked, and when. One row per business, replaced by a newer request. The callback files it only after the existing state, nonce, session and role checks.
 - The row is deleted when the business connects, in both the callback and the `seed-commit` seam.
 - `GET /api/github` returns `requestedAt` while the business is not connected and the request is under 30 days old.
 - New dev and Preview seam: `POST /api/test/github/seed-request`. It writes only the calling business's row, for owners and admins, and returns 404 on staging and production.
-- The move script carries the table with the business.
 
 Decision: D859 in `docs/decisions.md`.
 
-**Migration:** core 0084 adds one table only (expand only). It runs on staging before the next deploy.
+**Migration:** in PR 561 (core 0084, one new table, expand only). It runs on staging before the next deploy.
 
 ## Screenshots
 
@@ -137,13 +138,15 @@ Both local stacks had no GitHub app key, so the badge in every image says "Not a
 - `tsc --noEmit` for `apps/web`, `apps/app` (its `typecheck` script), `packages/core`, `packages/db` and `tests`: pass.
 - `vitest run test/github/github.test.ts test/auth/business-routes.test.ts` in `apps/app`: 57 passed. The new test covers the request, another business not seeing it, a forged state filing nothing, the 30-day cutoff, and a connect clearing it.
 - `vitest run src/lib/vendor-status.test.ts` in `apps/web`: 9 passed.
-- `vitest run` in `packages/db`: 132 passed. This includes the schema table list and the move script check.
+- `vitest run` in `packages/db`: 132 passed (now part of PR 561).
+- Two Codex gpt-6-astra xhigh reviews of the full change (before the split): no issues found.
 - `e2e run tests/github-connect/github-shared.e2e.ts` against a local branch stack: 13 passed. That includes 2 new cases at 1440 and 375, with axe in light and dark and no side scroll.
 - Full `pnpm check` was not run locally. CI runs it.
 
 ## Follow-ups
 
 - The Connections card for GitHub reads from account rows, so it still says "Not connected" while a request waits.
+- When PR 561 merges, GitHub moves this PR's base to `main` if the merge deletes the `db/github-install-request` branch. If it does not, change the base by hand.
 - PR 558 also appends to `docs/decisions.md` and `docs/progress.md`. Whichever merges second needs a small rebase there.
 
 ## Spec questions

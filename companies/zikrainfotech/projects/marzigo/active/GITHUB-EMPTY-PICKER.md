@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/github-empty-picker",
   "claimId": "e824a62a-9ad4-42e5-89ef-9dda60110239",
   "startedAt": "2026-12-02T21:34:19.2695145+05:00",
-  "updatedAt": "2026-12-02T17:46:08Z",
+  "updatedAt": "2026-12-02T20:11:07Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "github/empty-picker",
     "title": "GitHub picker: say when an account has no repository (D858)",
-    "updatedAt": "2026-12-02T17:46:08Z",
+    "updatedAt": "2026-12-02T20:11:07Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -85,7 +85,10 @@ When the GitHub account has no repository you administer, the picker now says so
 **Before:** the picker showed a small grey line and "0 picked". Clicking **Connect GitHub** signed in again, and GitHub sent you straight back to the same empty list. It looked like the page just reloaded.
 
 **After:**
-- The picker shows **No repositories to pick**. It names the account and gives one button: **Add repositories on GitHub**. The button opens the app's settings for that installation on GitHub, in the same tab. When you save there, GitHub sends you back to this screen.
+- The picker says **Your website isn't in this account**, names the account, and says the website is probably in your team's account. The words match what the AI says (THECMO-186).
+- The main button is **Add your team's account**. It installs the app on another account, which is the step you need when the website is in a team's account.
+- The second button, **Add it on GitHub**, opens the app's settings for this account on GitHub, in the same tab. When you save there, GitHub sends you back to this screen.
+- The picker's help line says "manage" in place of "administer".
 - **Save and check on GitHub** and the "0 picked" count are hidden, because there is nothing to save.
 - The step's **Connect GitHub** button is hidden while the picker is open, because signing in again shows the same list. **Cancel** closes the picker and brings Connect back.
 - Checkboxes are off while a save is on its way. Before, you could untick boxes while the save button was spinning (first "before" image).
@@ -105,11 +108,11 @@ Decision: D858 in `docs/decisions.md`.
 
 | 1440 light | 375 light |
 |---|---|
-| <img src="https://github.com/marzigo/marzigo/blob/pr-assets/558/github-picker-after-1440-light.png?raw=true" width="520"> | <img src="https://github.com/marzigo/marzigo/blob/pr-assets/558/github-picker-after-375-light.png?raw=true" width="220"> |
+| <img src="https://github.com/marzigo/marzigo/blob/pr-assets/558/github-picker-after2-1440-light.png?raw=true" width="520"> | <img src="https://github.com/marzigo/marzigo/blob/pr-assets/558/github-picker-after2-375-light.png?raw=true" width="220"> |
 
 <details><summary>1440 dark</summary>
 
-<img src="https://github.com/marzigo/marzigo/blob/pr-assets/558/github-picker-after-1440-dark.png?raw=true" width="520">
+<img src="https://github.com/marzigo/marzigo/blob/pr-assets/558/github-picker-after2-1440-dark.png?raw=true" width="520">
 
 </details>
 
@@ -142,4 +145,5 @@ The "after" images come from the e2e run on a local stack with no GitHub app key
 
 <!-- codesmith:autofix:disabled -->
 <!-- /codesmith:footer -->
+
 <!-- engineering-memory:change-description:end -->
