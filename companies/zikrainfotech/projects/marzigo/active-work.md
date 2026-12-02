@@ -4,13 +4,13 @@
 
 ## MARZIGO-FIRST-REPORT-CARD: Hide the first report card once the Library has moved on
 
-- Status: In Progress
+- Status: Change Open
 - Related tasks: None
 - Branch: `home/first-report-card`
 - Worktree: `/home/hems/projects/marzigo/.claude/worktrees/first-report-card`
-- Change request: Not opened
+- Change request: github #556 (draft): https://github.com/marzigo/marzigo/pull/556
 - Fixes recorded: 0
-- Updated: 2026-12-02T19:46:32.5736532+05:00
+- Updated: 2026-12-02T14:58:18Z
 
 ## MARZIGO-CI-RUNNERS: Move Marzigo CI from Blacksmith to AWS runners
 
