@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/browser-connect",
   "claimId": "34af12f9-40c9-4a89-9142-4028c86ebcc8",
   "startedAt": "2026-12-03T15:01:04.4521291+05:00",
-  "updatedAt": "2026-12-03T12:04:49Z",
+  "updatedAt": "2026-12-03T12:30:03Z",
   "completedAt": null,
   "fixCount": 2,
   "relatedTaskIds": [],
@@ -20,11 +20,11 @@
     "provider": "github",
     "id": "571",
     "url": "https://github.com/marzigo/marzigo/pull/571",
-    "state": "draft",
-    "isDraft": true,
+    "state": "open",
+    "isDraft": false,
     "sourceBranch": "connections/browser-connect",
     "title": "Social profiles: say who applies each field, browser only when the AI has one (D874)",
-    "updatedAt": "2026-12-03T12:04:49Z",
+    "updatedAt": "2026-12-03T12:30:03Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -81,6 +81,9 @@ The skill ran a preview and yes flow as if Marzigo applied profile changes; Zern
 - 2026-12-03T15:01:04.4521291+05:00 — Task claimed.
 - 2026-12-03T15:55:41.4488857+05:00 — Committed 37744042 on connections/browser-connect; not pushed, waiting for the owner on push and PR
 - 2026-12-03T16:01:02.5454382+05:00 — Draft PR 571 opened; decision renumbered D873 to D874 because PR 570 holds D873
+- 2026-12-03T17:30:32.1435783+05:00 — Astra gpt-6-astra xhigh, 3 rounds: 4 real findings (two missed connect replies, approval outcomes, invalid_input reconnects, over-wide match on catalog_sync and wrong account_id), all fixed with tests
+- 2026-12-03T17:30:40.2012118+05:00 — Merged main twice; main hostOf typecheck failure fixed by PR 572, branch fix now no net change; local lint, typecheck, contracts and tests for PRs 562 and 569 files pass
+- 2026-12-03T17:30:46.2827234+05:00 — PR 571 marked ready; nothing merged to main; CI monitor needs owner approval
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -112,10 +115,6 @@ Zernio's OpenAPI (checked 2026-12-03) has no operation that changes an Instagram
 
 The AI decides from its own tools because Marzigo sees only the app's name. The name does not tell us whether a browser tool is on: Claude Code has one only with Chrome on, and Cursor has one built in.
 
-## Also in this PR: main typechecks again
-
-`main` fails CI (`f6029a6a`) with `TS2300 Duplicate identifier 'hostOf'` in `packages/core/src/site/service.ts`. PR 569 (D872) moved `hostOf` to `@cmo/core/http`, then PR 562 merged with the old `./hosts` import as well. Commit `87b796e1` keeps the D872 import. If `main` is fixed first, drop that commit.
-
 ## How to test
 
 - `pnpm test --filter @cmo/core -- test/tools/browser-connect.test.ts test/tools/gates.test.ts`
@@ -124,7 +123,7 @@ The AI decides from its own tools because Marzigo sees only the app's name. The 
 
 ## Checks run (final head)
 
-- Core: `tsc` clean. 166 tests pass across browser-connect, gates, http-host and the site tests.
+- Core: `tsc` clean. 166 tests pass across browser-connect, gates, http-host and the site tests. Merged with main after PR 572 fixed its `hostOf` typecheck; this branch's own fix for it (87b796e1) now leaves no change.
 - App: `pnpm run typecheck` in apps/app clean. The 39 app test files that check connect and reconnect replies: 1,316 pass, 44 skipped by the suite.
 - `pnpm skills:eval`, all areas: 991 of 991 cases. Routing: 476 of 476 first rank.
 - Biome on the edited files: clean.
