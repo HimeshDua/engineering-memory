@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/perf-web-cache",
   "claimId": "f72aac7a-4880-44f7-a338-f46eedb82fe7",
   "startedAt": "2026-12-03T14:36:52.9427542+05:00",
-  "updatedAt": "2026-12-04T00:20:27.6611888+05:00",
+  "updatedAt": "2026-12-03T19:40:06Z",
   "completedAt": null,
   "fixCount": 1,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "perf/web-cache",
     "title": "[5/8] THECMO-190: Web data cache: shared reads, prefetch on intent, instant area switch",
-    "updatedAt": "2026-12-03T19:19:03Z",
+    "updatedAt": "2026-12-03T19:40:06Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -86,7 +86,7 @@ Not established yet.
 <!-- engineering-memory:change-description:start -->
 THECMO-190, part 5 of 8 of the speed sprint. The umbrella #576 holds the whole change for review and never merges. The parts merge in order, 1 to 8.
 
-**Merge after part 1 (#577).** The sidebar reads `GET /api/billing/status`, which part 1 adds. This branch carries part 1's commits, so its checks run against that route. After #577 merges, main is merged in and the diff shows part 5 only.
+**Merge after parts 1 to 4.** The sidebar reads `GET /api/billing/status`, which part 1 adds. This branch includes parts 1 to 4, so until they merge, its diff shows them too.
 
 ## What changed
 - **One cache for web reads.** Each endpoint has one `queryOptions` factory (`apps/web/src/lib/queries/reads.ts`) with keys `[area, business id, ...]`.

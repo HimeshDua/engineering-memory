@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/zernio-policy-2",
   "claimId": "e1205ef1-15f7-4851-8d84-6b7aa563158a",
   "startedAt": "2026-12-03T23:05:07.8087465+05:00",
-  "updatedAt": "2026-12-04T00:28:06.3749961+05:00",
+  "updatedAt": "2026-12-04T00:44:03.6620890+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": true,
     "sourceBranch": "fix/zernio-run-policy-2",
     "title": "zernio.run policy: refuse work no tool can do, flag near matches, open metrics reads (D923, THECMO-187)",
-    "updatedAt": "2026-12-03T18:23:57Z",
+    "updatedAt": "2026-12-03T19:43:49Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -75,6 +75,7 @@ No fixes recorded yet.
 - 2026-12-03T23:24:13.6675878+05:00 — Codex review (gpt-6.1-sol, medium) found no issues. Draft PR 598 opened.
 - 2026-12-04T00:24:30.2805300+05:00 — PR 598 review (two gpt-6-astra xhigh passes, verified by lead): 3 P2 (Metrics reads get both accountId and profileId though Zernio takes exactly one, so account and post id reads fail with 400; zernio_find 300-row SQL cap before ranking drops full matches and the new note then calls them near matches; empty zernio_find reply tells the AI to say Marzigo cannot do it, even for work a named tool does) and 3 P3. Branch conflicts with main in docs/decisions.md. No tenancy bypass found. Not posted, not fixed.
 - 2026-12-04T00:28:06.3749961+05:00 — Task resumed.
+- 2026-12-04T00:44:03.6620890+05:00 — Review fixes pushed as 3c6aa1bd after merging main (9d82c2c9): one Metrics scope (account else profile, post and conversation ids refused), find ranks every candidate and checks every word, narrow finds point to catalog_search first. Checks: app zernio.run and connector catalog 146 pass, core policy 188 pass, tsc core and app, Biome. Codex gpt-6.1-sol medium review of the fix found none.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -94,13 +95,13 @@ The Zernio audit (THECMO-187) found 3 more zernio.run policy problems. Refusals 
 **zernio.find says when a row is a near miss**
 - Rows that match more of the query's words come first. Small words such as "the" and "to" are skipped.
 - When no row matched every word, the note says so: "No operation matched every word, so these are near matches."
-- Every zernio.find and catalog_search reply asks the AI to check that a summary does what the person asked. If nothing fits, it tells the person Marzigo cannot do that. This targets the live test where the model said "no TikTok account connected" in place of "Marzigo can't do this".
+- Every reply that lists rows asks the AI to check that a summary does what the person asked. Only a `catalog_search` with no area may tell the AI to say Marzigo cannot do it. `zernio_find` and an area search send it to `catalog_search` with no area first.
 
 **Metrics reads are open**
 - The Metrics group is open for reads. 4 are offered now: post metrics, account metrics, live insights and inbox metrics.
 - The metrics reads with no account or profile id (ads, campaigns, ad sets, ad accounts, the metrics list) stay hidden, by the usual tenancy rule.
 - The queries sent straight to a network's own reporting (`POST /v1/metrics/platform-queries/*`) stay closed.
-- Ids in these reads go through the usual owner checks. A `postId` is read first to prove the owner. A `platformPostId` has no check, so a call with one is refused.
+- Zernio takes exactly one scope per Metrics read. zernio.run sends the account when one is named and the profile otherwise. A post or conversation id is refused there: one post's numbers come from `social_analytics`.
 
 ## How it was checked
 
@@ -110,6 +111,16 @@ The Zernio audit (THECMO-187) found 3 more zernio.run policy problems. Refusals 
 - `tsc` clean on core and app. Biome clean on changed files.
 - Codex review (gpt-6.1-sol, medium, read-only) checked the regexes, Metrics scope, owner checks, X limits and the ranking. It found no issues.
 
+## Review fixes
+
+Two review passes (gpt-6-astra, xhigh) found 3 more problems. All were confirmed, fixed and tested:
+- Metrics reads by account or by post always failed. The runner sent the account and profile ids together, and Zernio answers 400 to a second scope. Now one scope goes out (see above).
+- `zernio.find` cut the list at 300 rows before ranking, so a full match could drop out, and the new note then called the rest near matches. It now ranks every candidate. A test with 321 candidates fails on the old code.
+- The every-word check used only the first 6 words. It now uses all of them (the query is 200 characters at most).
+- An empty `zernio_find` told the AI to say Marzigo cannot do it, even for posting, which `social_post` does. It now points to `catalog_search` first.
+- Merged `main` (D921). The only conflict was `docs/decisions.md`.
+- Checks: app zernio.run and connector catalog 146 pass, core policy 188 pass, core and app `tsc` clean, Biome clean. A Codex review (gpt-6.1-sol, medium) of the fix found no issues.
+
 ## How to test
 
 ```bash
@@ -118,7 +129,7 @@ pnpm test --filter @cmo/core -- zernio-run-policy
 
 ## Follow-ups
 
-- `ads_edit` targeting changes one ad's targeting. Google campaign targeting (device, location, language at campaign level) still points there. Check that `ads_edit` can do it, or refuse it the same way.
+- Google campaign targeting still points to `ads_edit`. The review checked that `ads_edit` supports device, location and language targeting, so this stays.
 - When `ads.schedule` is ready, point the schedule and busy period refusals to it.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
@@ -130,4 +141,5 @@ pnpm test --filter @cmo/core -- zernio-run-policy
 
 <!-- codesmith:autofix:disabled -->
 <!-- /codesmith:footer -->
+
 <!-- engineering-memory:change-description:end -->

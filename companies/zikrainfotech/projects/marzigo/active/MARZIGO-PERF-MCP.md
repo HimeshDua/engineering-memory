@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/perf-mcp",
   "claimId": "5784ca97-0fa6-4408-b008-0f274a840dd5",
   "startedAt": "2026-12-03T14:37:43.3282517+05:00",
-  "updatedAt": "2026-12-03T17:14:41Z",
+  "updatedAt": "2026-12-04T00:46:46.1452000+05:00",
   "completedAt": null,
   "fixCount": 1,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "perf/mcp",
     "title": "[7/8] THECMO-190: MCP calls answer sooner: one batch for access, usage sent after the reply, cached skills",
-    "updatedAt": "2026-12-03T17:14:41Z",
+    "updatedAt": "2026-12-03T19:40:14Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -78,11 +78,12 @@ Not established yet.
 - 2026-12-03T16:03:00.1599930+05:00 — Implementation done: 6 commits on perf/mcp incl. a merge of origin/main (usage message after the reply, one D1 batch per request, opt-in 30 s release cache in loadReleaseState, marzigo_start money with other reads, catalog_search index once, skills in the Cache API). High-risk Astra review started.
 - 2026-12-03T16:03:22.0963504+05:00 — Follow-up: Connections and Catalog routes do not pass cacheMs yet, so only MCP uses the release cache; wire them after WS5 and WS7 both land (decision 14).
 - 2026-12-03T20:44:42.8215079+05:00 — Astra xhigh review, 2 rounds plus recheck: flags re-read when the batch snapshot passes 30 s; 429 returns at once with metrics after the reply; a failed industry lookup never replaces a saved category. Decisions now D909-D912. Pushed, ready, CI green before the last main merge.
+- 2026-12-04T00:46:46.1452000+05:00 — Task resumed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
-THECMO-190, part 7 of 8 of the speed sprint. The umbrella #576 holds the whole change for review and never merges. The parts merge in order, 1 to 8.
+THECMO-190, part 7 of 8 of the speed sprint. The umbrella #576 holds the whole change for review and never merges. The parts merge in order, 1 to 8. This branch includes parts 1 to 6, so until they merge, its diff shows them too.
 
 ## What changed
 - **One batch for access.** An MCP request reads the person's businesses, the capability switches and the release flags in one D1 batch. The batch starts before the body is read and the rate limits are checked. If the batch fails, the separate reads run as before. A rate limited call answers 429 at once; its metrics point is written after the reply.
@@ -113,5 +114,6 @@ Decisions D909 to D912 in `docs/decisions.md`.
 
 <!-- codesmith:autofix:disabled -->
 <!-- /codesmith:footer -->
+
 
 <!-- engineering-memory:change-description:end -->

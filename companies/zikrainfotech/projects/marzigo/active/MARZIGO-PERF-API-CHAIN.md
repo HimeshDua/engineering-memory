@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/perf-api-chain",
   "claimId": "ef088531-2b6e-4983-a178-8114ca4e5605",
   "startedAt": "2026-12-03T14:31:59.0807649+05:00",
-  "updatedAt": "2026-12-03T16:40:24Z",
+  "updatedAt": "2026-12-04T00:48:39.5988232+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "perf/api-chain",
     "title": "[1/8] THECMO-190: API answers sooner: role read beside the session, light balance read, Server-Timing",
-    "updatedAt": "2026-12-03T16:40:24Z",
+    "updatedAt": "2026-12-03T19:39:50Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -76,6 +76,8 @@ No fixes recorded yet.
 - 2026-12-03T14:53:04.5746828+05:00 — Part of parent ticket THECMO-190 (Improve the Performance of Marzigo and MCP calls).
 - 2026-12-03T16:18:42.4798551+05:00 — Implementation done: 6 commits on perf/api-chain (Server-Timing on /api, GET /api/billing/status, role read beside the session read, Connections and Catalog parallel reads with one switch read, Home checklist first wave, no GET-time usage copies). API-08 left to WS6. High-risk Astra review started.
 - 2026-12-03T20:43:57.8046291+05:00 — Astra xhigh review, 2 rounds: timing counts open D1 calls and marks signed-in on session accept; Activity re-reads after 3 s then every minute; one legacy-flag finding declined (permanent code for a one-deploy gap). Decisions now D877-D880. Pushed, ready.
+- 2026-12-04T00:42:18.2126299+05:00 — Task resumed.
+- 2026-12-04T00:48:39.5988232+05:00 — Stack cascade: merged main; this part's D877 and D878 became D926 and D927 since main took both for video; pushed f001bc92.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -98,7 +100,7 @@ THECMO-190, part 1 of 8 of the speed sprint. The umbrella #576 holds the whole c
 - E2E: `pnpm exec e2e run tests/billing`
 - By hand on the Preview: sign in, open the browser's Network tab, and read the Server-Timing of any `/api` request. Signed out, the same request has none.
 
-Decisions D877 to D880 in `docs/decisions.md`.
+Decisions D926, D927, D879 and D880 in `docs/decisions.md`. Main took D877 and D878 for video, so this part's first two decisions moved to D926 and D927.
 
 <!-- codesmith:footer -->
 ---
@@ -107,5 +109,6 @@ Decisions D877 to D880 in `docs/decisions.md`.
 
 <!-- codesmith:autofix:disabled -->
 <!-- /codesmith:footer -->
+
 
 <!-- engineering-memory:change-description:end -->

@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/perf-render",
   "claimId": "6d989379-e524-4194-a08e-713ba2cc6c3a",
   "startedAt": "2026-12-03T14:32:28.7334429+05:00",
-  "updatedAt": "2026-12-04T00:20:21.6054021+05:00",
+  "updatedAt": "2026-12-03T19:40:02Z",
   "completedAt": null,
   "fixCount": 1,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "perf/render",
     "title": "[4/8] THECMO-190: Content appears in place, flat overlays, PostHog on idle, cached formatters",
-    "updatedAt": "2026-12-03T19:19:00Z",
+    "updatedAt": "2026-12-03T19:40:02Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -84,7 +84,7 @@ Not established yet.
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
-THECMO-190, part 4 of 8 of the speed sprint. The umbrella #576 holds the whole change for review and never merges. The parts merge in order, 1 to 8.
+THECMO-190, part 4 of 8 of the speed sprint. The umbrella #576 holds the whole change for review and never merges. The parts merge in order, 1 to 8. This branch includes parts 1 to 3, so until they merge, its diff shows them too.
 
 ## What changed
 - **Content appears in place.** The `stagger` and `rise-stagger` utilities are gone. `animate-cmo-enter` and `animate-rise` are a 150 ms fade with no slide, and tab panels no longer fade on a switch. Loaded lists used to wait 0.4 to 2 s before the last row showed. Reduced motion still turns motion off.

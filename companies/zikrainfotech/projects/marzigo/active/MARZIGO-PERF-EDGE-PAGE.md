@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/perf-edge-page",
   "claimId": "e80e6a2c-d540-4c2f-bb76-97237ee8dc1e",
   "startedAt": "2026-12-03T14:32:12.3332449+05:00",
-  "updatedAt": "2026-12-03T16:20:47Z",
+  "updatedAt": "2026-12-04T00:43:29.2869101+05:00",
   "completedAt": null,
   "fixCount": 1,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "perf/edge-page",
     "title": "[3/8] THECMO-190: App shell served from the edge, early session read, build files cached a year",
-    "updatedAt": "2026-12-03T16:20:47Z",
+    "updatedAt": "2026-12-03T19:39:58Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -78,11 +78,12 @@ Not established yet.
 - 2026-12-03T15:08:53.5799715+05:00 — Implementation done: 8 commits on perf/edge-page (static /app shell, early session and config reads, immutable hashed files, version affinity runbook, D1 region doc, CF_VERSION_METADATA binding, instant business switch, query cache cleared on person change). e2e not run. Astra high review started.
 - 2026-12-03T15:09:36.2174249+05:00 — Himesh dashboard steps before release: Transform Rule cmo-app version affinity (header Cloudflare-Workers-Version-Key = ip.src, not /health); confirm D1 region of the 3 production databases is North America.
 - 2026-12-03T20:44:15.3962537+05:00 — Astra xhigh review, 2 rounds: one business switch at a time with the server deciding the shell; e2e waits for both early reads. Decisions now D886-D890. Pushed, ready.
+- 2026-12-04T00:43:29.2869101+05:00 — Task resumed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
-THECMO-190, part 3 of 8 of the speed sprint. The umbrella #576 holds the whole change for review and never merges. The parts merge in order, 1 to 8.
+THECMO-190, part 3 of 8 of the speed sprint. The umbrella #576 holds the whole change for review and never merges. The parts merge in order, 1 to 8. This branch includes parts 1 to 2, so until they merge, its diff shows them too.
 
 ## What changed
 - **The app shell comes from the edge.** Workers static assets serve `/app` near the visitor; cmo-app no longer runs first for it.
@@ -119,5 +120,6 @@ Decisions D886 to D890 in `docs/decisions.md`.
 
 <!-- codesmith:autofix:disabled -->
 <!-- /codesmith:footer -->
+
 
 <!-- engineering-memory:change-description:end -->

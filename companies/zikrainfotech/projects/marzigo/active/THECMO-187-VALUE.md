@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/zernio-value",
   "claimId": "5e89b186-85a1-41a4-b4f2-c9ded4723da1",
   "startedAt": "2026-12-04T00:14:13.4495810+05:00",
-  "updatedAt": "2026-12-03T19:27:31Z",
+  "updatedAt": "2026-12-03T19:46:54Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": true,
     "sourceBranch": "feat/zernio-missed-value",
     "title": "End a discount now and free Instagram rival lookups (D924, THECMO-187 missed value)",
-    "updatedAt": "2026-12-03T19:27:31Z",
+    "updatedAt": "2026-12-03T19:46:54Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -73,6 +73,9 @@ No fixes recorded yet.
 - 2026-12-04T00:14:13.4495810+05:00 — Task claimed.
 - 2026-12-04T00:24:36.0551223+05:00 — Owner chose missed value ideas 2 and 5. Tests commit a8bf451c (8 fail on main), feature commit 4995ffeb, D924.,Checks: core policy 190, app zernio-run 95, catalog 1858, core skills 56, app skills/catalog/store 153 pass; contracts no drift; skills:check ok; tsc core clean; Biome clean.
 - 2026-12-04T00:27:41.6910478+05:00 — Codex review (gpt-6.1-sol, medium) found 1 real issue: future discount writes could pass. Fixed in ae9b352f with 6 tests. Draft PR 601 opened.
+- 2026-12-04T00:40:56.9857401+05:00 — PR 601 review (two gpt-6-astra xhigh passes, verified by lead): discount policy, tenancy and money clean (40 service scenarios, 1,443 ops diffed). 2 P2 (trends skill uses hashtag search for per-account baselines it cannot give; zernio.run description still says discounts are refused) and 3 P3 (store.discount_create ending steps miss the Composio route; offers skill does not route "end a discount"; hashtag 30 per 7 days limit not stated). Not posted, not fixed.
+- 2026-12-04T00:41:40.2513775+05:00 — Task resumed.
+- 2026-12-04T00:47:07.0232609+05:00 — Review fixes pushed as f1f3d4e3: zernio.run description allows ending a discount, store.discount_create admin fallback, trends hashtag search for topics only with the 30 per 7 days limit, offers routes end-a-discount (2 routing cases). Checks: contracts, skills:check, catalog 1858 pass, offline evals 100 percent routing.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -96,7 +99,7 @@ The Zernio audit (THECMO-187) listed 6 "missed value" ideas. The owner chose 2 o
 
 **Free Instagram lookups first**
 - The competitor profile skill tries business discovery first for an Instagram rival, in a quick scan too: the rival's public profile and recent posts, for $0.
-- The trends skill tries business discovery and hashtag search first.
+- The trends skill tries business discovery first for a rival's posts. Hashtag search is used for topics only: its posts come from many accounts, so they cannot give one account's normal. Instagram allows 30 hashtags per account in 7 days.
 - Both need the business's Instagram connected through Facebook Login, and a Business or Creator account for the rival. If the lookup fails, the skill falls back to the paid research.social_posts.
 
 ## How it was checked
@@ -106,8 +109,17 @@ The Zernio audit (THECMO-187) listed 6 "missed value" ideas. The owner chose 2 o
 - Core policy tests: 190 pass. App zernio.run tests: 95 pass, including a full end-a-discount flow (find it, yes, sent with `active: false`, start refused).
 - Catalog: 1,858 pass. `pnpm contracts`: no drift. Skills: `pnpm skills:check` up to date, versions bumped (competitor profile 1.8.1, trends 1.1.2, offers 1.1.6). Core skill tests 56 pass. App skills, connector catalog and store tests 153 pass.
 - `tsc` clean on core. Biome clean.
-- Not run: `pnpm skills:eval` (it calls models and costs money).
+- `pnpm skills:eval` for the offers, trends and competitor profile skills, offline (naming a skill skips the model suite): all cases pass, routing 100 percent.
 - Codex review (gpt-6.1-sol, medium, read-only) found 1 issue, fixed in the third commit. A discount write Zernio might add later (for example `PATCH /v1/commerce/discounts`, or another method on the state path) would have passed. Now every discount write is closed except a new discount (routed) and `POST` on one discount's state. 6 tests cover it. Core policy tests: 196 pass.
+
+## Review fixes
+
+Two review passes (gpt-6-astra, xhigh) found the discount policy, ownership and money paths clean: 40 service scenarios, and a diff of 1,443 operations moved only the 4 discount verdicts. They found 5 text gaps, all fixed:
+- The `zernio.run` description says ending a discount runs there after a yes, and other discount changes are refused. Before, it said discounts are refused, so the AI could turn down a request it can do. PR 597 edits the same line; the second of the two to merge keeps this wording.
+- `store.discount_create` gives the store admin steps when `zernio_run` finds no store account (a store on the older route).
+- The trends skill uses hashtag search for topics only, and names Instagram's limit of 30 hashtags in 7 days.
+- The offers skill now routes "end a discount" and "stop a promo code" requests. Two routing cases cover it.
+- Checks: `pnpm contracts` no drift, `pnpm skills:check` up to date (offers 1.1.7, trends 1.1.3), catalog 1,858 pass, offline skill evals 100 percent routing.
 
 ## How to test
 
@@ -117,7 +129,6 @@ pnpm test --filter @cmo/core -- zernio-run-policy
 
 ## Follow-ups
 
-- The zernio.run description still says "discounts are refused here". PR 597 edits the same line, so I left it alone to avoid a conflict. After 597 merges, change "discounts" to "new discounts".
 - The 4 other "missed value" ideas wait for the owner: Meta call and message ads, pause-only ad rules, Facebook Page images and greetings, store stock.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
@@ -129,4 +140,5 @@ pnpm test --filter @cmo/core -- zernio-run-policy
 
 <!-- codesmith:autofix:disabled -->
 <!-- /codesmith:footer -->
+
 <!-- engineering-memory:change-description:end -->

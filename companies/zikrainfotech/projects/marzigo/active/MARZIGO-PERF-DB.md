@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/perf-db",
   "claimId": "0ce2b03f-dc4f-4f06-af00-79b19a058ddc",
   "startedAt": "2026-12-03T14:32:42.9684796+05:00",
-  "updatedAt": "2026-12-03T16:20:43Z",
+  "updatedAt": "2026-12-04T00:42:54.8039337+05:00",
   "completedAt": null,
   "fixCount": 1,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "perf/db",
     "title": "[2/8] THECMO-190: Database: indexes for Activity, Approvals, Contacts and Billing; Files runs one query",
-    "updatedAt": "2026-12-03T16:20:43Z",
+    "updatedAt": "2026-12-03T19:41:19Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -77,17 +77,19 @@ Not established yet.
 - 2026-12-03T15:24:40.1067985+05:00 — Implementation done: 9 commits on perf/db incl. a merge of origin/main 8c5776f3; migrations usage 0003, contacts 0007, core 0085 (PRAGMA optimize core only); Files list uses searchItemPage (API-08). drizzle-kit SQL for the 2 expression indexes fixed by hand. High-risk Astra review started.
 - 2026-12-03T19:18:36.7098699+05:00 — PR #578 Astra xhigh review: round 1 one low test gap (overlap test did not race), fixed 57b1301e; round 2 merge-ready, no real issues.
 - 2026-12-03T20:44:06.9053339+05:00 — Astra xhigh review, 2 rounds: one low fixed, round 2 clean. Decisions now D881-D885. Pushed, ready.
+- 2026-12-04T00:42:54.8039337+05:00 — Task resumed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
-THECMO-190, part 2 of 8 of the speed sprint. The umbrella #576 holds the whole change for review and never merges. The parts merge in order, 1 to 8.
+THECMO-190, part 2 of 8 of the speed sprint. The umbrella #576 holds the whole change for review and never merges. The parts merge in order, 1 to 8. This branch includes part 1, so until it merges, its diff shows it too.
 
 ## What changed
 - **Activity answered approvals.** Usage migration 0003 adds a partial expression index on `call_record` (org, approval token) for rows whose `approval_json` is valid JSON. The old lookup walked the business's whole call log once per waiting row. A malformed value stays out of the index; it never refuses the row.
 - **Approvals list.** It joins the asker by primary keys.
 - **Contacts list.** Contacts migration 0007 indexes the default list order (last activity) for live contacts.
-- **Billing and ledger.** Core migration 0086 adds `ledger_entry (org_id, op, created_at)`, `credit_block (payment_id)` and a partial index for pending `business_usage_event` rows.
+- **Billing and ledger.** Core migration 0087 adds `ledger_entry (org_id, op, created_at)`, `credit_block (payment_id)` and a partial index for pending `business_usage_event` rows.
+- **Migration number.** Main took core 0086 for video elements, so this migration is 0087. `scripts/reconcile-preview-core-renames.sql` renames the shared Preview's tracker entry, so 0087 does not create the indexes twice there.
 - **Planner statistics.** Each index migration ends with `PRAGMA optimize`, as D1 advises after a new index.
 - **Usage off the read path.** Wallet and Activity reads no longer copy business usage (emails, leads, storage) before they answer. Money totals read the ledger and are right at once. Activity's counts can trail by about a minute.
 - **Files page.** One Library query per load (`searchItemPage`), with no matching count, since the page shows no total. `library_search` keeps its total.
@@ -110,5 +112,6 @@ Decisions D881 to D885 in `docs/decisions.md`.
 
 <!-- codesmith:autofix:disabled -->
 <!-- /codesmith:footer -->
+
 
 <!-- engineering-memory:change-description:end -->

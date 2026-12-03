@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/perf-jobs-public",
   "claimId": "d86590ff-58d3-4aa2-8c05-0b2c7b7929d2",
   "startedAt": "2026-12-03T14:38:06.6068256+05:00",
-  "updatedAt": "2026-12-03T16:21:10Z",
+  "updatedAt": "2026-12-04T00:47:37.0820040+05:00",
   "completedAt": null,
   "fixCount": 2,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "perf/jobs-public",
     "title": "[8/8] THECMO-190: First report within a minute and in parallel; hosted forms read in parallel",
-    "updatedAt": "2026-12-03T16:21:10Z",
+    "updatedAt": "2026-12-03T19:40:18Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -80,11 +80,12 @@ Not established yet.
 - 2026-12-03T14:53:59.6582496+05:00 — Part of parent ticket THECMO-190 (Improve the Performance of Marzigo and MCP calls).
 - 2026-12-03T15:50:19.9492864+05:00 — Implementation done: 7 commits on perf/jobs-public (memory review and Zernio paging, hourly Plunk pass, first reports queued every minute with parallel free reads, branded form parallel reads, Smart Placement for cmo-public). High-risk Astra review started.
 - 2026-12-03T20:44:49.5605283+05:00 — Astra xhigh review, 2 rounds: font reads without an asset link return early; concurrency test holds the free reads until all start. Decisions now D913-D915 and D917 (D916 is main's). Pushed, ready.
+- 2026-12-04T00:47:37.0820040+05:00 — Task resumed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
-THECMO-190, part 8 of 8 of the speed sprint. The umbrella #576 holds the whole change for review and never merges. The parts merge in order, 1 to 8.
+THECMO-190, part 8 of 8 of the speed sprint. The umbrella #576 holds the whole change for review and never merges. The parts merge in order, 1 to 8. This branch includes parts 1 to 7, so until they merge, its diff shows them too.
 
 ## What changed
 - **First report starts within a minute.** cmo-jobs queues businesses that became ready for their first report every minute. The report used to wait 2.5 minutes on average for the 5 minute sweep. Closing and resending stale reports stays every 5 minutes.
@@ -112,5 +113,6 @@ Decisions D913 to D915 and D917 in `docs/decisions.md`.
 
 <!-- codesmith:autofix:disabled -->
 <!-- /codesmith:footer -->
+
 
 <!-- engineering-memory:change-description:end -->

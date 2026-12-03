@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/zernio-wording",
   "claimId": "b518bd12-85ca-405f-9c85-88b2b3687b9b",
   "startedAt": "2026-12-03T22:44:46.7865697+05:00",
-  "updatedAt": "2026-12-04T00:27:57.3748313+05:00",
+  "updatedAt": "2026-12-03T19:31:08Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": true,
     "sourceBranch": "fix/zernio-wording",
     "title": "Zernio wording: tool and skill text matches what the tools do (D922, THECMO-187)",
-    "updatedAt": "2026-12-03T17:59:07Z",
+    "updatedAt": "2026-12-03T19:31:08Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -75,6 +75,7 @@ No fixes recorded yet.
 - 2026-12-03T22:59:20.5273094+05:00 — Codex review (gpt-6.1-sol medium) found 2 real issues, both fixed: social.inbox offered comment search; post skill cost line called all posting free. Draft PR 597 opened.
 - 2026-12-04T00:19:44.7213766+05:00 — PR 597 review (two gpt-6-astra xhigh passes, verified by lead): 4 P2 (LinkedIn mention reads removed though kind_filter mentions works; DM search offered on 7 channels but Zernio searches only stored messages, not TikTok, Bluesky or Slack; social.post keeps per-network text though input has one content; routines skill still offers recycle) and 5 P3 follow-ups. Not posted, not fixed.
 - 2026-12-04T00:27:57.3748313+05:00 — Task resumed.
+- 2026-12-04T00:31:17.7654948+05:00 — Review fixes pushed as 3631ba23: mention reads restored, DM search limited to Facebook, Instagram and Telegram, per-network text dropped, routines recycle removed, delete limit, D920 refusals named, X fee in calendar and repurpose cost lines. Checks: contracts no drift, skills:check, catalog tests 1832 pass, catalog tsc, Biome, offline skill evals 100 percent routing.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -86,9 +87,9 @@ The Zernio audit (THECMO-187) found 11 places where a tool description or a skil
 ## What changed
 
 **Promises the tools could not keep**
-- `social.post`: no more "evergreen reposting" (the handler refuses `recycle`). It now says 11 social networks plus Google Business Profile, not "up to 14". Reddit posting is off.
+- `social.post`: no more "evergreen reposting" (the handler refuses `recycle`) and no more "per-network text" (the input has one `content`). It now says 11 social networks plus Google Business Profile, not "up to 14". Reddit posting is off.
 - `social.reply`: no more "answer a LinkedIn mention". The input takes only a comment or a message.
-- `social.inbox`: comments on 8 networks and direct messages on 7, not 9 and 11. Search works on direct messages only, so the text no longer offers comment search. X is not available. No mentions: the input has no mentions kind.
+- `social.inbox`: comments on 8 networks and direct messages on 7, not 9 and 11. Search covers direct messages on Facebook, Instagram and Telegram only: Zernio searches only the messages it stores. X is not available. LinkedIn Page mentions are read with `kind_filter` `mentions`.
 - `ads.create`: the objective no longer suggests call ads. Call and click-to-message ads are not available yet, and the handler refuses both.
 - `reviews.reply`: "a second reply replaces the first" now says Google only. Zernio documents it for Google only.
 
@@ -113,11 +114,23 @@ The Zernio audit (THECMO-187) found 11 places where a tool description or a skil
 
 - Each finding was confirmed in the code first (network sets in `adapters/zernio/networks.ts` and `inbox.ts`, the handlers' refusals, the input schemas). All 11 held.
 - `pnpm contracts`: no drift, 265 tools, 40 generated files.
-- `pnpm skills:check`: 117 skills, generated files up to date. Skill versions bumped (social post 1.7.6, social inbox 1.2.3).
+- `pnpm skills:check`: 117 skills, generated files up to date. Skill versions bumped (social post 1.7.6, social inbox 1.2.4, routines 1.0.12, content calendar 1.0.11, repurpose 1.1.4).
 - Catalog tests: 1,832 pass. App tests for ads, zernio.run, social, social inbox and Business Profile: 556 pass. Connector catalog and app skills: 60 pass. Core skills: 50 pass.
 - Biome clean on changed files.
-- Not run: `pnpm skills:eval` (it calls models and costs money). The skill edits change facts, not when a skill is picked.
+- `pnpm skills:eval` for the social area and the routines and repurpose skills, offline (naming an area skips the model suite): all cases pass, routing 100 percent.
 - Codex review (gpt-6.1-sol, read-only) found 2 more false sentences, both confirmed and fixed: `social.inbox` offered comment search, and the post skill's cost line called all posting free. It also confirmed that listing audiences and building website or lookalike audiences keep their approval exemption, so only uploads ask for a yes.
+
+## Review fixes
+
+Two review passes (gpt-6-astra, xhigh) found more wording gaps. All were checked against the code and Zernio's spec, then fixed:
+- `social.inbox` again offers LinkedIn Page mention reads. The `kind_filter` `mentions` input reaches the reader, so the earlier "no mentions kind" was wrong.
+- Direct message search is limited to Facebook, Instagram and Telegram in the description, the summary and the `query` field.
+- `social.post` drops "per-network text".
+- `marzigo-routines` no longer offers a recycled post.
+- `social.moderate` and `marzigo-social-inbox` say a network may refuse to delete a comment the business did not write (the handler refuses when `canDelete` is false outside Facebook and Instagram).
+- `zernio.run` names the D920 argument refusals (permanent product deletes, new variants, primary conversion goals) and says "discount changes".
+- The `marzigo-content-calendar` and `marzigo-repurpose` cost lines name the X fee.
+- Left as follow-ups: the landing page's pricing line says posting costs nothing more, and Reddit research rows still offer Reddit search, which Zernio marks as temporarily unavailable (503 `PLATFORM_DISABLED`).
 
 ## How to test
 
@@ -127,8 +140,8 @@ pnpm contracts && pnpm test --filter @cmo/catalog
 
 ## Follow-ups
 
-- The Facebook review undo posts the earlier reply again. That assumes Facebook replaces a reply, which is documented for Google only. Test on staging.
-- `apps/app/src/tools/zernio-inbox.ts` still has a mentions branch that the input schema cannot reach. Either add mentions to the input or remove the branch.
+- The Facebook review reply preview says the reply replaces the one already there, and the undo posts the earlier reply again. Both assume Facebook replaces a reply, which is documented for Google only. Test on staging.
+- Search drops `meta.accountsSkipped` from Zernio (`adapters/zernio/inbox.ts`), so a search over a channel Zernio cannot search looks like no matches. Pass it through as a note.
 
 <!-- codesmith:footer -->
 ---
@@ -137,4 +150,5 @@ pnpm contracts && pnpm test --filter @cmo/catalog
 
 <!-- codesmith:autofix:disabled -->
 <!-- /codesmith:footer -->
+
 <!-- engineering-memory:change-description:end -->
