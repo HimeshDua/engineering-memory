@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/perf-mcp",
   "claimId": "5784ca97-0fa6-4408-b008-0f274a840dd5",
   "startedAt": "2026-12-03T14:37:43.3282517+05:00",
-  "updatedAt": "2026-12-03T15:50:13Z",
+  "updatedAt": "2026-12-03T16:21:06Z",
   "completedAt": null,
   "fixCount": 1,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "perf/mcp",
     "title": "[7/8] THECMO-190: MCP calls answer sooner: one batch for access, usage sent after the reply, cached skills",
-    "updatedAt": "2026-12-03T15:50:13Z",
+    "updatedAt": "2026-12-03T16:21:06Z",
     "mergedAt": null,
     "closedAt": null
   }

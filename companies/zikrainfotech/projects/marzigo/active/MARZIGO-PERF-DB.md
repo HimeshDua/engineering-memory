@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/perf-db",
   "claimId": "0ce2b03f-dc4f-4f06-af00-79b19a058ddc",
   "startedAt": "2026-12-03T14:32:42.9684796+05:00",
-  "updatedAt": "2026-12-03T15:41:58Z",
+  "updatedAt": "2026-12-03T16:20:43Z",
   "completedAt": null,
   "fixCount": 1,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "perf/db",
     "title": "[2/8] THECMO-190: Database: indexes for Activity, Approvals, Contacts and Billing; Files runs one query",
-    "updatedAt": "2026-12-03T15:41:58Z",
+    "updatedAt": "2026-12-03T16:20:43Z",
     "mergedAt": null,
     "closedAt": null
   }

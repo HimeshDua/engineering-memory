@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-187",
   "title": "Verify common Zernio connectors and action tools; browser connect step for browser-capable AI apps",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "connections/browser-connect",
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/browser-connect",
   "claimId": "34af12f9-40c9-4a89-9142-4028c86ebcc8",
   "startedAt": "2026-12-03T15:01:04.4521291+05:00",
-  "updatedAt": "2026-12-03T15:47:52Z",
-  "completedAt": null,
+  "updatedAt": "2026-12-03T16:10:47Z",
+  "completedAt": "2026-12-03T16:10:47Z",
   "fixCount": 2,
   "relatedTaskIds": [],
   "overlapDecision": "Open PRs 562, 558, 537, 559, 569 cover website, GitHub and host-helper work; this task changes the Zernio account connect reply for browser-capable AI apps",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "571",
     "url": "https://github.com/marzigo/marzigo/pull/571",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "connections/browser-connect",
     "title": "Social profiles: say who applies each field, browser only when the AI has one (D874)",
-    "updatedAt": "2026-12-03T15:47:52Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-03T16:25:53Z",
+    "mergedAt": "2026-12-03T16:10:47Z",
+    "closedAt": "2026-12-03T16:10:48Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -86,6 +86,7 @@ The skill ran a preview and yes flow as if Marzigo applied profile changes; Zern
 - 2026-12-03T17:30:46.2827234+05:00 — PR 571 marked ready; nothing merged to main; CI monitor needs owner approval
 - 2026-12-03T18:31:03.0303344+05:00 — Task resumed.
 - 2026-12-03T19:57:43.5951092+05:00 — PR 571 review fixes pushed (e1f80394): browser step links name the business, web app starts a connect only in the named business, person clicks Save (D23), typed wrong Meta id not_found, Reddit and LinkedIn get the step, routing kept; Astra xhigh 5-lens review plus 2 rechecks, no blocker left.,Checks: tsc core/app/web/tests clean; core tools 77/77; web link-business 33/33; 35 app connect test files 1404 pass; skills eval 999/999, routing 483/483; e2e not run locally.
+- 2026-12-03T16:10:47Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

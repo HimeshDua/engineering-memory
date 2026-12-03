@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/cloudflare-connect",
   "claimId": "9891f9e3-1bf4-40b3-b152-0756b8e0fdb1",
   "startedAt": "2026-12-03T15:23:16.9591335+05:00",
-  "updatedAt": "2026-12-03T15:50:15Z",
+  "updatedAt": "2026-12-03T16:27:14Z",
   "completedAt": null,
   "fixCount": 1,
   "relatedTaskIds": [],
@@ -23,8 +23,8 @@
     "state": "draft",
     "isDraft": true,
     "sourceBranch": "cloudflare/connect",
-    "title": "Cloudflare: own connection by sign-in or API token, cloudflare.accounts and cloudflare.run (D874, THECMO-185)",
-    "updatedAt": "2026-12-03T15:50:15Z",
+    "title": "Cloudflare: own connection by sign-in or API token, cloudflare.accounts and cloudflare.run (D919, THECMO-185) (Umbrella)",
+    "updatedAt": "2026-12-03T16:27:14Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -108,7 +108,7 @@ The AI can then use two new tools:
 - New packages: `@cmo/adapters/cloudflare-account` (OAuth and REST client) and `@cmo/core/cloudflare` (`withCloudflare`). The existing `@cmo/adapters/cloudflare` (Workers AI, Browser, Images) is unchanged.
 - No migration: `vendor` is plain text with no CHECK, and `db:generate:core` reports no schema change.
 
-Decision D874 in `docs/decisions.md`.
+Decision D919 in `docs/decisions.md`.
 
 ## How to test
 - `pnpm --filter @cmo/core exec vitest run test/cloudflare.test.ts test/approvals/pass-through.test.ts`
@@ -156,5 +156,6 @@ Only these merge. This umbrella stays open for the whole-diff review.
 3. https://github.com/marzigo/marzigo/pull/587 the tools and the site link (base 1)
 
 The token refresh now runs through the shared seam in `packages/core/src/mailbox/microsoft-tokens.ts`, which also gives Outlook and Google one retry when saving a renewed sign-in fails.
+
 
 <!-- engineering-memory:change-description:end -->

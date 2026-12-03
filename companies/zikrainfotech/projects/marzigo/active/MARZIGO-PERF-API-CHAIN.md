@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/perf-api-chain",
   "claimId": "ef088531-2b6e-4983-a178-8114ca4e5605",
   "startedAt": "2026-12-03T14:31:59.0807649+05:00",
-  "updatedAt": "2026-12-03T20:43:57.8046291+05:00",
+  "updatedAt": "2026-12-03T16:20:39Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "perf/api-chain",
     "title": "[1/8] THECMO-190: API answers sooner: role read beside the session, light balance read, Server-Timing",
-    "updatedAt": "2026-12-03T15:41:53Z",
+    "updatedAt": "2026-12-03T16:20:39Z",
     "mergedAt": null,
     "closedAt": null
   }

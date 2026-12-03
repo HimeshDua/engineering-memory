@@ -3,24 +3,24 @@
   "schemaVersion": 1,
   "companyId": "zikrainfotech",
   "projectId": "marzigo",
-  "taskId": "MARZIGO-FILES-SHEET-V2-REVIEW",
-  "title": "Files sheet: visible focus on the share panel and Details tab e2e (PR 570 review follow-up)",
+  "taskId": "THECMO-187-RUN-POLICY",
+  "title": "zernio.run policy: block refunds, order edits, leads, tracking sites, payment settings, partnerships",
   "status": "in_progress",
   "repositoryKey": "github.com/marzigo/marzigo",
-  "branch": "files/sheet-v2-review",
-  "worktree": "/home/hems/projects/marzigo/.claude/worktrees/files-sheet-review",
-  "claimId": "0ee8f310-7143-4bb9-946b-d09efd63f749",
-  "startedAt": "2026-12-03T20:45:53.6427613+05:00",
-  "updatedAt": "2026-12-03T20:47:34.9779211+05:00",
+  "branch": "fix/zernio-run-policy",
+  "worktree": "/home/hems/projects/marzigo/.claude/worktrees/zernio-run-policy",
+  "claimId": "da1e7b7d-3539-41a1-ab00-202c1bffa780",
+  "startedAt": "2026-12-03T21:31:10.3137603+05:00",
+  "updatedAt": "2026-12-03T21:31:10.3137603+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
-  "overlapDecision": "Follow-up to merged PR 570 (THECMO-19, MARZIGO-FILES-SHEET-V2 closed): two review P2s only; open PRs touch perf, Cloudflare, video and GitHub, not the Files sheet focus or its e2e",
+  "overlapDecision": "No open PR changes packages/core/src/zernio-run or adapters/zernio; overlaps are keyword matches on perf and Cloudflare work",
   "changeRequest": null
 }
 engineering-memory:metadata:end -->
 
-# MARZIGO-FILES-SHEET-V2-REVIEW: Files sheet: visible focus on the share panel and Details tab e2e (PR 570 review follow-up)
+# THECMO-187-RUN-POLICY: zernio.run policy: block refunds, order edits, leads, tracking sites, payment settings, partnerships
 
 ## Summary
 <!-- engineering-memory:summary:start -->
@@ -59,8 +59,7 @@ No fixes recorded yet.
 
 ## Progress and handoff
 <!-- engineering-memory:progress:start -->
-- 2026-12-03T20:45:53.6427613+05:00 — Task claimed.
-- 2026-12-03T20:47:34.9779211+05:00 — Share panel sections get focus-visible ring (3px, ring/40) since focus moves there after Make link or Turn off; files e2e checks Details tab (Folder list, highlight, no side scroll, axe both themes) at 1440 and 375 before Versions. Committed c4f67b8c on files/sheet-v2-review, not pushed.,Checks: tests and web tsc clean; Biome clean; e2e not run locally.
+- 2026-12-03T21:31:10.3137603+05:00 — Task claimed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

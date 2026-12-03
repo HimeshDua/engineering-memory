@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/perf-edge-page",
   "claimId": "e80e6a2c-d540-4c2f-bb76-97237ee8dc1e",
   "startedAt": "2026-12-03T14:32:12.3332449+05:00",
-  "updatedAt": "2026-12-03T15:42:02Z",
+  "updatedAt": "2026-12-03T16:20:47Z",
   "completedAt": null,
   "fixCount": 1,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "perf/edge-page",
     "title": "[3/8] THECMO-190: App shell served from the edge, early session read, build files cached a year",
-    "updatedAt": "2026-12-03T15:42:02Z",
+    "updatedAt": "2026-12-03T16:20:47Z",
     "mergedAt": null,
     "closedAt": null
   }

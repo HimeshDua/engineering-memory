@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "MARZIGO-Z360-WEBHOOK-REPEAT",
   "title": "Z360 webhook: a repeat of a finished event changes nothing",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "fix/z360-webhook-repeat",
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/z360-webhook-repeat",
   "claimId": "e2f47be6-cec4-4152-97a4-f44d6df55c85",
   "startedAt": "2026-12-03T20:09:36.8678986+05:00",
-  "updatedAt": "2026-12-03T15:49:54Z",
-  "completedAt": null,
+  "updatedAt": "2026-12-03T16:08:44Z",
+  "completedAt": "2026-12-03T16:08:44Z",
   "fixCount": 2,
   "relatedTaskIds": [],
   "overlapDecision": "Open PRs 537 574 578 580 582 584 589 touch no Z360 webhook, webhook claim or suppression files",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "592",
     "url": "https://github.com/marzigo/marzigo/pull/592",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "fix/z360-webhook-repeat",
     "title": "Z360 webhook: a repeat of a finished event changes nothing (D918)",
-    "updatedAt": "2026-12-03T15:49:54Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-03T16:10:42Z",
+    "mergedAt": "2026-12-03T16:08:44Z",
+    "closedAt": "2026-12-03T16:08:44Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -85,6 +85,7 @@ The suppression UPSERT clears lifted_at, so the effects were not safe to repeat.
 - 2026-12-03T20:41:36.5027808+05:00 — Committed a884b96a on fix/z360-webhook-repeat; not pushed, no PR yet. Waiting for the user to approve push and draft PR.
 - 2026-12-03T20:50:27.6908447+05:00 — Merged origin/main (D916 handoff doc) into the branch; resolved append-only log conflicts in docs/decisions.md and docs/progress.md keeping both lines.
 - 2026-12-03T20:50:32.9377828+05:00 — PR 592 opened as draft, description updated with checks and reviews, marked ready; GitHub reports MERGEABLE with no required checks; CI typecheck, lint, test and build pending at handoff.
+- 2026-12-03T16:08:44Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

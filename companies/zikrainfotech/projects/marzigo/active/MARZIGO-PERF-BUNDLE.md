@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/perf-bundle",
   "claimId": "a973bee8-f780-4465-bc16-58438d2e485c",
   "startedAt": "2026-12-03T14:37:21.1087579+05:00",
-  "updatedAt": "2026-12-03T15:42:17Z",
+  "updatedAt": "2026-12-03T16:21:00Z",
   "completedAt": null,
   "fixCount": 1,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "perf/bundle",
     "title": "[6/8] THECMO-190: Smaller first download: pages, console and command menu load on demand",
-    "updatedAt": "2026-12-03T15:42:17Z",
+    "updatedAt": "2026-12-03T16:21:00Z",
     "mergedAt": null,
     "closedAt": null
   }

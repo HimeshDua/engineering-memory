@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/perf-render",
   "claimId": "6d989379-e524-4194-a08e-713ba2cc6c3a",
   "startedAt": "2026-12-03T14:32:28.7334429+05:00",
-  "updatedAt": "2026-12-03T15:42:33Z",
+  "updatedAt": "2026-12-03T16:20:52Z",
   "completedAt": null,
   "fixCount": 1,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "perf/render",
     "title": "[4/8] THECMO-190: Content appears in place, flat overlays, PostHog on idle, cached formatters",
-    "updatedAt": "2026-12-03T15:42:33Z",
+    "updatedAt": "2026-12-03T16:20:52Z",
     "mergedAt": null,
     "closedAt": null
   }
