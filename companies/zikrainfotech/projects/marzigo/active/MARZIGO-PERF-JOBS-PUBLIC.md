@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/perf-jobs-public",
   "claimId": "d86590ff-58d3-4aa2-8c05-0b2c7b7929d2",
   "startedAt": "2026-12-03T14:38:06.6068256+05:00",
-  "updatedAt": "2026-12-03T13:40:41Z",
+  "updatedAt": "2026-12-03T15:04:45Z",
   "completedAt": null,
   "fixCount": 2,
   "relatedTaskIds": [],
@@ -20,11 +20,11 @@
     "provider": "github",
     "id": "583",
     "url": "https://github.com/marzigo/marzigo/pull/583",
-    "state": "draft",
-    "isDraft": true,
+    "state": "open",
+    "isDraft": false,
     "sourceBranch": "perf/jobs-public",
     "title": "[8/8] THECMO-190: First report within a minute and in parallel; hosted forms read in parallel",
-    "updatedAt": "2026-12-03T13:40:41Z",
+    "updatedAt": "2026-12-03T15:04:45Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -102,7 +102,7 @@ THECMO-190, part 8 of 8 of the speed sprint. The umbrella #576 holds the whole c
 - Placement applies to the whole Worker, so short links, the pixel script and `/collect` move with it. After the deploy, read the `cf-placement` header on `/collect`. If it says `remote-*`, move the pixel and `/collect` to a Worker without placement.
 - Paging every business inside the one minute cron (the memory review, Zernio and Plunk passes) waits for the queue split.
 
-Decisions D912 to D915 in `docs/decisions.md`.
+Decisions D913 to D915 and D917 in `docs/decisions.md`.
 
 <!-- codesmith:footer -->
 ---
@@ -111,4 +111,5 @@ Decisions D912 to D915 in `docs/decisions.md`.
 
 <!-- codesmith:autofix:disabled -->
 <!-- /codesmith:footer -->
+
 <!-- engineering-memory:change-description:end -->

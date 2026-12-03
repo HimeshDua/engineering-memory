@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/perf-bundle",
   "claimId": "a973bee8-f780-4465-bc16-58438d2e485c",
   "startedAt": "2026-12-03T14:37:21.1087579+05:00",
-  "updatedAt": "2026-12-03T13:42:42Z",
+  "updatedAt": "2026-12-03T15:04:27Z",
   "completedAt": null,
   "fixCount": 1,
   "relatedTaskIds": [],
@@ -20,11 +20,11 @@
     "provider": "github",
     "id": "582",
     "url": "https://github.com/marzigo/marzigo/pull/582",
-    "state": "draft",
-    "isDraft": true,
+    "state": "open",
+    "isDraft": false,
     "sourceBranch": "perf/bundle",
     "title": "[6/8] THECMO-190: Smaller first download: pages, console and command menu load on demand",
-    "updatedAt": "2026-12-03T13:42:42Z",
+    "updatedAt": "2026-12-03T15:04:27Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -88,7 +88,7 @@ THECMO-190, part 6 of 8 of the speed sprint. The umbrella #576 holds the whole c
   - Search validators stay in `router.tsx`, page types come in with `import type`, and React has its own chunk.
 - **The opening page starts early.** Its chunks start at boot from `main.tsx`, beside the session check. The OAuth consent screen is its own chunk.
 - **Old tabs after a deploy.** Route chunks load through `lib/lazy-page.ts`. A chunk a new deploy removed reloads the page once (`lib/stale-build.ts`). A second failure asks for a manual reload, so a tab never loops.
-- **Command menu on demand.** cmdk and its list are their own chunk, loaded on the first Ctrl/Cmd K or `/` and warmed when the browser is idle. While it loads, a screen reader hears "Opening the menu".
+- **Command menu on demand.** cmdk and its list are their own chunk, loaded on the first Ctrl/Cmd K or `/` and warmed when the browser is idle. While it loads, a screen reader hears "Opening the menu". Escape cancels an open that is still loading and leaves any dialog underneath alone.
 - **Staff console on demand.** Its pages load like customer pages. Their address checks moved to `lib/console-search.ts`, which saves about 33 kB gzip from every first download.
 - **Smaller logos.** Bundled logo images are at most 96 px. A test keeps each bundled logo under 12 kB.
 
@@ -101,7 +101,7 @@ THECMO-190, part 6 of 8 of the speed sprint. The umbrella #576 holds the whole c
 ## Follow-ups
 - The `full-e2e` label is on, because every page now loads through the new split.
 
-Decisions D903 to D907 in `docs/decisions.md`.
+Decisions D904 to D908 in `docs/decisions.md`.
 
 <!-- codesmith:footer -->
 ---
@@ -110,4 +110,5 @@ Decisions D903 to D907 in `docs/decisions.md`.
 
 <!-- codesmith:autofix:disabled -->
 <!-- /codesmith:footer -->
+
 <!-- engineering-memory:change-description:end -->

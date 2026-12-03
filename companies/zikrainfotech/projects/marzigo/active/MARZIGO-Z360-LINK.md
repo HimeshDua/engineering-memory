@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/z360-handoff",
   "claimId": "dfb0e0df-81fb-4ec6-9c63-902c791b9de9",
   "startedAt": "2026-12-03T19:19:10.8591703+05:00",
-  "updatedAt": "2026-12-03T20:01:19.9696561+05:00",
+  "updatedAt": "2026-12-03T15:30:00Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "z360/handoff-and-smoke",
     "title": "Z360 handoff: Marzigo names and one webhook address per client (D916)",
-    "updatedAt": "2026-12-03T14:55:42Z",
+    "updatedAt": "2026-12-03T15:30:00Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -68,6 +68,7 @@ No fixes recorded yet.
 - Staging D1 read only: no z360 connection rows in marzigo-core-staging; Z360_OAUTH_CLIENT_ID set on marzigo-app-staging and marzigo-jobs-staging,Signature worked example recomputed with openssl and matches; no banned words or dashes in added lines
 - Astra (gpt-6-astra high) review 1 of PR 588: no issues; first attempt timed out on a Codex reconnect and was rerun
 - Astra review 2 (whole page and D916 proposal): 3 proposal gaps and 4 older lines wrong against code, all fixed; Astra recheck of the fixes: no issues,Z360_OAUTH_CLIENT_ID present on marzigo-app-production and marzigo-jobs-production (names only)
+- Dedupe pass on PR 588: each webhook rule in one section, others point to it,gpt-6.2-astra high review of the whole PR: 5 real findings (per-grant revocation, per-environment org rule, reconnect keeps org, intro over-promised, no two-client checklist test), all fixed and checked against code; pushed 10fcaca0, watcher all green
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -105,6 +106,8 @@ Docs only. No code or config changes.
 ## Review
 
 - Astra (gpt-6-astra, high), two passes. Pass 1: no issues. Pass 2 (whole page and the webhook proposal): 3 gaps in the proposal and 4 older lines that did not match the code, all fixed; 1 code bug moved to follow-ups. A recheck of the fixes found no issues.
+- Dedupe pass: each webhook rule now lives in one section, and the other sections point to it.
+- gpt-6.2-astra (high) on the whole PR: 5 findings (revoked grants are per grant, one organization per business is per environment, a reconnect keeps the organization, the intro over-promised, the Z360 checklist had no two-client test), all fixed.
 
 ## Spec questions
 

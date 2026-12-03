@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/perf-mcp",
   "claimId": "5784ca97-0fa6-4408-b008-0f274a840dd5",
   "startedAt": "2026-12-03T14:37:43.3282517+05:00",
-  "updatedAt": "2026-12-03T13:42:34Z",
+  "updatedAt": "2026-12-03T15:13:23Z",
   "completedAt": null,
   "fixCount": 1,
   "relatedTaskIds": [],
@@ -20,11 +20,11 @@
     "provider": "github",
     "id": "584",
     "url": "https://github.com/marzigo/marzigo/pull/584",
-    "state": "draft",
-    "isDraft": true,
+    "state": "open",
+    "isDraft": false,
     "sourceBranch": "perf/mcp",
     "title": "[7/8] THECMO-190: MCP calls answer sooner: one batch for access, usage sent after the reply, cached skills",
-    "updatedAt": "2026-12-03T13:42:34Z",
+    "updatedAt": "2026-12-03T15:13:23Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -84,12 +84,12 @@ Not established yet.
 THECMO-190, part 7 of 8 of the speed sprint. The umbrella #576 holds the whole change for review and never merges. The parts merge in order, 1 to 8.
 
 ## What changed
-- **One batch for access.** An MCP request reads the person's businesses, the capability switches and the release flags in one D1 batch. The batch starts before the body is read and the rate limits are checked. If the batch fails, the separate reads run as before.
-- **Release flags cached 30 s.** One cache per isolate inside `loadReleaseState`, used only by callers that pass `cacheMs`. Local dev reads every time, and a failed read is never kept. A flag change, a kill switch included, can take up to 30 s to show on MCP. Membership and switches are still read on every request, and every call still runs `checkPolicy` live.
+- **One batch for access.** An MCP request reads the person's businesses, the capability switches and the release flags in one D1 batch. The batch starts before the body is read and the rate limits are checked. If the batch fails, the separate reads run as before. A rate limited call answers 429 at once; its metrics point is written after the reply.
+- **Release flags cached 30 s.** One cache per isolate inside `loadReleaseState`, used only by callers that pass `cacheMs`. Local dev reads every time, and a failed read is never kept. A flag change, a kill switch included, can take up to 30 s to show on MCP. If a slow body or rate check leaves the batch's flags older than 30 s, the request reads them again. Membership and switches are still read on every request, and every call still runs `checkPolicy` live.
 - **Usage sent after the reply.** A tool call's usage message goes out with `waitUntil` and is tried twice. The ledger settles before the reply, so a lost message never changes a charge; it leaves a gap in Activity only. With no request running (a queue handler, a script), the call still waits for the send.
 - **Faster `marzigo_start`.**
   - It reads the balance and caps with a narrow reader, in its first parallel group.
-  - It waits at most 250 ms for the Business Profile industry suggestion. A slower read finishes after the reply and fills the cache, so the next call shows it.
+  - It waits at most 250 ms for the Business Profile industry suggestion. A slower read finishes after the reply and fills the cache, so the next call shows it. A failed read keeps its marker apart and never replaces a saved category.
   - A test pins the brief's money to `usage.summary`.
 - **Public skills cached.** The skills index and each public SKILL.md are kept in the data center's Cache API for 300 s. The cache key holds the origin, each skill's version and package hash, and the Worker version. Only a 200 is kept, and local dev keeps nothing.
 
@@ -103,7 +103,7 @@ THECMO-190, part 7 of 8 of the speed sprint. The umbrella #576 holds the whole c
 - After part 3 merges, `apps/app/src/skills/routes.ts` can read `c.env.CF_VERSION_METADATA` without its cast.
 - A usage message that fails both tries is logged, not resent. An outbox row the cron resends would close that gap. This gap existed before this change.
 
-Decisions D908 to D911 in `docs/decisions.md`.
+Decisions D909 to D912 in `docs/decisions.md`.
 
 <!-- codesmith:footer -->
 ---
@@ -112,4 +112,5 @@ Decisions D908 to D911 in `docs/decisions.md`.
 
 <!-- codesmith:autofix:disabled -->
 <!-- /codesmith:footer -->
+
 <!-- engineering-memory:change-description:end -->

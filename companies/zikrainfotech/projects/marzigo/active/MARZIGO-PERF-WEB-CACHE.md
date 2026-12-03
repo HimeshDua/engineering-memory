@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/perf-web-cache",
   "claimId": "f72aac7a-4880-44f7-a338-f46eedb82fe7",
   "startedAt": "2026-12-03T14:36:52.9427542+05:00",
-  "updatedAt": "2026-12-03T13:40:30Z",
+  "updatedAt": "2026-12-03T15:05:26Z",
   "completedAt": null,
   "fixCount": 1,
   "relatedTaskIds": [],
@@ -20,11 +20,11 @@
     "provider": "github",
     "id": "581",
     "url": "https://github.com/marzigo/marzigo/pull/581",
-    "state": "draft",
-    "isDraft": true,
+    "state": "open",
+    "isDraft": false,
     "sourceBranch": "perf/web-cache",
     "title": "[5/8] THECMO-190: Web data cache: shared reads, prefetch on intent, instant area switch",
-    "updatedAt": "2026-12-03T13:40:30Z",
+    "updatedAt": "2026-12-03T15:05:26Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -82,7 +82,7 @@ Not established yet.
 <!-- engineering-memory:change-description:start -->
 THECMO-190, part 5 of 8 of the speed sprint. The umbrella #576 holds the whole change for review and never merges. The parts merge in order, 1 to 8.
 
-**Merge after part 1 (#577).** The sidebar reads `GET /api/billing/status`, which part 1 adds.
+**Merge after part 1 (#577).** The sidebar reads `GET /api/billing/status`, which part 1 adds. This branch carries part 1's commits, so its checks run against that route. After #577 merges, main is merged in and the diff shows part 5 only.
 
 ## What changed
 - **One cache for web reads.** Each endpoint has one `queryOptions` factory (`apps/web/src/lib/queries/reads.ts`) with keys `[area, business id, ...]`.
@@ -93,18 +93,20 @@ THECMO-190, part 5 of 8 of the speed sprint. The umbrella #576 holds the whole c
 - **Catalog reads in parallel.** It reads the catalog and the business's connections together, through the cache.
 - **Instant area switch.** The Catalog area switch flips at once. If the change fails, it goes back and an error toast says why.
 - **Connections holds its layout.** While the app list loads, each Popular group shows a skeleton tile for every recommended app, so the page does not jump.
-- **Sidebar balance.** It reads the light `/api/billing/status` through one cache entry. That entry reads again on open, on tab return and every 2 minutes. Billing's own reads and writes update it, and money is never cached.
+- **Sidebar balance.** It reads the light `/api/billing/status` through one cache entry. That entry reads again on open, on tab return and every 2 minutes. Billing's overview, Billing's writes and a new session balance make it read again, and a read still on its way is cancelled first, so an older number never comes back. Money is never cached.
 - **Smaller fixes from review.**
   - Disconnect cancels a read in flight, so a late read cannot bring the account back.
   - The Leads table keeps its rows between renders.
   - Clearing the search needs no effect.
+  - A Catalog switch reply updates only the switched area, so an account disconnected meanwhile stays gone.
+  - Every connect or disconnect made in the tab marks Connections, Catalog and the app list stale before the page moves on.
 
 ## How to test
 - `pnpm --filter @cmo/web exec vitest run src/lib/queries/reads.test.ts src/lib/queries/prefetch.test.ts src/lib/queries/switches.test.ts src/lib/queries/wallet.test.ts src/lib/queries.test.ts src/lib/apps.test.ts src/pages/connections.test.tsx src/pages/getting-started.test.tsx src/pages/leads.test.tsx`
 - E2E: `pnpm exec e2e run tests/connections`, `pnpm exec e2e run tests/shell` and `pnpm exec e2e run tests/forms`
 - By hand on the Preview: open Connections, go to Home, and come back. The list shows at once. Hover Catalog in the sidebar, then click it. It opens with data. Top up in Billing: the sidebar balance updates.
 
-Decisions D897 to D902 in `docs/decisions.md`.
+Decisions D898 to D903 in `docs/decisions.md`.
 
 <!-- codesmith:footer -->
 ---
@@ -113,4 +115,5 @@ Decisions D897 to D902 in `docs/decisions.md`.
 
 <!-- codesmith:autofix:disabled -->
 <!-- /codesmith:footer -->
+
 <!-- engineering-memory:change-description:end -->
