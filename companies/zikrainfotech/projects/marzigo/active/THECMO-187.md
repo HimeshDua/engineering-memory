@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/browser-connect",
   "claimId": "34af12f9-40c9-4a89-9142-4028c86ebcc8",
   "startedAt": "2026-12-03T15:01:04.4521291+05:00",
-  "updatedAt": "2026-12-03T15:01:04.4521291+05:00",
+  "updatedAt": "2026-12-03T15:35:59.7538340+05:00",
   "completedAt": null,
-  "fixCount": 0,
+  "fixCount": 2,
   "relatedTaskIds": [],
   "overlapDecision": "Open PRs 562, 558, 537, 559, 569 cover website, GitHub and host-helper work; this task changes the Zernio account connect reply for browser-capable AI apps",
   "changeRequest": null
@@ -24,37 +24,44 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Not recorded yet.
+An AI using Marzigo no longer promises to change an Instagram or other social profile it cannot change; it says who applies each field and offers the browser only when it has one.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
 <!-- engineering-memory:problem:start -->
-Not recorded yet.
+In Claude Code, "i want to update my instagram" routed to marzigo-social-profiles, which asked "Apply these changes?"; the person said yes, nothing changed, and the AI saved a false memory that the bio was updated.
 <!-- engineering-memory:problem:end -->
 
 ## Root cause
 <!-- engineering-memory:root-cause:start -->
-Not established yet.
+The skill ran a preview and yes flow as if Marzigo applied profile changes; Zernio has no operation that edits Instagram, LinkedIn, X, TikTok, YouTube, Pinterest or Threads profiles, only Facebook Page info.
 <!-- engineering-memory:root-cause:end -->
 
 ## Decisions
 <!-- engineering-memory:decisions:start -->
-- None recorded.
+- The AI decides browser use from its own tools; app names were dropped as a signal (Claude Code has a browser only with Chrome on, Cursor has one built in).
+- Server instructions untouched: they sit at 1,999 of 2,000 characters; the bio ask always routes to marzigo-social-profiles.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
-No fixes recorded yet.
+1. 1. marzigo-social-profiles 1.1.0: capability table per network, Facebook Page info through zernio.run, "Is this text ready?" for other fields, browser offer only with a browser tool, no saved change until seen.
+2. 2. Zernio connect and reconnect refusals on MCP carry browser_connect with the same tool check; missing Shopify permissions excluded.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
 <!-- engineering-memory:affected:start -->
-- None recorded.
+- skills/marzigo-social-profiles (SKILL.md, evals)
+- packages/core/src/tools/browser-connect.ts and failed() in call.ts
+- docs/decisions.md D873, docs/progress.md
 <!-- engineering-memory:affected:end -->
 
 ## Verification performed
 <!-- engineering-memory:verification:start -->
-- None performed yet.
+- core browser-connect and gates tests: 57 pass
+- skills:eval all areas: 989 of 989 cases, routing 475 of 475
+- tsc core and biome on edited files clean
+- Codex review (gpt-6.1-sol medium): 2 real findings (Shopify permission refusal, GBP name and address), both fixed with tests
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff

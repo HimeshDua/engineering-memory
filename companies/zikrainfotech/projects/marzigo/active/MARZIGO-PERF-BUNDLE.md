@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/perf-bundle",
   "claimId": "a973bee8-f780-4465-bc16-58438d2e485c",
   "startedAt": "2026-12-03T14:37:21.1087579+05:00",
-  "updatedAt": "2026-12-03T15:30:36.1385319+05:00",
+  "updatedAt": "2026-12-03T15:45:22.0647242+05:00",
   "completedAt": null,
-  "fixCount": 0,
+  "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "Speed sprint workstream from the 2026-12-02 perf audit; PR 537 (site edits, policy.ts) and PR 559 (GitHub install request) change different behaviour, and this branch only adds caching, batching or paging",
   "changeRequest": null
@@ -44,7 +44,7 @@ Not established yet.
 
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
-No fixes recorded yet.
+1. Review fixes 4f5aa15f (one automatic reload per recovery attempt, then a manual reload screen), 5d983537 (a failed command menu download is not cached; next open retries, with a short message), 3b6276c9 (route chunks use the app helper via lib/lazy-page.ts, keyed by attempt, so Safari recovers on each deploy).
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -55,6 +55,8 @@ No fixes recorded yet.
 ## Verification performed
 <!-- engineering-memory:verification:start -->
 - One file at a time: settings-tabs 2/2, router 3/3, stale-build 5/5, command-menu 1/1, console-team 17/17, ui logo-sizes 5/5, ui brand-icon 3/3. web, ui and tests typecheck pass; Biome clean. Two web builds (before, after) for measurement only. Stale-chunk manual check not run (needs a server).
+- Astra high review (183 s): guards, validator extraction and logo sizes fine. 3 real P2 issues in chunk-failure recovery: slow failures can loop reloads, a failed command menu import disables it until reload, Safari's generic import error blocks route recovery after one deploy. Fixes sent to the implementer.
+- After review fixes: stale-build 5/5, command-menu 2/2, lazy-page 3/3, router 3/3 (new tests failed first); @cmo/web typecheck pass; Biome clean; no builds.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff

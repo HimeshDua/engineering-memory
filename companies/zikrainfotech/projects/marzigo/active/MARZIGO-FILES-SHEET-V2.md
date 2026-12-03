@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/files-sheet-v2",
   "claimId": "46dd034e-f446-444d-99e9-19ba81925816",
   "startedAt": "2026-12-03T14:59:05.9981953+05:00",
-  "updatedAt": "2026-12-03T15:32:33.3778303+05:00",
+  "updatedAt": "2026-12-03T10:45:15Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -20,11 +20,11 @@
     "provider": "github",
     "id": "570",
     "url": "https://github.com/marzigo/marzigo/pull/570",
-    "state": "draft",
-    "isDraft": true,
+    "state": "open",
+    "isDraft": false,
     "sourceBranch": "files/sheet-v2",
     "title": "Files: share panel under the preview, tabs and clearer words (D873)",
-    "updatedAt": "2026-12-03T10:12:55Z",
+    "updatedAt": "2026-12-03T10:45:15Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -74,6 +74,7 @@ No fixes recorded yet.
 - 2026-12-03T14:59:44.6922738+05:00 — Before screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-30\MARZIGO-FILES-SHEET-V2-before.png
 - 2026-12-03T15:13:39.7497933+05:00 — Reviews: reviewer subagent found no gaps; Codex (Sol, medium) found one real issue, lost keyboard focus after a folder move or Cancel, fixed by refocusing the folder list,Rejected Codex point: inline preview retry for an ended frame link; a cross-origin frame failure cannot be detected, Open preview makes a fresh link; noted as a follow-up,Checks: Biome and apps/web tsc clean; Vitest files.test.ts 4 and files-folders.test.ts 5 passed; apps/public share.test.ts 21 passed; e2e not run locally,Draft PR 570 opened
 - 2026-12-03T15:32:33.3778303+05:00 — Local check (cmo-app and cmo-public on localhost, fictional Larkspur Wellness Clinic) found the share panel overlapping the preview: the clipped preview box sat straight in the SheetBody grid and its row shrank once the sheet scrolled. Fixed with a wrapper div; the Only for you foot is now a solid strip under the frame. Committed locally, not pushed,After screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-30\MARZIGO-FILES-SHEET-V2-after.png
+- 2026-12-03T15:45:33.3092243+05:00 — Codex gpt-6.2-sol medium review: five real findings (stale link after a revoke with a failed refresh, Details tab unmount dropping the move guard, no who-can-view line before Make link, focus loss after turning a link off, 410 copy overstating who can open a preview). All fixed in 037490c4; the same focus fix also covers Make link,Checks: Biome and apps/web tsc clean; Vitest apps/web 9 passed, apps/public share.test.ts 21 passed; local browser check of the tab hiding, the new copy and focus after turning a link off,PR 570 marked ready for review; Preview and e2e now run in CI
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -133,7 +134,7 @@ D873 in `docs/decisions.md`; a line in `docs/progress.md`.
 ## Screenshots
 
 - Interactive mockup of this design: https://claude.ai/artifact/NcDB1zdL6sNTa35CDHnmRX
-- I will add before and after screenshots of the sheet in a comment.
+- Before and after screenshots of the sheet will be added in a comment.
 
 ## Checks run
 
@@ -145,6 +146,19 @@ D873 in `docs/decisions.md`; a line in `docs/progress.md`.
   - `activity.test.tsx`: passed in the first round.
 - Vitest in `apps/public`: `test/share.test.ts`, 21 passed.
 - Not run locally: the e2e tests `tests/files/files.e2e.ts` and `tests/files/folders.e2e.ts`. I updated both for the new labels. They run on the Preview when this PR is ready.
+
+## Reviews and fixes
+
+- Reviewer subagent: no rule or correctness gaps.
+- Codex `gpt-6.1-sol`: keyboard focus dropped after a folder move or Cancel. Fixed.
+- Local run on `localhost:8787` with a fictional clinic: the share panel overlapped the preview inside the scrolling sheet. Fixed in `ad470e60`.
+- Codex `gpt-6.2-sol` (medium), all five fixed in `037490c4`:
+  - Turning a link off drops it from the sheet at once, so a failed refresh never leaves a dead link to copy.
+  - The Details tab stays mounted, so a running folder move keeps the list disabled after a tab switch.
+  - Before a link exists, the panel says anyone with the link can view it.
+  - After making, updating or turning off a link, focus moves to the share panel.
+  - The ended preview page says preview links are meant for the person who made them.
+- Not fixed: a timed link that ends while the sheet stays open still shows until the sheet refreshes.
 
 ## Follow-ups
 
@@ -162,4 +176,5 @@ D873 in `docs/decisions.md`; a line in `docs/progress.md`.
 
 <!-- codesmith:autofix:disabled -->
 <!-- /codesmith:footer -->
+
 <!-- engineering-memory:change-description:end -->
