@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/files-sheet-v2",
   "claimId": "46dd034e-f446-444d-99e9-19ba81925816",
   "startedAt": "2026-12-03T14:59:05.9981953+05:00",
-  "updatedAt": "2026-12-03T10:45:15Z",
+  "updatedAt": "2026-12-03T11:07:20Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "files/sheet-v2",
     "title": "Files: share panel under the preview, tabs and clearer words (D873)",
-    "updatedAt": "2026-12-03T10:45:15Z",
+    "updatedAt": "2026-12-03T11:07:20Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -131,10 +131,23 @@ D873 in `docs/decisions.md`; a line in `docs/progress.md`.
 6. In Details, pick "New folder" and name it. Then pick "No folder". Use only the keyboard and check that focus stays on the list.
 7. Open a preview tab and copy its address. Open that address again after it ends. The page reads "This preview link has ended".
 
-## Screenshots
+## Prototype and film
 
-- Interactive mockup of this design: https://claude.ai/artifact/NcDB1zdL6sNTa35CDHnmRX
-- Before and after screenshots of the sheet will be added in a comment.
+Prototype and film: https://claude.ai/artifact/NcDB1zdL6sNTa35CDHnmRX
+
+The page has three parts:
+- **Watch it:** an 18 second film of the new sheet.
+- **Try it:** a usable prototype. You can make, copy and turn off a link, and switch tabs.
+- **Play it:** the same story as an animated demo, with a Replay button.
+
+The film shows one share from start to end, for a fictional clinic:
+1. The file is not shared. The panel says anyone with the link can view it.
+2. Tap "Make link". The panel turns green and shows the link.
+3. Tap "Copy link". The button says "Copied".
+4. A new version is saved. The header says version 2. A warning says "Clients see version 1."
+5. Tap "Show version 2". The warning closes, and the panel says clients now see version 2.
+
+Before and after screenshots of the sheet will be added in a comment.
 
 ## Checks run
 
@@ -176,5 +189,6 @@ D873 in `docs/decisions.md`; a line in `docs/progress.md`.
 
 <!-- codesmith:autofix:disabled -->
 <!-- /codesmith:footer -->
+
 
 <!-- engineering-memory:change-description:end -->

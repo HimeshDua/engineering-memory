@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/site-connection-states",
   "claimId": "896496c0-3516-49c2-9730-3469c0dd0855",
   "startedAt": "2026-12-02T23:39:37.4862147+05:00",
-  "updatedAt": "2026-12-03T10:17:32Z",
+  "updatedAt": "2026-12-03T11:10:04Z",
   "completedAt": null,
   "fixCount": 2,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "github/site-connection-states",
     "title": "Website connection states for the AI (THECMO-186 release 1)",
-    "updatedAt": "2026-12-03T10:17:32Z",
+    "updatedAt": "2026-12-03T11:10:04Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -77,6 +77,7 @@ Not established yet.
 - 2026-12-02T23:58:00.8126212+05:00 — Commit 87b660c0 on github/site-connection-states, stacked on PR 558; two Astra xhigh reviews running
 - 2026-12-03T01:17:09.8323389+05:00 — Two Astra xhigh reviews done and fixed; draft PR 562 opened, stacked on 558. Follow-up: useBusinessFromLink drops business= when a switch fails.
 - 2026-12-03T14:28:31.2939571+05:00 — Cleanup pass: connection.ts reuses hostOf (moved to site/hosts.ts to avoid an import loop), listPickEvents and installationsOf; start brief keeps one org and context read. Pushed to PR 562.
+- 2026-12-03T16:10:10.5476930+05:00 — Review fixes pushed: legacy link with no repositories now asks to pick, a moved or deleted saved repository gives lost access, only a removal of the website's own repository (since the last owner pick) marks it lost, skill text matches the GitHub screen. Astra rechecked the fix and its two findings were fixed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
