@@ -151,6 +151,14 @@ Describe 'Engineering reusable learnings' {
         $localMetadata.learningId | Should Be $metadata.learningId
     }
 
+    It 'passes the health check header rule for a learning the engine writes with CRLF lines' {
+        $proposal = New-EngineeringLearningProposal -Project $script:projectA -TaskId 'ACME-123' -Title 'Header check line endings' -Principle 'Compare a header without its line ending.' -WhyItGeneralizes 'Files written on Windows end lines with CRLF.'
+        $learning = Approve-EngineeringLearning -Project $script:projectA -ProposalId $proposal.Metadata.proposalId -Approved:$true -WhenToApply 'When a check reads a file line by line.' -TradeOffs 'A looser match also accepts a stray carriage return.' -MemoryRoot $script:root
+        [IO.File]::ReadAllText($learning.Path).Contains("`r`n") | Should Be $true
+        $health = Test-EngineeringMemoryHealth -MemoryRoot $script:root
+        @($health.Errors | Where-Object { $_ -match 'header does not match' }).Count | Should Be 0
+    }
+
     It 'requires nonblank approval applicability and trade-offs' {
         $proposal = New-EngineeringLearningProposal -Project $script:projectA -TaskId 'ACME-123' -Title 'Boundary placement' -Principle 'Enforce invariants at authoritative boundaries.' -WhyItGeneralizes 'It applies broadly.'
         (Invoke-LearningsCapturingError { Approve-EngineeringLearning -Project $script:projectA -ProposalId $proposal.Metadata.proposalId -Approved:$true -WhenToApply ' ' -TradeOffs 'Requires care.' -MemoryRoot $script:root }) | Should Not BeNullOrEmpty

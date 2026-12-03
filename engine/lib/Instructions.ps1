@@ -276,7 +276,7 @@ function Invoke-EngineeringHealthPersonalLearningValidation {
                 if ([int]$metadata.schemaVersion -ne 1 -or [string]$metadata.learningId -notmatch '^LEARN-\d{8}-[A-F0-9]{4}$' -or [string]$metadata.learningId -cne [IO.Path]::GetFileNameWithoutExtension($file.Name)) { throw 'Reusable learning identity is invalid.' }
                 foreach ($name in @('createdAt','updatedAt')) { Assert-EngineeringLifecycleTimestamp -Value $metadata.$name -Description "Reusable learning '$($file.Name)' $name" }
                 $principle = Get-EngineeringLearningSectionValue -Content $content -Heading 'Principle'; $when = Get-EngineeringLearningSectionValue -Content $content -Heading 'When to apply'; $tradeOffs = Get-EngineeringLearningSectionValue -Content $content -Heading 'Trade-offs'
-                if ($content -notmatch ('(?m)^# ' + [regex]::Escape([string]$metadata.learningId) + ': ' + [regex]::Escape([string]$metadata.title) + '$')) { throw 'Reusable learning header does not match metadata.' }
+                if ($content -notmatch ('(?m)^# ' + [regex]::Escape([string]$metadata.learningId) + ': ' + [regex]::Escape([string]$metadata.title) + '\r?$')) { throw 'Reusable learning header does not match metadata.' }
                 if ($null -ne $ApprovedLinks) {
                     $links = @($ApprovedLinks | Where-Object { [string]$_.LearningId -ceq [string]$metadata.learningId })
                     if ($links.Count -ne 1) { throw "Reusable learning '$([string]$metadata.learningId)' must have exactly one approved proposal linkage." }
