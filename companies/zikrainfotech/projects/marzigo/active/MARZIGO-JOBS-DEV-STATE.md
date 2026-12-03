@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/jobs-dev-persist",
   "claimId": "75cb4c7d-3aef-4cdd-9202-f1c71ea7dfd9",
   "startedAt": "2026-12-04T00:40:23.8200899+05:00",
-  "updatedAt": "2026-12-03T20:31:39Z",
+  "updatedAt": "2026-12-03T20:47:25Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -20,11 +20,11 @@
     "provider": "github",
     "id": "602",
     "url": "https://github.com/marzigo/marzigo/pull/602",
-    "state": "draft",
-    "isDraft": true,
+    "state": "open",
+    "isDraft": false,
     "sourceBranch": "fix/jobs-dev-persist",
     "title": "Local dev: cmo-jobs shares the local state, so Activity shows local calls (D928)",
-    "updatedAt": "2026-12-03T20:31:39Z",
+    "updatedAt": "2026-12-03T20:47:25Z",
     "mergedAt": null,
     "closedAt": null
   }

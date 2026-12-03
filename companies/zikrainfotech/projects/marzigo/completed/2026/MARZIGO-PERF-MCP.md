@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "MARZIGO-PERF-MCP",
   "title": "Speed: batched MCP reads and short catalog cache",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "perf/mcp",
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/perf-mcp",
   "claimId": "5784ca97-0fa6-4408-b008-0f274a840dd5",
   "startedAt": "2026-12-03T14:37:43.3282517+05:00",
-  "updatedAt": "2026-12-03T20:26:01Z",
-  "completedAt": null,
+  "updatedAt": "2026-12-03T20:46:54Z",
+  "completedAt": "2026-12-03T20:46:54Z",
   "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "Speed sprint workstream from the 2026-12-02 perf audit; PR 537 (site edits, policy.ts) and PR 559 (GitHub install request) change different behaviour, and this branch only adds caching, batching or paging",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "584",
     "url": "https://github.com/marzigo/marzigo/pull/584",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "perf/mcp",
     "title": "[7/8] THECMO-190: MCP calls answer sooner: one batch for access, usage sent after the reply, cached skills",
-    "updatedAt": "2026-12-03T20:26:01Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-03T20:46:58Z",
+    "mergedAt": "2026-12-03T20:46:54Z",
+    "closedAt": "2026-12-03T20:46:54Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -80,6 +80,7 @@ Not established yet.
 - 2026-12-03T20:44:42.8215079+05:00 — Astra xhigh review, 2 rounds plus recheck: flags re-read when the batch snapshot passes 30 s; 429 returns at once with metrics after the reply; a failed industry lookup never replaces a saved category. Decisions now D909-D912. Pushed, ready, CI green before the last main merge.
 - 2026-12-04T00:46:46.1452000+05:00 — Task resumed.
 - 2026-12-04T00:49:32.5681260+05:00 — Stack cascade: merged part 6, docs only; pushed 4bf668dc; tsc web and app pass.
+- 2026-12-03T20:46:54Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -110,7 +111,6 @@ Decisions D909 to D912 in `docs/decisions.md`.
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1798897354&installation_model_id=444514&pr_number=584&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F584&variant=run_proof&signature=93df19e4a04bc2b70b43c5eb493e32cce46bc1d945d4b3eb2ba1d6c3b77db5fb"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-run-proof-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-run-proof-v2-light.svg"><img alt="Run Proof" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-run-proof-v2-dark-3x.png" width="102" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/584?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
