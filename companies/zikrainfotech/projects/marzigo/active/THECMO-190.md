@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/perf-speed-sprint",
   "claimId": "45a83eb4-1920-4faf-8cd4-42a9f8f0bc68",
   "startedAt": "2026-12-03T14:51:40.1687112+05:00",
-  "updatedAt": "2026-12-04T00:49:54.6843601+05:00",
+  "updatedAt": "2026-12-03T20:07:52Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": true,
     "sourceBranch": "perf/speed-sprint",
     "title": "THECMO-190: Improve the Performance of Marzigo and MCP calls (umbrella, review only)",
-    "updatedAt": "2026-12-03T19:39:47Z",
+    "updatedAt": "2026-12-03T20:07:52Z",
     "mergedAt": null,
     "closedAt": null
   }

@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-187-POLICY-2",
   "title": "zernio.run policy: refusal hints, find near misses, metrics reads",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "fix/zernio-run-policy-2",
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/zernio-policy-2",
   "claimId": "e1205ef1-15f7-4851-8d84-6b7aa563158a",
   "startedAt": "2026-12-03T23:05:07.8087465+05:00",
-  "updatedAt": "2026-12-04T00:44:03.6620890+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-03T20:01:20Z",
+  "completedAt": "2026-12-03T20:01:20Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Last zernio.run policy filter of the THECMO-187 audit: refusal hints, zernio.find near misses, metrics GETs. PR 594 merged; 596 and 597 touch other filters.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "598",
     "url": "https://github.com/marzigo/marzigo/pull/598",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "fix/zernio-run-policy-2",
     "title": "zernio.run policy: refuse work no tool can do, flag near matches, open metrics reads (D923, THECMO-187)",
-    "updatedAt": "2026-12-03T19:43:49Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-03T20:01:26Z",
+    "mergedAt": "2026-12-03T20:01:20Z",
+    "closedAt": "2026-12-03T20:01:20Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -76,6 +76,7 @@ No fixes recorded yet.
 - 2026-12-04T00:24:30.2805300+05:00 — PR 598 review (two gpt-6-astra xhigh passes, verified by lead): 3 P2 (Metrics reads get both accountId and profileId though Zernio takes exactly one, so account and post id reads fail with 400; zernio_find 300-row SQL cap before ranking drops full matches and the new note then calls them near matches; empty zernio_find reply tells the AI to say Marzigo cannot do it, even for work a named tool does) and 3 P3. Branch conflicts with main in docs/decisions.md. No tenancy bypass found. Not posted, not fixed.
 - 2026-12-04T00:28:06.3749961+05:00 — Task resumed.
 - 2026-12-04T00:44:03.6620890+05:00 — Review fixes pushed as 3c6aa1bd after merging main (9d82c2c9): one Metrics scope (account else profile, post and conversation ids refused), find ranks every candidate and checks every word, narrow finds point to catalog_search first. Checks: app zernio.run and connector catalog 146 pass, core policy 188 pass, tsc core and app, Biome. Codex gpt-6.1-sol medium review of the fix found none.
+- 2026-12-03T20:01:20Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -136,7 +137,6 @@ pnpm test --filter @cmo/core -- zernio-run-policy
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1798914236&installation_model_id=444514&pr_number=598&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F598&variant=get_evidence&signature=58efedd9c1cd7a8ac336a14b0a9c3aab3281513f3f78ef9dce7d22304af66882"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-get-evidence-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-get-evidence-v2-light.svg"><img alt="Get evidence" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-get-evidence-v2-dark-3x.png" width="123" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/598?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->

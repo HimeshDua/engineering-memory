@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/zernio-wording",
   "claimId": "b518bd12-85ca-405f-9c85-88b2b3687b9b",
   "startedAt": "2026-12-03T22:44:46.7865697+05:00",
-  "updatedAt": "2026-12-03T19:31:08Z",
+  "updatedAt": "2026-12-03T20:01:53Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": true,
     "sourceBranch": "fix/zernio-wording",
     "title": "Zernio wording: tool and skill text matches what the tools do (D922, THECMO-187)",
-    "updatedAt": "2026-12-03T19:31:08Z",
+    "updatedAt": "2026-12-03T20:01:53Z",
     "mergedAt": null,
     "closedAt": null
   }

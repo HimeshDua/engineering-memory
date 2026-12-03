@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/perf-jobs-public",
   "claimId": "d86590ff-58d3-4aa2-8c05-0b2c7b7929d2",
   "startedAt": "2026-12-03T14:38:06.6068256+05:00",
-  "updatedAt": "2026-12-04T00:49:38.1111370+05:00",
+  "updatedAt": "2026-12-03T20:07:44Z",
   "completedAt": null,
   "fixCount": 2,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "perf/jobs-public",
     "title": "[8/8] THECMO-190: First report within a minute and in parallel; hosted forms read in parallel",
-    "updatedAt": "2026-12-03T19:40:18Z",
+    "updatedAt": "2026-12-03T20:07:44Z",
     "mergedAt": null,
     "closedAt": null
   }
