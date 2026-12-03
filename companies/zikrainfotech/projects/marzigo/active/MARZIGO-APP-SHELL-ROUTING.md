@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/app-shell-routing",
   "claimId": "ad42acba-ab37-4ef4-9e56-d4baec897573",
   "startedAt": "2026-12-04T01:50:22.2127871+05:00",
-  "updatedAt": "2026-12-04T02:00:06.6190446+05:00",
+  "updatedAt": "2026-12-04T02:18:48.8158987+05:00",
   "completedAt": null,
   "fixCount": 1,
   "relatedTaskIds": [],
@@ -61,6 +61,7 @@ D886's _redirects file: on Cloudflare the /app/assets/* pass-through line did no
 <!-- engineering-memory:progress:start -->
 - 2026-12-04T01:50:22.2127871+05:00 — Task claimed.
 - 2026-12-04T02:00:06.6190446+05:00 — PR 608 opened from main; side finding: open PR 603 also uses D926, now taken on main by the speed sprint.
+- 2026-12-04T02:18:48.8158987+05:00 — Review (Sonnet session): outage served the HTML shell at build-file URLs with max-age=31536000, immutable (confirmed by curl, cf-cache-status HIT); same file names after the fix keep those browsers blank. Follow-up branch fix/app-asset-names renames every build file.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

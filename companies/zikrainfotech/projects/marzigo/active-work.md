@@ -7,10 +7,30 @@
 - Status: Change Open
 - Related tasks: None
 - Branch: `fix/e2e-image-load-wait`
-- Worktree: `/home/hems/projects/marzigo/.claude/worktrees/fix-e2e-image-load-wait`
+- Worktree: `/home/hems/projects/marzigo/.claude/worktrees/unruffled-goldwasser-92508e`
 - Change request: github #610 (draft): https://github.com/marzigo/marzigo/pull/610
 - Fixes recorded: 0
-- Updated: 2026-12-04T02:18:30.8100835+05:00
+- Updated: 2026-12-04T02:20:31.6699590+05:00
+
+## MARZIGO-JOBS-DEV-STATE: Local usage log: cmo-jobs dev uses the shared local state
+
+- Status: Change Open
+- Related tasks: None
+- Branch: `fix/jobs-dev-persist`
+- Worktree: `/home/hems/projects/marzigo/.claude/worktrees/jobs-dev-persist`
+- Change request: github #602 (open): https://github.com/marzigo/marzigo/pull/602
+- Fixes recorded: 0
+- Updated: 2026-12-03T21:18:57Z
+
+## MARZIGO-APP-SHELL-ROUTING: Serve /app through the Worker again; staging app blank after D886
+
+- Status: In Progress
+- Related tasks: None
+- Branch: `fix/app-shell-routing`
+- Worktree: `/home/hems/projects/marzigo/.claude/worktrees/app-shell-routing`
+- Change request: Not opened
+- Fixes recorded: 1
+- Updated: 2026-12-04T02:18:48.8158987+05:00
 
 ## MARZIGO-TASK-BUDGET-FLAKE: Make the expired task budget test deterministic
 
@@ -61,26 +81,6 @@
 - Change request: github #603 (draft): https://github.com/marzigo/marzigo/pull/603
 - Fixes recorded: 0
 - Updated: 2026-12-04T02:03:31.8334148+05:00
-
-## MARZIGO-APP-SHELL-ROUTING: Serve /app through the Worker again; staging app blank after D886
-
-- Status: In Progress
-- Related tasks: None
-- Branch: `fix/app-shell-routing`
-- Worktree: `/home/hems/projects/marzigo/.claude/worktrees/app-shell-routing`
-- Change request: Not opened
-- Fixes recorded: 1
-- Updated: 2026-12-04T02:00:06.6190446+05:00
-
-## MARZIGO-JOBS-DEV-STATE: Local usage log: cmo-jobs dev uses the shared local state
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `fix/jobs-dev-persist`
-- Worktree: `/home/hems/projects/marzigo/.claude/worktrees/jobs-dev-persist`
-- Change request: github #602 (open): https://github.com/marzigo/marzigo/pull/602
-- Fixes recorded: 0
-- Updated: 2026-12-03T20:57:26Z
 
 ## MARZIGO-SOCIAL-STEPS-E2E: social-steps e2e: a connect link that names the business starts its connect
 
