@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/browser-connect",
   "claimId": "34af12f9-40c9-4a89-9142-4028c86ebcc8",
   "startedAt": "2026-12-03T15:01:04.4521291+05:00",
-  "updatedAt": "2026-12-03T14:57:21Z",
+  "updatedAt": "2026-12-03T15:47:52Z",
   "completedAt": null,
   "fixCount": 2,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "connections/browser-connect",
     "title": "Social profiles: say who applies each field, browser only when the AI has one (D874)",
-    "updatedAt": "2026-12-03T14:57:21Z",
+    "updatedAt": "2026-12-03T15:47:52Z",
     "mergedAt": null,
     "closedAt": null
   }

@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/perf-speed-sprint",
   "claimId": "45a83eb4-1920-4faf-8cd4-42a9f8f0bc68",
   "startedAt": "2026-12-03T14:51:40.1687112+05:00",
-  "updatedAt": "2026-12-03T18:45:42.4881797+05:00",
+  "updatedAt": "2026-12-03T20:44:59.4585985+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": true,
     "sourceBranch": "perf/speed-sprint",
     "title": "THECMO-190: Improve the Performance of Marzigo and MCP calls (umbrella, review only)",
-    "updatedAt": "2026-12-03T13:42:33Z",
+    "updatedAt": "2026-12-03T15:43:32Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -82,6 +82,7 @@ No fixes recorded yet.
 - 2026-12-03T17:34:09.4802184+05:00 — Codex (gpt-6-astra high) read-only review of the WS5 early-role fix 9d4b61b0: safe to merge. Only residual risk is a same-request race (a demotion landing between the early read and the session read, about one D1 trip); accepted, no role survives past one request.
 - 2026-12-03T18:17:06.9097270+05:00 — Final umbrella check at 4d8e0be1 (all 8 plus main 0bbb2011): typecheck 20/20, lint clean (warnings only on main files), tests 16/18 packages first run; 2 load timeouts pass alone (jobs schedule 11/11, app media-openrouter 184/184); 1 real bug fixed in WS6 4eecdbef (approval token index now WHERE json_valid, so a malformed approval_json no longer refuses the row); reruns db 137/137, core usage 8 files, app console-money 22/22.
 - 2026-12-03T18:45:42.4881797+05:00 — Pushed with Himesh's go-ahead: umbrella #576 (never merges) and drafts #577 to #584 in merge order (part 7 is #584, part 8 is #583). Decisions moved up one to D876 to D915 after #573 took D875; each branch merged main fd1703f5. full-e2e label on #579 and #582. Part 5 merges after part 1.
+- 2026-12-03T20:44:59.4585985+05:00 — All 8 parts reviewed twice by Astra xhigh, findings fixed (580, 581, 584 also rechecked), main merged, decisions renumbered past main's D876 and D916, all 8 marked ready; umbrella 576 rebuilt and kept as draft. CI watched until green.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -92,17 +93,17 @@ THECMO-190. Umbrella pull request: it holds the whole speed sprint for review an
 The performance audit of 2026-12-02 found that pages wait on distance times serial steps, not on slow code. D1 is in North America and many visitors are far from it, so every sequential trip costs a lot. Each part removes trips or work from the hot path.
 
 ## Parts, in merge order
-1. #577 API: role read beside the session read, a light balance read, parallel reads, Server-Timing (D876 to D879)
-2. #578 Database: indexes for Activity, Approvals, Contacts and Billing; Files runs one query (D880 to D884)
-3. #579 App shell from the edge, early session read, build files cached a year (D885 to D889)
-4. #580 Content appears in place, flat overlays, PostHog on idle, cached formatters (D890 to D896)
-5. #581 Web data cache, prefetch on intent, instant area switch, light sidebar balance (D897 to D902)
-6. #582 Smaller first download: pages, console and command menu load on demand (D903 to D907)
-7. #584 MCP: one batch for access, usage sent after the reply, faster `marzigo_start`, cached public skills (D908 to D911)
-8. #583 First report within a minute and in parallel, hosted forms read in parallel, Smart Placement on cmo-public (D912 to D915)
+1. #577 API: role read beside the session read, a light balance read, parallel reads, Server-Timing (D877 to D880)
+2. #578 Database: indexes for Activity, Approvals, Contacts and Billing; Files runs one query (D881 to D885)
+3. #579 App shell from the edge, early session read, build files cached a year (D886 to D890)
+4. #580 Content appears in place, flat overlays, PostHog on idle, cached formatters (D891 to D897)
+5. #581 Web data cache, prefetch on intent, instant area switch, light sidebar balance (D898 to D903)
+6. #582 Smaller first download: pages, console and command menu load on demand (D904 to D908)
+7. #584 MCP: one batch for access, usage sent after the reply, faster `marzigo_start`, cached public skills (D909 to D912)
+8. #583 First report within a minute and in parallel, hosted forms read in parallel, Smart Placement on cmo-public (D913 to D915, D917)
 
 ## Order and dependencies
-- Part 5 needs part 1: the sidebar reads `GET /api/billing/status`.
+- Part 5 needs part 1: the sidebar reads `GET /api/billing/status`. Part 5's branch carries part 1's commits so its checks run against that route.
 - Part 7's cast cleanup waits for part 3, which binds `CF_VERSION_METADATA`.
 - Every part adds lines at the end of `docs/decisions.md` and `docs/progress.md`. After each merge, the next part merges main again.
 
@@ -118,9 +119,11 @@ The performance audit of 2026-12-02 found that pages wait on distance times seri
 - Connections and Catalog can pass `cacheMs` to `loadReleaseState`, as MCP does.
 - A usage message that fails both tries is logged, not resent. An outbox row the cron resends would close that gap.
 - The memory review, Zernio and Plunk passes wait for the queue split, so the minute cron never pages every business.
+- PostHog: a tab that loaded PostHog before a sign-out keeps the old person in memory, as on main. The SDK's cookie sync would let old tabs adopt the reset; it is a preview flag with wide effects, so it needs its own check.
 - Found in review, older than this sprint:
   - JobRunner work runs wherever cmo-jobs calls from, because Smart Placement covers fetch handlers only.
   - Production Workers have no traces.
   - Many `env as unknown as` casts remain.
+
 
 <!-- engineering-memory:change-description:end -->

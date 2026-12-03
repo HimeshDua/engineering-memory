@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/perf-api-chain",
   "claimId": "ef088531-2b6e-4983-a178-8114ca4e5605",
   "startedAt": "2026-12-03T14:31:59.0807649+05:00",
-  "updatedAt": "2026-12-03T15:41:53Z",
+  "updatedAt": "2026-12-03T20:43:57.8046291+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -75,6 +75,7 @@ No fixes recorded yet.
 - 2026-12-03T14:39:54.5325934+05:00 — Plan WS5-api-chain.md written and verified at 58398752 (.tmp/perf-audit/impl-plan/); Opus high implementer started in its worktree; one commit per task, no push.
 - 2026-12-03T14:53:04.5746828+05:00 — Part of parent ticket THECMO-190 (Improve the Performance of Marzigo and MCP calls).
 - 2026-12-03T16:18:42.4798551+05:00 — Implementation done: 6 commits on perf/api-chain (Server-Timing on /api, GET /api/billing/status, role read beside the session read, Connections and Catalog parallel reads with one switch read, Home checklist first wave, no GET-time usage copies). API-08 left to WS6. High-risk Astra review started.
+- 2026-12-03T20:43:57.8046291+05:00 — Astra xhigh review, 2 rounds: timing counts open D1 calls and marks signed-in on session accept; Activity re-reads after 3 s then every minute; one legacy-flag finding declined (permanent code for a one-deploy gap). Decisions now D877-D880. Pushed, ready.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

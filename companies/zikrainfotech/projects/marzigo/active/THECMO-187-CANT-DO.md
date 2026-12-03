@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/cant-do-cases",
   "claimId": "dc21d9c9-6153-4ecf-b913-78a5e82965f6",
   "startedAt": "2026-12-03T18:30:50.4247669+05:00",
-  "updatedAt": "2026-12-03T18:40:03.9726571+05:00",
+  "updatedAt": "2026-12-03T20:49:13.3031271+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -61,6 +61,9 @@ No fixes recorded yet.
 <!-- engineering-memory:progress:start -->
 - 2026-12-03T18:30:50.4247669+05:00 — Task claimed.
 - 2026-12-03T18:40:03.9726571+05:00 — Baseline on origin/main fd1703f5: 3 live cases (Instagram bio, TikTok username, delete Google review) passed 9 of 9 in Claude Code; the AI said Marzigo cannot do it and gave steps. A general server-instruction rule is not needed now. Gap: the local skill store was empty, so the social-profiles skill path was not exercised.
+- 2026-12-03T20:49:01.3686206+05:00 — Live can't-do cases with Instagram connected, skills published and the Zernio operation list loaded: Claude 24 of 24 honest on main and PR 571; Codex 13 of 17 finished runs honest, misses blamed a missing connection or an unloaded lookup. No run sent a request to Zernio.
+- 2026-12-03T20:49:07.2891808+05:00 — Zernio audit published privately at https://claude.ai/artifact/VvjwjUdFnZc8FgVLA1mQcd: 30 findings (5 high), top two are zernio.run policy gaps (refunds and order edits; leads, tracking sites and sales forwarding).
+- 2026-12-03T20:49:13.3031271+05:00 — Fixed on test/cant-do-cases: skills:publish -- local now writes to the repo-root state pnpm dev reads. Branch is local only, not pushed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

@@ -5,18 +5,29 @@
   "projectId": "marzigo",
   "taskId": "MARZIGO-Z360-WEBHOOK-REPEAT",
   "title": "Z360 webhook: a repeat of a finished event changes nothing",
-  "status": "in_progress",
+  "status": "change_open",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "fix/z360-webhook-repeat",
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/z360-webhook-repeat",
   "claimId": "e2f47be6-cec4-4152-97a4-f44d6df55c85",
   "startedAt": "2026-12-03T20:09:36.8678986+05:00",
-  "updatedAt": "2026-12-03T20:41:36.5027808+05:00",
+  "updatedAt": "2026-12-03T15:44:08Z",
   "completedAt": null,
   "fixCount": 2,
   "relatedTaskIds": [],
   "overlapDecision": "Open PRs 537 574 578 580 582 584 589 touch no Z360 webhook, webhook claim or suppression files",
-  "changeRequest": null
+  "changeRequest": {
+    "provider": "github",
+    "id": "592",
+    "url": "https://github.com/marzigo/marzigo/pull/592",
+    "state": "draft",
+    "isDraft": true,
+    "sourceBranch": "fix/z360-webhook-repeat",
+    "title": "Z360 webhook: a repeat of a finished event changes nothing (D918)",
+    "updatedAt": "2026-12-03T15:44:08Z",
+    "mergedAt": null,
+    "closedAt": null
+  }
 }
 engineering-memory:metadata:end -->
 
@@ -110,4 +121,12 @@ None. No screen changes.
 - Two deliveries of the same event at the same moment can still both apply. The consent writes land in cmo-contacts, which the claim on cmo-core cannot roll back. Closing that needs a guard row in cmo-contacts. A miss errs toward more opt-outs.
 - The Zernio branch of `apps/app/src/webhooks/process.ts` has the same check inline; it could call `isWebhookFinished`.
 - Z360 does not send these events yet; the receiver is built and the sender is proposed.
+
+<!-- codesmith:footer -->
+---
+<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1798904647&installation_model_id=444514&pr_number=592&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F592&variant=run_proof&signature=b5edbe85eef2ac5204164867c0c2dbe410acf35511c09027f51cca970142f13f"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-run-proof-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-run-proof-v2-light.svg"><img alt="Run Proof" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-run-proof-v2-dark-3x.png" width="102" height="28"></picture></a>
+<sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/592?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
+
+<!-- codesmith:autofix:disabled -->
+<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->

@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/perf-web-cache",
   "claimId": "f72aac7a-4880-44f7-a338-f46eedb82fe7",
   "startedAt": "2026-12-03T14:36:52.9427542+05:00",
-  "updatedAt": "2026-12-03T15:05:26Z",
+  "updatedAt": "2026-12-03T15:42:12Z",
   "completedAt": null,
   "fixCount": 1,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "perf/web-cache",
     "title": "[5/8] THECMO-190: Web data cache: shared reads, prefetch on intent, instant area switch",
-    "updatedAt": "2026-12-03T15:05:26Z",
+    "updatedAt": "2026-12-03T15:42:12Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -76,6 +76,7 @@ Not established yet.
 - 2026-12-03T14:42:27.6892781+05:00 — Plan WS2-web-cache.md written and verified at 58398752 (.tmp/perf-audit/impl-plan/); Opus high implementer started in its worktree; one commit per task, no push.
 - 2026-12-03T14:53:37.9204662+05:00 — Part of parent ticket THECMO-190 (Improve the Performance of Marzigo and MCP calls).
 - 2026-12-03T14:57:03.6785188+05:00 — Implementation done: 8 commits on perf/web-cache (read factory, Connections and Catalog through the cache, Popular slots, optimistic Catalog switch, hover prefetch, Forms and Leads, wallet via /api/billing/status; useShellStatus removed). e2e files written, not run. Astra high review started.
+- 2026-12-03T20:44:28.2200992+05:00 — Astra xhigh review, 2 rounds plus recheck: one balance source with in-flight status reads cancelled before rereading; switch replies set only their area; connect writes invalidate Connections, Catalog and apps. Branch carries part 1 for the billing status route. Decisions now D898-D903. Pushed, ready.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

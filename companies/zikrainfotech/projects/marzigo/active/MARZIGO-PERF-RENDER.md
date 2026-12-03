@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/perf-render",
   "claimId": "6d989379-e524-4194-a08e-713ba2cc6c3a",
   "startedAt": "2026-12-03T14:32:28.7334429+05:00",
-  "updatedAt": "2026-12-03T13:40:28Z",
+  "updatedAt": "2026-12-03T15:42:33Z",
   "completedAt": null,
   "fixCount": 1,
   "relatedTaskIds": [],
@@ -20,11 +20,11 @@
     "provider": "github",
     "id": "580",
     "url": "https://github.com/marzigo/marzigo/pull/580",
-    "state": "draft",
-    "isDraft": true,
+    "state": "open",
+    "isDraft": false,
     "sourceBranch": "perf/render",
     "title": "[4/8] THECMO-190: Content appears in place, flat overlays, PostHog on idle, cached formatters",
-    "updatedAt": "2026-12-03T13:40:28Z",
+    "updatedAt": "2026-12-03T15:42:33Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -76,6 +76,7 @@ Not established yet.
 - 2026-12-03T14:41:17.0697786+05:00 — Plan WS3-render.md written and verified at 58398752 (.tmp/perf-audit/impl-plan/); Opus high implementer started in its worktree; one commit per task, no push.
 - 2026-12-03T14:46:03.4736526+05:00 — Implementation done: 7 commits on perf/render (motion in place, landing first paint, Intl cache, one page view per path, shell ignores query-only changes, no backdrop blur, idle PostHog start); new unit tests pass; 3 e2e files written, not run. Astra high review started.
 - 2026-12-03T14:53:23.3793895+05:00 — Part of parent ticket THECMO-190 (Improve the Performance of Marzigo and MCP calls).
+- 2026-12-03T20:44:19.9803937+05:00 — Astra xhigh review, 2 rounds plus 2 rechecks: queued page views keep path, title and time; sign-out awaits a real PostHog reset (1.5 s fallback) instead of a cross-tab marker; restored pages leave stored views for the next fresh load; timed-out reset disarmed. Decisions now D891-D897. Pushed, ready.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -88,15 +89,17 @@ THECMO-190, part 4 of 8 of the speed sprint. The umbrella #576 holds the whole c
 - **Flat overlays.** Sheets, dialogs, popovers and menus keep their near opaque fill with no backdrop blur. At 97 % opacity the blur was invisible but repainted the panel on every frame.
 - **Cached formatters.** Dates, amounts and relative times come from `@/lib/format`, with one cached `Intl` formatter per locale and options. That saves about 20 ms per render of a 50 row Contacts table.
 - **One page view per path.** Query string changes alone (a search keystroke, a filter) send no PostHog page view.
-- **PostHog loads when the browser is idle.** Its 96 kB gzip chunk loads after boot (at most 3 s). Events from before the load wait in a queue. A sign-out before the load clears the stored PostHog person. Page views queued at a navigation survive in session storage.
+- **PostHog loads when the browser is idle.** Its 96 kB gzip chunk loads after boot (at most 3 s). Events from before the load wait in a queue.
+  - Page views queued at a navigation survive in session storage. The next fresh load sends each once, with its own path, title and time.
+  - Sign-out waits for a real PostHog reset before it leaves the page. If PostHog is not loaded yet, it loads at once; after 1.5 s the stored person is cleared instead. Queued events of the old person are dropped. On main, a reset queued during the load was lost to the sign-out navigation.
 
 ## How to test
-- `pnpm --filter @cmo/web exec vitest run src/lib/format.test.ts src/lib/analytics-idle.test.ts src/lib/analytics-pageview.test.ts src/lib/analytics-unload.test.ts src/components/business-link-search.test.ts`
+- `pnpm --filter @cmo/web exec vitest run src/lib/format.test.ts src/lib/analytics-idle.test.ts src/lib/analytics-pageview.test.ts src/lib/analytics-unload.test.ts src/lib/analytics-replay.test.ts src/components/business-link-search.test.ts`
 - `pnpm --filter @cmo/ui exec vitest run src/motion.test.tsx src/soft-glass.test.tsx`
 - E2E: `pnpm exec e2e run tests/shell` and `pnpm exec e2e run tests/landing`
 - By hand on the Preview: open Contacts and Activity. Rows show at once, not one by one. Open a sheet: no blur behind it. Load the landing page: the hero is there at first paint.
 
-Decisions D890 to D896 in `docs/decisions.md`.
+Decisions D891 to D897 in `docs/decisions.md`.
 
 <!-- codesmith:footer -->
 ---
@@ -105,4 +108,5 @@ Decisions D890 to D896 in `docs/decisions.md`.
 
 <!-- codesmith:autofix:disabled -->
 <!-- /codesmith:footer -->
+
 <!-- engineering-memory:change-description:end -->

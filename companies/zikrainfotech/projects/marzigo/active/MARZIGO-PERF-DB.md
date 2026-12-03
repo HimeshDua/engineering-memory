@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/perf-db",
   "claimId": "0ce2b03f-dc4f-4f06-af00-79b19a058ddc",
   "startedAt": "2026-12-03T14:32:42.9684796+05:00",
-  "updatedAt": "2026-12-03T14:54:09Z",
+  "updatedAt": "2026-12-03T15:41:58Z",
   "completedAt": null,
   "fixCount": 1,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "perf/db",
     "title": "[2/8] THECMO-190: Database: indexes for Activity, Approvals, Contacts and Billing; Files runs one query",
-    "updatedAt": "2026-12-03T14:54:09Z",
+    "updatedAt": "2026-12-03T15:41:58Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -76,6 +76,7 @@ Not established yet.
 - 2026-12-03T14:53:31.2007095+05:00 — Part of parent ticket THECMO-190 (Improve the Performance of Marzigo and MCP calls).
 - 2026-12-03T15:24:40.1067985+05:00 — Implementation done: 9 commits on perf/db incl. a merge of origin/main 8c5776f3; migrations usage 0003, contacts 0007, core 0085 (PRAGMA optimize core only); Files list uses searchItemPage (API-08). drizzle-kit SQL for the 2 expression indexes fixed by hand. High-risk Astra review started.
 - 2026-12-03T19:18:36.7098699+05:00 — PR #578 Astra xhigh review: round 1 one low test gap (overlap test did not race), fixed 57b1301e; round 2 merge-ready, no real issues.
+- 2026-12-03T20:44:06.9053339+05:00 — Astra xhigh review, 2 rounds: one low fixed, round 2 clean. Decisions now D881-D885. Pushed, ready.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

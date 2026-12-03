@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/perf-edge-page",
   "claimId": "e80e6a2c-d540-4c2f-bb76-97237ee8dc1e",
   "startedAt": "2026-12-03T14:32:12.3332449+05:00",
-  "updatedAt": "2026-12-03T15:00:47Z",
+  "updatedAt": "2026-12-03T15:42:02Z",
   "completedAt": null,
   "fixCount": 1,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "perf/edge-page",
     "title": "[3/8] THECMO-190: App shell served from the edge, early session read, build files cached a year",
-    "updatedAt": "2026-12-03T15:00:47Z",
+    "updatedAt": "2026-12-03T15:42:02Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -77,6 +77,7 @@ Not established yet.
 - 2026-12-03T14:53:14.7726284+05:00 — Part of parent ticket THECMO-190 (Improve the Performance of Marzigo and MCP calls).
 - 2026-12-03T15:08:53.5799715+05:00 — Implementation done: 8 commits on perf/edge-page (static /app shell, early session and config reads, immutable hashed files, version affinity runbook, D1 region doc, CF_VERSION_METADATA binding, instant business switch, query cache cleared on person change). e2e not run. Astra high review started.
 - 2026-12-03T15:09:36.2174249+05:00 — Himesh dashboard steps before release: Transform Rule cmo-app version affinity (header Cloudflare-Workers-Version-Key = ip.src, not /health); confirm D1 region of the 3 production databases is North America.
+- 2026-12-03T20:44:15.3962537+05:00 — Astra xhigh review, 2 rounds: one business switch at a time with the server deciding the shell; e2e waits for both early reads. Decisions now D886-D890. Pushed, ready.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
