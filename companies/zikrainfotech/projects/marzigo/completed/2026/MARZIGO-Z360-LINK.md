@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "MARZIGO-Z360-LINK",
   "title": "Z360 link: handoff doc uses Marzigo names and the nightly Z360 check names its test business",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "z360/handoff-and-smoke",
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/z360-handoff",
   "claimId": "dfb0e0df-81fb-4ec6-9c63-902c791b9de9",
   "startedAt": "2026-12-03T19:19:10.8591703+05:00",
-  "updatedAt": "2026-12-03T15:30:00Z",
-  "completedAt": null,
+  "updatedAt": "2026-12-03T15:37:53Z",
+  "completedAt": "2026-12-03T15:37:53Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Checked every open PR, remote branch and active record: none changes docs/z360-handoff.md, docs/runbooks/z360.md, apps/jobs/wrangler.jsonc or the Z360 smoke. Matches are keyword-only.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "588",
     "url": "https://github.com/marzigo/marzigo/pull/588",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "z360/handoff-and-smoke",
     "title": "Z360 handoff: Marzigo names and one webhook address per client (D916)",
-    "updatedAt": "2026-12-03T15:30:00Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-03T15:37:53Z",
+    "mergedAt": "2026-12-03T15:37:53Z",
+    "closedAt": "2026-12-03T15:37:53Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -76,6 +76,8 @@ No fixes recorded yet.
 - 2026-12-03T19:19:10.8591703+05:00 — Task claimed.
 - 2026-12-03T19:57:14.3044409+05:00 — PR 588 marked ready after two Astra reviews; webhook repeat bug (effects before event id check) spun off as a separate code task
 - 2026-12-03T20:01:19.9696561+05:00 — PR 588 ready and mergeable (CLEAN); CI skips docs-only changes, only the Proof check ran and skipped; waiting for a reviewer and merge
+- 2026-12-03T20:39:29.6407226+05:00 — PR 588 squash merged as 4e12497d after two Astra reviews, a dedupe pass and a gpt-6.2-astra high review; plan page B3-1 marked done; B3-2 parked until the shared test setup (D5)
+- 2026-12-03T15:37:53Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
