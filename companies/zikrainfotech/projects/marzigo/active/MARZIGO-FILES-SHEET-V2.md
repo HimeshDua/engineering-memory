@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/files-sheet-v2",
   "claimId": "46dd034e-f446-444d-99e9-19ba81925816",
   "startedAt": "2026-12-03T14:59:05.9981953+05:00",
-  "updatedAt": "2026-12-03T15:13:39.7497933+05:00",
+  "updatedAt": "2026-12-03T15:15:32.7607780+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Not recorded yet.
+The file sheet now shows the share link right under the preview and marks the preview as only for you, so people send clients a link that keeps working.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
