@@ -10,7 +10,17 @@
 - Worktree: `/home/hems/projects/marzigo/.claude/worktrees/zernio-run-policy`
 - Change request: Not opened
 - Fixes recorded: 0
-- Updated: 2026-12-03T21:31:10.3137603+05:00
+- Updated: 2026-12-03T21:41:44.5497497+05:00
+
+## MARZIGO-PERF-API-CHAIN: Speed: shorter server chain per request
+
+- Status: Change Open
+- Related tasks: None
+- Branch: `perf/api-chain`
+- Worktree: `/home/hems/projects/marzigo/.claude/worktrees/perf-api-chain`
+- Change request: github #577 (open): https://github.com/marzigo/marzigo/pull/577
+- Fixes recorded: 0
+- Updated: 2026-12-03T16:40:24Z
 
 ## THECMO-185: CloudFlare Integration in Marzigo connectors
 
@@ -91,16 +101,6 @@
 - Change request: github #578 (open): https://github.com/marzigo/marzigo/pull/578
 - Fixes recorded: 1
 - Updated: 2026-12-03T16:20:43Z
-
-## MARZIGO-PERF-API-CHAIN: Speed: shorter server chain per request
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `perf/api-chain`
-- Worktree: `/home/hems/projects/marzigo/.claude/worktrees/perf-api-chain`
-- Change request: github #577 (open): https://github.com/marzigo/marzigo/pull/577
-- Fixes recorded: 0
-- Updated: 2026-12-03T16:20:39Z
 
 ## THECMO-187-CANT-DO: Live cases for requests Marzigo cannot do
 
