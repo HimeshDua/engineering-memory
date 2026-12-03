@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/zernio-errors",
   "claimId": "2673b6f6-512d-47c5-8ce0-29a097f2d2f4",
   "startedAt": "2026-12-03T21:56:35.6795453+05:00",
-  "updatedAt": "2026-12-03T22:40:48.4131721+05:00",
+  "updatedAt": "2026-12-03T22:54:29.5292694+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -73,6 +73,7 @@ No fixes recorded yet.
 - 2026-12-03T21:56:35.6795453+05:00 — Task claimed.
 - 2026-12-03T22:17:13.4727398+05:00 — Root cause: client.ts mapped every 5xx and unreadable 2xx to vendor_error "try again", and every code-less 409 to the duplicate-post text, even on writes that carried an Idempotency-Key.,Fix (D921): write-aware status_unknown in client.ts and account-client.ts; keyed code-less 409 is in-flight; path-aware 404/409; code-less 403 reconnect on posts/ads/analytics; missing_field and wrong_state reasons; CRM create, CRM note and place action sent as writes.,Checks: 19 new adapter tests (15 failed on main), 18 Zernio adapter files 368 pass, 16 app files 932 pass, core 78, jobs 21; tsc adapters, app, core clean; Biome clean. Jobs tsc not run (no worker types file).
 - 2026-12-03T22:40:48.4131721+05:00 — Codex review (gpt-6.1-sol high) found 4: fixed keyed mail 409, unreadable 2xx on unkeyed creates, field from param; rejected inbox platform_api_error 502 (network refusal, unchanged behaviour).,Rebased on main after PR 594 merged; draft PR 596 opened.
+- 2026-12-03T22:54:29.5292694+05:00 — PR 596 review: two Astra xhigh passes on af4d2cb7, findings checked against code and spec. Real issues: inbox 502 platform_api_error may be delivered (spec) but reads as refused; CRM create-with-note says add the note again on unknown; about 20 writes lack write:true (calendar event create among them); post create with a 2xx but no id says try again; a failed retry drops the first unknown; code-less 403 sends ads add-on and scope refusals to reconnect.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

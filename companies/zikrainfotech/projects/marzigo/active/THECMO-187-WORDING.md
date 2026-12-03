@@ -5,18 +5,29 @@
   "projectId": "marzigo",
   "taskId": "THECMO-187-WORDING",
   "title": "Zernio wording: tool and skill text matches what the tools do",
-  "status": "in_progress",
+  "status": "change_open",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "fix/zernio-wording",
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/zernio-wording",
   "claimId": "b518bd12-85ca-405f-9c85-88b2b3687b9b",
   "startedAt": "2026-12-03T22:44:46.7865697+05:00",
-  "updatedAt": "2026-12-03T22:44:46.7865697+05:00",
+  "updatedAt": "2026-12-03T22:59:20.5273094+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Wording filter of the THECMO-187 audit; PR 596 changes only error handling in adapters/zernio, other open PRs do not touch catalog social/ads/reviews/local/zernio text or the social skills",
-  "changeRequest": null
+  "changeRequest": {
+    "provider": "github",
+    "id": "597",
+    "url": "https://github.com/marzigo/marzigo/pull/597",
+    "state": "draft",
+    "isDraft": true,
+    "sourceBranch": "fix/zernio-wording",
+    "title": "Zernio wording: tool and skill text matches what the tools do (D922, THECMO-187)",
+    "updatedAt": "2026-12-03T17:59:07Z",
+    "mergedAt": null,
+    "closedAt": null
+  }
 }
 engineering-memory:metadata:end -->
 
@@ -24,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Not recorded yet.
+Tool and skill text now says only what the social, inbox, ads, reviews, local and zernio.run tools really do, so the AI stops promising refused actions.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -60,9 +71,68 @@ No fixes recorded yet.
 ## Progress and handoff
 <!-- engineering-memory:progress:start -->
 - 2026-12-03T22:44:46.7865697+05:00 — Task claimed.
+- 2026-12-03T22:56:12.1439212+05:00 — Codex worker (gpt-6.2-sol medium) confirmed and fixed all 11 wording findings; lead checked network sets, moderation table, ads objective refusal and audiences flags against code.,Lead fixes: ads.create text names click-to-message too; dropped the docs/progress.md line (not a card); rewrote D922.,Checks: contracts no drift (265 tools), skills check 117, catalog 1832, app 556 + 60, core skills 50, Biome clean. skills:eval not run.
+- 2026-12-03T22:59:20.5273094+05:00 — Codex review (gpt-6.1-sol medium) found 2 real issues, both fixed: social.inbox offered comment search; post skill cost line called all posting free. Draft PR 597 opened.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
-Not created yet.
+## Why
+
+The Zernio audit (THECMO-187) found 11 places where a tool description or a skill promised something the tool cannot do, or hid a limit. The AI then agrees to a task, gets the owner's yes, and the call is refused. This PR fixes the whole "Wording" filter of the audit (D922). Text only, plus one catalog flag fix.
+
+## What changed
+
+**Promises the tools could not keep**
+- `social.post`: no more "evergreen reposting" (the handler refuses `recycle`). It now says 11 social networks plus Google Business Profile, not "up to 14". Reddit posting is off.
+- `social.reply`: no more "answer a LinkedIn mention". The input takes only a comment or a message.
+- `social.inbox`: comments on 8 networks and direct messages on 7, not 9 and 11. Search works on direct messages only, so the text no longer offers comment search. X is not available. No mentions: the input has no mentions kind.
+- `ads.create`: the objective no longer suggests call ads. Call and click-to-message ads are not available yet, and the handler refuses both.
+- `reviews.reply`: "a second reply replaces the first" now says Google only. Zernio documents it for Google only.
+
+**Limits the AI could not see**
+- `social.moderate` and the `marzigo-social-inbox` skill name the networks for each action (hide, pin, like, delete).
+- `zernio.run` names the areas it refuses: X accounts, other messaging, contacts, automations, billing and access, and the D920 areas (orders, leads, tracking sites, sales forwarding, partnerships).
+
+**Skills**
+- `marzigo-social-post`: X posting works and carries the X fee shown in the preview. Only Reddit is off. Before, the skill said X was not available, so the AI refused X posts Marzigo can send. Its cost line no longer calls every post free.
+- `marzigo-social-post`: a live Instagram or TikTok post is removed by the owner in that app. The AI no longer asks for a yes that leads to no action.
+
+**Catalog flag**
+- `ads.audiences` now sets `requires_user_interaction` and `destructiveHint` (hard rule 7). Uploading contacts already asked for a yes (`approval_required` was true), but the hints did not say so.
+
+**Smaller fixes**
+- `social.automation` names resume and the public reply networks.
+- `local.photo` names its photo types, not "other photos".
+- `social.post_open` points to `social_post` for Bluesky, Telegram and Discord, which `social.post` already supports.
+- `zernio.run` search keywords no longer name the supplier (D243).
+
+## How it was checked
+
+- Each finding was confirmed in the code first (network sets in `adapters/zernio/networks.ts` and `inbox.ts`, the handlers' refusals, the input schemas). All 11 held.
+- `pnpm contracts`: no drift, 265 tools, 40 generated files.
+- `pnpm skills:check`: 117 skills, generated files up to date. Skill versions bumped (social post 1.7.6, social inbox 1.2.3).
+- Catalog tests: 1,832 pass. App tests for ads, zernio.run, social, social inbox and Business Profile: 556 pass. Connector catalog and app skills: 60 pass. Core skills: 50 pass.
+- Biome clean on changed files.
+- Not run: `pnpm skills:eval` (it calls models and costs money). The skill edits change facts, not when a skill is picked.
+- Codex review (gpt-6.1-sol, read-only) found 2 more false sentences, both confirmed and fixed: `social.inbox` offered comment search, and the post skill's cost line called all posting free. It also confirmed that listing audiences and building website or lookalike audiences keep their approval exemption, so only uploads ask for a yes.
+
+## How to test
+
+```bash
+pnpm contracts && pnpm test --filter @cmo/catalog
+```
+
+## Follow-ups
+
+- The Facebook review undo posts the earlier reply again. That assumes Facebook replaces a reply, which is documented for Google only. Test on staging.
+- `apps/app/src/tools/zernio-inbox.ts` still has a mentions branch that the input schema cannot reach. Either add mentions to the input or remove the branch.
+
+<!-- codesmith:footer -->
+---
+<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1798912746&installation_model_id=444514&pr_number=597&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F597&variant=show_it_working&signature=08eb131aca7172c8616632089ac775ca47997992018cfd23155d970dbc1b2f49"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-light.svg"><img alt="Show it working" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark-3x.png" width="140" height="28"></picture></a>
+<sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/597?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
+
+<!-- codesmith:autofix:disabled -->
+<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->

@@ -4,13 +4,13 @@
 
 ## THECMO-187-WORDING: Zernio wording: tool and skill text matches what the tools do
 
-- Status: In Progress
+- Status: Change Open
 - Related tasks: None
 - Branch: `fix/zernio-wording`
 - Worktree: `/home/hems/projects/marzigo/.claude/worktrees/zernio-wording`
-- Change request: Not opened
+- Change request: github #597 (draft): https://github.com/marzigo/marzigo/pull/597
 - Fixes recorded: 0
-- Updated: 2026-12-03T22:44:46.7865697+05:00
+- Updated: 2026-12-03T22:59:20.5273094+05:00
 
 ## THECMO-187-ERRORS: Zernio errors and fallbacks: unknown outcomes, 409, 403, 4xx reasons
 
@@ -20,7 +20,7 @@
 - Worktree: `/home/hems/projects/marzigo/.claude/worktrees/zernio-errors`
 - Change request: github #596 (draft): https://github.com/marzigo/marzigo/pull/596
 - Fixes recorded: 0
-- Updated: 2026-12-03T22:40:48.4131721+05:00
+- Updated: 2026-12-03T22:54:29.5292694+05:00
 
 ## THECMO-185: CloudFlare Integration in Marzigo connectors
 
