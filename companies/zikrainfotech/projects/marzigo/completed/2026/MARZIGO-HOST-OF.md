@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/host-helper",
   "claimId": "28abdf2b-2f45-49ca-bb26-f86d1f2b66d8",
   "startedAt": "2026-12-03T14:33:29.3360783+05:00",
-  "updatedAt": "2026-12-03T11:42:39Z",
+  "updatedAt": "2026-12-03T16:42:21Z",
   "completedAt": "2026-12-03T11:42:39Z",
-  "fixCount": 0,
+  "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "Merges copies of the bare-host helper; 562 only moves site's hostOf. The empty refactor/host-of branch was made before the claim by mistake and holds no work.",
   "changeRequest": {
@@ -40,12 +40,12 @@ One shared helper reads a website's bare domain, so addresses typed without http
 
 ## Problem
 <!-- engineering-memory:problem:start -->
-Not recorded yet.
+Six private copies of a bare-host helper behaved differently, so a website typed without https:// did not match in listing checks, SEO audit compares and first reports.
 <!-- engineering-memory:problem:end -->
 
 ## Root cause
 <!-- engineering-memory:root-cause:start -->
-Not established yet.
+Each module wrote its own host parsing instead of sharing one helper.
 <!-- engineering-memory:root-cause:end -->
 
 ## Decisions
@@ -55,7 +55,7 @@ Not established yet.
 
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
-No fixes recorded yet.
+1. PR 569: one hostOf in @cmo/core/http (lower case, no www., with or without a scheme, trimmed, null when there is no host) replaces six private copies (D872).
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -75,6 +75,7 @@ No fixes recorded yet.
 - 2026-12-03T15:56:12.2094998+05:00 — Task resumed.
 - 2026-12-03T16:00:00.7267292+05:00 — Review fix pushed after Sonnet and Astra review: hostOf trims the address, so a listing website with spaces still matches
 - 2026-12-03T11:42:39Z — Change request merged.
+- 2026-12-03T11:43:05Z — PR 562 merged after this PR and kept its own hostOf in site/hosts.ts, so main failed typecheck with a duplicate import. Fixed by PR 572 (MARZIGO-FIX-HOSTOF-IMPORT), merged 12:09:59Z.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

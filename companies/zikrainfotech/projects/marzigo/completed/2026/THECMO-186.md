@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/site-connection-states",
   "claimId": "896496c0-3516-49c2-9730-3469c0dd0855",
   "startedAt": "2026-12-02T23:39:37.4862147+05:00",
-  "updatedAt": "2026-12-03T11:43:04Z",
+  "updatedAt": "2026-12-03T16:42:21Z",
   "completedAt": "2026-12-03T11:43:04Z",
   "fixCount": 2,
   "relatedTaskIds": [],
@@ -40,7 +40,7 @@ When Marzigo cannot change a website, the AI now tells the owner why in plain wo
 
 ## Problem
 <!-- engineering-memory:problem:start -->
-Not recorded yet.
+When Marzigo could not change a website, the website tools failed without saying why, so the AI could not tell the owner what to fix.
 <!-- engineering-memory:problem:end -->
 
 ## Root cause
@@ -79,6 +79,8 @@ Not established yet.
 - 2026-12-03T14:28:31.2939571+05:00 — Cleanup pass: connection.ts reuses hostOf (moved to site/hosts.ts to avoid an import loop), listPickEvents and installationsOf; start brief keeps one org and context read. Pushed to PR 562.
 - 2026-12-03T16:10:10.5476930+05:00 — Review fixes pushed: legacy link with no repositories now asks to pick, a moved or deleted saved repository gives lost access, only a removal of the website's own repository (since the last owner pick) marks it lost, skill text matches the GitHub screen. Astra rechecked the fix and its two findings were fixed.
 - 2026-12-03T11:43:04Z — Change request merged.
+- 2026-12-03T11:43:05Z — Merging this PR after PR 569 left main with a duplicate hostOf import in site/service.ts, so main failed typecheck. Fixed by PR 572 (MARZIGO-FIX-HOSTOF-IMPORT), merged 12:09:59Z.
+- 2026-12-03T16:10:47Z — Follow-up on useBusinessFromLink after a failed switch handled in PR 571 (THECMO-187): a failed switch now cleans the address to the business on screen without the link's network and account.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

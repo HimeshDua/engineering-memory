@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/files-sheet-review",
   "claimId": "0ee8f310-7143-4bb9-946b-d09efd63f749",
   "startedAt": "2026-12-03T20:45:53.6427613+05:00",
-  "updatedAt": "2026-12-03T16:31:24Z",
+  "updatedAt": "2026-12-03T16:42:21Z",
   "completedAt": "2026-12-03T16:31:24Z",
-  "fixCount": 0,
+  "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "Follow-up to merged PR 570 (THECMO-19, MARZIGO-FILES-SHEET-V2 closed): two review P2s only; open PRs touch perf, Cloudflare, video and GitHub, not the Files sheet focus or its e2e",
   "changeRequest": {
@@ -35,17 +35,17 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Not recorded yet.
+Keyboard users now see where focus goes in the file sheet's share panel after Make link or Turn off link, and the Files e2e checks the Details tab on desktop and phone.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
 <!-- engineering-memory:problem:start -->
-Not recorded yet.
+PR 570 merged with two review points open: the share panel had outline-none while code moved focus to it, and the Files e2e switched to Versions before its layout and axe checks, so the Details tab's folder list had no check.
 <!-- engineering-memory:problem:end -->
 
 ## Root cause
 <!-- engineering-memory:root-cause:start -->
-Not established yet.
+The share panel sections take focus (tabIndex -1) with outline-none and no focus-visible style; the e2e tapped Versions before any check despite its comment saying it checks both tabs.
 <!-- engineering-memory:root-cause:end -->
 
 ## Decisions
@@ -55,25 +55,30 @@ Not established yet.
 
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
-No fixes recorded yet.
+1. c4f67b8c: focus-visible ring (3px, ring/40) on both share panel states; the Files e2e checks Details first (Folder list, tab highlight, no sideways scroll, axe light and dark) at 1440 and 375, then Versions.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
 <!-- engineering-memory:affected:start -->
-- None recorded.
+- apps/web/src/pages/files.tsx (share panel focus)
+- tests/files/files.e2e.ts (Details tab checks)
+- docs/progress.md
 <!-- engineering-memory:affected:end -->
 
 ## Verification performed
 <!-- engineering-memory:verification:start -->
-- None performed yet.
+- tsc apps/web and tests clean; Biome clean on the edited files.
+- PR 593 check job (typecheck, lint, test and build) passed on d4f82150. The e2e did not run before merge at the owner's request.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
 <!-- engineering-memory:progress:start -->
 - 2026-12-03T20:45:53.6427613+05:00 — Task claimed.
 - 2026-12-03T20:47:34.9779211+05:00 — Share panel sections get focus-visible ring (3px, ring/40) since focus moves there after Make link or Turn off; files e2e checks Details tab (Folder list, highlight, no side scroll, axe both themes) at 1440 and 375 before Versions. Committed c4f67b8c on files/sheet-v2-review, not pushed.,Checks: tests and web tsc clean; Biome clean; e2e not run locally.
-- 2026-12-03T21:31:36.9563910+05:00 — PR 593 merged 2026-12-03 16:31 UTC after the check job passed; owner said not to wait for Preview, so its e2e did not run before merge.
+- 2026-12-03T16:07:17Z — PR 593 opened.
 - 2026-12-03T16:31:24Z — Change request merged.
+- 2026-12-03T16:31:24Z — Before merge: docs/progress.md conflicts resolved twice, both sides kept (054fc44d after PR 592; d4f82150 after PRs 591 and 571); tsc web and tests clean.
+- 2026-12-03T21:31:36.9563910+05:00 — PR 593 merged 2026-12-03 16:31 UTC after the check job passed; owner said not to wait for Preview, so its e2e did not run before merge.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

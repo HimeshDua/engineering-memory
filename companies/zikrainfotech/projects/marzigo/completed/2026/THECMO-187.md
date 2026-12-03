@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/browser-connect",
   "claimId": "34af12f9-40c9-4a89-9142-4028c86ebcc8",
   "startedAt": "2026-12-03T15:01:04.4521291+05:00",
-  "updatedAt": "2026-12-03T16:10:47Z",
+  "updatedAt": "2026-12-03T16:42:21Z",
   "completedAt": "2026-12-03T16:10:47Z",
-  "fixCount": 2,
+  "fixCount": 4,
   "relatedTaskIds": [],
   "overlapDecision": "Open PRs 562, 558, 537, 559, 569 cover website, GitHub and host-helper work; this task changes the Zernio account connect reply for browser-capable AI apps",
   "changeRequest": {
@@ -52,19 +52,28 @@ The skill ran a preview and yes flow as if Marzigo applied profile changes; Zern
 <!-- engineering-memory:decisions:start -->
 - The AI decides browser use from its own tools; app names were dropped as a signal (Claude Code has a browser only with Chrome on, Cursor has one built in).
 - Server instructions untouched: they sit at 1,999 of 2,000 characters; the bio ask always routes to marzigo-social-profiles.
+- In the browser the AI fills in approved profile fields and the person checks them and clicks Save, so D23 (the owner applies profile edits) holds. The AI saving needs the owner's yes on D23 (spec question on PR 571).
+- Browser-step links name the business (?business=, D759), and the web app keeps a link's network and account only in the business it names, so a connect never starts in the wrong business.
+- Facebook Page About and contact-info triggers were left out of marzigo-social-profiles: they pulled website and contacts requests into the skill. Those Facebook requests still rank marzigo-website first, as on main.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
 1. 1. marzigo-social-profiles 1.1.0: capability table per network, Facebook Page info through zernio.run, "Is this text ready?" for other fields, browser offer only with a browser tool, no saved change until seen.
 2. 2. Zernio connect and reconnect refusals on MCP carry browser_connect with the same tool check; missing Shopify permissions excluded.
+3. e1f80394 review fixes: connect links name the business; the web app drops a link's network and account outside the named business and waits for a clean address; the AI stops on a business mismatch; Save stays with the person; any Zernio row gets the step (Reddit, LinkedIn); a typed wrong catalog_account_id is not_found; the step stays under 600 characters.
+4. fbbfffb9: the Social connections page takes a link's network and account only once no business is named in the address.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
 <!-- engineering-memory:affected:start -->
 - skills/marzigo-social-profiles (SKILL.md, evals)
 - packages/core/src/tools/browser-connect.ts and failed() in call.ts
-- docs/decisions.md D873, docs/progress.md
+- docs/decisions.md D874 (renumbered from D873), docs/progress.md
+- packages/core/src/store/accounts.ts and store/service.ts, apps/app/src/tools/store.ts (typed catalog_account_id)
+- apps/web/src/lib/link-business.ts, apps/web/src/components/app-shell.tsx, apps/web/src/pages/zernio.tsx, apps/web/src/lib/switch-guards.ts
+- tests/connections/social-steps.e2e.ts (a connect link starts its connect only in the business it names)
+- skills/marzigo-social-profiles 1.1.1, route cases in marzigo-social-post evals
 <!-- engineering-memory:affected:end -->
 
 ## Verification performed
@@ -74,6 +83,9 @@ The skill ran a preview and yes flow as if Marzigo applied profile changes; Zern
 - tsc core and biome on edited files clean
 - Codex review (gpt-6.1-sol medium): 2 real findings (Shopify permission refusal, GBP name and address), both fixed with tests
 - apps/app 36 connect test files: 1463 pass, 1 timing failure in ads-insight D746 under load; passes alone on main and twice on this branch
+- Astra gpt-6-astra xhigh, five lenses (runtime, security, skill, contracts, design), then two rechecks: no blocker left; the last recheck's routing regression was fixed by leaving out the Facebook triggers.
+- Final branch: tsc core, app, web and tests clean; core tool tests 77 pass; web link tests 38 pass; 35 app connect test files 1404 pass; skills:eval offline 999 of 999, routing 483 of 483; Biome clean.
+- Preview e2e on e1f80394 failed the new wrong-business test's control (no connect started). Fixed in fbbfffb9. PR 571 merged on the check job only at the owner's request, so that fix has no e2e run yet.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -86,7 +98,9 @@ The skill ran a preview and yes flow as if Marzigo applied profile changes; Zern
 - 2026-12-03T17:30:46.2827234+05:00 — PR 571 marked ready; nothing merged to main; CI monitor needs owner approval
 - 2026-12-03T18:31:03.0303344+05:00 — Task resumed.
 - 2026-12-03T19:57:43.5951092+05:00 — PR 571 review fixes pushed (e1f80394): browser step links name the business, web app starts a connect only in the named business, person clicks Save (D23), typed wrong Meta id not_found, Reddit and LinkedIn get the step, routing kept; Astra xhigh 5-lens review plus 2 rechecks, no blocker left.,Checks: tsc core/app/web/tests clean; core tools 77/77; web link-business 33/33; 35 app connect test files 1404 pass; skills eval 999/999, routing 483/483; e2e not run locally.
+- 2026-12-03T15:46:43Z — Preview e2e failed: the control case of the new social-steps test started no connect. The trace showed the Social page took network while business= was still in the address, then opened again with no network.
 - 2026-12-03T16:10:47Z — Change request merged.
+- 2026-12-03T16:10:47Z — Before merge: fbbfffb9 pushed (the page waits for a clean address before it takes network and account; switch-guards tests; D874 note). Merged on the passed check job at the owner's request (do not wait for Preview). Follow-ups: Facebook About routing gap in the word ranker; e2e for a failed switch to a member business; D23 spec question.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/files-sheet-v2",
   "claimId": "f4084b5a-c56f-492b-ad3c-b7f8dc3a9286",
   "startedAt": "2026-12-03T16:21:02.4158595+05:00",
-  "updatedAt": "2026-12-03T12:25:36Z",
+  "updatedAt": "2026-12-03T16:42:21Z",
   "completedAt": "2026-12-03T12:25:36Z",
   "fixCount": 1,
   "relatedTaskIds": [],
@@ -66,6 +66,7 @@ The file sheet put Open preview apart from the share link, and the share link sa
 ## Verification performed
 <!-- engineering-memory:verification:start -->
 - Biome and apps/web tsc clean.,Vitest: apps/web 9 passed; apps/public share.test.ts 21 passed.,Local e2e tests/files/files.e2e.ts: 3 passed.,Local browser check with a fictional clinic: layout, tab hiding, copy, focus after turn-off.,Reviews: reviewer subagent, Codex gpt-6.1-sol and gpt-6.2-sol medium; real findings fixed.
+- PR 570 merged after main (with PR 572) was merged in and its check job passed. Its e2e never ran: the merge deleted its Preview first.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -73,6 +74,7 @@ The file sheet put Open preview apart from the share link, and the share link sa
 - 2026-12-03T16:21:02.4158595+05:00 — Task claimed.
 - 2026-12-03T16:21:50.1810661+05:00 — Moved from MARZIGO-FILES-SHEET-V2 (closed as superseded) to ticket THECMO-19.,Before screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-30\MARZIGO-FILES-SHEET-V2-before.png,After screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-30\MARZIGO-FILES-SHEET-V2-after.png,Film: C:\Users\User\Pictures\demo-shots\week-of-2026-11-30\MARZIGO-FILES-SHEET-V2-film.webm; prototype and film on the PR artifact.,PR 570 ready for review; CI e2e and MCP Inspector were running on f5454e71 at handoff.
 - 2026-12-03T12:25:36Z — Change request merged.
+- 2026-12-03T12:25:37Z — Two review points left open at merge: the share panel hid its focus outline, and the e2e skipped the Details tab. Both fixed in PR 593 (MARZIGO-FILES-SHEET-V2-REVIEW), merged 16:31:24Z.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

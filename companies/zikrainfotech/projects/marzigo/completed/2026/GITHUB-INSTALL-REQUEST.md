@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/github-install-request",
   "claimId": "26924d76-a91f-4e2a-8460-6f817ea725a8",
   "startedAt": "2026-12-02T21:48:29.0444991+05:00",
-  "updatedAt": "2026-12-03T11:39:18Z",
+  "updatedAt": "2026-12-03T16:42:21Z",
   "completedAt": "2026-12-03T11:39:18Z",
-  "fixCount": 0,
+  "fixCount": 4,
   "relatedTaskIds": [],
   "overlapDecision": "Separate follow-up of PR 558: stores the org-owner install request; 558 only changes the empty picker",
   "changeRequest": {
@@ -40,7 +40,7 @@ After a GitHub organization member sends the app's install request to the owners
 
 ## Problem
 <!-- engineering-memory:problem:start -->
-Not recorded yet.
+When a GitHub organization member asked the owners to install the app, Marzigo's GitHub page showed a red error once, then read Not connected after a reload, with no sign that a request was waiting.
 <!-- engineering-memory:problem:end -->
 
 ## Root cause
@@ -55,18 +55,27 @@ The request return was shown once from the URL and never stored, so a reload los
 
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
-No fixes recorded yet.
+1. PR 561: core table github_install_request (core 0084) with its drizzle snapshot, merged to main.
+2. PR 559: the callback files the request after its state, nonce, session and role checks; GET /api/github returns requestedAt; the GitHub page shows Waiting for access and an info note for 30 days; the row is cleared on connect.
+3. Review fix in PR 559: a connected business that asks another account's owners is told the request went.
+4. PR 591: brought PR 559's code to main, since PR 559 had merged into its stale base branch.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
 <!-- engineering-memory:affected:start -->
-- None recorded.
+- apps/app/src/github/routes.ts and apps/app/test/github/github.test.ts, apps/app/test/auth/business-routes.test.ts
+- apps/web/src/pages/github.tsx, apps/web/src/lib/github.ts, apps/web/src/lib/vendor-status.test.ts
+- packages/core/src/github/request.ts and index.ts
+- tests/github-connect/github-shared.e2e.ts
+- docs/decisions.md D859, docs/progress.md
 <!-- engineering-memory:affected:end -->
 
 ## Verification performed
 <!-- engineering-memory:verification:start -->
 - biome; tsc web, app, core, db, tests: pass,vitest app github and business-routes 57 pass; web vendor-status 9 pass; db 132 pass,e2e github-shared on local branch stack 13 pass
 - Two Codex gpt-6-astra xhigh reviews of PR 559: no issues found
+- PR 591 after merging main: tsc core, app, web and tests clean; app GitHub tests 59 pass; core GitHub tests 30 pass; web github.test.ts 2 pass; Biome clean.
+- PR 591 CI on 5e105ea4: typecheck, lint, test and build, Preview and e2e passed. MCP Inspector was not waited for. The merged head 3a26ae93 added only a docs conflict fix.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -78,6 +87,9 @@ No fixes recorded yet.
 - 2026-12-03T15:56:47.9778094+05:00 — Task resumed.
 - 2026-12-03T16:00:31.6416695+05:00 — Review fix pushed after Sonnet and Astra review: a connected business that asks another GitHub account now sees a note that the request went; e2e added
 - 2026-12-03T11:39:18Z — Change request merged.
+- 2026-12-03T11:39:18Z — PR 559 merged into its stale base db/github-install-request 19 seconds after PR 561 merged to main. GitHub kept the base because that branch was not deleted, so the feature did not reach main.
+- 2026-12-03T15:37:17Z — PR 591 opened from github/install-request to main with PR 559's description. Main was 52 commits ahead: docs/decisions.md, docs/progress.md and github-shared.e2e.ts conflicted, all additions on both sides, all kept (f2d29af1).
+- 2026-12-03T16:10:00Z — PR 591 merged to main (97e6dcfa), so PR 559's code is on main. Before merge, main was merged in twice more for docs conflicts (5e105ea4 after PRs 573, 575 and 588; 3a26ae93 after PR 592). Merged on the passed check job at the owner's request (do not wait for Preview).
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

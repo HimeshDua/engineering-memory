@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/fix-hostof-import",
   "claimId": "a3ff3834-e4e1-423b-93ee-83b2f15ab460",
   "startedAt": "2026-12-03T16:50:02.0837077+05:00",
-  "updatedAt": "2026-12-03T12:09:59Z",
+  "updatedAt": "2026-12-03T16:42:21Z",
   "completedAt": "2026-12-03T12:09:59Z",
-  "fixCount": 0,
+  "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "PR 571 does not touch the site service. PR 537 (draft since Nov 27) edits a wording regex in site/service.ts, not its imports.",
   "changeRequest": {
@@ -40,12 +40,12 @@ Main typechecks again: the site code uses the one shared hostOf, so every PR CI 
 
 ## Problem
 <!-- engineering-memory:problem:start -->
-Not recorded yet.
+Main failed its typecheck: packages/core/src/site/service.ts imported hostOf twice after PRs 569 and 562 merged, so every pull request's CI failed.
 <!-- engineering-memory:problem:end -->
 
 ## Root cause
 <!-- engineering-memory:root-cause:start -->
-Not established yet.
+PR 569 moved hostOf to @cmo/core/http (D872) while PR 562 added a private copy in site/hosts.ts. Each passed CI alone and git saw no conflict; no typecheck ran after merging main into PR 562.
 <!-- engineering-memory:root-cause:end -->
 
 ## Decisions
@@ -55,17 +55,18 @@ Not established yet.
 
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
-No fixes recorded yet.
+1. PR 572 (0bbb2011): removed the site copy; site/connection.ts, site/service.ts and site/index.ts use hostOf from @cmo/core/http.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
 <!-- engineering-memory:affected:start -->
-- None recorded.
+- packages/core/src/site/connection.ts, hosts.ts, service.ts, index.ts
 <!-- engineering-memory:affected:end -->
 
 ## Verification performed
 <!-- engineering-memory:verification:start -->
-- None performed yet.
+- Local: core, app and web typecheck clean; 96 site tests pass.
+- PR 572 check job passed; main CI on 0bbb2011 passed. Its e2e and MCP Inspector failed only because the merge deleted the Preview mid-run.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
