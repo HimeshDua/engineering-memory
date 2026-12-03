@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/host-helper",
   "claimId": "28abdf2b-2f45-49ca-bb26-f86d1f2b66d8",
   "startedAt": "2026-12-03T14:33:29.3360783+05:00",
-  "updatedAt": "2026-12-03T10:07:55Z",
+  "updatedAt": "2026-12-03T10:59:26Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "refactor/host-helper",
     "title": "One bare-host helper: hostOf in @cmo/core/http (D872)",
-    "updatedAt": "2026-12-03T10:07:55Z",
+    "updatedAt": "2026-12-03T10:59:26Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -72,6 +72,8 @@ No fixes recorded yet.
 <!-- engineering-memory:progress:start -->
 - 2026-12-03T14:33:29.3360783+05:00 — Task claimed.
 - 2026-12-03T14:49:56.3222409+05:00 — Sol medium review: no findings. PR 569 marked ready.
+- 2026-12-03T15:56:12.2094998+05:00 — Task resumed.
+- 2026-12-03T16:00:00.7267292+05:00 — Review fix pushed after Sonnet and Astra review: hostOf trims the address, so a listing website with spaces still matches
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

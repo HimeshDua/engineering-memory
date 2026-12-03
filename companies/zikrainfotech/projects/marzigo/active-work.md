@@ -4,13 +4,33 @@
 
 ## THECMO-187: Verify common Zernio connectors and action tools; browser connect step for browser-capable AI apps
 
-- Status: In Progress
+- Status: Change Open
 - Related tasks: None
 - Branch: `connections/browser-connect`
 - Worktree: `/home/hems/projects/marzigo/.claude/worktrees/browser-connect`
-- Change request: Not opened
+- Change request: github #571 (draft): https://github.com/marzigo/marzigo/pull/571
 - Fixes recorded: 2
-- Updated: 2026-12-03T15:55:41.4488857+05:00
+- Updated: 2026-12-03T16:01:02.5454382+05:00
+
+## GITHUB-INSTALL-REQUEST: GitHub: show waiting for approval after an install request
+
+- Status: Change Open
+- Related tasks: None
+- Branch: `github/install-request`
+- Worktree: `/home/hems/projects/marzigo/.claude/worktrees/github-install-request`
+- Change request: github #559 (open): https://github.com/marzigo/marzigo/pull/559
+- Fixes recorded: 0
+- Updated: 2026-12-03T10:59:31Z
+
+## MARZIGO-HOST-OF: One shared bare-host helper in place of six copies
+
+- Status: Change Open
+- Related tasks: None
+- Branch: `refactor/host-helper`
+- Worktree: `/home/hems/projects/marzigo/.claude/worktrees/host-helper`
+- Change request: github #569 (open): https://github.com/marzigo/marzigo/pull/569
+- Fixes recorded: 0
+- Updated: 2026-12-03T10:59:26Z
 
 ## MARZIGO-PERF-JOBS-PUBLIC: Speed: jobs paging and parallel public form reads
 
@@ -82,16 +102,6 @@
 - Fixes recorded: 2
 - Updated: 2026-12-03T10:17:32Z
 
-## GITHUB-INSTALL-REQUEST: GitHub: show waiting for approval after an install request
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `github/install-request`
-- Worktree: `/home/hems/projects/marzigo/.claude/worktrees/github-install-request`
-- Change request: github #559 (open): https://github.com/marzigo/marzigo/pull/559
-- Fixes recorded: 0
-- Updated: 2026-12-03T10:17:08Z
-
 ## GITHUB-EMPTY-PICKER: GitHub picker: clear empty state and no Connect loop
 
 - Status: Change Open
@@ -121,16 +131,6 @@
 - Change request: Not opened
 - Fixes recorded: 1
 - Updated: 2026-12-03T15:12:18.3513039+05:00
-
-## MARZIGO-HOST-OF: One shared bare-host helper in place of six copies
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `refactor/host-helper`
-- Worktree: `/home/hems/projects/marzigo/.claude/worktrees/host-helper`
-- Change request: github #569 (open): https://github.com/marzigo/marzigo/pull/569
-- Fixes recorded: 0
-- Updated: 2026-12-03T10:07:55Z
 
 ## MARZIGO-PERF-RENDER: Speed: content appears in place
 
