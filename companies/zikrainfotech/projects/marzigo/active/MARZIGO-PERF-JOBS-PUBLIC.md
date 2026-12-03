@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/perf-jobs-public",
   "claimId": "d86590ff-58d3-4aa2-8c05-0b2c7b7929d2",
   "startedAt": "2026-12-03T14:38:06.6068256+05:00",
-  "updatedAt": "2026-12-03T16:20:57.8709580+05:00",
+  "updatedAt": "2026-12-03T16:25:04.3933198+05:00",
   "completedAt": null,
   "fixCount": 1,
   "relatedTaskIds": [],
@@ -39,7 +39,7 @@ Not established yet.
 
 ## Decisions
 <!-- engineering-memory:decisions:start -->
-- None recorded.
+- Lead decision 2026-12-03: hold JOBS-03 (hourly Plunk) and JOBS-05 (memory review, Zernio paging) for a queue-based follow-up (JOBS-02); revert them on this branch with one revert commit; keep first report every minute, parallel first-report reads, branded form parallel reads, Smart Placement for cmo-public. Reason: two review rounds show cron paging does not fit D1 and wall-time budgets; not customer-facing waits.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -57,6 +57,7 @@ Not established yet.
 - One file at a time: core memory-dream 48, forms-design 19, brand-assets 20; jobs memory-dream 28, zernio 12, first-report 16, cron 2; app email/foundation 70, email/contacts 13, tools/first-report 18 (race, lease, cap); public form-design 6, brand-assets 8, forms 20, placement 1, bindings 5, share 21. Typecheck core, app, jobs, public 0; Biome clean. email/sending.test.ts not run.
 - High-risk Astra review (241 s): first-report charging, form assets and Smart Placement fine. 5 real issues: P1 failed Plunk pass delays opt-outs another hour; P1 memory scan can exceed D1 1,000 queries per invocation; P2 Zernio pass can exceed 900 s cron wall time; P2 overlapping ticks bypass the hourly Plunk gate; P2 offset paging repeats profiles. Fixes sent to the implementer.
 - After fixes: app email/foundation 72, jobs memory-dream 29, zernio 14, cron 2 (new tests failed first); typecheck core, jobs, app pass; Biome clean except 2 old warnings. Focused Astra re-review of the fix commits started.
+- Focused Astra re-review of the fix commits (197 s): 4 new issues: P1 failed Plunk projects starve healthy ones past the D1 budget; P1 unbounded Zernio cleanup can exceed 900 s and repeat; P2 opt-out window now exceeds an hour; P2 memory review cursor skips busy businesses forever.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff

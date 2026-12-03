@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/perf-mcp",
   "claimId": "5784ca97-0fa6-4408-b008-0f274a840dd5",
   "startedAt": "2026-12-03T14:37:43.3282517+05:00",
-  "updatedAt": "2026-12-03T16:05:49.7583537+05:00",
+  "updatedAt": "2026-12-03T16:25:34.4692406+05:00",
   "completedAt": null,
-  "fixCount": 0,
+  "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "Speed sprint workstream from the 2026-12-02 perf audit; PR 537 (site edits, policy.ts) and PR 559 (GitHub install request) change different behaviour, and this branch only adds caching, batching or paging",
   "changeRequest": null
@@ -44,7 +44,7 @@ Not established yet.
 
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
-No fixes recorded yet.
+1. Review fixes 8ba57a20 (each cached skills answer is built from the index snapshot that chose its key) and eca8dd3a (a refused call names no business when live membership cannot be read).
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -56,6 +56,7 @@ No fixes recorded yet.
 <!-- engineering-memory:verification:start -->
 - New: core deferred-usage 5, request-view 7, start-speed 4, catalog-search-index 1; app skills/edge-cache 4. Regressions pass: core gates 43, batch 27, start-brief 17, start-duplicates 4, start 20, catalog 21; app call-path 28, batch 10, connector catalog 42, auth 9, limits 7, start 12, ai-app-grants 24, cmo-start-google 3, business-profile 94, skills 18, placeholders 6. Typecheck core, app 0; Biome clean; pnpm contracts no drift (262 tools).
 - High-risk Astra review (174 s): no billing or access defects (charges and caps settle before the reply; usage retries dedupe by call id). 2 issues: P2 skill file can be cached under the wrong version during a publish; P3 rate-limit telemetry falls back to stale OAuth org on a membership read failure. Fixes sent.
+- After review fixes: app skills/edge-cache 6/6, skills 18/18, placeholders 6/6, connector/limits 8/8, connector/auth 9/9; core skills 50/50; typecheck app and core pass; Biome clean.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
