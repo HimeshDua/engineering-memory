@@ -12,16 +12,6 @@
 - Fixes recorded: 0
 - Updated: 2026-12-03T23:40:03.9212889+05:00
 
-## THECMO-187-ERRORS: Zernio errors and fallbacks: unknown outcomes, 409, 403, 4xx reasons
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `fix/zernio-errors`
-- Worktree: `/home/hems/projects/marzigo/.claude/worktrees/zernio-errors`
-- Change request: github #596 (draft): https://github.com/marzigo/marzigo/pull/596
-- Fixes recorded: 1
-- Updated: 2026-12-03T18:34:27Z
-
 ## THECMO-187-POLICY-2: zernio.run policy: refusal hints, find near misses, metrics reads
 
 - Status: Change Open

@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-187-ERRORS",
   "title": "Zernio errors and fallbacks: unknown outcomes, 409, 403, 4xx reasons",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "fix/zernio-errors",
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/zernio-errors",
   "claimId": "2673b6f6-512d-47c5-8ce0-29a097f2d2f4",
   "startedAt": "2026-12-03T21:56:35.6795453+05:00",
-  "updatedAt": "2026-12-03T18:34:27Z",
-  "completedAt": null,
+  "updatedAt": "2026-12-03T18:58:17Z",
+  "completedAt": "2026-12-03T18:58:17Z",
   "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "None of the flagged PRs touch packages/adapters/zernio client, rejections, crm or business-profile; 594 changes only zernio-run policy",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "596",
     "url": "https://github.com/marzigo/marzigo/pull/596",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "fix/zernio-errors",
     "title": "Zernio errors and fallbacks: a write that may have run reads as unknown (D921, THECMO-187)",
-    "updatedAt": "2026-12-03T18:34:27Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-03T18:58:21Z",
+    "mergedAt": "2026-12-03T18:58:17Z",
+    "closedAt": "2026-12-03T18:58:17Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -74,6 +74,8 @@ Not established yet.
 - 2026-12-03T22:17:13.4727398+05:00 — Root cause: client.ts mapped every 5xx and unreadable 2xx to vendor_error "try again", and every code-less 409 to the duplicate-post text, even on writes that carried an Idempotency-Key.,Fix (D921): write-aware status_unknown in client.ts and account-client.ts; keyed code-less 409 is in-flight; path-aware 404/409; code-less 403 reconnect on posts/ads/analytics; missing_field and wrong_state reasons; CRM create, CRM note and place action sent as writes.,Checks: 19 new adapter tests (15 failed on main), 18 Zernio adapter files 368 pass, 16 app files 932 pass, core 78, jobs 21; tsc adapters, app, core clean; Biome clean. Jobs tsc not run (no worker types file).
 - 2026-12-03T22:40:48.4131721+05:00 — Codex review (gpt-6.1-sol high) found 4: fixed keyed mail 409, unreadable 2xx on unkeyed creates, field from param; rejected inbox platform_api_error 502 (network refusal, unchanged behaviour).,Rebased on main after PR 594 merged; draft PR 596 opened.
 - 2026-12-03T22:54:29.5292694+05:00 — PR 596 review: two Astra xhigh passes on af4d2cb7, findings checked against code and spec. Real issues: inbox 502 platform_api_error may be delivered (spec) but reads as refused; CRM create-with-note says add the note again on unknown; about 20 writes lack write:true (calendar event create among them); post create with a 2xx but no id says try again; a failed retry drops the first unknown; code-less 403 sends ads add-on and scope refusals to reconnect.
+- 2026-12-03T23:58:28.2350069+05:00 — PR 596 squash-merged to main (841bf7b0) at the owner request, on the passed check job for acebc346 (run 47175252731). Preview, e2e and MCP Inspector were not run: the PR was a draft until the merge.
+- 2026-12-03T18:58:17Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -148,7 +150,6 @@ pnpm test --filter @cmo/adapters -- zernio-errors-d921
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1798911636&installation_model_id=444514&pr_number=596&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F596&variant=prove_it_works&signature=b3ed6f74cdfe7f68ac61232a8b2338c85db10cc4c514afa0f859a1132f9edfb0"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-light.svg"><img alt="Prove it works" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark-3x.png" width="129" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/596?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
