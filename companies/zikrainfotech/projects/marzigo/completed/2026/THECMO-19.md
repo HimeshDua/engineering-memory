@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-19",
   "title": "Marzigo link performance issue",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "files/sheet-v2",
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/files-sheet-v2",
   "claimId": "f4084b5a-c56f-492b-ad3c-b7f8dc3a9286",
   "startedAt": "2026-12-03T16:21:02.4158595+05:00",
-  "updatedAt": "2026-12-03T12:11:17Z",
-  "completedAt": null,
+  "updatedAt": "2026-12-03T12:25:36Z",
+  "completedAt": "2026-12-03T12:25:36Z",
   "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "Continues MARZIGO-FILES-SHEET-V2 (closed as superseded) on PR 570. THECMO-185/186/190 and PRs 537, 558, 559, 561, 562, 569, 571 cover Cloudflare, website states, GitHub, hosts, social and general app speed; none touch the Files sheet or share links.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "570",
     "url": "https://github.com/marzigo/marzigo/pull/570",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "files/sheet-v2",
     "title": "Files: share link under the preview, so clients get a link that works (THECMO-19, D873)",
-    "updatedAt": "2026-12-03T12:11:17Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-03T12:27:28Z",
+    "mergedAt": "2026-12-03T12:25:36Z",
+    "closedAt": "2026-12-03T12:25:36Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -72,6 +72,7 @@ The file sheet put Open preview apart from the share link, and the share link sa
 <!-- engineering-memory:progress:start -->
 - 2026-12-03T16:21:02.4158595+05:00 — Task claimed.
 - 2026-12-03T16:21:50.1810661+05:00 — Moved from MARZIGO-FILES-SHEET-V2 (closed as superseded) to ticket THECMO-19.,Before screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-30\MARZIGO-FILES-SHEET-V2-before.png,After screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-30\MARZIGO-FILES-SHEET-V2-after.png,Film: C:\Users\User\Pictures\demo-shots\week-of-2026-11-30\MARZIGO-FILES-SHEET-V2-film.webm; prototype and film on the PR artifact.,PR 570 ready for review; CI e2e and MCP Inspector were running on f5454e71 at handoff.
+- 2026-12-03T12:25:36Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -183,7 +184,6 @@ Before and after screenshots of the sheet will be added in a comment.
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1798884775&installation_model_id=444514&pr_number=570&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F570&variant=start_proof&signature=f0c9aefb11e6c5ec7a7121fce84a4ce73e05e399dff9fdb2d112be0fa0d04226"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-start-proof-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-start-proof-v2-light.svg"><img alt="Start Proof" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-start-proof-v2-dark-3x.png" width="108" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/570?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->

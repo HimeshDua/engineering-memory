@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/cloudflare-connect",
   "claimId": "9891f9e3-1bf4-40b3-b152-0756b8e0fdb1",
   "startedAt": "2026-12-03T15:23:16.9591335+05:00",
-  "updatedAt": "2026-12-03T16:45:11.2662088+05:00",
+  "updatedAt": "2026-12-03T17:27:21.0523603+05:00",
   "completedAt": null,
-  "fixCount": 0,
+  "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "Open PRs 558, 559, 562, 570 and THECMO-187 touch GitHub, website states, Files and Zernio connect; none touch a Cloudflare connection, token storage or cloudflare tools",
   "changeRequest": null
@@ -47,7 +47,7 @@ Not established yet.
 
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
-No fixes recorded yet.
+1. 1. Codex findings fixed: credential and Access paths refused, new row per save, refresh write retried, honest reply when a renewed sign-in cannot be saved.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -58,11 +58,14 @@ No fixes recorded yet.
 ## Verification performed
 <!-- engineering-memory:verification:start -->
 - Codex gpt-6-astra high review found 5 real issues: upload-token and turn_keys credential reads, Access policy writes, same-kind reconnect kept old approvals, disconnect could clear a replacement row, a failed refresh write lost the rotated token.
+- Codex Sol recheck: findings 1 to 4 fixed; finding 5 reduced to a double DB failure, now answered as a reconnect with a test.
+- Targeted checks run: core 89 tests, app Worker cloudflare 26 tests, web app-targets 7 tests, pnpm contracts no drift, typechecks and Biome on changed files. Not run: e2e, MCP Inspector, live Cloudflare.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
 <!-- engineering-memory:progress:start -->
 - 2026-12-03T15:23:16.9591335+05:00 — Task claimed.
+- 2026-12-03T17:27:21.0523603+05:00 — Handoff: 11 local commits on cloudflare/connect, not pushed, no PR; waiting for owner approval to push and open the umbrella PR.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
