@@ -9,8 +9,18 @@
 - Branch: `fix/zernio-run-policy`
 - Worktree: `/home/hems/projects/marzigo/.claude/worktrees/zernio-run-policy`
 - Change request: github #594 (draft): https://github.com/marzigo/marzigo/pull/594
+- Fixes recorded: 1
+- Updated: 2026-12-03T17:09:13Z
+
+## THECMO-187-ERRORS: Zernio errors and fallbacks: unknown outcomes, 409, 403, 4xx reasons
+
+- Status: In Progress
+- Related tasks: None
+- Branch: `fix/zernio-errors`
+- Worktree: `/home/hems/projects/marzigo/.claude/worktrees/zernio-errors`
+- Change request: Not opened
 - Fixes recorded: 0
-- Updated: 2026-12-03T16:45:35Z
+- Updated: 2026-12-03T21:56:35.6795453+05:00
 
 ## THECMO-185: CloudFlare Integration in Marzigo connectors
 
@@ -20,7 +30,7 @@
 - Worktree: `/home/hems/projects/marzigo/.claude/worktrees/cloudflare-connect`
 - Change request: github #574 (draft): https://github.com/marzigo/marzigo/pull/574
 - Fixes recorded: 1
-- Updated: 2026-12-03T16:44:52Z
+- Updated: 2026-12-03T16:48:49Z
 
 ## MARZIGO-PERF-API-CHAIN: Speed: shorter server chain per request
 
