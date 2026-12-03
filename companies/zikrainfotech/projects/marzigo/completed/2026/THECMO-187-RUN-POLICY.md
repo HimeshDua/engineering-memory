@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/zernio-run-policy",
   "claimId": "da1e7b7d-3539-41a1-ab00-202c1bffa780",
   "startedAt": "2026-12-03T21:31:10.3137603+05:00",
-  "updatedAt": "2026-12-03T17:35:53Z",
+  "updatedAt": "2026-12-03T17:41:58Z",
   "completedAt": "2026-12-03T17:35:53Z",
-  "fixCount": 1,
+  "fixCount": 4,
   "relatedTaskIds": [],
   "overlapDecision": "No open PR changes packages/core/src/zernio-run or adapters/zernio; overlaps are keyword matches on perf and Cloudflare work",
   "changeRequest": {
@@ -35,37 +35,51 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-zernio.run can no longer refund, cancel or edit store orders, add priced variants, make leads or tracking sites, turn on sales forwarding, or grant partnership access with a plain yes.
+zernio.run can no longer refund, cancel or edit store orders, add priced variants, make leads or tracking sites, turn on sales forwarding, grant partnership access, delete store products, start a Google verification or make a conversion primary with a plain yes.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
 <!-- engineering-memory:problem:start -->
-Not recorded yet.
+The THECMO-187 Zernio audit found writes zernio.run let through with only the owner's one yes: some move a customer's money, some forward people's details or sales past Marzigo's consent check, and some give another account access.
 <!-- engineering-memory:problem:end -->
 
 ## Root cause
 <!-- engineering-memory:root-cause:start -->
-Not established yet.
+The OFF_LIMITS layer is a denylist by path shape, and Zernio added order, lead, tracking-site, sales-settings and partnership paths it did not name. Argument-level risks (createVariants, a delete action, primaryForGoal) had no body check.
 <!-- engineering-memory:root-cause:end -->
 
 ## Decisions
 <!-- engineering-memory:decisions:start -->
-- None recorded.
+- D920: close 20 writes as off limits with a reason and 'Nothing ran and nothing was charged.'; the orders rule sits before the billing rule so a draft order invoice gets the order reason.
+- Account settings open by list (OPEN_SETTINGS, Bluesky only), so a settings path Zernio adds later stays closed.
+- primaryForGoal is checked on every write, not per path, because the open Accounts group also takes it (POST /v1/accounts/{accountId}/conversion-destinations).
+- A Business Profile verification start routes to local_verify (owner's yes on what Google sends and where); the options list and code entry stay open.
+- Conversion goal biddable switches left open; the owner decides, since turning one off also changes bidding.
+- Merged on the passed check job at the owner's request; Preview, e2e and MCP Inspector not waited for.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
-1. Review fixes from the second Astra pass (35aeab05): bulk product state refuses action delete; a Business Profile verification start routes to local_verify; primaryForGoal set to anything but false is refused on any write; D920 says 20 writes.
+1. b16b5dbd and b648d2a9: failing tests, then the D920 rules (orders and draft orders, new variants, leads, tracking sites, settings by allowlist, partnerships).
+2. 7a2393b7: new options sent with createVariants (any value but false or none) are refused, found by the Codex review.
+3. 35aeab05: second Astra pass fixes: bulk product state refuses action delete; a Business Profile verification start routes to local_verify; primaryForGoal set to anything but false is refused on any write; D920 says 20 writes.
+4. Merged to main as e5a6c792 (PR 594, squash).
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
 <!-- engineering-memory:affected:start -->
-- None recorded.
+- packages/core/src/zernio-run/policy.ts (ROUTES, OFF_LIMITS, OPEN_SETTINGS, checkArguments)
+- packages/core/test/zernio-run-policy.test.ts
+- docs/decisions.md D920, docs/progress.md
 <!-- engineering-memory:affected:end -->
 
 ## Verification performed
 <!-- engineering-memory:verification:start -->
+- classify() over all 1,443 spec operations on main and the branch: 20 writes changed to off limits, no read changed.
+- Before review fixes: core policy 177, app zernio-run 93, jobs zernio-catalog 6, core context and browser-connect 51 pass; tsc and Biome clean.
+- Codex review (gpt-6-astra high), then two Astra xhigh passes: pass 1 no bypass, pass 2 three gaps, all fixed.
 - After 35aeab05: core zernio-run-policy 181 pass (3 new cases failed first); app zernio-run 93 pass; tsc core and Biome clean.
+- PR 594 check job (typecheck, lint, test and build) passed on 35aeab05 in run 47160550033. e2e and MCP Inspector did not run before merge.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
