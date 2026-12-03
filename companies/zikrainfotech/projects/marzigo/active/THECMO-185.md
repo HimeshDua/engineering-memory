@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/cloudflare-connect",
   "claimId": "9891f9e3-1bf4-40b3-b152-0756b8e0fdb1",
   "startedAt": "2026-12-03T15:23:16.9591335+05:00",
-  "updatedAt": "2026-12-03T13:36:19Z",
+  "updatedAt": "2026-12-03T13:49:20Z",
   "completedAt": null,
   "fixCount": 1,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": true,
     "sourceBranch": "cloudflare/connect",
     "title": "Cloudflare: own connection by sign-in or API token, cloudflare.accounts and cloudflare.run (D874, THECMO-185)",
-    "updatedAt": "2026-12-03T13:36:19Z",
+    "updatedAt": "2026-12-03T13:49:20Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -78,6 +78,7 @@ Not established yet.
 - 2026-12-03T15:23:16.9591335+05:00 — Task claimed.
 - 2026-12-03T17:27:21.0523603+05:00 — Handoff: 11 local commits on cloudflare/connect, not pushed, no PR; waiting for owner approval to push and open the umbrella PR.
 - 2026-12-03T17:57:02.5133267+05:00 — Rebased on origin/main 684a1e2b, rechecked (contracts, typechecks, core 103, app 38, catalog 1834 tests), pushed, umbrella draft PR 574 opened.
+- 2026-12-03T18:49:27.8905265+05:00 — Token refresh moved onto the shared seam (link.ts -108 lines, Outlook and Google gain one save retry); umbrella PR 574 split into draft PRs 585 (connection), 586 (screen, base 585) and 587 (tools, base 585); union of the splits equals the umbrella exactly.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -143,4 +144,13 @@ None yet. The screen needs a running app; screenshots come from the Preview.
 
 <!-- codesmith:autofix:disabled -->
 <!-- /codesmith:footer -->
+
+## Split into
+Only these merge. This umbrella stays open for the whole-diff review.
+1. https://github.com/marzigo/marzigo/pull/585 connection by sign-in or API token (base main)
+2. https://github.com/marzigo/marzigo/pull/586 the connect screen (base 1)
+3. https://github.com/marzigo/marzigo/pull/587 the tools and the site link (base 1)
+
+The token refresh now runs through the shared seam in `packages/core/src/mailbox/microsoft-tokens.ts`, which also gives Outlook and Google one retry when saving a renewed sign-in fails.
+
 <!-- engineering-memory:change-description:end -->
