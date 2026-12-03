@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/perf-speed-sprint",
   "claimId": "45a83eb4-1920-4faf-8cd4-42a9f8f0bc68",
   "startedAt": "2026-12-03T14:51:40.1687112+05:00",
-  "updatedAt": "2026-12-03T20:44:59.4585985+05:00",
+  "updatedAt": "2026-12-03T23:02:47.0136448+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -83,6 +83,8 @@ No fixes recorded yet.
 - 2026-12-03T18:17:06.9097270+05:00 — Final umbrella check at 4d8e0be1 (all 8 plus main 0bbb2011): typecheck 20/20, lint clean (warnings only on main files), tests 16/18 packages first run; 2 load timeouts pass alone (jobs schedule 11/11, app media-openrouter 184/184); 1 real bug fixed in WS6 4eecdbef (approval token index now WHERE json_valid, so a malformed approval_json no longer refuses the row); reruns db 137/137, core usage 8 files, app console-money 22/22.
 - 2026-12-03T18:45:42.4881797+05:00 — Pushed with Himesh's go-ahead: umbrella #576 (never merges) and drafts #577 to #584 in merge order (part 7 is #584, part 8 is #583). Decisions moved up one to D876 to D915 after #573 took D875; each branch merged main fd1703f5. full-e2e label on #579 and #582. Part 5 merges after part 1.
 - 2026-12-03T20:44:59.4585985+05:00 — All 8 parts reviewed twice by Astra xhigh, findings fixed (580, 581, 584 also rechecked), main merged, decisions renumbered past main's D876 and D916, all 8 marked ready; umbrella 576 rebuilt and kept as draft. CI watched until green.
+- 2026-12-03T23:02:43.6091184+05:00 — UX states pass on the umbrella (local, unpushed): no route fade, skeletons hidden 300 ms, sidebar prefetch, freshness tiers (money 0, changed-elsewhere 3 s, rest 30 s), useReadFailure keeps the error card through Try again, 18 audited state gaps fixed (Library folders, Activity budgets, Team and key write guards, saves), 401 rechecks the session.
+- 2026-12-03T23:02:47.0136448+05:00 — Merged origin/main into perf/speed-sprint locally (conflicts: app-shell linkPending, decisions, progress). Open: decision number D877 is used twice (main's video entry and the sprint's Server-Timing).
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
