@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-192",
   "title": "Display Email verification code as toaster on local dev",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "fix/thecmo-192-local-sign-in-code",
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/thecmo-192",
   "claimId": "c0fe6000-5057-47b3-9dff-c8dfa636ce16",
   "startedAt": "2026-12-03T22:13:31.8936506+05:00",
-  "updatedAt": "2026-12-03T17:18:28Z",
-  "completedAt": null,
+  "updatedAt": "2026-12-03T17:44:08Z",
+  "completedAt": "2026-12-03T17:44:08Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Possible overlaps are this task's own pre-claim branch dev/sign-in-code-local and its worktree; no other work",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "595",
     "url": "https://github.com/marzigo/marzigo/pull/595",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "fix/thecmo-192-local-sign-in-code",
     "title": "THECMO-192: Display email verification code as toaster on local dev",
-    "updatedAt": "2026-12-03T17:18:28Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-03T17:44:08Z",
+    "mergedAt": "2026-12-03T17:44:08Z",
+    "closedAt": "2026-12-03T17:44:08Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -72,6 +72,8 @@ No fixes recorded yet.
 <!-- engineering-memory:progress:start -->
 - 2026-12-03T22:13:31.8936506+05:00 — Task claimed.
 - 2026-12-03T22:14:13.2619936+05:00 — Added showCodeLocally to createAuth (dev only): logs code, returns devCode in send-code reply; sign-in page toasts it.,Checks: sign-in.test.ts 34 passed; tsc core/app/web clean; biome clean.,Draft PR #595 opened against main.
+- 2026-12-03T22:44:23.0805024+05:00 — Codex gpt-6.2-sol high review: no findings.,CI build and Preview passed; PR 595 squash-merged into main as 5e7a851c (e2e and MCP Inspector were still running at merge).
+- 2026-12-03T17:44:08Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
