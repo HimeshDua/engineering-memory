@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/perf-render",
   "claimId": "6d989379-e524-4194-a08e-713ba2cc6c3a",
   "startedAt": "2026-12-03T14:32:28.7334429+05:00",
-  "updatedAt": "2026-12-03T19:40:02Z",
+  "updatedAt": "2026-12-04T00:49:10.6163644+05:00",
   "completedAt": null,
   "fixCount": 1,
   "relatedTaskIds": [],
@@ -80,6 +80,7 @@ Not established yet.
 - 2026-12-03T20:44:19.9803937+05:00 — Astra xhigh review, 2 rounds plus 2 rechecks: queued page views keep path, title and time; sign-out awaits a real PostHog reset (1.5 s fallback) instead of a cross-tab marker; restored pages leave stored views for the next fresh load; timed-out reset disarmed. Decisions now D891-D897. Pushed, ready.
 - 2026-12-04T00:17:56.6241657+05:00 — Task resumed.
 - 2026-12-04T00:19:40.0514663+05:00 — Folded the umbrella UX fix in: no route fade, skeletons hidden for their first 300 ms (D891), Contacts header placeholder too; merged main; pushed 2c086f42.
+- 2026-12-04T00:49:10.6163644+05:00 — Stack cascade: merged part 3; progress line now says no route fade; pushed 98ce4fe5; tsc web and app pass.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

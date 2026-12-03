@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/perf-speed-sprint",
   "claimId": "45a83eb4-1920-4faf-8cd4-42a9f8f0bc68",
   "startedAt": "2026-12-03T14:51:40.1687112+05:00",
-  "updatedAt": "2026-12-04T00:48:10.8927330+05:00",
+  "updatedAt": "2026-12-04T00:49:54.6843601+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -50,7 +50,7 @@ Not established yet.
 
 ## Decisions
 <!-- engineering-memory:decisions:start -->
-- None recorded.
+- Split PRs are stacked at Himesh's request: main into part 1, each part into the next, part 8 into the umbrella, so each conflict is resolved once.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -88,6 +88,7 @@ No fixes recorded yet.
 - 2026-12-03T23:40:00.0355870+05:00 — Verified in Chromium on the umbrella build f1bb111e: 10 sidebar page changes with 0 painted skeleton frames; 12 pages x states (slow, 500, dropped connection, Try again, data on screen, ended session) at 1440 and 390; saves (Context, alert switch, Refresh the balance) busy and single. Codex reviews: 3 then 1 findings, all fixed. Targeted web tests 269/269, tsc web and app clean.
 - 2026-12-03T23:40:03.9212889+05:00 — Handoff: UX commits 1d7a503a..f1bb111e and the main merge 7e63dc2a are local on perf/speed-sprint, not pushed; waiting on where they ship (split PRs or a new PR) and on renumbering the duplicate D877.
 - 2026-12-04T00:48:10.8927330+05:00 — Task resumed.
+- 2026-12-04T00:49:54.6843601+05:00 — Stack cascade done and pushed for all nine branches; the umbrella tree equals part 8's; descriptions updated; local D1 tracker renamed and video migration applied.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

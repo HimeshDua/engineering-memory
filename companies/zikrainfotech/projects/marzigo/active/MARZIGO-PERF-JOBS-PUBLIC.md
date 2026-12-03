@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/perf-jobs-public",
   "claimId": "d86590ff-58d3-4aa2-8c05-0b2c7b7929d2",
   "startedAt": "2026-12-03T14:38:06.6068256+05:00",
-  "updatedAt": "2026-12-04T00:47:37.0820040+05:00",
+  "updatedAt": "2026-12-04T00:49:38.1111370+05:00",
   "completedAt": null,
   "fixCount": 2,
   "relatedTaskIds": [],
@@ -81,6 +81,7 @@ Not established yet.
 - 2026-12-03T15:50:19.9492864+05:00 — Implementation done: 7 commits on perf/jobs-public (memory review and Zernio paging, hourly Plunk pass, first reports queued every minute with parallel free reads, branded form parallel reads, Smart Placement for cmo-public). High-risk Astra review started.
 - 2026-12-03T20:44:49.5605283+05:00 — Astra xhigh review, 2 rounds: font reads without an asset link return early; concurrency test holds the free reads until all start. Decisions now D913-D915 and D917 (D916 is main's). Pushed, ready.
 - 2026-12-04T00:47:37.0820040+05:00 — Task resumed.
+- 2026-12-04T00:49:38.1111370+05:00 — Stack cascade: merged part 7, docs only; pushed bf92ee20; tsc web and app pass.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

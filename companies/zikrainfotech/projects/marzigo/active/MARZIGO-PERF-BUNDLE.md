@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/perf-bundle",
   "claimId": "a973bee8-f780-4465-bc16-58438d2e485c",
   "startedAt": "2026-12-03T14:37:21.1087579+05:00",
-  "updatedAt": "2026-12-04T00:45:59.6503677+05:00",
+  "updatedAt": "2026-12-04T00:49:26.1243577+05:00",
   "completedAt": null,
   "fixCount": 1,
   "relatedTaskIds": [],
@@ -78,6 +78,7 @@ Not established yet.
 - 2026-12-03T15:30:23.1225892+05:00 — Implementation done: 7 commits on perf/bundle (settings tabs module, lazy routes and shell, boot preload, lazy consent, loop-safe reload, lazy command menu, smaller logos, lazy staff console). First-page JS gzip 520.2 kB before; after Home 348.6, Connections 340.8, Library 304.6, sign-in 239.6, consent 235.1. Logos 244 kB to 14 kB. Astra high review started.
 - 2026-12-03T20:44:36.8995446+05:00 — Astra xhigh review, 2 rounds: missing page code shows manual reload; Escape cancels a pending menu open without closing the dialog underneath; status line stays mounted. Decisions now D904-D908. Pushed, ready.
 - 2026-12-04T00:45:59.6503677+05:00 — Task resumed.
+- 2026-12-04T00:49:26.1243577+05:00 — Stack cascade: merged part 5; main's Videos pages load on demand (storyboard via withChunks); pushed 5f9bd9b7; tsc, router and nav tests pass.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

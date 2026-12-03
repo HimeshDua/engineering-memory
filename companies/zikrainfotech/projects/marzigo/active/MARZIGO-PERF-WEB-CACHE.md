@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/perf-web-cache",
   "claimId": "f72aac7a-4880-44f7-a338-f46eedb82fe7",
   "startedAt": "2026-12-03T14:36:52.9427542+05:00",
-  "updatedAt": "2026-12-03T19:40:06Z",
+  "updatedAt": "2026-12-04T00:49:19.5252256+05:00",
   "completedAt": null,
   "fixCount": 1,
   "relatedTaskIds": [],
@@ -80,6 +80,7 @@ Not established yet.
 - 2026-12-03T20:44:28.2200992+05:00 — Astra xhigh review, 2 rounds plus recheck: one balance source with in-flight status reads cancelled before rereading; switch replies set only their area; connect writes invalidate Connections, Catalog and apps. Branch carries part 1 for the billing status route. Decisions now D898-D903. Pushed, ready.
 - 2026-12-04T00:17:28.3825973+05:00 — Task resumed.
 - 2026-12-04T00:20:04.9122002+05:00 — Folded the umbrella UX and common-states work in (8 commits): more prefetch, Context/Memory/Team cached, 3 s freshness, useReadFailure, error cards, write guards, 401 session recheck; merged main; pushed 3c8c79d6.
+- 2026-12-04T00:49:19.5252256+05:00 — Stack cascade: merged part 4; app-shell, session, contacts and context took the umbrella versions; old D877 to D880 copies dropped; pushed e83b83c8; tsc, biome and 52 tests pass.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

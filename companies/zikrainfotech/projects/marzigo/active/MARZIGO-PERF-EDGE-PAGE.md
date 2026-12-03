@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/perf-edge-page",
   "claimId": "e80e6a2c-d540-4c2f-bb76-97237ee8dc1e",
   "startedAt": "2026-12-03T14:32:12.3332449+05:00",
-  "updatedAt": "2026-12-04T00:43:29.2869101+05:00",
+  "updatedAt": "2026-12-04T00:49:04.0073018+05:00",
   "completedAt": null,
   "fixCount": 1,
   "relatedTaskIds": [],
@@ -79,6 +79,7 @@ Not established yet.
 - 2026-12-03T15:09:36.2174249+05:00 — Himesh dashboard steps before release: Transform Rule cmo-app version affinity (header Cloudflare-Workers-Version-Key = ip.src, not /health); confirm D1 region of the 3 production databases is North America.
 - 2026-12-03T20:44:15.3962537+05:00 — Astra xhigh review, 2 rounds: one business switch at a time with the server deciding the shell; e2e waits for both early reads. Decisions now D886-D890. Pushed, ready.
 - 2026-12-04T00:43:29.2869101+05:00 — Task resumed.
+- 2026-12-04T00:49:04.0073018+05:00 — Stack cascade: merged part 2 (parts 1 and 2 with main), docs only; pushed 84689df1; tsc web and app pass.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

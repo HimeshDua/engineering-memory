@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/perf-mcp",
   "claimId": "5784ca97-0fa6-4408-b008-0f274a840dd5",
   "startedAt": "2026-12-03T14:37:43.3282517+05:00",
-  "updatedAt": "2026-12-04T00:46:46.1452000+05:00",
+  "updatedAt": "2026-12-04T00:49:32.5681260+05:00",
   "completedAt": null,
   "fixCount": 1,
   "relatedTaskIds": [],
@@ -79,6 +79,7 @@ Not established yet.
 - 2026-12-03T16:03:22.0963504+05:00 — Follow-up: Connections and Catalog routes do not pass cacheMs yet, so only MCP uses the release cache; wire them after WS5 and WS7 both land (decision 14).
 - 2026-12-03T20:44:42.8215079+05:00 — Astra xhigh review, 2 rounds plus recheck: flags re-read when the batch snapshot passes 30 s; 429 returns at once with metrics after the reply; a failed industry lookup never replaces a saved category. Decisions now D909-D912. Pushed, ready, CI green before the last main merge.
 - 2026-12-04T00:46:46.1452000+05:00 — Task resumed.
+- 2026-12-04T00:49:32.5681260+05:00 — Stack cascade: merged part 6, docs only; pushed 4bf668dc; tsc web and app pass.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/perf-db",
   "claimId": "0ce2b03f-dc4f-4f06-af00-79b19a058ddc",
   "startedAt": "2026-12-03T14:32:42.9684796+05:00",
-  "updatedAt": "2026-12-04T00:42:54.8039337+05:00",
+  "updatedAt": "2026-12-04T00:48:59.1192215+05:00",
   "completedAt": null,
   "fixCount": 1,
   "relatedTaskIds": [],
@@ -67,6 +67,7 @@ Not established yet.
 <!-- engineering-memory:verification:start -->
 - One file at a time: core answered-index 3, list-plan 2, page-plan 1, projection-lag 1, library-page 1, library 46, library-folders 24; db perf-indexes 3, schema 58, journal 4, expand-only 4; app files-uploads 12/12. db, core, app typecheck 0; Biome clean. DB-01 plan-phase figure 19,960 ms to 22 ms.
 - High-risk Astra review (213 s): no real issues. Probes: all 3 migration chains apply, drizzle-kit generates no further diff, both approval lookups and wallet spend use the new indexes, contacts paging correct with ties, nulls, deleted and merged rows, PRAGMA optimize supported by D1. Gap: projection-lag test does not overlap writes with the job.
+- Cascade: db package tests 137 pass, migrations:check pass, drizzle-kit check pass, rename SQL tested twice on SQLite; CI skills build test timed out (flake, passes locally), failed jobs re-run.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -78,6 +79,7 @@ Not established yet.
 - 2026-12-03T19:18:36.7098699+05:00 — PR #578 Astra xhigh review: round 1 one low test gap (overlap test did not race), fixed 57b1301e; round 2 merge-ready, no real issues.
 - 2026-12-03T20:44:06.9053339+05:00 — Astra xhigh review, 2 rounds: one low fixed, round 2 clean. Decisions now D881-D885. Pushed, ready.
 - 2026-12-04T00:42:54.8039337+05:00 — Task resumed.
+- 2026-12-04T00:48:52.9799245+05:00 — Stack cascade: merged part 1 with main; core index migration renumbered 0086 to 0087 since main took 0086; shared Preview tracker rename added to reconcile-preview-core-renames.sql; pushed 66f7dbc1.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
