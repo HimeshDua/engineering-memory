@@ -8,9 +8,9 @@
 - Related tasks: None
 - Branch: `github/site-connection-states`
 - Worktree: `/home/hems/projects/marzigo/.claude/worktrees/site-connection-states`
-- Change request: github #562 (draft): https://github.com/marzigo/marzigo/pull/562
-- Fixes recorded: 1
-- Updated: 2026-12-03T14:28:31.2939571+05:00
+- Change request: github #562 (open): https://github.com/marzigo/marzigo/pull/562
+- Fixes recorded: 2
+- Updated: 2026-12-03T14:58:14.7758742+05:00
 
 ## THECMO-188: Report filtering
 
@@ -20,7 +20,17 @@
 - Worktree: `/home/hems/projects/marzigo/.claude/worktrees/first-report-card`
 - Change request: github #556 (open): https://github.com/marzigo/marzigo/pull/556
 - Fixes recorded: 3
-- Updated: 2026-12-02T20:12:54Z
+- Updated: 2026-12-03T09:57:16Z
+
+## MARZIGO-PERF-WEB-CACHE: Speed: query cache and prefetch for app screens
+
+- Status: In Progress
+- Related tasks: None
+- Branch: `perf/web-cache`
+- Worktree: `/home/hems/projects/marzigo/.claude/worktrees/perf-web-cache`
+- Change request: Not opened
+- Fixes recorded: 0
+- Updated: 2026-12-03T14:57:15.8371515+05:00
 
 ## GITHUB-EMPTY-PICKER: GitHub picker: clear empty state and no Connect loop
 
@@ -30,7 +40,7 @@
 - Worktree: `/home/hems/projects/marzigo/.claude/worktrees/github-empty-picker`
 - Change request: github #558 (open): https://github.com/marzigo/marzigo/pull/558
 - Fixes recorded: 0
-- Updated: 2026-12-02T20:11:07Z
+- Updated: 2026-12-03T09:57:05Z
 
 ## GITHUB-INSTALL-REQUEST: GitHub: show waiting for approval after an install request
 
@@ -40,7 +50,97 @@
 - Worktree: `/home/hems/projects/marzigo/.claude/worktrees/github-install-request`
 - Change request: github #559 (open): https://github.com/marzigo/marzigo/pull/559
 - Fixes recorded: 0
-- Updated: 2026-12-02T18:56:18Z
+- Updated: 2026-12-03T09:56:14Z
+
+## MARZIGO-PERF-RENDER: Speed: content appears in place
+
+- Status: In Progress
+- Related tasks: None
+- Branch: `perf/render`
+- Worktree: `/home/hems/projects/marzigo/.claude/worktrees/perf-render`
+- Change request: Not opened
+- Fixes recorded: 0
+- Updated: 2026-12-03T14:54:49.7649344+05:00
+
+## MARZIGO-PERF-JOBS-PUBLIC: Speed: jobs paging and parallel public form reads
+
+- Status: In Progress
+- Related tasks: None
+- Branch: `perf/jobs-public`
+- Worktree: `/home/hems/projects/marzigo/.claude/worktrees/perf-jobs-public`
+- Change request: Not opened
+- Fixes recorded: 0
+- Updated: 2026-12-03T14:53:59.6582496+05:00
+
+## MARZIGO-PERF-MCP: Speed: batched MCP reads and short catalog cache
+
+- Status: In Progress
+- Related tasks: None
+- Branch: `perf/mcp`
+- Worktree: `/home/hems/projects/marzigo/.claude/worktrees/perf-mcp`
+- Change request: Not opened
+- Fixes recorded: 0
+- Updated: 2026-12-03T14:53:54.0951387+05:00
+
+## MARZIGO-PERF-BUNDLE: Speed: split the web bundle and lazy routes
+
+- Status: In Progress
+- Related tasks: None
+- Branch: `perf/bundle`
+- Worktree: `/home/hems/projects/marzigo/.claude/worktrees/perf-bundle`
+- Change request: Not opened
+- Fixes recorded: 0
+- Updated: 2026-12-03T14:53:45.9898550+05:00
+
+## MARZIGO-PERF-DB: Speed: Activity query and measured indexes
+
+- Status: In Progress
+- Related tasks: None
+- Branch: `perf/db`
+- Worktree: `/home/hems/projects/marzigo/.claude/worktrees/perf-db`
+- Change request: Not opened
+- Fixes recorded: 0
+- Updated: 2026-12-03T14:53:31.2007095+05:00
+
+## MARZIGO-PERF-EDGE-PAGE: Speed: app page from the edge with an early session read
+
+- Status: In Progress
+- Related tasks: None
+- Branch: `perf/edge-page`
+- Worktree: `/home/hems/projects/marzigo/.claude/worktrees/perf-edge-page`
+- Change request: Not opened
+- Fixes recorded: 0
+- Updated: 2026-12-03T14:53:14.7726284+05:00
+
+## MARZIGO-PERF-API-CHAIN: Speed: shorter server chain per request
+
+- Status: In Progress
+- Related tasks: None
+- Branch: `perf/api-chain`
+- Worktree: `/home/hems/projects/marzigo/.claude/worktrees/perf-api-chain`
+- Change request: Not opened
+- Fixes recorded: 0
+- Updated: 2026-12-03T14:53:04.5746828+05:00
+
+## THECMO-190: Improve the Performance of Marzigo and MCP calls
+
+- Status: In Progress
+- Related tasks: None
+- Branch: `perf/speed-sprint`
+- Worktree: `/home/hems/projects/marzigo/.claude/worktrees/perf-speed-sprint`
+- Change request: Not opened
+- Fixes recorded: 0
+- Updated: 2026-12-03T14:52:55.3094218+05:00
+
+## MARZIGO-HOST-OF: One shared bare-host helper in place of six copies
+
+- Status: Change Open
+- Related tasks: None
+- Branch: `refactor/host-helper`
+- Worktree: `/home/hems/projects/marzigo/.claude/worktrees/host-helper`
+- Change request: github #569 (open): https://github.com/marzigo/marzigo/pull/569
+- Fixes recorded: 0
+- Updated: 2026-12-03T09:50:29Z
 
 ## MARZIGO-CI-RUNNERS: Move Marzigo CI from Blacksmith to AWS runners
 

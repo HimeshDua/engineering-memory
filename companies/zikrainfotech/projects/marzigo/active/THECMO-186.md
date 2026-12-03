@@ -11,20 +11,20 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/site-connection-states",
   "claimId": "896496c0-3516-49c2-9730-3469c0dd0855",
   "startedAt": "2026-12-02T23:39:37.4862147+05:00",
-  "updatedAt": "2026-12-03T14:28:31.2939571+05:00",
+  "updatedAt": "2026-12-03T14:58:14.7758742+05:00",
   "completedAt": null,
-  "fixCount": 1,
+  "fixCount": 2,
   "relatedTaskIds": [],
   "overlapDecision": "Release 1 of THECMO-186: AI-side states, links, skill, routing; stacks on PR 558 (page) and leaves PR 559/561 (Later)",
   "changeRequest": {
     "provider": "github",
     "id": "562",
     "url": "https://github.com/marzigo/marzigo/pull/562",
-    "state": "draft",
-    "isDraft": true,
+    "state": "open",
+    "isDraft": false,
     "sourceBranch": "github/site-connection-states",
     "title": "Website connection states for the AI (THECMO-186 release 1)",
-    "updatedAt": "2026-12-02T20:16:24Z",
+    "updatedAt": "2026-12-03T09:57:41Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -56,6 +56,7 @@ Not established yet.
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
 1. Review fix: the GitHub sign-in grant is read only for the person who made it; API keys read none (P1 privacy).,Review fix: lost_access when GitHub takes the website repository out while other picks stay.,Review fix: a GitHub outage stays vendor_error; no_repository no longer forces lost_access.,Review fix: installed_no_site wording matches the picker (Marzigo cannot see the website) with one link.
+2. Review 3 (Astra high): a moved repository (HTTP 3xx) is lost access, not an outage; a builder site gets no connect_url. Tests added in site-tools (8 pass).
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files

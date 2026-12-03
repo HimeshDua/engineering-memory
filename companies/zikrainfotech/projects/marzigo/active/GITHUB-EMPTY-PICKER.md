@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/github-empty-picker",
   "claimId": "e824a62a-9ad4-42e5-89ef-9dda60110239",
   "startedAt": "2026-12-02T21:34:19.2695145+05:00",
-  "updatedAt": "2026-12-02T20:11:07Z",
+  "updatedAt": "2026-12-03T09:57:05Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "github/empty-picker",
     "title": "GitHub picker: say when an account has no repository (D858)",
-    "updatedAt": "2026-12-02T20:11:07Z",
+    "updatedAt": "2026-12-03T09:57:05Z",
     "mergedAt": null,
     "closedAt": null
   }

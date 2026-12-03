@@ -1,0 +1,70 @@
+<!-- engineering-memory:metadata:start
+{
+  "schemaVersion": 1,
+  "companyId": "zikrainfotech",
+  "projectId": "marzigo",
+  "taskId": "THECMO-190",
+  "title": "Improve the Performance of Marzigo and MCP calls",
+  "status": "in_progress",
+  "repositoryKey": "github.com/marzigo/marzigo",
+  "branch": "perf/speed-sprint",
+  "worktree": "/home/hems/projects/marzigo/.claude/worktrees/perf-speed-sprint",
+  "claimId": "45a83eb4-1920-4faf-8cd4-42a9f8f0bc68",
+  "startedAt": "2026-12-03T14:51:40.1687112+05:00",
+  "updatedAt": "2026-12-03T14:52:55.3094218+05:00",
+  "completedAt": null,
+  "fixCount": 0,
+  "relatedTaskIds": [],
+  "overlapDecision": "x",
+  "changeRequest": null
+}
+engineering-memory:metadata:end -->
+
+# THECMO-190: Improve the Performance of Marzigo and MCP calls
+
+## Summary
+<!-- engineering-memory:summary:start -->
+Marzigo app pages and MCP tool calls get faster for US customers: edge-served app page, cached screens, no entrance staggers, smaller first bundle, shorter server and MCP request chains, new indexes and faster jobs.
+<!-- engineering-memory:summary:end -->
+
+## Problem
+<!-- engineering-memory:problem:start -->
+Pages and MCP calls wait on distance times serial steps: entrance animations, uncached screens, serial requests, a 525 KB single bundle, slow queries, MCP fixed costs and late jobs (perf audit 2026-12-02, 117 findings).
+<!-- engineering-memory:problem:end -->
+
+## Root cause
+<!-- engineering-memory:root-cause:start -->
+Not established yet.
+<!-- engineering-memory:root-cause:end -->
+
+## Decisions
+<!-- engineering-memory:decisions:start -->
+- None recorded.
+<!-- engineering-memory:decisions:end -->
+
+## Fixes delivered
+<!-- engineering-memory:fixes:start -->
+No fixes recorded yet.
+<!-- engineering-memory:fixes:end -->
+
+## Affected behavior and files
+<!-- engineering-memory:affected:start -->
+- None recorded.
+<!-- engineering-memory:affected:end -->
+
+## Verification performed
+<!-- engineering-memory:verification:start -->
+- None performed yet.
+<!-- engineering-memory:verification:end -->
+
+## Progress and handoff
+<!-- engineering-memory:progress:start -->
+- 2026-12-03T14:51:40.1687112+05:00 — Task claimed.
+- 2026-12-03T14:52:47.4708210+05:00 — Parent ticket created 2026-12-03 at Himesh's request. Overlap note at claim was a placeholder; real reason: this record owns only the umbrella branch, the 8 MARZIGO-PERF records are its split workstreams, and PRs 537 and 559 are unrelated.
+- 2026-12-03T14:52:55.3094218+05:00 — Status: WS3 render done (7 commits, review run); WS5, WS1, WS6, WS2, WS7 implementing; WS4 and WS8 waiting for a slot. Nothing pushed.
+<!-- engineering-memory:progress:end -->
+
+## Change-request description
+<!-- engineering-memory:change-description:start -->
+Umbrella branch perf/speed-sprint merges 8 split workstreams, each with its own record and draft PR: MARZIGO-PERF-API-CHAIN, -DB, -EDGE-PAGE, -RENDER, -WEB-CACHE, -BUNDLE, -MCP, -JOBS-PUBLIC (merge order). Plan: .tmp/perf-audit/impl-plan/00-PLAN.md; proposal https://claude.ai/artifact/G8HXKaEEUsXnkDLTUNZpVz.
+<!-- engineering-memory:change-description:end -->
