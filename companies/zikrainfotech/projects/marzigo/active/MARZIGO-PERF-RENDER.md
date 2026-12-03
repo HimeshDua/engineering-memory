@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/perf-render",
   "claimId": "6d989379-e524-4194-a08e-713ba2cc6c3a",
   "startedAt": "2026-12-03T14:32:28.7334429+05:00",
-  "updatedAt": "2026-12-03T14:54:49.7649344+05:00",
+  "updatedAt": "2026-12-03T14:59:29.3599933+05:00",
   "completedAt": null,
-  "fixCount": 0,
+  "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "Different work: PR 537 is website text edits (D789) and PR 559 is the GitHub install request (D859). Shared only docs/decisions.md, docs/progress.md and keyword matches; this is the performance sprint from the 2026-12-02 audit.",
   "changeRequest": null
@@ -44,7 +44,7 @@ Not established yet.
 
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
-No fixes recorded yet.
+1. Review fix ce0a9db1: a sign-out before PostHog loads clears the stored person (localStorage, cookies on parent domains) and drops queued events; queued page views survive a navigation via sessionStorage (cap 50); uncaught errors and rejections before load are queued once.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -56,6 +56,7 @@ No fixes recorded yet.
 <!-- engineering-memory:verification:start -->
 - Unit tests one file at a time: ui motion 4/4, soft-glass 32/32; web format 4/4, billing 17/17, console-team 17/17, analytics 5/5, analytics-pageview 1/1, analytics-idle 1/1, business-link-search 3/3, link-business 4/4. Typecheck ui, web and tests exit 0; Biome clean on touched files.
 - Astra high review (second-opinion, 127 s): 2 real issues in the idle PostHog start: a reset before load is lost on navigation, and errors during the delay are not captured. Fix sent to the implementer; no other defects found.
+- After the review fix: analytics-unload 3/3 (new, failed first), analytics-idle 1/1, analytics-pageview 1/1, analytics 5/5; @cmo/web typecheck 0; Biome clean. Lead read the diff.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff

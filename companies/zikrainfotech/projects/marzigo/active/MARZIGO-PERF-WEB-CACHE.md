@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/perf-web-cache",
   "claimId": "f72aac7a-4880-44f7-a338-f46eedb82fe7",
   "startedAt": "2026-12-03T14:36:52.9427542+05:00",
-  "updatedAt": "2026-12-03T14:57:15.8371515+05:00",
+  "updatedAt": "2026-12-03T15:12:18.3513039+05:00",
   "completedAt": null,
-  "fixCount": 0,
+  "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "Speed sprint workstream from the 2026-12-02 perf audit; PR 537 (site edits, policy.ts) and PR 559 (GitHub install request) change different behaviour, and this branch only adds caching, batching or paging",
   "changeRequest": null
@@ -44,7 +44,7 @@ Not established yet.
 
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
-No fixes recorded yet.
+1. Review fixes c03ecccd, 0fdec035, eeaba902 + dcd5909b, 6de8cba4: a failed switch rolls back only its own area on current data; the last settled switch reloads Connections and Catalog; Show more is disabled while the list fetches; Billing's read and session balance changes refresh the sidebar balance (D878).
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -55,6 +55,8 @@ No fixes recorded yet.
 ## Verification performed
 <!-- engineering-memory:verification:start -->
 - Unit tests one file at a time: queries 4, reads 8, switches 2, prefetch 3, connections 3, apps 26, catalog-filters 10, billing 10, getting-started 19; typecheck @cmo/web and tests clean; Biome clean on touched files.
+- Astra high review (258 s): 5 real issues. P1 cached Connections data survives a person change (fix in WS1 session.tsx, merges first); P2 overlapping toggle rollback, late read overwriting a toggle, Show more during refresh, stale sidebar balance (fixes sent to the implementer).
+- After review fixes: switches 4, leads 2, wallet 2, reads 8, billing 10, getting-started 19, catalog-filters 10 pass one file at a time; @cmo/web typecheck and Biome clean. Lead read the switch and wallet code. P1 person-change fix landed on WS1 (0491ac24).
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
