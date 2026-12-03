@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/z360-handoff",
   "claimId": "dfb0e0df-81fb-4ec6-9c63-902c791b9de9",
   "startedAt": "2026-12-03T19:19:10.8591703+05:00",
-  "updatedAt": "2026-12-03T14:55:42Z",
+  "updatedAt": "2026-12-03T20:01:19.9696561+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -74,6 +74,7 @@ No fixes recorded yet.
 <!-- engineering-memory:progress:start -->
 - 2026-12-03T19:19:10.8591703+05:00 — Task claimed.
 - 2026-12-03T19:57:14.3044409+05:00 — PR 588 marked ready after two Astra reviews; webhook repeat bug (effects before event id check) spun off as a separate code task
+- 2026-12-03T20:01:19.9696561+05:00 — PR 588 ready and mergeable (CLEAN); CI skips docs-only changes, only the Proof check ran and skipped; waiting for a reviewer and merge
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

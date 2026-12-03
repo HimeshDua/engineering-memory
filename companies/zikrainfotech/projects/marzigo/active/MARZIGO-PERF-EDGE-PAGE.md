@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/perf-edge-page",
   "claimId": "e80e6a2c-d540-4c2f-bb76-97237ee8dc1e",
   "startedAt": "2026-12-03T14:32:12.3332449+05:00",
-  "updatedAt": "2026-12-03T13:42:38Z",
+  "updatedAt": "2026-12-03T15:00:47Z",
   "completedAt": null,
   "fixCount": 1,
   "relatedTaskIds": [],
@@ -20,11 +20,11 @@
     "provider": "github",
     "id": "579",
     "url": "https://github.com/marzigo/marzigo/pull/579",
-    "state": "draft",
-    "isDraft": true,
+    "state": "open",
+    "isDraft": false,
     "sourceBranch": "perf/edge-page",
     "title": "[3/8] THECMO-190: App shell served from the edge, early session read, build files cached a year",
-    "updatedAt": "2026-12-03T13:42:38Z",
+    "updatedAt": "2026-12-03T15:00:47Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -90,6 +90,7 @@ THECMO-190, part 3 of 8 of the speed sprint. The umbrella #576 holds the whole c
 - **Early session read.** The shell's inline script starts `/api/businesses` and `/api/auth-config` while the app's script downloads.
   - `apps/web/src/lib/early.ts` hands each response to its first caller only, within 10 s. A network failure resolves to null, so the caller reads again.
   - No session data goes into the HTML; it stays a static file.
+  - A business switch shows at once. Only one switch runs at a time, and the server's answer decides what the shell shows.
 - **Build files cached a year.** Hashed files (`/app/assets/*`, `/_astro/*`) get `immutable` through one `_headers` rule each, up to Cloudflare's 100 rule limit.
   - The files the shell's `index.html` names come first, then styles, fonts and the other scripts.
   - The build stops if a file the shell names gets no rule.
@@ -108,7 +109,7 @@ THECMO-190, part 3 of 8 of the speed sprint. The umbrella #576 holds the whole c
 - Himesh confirms the exact D1 region in the Cloudflare dashboard.
 - The `full-e2e` label is on, because every `/app` page loads through the new shell.
 
-Decisions D885 to D889 in `docs/decisions.md`.
+Decisions D886 to D890 in `docs/decisions.md`.
 
 <!-- codesmith:footer -->
 ---
@@ -117,4 +118,5 @@ Decisions D885 to D889 in `docs/decisions.md`.
 
 <!-- codesmith:autofix:disabled -->
 <!-- /codesmith:footer -->
+
 <!-- engineering-memory:change-description:end -->
