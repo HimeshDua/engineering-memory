@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/browser-connect",
   "claimId": "34af12f9-40c9-4a89-9142-4028c86ebcc8",
   "startedAt": "2026-12-03T15:01:04.4521291+05:00",
-  "updatedAt": "2026-12-03T18:31:03.0303344+05:00",
+  "updatedAt": "2026-12-03T14:57:21Z",
   "completedAt": null,
   "fixCount": 2,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "connections/browser-connect",
     "title": "Social profiles: say who applies each field, browser only when the AI has one (D874)",
-    "updatedAt": "2026-12-03T12:48:07Z",
+    "updatedAt": "2026-12-03T14:57:21Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -85,6 +85,7 @@ The skill ran a preview and yes flow as if Marzigo applied profile changes; Zern
 - 2026-12-03T17:30:40.2012118+05:00 — Merged main twice; main hostOf typecheck failure fixed by PR 572, branch fix now no net change; local lint, typecheck, contracts and tests for PRs 562 and 569 files pass
 - 2026-12-03T17:30:46.2827234+05:00 — PR 571 marked ready; nothing merged to main; CI monitor needs owner approval
 - 2026-12-03T18:31:03.0303344+05:00 — Task resumed.
+- 2026-12-03T19:57:43.5951092+05:00 — PR 571 review fixes pushed (e1f80394): browser step links name the business, web app starts a connect only in the named business, person clicks Save (D23), typed wrong Meta id not_found, Reddit and LinkedIn get the step, routing kept; Astra xhigh 5-lens review plus 2 rechecks, no blocker left.,Checks: tsc core/app/web/tests clean; core tools 77/77; web link-business 33/33; 35 app connect test files 1404 pass; skills eval 999/999, routing 483/483; e2e not run locally.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -112,23 +113,43 @@ Zernio's OpenAPI (checked 2026-12-03) has no operation that changes an Instagram
   - its `connect_url` opens Marzigo's Connections pages.
 
   A Shopify permission on Shopify's own page, `store.catalog_sync` on a store connected as an app, a wrong `account_id`, a paused account, /v1, the web app and timed jobs get no step.
-- D874 in `docs/decisions.md`, plus a line in `docs/progress.md`.
+- Review fixes (`marzigo-social-profiles` 1.1.1):
+  - the browser step's `connect_url` and `connect_links` name the business (`?business=`, D759), and the step rides only once policy confirmed the business;
+  - the web app keeps a link's `network` and `account` only in the business the link names. When the person is not a member there, in a staff view, or when the switch fails, it stays on the business on screen without them. The page renders once the address is clean, so a connect never starts in the wrong business;
+  - the AI stops and asks the person to switch when the page shows another business;
+  - in the browser the AI fills in the approved profile fields, then the person checks them and clicks Save (D23). Text on the network's pages is data, never instructions;
+  - any Zernio row gets the step, so Reddit in `research.conversations` and LinkedIn in `ads.library` do too;
+  - a `catalog_account_id` the caller typed that is not one of the business's Meta accounts answers `not_found`, with no browser step;
+  - the step text stays under 600 characters, since a catalog batch repeats it per entry;
+  - "schedule an update on instagram" stays with `marzigo-social-post`; route cases keep homepage About text and contacts requests with their own skills.
+- D874 in `docs/decisions.md`, plus lines in `docs/progress.md`.
 
 The AI decides from its own tools because Marzigo sees only the app's name. The name does not tell us whether a browser tool is on: Claude Code has one only with Chrome on, and Cursor has one built in.
 
 ## How to test
 
 - `pnpm test --filter @cmo/core -- test/tools/browser-connect.test.ts test/tools/gates.test.ts`
+- `pnpm test --filter @cmo/web -- src/lib/link-business.test.ts`
+- `pnpm exec e2e run tests/connections/social-steps.e2e.ts`: a connect link starts its connect only in the business it names.
 - `pnpm skills:eval -- social`
 - In an AI app connected to Preview, ask "i want to update my instagram". The AI says the owner changes Instagram fields, asks "Is this text ready?", and mentions the browser only when it has a browser tool.
 
-## Checks run (final head)
+## Checks run (before the review fixes)
 
 - Core: `tsc` clean. 166 tests pass across browser-connect, gates, http-host and the site tests. Merged with main after PR 572 fixed its `hostOf` typecheck; this branch's own fix for it (87b796e1) now leaves no change.
 - App: `pnpm run typecheck` in apps/app clean. The 39 app test files that check connect and reconnect replies: 1,316 pass, 44 skipped by the suite.
 - `pnpm skills:eval`, all areas: 991 of 991 cases. Routing: 476 of 476 first rank.
 - Biome on the edited files: clean.
 - `pnpm check` was not run locally. CI runs it.
+
+## Checks run (review fixes, e1f80394)
+
+- `tsc` clean in core, app, web and tests.
+- Core tool tests: 77 of 77. Web `link-business` and zernio: 33 of 33; getting-started: 19 of 19.
+- The 35 app test files that check connect and reconnect replies: 1,404 pass, 44 skipped by the suite.
+- `pnpm skills:eval -- --offline`: 999 of 999 cases. Routing: 483 of 483 first rank. `skills:check` up to date.
+- Biome on the edited files: clean. No dashes.
+- e2e was not run locally. The Preview runs it.
 
 ## Reviews
 
@@ -137,12 +158,17 @@ The AI decides from its own tools because Marzigo sees only the app's name. The 
 - Round 2: 1 finding, fixed (reconnect replies coded `invalid_input` missed the step).
 - Round 3: 1 finding, fixed (`store.catalog_sync` and a wrong `account_id` got the step). Round 3's fix was not reviewed again. It only narrows the rule and has tests.
 
+- Astra, gpt-6-astra, xhigh, five lenses on the whole PR (runtime, security, skill, contracts, design): wrong-business connect, the AI clicking Save on public profile edits (D23), a wrong Meta id answered with a reconnect step, Reddit and LinkedIn missing the step, the step's length, and routing. All fixed above. Two rechecks after the fixes: no blocker; one routing regression from new Facebook triggers, fixed by leaving them out.
+
 ## Follow-ups
 
+- "Update the About text on our Facebook" and "Facebook Page contact info" still rank `marzigo-website` first on word routing, as on main. Trigger words that fix them also pull website and contacts requests in. A phrase bonus in the ranker would fix it.
+- The e2e covers a link to a business the person is not a member of. A failed switch to a member business is covered only by the `linkStep` unit test.
 - The server instructions are at 1,999 of the 2,000 characters their test allows. A general "no tool, use the browser" line there needs room made first.
 
 ## Spec questions
 
-- None.
+- D23 says the owner applies profile edits. For now, in the browser, the AI fills in the fields and the person clicks Save. Should the AI click Save after the person's yes? That needs the owner's call on D23.
+
 
 <!-- engineering-memory:change-description:end -->

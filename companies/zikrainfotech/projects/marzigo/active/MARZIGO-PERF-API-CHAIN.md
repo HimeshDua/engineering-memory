@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/perf-api-chain",
   "claimId": "ef088531-2b6e-4983-a178-8114ca4e5605",
   "startedAt": "2026-12-03T14:31:59.0807649+05:00",
-  "updatedAt": "2026-12-03T13:40:12Z",
+  "updatedAt": "2026-12-03T14:53:55Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -20,11 +20,11 @@
     "provider": "github",
     "id": "577",
     "url": "https://github.com/marzigo/marzigo/pull/577",
-    "state": "draft",
-    "isDraft": true,
+    "state": "open",
+    "isDraft": false,
     "sourceBranch": "perf/api-chain",
     "title": "[1/8] THECMO-190: API answers sooner: role read beside the session, light balance read, Server-Timing",
-    "updatedAt": "2026-12-03T13:40:12Z",
+    "updatedAt": "2026-12-03T14:53:55Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -88,6 +88,7 @@ THECMO-190, part 1 of 8 of the speed sprint. The umbrella #576 holds the whole c
 - **Light balance read.** New `GET /api/billing/status` returns `{ balanceMicroUsd }` from one read. The shell polled the whole overview (about 22 statements) for that one number. Part 5 moves the sidebar to this route. The Wallet page keeps `/api/billing/overview`.
 - **Parallel reads.** Home, Connections and Catalog start their independent reads together.
 - **Usage copy after the reply.** Activity and Billing GETs copy pending usage with `waitUntil`, one page of up to 100 rows. The reply no longer waits for it. The every-minute job still copies the rest.
+- **Activity catches up.** Because the copy lands after the reply, Activity reads its list and totals again about 3 s after it opens, then every minute while the tab is visible.
 - **Server-Timing.** Signed-in `/api` replies carry auth, db (time and call count), handler and total. Anonymous callers, 401s and `/api/auth/*` get none.
 
 ## How to test
@@ -96,7 +97,7 @@ THECMO-190, part 1 of 8 of the speed sprint. The umbrella #576 holds the whole c
 - E2E: `pnpm exec e2e run tests/billing`
 - By hand on the Preview: sign in, open the browser's Network tab, and read the Server-Timing of any `/api` request. Signed out, the same request has none.
 
-Decisions D876 to D879 in `docs/decisions.md`.
+Decisions D877 to D880 in `docs/decisions.md`.
 
 <!-- codesmith:footer -->
 ---
@@ -105,4 +106,5 @@ Decisions D876 to D879 in `docs/decisions.md`.
 
 <!-- codesmith:autofix:disabled -->
 <!-- /codesmith:footer -->
+
 <!-- engineering-memory:change-description:end -->

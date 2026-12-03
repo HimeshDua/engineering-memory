@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/perf-db",
   "claimId": "0ce2b03f-dc4f-4f06-af00-79b19a058ddc",
   "startedAt": "2026-12-03T14:32:42.9684796+05:00",
-  "updatedAt": "2026-12-03T13:40:17Z",
+  "updatedAt": "2026-12-03T14:54:09Z",
   "completedAt": null,
   "fixCount": 1,
   "relatedTaskIds": [],
@@ -20,11 +20,11 @@
     "provider": "github",
     "id": "578",
     "url": "https://github.com/marzigo/marzigo/pull/578",
-    "state": "draft",
-    "isDraft": true,
+    "state": "open",
+    "isDraft": false,
     "sourceBranch": "perf/db",
     "title": "[2/8] THECMO-190: Database: indexes for Activity, Approvals, Contacts and Billing; Files runs one query",
-    "updatedAt": "2026-12-03T13:40:17Z",
+    "updatedAt": "2026-12-03T14:54:09Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -75,6 +75,7 @@ Not established yet.
 - 2026-12-03T14:41:48.0020651+05:00 — Plan WS6-db.md written and verified at 58398752 (.tmp/perf-audit/impl-plan/); Opus high implementer started in its worktree; one commit per task, no push.
 - 2026-12-03T14:53:31.2007095+05:00 — Part of parent ticket THECMO-190 (Improve the Performance of Marzigo and MCP calls).
 - 2026-12-03T15:24:40.1067985+05:00 — Implementation done: 9 commits on perf/db incl. a merge of origin/main 8c5776f3; migrations usage 0003, contacts 0007, core 0085 (PRAGMA optimize core only); Files list uses searchItemPage (API-08). drizzle-kit SQL for the 2 expression indexes fixed by hand. High-risk Astra review started.
+- 2026-12-03T19:18:36.7098699+05:00 — PR #578 Astra xhigh review: round 1 one low test gap (overlap test did not race), fixed 57b1301e; round 2 merge-ready, no real issues.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -99,7 +100,7 @@ THECMO-190, part 2 of 8 of the speed sprint. The umbrella #576 holds the whole c
 ## Follow-ups
 - After the deploy, check the plans on staging with EXPLAIN QUERY PLAN. The tests run without table statistics.
 
-Decisions D880 to D884 in `docs/decisions.md`.
+Decisions D881 to D885 in `docs/decisions.md`.
 
 <!-- codesmith:footer -->
 ---
@@ -108,4 +109,5 @@ Decisions D880 to D884 in `docs/decisions.md`.
 
 <!-- codesmith:autofix:disabled -->
 <!-- /codesmith:footer -->
+
 <!-- engineering-memory:change-description:end -->
