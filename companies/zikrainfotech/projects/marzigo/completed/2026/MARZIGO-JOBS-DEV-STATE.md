@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "MARZIGO-JOBS-DEV-STATE",
   "title": "Local usage log: cmo-jobs dev uses the shared local state",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "fix/jobs-dev-persist",
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/jobs-dev-persist",
   "claimId": "75cb4c7d-3aef-4cdd-9202-f1c71ea7dfd9",
   "startedAt": "2026-12-04T00:40:23.8200899+05:00",
-  "updatedAt": "2026-12-03T21:18:57Z",
-  "completedAt": null,
+  "updatedAt": "2026-12-03T21:35:39Z",
+  "completedAt": "2026-12-03T21:35:39Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "No open PR or active record edits apps/jobs/package.json; this is a one-line dev script fix",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "602",
     "url": "https://github.com/marzigo/marzigo/pull/602",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "fix/jobs-dev-persist",
     "title": "Local dev: cmo-jobs shares the local state, so Activity shows local calls (D928)",
-    "updatedAt": "2026-12-03T21:18:57Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-03T21:35:43Z",
+    "mergedAt": "2026-12-03T21:35:39Z",
+    "closedAt": "2026-12-03T21:35:39Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -74,6 +74,7 @@ No fixes recorded yet.
 - 2026-12-04T00:47:17.3483251+05:00 — Root cause: apps/jobs dev had no --persist-to, so the usage queue consumer wrote to an unmigrated local D1 (no such table: call_record) and messages went to the dead letter queue.
 - 2026-12-04T00:47:33.5466886+05:00 — Fix (D928): apps/jobs dev uses --persist-to ../../.wrangler/state like app and public; commit on fix/jobs-dev-persist, not pushed.
 - 2026-12-04T00:47:45.4317583+05:00 — Checks: ran app (8807) and jobs (8809) via their dev scripts; one usage.summary call landed in call_record, queue 1/1, no usage_write_failed, /api/activity listed it; biome clean.
+- 2026-12-03T21:35:39Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -109,7 +110,6 @@ None.
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1798919400&installation_model_id=444514&pr_number=602&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F602&variant=start_proof&signature=e334e11a43a3b666bd5fbcdd585831a534b5cbace3161407fc7f48b05de77353"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-start-proof-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-start-proof-v2-light.svg"><img alt="Start Proof" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-start-proof-v2-dark-3x.png" width="108" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/602?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->

@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "MARZIGO-IMAGE-LOAD-E2E",
   "title": "Image load e2e checks poll until the picture loads",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "fix/e2e-image-load-wait",
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/unruffled-goldwasser-92508e",
   "claimId": "e07087f5-b452-438b-b98c-9295430c51a6",
   "startedAt": "2026-12-04T02:12:58.2795796+05:00",
-  "updatedAt": "2026-12-04T02:29:12.0133173+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-03T21:38:50Z",
+  "completedAt": "2026-12-03T21:38:50Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Possible matches are other open PRs and the empty placeholder branch fix/e2e-image-load-poll from this task; no open PR changes the image load checks",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "610",
     "url": "https://github.com/marzigo/marzigo/pull/610",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "fix/e2e-image-load-wait",
     "title": "e2e: wait for images to load before checking them",
-    "updatedAt": "2026-12-03T21:18:13Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-03T21:38:53Z",
+    "mergedAt": "2026-12-03T21:38:50Z",
+    "closedAt": "2026-12-03T21:38:50Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -75,6 +75,8 @@ No fixes recorded yet.
 - 2026-12-04T02:18:30.8100835+05:00 — Pushed fix/e2e-image-load-wait and opened draft PR 610.
 - 2026-12-04T02:20:31.6699590+05:00 — Task rebound: Session hook allows edits only in the session worktree; the empty planned worktree was removed
 - 2026-12-04T02:29:12.0133173+05:00 — Codex review (gpt-6.2-sol, medium) of commit 1c7d0626: no findings; agrees full-logo, landing and uploads do not have the race.
+- 2026-12-04T02:39:07.8174509+05:00 — Check job passed on 1c7d0626; marked ready and squash merged PR 610 as 14fb3059. Preview, e2e and MCP Inspector did not run before merge.
+- 2026-12-03T21:38:50Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -103,7 +105,6 @@ None.
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1798924693&installation_model_id=444514&pr_number=610&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F610&variant=start_proof&signature=1e85bd7c3b27c2b4acda9f3b9e54050d673228e8d67c7bc168ee6eba8353b08c"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-start-proof-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-start-proof-v2-light.svg"><img alt="Start Proof" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-start-proof-v2-dark-3x.png" width="108" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/610?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
