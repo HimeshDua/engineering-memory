@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/zernio-value",
   "claimId": "5e89b186-85a1-41a4-b4f2-c9ded4723da1",
   "startedAt": "2026-12-04T00:14:13.4495810+05:00",
-  "updatedAt": "2026-12-03T19:46:54Z",
+  "updatedAt": "2026-12-04T01:21:20.6272695+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -76,6 +76,7 @@ No fixes recorded yet.
 - 2026-12-04T00:40:56.9857401+05:00 — PR 601 review (two gpt-6-astra xhigh passes, verified by lead): discount policy, tenancy and money clean (40 service scenarios, 1,443 ops diffed). 2 P2 (trends skill uses hashtag search for per-account baselines it cannot give; zernio.run description still says discounts are refused) and 3 P3 (store.discount_create ending steps miss the Composio route; offers skill does not route "end a discount"; hashtag 30 per 7 days limit not stated). Not posted, not fixed.
 - 2026-12-04T00:41:40.2513775+05:00 — Task resumed.
 - 2026-12-04T00:47:07.0232609+05:00 — Review fixes pushed as f1f3d4e3: zernio.run description allows ending a discount, store.discount_create admin fallback, trends hashtag search for topics only with the 30 per 7 days limit, offers routes end-a-discount (2 routing cases). Checks: contracts, skills:check, catalog 1858 pass, offline evals 100 percent routing.
+- 2026-12-04T01:21:20.6272695+05:00 — Merged main (597 and 598) into the branch as de96d625: kept both policy rule blocks and test blocks, zernio.run description keeps 597 text plus ending a discount, D924 after D923, generated files regenerated. Core policy 202, catalog 1858, app zernio.run and connector catalog 147 pass, core tsc clean.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

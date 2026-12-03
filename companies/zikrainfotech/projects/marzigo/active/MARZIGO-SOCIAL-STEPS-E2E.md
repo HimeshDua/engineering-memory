@@ -5,18 +5,29 @@
   "projectId": "marzigo",
   "taskId": "MARZIGO-SOCIAL-STEPS-E2E",
   "title": "social-steps e2e: a connect link that names the business starts its connect",
-  "status": "in_progress",
+  "status": "change_open",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "fix/social-steps-e2e",
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/social-steps-e2e",
   "claimId": "32e6d1b6-dcac-4b87-8c95-884b51d8ea04",
   "startedAt": "2026-12-04T01:08:38.2525187+05:00",
-  "updatedAt": "2026-12-04T01:18:31.2680552+05:00",
+  "updatedAt": "2026-12-03T20:22:20Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "No open PR touches the social test or social pages; this fixes a test broken on main since PR 571",
-  "changeRequest": null
+  "changeRequest": {
+    "provider": "github",
+    "id": "604",
+    "url": "https://github.com/marzigo/marzigo/pull/604",
+    "state": "draft",
+    "isDraft": true,
+    "sourceBranch": "fix/social-steps-e2e",
+    "title": "Fix social-steps e2e: read network from the router (D930)",
+    "updatedAt": "2026-12-03T20:22:20Z",
+    "mergedAt": null,
+    "closedAt": null
+  }
 }
 engineering-memory:metadata:end -->
 
@@ -65,5 +76,25 @@ No fixes recorded yet.
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
-Not created yet.
+## What changed
+A link from the AI that opens Social connections with a business and a network starts the connect again. `tests/connections/social-steps.e2e.ts` has failed since PR 571.
+
+Root cause: TanStack Router updates its own state at once, but writes the browser address one microtask later. After the shell removed `business`, `zernio.tsx` read `window.location`, still saw `business`, and waited for a change that had already happened. The connect never started.
+
+Fix (D930): the page reads `network` and `account` from the router location (`useRouterState`) and removes `network` through `router.history`, the same way the app shell removes `business`. The `biome-ignore` for `window.history` is gone.
+
+## How to test
+- `pnpm exec biome check apps/web/src/pages/zernio.tsx`, web `tsc`, `switch-guards` unit test (5 of 5).
+- e2e on a local stack built from this branch: `social-steps` 4 of 4, `zernio-connect` 13 of 13, `accounts` 2 of 2, `item-links` 2 of 2.
+- Before the fix, on a stack without it, the social-steps test ended on `/app/connections/social?network=instagram` with no connect.
+
+## Screenshots
+No visual change.
+
+## Follow-ups
+- `tests/files/item-links.e2e.ts` ("a Library link opens in its business and leaves the address clean") failed once locally, then passed 3 of 3 reruns, and passes on a stack without this change. It may be the same router timing in the app shell's `business` strip. Not changed here.
+
+## Spec questions
+None.
+
 <!-- engineering-memory:change-description:end -->

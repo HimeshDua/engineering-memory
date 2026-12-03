@@ -4,13 +4,23 @@
 
 ## MARZIGO-SOCIAL-STEPS-E2E: social-steps e2e: a connect link that names the business starts its connect
 
-- Status: In Progress
+- Status: Change Open
 - Related tasks: None
 - Branch: `fix/social-steps-e2e`
 - Worktree: `/home/hems/projects/marzigo/.claude/worktrees/social-steps-e2e`
-- Change request: Not opened
+- Change request: github #604 (draft): https://github.com/marzigo/marzigo/pull/604
 - Fixes recorded: 0
-- Updated: 2026-12-04T01:18:31.2680552+05:00
+- Updated: 2026-12-03T20:22:20Z
+
+## THECMO-187-VALUE: Zernio audit missed value: end a discount early, free Instagram competitor lookups
+
+- Status: Change Open
+- Related tasks: None
+- Branch: `feat/zernio-missed-value`
+- Worktree: `/home/hems/projects/marzigo/.claude/worktrees/zernio-value`
+- Change request: github #601 (draft): https://github.com/marzigo/marzigo/pull/601
+- Fixes recorded: 0
+- Updated: 2026-12-04T01:21:20.6272695+05:00
 
 ## THECMO-187-VALUE3: Zernio missed value: Meta call and message ads, Page images and greetings
 
@@ -131,16 +141,6 @@
 - Change request: github #577 (open): https://github.com/marzigo/marzigo/pull/577
 - Fixes recorded: 0
 - Updated: 2026-12-04T00:48:39.5988232+05:00
-
-## THECMO-187-VALUE: Zernio audit missed value: end a discount early, free Instagram competitor lookups
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `feat/zernio-missed-value`
-- Worktree: `/home/hems/projects/marzigo/.claude/worktrees/zernio-value`
-- Change request: github #601 (draft): https://github.com/marzigo/marzigo/pull/601
-- Fixes recorded: 0
-- Updated: 2026-12-03T19:46:54Z
 
 ## THECMO-185: CloudFlare Integration in Marzigo connectors
 

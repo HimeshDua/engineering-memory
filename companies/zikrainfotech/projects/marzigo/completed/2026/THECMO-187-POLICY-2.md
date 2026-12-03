@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/zernio-policy-2",
   "claimId": "e1205ef1-15f7-4851-8d84-6b7aa563158a",
   "startedAt": "2026-12-03T23:05:07.8087465+05:00",
-  "updatedAt": "2026-12-03T20:01:20Z",
+  "updatedAt": "2026-12-03T20:22:11Z",
   "completedAt": "2026-12-03T20:01:20Z",
-  "fixCount": 0,
+  "fixCount": 3,
   "relatedTaskIds": [],
   "overlapDecision": "Last zernio.run policy filter of the THECMO-187 audit: refusal hints, zernio.find near misses, metrics GETs. PR 594 merged; 596 and 597 touch other filters.",
   "changeRequest": {
@@ -35,37 +35,48 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Not recorded yet.
+zernio.run no longer sends the AI to tools that cannot set ad schedules or rules, opens free Metrics reads with one scope, and its finder says when results are only near matches.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
 <!-- engineering-memory:problem:start -->
-Not recorded yet.
+zernio.run refusals pointed to ads_edit or ads_budget for ad schedules and rules they cannot set, zernio.find showed near misses as matches, and safe Metrics reads were closed.
 <!-- engineering-memory:problem:end -->
 
 ## Root cause
 <!-- engineering-memory:root-cause:start -->
-Not established yet.
+Policy routes were written by path shape without checking the named tool's fields; the finder ranked a capped SQL candidate list by score only; the Metrics group was never opened.
 <!-- engineering-memory:root-cause:end -->
 
 ## Decisions
 <!-- engineering-memory:decisions:start -->
-- None recorded.
+- D923: schedules, busy-period budgets, ad rules and value rules are refused with no tool named.
+- Metrics reads send exactly one scope: the account when named, else the profile; post and conversation ids are refused there (social_analytics reads one post).
+- zernio.find ranks every candidate and checks every word; only catalog_search with no area may say Marzigo cannot do it.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
-No fixes recorded yet.
+1. Refusals with no tool, near-match note, Metrics reads open (a2031e09).
+2. Review fixes: one Metrics scope, rank every candidate, every-word check, narrow finds point to catalog_search (3c6aa1bd).
+3. Merged as 70019fdd.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
 <!-- engineering-memory:affected:start -->
-- None recorded.
+- packages/core/src/zernio-run/policy.ts, service.ts, catalog.ts, tiles.ts
+- apps/app/src/tools/zernio-run.ts, cmo.ts, registry/results.ts
+- packages/testing/src/handlers/zernio-run.ts
+- docs/decisions.md D923
 <!-- engineering-memory:affected:end -->
 
 ## Verification performed
 <!-- engineering-memory:verification:start -->
-- None performed yet.
+- Core policy tests 188 pass; app zernio.run and connector catalog 146 pass
+- Core and app tsc; Biome
+- Wide-search test fails on the old 300-row cap
+- Two gpt-6-astra xhigh review passes; Codex gpt-6.1-sol medium review of the fix found none
+- CI check job passed on 3c6aa1bd before merge
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff

@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/zernio-wording",
   "claimId": "b518bd12-85ca-405f-9c85-88b2b3687b9b",
   "startedAt": "2026-12-03T22:44:46.7865697+05:00",
-  "updatedAt": "2026-12-03T20:18:30Z",
+  "updatedAt": "2026-12-03T20:22:11Z",
   "completedAt": "2026-12-03T20:18:30Z",
-  "fixCount": 0,
+  "fixCount": 3,
   "relatedTaskIds": [],
   "overlapDecision": "Wording filter of the THECMO-187 audit; PR 596 changes only error handling in adapters/zernio, other open PRs do not touch catalog social/ads/reviews/local/zernio text or the social skills",
   "changeRequest": {
@@ -40,32 +40,43 @@ Tool and skill text now says only what the social, inbox, ads, reviews, local an
 
 ## Problem
 <!-- engineering-memory:problem:start -->
-Not recorded yet.
+Tool descriptions and skills promised things the tools refuse (evergreen reposting, LinkedIn mention replies, call ads, more inbox networks) and hid limits, so the AI got the owner's yes and then the call failed.
 <!-- engineering-memory:problem:end -->
 
 ## Root cause
 <!-- engineering-memory:root-cause:start -->
-Not established yet.
+Catalog and skill text was written from Zernio's feature list and never checked against Marzigo's handlers, network sets and input schemas.
 <!-- engineering-memory:root-cause:end -->
 
 ## Decisions
 <!-- engineering-memory:decisions:start -->
-- None recorded.
+- D922: text states only what the handler and adapter do; network counts come from networks.ts and inbox.ts.
+- Mention reads stay offered (kind_filter mentions works); mention replies stay off.
+- DM search is named for Facebook, Instagram and Telegram only, since Zernio searches only stored messages.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
-No fixes recorded yet.
+1. social.post, social.reply, social.inbox, ads.create and reviews.reply text matches the handlers (89e2fb0f).
+2. Review fixes: mention reads restored, DM search scope, per-network text dropped, routines recycle removed, delete limit, D920 refusals named, X fee in cost lines (3631ba23).
+3. Merged as 49ba8bed.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
 <!-- engineering-memory:affected:start -->
-- None recorded.
+- packages/catalog/families social, ads, local, reviews, zernio YAML and generated catalog and contracts
+- packages/catalog/src/tools/social.ts and ads.ts field descriptions
+- skills marzigo-social-post, social-inbox, routines, content-calendar, repurpose
+- docs/decisions.md D922
 <!-- engineering-memory:affected:end -->
 
 ## Verification performed
 <!-- engineering-memory:verification:start -->
-- None performed yet.
+- pnpm contracts no drift; pnpm skills:check up to date
+- Catalog tests 1832 pass; catalog tsc; Biome
+- Offline skill evals for social, routines, repurpose: all pass, routing 100 percent
+- Two gpt-6-astra xhigh review passes; findings fixed in 3631ba23
+- CI check job passed on 76e083c8 before merge
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
