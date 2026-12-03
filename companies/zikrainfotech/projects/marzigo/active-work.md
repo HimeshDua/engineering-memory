@@ -4,13 +4,13 @@
 
 ## MARZIGO-IMAGE-LOAD-E2E: Image load e2e checks poll until the picture loads
 
-- Status: In Progress
+- Status: Change Open
 - Related tasks: None
 - Branch: `fix/e2e-image-load-wait`
 - Worktree: `/home/hems/projects/marzigo/.claude/worktrees/fix-e2e-image-load-wait`
-- Change request: Not opened
+- Change request: github #610 (draft): https://github.com/marzigo/marzigo/pull/610
 - Fixes recorded: 0
-- Updated: 2026-12-04T02:17:05.5974376+05:00
+- Updated: 2026-12-04T02:18:30.8100835+05:00
 
 ## MARZIGO-TASK-BUDGET-FLAKE: Make the expired task budget test deterministic
 
