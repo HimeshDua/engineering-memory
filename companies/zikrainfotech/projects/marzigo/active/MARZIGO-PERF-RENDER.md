@@ -5,18 +5,29 @@
   "projectId": "marzigo",
   "taskId": "MARZIGO-PERF-RENDER",
   "title": "Speed: content appears in place",
-  "status": "in_progress",
+  "status": "change_open",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "perf/render",
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/perf-render",
   "claimId": "6d989379-e524-4194-a08e-713ba2cc6c3a",
   "startedAt": "2026-12-03T14:32:28.7334429+05:00",
-  "updatedAt": "2026-12-03T14:59:29.3599933+05:00",
+  "updatedAt": "2026-12-03T13:40:28Z",
   "completedAt": null,
   "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "Different work: PR 537 is website text edits (D789) and PR 559 is the GitHub install request (D859). Shared only docs/decisions.md, docs/progress.md and keyword matches; this is the performance sprint from the 2026-12-02 audit.",
-  "changeRequest": null
+  "changeRequest": {
+    "provider": "github",
+    "id": "580",
+    "url": "https://github.com/marzigo/marzigo/pull/580",
+    "state": "draft",
+    "isDraft": true,
+    "sourceBranch": "perf/render",
+    "title": "[4/8] THECMO-190: Content appears in place, flat overlays, PostHog on idle, cached formatters",
+    "updatedAt": "2026-12-03T13:40:28Z",
+    "mergedAt": null,
+    "closedAt": null
+  }
 }
 engineering-memory:metadata:end -->
 
@@ -69,5 +80,29 @@ Not established yet.
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
-Not created yet.
+THECMO-190, part 4 of 8 of the speed sprint. The umbrella #576 holds the whole change for review and never merges. The parts merge in order, 1 to 8.
+
+## What changed
+- **Content appears in place.** The `stagger` and `rise-stagger` utilities are gone. `animate-cmo-enter` and `animate-rise` are a 150 ms fade with no slide, and tab panels no longer fade on a switch. Loaded lists used to wait 0.4 to 2 s before the last row showed. The page wrapper keeps its one route fade, and reduced motion still turns motion off.
+- **Landing hero in place at first paint.** Blocks inside `.mz-hero` skip the blur, fade and rise, and the headline logos skip their spin. Sections below keep their reveal. Colours are unchanged.
+- **Flat overlays.** Sheets, dialogs, popovers and menus keep their near opaque fill with no backdrop blur. At 97 % opacity the blur was invisible but repainted the panel on every frame.
+- **Cached formatters.** Dates, amounts and relative times come from `@/lib/format`, with one cached `Intl` formatter per locale and options. That saves about 20 ms per render of a 50 row Contacts table.
+- **One page view per path.** Query string changes alone (a search keystroke, a filter) send no PostHog page view.
+- **PostHog loads when the browser is idle.** Its 96 kB gzip chunk loads after boot (at most 3 s). Events from before the load wait in a queue. A sign-out before the load clears the stored PostHog person. Page views queued at a navigation survive in session storage.
+
+## How to test
+- `pnpm --filter @cmo/web exec vitest run src/lib/format.test.ts src/lib/analytics-idle.test.ts src/lib/analytics-pageview.test.ts src/lib/analytics-unload.test.ts src/components/business-link-search.test.ts`
+- `pnpm --filter @cmo/ui exec vitest run src/motion.test.tsx src/soft-glass.test.tsx`
+- E2E: `pnpm exec e2e run tests/shell` and `pnpm exec e2e run tests/landing`
+- By hand on the Preview: open Contacts and Activity. Rows show at once, not one by one. Open a sheet: no blur behind it. Load the landing page: the hero is there at first paint.
+
+Decisions D890 to D896 in `docs/decisions.md`.
+
+<!-- codesmith:footer -->
+---
+<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1798897227&installation_model_id=444514&pr_number=580&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F580&variant=prove_it_works&signature=7813e1b466b2fa58a6e7c5530f42fa4280594e57e4369da4cc29fbc012ca132a"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-light.svg"><img alt="Prove it works" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark-3x.png" width="129" height="28"></picture></a>
+<sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/580?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
+
+<!-- codesmith:autofix:disabled -->
+<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->

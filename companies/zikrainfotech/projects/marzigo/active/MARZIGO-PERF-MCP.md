@@ -5,18 +5,29 @@
   "projectId": "marzigo",
   "taskId": "MARZIGO-PERF-MCP",
   "title": "Speed: batched MCP reads and short catalog cache",
-  "status": "in_progress",
+  "status": "change_open",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "perf/mcp",
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/perf-mcp",
   "claimId": "5784ca97-0fa6-4408-b008-0f274a840dd5",
   "startedAt": "2026-12-03T14:37:43.3282517+05:00",
-  "updatedAt": "2026-12-03T16:25:34.4692406+05:00",
+  "updatedAt": "2026-12-03T13:42:34Z",
   "completedAt": null,
   "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "Speed sprint workstream from the 2026-12-02 perf audit; PR 537 (site edits, policy.ts) and PR 559 (GitHub install request) change different behaviour, and this branch only adds caching, batching or paging",
-  "changeRequest": null
+  "changeRequest": {
+    "provider": "github",
+    "id": "584",
+    "url": "https://github.com/marzigo/marzigo/pull/584",
+    "state": "draft",
+    "isDraft": true,
+    "sourceBranch": "perf/mcp",
+    "title": "[7/8] THECMO-190: MCP calls answer sooner: one batch for access, usage sent after the reply, cached skills",
+    "updatedAt": "2026-12-03T13:42:34Z",
+    "mergedAt": null,
+    "closedAt": null
+  }
 }
 engineering-memory:metadata:end -->
 
@@ -70,5 +81,35 @@ Not established yet.
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
-Not created yet.
+THECMO-190, part 7 of 8 of the speed sprint. The umbrella #576 holds the whole change for review and never merges. The parts merge in order, 1 to 8.
+
+## What changed
+- **One batch for access.** An MCP request reads the person's businesses, the capability switches and the release flags in one D1 batch. The batch starts before the body is read and the rate limits are checked. If the batch fails, the separate reads run as before.
+- **Release flags cached 30 s.** One cache per isolate inside `loadReleaseState`, used only by callers that pass `cacheMs`. Local dev reads every time, and a failed read is never kept. A flag change, a kill switch included, can take up to 30 s to show on MCP. Membership and switches are still read on every request, and every call still runs `checkPolicy` live.
+- **Usage sent after the reply.** A tool call's usage message goes out with `waitUntil` and is tried twice. The ledger settles before the reply, so a lost message never changes a charge; it leaves a gap in Activity only. With no request running (a queue handler, a script), the call still waits for the send.
+- **Faster `marzigo_start`.**
+  - It reads the balance and caps with a narrow reader, in its first parallel group.
+  - It waits at most 250 ms for the Business Profile industry suggestion. A slower read finishes after the reply and fills the cache, so the next call shows it.
+  - A test pins the brief's money to `usage.summary`.
+- **Public skills cached.** The skills index and each public SKILL.md are kept in the data center's Cache API for 300 s. The cache key holds the origin, each skill's version and package hash, and the Worker version. Only a 200 is kept, and local dev keeps nothing.
+
+## How to test
+- `pnpm --filter @cmo/core exec vitest run test/tools/request-view.test.ts test/tools/deferred-usage.test.ts test/start-speed.test.ts test/catalog-search-index.test.ts`
+- `pnpm --filter @cmo/app exec vitest run test/connector/limits.test.ts test/skills/edge-cache.test.ts`
+- `pnpm contracts`
+- By hand on the Preview: connect an AI app, run `marzigo_start` and one paid tool. The call answers, and its row shows in Activity a moment later.
+
+## Follow-ups
+- After part 3 merges, `apps/app/src/skills/routes.ts` can read `c.env.CF_VERSION_METADATA` without its cast.
+- A usage message that fails both tries is logged, not resent. An outbox row the cron resends would close that gap. This gap existed before this change.
+
+Decisions D908 to D911 in `docs/decisions.md`.
+
+<!-- codesmith:footer -->
+---
+<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1798897354&installation_model_id=444514&pr_number=584&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F584&variant=run_proof&signature=93df19e4a04bc2b70b43c5eb493e32cce46bc1d945d4b3eb2ba1d6c3b77db5fb"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-run-proof-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-run-proof-v2-light.svg"><img alt="Run Proof" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-run-proof-v2-dark-3x.png" width="102" height="28"></picture></a>
+<sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/584?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
+
+<!-- codesmith:autofix:disabled -->
+<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->

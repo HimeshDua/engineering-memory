@@ -5,18 +5,29 @@
   "projectId": "marzigo",
   "taskId": "MARZIGO-PERF-DB",
   "title": "Speed: Activity query and measured indexes",
-  "status": "in_progress",
+  "status": "change_open",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "perf/db",
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/perf-db",
   "claimId": "0ce2b03f-dc4f-4f06-af00-79b19a058ddc",
   "startedAt": "2026-12-03T14:32:42.9684796+05:00",
-  "updatedAt": "2026-12-03T16:52:22.2420706+05:00",
+  "updatedAt": "2026-12-03T13:40:17Z",
   "completedAt": null,
   "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "Different work: PR 537 is website text edits (D789) and PR 559 is the GitHub install request (D859). Shared only docs/decisions.md, docs/progress.md and keyword matches; this is the performance sprint from the 2026-12-02 audit.",
-  "changeRequest": null
+  "changeRequest": {
+    "provider": "github",
+    "id": "578",
+    "url": "https://github.com/marzigo/marzigo/pull/578",
+    "state": "draft",
+    "isDraft": true,
+    "sourceBranch": "perf/db",
+    "title": "[2/8] THECMO-190: Database: indexes for Activity, Approvals, Contacts and Billing; Files runs one query",
+    "updatedAt": "2026-12-03T13:40:17Z",
+    "mergedAt": null,
+    "closedAt": null
+  }
 }
 engineering-memory:metadata:end -->
 
@@ -68,5 +79,33 @@ Not established yet.
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
-Not created yet.
+THECMO-190, part 2 of 8 of the speed sprint. The umbrella #576 holds the whole change for review and never merges. The parts merge in order, 1 to 8.
+
+## What changed
+- **Activity answered approvals.** Usage migration 0003 adds a partial expression index on `call_record` (org, approval token) for rows whose `approval_json` is valid JSON. The old lookup walked the business's whole call log once per waiting row. A malformed value stays out of the index; it never refuses the row.
+- **Approvals list.** It joins the asker by primary keys.
+- **Contacts list.** Contacts migration 0007 indexes the default list order (last activity) for live contacts.
+- **Billing and ledger.** Core migration 0086 adds `ledger_entry (org_id, op, created_at)`, `credit_block (payment_id)` and a partial index for pending `business_usage_event` rows.
+- **Planner statistics.** Each index migration ends with `PRAGMA optimize`, as D1 advises after a new index.
+- **Usage off the read path.** Wallet and Activity reads no longer copy business usage (emails, leads, storage) before they answer. Money totals read the ledger and are right at once. Activity's counts can trail by about a minute.
+- **Files page.** One Library query per load (`searchItemPage`), with no matching count, since the page shows no total. `library_search` keeps its total.
+- Migrations are expand only. Every index has an EXPLAIN QUERY PLAN test on a freshly migrated database.
+
+## How to test
+- `pnpm --filter @cmo/db exec vitest run test/perf-indexes.test.ts test/preview-business-usage.test.ts test/schema.test.ts`
+- `pnpm --filter @cmo/core exec vitest run test/usage/answered-index.test.ts test/usage/projection-lag.test.ts test/approvals/list-plan.test.ts test/contacts/page-plan.test.ts test/library-page.test.ts`
+- `pnpm --filter @cmo/app exec vitest run test/library/files-uploads.test.ts test/admin/console-money.test.ts`
+
+## Follow-ups
+- After the deploy, check the plans on staging with EXPLAIN QUERY PLAN. The tests run without table statistics.
+
+Decisions D880 to D884 in `docs/decisions.md`.
+
+<!-- codesmith:footer -->
+---
+<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1798897217&installation_model_id=444514&pr_number=578&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F578&variant=start_proof&signature=fa3e2e947b40754098dd2e13312989ef0b492174909aff36bb5f403454c57f9d"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-start-proof-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-start-proof-v2-light.svg"><img alt="Start Proof" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-start-proof-v2-dark-3x.png" width="108" height="28"></picture></a>
+<sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/578?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
+
+<!-- codesmith:autofix:disabled -->
+<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->

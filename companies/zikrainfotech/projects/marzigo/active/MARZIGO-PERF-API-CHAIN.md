@@ -5,18 +5,29 @@
   "projectId": "marzigo",
   "taskId": "MARZIGO-PERF-API-CHAIN",
   "title": "Speed: shorter server chain per request",
-  "status": "in_progress",
+  "status": "change_open",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "perf/api-chain",
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/perf-api-chain",
   "claimId": "ef088531-2b6e-4983-a178-8114ca4e5605",
   "startedAt": "2026-12-03T14:31:59.0807649+05:00",
-  "updatedAt": "2026-12-03T16:22:05.7974390+05:00",
+  "updatedAt": "2026-12-03T13:40:12Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Different work: PR 537 is website text edits (D789) and PR 559 is the GitHub install request (D859). Shared only docs/decisions.md, docs/progress.md and keyword matches; this is the performance sprint from the 2026-12-02 audit.",
-  "changeRequest": null
+  "changeRequest": {
+    "provider": "github",
+    "id": "577",
+    "url": "https://github.com/marzigo/marzigo/pull/577",
+    "state": "draft",
+    "isDraft": true,
+    "sourceBranch": "perf/api-chain",
+    "title": "[1/8] THECMO-190: API answers sooner: role read beside the session, light balance read, Server-Timing",
+    "updatedAt": "2026-12-03T13:40:12Z",
+    "mergedAt": null,
+    "closedAt": null
+  }
 }
 engineering-memory:metadata:end -->
 
@@ -68,5 +79,30 @@ No fixes recorded yet.
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
-Not created yet.
+THECMO-190, part 1 of 8 of the speed sprint. The umbrella #576 holds the whole change for review and never merges. The parts merge in order, 1 to 8.
+
+## What changed
+- **Role read beside the session read.** `signedInBusiness` (`apps/app/src/auth/business.ts`) starts the membership read at the same time as Better Auth's session read. This saves one D1 round trip on page access, the Connections guard and `/api/businesses`.
+  - The early role counts only on GET or HEAD, only for the session and person Better Auth accepted, and only while the active business is unchanged.
+  - Writes, staff views and `resolveBusiness` on its own still read the role live.
+- **Light balance read.** New `GET /api/billing/status` returns `{ balanceMicroUsd }` from one read. The shell polled the whole overview (about 22 statements) for that one number. Part 5 moves the sidebar to this route. The Wallet page keeps `/api/billing/overview`.
+- **Parallel reads.** Home, Connections and Catalog start their independent reads together.
+- **Usage copy after the reply.** Activity and Billing GETs copy pending usage with `waitUntil`, one page of up to 100 rows. The reply no longer waits for it. The every-minute job still copies the rest.
+- **Server-Timing.** Signed-in `/api` replies carry auth, db (time and call count), handler and total. Anonymous callers, 401s and `/api/auth/*` get none.
+
+## How to test
+- `pnpm --filter @cmo/app exec vitest run test/timing.test.ts test/auth/membership.test.ts test/auth/business-routes.test.ts test/billing/pages.test.ts test/catalog/catalog.test.ts test/admin/checklist.test.ts`
+- `pnpm --filter @cmo/core exec vitest run test/connections.test.ts`
+- E2E: `pnpm exec e2e run tests/billing`
+- By hand on the Preview: sign in, open the browser's Network tab, and read the Server-Timing of any `/api` request. Signed out, the same request has none.
+
+Decisions D876 to D879 in `docs/decisions.md`.
+
+<!-- codesmith:footer -->
+---
+<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1798897211&installation_model_id=444514&pr_number=577&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F577&variant=run_proof_on_this_pr&signature=172e7bb0419d77a685d310e44238ecf39c855831f3f2cc2be0292d5559c92b3a"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-run-proof-on-this-pr-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-run-proof-on-this-pr-v2-light.svg"><img alt="Run Proof on this PR" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-run-proof-on-this-pr-v2-dark-3x.png" width="168" height="28"></picture></a>
+<sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/577?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
+
+<!-- codesmith:autofix:disabled -->
+<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->

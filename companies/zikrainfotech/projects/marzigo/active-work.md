@@ -4,13 +4,103 @@
 
 ## THECMO-190: Improve the Performance of Marzigo and MCP calls
 
-- Status: In Progress
+- Status: Change Open
 - Related tasks: None
 - Branch: `perf/speed-sprint`
 - Worktree: `/home/hems/projects/marzigo/.claude/worktrees/perf-speed-sprint`
+- Change request: github #576 (draft): https://github.com/marzigo/marzigo/pull/576
+- Fixes recorded: 0
+- Updated: 2026-12-03T18:45:42.4881797+05:00
+
+## MARZIGO-PERF-BUNDLE: Speed: split the web bundle and lazy routes
+
+- Status: Change Open
+- Related tasks: None
+- Branch: `perf/bundle`
+- Worktree: `/home/hems/projects/marzigo/.claude/worktrees/perf-bundle`
+- Change request: github #582 (draft): https://github.com/marzigo/marzigo/pull/582
+- Fixes recorded: 1
+- Updated: 2026-12-03T13:42:42Z
+
+## MARZIGO-PERF-EDGE-PAGE: Speed: app page from the edge with an early session read
+
+- Status: Change Open
+- Related tasks: None
+- Branch: `perf/edge-page`
+- Worktree: `/home/hems/projects/marzigo/.claude/worktrees/perf-edge-page`
+- Change request: github #579 (draft): https://github.com/marzigo/marzigo/pull/579
+- Fixes recorded: 1
+- Updated: 2026-12-03T13:42:38Z
+
+## MARZIGO-PERF-MCP: Speed: batched MCP reads and short catalog cache
+
+- Status: Change Open
+- Related tasks: None
+- Branch: `perf/mcp`
+- Worktree: `/home/hems/projects/marzigo/.claude/worktrees/perf-mcp`
+- Change request: github #584 (draft): https://github.com/marzigo/marzigo/pull/584
+- Fixes recorded: 1
+- Updated: 2026-12-03T13:42:34Z
+
+## MARZIGO-PERF-JOBS-PUBLIC: Speed: jobs paging and parallel public form reads
+
+- Status: Change Open
+- Related tasks: None
+- Branch: `perf/jobs-public`
+- Worktree: `/home/hems/projects/marzigo/.claude/worktrees/perf-jobs-public`
+- Change request: github #583 (draft): https://github.com/marzigo/marzigo/pull/583
+- Fixes recorded: 2
+- Updated: 2026-12-03T13:40:41Z
+
+## MARZIGO-PERF-WEB-CACHE: Speed: query cache and prefetch for app screens
+
+- Status: Change Open
+- Related tasks: None
+- Branch: `perf/web-cache`
+- Worktree: `/home/hems/projects/marzigo/.claude/worktrees/perf-web-cache`
+- Change request: github #581 (draft): https://github.com/marzigo/marzigo/pull/581
+- Fixes recorded: 1
+- Updated: 2026-12-03T13:40:30Z
+
+## MARZIGO-PERF-RENDER: Speed: content appears in place
+
+- Status: Change Open
+- Related tasks: None
+- Branch: `perf/render`
+- Worktree: `/home/hems/projects/marzigo/.claude/worktrees/perf-render`
+- Change request: github #580 (draft): https://github.com/marzigo/marzigo/pull/580
+- Fixes recorded: 1
+- Updated: 2026-12-03T13:40:28Z
+
+## MARZIGO-PERF-DB: Speed: Activity query and measured indexes
+
+- Status: Change Open
+- Related tasks: None
+- Branch: `perf/db`
+- Worktree: `/home/hems/projects/marzigo/.claude/worktrees/perf-db`
+- Change request: github #578 (draft): https://github.com/marzigo/marzigo/pull/578
+- Fixes recorded: 1
+- Updated: 2026-12-03T13:40:17Z
+
+## MARZIGO-PERF-API-CHAIN: Speed: shorter server chain per request
+
+- Status: Change Open
+- Related tasks: None
+- Branch: `perf/api-chain`
+- Worktree: `/home/hems/projects/marzigo/.claude/worktrees/perf-api-chain`
+- Change request: github #577 (draft): https://github.com/marzigo/marzigo/pull/577
+- Fixes recorded: 0
+- Updated: 2026-12-03T13:40:12Z
+
+## THECMO-187-CANT-DO: Live cases for requests Marzigo cannot do
+
+- Status: In Progress
+- Related tasks: None
+- Branch: `test/cant-do-cases`
+- Worktree: `/home/hems/projects/marzigo/.claude/worktrees/cant-do-cases`
 - Change request: Not opened
 - Fixes recorded: 0
-- Updated: 2026-12-03T18:17:11.9974335+05:00
+- Updated: 2026-12-03T18:40:03.9726571+05:00
 
 ## THECMO-185: CloudFlare Integration in Marzigo connectors
 
@@ -20,7 +110,7 @@
 - Worktree: `/home/hems/projects/marzigo/.claude/worktrees/cloudflare-connect`
 - Change request: github #574 (draft): https://github.com/marzigo/marzigo/pull/574
 - Fixes recorded: 1
-- Updated: 2026-12-03T17:57:02.5133267+05:00
+- Updated: 2026-12-03T13:36:19Z
 
 ## THECMO-187: Verify common Zernio connectors and action tools; browser connect step for browser-capable AI apps
 
@@ -30,87 +120,7 @@
 - Worktree: `/home/hems/projects/marzigo/.claude/worktrees/browser-connect`
 - Change request: github #571 (open): https://github.com/marzigo/marzigo/pull/571
 - Fixes recorded: 2
-- Updated: 2026-12-03T12:48:07Z
-
-## MARZIGO-PERF-DB: Speed: Activity query and measured indexes
-
-- Status: In Progress
-- Related tasks: None
-- Branch: `perf/db`
-- Worktree: `/home/hems/projects/marzigo/.claude/worktrees/perf-db`
-- Change request: Not opened
-- Fixes recorded: 1
-- Updated: 2026-12-03T16:52:22.2420706+05:00
-
-## MARZIGO-PERF-JOBS-PUBLIC: Speed: jobs paging and parallel public form reads
-
-- Status: In Progress
-- Related tasks: None
-- Branch: `perf/jobs-public`
-- Worktree: `/home/hems/projects/marzigo/.claude/worktrees/perf-jobs-public`
-- Change request: Not opened
-- Fixes recorded: 2
-- Updated: 2026-12-03T16:42:18.3298706+05:00
-
-## MARZIGO-PERF-MCP: Speed: batched MCP reads and short catalog cache
-
-- Status: In Progress
-- Related tasks: None
-- Branch: `perf/mcp`
-- Worktree: `/home/hems/projects/marzigo/.claude/worktrees/perf-mcp`
-- Change request: Not opened
-- Fixes recorded: 1
-- Updated: 2026-12-03T16:25:34.4692406+05:00
-
-## MARZIGO-PERF-API-CHAIN: Speed: shorter server chain per request
-
-- Status: In Progress
-- Related tasks: None
-- Branch: `perf/api-chain`
-- Worktree: `/home/hems/projects/marzigo/.claude/worktrees/perf-api-chain`
-- Change request: Not opened
-- Fixes recorded: 0
-- Updated: 2026-12-03T16:22:05.7974390+05:00
-
-## MARZIGO-PERF-BUNDLE: Speed: split the web bundle and lazy routes
-
-- Status: In Progress
-- Related tasks: None
-- Branch: `perf/bundle`
-- Worktree: `/home/hems/projects/marzigo/.claude/worktrees/perf-bundle`
-- Change request: Not opened
-- Fixes recorded: 1
-- Updated: 2026-12-03T15:45:22.0647242+05:00
-
-## MARZIGO-PERF-EDGE-PAGE: Speed: app page from the edge with an early session read
-
-- Status: In Progress
-- Related tasks: None
-- Branch: `perf/edge-page`
-- Worktree: `/home/hems/projects/marzigo/.claude/worktrees/perf-edge-page`
-- Change request: Not opened
-- Fixes recorded: 1
-- Updated: 2026-12-03T15:20:02.8302928+05:00
-
-## MARZIGO-PERF-WEB-CACHE: Speed: query cache and prefetch for app screens
-
-- Status: In Progress
-- Related tasks: None
-- Branch: `perf/web-cache`
-- Worktree: `/home/hems/projects/marzigo/.claude/worktrees/perf-web-cache`
-- Change request: Not opened
-- Fixes recorded: 1
-- Updated: 2026-12-03T15:12:18.3513039+05:00
-
-## MARZIGO-PERF-RENDER: Speed: content appears in place
-
-- Status: In Progress
-- Related tasks: None
-- Branch: `perf/render`
-- Worktree: `/home/hems/projects/marzigo/.claude/worktrees/perf-render`
-- Change request: Not opened
-- Fixes recorded: 1
-- Updated: 2026-12-03T14:59:29.3599933+05:00
+- Updated: 2026-12-03T18:31:03.0303344+05:00
 
 ## MARZIGO-CI-RUNNERS: Move Marzigo CI from Blacksmith to AWS runners
 

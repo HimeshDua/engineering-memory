@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/browser-connect",
   "claimId": "34af12f9-40c9-4a89-9142-4028c86ebcc8",
   "startedAt": "2026-12-03T15:01:04.4521291+05:00",
-  "updatedAt": "2026-12-03T12:48:07Z",
+  "updatedAt": "2026-12-03T18:31:03.0303344+05:00",
   "completedAt": null,
   "fixCount": 2,
   "relatedTaskIds": [],
@@ -84,6 +84,7 @@ The skill ran a preview and yes flow as if Marzigo applied profile changes; Zern
 - 2026-12-03T17:30:32.1435783+05:00 — Astra gpt-6-astra xhigh, 3 rounds: 4 real findings (two missed connect replies, approval outcomes, invalid_input reconnects, over-wide match on catalog_sync and wrong account_id), all fixed with tests
 - 2026-12-03T17:30:40.2012118+05:00 — Merged main twice; main hostOf typecheck failure fixed by PR 572, branch fix now no net change; local lint, typecheck, contracts and tests for PRs 562 and 569 files pass
 - 2026-12-03T17:30:46.2827234+05:00 — PR 571 marked ready; nothing merged to main; CI monitor needs owner approval
+- 2026-12-03T18:31:03.0303344+05:00 — Task resumed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

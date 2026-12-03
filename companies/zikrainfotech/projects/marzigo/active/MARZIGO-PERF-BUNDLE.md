@@ -5,18 +5,29 @@
   "projectId": "marzigo",
   "taskId": "MARZIGO-PERF-BUNDLE",
   "title": "Speed: split the web bundle and lazy routes",
-  "status": "in_progress",
+  "status": "change_open",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "perf/bundle",
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/perf-bundle",
   "claimId": "a973bee8-f780-4465-bc16-58438d2e485c",
   "startedAt": "2026-12-03T14:37:21.1087579+05:00",
-  "updatedAt": "2026-12-03T15:45:22.0647242+05:00",
+  "updatedAt": "2026-12-03T13:42:42Z",
   "completedAt": null,
   "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "Speed sprint workstream from the 2026-12-02 perf audit; PR 537 (site edits, policy.ts) and PR 559 (GitHub install request) change different behaviour, and this branch only adds caching, batching or paging",
-  "changeRequest": null
+  "changeRequest": {
+    "provider": "github",
+    "id": "582",
+    "url": "https://github.com/marzigo/marzigo/pull/582",
+    "state": "draft",
+    "isDraft": true,
+    "sourceBranch": "perf/bundle",
+    "title": "[6/8] THECMO-190: Smaller first download: pages, console and command menu load on demand",
+    "updatedAt": "2026-12-03T13:42:42Z",
+    "mergedAt": null,
+    "closedAt": null
+  }
 }
 engineering-memory:metadata:end -->
 
@@ -69,5 +80,34 @@ Not established yet.
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
-Not created yet.
+THECMO-190, part 6 of 8 of the speed sprint. The umbrella #576 holds the whole change for review and never merges. The parts merge in order, 1 to 8.
+
+## What changed
+- **Pages load on demand.** The web app loaded one 525 kB gzip file before any page.
+  - Each page's code now loads when the page opens, including the signed-in and console shells, so sign-in and invites never download the signed-in app.
+  - Search validators stay in `router.tsx`, page types come in with `import type`, and React has its own chunk.
+- **The opening page starts early.** Its chunks start at boot from `main.tsx`, beside the session check. The OAuth consent screen is its own chunk.
+- **Old tabs after a deploy.** Route chunks load through `lib/lazy-page.ts`. A chunk a new deploy removed reloads the page once (`lib/stale-build.ts`). A second failure asks for a manual reload, so a tab never loops.
+- **Command menu on demand.** cmdk and its list are their own chunk, loaded on the first Ctrl/Cmd K or `/` and warmed when the browser is idle. While it loads, a screen reader hears "Opening the menu".
+- **Staff console on demand.** Its pages load like customer pages. Their address checks moved to `lib/console-search.ts`, which saves about 33 kB gzip from every first download.
+- **Smaller logos.** Bundled logo images are at most 96 px. A test keeps each bundled logo under 12 kB.
+
+## How to test
+- `pnpm --filter @cmo/web exec vitest run src/router.test.ts src/lib/lazy-page.test.ts src/lib/stale-build.test.ts src/components/command-menu.test.tsx src/lib/console-team.test.ts src/lib/settings-tabs.test.ts`
+- `pnpm --filter @cmo/ui exec vitest run src/logo-sizes.test.ts`
+- E2E: `pnpm exec e2e run tests/shell`
+- By hand on the Preview: open the sign-in page with the Network tab open. No signed-in page code downloads. Sign in and open several pages; each loads its own chunk. Press Ctrl/Cmd K: the menu opens.
+
+## Follow-ups
+- The `full-e2e` label is on, because every page now loads through the new split.
+
+Decisions D903 to D907 in `docs/decisions.md`.
+
+<!-- codesmith:footer -->
+---
+<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1798897236&installation_model_id=444514&pr_number=582&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F582&variant=get_evidence&signature=040d88bf6635604af37102498c9a62b29a905a64750856b0d9d880525c63650b"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-get-evidence-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-get-evidence-v2-light.svg"><img alt="Get evidence" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-get-evidence-v2-dark-3x.png" width="123" height="28"></picture></a>
+<sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/582?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
+
+<!-- codesmith:autofix:disabled -->
+<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->

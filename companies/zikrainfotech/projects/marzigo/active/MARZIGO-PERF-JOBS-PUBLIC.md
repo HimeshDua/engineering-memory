@@ -5,18 +5,29 @@
   "projectId": "marzigo",
   "taskId": "MARZIGO-PERF-JOBS-PUBLIC",
   "title": "Speed: jobs paging and parallel public form reads",
-  "status": "in_progress",
+  "status": "change_open",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "perf/jobs-public",
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/perf-jobs-public",
   "claimId": "d86590ff-58d3-4aa2-8c05-0b2c7b7929d2",
   "startedAt": "2026-12-03T14:38:06.6068256+05:00",
-  "updatedAt": "2026-12-03T16:42:18.3298706+05:00",
+  "updatedAt": "2026-12-03T13:40:41Z",
   "completedAt": null,
   "fixCount": 2,
   "relatedTaskIds": [],
   "overlapDecision": "Speed sprint workstream from the 2026-12-02 perf audit; PR 537 (site edits, policy.ts) and PR 559 (GitHub install request) change different behaviour, and this branch only adds caching, batching or paging",
-  "changeRequest": null
+  "changeRequest": {
+    "provider": "github",
+    "id": "583",
+    "url": "https://github.com/marzigo/marzigo/pull/583",
+    "state": "draft",
+    "isDraft": true,
+    "sourceBranch": "perf/jobs-public",
+    "title": "[8/8] THECMO-190: First report within a minute and in parallel; hosted forms read in parallel",
+    "updatedAt": "2026-12-03T13:40:41Z",
+    "mergedAt": null,
+    "closedAt": null
+  }
 }
 engineering-memory:metadata:end -->
 
@@ -72,5 +83,32 @@ Not established yet.
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
-Not created yet.
+THECMO-190, part 8 of 8 of the speed sprint. The umbrella #576 holds the whole change for review and never merges. The parts merge in order, 1 to 8.
+
+## What changed
+- **First report starts within a minute.** cmo-jobs queues businesses that became ready for their first report every minute. The report used to wait 2.5 minutes on average for the 5 minute sweep. Closing and resending stale reports stays every 5 minutes.
+- **First report reads at once.** Its free reads (listing, page speed, AI check) run together, and its paid searches run one at a time in planned order beside them. The report now takes about its slowest step, not the sum. The cap and keyword order rules (D599) are unchanged.
+- **Hosted forms read in parallel.** A form reads its kit's asset link, logo, icon, font files and header image together. A branded form now waits on 4 sequential D1 trips instead of about 10.
+- **Smart Placement on cmo-public.** A hosted form page and a form post make several D1 trips in a row, and D1 is in North America.
+
+## How to test
+- `pnpm --filter @cmo/jobs exec vitest run test/first-report.test.ts`
+- `pnpm --filter @cmo/app exec vitest run test/tools/first-report.test.ts`
+- `pnpm --filter @cmo/public exec vitest run test/placement.test.ts`
+- `pnpm --filter @cmo/core exec vitest run test/forms-design.test.ts`
+- By hand on the Preview: create a business and finish setup. The first report starts within a minute. Open a branded hosted form: it shows its logo and fonts.
+
+## Follow-ups
+- Placement applies to the whole Worker, so short links, the pixel script and `/collect` move with it. After the deploy, read the `cf-placement` header on `/collect`. If it says `remote-*`, move the pixel and `/collect` to a Worker without placement.
+- Paging every business inside the one minute cron (the memory review, Zernio and Plunk passes) waits for the queue split.
+
+Decisions D912 to D915 in `docs/decisions.md`.
+
+<!-- codesmith:footer -->
+---
+<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1798897240&installation_model_id=444514&pr_number=583&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F583&variant=see_it_in_action&signature=1257af1b2ae936b9bf897f6a666fc6615e196894ea8f6598d60554f8c4a4a095"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-see-it-in-action-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-see-it-in-action-v2-light.svg"><img alt="See it in action" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-see-it-in-action-v2-dark-3x.png" width="132" height="28"></picture></a>
+<sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/583?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
+
+<!-- codesmith:autofix:disabled -->
+<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->

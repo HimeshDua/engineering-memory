@@ -5,18 +5,29 @@
   "projectId": "marzigo",
   "taskId": "MARZIGO-PERF-WEB-CACHE",
   "title": "Speed: query cache and prefetch for app screens",
-  "status": "in_progress",
+  "status": "change_open",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "perf/web-cache",
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/perf-web-cache",
   "claimId": "f72aac7a-4880-44f7-a338-f46eedb82fe7",
   "startedAt": "2026-12-03T14:36:52.9427542+05:00",
-  "updatedAt": "2026-12-03T15:12:18.3513039+05:00",
+  "updatedAt": "2026-12-03T13:40:30Z",
   "completedAt": null,
   "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "Speed sprint workstream from the 2026-12-02 perf audit; PR 537 (site edits, policy.ts) and PR 559 (GitHub install request) change different behaviour, and this branch only adds caching, batching or paging",
-  "changeRequest": null
+  "changeRequest": {
+    "provider": "github",
+    "id": "581",
+    "url": "https://github.com/marzigo/marzigo/pull/581",
+    "state": "draft",
+    "isDraft": true,
+    "sourceBranch": "perf/web-cache",
+    "title": "[5/8] THECMO-190: Web data cache: shared reads, prefetch on intent, instant area switch",
+    "updatedAt": "2026-12-03T13:40:30Z",
+    "mergedAt": null,
+    "closedAt": null
+  }
 }
 engineering-memory:metadata:end -->
 
@@ -69,5 +80,37 @@ Not established yet.
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
-Not created yet.
+THECMO-190, part 5 of 8 of the speed sprint. The umbrella #576 holds the whole change for review and never merges. The parts merge in order, 1 to 8.
+
+**Merge after part 1 (#577).** The sidebar reads `GET /api/billing/status`, which part 1 adds.
+
+## What changed
+- **One cache for web reads.** Each endpoint has one `queryOptions` factory (`apps/web/src/lib/queries/reads.ts`) with keys `[area, business id, ...]`.
+  - Lists stay fresh for 30 s and in memory for 30 min.
+  - The wallet overview and task budgets always read again.
+  - Connections and Catalog read again behind the shown data on each open, but not when a hover prefetch landed in the last 3 s.
+- **Prefetch on intent.** Hovering, focusing or touching a sidebar link starts the reads of Connections, Catalog and Forms (`apps/web/src/lib/queries/prefetch.ts`). Billing is never prefetched, and staff views never prefetch.
+- **Catalog reads in parallel.** It reads the catalog and the business's connections together, through the cache.
+- **Instant area switch.** The Catalog area switch flips at once. If the change fails, it goes back and an error toast says why.
+- **Connections holds its layout.** While the app list loads, each Popular group shows a skeleton tile for every recommended app, so the page does not jump.
+- **Sidebar balance.** It reads the light `/api/billing/status` through one cache entry. That entry reads again on open, on tab return and every 2 minutes. Billing's own reads and writes update it, and money is never cached.
+- **Smaller fixes from review.**
+  - Disconnect cancels a read in flight, so a late read cannot bring the account back.
+  - The Leads table keeps its rows between renders.
+  - Clearing the search needs no effect.
+
+## How to test
+- `pnpm --filter @cmo/web exec vitest run src/lib/queries/reads.test.ts src/lib/queries/prefetch.test.ts src/lib/queries/switches.test.ts src/lib/queries/wallet.test.ts src/lib/queries.test.ts src/lib/apps.test.ts src/pages/connections.test.tsx src/pages/getting-started.test.tsx src/pages/leads.test.tsx`
+- E2E: `pnpm exec e2e run tests/connections`, `pnpm exec e2e run tests/shell` and `pnpm exec e2e run tests/forms`
+- By hand on the Preview: open Connections, go to Home, and come back. The list shows at once. Hover Catalog in the sidebar, then click it. It opens with data. Top up in Billing: the sidebar balance updates.
+
+Decisions D897 to D902 in `docs/decisions.md`.
+
+<!-- codesmith:footer -->
+---
+<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1798897230&installation_model_id=444514&pr_number=581&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F581&variant=show_it_working&signature=5b6e03f8f4bef8a2900428650866b222da0a0d12aa35dcdd66a3e4934a9b20e6"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-light.svg"><img alt="Show it working" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark-3x.png" width="140" height="28"></picture></a>
+<sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/581?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
+
+<!-- codesmith:autofix:disabled -->
+<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->
