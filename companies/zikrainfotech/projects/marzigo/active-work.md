@@ -10,7 +10,17 @@
 - Worktree: `/home/hems/projects/marzigo/.claude/worktrees/zernio-value3`
 - Change request: github #606 (draft): https://github.com/marzigo/marzigo/pull/606
 - Fixes recorded: 0
-- Updated: 2026-12-03T21:44:16Z
+- Updated: 2026-12-04T02:45:33.3914261+05:00
+
+## MARZIGO-APP-SHELL-ROUTING: Serve /app through the Worker again; staging app blank after D886
+
+- Status: In Progress
+- Related tasks: None
+- Branch: `fix/app-shell-routing`
+- Worktree: `/home/hems/projects/marzigo/.claude/worktrees/app-shell-routing`
+- Change request: Not opened
+- Fixes recorded: 2
+- Updated: 2026-12-04T02:45:24.3044783+05:00
 
 ## THECMO-185: CloudFlare Integration in Marzigo connectors
 
@@ -21,16 +31,6 @@
 - Change request: github #574 (draft): https://github.com/marzigo/marzigo/pull/574
 - Fixes recorded: 1
 - Updated: 2026-12-03T21:43:20Z
-
-## MARZIGO-APP-SHELL-ROUTING: Serve /app through the Worker again; staging app blank after D886
-
-- Status: In Progress
-- Related tasks: None
-- Branch: `fix/app-shell-routing`
-- Worktree: `/home/hems/projects/marzigo/.claude/worktrees/app-shell-routing`
-- Change request: Not opened
-- Fixes recorded: 1
-- Updated: 2026-12-04T02:41:46.7493820+05:00
 
 ## THECMO-190: Improve the Performance of Marzigo and MCP calls
 

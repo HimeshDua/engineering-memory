@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/app-shell-routing",
   "claimId": "ad42acba-ab37-4ef4-9e56-d4baec897573",
   "startedAt": "2026-12-04T01:50:22.2127871+05:00",
-  "updatedAt": "2026-12-04T02:41:46.7493820+05:00",
+  "updatedAt": "2026-12-04T02:45:24.3044783+05:00",
   "completedAt": null,
-  "fixCount": 1,
+  "fixCount": 2,
   "relatedTaskIds": [],
   "overlapDecision": "Hotfix for the merged D886 routing; no open PR changes the /app routing. 600/574/585 edit index.ts or wrangler.jsonc for other features",
   "changeRequest": null
@@ -45,6 +45,7 @@ D886's _redirects file: on Cloudflare the /app/assets/* pass-through line did no
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
 1. 1. /app, /app/* and !/app/assets/* back in the three run_worker_first lists; cmo-app serves the shell at /app and every extension-less /app path; no _redirects file (build stops if www ships one).
+2. 2. PR 612: lib/google-return.ts so sign-in no longer downloads signed-in code (D904); six e2e tests fixed for retry, held routes, copy, sign-in heading, skeleton reveal (D891) and the sidebar sheet slot.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -55,6 +56,7 @@ D886's _redirects file: on Cloudflare the /app/assets/* pass-through line did no
 ## Verification performed
 <!-- engineering-memory:verification:start -->
 - biome on 7 files, apps/app typecheck, tests typecheck, vitest static-shell + headers + guards (23 passed); browser check reproduced the blank page on staging.
+- PR 612: biome on 10 files, web and tests typecheck, 10 web unit test files (119 passed), local web build shows no signed-in chunks in the entry graph.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
