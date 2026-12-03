@@ -5,28 +5,28 @@
   "projectId": "marzigo",
   "taskId": "THECMO-187-VALUE",
   "title": "Zernio audit missed value: end a discount early, free Instagram competitor lookups",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "feat/zernio-missed-value",
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/zernio-value",
   "claimId": "5e89b186-85a1-41a4-b4f2-c9ded4723da1",
   "startedAt": "2026-12-04T00:14:13.4495810+05:00",
-  "updatedAt": "2026-12-04T01:21:20.6272695+05:00",
-  "completedAt": null,
-  "fixCount": 0,
+  "updatedAt": "2026-12-03T20:40:52Z",
+  "completedAt": "2026-12-03T20:39:48Z",
+  "fixCount": 3,
   "relatedTaskIds": [],
   "overlapDecision": "Missed value filter of THECMO-187 audit (ideas 2 and 5). Other filters are PRs 596-598, different files.",
   "changeRequest": {
     "provider": "github",
     "id": "601",
     "url": "https://github.com/marzigo/marzigo/pull/601",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "feat/zernio-missed-value",
     "title": "End a discount now and free Instagram rival lookups (D924, THECMO-187 missed value)",
-    "updatedAt": "2026-12-03T19:46:54Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-03T20:39:52Z",
+    "mergedAt": "2026-12-03T20:39:48Z",
+    "closedAt": "2026-12-03T20:39:48Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -40,32 +40,42 @@ An owner can end a leaked store discount at once through the AI, and rival Insta
 
 ## Problem
 <!-- engineering-memory:problem:start -->
-Not recorded yet.
+An owner could not stop a leaked Shopify discount through the AI (store_discount_create only creates), and the research skills paid for Instagram rival lookups that Instagram gives for free through zernio.run.
 <!-- engineering-memory:problem:end -->
 
 ## Root cause
 <!-- engineering-memory:root-cause:start -->
-Not established yet.
+zernio.run closed every discount write, and the competitor and trends skills only knew the paid research.social_posts.
 <!-- engineering-memory:root-cause:end -->
 
 ## Decisions
 <!-- engineering-memory:decisions:start -->
-- None recorded.
+- D924: owner chose 2 of 6 missed value ideas; the other 4 wait for the owner.
+- zernio.run allows only POST on one discount's state with active false, after a yes and an owner read; every other discount write stays closed.
+- Hashtag search is for topics only; business discovery gives a rival's baseline; research.social_posts stays the paid fallback.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
-No fixes recorded yet.
+1. End a discount now through zernio.run, and free Instagram lookups first in the research skills (ae9b352f).
+2. Review fixes: zernio.run text allows ending a discount, admin fallback, hashtag search for topics only with the 30 per 7 days limit, offers routing (f1f3d4e3).
+3. Merged main with 597 and 598 (de96d625), then merged as 95332e8c.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
 <!-- engineering-memory:affected:start -->
-- None recorded.
+- packages/core/src/zernio-run/policy.ts and its tests
+- packages/catalog/families/store.yaml and zernio.yaml, generated catalog and contracts
+- skills marzigo-offers, marzigo-trends, marzigo-competitor-profile and the offers evals
+- docs/decisions.md D924
 <!-- engineering-memory:affected:end -->
 
 ## Verification performed
 <!-- engineering-memory:verification:start -->
-- None performed yet.
+- Core policy tests 202 pass after merging main; app zernio.run and connector catalog 147 pass; catalog 1858 pass
+- pnpm contracts no drift; pnpm skills:check; offline skill evals 100 percent routing
+- Two gpt-6-astra xhigh review passes: discount policy, ownership and money clean; 5 text gaps fixed
+- CI check job passed on de96d625 before merge
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -77,6 +87,7 @@ No fixes recorded yet.
 - 2026-12-04T00:41:40.2513775+05:00 — Task resumed.
 - 2026-12-04T00:47:07.0232609+05:00 — Review fixes pushed as f1f3d4e3: zernio.run description allows ending a discount, store.discount_create admin fallback, trends hashtag search for topics only with the 30 per 7 days limit, offers routes end-a-discount (2 routing cases). Checks: contracts, skills:check, catalog 1858 pass, offline evals 100 percent routing.
 - 2026-12-04T01:21:20.6272695+05:00 — Merged main (597 and 598) into the branch as de96d625: kept both policy rule blocks and test blocks, zernio.run description keeps 597 text plus ending a discount, D924 after D923, generated files regenerated. Core policy 202, catalog 1858, app zernio.run and connector catalog 147 pass, core tsc clean.
+- 2026-12-03T20:39:48Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -136,7 +147,6 @@ pnpm test --filter @cmo/core -- zernio-run-policy
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1798918051&installation_model_id=444514&pr_number=601&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F601&variant=run_proof_on_this_pr&signature=7e131a7fa0fbd7bc9f0770b948b4462b2e7cb3d9c648d39d9de561812affcd84"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-run-proof-on-this-pr-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-run-proof-on-this-pr-v2-light.svg"><img alt="Run Proof on this PR" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-run-proof-on-this-pr-v2-dark-3x.png" width="168" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/601?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->

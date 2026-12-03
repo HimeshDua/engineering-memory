@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "MARZIGO-PERF-WEB-CACHE",
   "title": "Speed: query cache and prefetch for app screens",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "perf/web-cache",
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/perf-web-cache",
   "claimId": "f72aac7a-4880-44f7-a338-f46eedb82fe7",
   "startedAt": "2026-12-03T14:36:52.9427542+05:00",
-  "updatedAt": "2026-12-04T01:17:04.3444141+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-03T20:23:08Z",
+  "completedAt": "2026-12-03T20:23:08Z",
   "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "Speed sprint workstream from the 2026-12-02 perf audit; PR 537 (site edits, policy.ts) and PR 559 (GitHub install request) change different behaviour, and this branch only adds caching, batching or paging",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "581",
     "url": "https://github.com/marzigo/marzigo/pull/581",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "perf/web-cache",
     "title": "[5/8] THECMO-190: Web data cache: shared reads, prefetch on intent, instant area switch",
-    "updatedAt": "2026-12-03T19:40:06Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-03T20:35:16Z",
+    "mergedAt": "2026-12-03T20:23:08Z",
+    "closedAt": "2026-12-03T20:23:08Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -81,6 +81,7 @@ Not established yet.
 - 2026-12-04T00:17:28.3825973+05:00 — Task resumed.
 - 2026-12-04T00:20:04.9122002+05:00 — Folded the umbrella UX and common-states work in (8 commits): more prefetch, Context/Memory/Team cached, 3 s freshness, useReadFailure, error cards, write guards, 401 session recheck; merged main; pushed 3c8c79d6.
 - 2026-12-04T00:49:19.5252256+05:00 — Stack cascade: merged part 4; app-shell, session, contacts and context took the umbrella versions; old D877 to D880 copies dropped; pushed e83b83c8; tsc, biome and 52 tests pass.
+- 2026-12-03T20:23:08Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -126,7 +127,6 @@ Decisions D898 to D903 in `docs/decisions.md`.
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1798897230&installation_model_id=444514&pr_number=581&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F581&variant=show_it_working&signature=5b6e03f8f4bef8a2900428650866b222da0a0d12aa35dcdd66a3e4934a9b20e6"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-light.svg"><img alt="Show it working" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark-3x.png" width="140" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/581?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->

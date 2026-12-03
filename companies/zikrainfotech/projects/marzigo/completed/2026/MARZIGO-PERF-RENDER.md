@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "MARZIGO-PERF-RENDER",
   "title": "Speed: content appears in place",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "perf/render",
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/perf-render",
   "claimId": "6d989379-e524-4194-a08e-713ba2cc6c3a",
   "startedAt": "2026-12-03T14:32:28.7334429+05:00",
-  "updatedAt": "2026-12-04T01:16:50.8721815+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-03T20:22:43Z",
+  "completedAt": "2026-12-03T20:22:43Z",
   "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "Different work: PR 537 is website text edits (D789) and PR 559 is the GitHub install request (D859). Shared only docs/decisions.md, docs/progress.md and keyword matches; this is the performance sprint from the 2026-12-02 audit.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "580",
     "url": "https://github.com/marzigo/marzigo/pull/580",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "perf/render",
     "title": "[4/8] THECMO-190: Content appears in place, flat overlays, PostHog on idle, cached formatters",
-    "updatedAt": "2026-12-03T19:40:02Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-03T20:35:18Z",
+    "mergedAt": "2026-12-03T20:22:43Z",
+    "closedAt": "2026-12-03T20:22:43Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -81,6 +81,7 @@ Not established yet.
 - 2026-12-04T00:17:56.6241657+05:00 — Task resumed.
 - 2026-12-04T00:19:40.0514663+05:00 — Folded the umbrella UX fix in: no route fade, skeletons hidden for their first 300 ms (D891), Contacts header placeholder too; merged main; pushed 2c086f42.
 - 2026-12-04T00:49:10.6163644+05:00 — Stack cascade: merged part 3; progress line now says no route fade; pushed 98ce4fe5; tsc web and app pass.
+- 2026-12-03T20:22:43Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -108,7 +109,6 @@ Decisions D891 to D897 in `docs/decisions.md`.
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1798897227&installation_model_id=444514&pr_number=580&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F580&variant=prove_it_works&signature=7813e1b466b2fa58a6e7c5530f42fa4280594e57e4369da4cc29fbc012ca132a"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-light.svg"><img alt="Prove it works" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark-3x.png" width="129" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/580?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->

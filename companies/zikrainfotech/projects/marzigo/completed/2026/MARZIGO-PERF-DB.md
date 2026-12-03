@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "MARZIGO-PERF-DB",
   "title": "Speed: Activity query and measured indexes",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "perf/db",
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/perf-db",
   "claimId": "0ce2b03f-dc4f-4f06-af00-79b19a058ddc",
   "startedAt": "2026-12-03T14:32:42.9684796+05:00",
-  "updatedAt": "2026-12-04T00:48:59.1192215+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-03T20:21:50Z",
+  "completedAt": "2026-12-03T20:21:50Z",
   "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "Different work: PR 537 is website text edits (D789) and PR 559 is the GitHub install request (D859). Shared only docs/decisions.md, docs/progress.md and keyword matches; this is the performance sprint from the 2026-12-02 audit.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "578",
     "url": "https://github.com/marzigo/marzigo/pull/578",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "perf/db",
     "title": "[2/8] THECMO-190: Database: indexes for Activity, Approvals, Contacts and Billing; Files runs one query",
-    "updatedAt": "2026-12-03T19:41:19Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-03T20:21:54Z",
+    "mergedAt": "2026-12-03T20:21:50Z",
+    "closedAt": "2026-12-03T20:21:50Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -80,6 +80,7 @@ Not established yet.
 - 2026-12-03T20:44:06.9053339+05:00 — Astra xhigh review, 2 rounds: one low fixed, round 2 clean. Decisions now D881-D885. Pushed, ready.
 - 2026-12-04T00:42:54.8039337+05:00 — Task resumed.
 - 2026-12-04T00:48:52.9799245+05:00 — Stack cascade: merged part 1 with main; core index migration renumbered 0086 to 0087 since main took 0086; shared Preview tracker rename added to reconcile-preview-core-renames.sql; pushed 66f7dbc1.
+- 2026-12-03T20:21:50Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -109,7 +110,6 @@ Decisions D881 to D885 in `docs/decisions.md`.
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1798897217&installation_model_id=444514&pr_number=578&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F578&variant=start_proof&signature=fa3e2e947b40754098dd2e13312989ef0b492174909aff36bb5f403454c57f9d"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-start-proof-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-start-proof-v2-light.svg"><img alt="Start Proof" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-start-proof-v2-dark-3x.png" width="108" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/578?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->

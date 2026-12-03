@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "MARZIGO-PERF-API-CHAIN",
   "title": "Speed: shorter server chain per request",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "perf/api-chain",
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/perf-api-chain",
   "claimId": "ef088531-2b6e-4983-a178-8114ca4e5605",
   "startedAt": "2026-12-03T14:31:59.0807649+05:00",
-  "updatedAt": "2026-12-04T00:48:39.5988232+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-03T20:21:27Z",
+  "completedAt": "2026-12-03T20:21:27Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Different work: PR 537 is website text edits (D789) and PR 559 is the GitHub install request (D859). Shared only docs/decisions.md, docs/progress.md and keyword matches; this is the performance sprint from the 2026-12-02 audit.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "577",
     "url": "https://github.com/marzigo/marzigo/pull/577",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "perf/api-chain",
     "title": "[1/8] THECMO-190: API answers sooner: role read beside the session, light balance read, Server-Timing",
-    "updatedAt": "2026-12-03T19:39:50Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-03T20:21:31Z",
+    "mergedAt": "2026-12-03T20:21:27Z",
+    "closedAt": "2026-12-03T20:21:27Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -78,6 +78,7 @@ No fixes recorded yet.
 - 2026-12-03T20:43:57.8046291+05:00 — Astra xhigh review, 2 rounds: timing counts open D1 calls and marks signed-in on session accept; Activity re-reads after 3 s then every minute; one legacy-flag finding declined (permanent code for a one-deploy gap). Decisions now D877-D880. Pushed, ready.
 - 2026-12-04T00:42:18.2126299+05:00 — Task resumed.
 - 2026-12-04T00:48:39.5988232+05:00 — Stack cascade: merged main; this part's D877 and D878 became D926 and D927 since main took both for video; pushed f001bc92.
+- 2026-12-03T20:21:27Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -104,7 +105,6 @@ Decisions D926, D927, D879 and D880 in `docs/decisions.md`. Main took D877 and D
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1798897211&installation_model_id=444514&pr_number=577&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F577&variant=run_proof_on_this_pr&signature=172e7bb0419d77a685d310e44238ecf39c855831f3f2cc2be0292d5559c92b3a"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-run-proof-on-this-pr-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-run-proof-on-this-pr-v2-light.svg"><img alt="Run Proof on this PR" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-run-proof-on-this-pr-v2-dark-3x.png" width="168" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/577?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->

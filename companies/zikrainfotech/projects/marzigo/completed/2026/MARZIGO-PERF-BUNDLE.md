@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "MARZIGO-PERF-BUNDLE",
   "title": "Speed: split the web bundle and lazy routes",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "perf/bundle",
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/perf-bundle",
   "claimId": "a973bee8-f780-4465-bc16-58438d2e485c",
   "startedAt": "2026-12-03T14:37:21.1087579+05:00",
-  "updatedAt": "2026-12-04T00:49:26.1243577+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-03T20:23:31Z",
+  "completedAt": "2026-12-03T20:23:31Z",
   "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "Speed sprint workstream from the 2026-12-02 perf audit; PR 537 (site edits, policy.ts) and PR 559 (GitHub install request) change different behaviour, and this branch only adds caching, batching or paging",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "582",
     "url": "https://github.com/marzigo/marzigo/pull/582",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "perf/bundle",
     "title": "[6/8] THECMO-190: Smaller first download: pages, console and command menu load on demand",
-    "updatedAt": "2026-12-03T19:40:10Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-03T20:35:40Z",
+    "mergedAt": "2026-12-03T20:23:31Z",
+    "closedAt": "2026-12-03T20:23:31Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -79,6 +79,7 @@ Not established yet.
 - 2026-12-03T20:44:36.8995446+05:00 — Astra xhigh review, 2 rounds: missing page code shows manual reload; Escape cancels a pending menu open without closing the dialog underneath; status line stays mounted. Decisions now D904-D908. Pushed, ready.
 - 2026-12-04T00:45:59.6503677+05:00 — Task resumed.
 - 2026-12-04T00:49:26.1243577+05:00 — Stack cascade: merged part 5; main's Videos pages load on demand (storyboard via withChunks); pushed 5f9bd9b7; tsc, router and nav tests pass.
+- 2026-12-03T20:23:31Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -109,7 +110,6 @@ Decisions D904 to D908 in `docs/decisions.md`.
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1798897236&installation_model_id=444514&pr_number=582&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F582&variant=get_evidence&signature=040d88bf6635604af37102498c9a62b29a905a64750856b0d9d880525c63650b"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-get-evidence-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-get-evidence-v2-light.svg"><img alt="Get evidence" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-get-evidence-v2-dark-3x.png" width="123" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/582?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
