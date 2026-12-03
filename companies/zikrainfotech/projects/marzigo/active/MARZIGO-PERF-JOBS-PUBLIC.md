@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/perf-jobs-public",
   "claimId": "d86590ff-58d3-4aa2-8c05-0b2c7b7929d2",
   "startedAt": "2026-12-03T14:38:06.6068256+05:00",
-  "updatedAt": "2026-12-03T14:53:59.6582496+05:00",
+  "updatedAt": "2026-12-03T15:54:59.0409006+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -54,7 +54,8 @@ No fixes recorded yet.
 
 ## Verification performed
 <!-- engineering-memory:verification:start -->
-- None performed yet.
+- One file at a time: core memory-dream 48, forms-design 19, brand-assets 20; jobs memory-dream 28, zernio 12, first-report 16, cron 2; app email/foundation 70, email/contacts 13, tools/first-report 18 (race, lease, cap); public form-design 6, brand-assets 8, forms 20, placement 1, bindings 5, share 21. Typecheck core, app, jobs, public 0; Biome clean. email/sending.test.ts not run.
+- High-risk Astra review (241 s): first-report charging, form assets and Smart Placement fine. 5 real issues: P1 failed Plunk pass delays opt-outs another hour; P1 memory scan can exceed D1 1,000 queries per invocation; P2 Zernio pass can exceed 900 s cron wall time; P2 overlapping ticks bypass the hourly Plunk gate; P2 offset paging repeats profiles. Fixes sent to the implementer.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -62,6 +63,7 @@ No fixes recorded yet.
 - 2026-12-03T14:38:06.6068256+05:00 — Task claimed.
 - 2026-12-03T14:43:59.7912799+05:00 — Plan WS8-jobs-public.md written and verified at 58398752 (.tmp/perf-audit/impl-plan/); Opus high implementer started in its worktree; one commit per task, no push.
 - 2026-12-03T14:53:59.6582496+05:00 — Part of parent ticket THECMO-190 (Improve the Performance of Marzigo and MCP calls).
+- 2026-12-03T15:50:19.9492864+05:00 — Implementation done: 7 commits on perf/jobs-public (memory review and Zernio paging, hourly Plunk pass, first reports queued every minute with parallel free reads, branded form parallel reads, Smart Placement for cmo-public). High-risk Astra review started.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

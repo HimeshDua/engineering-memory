@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/browser-connect",
   "claimId": "34af12f9-40c9-4a89-9142-4028c86ebcc8",
   "startedAt": "2026-12-03T15:01:04.4521291+05:00",
-  "updatedAt": "2026-12-03T15:35:59.7538340+05:00",
+  "updatedAt": "2026-12-03T15:55:41.4488857+05:00",
   "completedAt": null,
   "fixCount": 2,
   "relatedTaskIds": [],
@@ -62,11 +62,13 @@ The skill ran a preview and yes flow as if Marzigo applied profile changes; Zern
 - skills:eval all areas: 989 of 989 cases, routing 475 of 475
 - tsc core and biome on edited files clean
 - Codex review (gpt-6.1-sol medium): 2 real findings (Shopify permission refusal, GBP name and address), both fixed with tests
+- apps/app 36 connect test files: 1463 pass, 1 timing failure in ads-insight D746 under load; passes alone on main and twice on this branch
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
 <!-- engineering-memory:progress:start -->
 - 2026-12-03T15:01:04.4521291+05:00 — Task claimed.
+- 2026-12-03T15:55:41.4488857+05:00 — Committed 37744042 on connections/browser-connect; not pushed, waiting for the owner on push and PR
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
