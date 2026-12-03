@@ -4,13 +4,23 @@
 
 ## THECMO-187-RUN-POLICY: zernio.run policy: block refunds, order edits, leads, tracking sites, payment settings, partnerships
 
-- Status: In Progress
+- Status: Change Open
 - Related tasks: None
 - Branch: `fix/zernio-run-policy`
 - Worktree: `/home/hems/projects/marzigo/.claude/worktrees/zernio-run-policy`
-- Change request: Not opened
+- Change request: github #594 (draft): https://github.com/marzigo/marzigo/pull/594
 - Fixes recorded: 0
-- Updated: 2026-12-03T21:41:44.5497497+05:00
+- Updated: 2026-12-03T16:45:35Z
+
+## THECMO-185: CloudFlare Integration in Marzigo connectors
+
+- Status: Change Open
+- Related tasks: None
+- Branch: `cloudflare/connect`
+- Worktree: `/home/hems/projects/marzigo/.claude/worktrees/cloudflare-connect`
+- Change request: github #574 (draft): https://github.com/marzigo/marzigo/pull/574
+- Fixes recorded: 1
+- Updated: 2026-12-03T16:44:52Z
 
 ## MARZIGO-PERF-API-CHAIN: Speed: shorter server chain per request
 
@@ -21,16 +31,6 @@
 - Change request: github #577 (open): https://github.com/marzigo/marzigo/pull/577
 - Fixes recorded: 0
 - Updated: 2026-12-03T16:40:24Z
-
-## THECMO-185: CloudFlare Integration in Marzigo connectors
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `cloudflare/connect`
-- Worktree: `/home/hems/projects/marzigo/.claude/worktrees/cloudflare-connect`
-- Change request: github #574 (draft): https://github.com/marzigo/marzigo/pull/574
-- Fixes recorded: 1
-- Updated: 2026-12-03T16:27:14Z
 
 ## MARZIGO-PERF-JOBS-PUBLIC: Speed: jobs paging and parallel public form reads
 
