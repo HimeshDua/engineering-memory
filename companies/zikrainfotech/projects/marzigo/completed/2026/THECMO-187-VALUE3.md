@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-187-VALUE3",
   "title": "Zernio missed value: Meta call and message ads, Page images and greetings",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "feat/zernio-call-message-ads",
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/zernio-value3",
   "claimId": "80a0a0ee-093c-4296-990e-d83d5d019417",
   "startedAt": "2026-12-04T01:17:46.1547457+05:00",
-  "updatedAt": "2026-12-04T02:45:33.3914261+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-03T22:09:11Z",
+  "completedAt": "2026-12-03T22:09:11Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Missed value ideas 1 and 4 of the THECMO-187 audit. PRs 601 and 603 did ideas 2, 5, 3 and 6.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "606",
     "url": "https://github.com/marzigo/marzigo/pull/606",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "feat/zernio-call-message-ads",
     "title": "Zernio audit: Meta call and message ads, Page images and chat starters (D935, THECMO-187)",
-    "updatedAt": "2026-12-03T21:44:16Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-03T22:09:15Z",
+    "mergedAt": "2026-12-03T22:09:11Z",
+    "closedAt": "2026-12-03T22:09:11Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -73,6 +73,8 @@ No fixes recorded yet.
 - 2026-12-04T01:17:46.1547457+05:00 — Task claimed.
 - 2026-12-04T02:08:49.8530619+05:00 — PR 606 review (2 Astra xhigh passes, verified): 4 P2 findings: creative swap leaves stale call_phone in launch preview; ads.create summary still says call and message ads are coming soon; Library read_url (900 s) can expire before a replayed approval; social-profiles eval 14 of 15 (old sentence asserted). Merge with main conflicts in 4 files.
 - 2026-12-04T02:45:33.3914261+05:00 — Review round fixed four reviewer findings and one Codex finding, renumbered to D935, merged main twice and pushed; the check job is running,The ad edit tool refuses creative changes on call and message ads, by either id,The run tool renews a Library read link at call time, only for this business files
+- 2026-12-04T03:09:26.7956182+05:00 — PR 606 merged as 9f5880ca after the check job passed; Preview, e2e and MCP Inspector did not run before merge
+- 2026-12-03T22:09:11Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -126,7 +128,6 @@ THECMO-187 Zernio audit, Missed value ideas 1 and 4 (D935).
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1798922840&installation_model_id=444514&pr_number=606&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F606&variant=get_evidence&signature=73ecd4bc42e1171a68c272d766f0de8d7075146a9964c5497fd663f9e52381da"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-get-evidence-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-get-evidence-v2-light.svg"><img alt="Get evidence" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-get-evidence-v2-dark-3x.png" width="123" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/606?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
