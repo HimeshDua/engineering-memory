@@ -10,7 +10,7 @@
 - Worktree: `/home/hems/projects/marzigo/.claude/worktrees/files-sheet-v2`
 - Change request: github #570 (open): https://github.com/marzigo/marzigo/pull/570
 - Fixes recorded: 1
-- Updated: 2026-12-03T11:32:08Z
+- Updated: 2026-12-03T11:32:55Z
 
 ## MARZIGO-PERF-MCP: Speed: batched MCP reads and short catalog cache
 
