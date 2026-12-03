@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "GITHUB-INSTALL-REQUEST",
   "title": "GitHub: show waiting for approval after an install request",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "github/install-request",
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/github-install-request",
   "claimId": "26924d76-a91f-4e2a-8460-6f817ea725a8",
   "startedAt": "2026-12-02T21:48:29.0444991+05:00",
-  "updatedAt": "2026-12-03T11:14:20Z",
-  "completedAt": null,
+  "updatedAt": "2026-12-03T11:39:18Z",
+  "completedAt": "2026-12-03T11:39:18Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Separate follow-up of PR 558: stores the org-owner install request; 558 only changes the empty picker",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "559",
     "url": "https://github.com/marzigo/marzigo/pull/559",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "github/install-request",
     "title": "GitHub: show a request to an organization's owners as waiting (D859)",
-    "updatedAt": "2026-12-03T11:14:20Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-03T11:39:18Z",
+    "mergedAt": "2026-12-03T11:39:18Z",
+    "closedAt": "2026-12-03T11:39:18Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -77,6 +77,7 @@ No fixes recorded yet.
 - 2026-12-02T23:30:24.2806282+05:00 — Split at the user's request: PR 561 (db/github-install-request) holds the table, core 0084, snapshot, move script and .gitattributes; PR 559 merged that branch in and is stacked on it (+213 -6). Merge 561 first, then retarget 559 to main by hand (repo keeps merged branches).
 - 2026-12-03T15:56:47.9778094+05:00 — Task resumed.
 - 2026-12-03T16:00:31.6416695+05:00 — Review fix pushed after Sonnet and Astra review: a connected business that asks another GitHub account now sees a note that the request went; e2e added
+- 2026-12-03T11:39:18Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-186",
   "title": "Website connection states the AI can explain (Release 1)",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "github/site-connection-states",
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/site-connection-states",
   "claimId": "896496c0-3516-49c2-9730-3469c0dd0855",
   "startedAt": "2026-12-02T23:39:37.4862147+05:00",
-  "updatedAt": "2026-12-03T11:10:04Z",
-  "completedAt": null,
+  "updatedAt": "2026-12-03T11:43:04Z",
+  "completedAt": "2026-12-03T11:43:04Z",
   "fixCount": 2,
   "relatedTaskIds": [],
   "overlapDecision": "Release 1 of THECMO-186: AI-side states, links, skill, routing; stacks on PR 558 (page) and leaves PR 559/561 (Later)",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "562",
     "url": "https://github.com/marzigo/marzigo/pull/562",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "github/site-connection-states",
     "title": "Website connection states for the AI (THECMO-186 release 1)",
-    "updatedAt": "2026-12-03T11:10:04Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-03T11:43:07Z",
+    "mergedAt": "2026-12-03T11:43:04Z",
+    "closedAt": "2026-12-03T11:43:04Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -78,6 +78,7 @@ Not established yet.
 - 2026-12-03T01:17:09.8323389+05:00 — Two Astra xhigh reviews done and fixed; draft PR 562 opened, stacked on 558. Follow-up: useBusinessFromLink drops business= when a switch fails.
 - 2026-12-03T14:28:31.2939571+05:00 — Cleanup pass: connection.ts reuses hostOf (moved to site/hosts.ts to avoid an import loop), listPickEvents and installationsOf; start brief keeps one org and context read. Pushed to PR 562.
 - 2026-12-03T16:10:10.5476930+05:00 — Review fixes pushed: legacy link with no repositories now asks to pick, a moved or deleted saved repository gives lost access, only a removal of the website's own repository (since the last owner pick) marks it lost, skill text matches the GitHub screen. Astra rechecked the fix and its two findings were fixed.
+- 2026-12-03T11:43:04Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -135,7 +136,6 @@ Two Codex (gpt-6-astra, xhigh) reviews. Fixed: grant privacy (P1), partial repos
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1798834583&installation_model_id=444514&pr_number=562&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F562&variant=start_proof&signature=2371679fcaf4676375d76b343cf1bbed9c786eff3b2d9a9dcbe65eb62ba34659"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-start-proof-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-start-proof-v2-light.svg"><img alt="Start Proof" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-start-proof-v2-dark-3x.png" width="108" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/562?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->

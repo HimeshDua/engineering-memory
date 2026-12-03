@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-188",
   "title": "Report filtering",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "home/first-report-card",
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/first-report-card",
   "claimId": "d2492c84-5f16-4d84-b572-86cb7d2ffd62",
   "startedAt": "2026-12-02T20:26:19.5913913+05:00",
-  "updatedAt": "2026-12-03T10:13:41Z",
-  "completedAt": null,
+  "updatedAt": "2026-12-03T11:41:33Z",
+  "completedAt": "2026-12-03T11:41:33Z",
   "fixCount": 3,
   "relatedTaskIds": [],
   "overlapDecision": "MARZIGO-FIRST-REPORT-CARD is this same work under a placeholder id, superseded by THECMO-188; PR 555 is the WordPress connect fix",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "556",
     "url": "https://github.com/marzigo/marzigo/pull/556",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "home/first-report-card",
     "title": "Home: hide the first report card once the Library has newer items",
-    "updatedAt": "2026-12-03T10:13:41Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-03T11:41:37Z",
+    "mergedAt": "2026-12-03T11:41:33Z",
+    "closedAt": "2026-12-03T11:41:34Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -88,6 +88,7 @@ firstReportState returned ready for as long as the report item lived, and the Ho
 - 2026-12-02T20:27:28.8370157+05:00 — PR 556 ready for review at 334dccd3 with screenshots in the body (branch pr-assets/556); CI watcher running.
 - 2026-12-02T21:07:24.8349225+05:00 — Merged origin/main (decisions.md D856 and D857 conflict kept both); CI green on 5f399d67 (check, Preview, MCP Inspector, e2e); PR mergeable and clean, not merged.
 - 2026-12-02T23:06:34.7394986+05:00 — Live status 2026-12-02: PR 556 open, checks green, waiting for review.
+- 2026-12-03T11:41:33Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -123,7 +124,6 @@ Taken locally with a test business (Juniper Street Bakery): a finished first rep
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1798815498&installation_model_id=444514&pr_number=556&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F556&variant=prove_it_works&signature=731794a9f3d6e1dc2f31f637b78d5702ae080c45514e0ebf14ef25102ef32902"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-light.svg"><img alt="Prove it works" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark-3x.png" width="129" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/556?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->

@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "GITHUB-EMPTY-PICKER",
   "title": "GitHub picker: clear empty state and no Connect loop",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "github/empty-picker",
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/github-empty-picker",
   "claimId": "e824a62a-9ad4-42e5-89ef-9dda60110239",
   "startedAt": "2026-12-02T21:34:19.2695145+05:00",
-  "updatedAt": "2026-12-03T10:15:32Z",
-  "completedAt": null,
+  "updatedAt": "2026-12-03T11:39:16Z",
+  "completedAt": "2026-12-03T11:39:16Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "PR 535 is video skills, PR 556 is the Home report card",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "558",
     "url": "https://github.com/marzigo/marzigo/pull/558",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "github/empty-picker",
     "title": "GitHub picker: say when an account has no repository (D858)",
-    "updatedAt": "2026-12-03T10:15:32Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-03T11:39:20Z",
+    "mergedAt": "2026-12-03T11:39:16Z",
+    "closedAt": "2026-12-03T11:39:16Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -74,6 +74,7 @@ No fixes recorded yet.
 - 2026-12-02T21:34:19.2695145+05:00 — Task claimed.
 - 2026-12-02T21:43:20.9825436+05:00 — Draft PR 558 open with before and after screenshots on pr-assets/558. Follow-ups: stored waiting-for-approval state; fallback for non-admins (needs product decision).
 - 2026-12-02T23:06:37.3831037+05:00 — Live status 2026-12-02: PR 558 marked ready for review, checks green.
+- 2026-12-03T11:39:16Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -140,7 +141,6 @@ The "after" images come from the e2e run on a local stack with no GitHub app key
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1798822822&installation_model_id=444514&pr_number=558&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F558&variant=get_evidence&signature=6c87f702042983b2272df8707c78e0b5e2e2f63b18d33924f945d6374a13408e"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-get-evidence-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-get-evidence-v2-light.svg"><img alt="Get evidence" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-get-evidence-v2-dark-3x.png" width="123" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/558?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->

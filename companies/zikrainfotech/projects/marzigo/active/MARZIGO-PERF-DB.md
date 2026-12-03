@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/perf-db",
   "claimId": "0ce2b03f-dc4f-4f06-af00-79b19a058ddc",
   "startedAt": "2026-12-03T14:32:42.9684796+05:00",
-  "updatedAt": "2026-12-03T15:28:29.4987745+05:00",
+  "updatedAt": "2026-12-03T16:52:22.2420706+05:00",
   "completedAt": null,
-  "fixCount": 0,
+  "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "Different work: PR 537 is website text edits (D789) and PR 559 is the GitHub install request (D859). Shared only docs/decisions.md, docs/progress.md and keyword matches; this is the performance sprint from the 2026-12-02 audit.",
   "changeRequest": null
@@ -44,7 +44,7 @@ Not established yet.
 
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
-No fixes recorded yet.
+1. Merged origin/main f6029a6a (dbaddcea); perf index migration regenerated as core 0086 after main's 0085_github_install_request (4440844d). Final decision numbers D879 to D883 pending shift.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files

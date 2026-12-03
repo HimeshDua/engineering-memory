@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/perf-speed-sprint",
   "claimId": "45a83eb4-1920-4faf-8cd4-42a9f8f0bc68",
   "startedAt": "2026-12-03T14:51:40.1687112+05:00",
-  "updatedAt": "2026-12-03T16:25:12.6299809+05:00",
+  "updatedAt": "2026-12-03T16:53:35.5100174+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -54,7 +54,7 @@ No fixes recorded yet.
 
 ## Verification performed
 <!-- engineering-memory:verification:start -->
-- None performed yet.
+- Umbrella with 6 branches: typecheck ui, web, core, db, app exit 0; e2e project tsc exit 0; 22 changed web test files, 134 tests pass in one run.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -63,6 +63,8 @@ No fixes recorded yet.
 - 2026-12-03T14:52:47.4708210+05:00 — Parent ticket created 2026-12-03 at Himesh's request. Overlap note at claim was a placeholder; real reason: this record owns only the umbrella branch, the 8 MARZIGO-PERF records are its split workstreams, and PRs 537 and 559 are unrelated.
 - 2026-12-03T14:52:55.3094218+05:00 — Status: WS3 render done (7 commits, review run); WS5, WS1, WS6, WS2, WS7 implementing; WS4 and WS8 waiting for a slot. Nothing pushed.
 - 2026-12-03T16:25:12.6299809+05:00 — WS8 scope narrowed: JOBS-03 and JOBS-05 held for a queue-based follow-up after two review rounds; customer-facing first report, forms and placement changes stay.
+- 2026-12-03T16:38:33.0764354+05:00 — Umbrella perf/speed-sprint created off origin/main 8c5776f3; merged WS6, WS1, WS3, WS2, WS4, WS7 (only docs log conflicts, kept both sides). Final decision numbers D876 to D907 applied on those branches first; WS5 gets D872 to D875.
+- 2026-12-03T16:53:35.5100174+05:00 — origin/main f6029a6a is red: packages/core/src/site/service.ts imports hostOf twice (PR 562 plus PR 569). Branches that merged main inherit the typecheck error until main is fixed. Umbrella pnpm check started on the 8c5776f3 base.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

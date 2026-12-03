@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "MARZIGO-HOST-OF",
   "title": "One shared bare-host helper in place of six copies",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "refactor/host-helper",
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/host-helper",
   "claimId": "28abdf2b-2f45-49ca-bb26-f86d1f2b66d8",
   "startedAt": "2026-12-03T14:33:29.3360783+05:00",
-  "updatedAt": "2026-12-03T11:15:34Z",
-  "completedAt": null,
+  "updatedAt": "2026-12-03T11:42:39Z",
+  "completedAt": "2026-12-03T11:42:39Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Merges copies of the bare-host helper; 562 only moves site's hostOf. The empty refactor/host-of branch was made before the claim by mistake and holds no work.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "569",
     "url": "https://github.com/marzigo/marzigo/pull/569",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "refactor/host-helper",
     "title": "One bare-host helper: hostOf in @cmo/core/http (D872)",
-    "updatedAt": "2026-12-03T11:15:34Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-03T11:42:43Z",
+    "mergedAt": "2026-12-03T11:42:39Z",
+    "closedAt": "2026-12-03T11:42:39Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -74,6 +74,7 @@ No fixes recorded yet.
 - 2026-12-03T14:49:56.3222409+05:00 — Sol medium review: no findings. PR 569 marked ready.
 - 2026-12-03T15:56:12.2094998+05:00 — Task resumed.
 - 2026-12-03T16:00:00.7267292+05:00 — Review fix pushed after Sonnet and Astra review: hostOf trims the address, so a listing website with spaces still matches
+- 2026-12-03T11:42:39Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -105,7 +106,6 @@ None. No screen changes.
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1798882760&installation_model_id=444514&pr_number=569&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F569&variant=run_proof_on_this_pr&signature=a1d25d152118271455cd24f9a91e5577f57ff671c7c9dac77cd2f039eead1698"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-run-proof-on-this-pr-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-run-proof-on-this-pr-v2-light.svg"><img alt="Run Proof on this PR" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-run-proof-on-this-pr-v2-dark-3x.png" width="168" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/569?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
