@@ -4,13 +4,13 @@
 
 ## THECMO-187-POLICY-2: zernio.run policy: refusal hints, find near misses, metrics reads
 
-- Status: In Progress
+- Status: Change Open
 - Related tasks: None
 - Branch: `fix/zernio-run-policy-2`
 - Worktree: `/home/hems/projects/marzigo/.claude/worktrees/zernio-policy-2`
-- Change request: Not opened
+- Change request: github #598 (draft): https://github.com/marzigo/marzigo/pull/598
 - Fixes recorded: 0
-- Updated: 2026-12-03T23:05:07.8087465+05:00
+- Updated: 2026-12-03T18:23:57Z
 
 ## THECMO-190: Improve the Performance of Marzigo and MCP calls
 
