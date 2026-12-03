@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/perf-web-cache",
   "claimId": "f72aac7a-4880-44f7-a338-f46eedb82fe7",
   "startedAt": "2026-12-03T14:36:52.9427542+05:00",
-  "updatedAt": "2026-12-03T17:23:44Z",
+  "updatedAt": "2026-12-04T00:20:27.6611888+05:00",
   "completedAt": null,
   "fixCount": 1,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "perf/web-cache",
     "title": "[5/8] THECMO-190: Web data cache: shared reads, prefetch on intent, instant area switch",
-    "updatedAt": "2026-12-03T17:23:44Z",
+    "updatedAt": "2026-12-03T19:19:03Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -68,6 +68,7 @@ Not established yet.
 - Unit tests one file at a time: queries 4, reads 8, switches 2, prefetch 3, connections 3, apps 26, catalog-filters 10, billing 10, getting-started 19; typecheck @cmo/web and tests clean; Biome clean on touched files.
 - Astra high review (258 s): 5 real issues. P1 cached Connections data survives a person change (fix in WS1 session.tsx, merges first); P2 overlapping toggle rollback, late read overwriting a toggle, Show more during refresh, stale sidebar balance (fixes sent to the implementer).
 - After review fixes: switches 4, leads 2, wallet 2, reads 8, billing 10, getting-started 19, catalog-filters 10 pass one file at a time; @cmo/web typecheck and Biome clean. Lead read the switch and wallet code. P1 person-change fix landed on WS1 (0491ac24).
+- UX fold: biome on 61 files (one warning, same on main), tsc apps/web, vitest 19 files 182 tests: all pass after the session test import fix.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -77,6 +78,8 @@ Not established yet.
 - 2026-12-03T14:53:37.9204662+05:00 — Part of parent ticket THECMO-190 (Improve the Performance of Marzigo and MCP calls).
 - 2026-12-03T14:57:03.6785188+05:00 — Implementation done: 8 commits on perf/web-cache (read factory, Connections and Catalog through the cache, Popular slots, optimistic Catalog switch, hover prefetch, Forms and Leads, wallet via /api/billing/status; useShellStatus removed). e2e files written, not run. Astra high review started.
 - 2026-12-03T20:44:28.2200992+05:00 — Astra xhigh review, 2 rounds plus recheck: one balance source with in-flight status reads cancelled before rereading; switch replies set only their area; connect writes invalidate Connections, Catalog and apps. Branch carries part 1 for the billing status route. Decisions now D898-D903. Pushed, ready.
+- 2026-12-04T00:17:28.3825973+05:00 — Task resumed.
+- 2026-12-04T00:20:04.9122002+05:00 — Folded the umbrella UX and common-states work in (8 commits): more prefetch, Context/Memory/Team cached, 3 s freshness, useReadFailure, error cards, write guards, 401 session recheck; merged main; pushed 3c8c79d6.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -88,13 +91,24 @@ THECMO-190, part 5 of 8 of the speed sprint. The umbrella #576 holds the whole c
 ## What changed
 - **One cache for web reads.** Each endpoint has one `queryOptions` factory (`apps/web/src/lib/queries/reads.ts`) with keys `[area, business id, ...]`.
   - Lists stay fresh for 30 s and in memory for 30 min.
+  - Data the AI or other people change (Contacts, Forms, Automations, Library, Context, Memory, Connections, Catalog) stays fresh 3 s, so an open, a filter change or a tab return reads again behind the shown data.
+  - Context, Memory and Settings Team now read through the cache too, so a revisit opens at once.
   - The wallet overview and task budgets always read again.
   - Connections and Catalog read again behind the shown data on each open, but not when a hover prefetch landed in the last 3 s.
-- **Prefetch on intent.** Hovering, focusing or touching a sidebar link starts the reads of Connections, Catalog and Forms (`apps/web/src/lib/queries/prefetch.ts`). Billing is never prefetched, and staff views never prefetch.
+- **Prefetch on intent.** Hovering, focusing or touching a sidebar link starts the reads of Connections, Catalog, Forms, Activity (list and totals), Automations, Contacts, Library (list and folders), Context, Memory and Team (`apps/web/src/lib/queries/prefetch.ts`). Billing is never prefetched, and staff views never prefetch.
 - **Catalog reads in parallel.** It reads the catalog and the business's connections together, through the cache.
 - **Instant area switch.** The Catalog area switch flips at once. If the change fails, it goes back and an error toast says why.
 - **Connections holds its layout.** While the app list loads, each Popular group shows a skeleton tile for every recommended app, so the page does not jump.
 - **Sidebar balance.** It reads the light `/api/billing/status` through one cache entry. That entry reads again on open, on tab return and every 2 minutes. Billing's overview, Billing's writes and a new session balance make it read again, and a read still on its way is cancelled first, so an older number never comes back. Money is never cached.
+- **Common states on every page.**
+  - A first-load error keeps its card during Try again, with a busy button that keeps focus, until the read answers. This also holds offline, and a new filter never shows the old filter's error (`useReadFailure`).
+  - New error cards with Try again: Library folders, Activity task budgets, Catalog switches and the Activity step sheet (not found only on a 404). Activity's Try again also reads failed task budgets, and Home keeps the connected AIs table when a refresh fails.
+  - Memory and Library dim the old results while a new filter loads.
+  - Writes show a busy control and block a second submit: Team (each row on its own), API keys, alert emails and Refresh the balance.
+  - A save that worked is no longer reported as failed when the session refresh after it fails (Context, billing limit).
+  - A read refused with 401 checks the session at once. No session sends the person to sign in and back to the page, instead of a Try again that cannot work.
+  - One `messageOf` replaces 22 copies. A request that never reached the server says "Could not reach Marzigo. Check your connection and try again."
+  - Activity shows one error for one outage, its month menu no longer clips "December 2026", and Getting started holds its examples until the steps load (CLS 0.78 on a phone).
 - **Smaller fixes from review.**
   - Disconnect cancels a read in flight, so a late read cannot bring the account back.
   - The Leads table keeps its rows between renders.
@@ -103,9 +117,9 @@ THECMO-190, part 5 of 8 of the speed sprint. The umbrella #576 holds the whole c
   - Every connect or disconnect made in the tab marks Connections, Catalog and the app list stale before the page moves on.
 
 ## How to test
-- `pnpm --filter @cmo/web exec vitest run src/lib/queries/reads.test.ts src/lib/queries/prefetch.test.ts src/lib/queries/switches.test.ts src/lib/queries/wallet.test.ts src/lib/queries.test.ts src/lib/apps.test.ts src/pages/connections.test.tsx src/pages/getting-started.test.tsx src/pages/leads.test.tsx`
+- `pnpm --filter @cmo/web exec vitest run src/lib/queries/reads.test.ts src/lib/queries/prefetch.test.ts src/lib/queries/switches.test.ts src/lib/queries/wallet.test.ts src/lib/queries.test.ts src/lib/apps.test.ts src/pages/connections.test.tsx src/pages/getting-started.test.tsx src/pages/leads.test.tsx src/lib/session.test.ts src/pages/context.test.tsx src/pages/memory.test.tsx src/pages/settings/team.test.tsx src/pages/activity.test.tsx`
 - E2E: `pnpm exec e2e run tests/connections`, `pnpm exec e2e run tests/shell` and `pnpm exec e2e run tests/forms`
-- By hand on the Preview: open Connections, go to Home, and come back. The list shows at once. Hover Catalog in the sidebar, then click it. It opens with data. Top up in Billing: the sidebar balance updates.
+- By hand on the Preview: open Connections, go to Home, and come back. The list shows at once. Hover Catalog in the sidebar, then click it. It opens with data. Top up in Billing: the sidebar balance updates. With the network off, open Contacts: an error card shows, and Try again stays on it with a busy button.
 
 Decisions D898 to D903 in `docs/decisions.md`.
 
@@ -116,5 +130,6 @@ Decisions D898 to D903 in `docs/decisions.md`.
 
 <!-- codesmith:autofix:disabled -->
 <!-- /codesmith:footer -->
+
 
 <!-- engineering-memory:change-description:end -->

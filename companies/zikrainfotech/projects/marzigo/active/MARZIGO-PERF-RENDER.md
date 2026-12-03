@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/perf-render",
   "claimId": "6d989379-e524-4194-a08e-713ba2cc6c3a",
   "startedAt": "2026-12-03T14:32:28.7334429+05:00",
-  "updatedAt": "2026-12-03T16:20:52Z",
+  "updatedAt": "2026-12-04T00:20:21.6054021+05:00",
   "completedAt": null,
   "fixCount": 1,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "perf/render",
     "title": "[4/8] THECMO-190: Content appears in place, flat overlays, PostHog on idle, cached formatters",
-    "updatedAt": "2026-12-03T16:20:52Z",
+    "updatedAt": "2026-12-03T19:19:00Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -68,6 +68,7 @@ Not established yet.
 - Unit tests one file at a time: ui motion 4/4, soft-glass 32/32; web format 4/4, billing 17/17, console-team 17/17, analytics 5/5, analytics-pageview 1/1, analytics-idle 1/1, business-link-search 3/3, link-business 4/4. Typecheck ui, web and tests exit 0; Biome clean on touched files.
 - Astra high review (second-opinion, 127 s): 2 real issues in the idle PostHog start: a reset before load is lost on navigation, and errors during the delay are not captured. Fix sent to the implementer; no other defects found.
 - After the review fix: analytics-unload 3/3 (new, failed first), analytics-idle 1/1, analytics-pageview 1/1, analytics 5/5; @cmo/web typecheck 0; Biome clean. Lead read the diff.
+- UX fold: biome on 5 files, tsc apps/web and apps/app, vitest contacts-table + getting-started (20) and ui motion (4): all pass.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -77,6 +78,8 @@ Not established yet.
 - 2026-12-03T14:46:03.4736526+05:00 — Implementation done: 7 commits on perf/render (motion in place, landing first paint, Intl cache, one page view per path, shell ignores query-only changes, no backdrop blur, idle PostHog start); new unit tests pass; 3 e2e files written, not run. Astra high review started.
 - 2026-12-03T14:53:23.3793895+05:00 — Part of parent ticket THECMO-190 (Improve the Performance of Marzigo and MCP calls).
 - 2026-12-03T20:44:19.9803937+05:00 — Astra xhigh review, 2 rounds plus 2 rechecks: queued page views keep path, title and time; sign-out awaits a real PostHog reset (1.5 s fallback) instead of a cross-tab marker; restored pages leave stored views for the next fresh load; timed-out reset disarmed. Decisions now D891-D897. Pushed, ready.
+- 2026-12-04T00:17:56.6241657+05:00 — Task resumed.
+- 2026-12-04T00:19:40.0514663+05:00 — Folded the umbrella UX fix in: no route fade, skeletons hidden for their first 300 ms (D891), Contacts header placeholder too; merged main; pushed 2c086f42.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -84,7 +87,8 @@ Not established yet.
 THECMO-190, part 4 of 8 of the speed sprint. The umbrella #576 holds the whole change for review and never merges. The parts merge in order, 1 to 8.
 
 ## What changed
-- **Content appears in place.** The `stagger` and `rise-stagger` utilities are gone. `animate-cmo-enter` and `animate-rise` are a 150 ms fade with no slide, and tab panels no longer fade on a switch. Loaded lists used to wait 0.4 to 2 s before the last row showed. The page wrapper keeps its one route fade, and reduced motion still turns motion off.
+- **Content appears in place.** The `stagger` and `rise-stagger` utilities are gone. `animate-cmo-enter` and `animate-rise` are a 150 ms fade with no slide, and tab panels no longer fade on a switch. Loaded lists used to wait 0.4 to 2 s before the last row showed. Reduced motion still turns motion off.
+- **No skeleton flash on a page change.** The page wrapper has no route fade: a new page replaces the old one in place. A loading skeleton keeps its space but stays hidden for its first 300 ms, so a read that answers quickly never flashes one. Before, a first visit faded from nothing into skeletons that the data replaced about 100 ms later. Contacts' header placeholder follows the same rule.
 - **Landing hero in place at first paint.** Blocks inside `.mz-hero` skip the blur, fade and rise, and the headline logos skip their spin. Sections below keep their reveal. Colours are unchanged.
 - **Flat overlays.** Sheets, dialogs, popovers and menus keep their near opaque fill with no backdrop blur. At 97 % opacity the blur was invisible but repainted the panel on every frame.
 - **Cached formatters.** Dates, amounts and relative times come from `@/lib/format`, with one cached `Intl` formatter per locale and options. That saves about 20 ms per render of a 50 row Contacts table.
@@ -97,7 +101,7 @@ THECMO-190, part 4 of 8 of the speed sprint. The umbrella #576 holds the whole c
 - `pnpm --filter @cmo/web exec vitest run src/lib/format.test.ts src/lib/analytics-idle.test.ts src/lib/analytics-pageview.test.ts src/lib/analytics-unload.test.ts src/lib/analytics-replay.test.ts src/components/business-link-search.test.ts`
 - `pnpm --filter @cmo/ui exec vitest run src/motion.test.tsx src/soft-glass.test.tsx`
 - E2E: `pnpm exec e2e run tests/shell` and `pnpm exec e2e run tests/landing`
-- By hand on the Preview: open Contacts and Activity. Rows show at once, not one by one. Open a sheet: no blur behind it. Load the landing page: the hero is there at first paint.
+- By hand on the Preview: open Contacts and Activity. Rows show at once, not one by one. Switch between sidebar pages you have not opened yet: no blank frame and no skeleton flash. Open a sheet: no blur behind it. Load the landing page: the hero is there at first paint.
 
 Decisions D891 to D897 in `docs/decisions.md`.
 
@@ -108,5 +112,6 @@ Decisions D891 to D897 in `docs/decisions.md`.
 
 <!-- codesmith:autofix:disabled -->
 <!-- /codesmith:footer -->
+
 
 <!-- engineering-memory:change-description:end -->
