@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/zernio-errors",
   "claimId": "2673b6f6-512d-47c5-8ce0-29a097f2d2f4",
   "startedAt": "2026-12-03T21:56:35.6795453+05:00",
-  "updatedAt": "2026-12-03T18:58:17Z",
+  "updatedAt": "2026-12-03T19:08:41Z",
   "completedAt": "2026-12-03T18:58:17Z",
-  "fixCount": 1,
+  "fixCount": 6,
   "relatedTaskIds": [],
   "overlapDecision": "None of the flagged PRs touch packages/adapters/zernio client, rejections, crm or business-profile; 594 changes only zernio-run policy",
   "changeRequest": {
@@ -35,37 +35,56 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-A Zernio write that may have run (5xx, unreadable reply, in-flight 409) now reads as unknown, so the AI does not post or email twice; refusals use words that fit the request.
+A Zernio write that may have run (5xx, unreadable or empty reply, in-flight 409, a refused retry after a lost reply) now reads as unknown, so the AI does not post, message or log a CRM note twice; refusals use words that fit the request and never promise a fix that cannot work.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
 <!-- engineering-memory:problem:start -->
-Not recorded yet.
+The THECMO-187 audit found that a write Zernio may have done could reach the AI as a plain failure, so it tried again and a post, an email, a DM or a CRM note could go out twice; refusals used post wording on store, ads and inbox calls, and hints pointed at tools that cannot settle the case.
 <!-- engineering-memory:problem:end -->
 
 ## Root cause
 <!-- engineering-memory:root-cause:start -->
-Not established yet.
+client.ts and account-client.ts mapped every 5xx and unreadable 2xx to vendor_error "try again" and every code-less 409 to the duplicate-post text, and write detection depended on an opt-in write flag that 17 adapter writes never set; wrappers (inbox, CRM, retry helpers) turned an unknown result back into a plain failure.
 <!-- engineering-memory:root-cause:end -->
 
 ## Decisions
 <!-- engineering-memory:decisions:start -->
-- None recorded.
+- D921: a write (write: true) that meets a 5xx other than 501, an unreadable or empty-of-id 2xx, or a broken reply body is status_unknown; a 501 means the route does not exist, so nothing ran.
+- A code-less 409 on a keyed write is the first try still running (status_unknown); the rule applies to writes only, so a keyed dry run is not read as running.
+- Inbox 5xx platform_api_error stays unknown (the spec says Meta may have delivered it); only a 4xx platform error is the network's refusal. This reversed the PR's first choice.
+- A code-less 403 on post, ads and analytics paths offers reconnect as one option, never promised (Zernio also sends it for add-ons, betas, key scopes and ownership); an add-on 403 names Marzigo's plan.
+- zernio.run treats a fixed list of check and estimate POSTs as reads; validateOnly is not trusted, since some networks ignore it.
+- Left out on purpose: logging Zernio's error text (THECMO-97), the big media fee on a fully failed post (owner decision), past scheduledFor (publishes at once).
+- Merged on the passed check job at the owner's request; Preview, e2e and MCP Inspector not run.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
-1. Review fixes 0bb72db9 and acebc346 (pushed to PR 596): inbox 5xx platform error stays unknown; write true on 17 more adapter writes; a create 2xx with no id or a broken body is unknown; a failed retry keeps the first unknown; CRM note and change wording never invite a repeat; code-less 403 offers reconnect as one option, add-on 403 names the plan; 404 post words only for a post or one account; zernio.run check POSTs carry no key and a dropped write reply is unknown; keyed 409 rule for writes only.
+1. 28fa15e9: failing tests for unknown write outcomes, 409, 403 and 4xx reasons (15 failed on main).
+2. fb2853c9: write-aware status_unknown in both clients; keyed code-less 409 in flight; path-aware 404 and 409; 403 and 4xx reasons; CRM create, CRM note and place action sent as writes; hints name read tools and support_report, no HTTP status, no supplier name.
+3. af4d2cb7: first Codex review fixes: keyed mail 409, unreadable 2xx on the unkeyed creates, field from param.
+4. 0bb72db9: two Astra xhigh review fixes: inbox 5xx stays unknown; write true on 17 more adapter writes; a create 2xx with no id or a broken body is unknown; a refused retry keeps the first unknown; CRM new-person note wording; 403 and 404 wording; zernio.run check POSTs and dropped write reply; keyed 409 for writes only.
+5. acebc346: Codex review of the fixes: a local error on the post retry keeps unknown; unreadable CRM change replies are unknown; CRM change after a logged note says check first.
+6. Merged to main as 841bf7b0 (PR 596, squash).
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
 <!-- engineering-memory:affected:start -->
-- None recorded.
+- packages/adapters/zernio: client.ts, account-client.ts, rejections.ts, inbox.ts, crm.ts, business-profile.ts, posts.ts, ads.ts, ads-manage.ts, accounts.ts, queue.ts, reviews.ts, files.ts, commerce.ts, google-data.ts, index.ts
+- packages/core/src/crm/service.ts, packages/core/src/zernio-run/policy.ts (changesNothing)
+- apps/app/src/tools: social.ts (createWithRetry), business-profile.ts (once), calendar.ts (unknown wording), zernio-run.ts
+- Tests: packages/adapters/test/zernio-errors-d921.test.ts and zernio-crm.test.ts; apps/app/test/tools crm, social, zernio-run and business-profile tests; packages/core/test/zernio-run-policy.test.ts
+- docs/decisions.md D921
 <!-- engineering-memory:affected:end -->
 
 ## Verification performed
 <!-- engineering-memory:verification:start -->
+- Before review fixes: 18 Zernio adapter files 368 pass, 16 app files 932 pass, core 78, jobs 21; tsc adapters, app, core clean; Biome clean.
+- Reviews: Codex gpt-6.1-sol high (4 findings, 3 fixed, inbox 502 later fixed); two Astra gpt-6-astra xhigh passes (9 confirmed issues, all fixed); Codex gpt-6.1-sol high on the fixes (3 gaps, all fixed).
 - After acebc346: adapters 18 Zernio files pass (d921 30, crm 9); core policy and CRM 209, disconnect and workspace 28; app CRM, social, zernio.run, Business Profile, calendar, store, ads insight, ads, social inbox, workspace, connections page pass; tsc adapters, core, app clean; Biome clean. Codex gpt-6.1-sol high review of the fixes found 3 gaps, all fixed in acebc346.
+- Not tested directly: a local (non-vendor) error on the post retry; covered by reading.
+- PR 596 check job (typecheck, lint, test and build) passed on acebc346 in run 47175252731. Preview, e2e and MCP Inspector did not run before merge.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -73,7 +92,7 @@ Not established yet.
 - 2026-12-03T21:56:35.6795453+05:00 — Task claimed.
 - 2026-12-03T22:17:13.4727398+05:00 — Root cause: client.ts mapped every 5xx and unreadable 2xx to vendor_error "try again", and every code-less 409 to the duplicate-post text, even on writes that carried an Idempotency-Key.,Fix (D921): write-aware status_unknown in client.ts and account-client.ts; keyed code-less 409 is in-flight; path-aware 404/409; code-less 403 reconnect on posts/ads/analytics; missing_field and wrong_state reasons; CRM create, CRM note and place action sent as writes.,Checks: 19 new adapter tests (15 failed on main), 18 Zernio adapter files 368 pass, 16 app files 932 pass, core 78, jobs 21; tsc adapters, app, core clean; Biome clean. Jobs tsc not run (no worker types file).
 - 2026-12-03T22:40:48.4131721+05:00 — Codex review (gpt-6.1-sol high) found 4: fixed keyed mail 409, unreadable 2xx on unkeyed creates, field from param; rejected inbox platform_api_error 502 (network refusal, unchanged behaviour).,Rebased on main after PR 594 merged; draft PR 596 opened.
-- 2026-12-03T22:54:29.5292694+05:00 — PR 596 review: two Astra xhigh passes on af4d2cb7, findings checked against code and spec. Real issues: inbox 502 platform_api_error may be delivered (spec) but reads as refused; CRM create-with-note says add the note again on unknown; about 20 writes lack write:true (calendar event create among them); post create with a 2xx but no id says try again; a failed retry drops the first unknown; code-less 403 sends ads add-on and scope refusals to reconnect.
+- 2026-12-03T22:54:29.5292694+05:00 — PR 596 review: two Astra xhigh passes on af4d2cb7, findings checked against code and spec. Real issues: inbox 502 platform_api_error may be delivered (spec) but reads as refused; CRM create-with-note says add the note again on unknown; 17 writes lack write:true (the review first said about 20 with calendar event create among them; calendar create already had the flag, a scan error); post create with a 2xx but no id says try again; a failed retry drops the first unknown; code-less 403 sends ads add-on and scope refusals to reconnect.
 - 2026-12-03T23:58:28.2350069+05:00 — PR 596 squash-merged to main (841bf7b0) at the owner request, on the passed check job for acebc346 (run 47175252731). Preview, e2e and MCP Inspector were not run: the PR was a draft until the merge.
 - 2026-12-03T18:58:17Z — Change request merged.
 <!-- engineering-memory:progress:end -->
