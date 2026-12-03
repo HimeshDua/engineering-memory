@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/files-sheet-v2",
   "claimId": "46dd034e-f446-444d-99e9-19ba81925816",
   "startedAt": "2026-12-03T14:59:05.9981953+05:00",
-  "updatedAt": "2026-12-03T11:07:20Z",
+  "updatedAt": "2026-12-03T11:12:12Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "files/sheet-v2",
     "title": "Files: share panel under the preview, tabs and clearer words (D873)",
-    "updatedAt": "2026-12-03T11:07:20Z",
+    "updatedAt": "2026-12-03T11:12:12Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -158,7 +158,8 @@ Before and after screenshots of the sheet will be added in a comment.
   - `src/lib/files-folders.test.ts`: 5 passed.
   - `activity.test.tsx`: passed in the first round.
 - Vitest in `apps/public`: `test/share.test.ts`, 21 passed.
-- Not run locally: the e2e tests `tests/files/files.e2e.ts` and `tests/files/folders.e2e.ts`. I updated both for the new labels. They run on the Preview when this PR is ready.
+- e2e `tests/files/files.e2e.ts` locally: 3 passed.
+- Not run locally: `tests/files/folders.e2e.ts`. It passed on the Preview.
 
 ## Reviews and fixes
 
@@ -171,6 +172,7 @@ Before and after screenshots of the sheet will be added in a comment.
   - Before a link exists, the panel says anyone with the link can view it.
   - After making, updating or turning off a link, focus moves to the share panel.
   - The ended preview page says preview links are meant for the person who made them.
+- CI e2e: axe flagged contrast on the Details tab. The tab highlight was still sliding when axe ran, right after the test tapped Versions. The test now waits for the highlight to settle. Fixed in `f5454e71`.
 - Not fixed: a timed link that ends while the sheet stays open still shows until the sheet refreshes.
 
 ## Follow-ups
