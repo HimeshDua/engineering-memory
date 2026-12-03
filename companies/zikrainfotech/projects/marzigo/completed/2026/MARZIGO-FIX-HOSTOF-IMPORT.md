@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "MARZIGO-FIX-HOSTOF-IMPORT",
   "title": "Fix main typecheck: one hostOf import in site service",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "fix/hostof-import",
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/fix-hostof-import",
   "claimId": "a3ff3834-e4e1-423b-93ee-83b2f15ab460",
   "startedAt": "2026-12-03T16:50:02.0837077+05:00",
-  "updatedAt": "2026-12-03T11:57:04Z",
-  "completedAt": null,
+  "updatedAt": "2026-12-03T12:09:59Z",
+  "completedAt": "2026-12-03T12:09:59Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "PR 571 does not touch the site service. PR 537 (draft since Nov 27) edits a wording regex in site/service.ts, not its imports.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "572",
     "url": "https://github.com/marzigo/marzigo/pull/572",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "fix/hostof-import",
     "title": "Site: use the shared hostOf so main typechecks again (D872)",
-    "updatedAt": "2026-12-03T11:57:04Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-03T12:11:35Z",
+    "mergedAt": "2026-12-03T12:09:59Z",
+    "closedAt": "2026-12-03T12:09:59Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -72,6 +72,8 @@ No fixes recorded yet.
 <!-- engineering-memory:progress:start -->
 - 2026-12-03T16:50:02.0837077+05:00 — Task claimed.
 - 2026-12-03T16:57:53.7259341+05:00 — PR 562 merged after PR 569 and re-added a private hostOf; main failed typecheck with a duplicate identifier.,Removed the site copy; service and connection use @cmo/core/http. Biome and core typecheck clean; PR 572 opened.
+- 2026-12-03T17:20:57.1615159+05:00 — PR 572 merged; main CI on 0bbb2011 passed. Its own e2e and MCP Inspector failed only because the merge deleted the Preview mid-run.
+- 2026-12-03T12:09:59Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -108,7 +110,6 @@ The shared helper also trims spaces and returns null for an empty host. Site cal
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1798891023&installation_model_id=444514&pr_number=572&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F572&variant=prove_it_works&signature=15bd333a37acccaa976bb8b0b101b607e1f81a15255c18f18e9a39f7e593a853"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-light.svg"><img alt="Prove it works" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark-3x.png" width="129" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/572?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->

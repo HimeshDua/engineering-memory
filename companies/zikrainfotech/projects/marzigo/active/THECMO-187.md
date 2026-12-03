@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/browser-connect",
   "claimId": "34af12f9-40c9-4a89-9142-4028c86ebcc8",
   "startedAt": "2026-12-03T15:01:04.4521291+05:00",
-  "updatedAt": "2026-12-03T16:01:02.5454382+05:00",
+  "updatedAt": "2026-12-03T12:04:49Z",
   "completedAt": null,
   "fixCount": 2,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": true,
     "sourceBranch": "connections/browser-connect",
     "title": "Social profiles: say who applies each field, browser only when the AI has one (D874)",
-    "updatedAt": "2026-12-03T10:59:47Z",
+    "updatedAt": "2026-12-03T12:04:49Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -96,31 +96,46 @@ Zernio's OpenAPI (checked 2026-12-03) has no operation that changes an Instagram
 ## What changed
 
 - `marzigo-social-profiles` 1.1.0:
-  - says first who applies each field, in a table per network;
-  - changes Facebook Page fields through `zernio.run`;
+  - says first who applies each field, in a table per network (Google Business Profile name and address stay with the owner);
+  - changes Facebook Page fields through `zernio.run`, following whichever approval the call returns: a token, a `confirm_url` or the app's own prompt;
   - asks "Is this text ready?" for every other field, never "Apply these changes?";
   - offers to apply a field in the person's browser only when the AI's own tools can click and type there, asks once for a missing permission or site grant, and never mentions the browser without such a tool;
   - never types a password, a code or card details;
-  - saves a field as changed only after a read or a screenshot shows it.
-- Connect and reconnect refusals from tools on the business's Zernio accounts, on the MCP surface, add `browser_connect` with the same tool check, plus one hint line. A missing Shopify permission, /v1, the web app, timed jobs, a paused account and other vendors' refusals are unchanged.
+  - saves a field as changed only after a read or a screenshot shows it;
+  - routes "i want to update my instagram" and "update the about text and hours on our facebook page" here.
+- A Zernio tool's refusal on the MCP surface gets `browser_connect` (the same tool check, for opening connect_url) and one hint line when both of these hold:
+  - connecting fixes it: every `authorization_required`, or an `invalid_input` with reason `needs_reconnect` or `none` (zernio.run, the inbox);
+  - its `connect_url` opens Marzigo's Connections pages.
+
+  A Shopify permission on Shopify's own page, `store.catalog_sync` on a store connected as an app, a wrong `account_id`, a paused account, /v1, the web app and timed jobs get no step.
 - D874 in `docs/decisions.md`, plus a line in `docs/progress.md`.
 
-The AI decides from its own tools because Marzigo sees only the app's name, and the name does not tell us whether a browser tool is on. Claude Code has one only with Chrome on, and Cursor has one built in.
+The AI decides from its own tools because Marzigo sees only the app's name. The name does not tell us whether a browser tool is on: Claude Code has one only with Chrome on, and Cursor has one built in.
+
+## Also in this PR: main typechecks again
+
+`main` fails CI (`f6029a6a`) with `TS2300 Duplicate identifier 'hostOf'` in `packages/core/src/site/service.ts`. PR 569 (D872) moved `hostOf` to `@cmo/core/http`, then PR 562 merged with the old `./hosts` import as well. Commit `87b796e1` keeps the D872 import. If `main` is fixed first, drop that commit.
 
 ## How to test
 
 - `pnpm test --filter @cmo/core -- test/tools/browser-connect.test.ts test/tools/gates.test.ts`
-- `pnpm skills:eval -- social`, which includes the routing case "i want to update my instagram"
+- `pnpm skills:eval -- social`
 - In an AI app connected to Preview, ask "i want to update my instagram". The AI says the owner changes Instagram fields, asks "Is this text ready?", and mentions the browser only when it has a browser tool.
 
-## Checks run
+## Checks run (final head)
 
-- Core browser step and gate tests: 57 pass.
-- `pnpm skills:eval`, all areas: 989 of 989 cases. Routing: 475 of 475 first rank. After the review fixes I re-ran only the social area: 39 of 39.
-- `tsc` in core, and Biome on the edited files: clean.
-- App tests that mention `authorization_required` (36 files): 1,463 pass. One timing failure in `ads-insight.test.ts` (D746) appeared under load. It passes alone on `main` and twice alone on this branch.
-- Codex review (gpt-6.1-sol, medium) found 2 issues, both fixed with tests: a missing Shopify permission got the browser step, and the table claimed Google listing name and address edits.
-- `pnpm check` was not run locally. The draft check job runs it.
+- Core: `tsc` clean. 166 tests pass across browser-connect, gates, http-host and the site tests.
+- App: `pnpm run typecheck` in apps/app clean. The 39 app test files that check connect and reconnect replies: 1,316 pass, 44 skipped by the suite.
+- `pnpm skills:eval`, all areas: 991 of 991 cases. Routing: 476 of 476 first rank.
+- Biome on the edited files: clean.
+- `pnpm check` was not run locally. CI runs it.
+
+## Reviews
+
+- Codex, gpt-6.1-sol, medium: 2 findings, fixed (a Shopify permission refusal got the step; the table claimed Google listing name and address edits).
+- Astra, gpt-6-astra, xhigh, round 1: 2 findings, fixed (`no_social_account` and `no_destination_id` missed the step; the Facebook step named only the token).
+- Round 2: 1 finding, fixed (reconnect replies coded `invalid_input` missed the step).
+- Round 3: 1 finding, fixed (`store.catalog_sync` and a wrong `account_id` got the step). Round 3's fix was not reviewed again. It only narrows the rule and has tests.
 
 ## Follow-ups
 
@@ -130,11 +145,4 @@ The AI decides from its own tools because Marzigo sees only the app's name, and 
 
 - None.
 
-<!-- codesmith:footer -->
----
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1798887586&installation_model_id=444514&pr_number=571&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F571&variant=proof_this_pr&signature=5c03054346ad0ad4c2690002fbe627919526cbf4b5b6167205c68ff357a5b09c"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-proof-this-pr-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-proof-this-pr-v2-light.svg"><img alt="Proof this PR" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-proof-this-pr-v2-dark-3x.png" width="121" height="28"></picture></a>
-<sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/571?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
-
-<!-- codesmith:autofix:disabled -->
-<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->

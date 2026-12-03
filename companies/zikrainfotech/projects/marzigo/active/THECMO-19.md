@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/files-sheet-v2",
   "claimId": "f4084b5a-c56f-492b-ad3c-b7f8dc3a9286",
   "startedAt": "2026-12-03T16:21:02.4158595+05:00",
-  "updatedAt": "2026-12-03T11:44:23Z",
+  "updatedAt": "2026-12-03T12:11:17Z",
   "completedAt": null,
   "fixCount": 1,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "files/sheet-v2",
     "title": "Files: share link under the preview, so clients get a link that works (THECMO-19, D873)",
-    "updatedAt": "2026-12-03T11:44:23Z",
+    "updatedAt": "2026-12-03T12:11:17Z",
     "mergedAt": null,
     "closedAt": null
   }
