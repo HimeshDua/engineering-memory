@@ -3,19 +3,19 @@
   "schemaVersion": 1,
   "companyId": "zikrainfotech",
   "projectId": "marzigo",
-  "taskId": "MARZIGO-FILES-SHEET-V2",
-  "title": "Files sheet v2: one share panel, clear preview, error states",
+  "taskId": "THECMO-19",
+  "title": "Marzigo link performance issue",
   "status": "change_open",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "files/sheet-v2",
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/files-sheet-v2",
-  "claimId": "46dd034e-f446-444d-99e9-19ba81925816",
-  "startedAt": "2026-12-03T14:59:05.9981953+05:00",
-  "updatedAt": "2026-12-03T16:13:21.5394321+05:00",
+  "claimId": "f4084b5a-c56f-492b-ad3c-b7f8dc3a9286",
+  "startedAt": "2026-12-03T16:21:02.4158595+05:00",
+  "updatedAt": "2026-12-03T16:21:50.1810661+05:00",
   "completedAt": null,
-  "fixCount": 0,
+  "fixCount": 1,
   "relatedTaskIds": [],
-  "overlapDecision": "Listed PRs touch GitHub connect, hosts and website states; none touch the Files sheet or share serving.",
+  "overlapDecision": "Continues MARZIGO-FILES-SHEET-V2 (closed as superseded) on PR 570. THECMO-185/186/190 and PRs 537, 558, 559, 561, 562, 569, 571 cover Cloudflare, website states, GitHub, hosts, social and general app speed; none touch the Files sheet or share links.",
   "changeRequest": {
     "provider": "github",
     "id": "570",
@@ -24,14 +24,14 @@
     "isDraft": false,
     "sourceBranch": "files/sheet-v2",
     "title": "Files: share panel under the preview, tabs and clearer words (D873)",
-    "updatedAt": "2026-12-03T11:12:12Z",
+    "updatedAt": "2026-12-03T11:19:57Z",
     "mergedAt": null,
     "closedAt": null
   }
 }
 engineering-memory:metadata:end -->
 
-# MARZIGO-FILES-SHEET-V2: Files sheet v2: one share panel, clear preview, error states
+# THECMO-19: Marzigo link performance issue
 
 ## Summary
 <!-- engineering-memory:summary:start -->
@@ -40,42 +40,38 @@ The file sheet now shows the share link right under the preview and marks the pr
 
 ## Problem
 <!-- engineering-memory:problem:start -->
-Not recorded yet.
+A member sent a client the preview tab address (/s/launch/<token>). That link is one-use and only for its maker, so the client saw a slow page and then a 410 error.
 <!-- engineering-memory:problem:end -->
 
 ## Root cause
 <!-- engineering-memory:root-cause:start -->
-Not established yet.
+The file sheet put Open preview apart from the share link, and the share link sat lower down, so the preview address looked like the link to send.
 <!-- engineering-memory:root-cause:end -->
 
 ## Decisions
 <!-- engineering-memory:decisions:start -->
-- None recorded.
+- D873: share panel right under the preview; preview foot says Only for you.,Details and Versions are tabs; the Details tab stays mounted so a running folder move keeps its guard.,Link ends keeps Never as the default; a default end date is a spec question on the PR.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
-No fixes recorded yet.
+1. e2843175: share panel under the preview, tabs, folder pick list, clearer used-preview page (D873).,ad470e60: share panel no longer overlaps the preview inside the scrolling sheet.,037490c4: five review fixes (stale link after revoke, tab unmount, who-can-view line, focus after share actions, ended-preview copy).,f5454e71: files e2e waits for the tab highlight before axe.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
 <!-- engineering-memory:affected:start -->
-- None recorded.
+- apps/web/src/pages/files.tsx: file sheet, share panel, tabs, error states.,apps/web/src/pages/files-folders.tsx: folder pick list and focus.,apps/web/src/lib/files.ts: typeLabel.,packages/core/src/share/serve.ts: used preview page copy.,tests/files/files.e2e.ts and tests/files/folders.e2e.ts.
 <!-- engineering-memory:affected:end -->
 
 ## Verification performed
 <!-- engineering-memory:verification:start -->
-- None performed yet.
+- Biome and apps/web tsc clean.,Vitest: apps/web 9 passed; apps/public share.test.ts 21 passed.,Local e2e tests/files/files.e2e.ts: 3 passed.,Local browser check with a fictional clinic: layout, tab hiding, copy, focus after turn-off.,Reviews: reviewer subagent, Codex gpt-6.1-sol and gpt-6.2-sol medium; real findings fixed.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
 <!-- engineering-memory:progress:start -->
-- 2026-12-03T14:59:05.9981953+05:00 — Task claimed.
-- 2026-12-03T14:59:44.6922738+05:00 — Before screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-30\MARZIGO-FILES-SHEET-V2-before.png
-- 2026-12-03T15:13:39.7497933+05:00 — Reviews: reviewer subagent found no gaps; Codex (Sol, medium) found one real issue, lost keyboard focus after a folder move or Cancel, fixed by refocusing the folder list,Rejected Codex point: inline preview retry for an ended frame link; a cross-origin frame failure cannot be detected, Open preview makes a fresh link; noted as a follow-up,Checks: Biome and apps/web tsc clean; Vitest files.test.ts 4 and files-folders.test.ts 5 passed; apps/public share.test.ts 21 passed; e2e not run locally,Draft PR 570 opened
-- 2026-12-03T15:32:33.3778303+05:00 — Local check (cmo-app and cmo-public on localhost, fictional Larkspur Wellness Clinic) found the share panel overlapping the preview: the clipped preview box sat straight in the SheetBody grid and its row shrank once the sheet scrolled. Fixed with a wrapper div; the Only for you foot is now a solid strip under the frame. Committed locally, not pushed,After screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-30\MARZIGO-FILES-SHEET-V2-after.png
-- 2026-12-03T15:45:33.3092243+05:00 — Codex gpt-6.2-sol medium review: five real findings (stale link after a revoke with a failed refresh, Details tab unmount dropping the move guard, no who-can-view line before Make link, focus loss after turning a link off, 410 copy overstating who can open a preview). All fixed in 037490c4; the same focus fix also covers Make link,Checks: Biome and apps/web tsc clean; Vitest apps/web 9 passed, apps/public share.test.ts 21 passed; local browser check of the tab hiding, the new copy and focus after turning a link off,PR 570 marked ready for review; Preview and e2e now run in CI
-- 2026-12-03T16:13:21.5394321+05:00 — Prototype and an 18 s stageshow film published to the PR artifact; PR description links them.,CI e2e failed on axe contrast while the tab highlight was still sliding; the test now waits for it (f5454e71). files.e2e.ts passed locally.
+- 2026-12-03T16:21:02.4158595+05:00 — Task claimed.
+- 2026-12-03T16:21:50.1810661+05:00 — Moved from MARZIGO-FILES-SHEET-V2 (closed as superseded) to ticket THECMO-19.,Before screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-30\MARZIGO-FILES-SHEET-V2-before.png,After screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-30\MARZIGO-FILES-SHEET-V2-after.png,Film: C:\Users\User\Pictures\demo-shots\week-of-2026-11-30\MARZIGO-FILES-SHEET-V2-film.webm; prototype and film on the PR artifact.,PR 570 ready for review; CI e2e and MCP Inspector were running on f5454e71 at handoff.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

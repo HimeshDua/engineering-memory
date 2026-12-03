@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/github-install-request",
   "claimId": "26924d76-a91f-4e2a-8460-6f817ea725a8",
   "startedAt": "2026-12-02T21:48:29.0444991+05:00",
-  "updatedAt": "2026-12-03T10:59:31Z",
+  "updatedAt": "2026-12-03T11:14:20Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "github/install-request",
     "title": "GitHub: show a request to an organization's owners as waiting (D859)",
-    "updatedAt": "2026-12-03T10:59:31Z",
+    "updatedAt": "2026-12-03T11:14:20Z",
     "mergedAt": null,
     "closedAt": null
   }

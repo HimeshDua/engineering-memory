@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/host-helper",
   "claimId": "28abdf2b-2f45-49ca-bb26-f86d1f2b66d8",
   "startedAt": "2026-12-03T14:33:29.3360783+05:00",
-  "updatedAt": "2026-12-03T10:59:26Z",
+  "updatedAt": "2026-12-03T11:15:34Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "refactor/host-helper",
     "title": "One bare-host helper: hostOf in @cmo/core/http (D872)",
-    "updatedAt": "2026-12-03T10:59:26Z",
+    "updatedAt": "2026-12-03T11:15:34Z",
     "mergedAt": null,
     "closedAt": null
   }

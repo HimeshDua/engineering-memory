@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/perf-jobs-public",
   "claimId": "d86590ff-58d3-4aa2-8c05-0b2c7b7929d2",
   "startedAt": "2026-12-03T14:38:06.6068256+05:00",
-  "updatedAt": "2026-12-03T15:54:59.0409006+05:00",
+  "updatedAt": "2026-12-03T16:20:57.8709580+05:00",
   "completedAt": null,
-  "fixCount": 0,
+  "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "Speed sprint workstream from the 2026-12-02 perf audit; PR 537 (site edits, policy.ts) and PR 559 (GitHub install request) change different behaviour, and this branch only adds caching, batching or paging",
   "changeRequest": null
@@ -44,7 +44,7 @@ Not established yet.
 
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
-No fixes recorded yet.
+1. Review fixes 5952c575 (Plunk pass marked done only after its last page), 3ba389d5 (claim rechecks the hourly gap in the lease UPDATE), ef5ebed2 (memory review checks at most 40 businesses a minute, resumes from an org_id in jobs CACHE KV), 3a1919dc (Zernio 4 profiles a minute by org_id keyset, every profile once a day, state in KV).
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -56,6 +56,7 @@ No fixes recorded yet.
 <!-- engineering-memory:verification:start -->
 - One file at a time: core memory-dream 48, forms-design 19, brand-assets 20; jobs memory-dream 28, zernio 12, first-report 16, cron 2; app email/foundation 70, email/contacts 13, tools/first-report 18 (race, lease, cap); public form-design 6, brand-assets 8, forms 20, placement 1, bindings 5, share 21. Typecheck core, app, jobs, public 0; Biome clean. email/sending.test.ts not run.
 - High-risk Astra review (241 s): first-report charging, form assets and Smart Placement fine. 5 real issues: P1 failed Plunk pass delays opt-outs another hour; P1 memory scan can exceed D1 1,000 queries per invocation; P2 Zernio pass can exceed 900 s cron wall time; P2 overlapping ticks bypass the hourly Plunk gate; P2 offset paging repeats profiles. Fixes sent to the implementer.
+- After fixes: app email/foundation 72, jobs memory-dream 29, zernio 14, cron 2 (new tests failed first); typecheck core, jobs, app pass; Biome clean except 2 old warnings. Focused Astra re-review of the fix commits started.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
