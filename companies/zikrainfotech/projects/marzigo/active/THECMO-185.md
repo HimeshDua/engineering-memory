@@ -5,18 +5,29 @@
   "projectId": "marzigo",
   "taskId": "THECMO-185",
   "title": "CloudFlare Integration in Marzigo connectors",
-  "status": "in_progress",
+  "status": "change_open",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "cloudflare/connect",
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/cloudflare-connect",
   "claimId": "9891f9e3-1bf4-40b3-b152-0756b8e0fdb1",
   "startedAt": "2026-12-03T15:23:16.9591335+05:00",
-  "updatedAt": "2026-12-03T17:27:21.0523603+05:00",
+  "updatedAt": "2026-12-03T17:57:02.5133267+05:00",
   "completedAt": null,
   "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "Open PRs 558, 559, 562, 570 and THECMO-187 touch GitHub, website states, Files and Zernio connect; none touch a Cloudflare connection, token storage or cloudflare tools",
-  "changeRequest": null
+  "changeRequest": {
+    "provider": "github",
+    "id": "574",
+    "url": "https://github.com/marzigo/marzigo/pull/574",
+    "state": "draft",
+    "isDraft": true,
+    "sourceBranch": "cloudflare/connect",
+    "title": "Cloudflare: own connection by sign-in or API token, cloudflare.accounts and cloudflare.run (D874, THECMO-185)",
+    "updatedAt": "2026-12-03T12:56:42Z",
+    "mergedAt": null,
+    "closedAt": null
+  }
 }
 engineering-memory:metadata:end -->
 
@@ -66,9 +77,70 @@ Not established yet.
 <!-- engineering-memory:progress:start -->
 - 2026-12-03T15:23:16.9591335+05:00 — Task claimed.
 - 2026-12-03T17:27:21.0523603+05:00 — Handoff: 11 local commits on cloudflare/connect, not pushed, no PR; waiting for owner approval to push and open the umbrella PR.
+- 2026-12-03T17:57:02.5133267+05:00 — Rebased on origin/main 684a1e2b, rechecked (contracts, typechecks, core 103, app 38, catalog 1834 tests), pushed, umbrella draft PR 574 opened.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
-Not created yet.
+THECMO-185. Umbrella pull request: it holds the whole change for review. It will be split into smaller pull requests, and only those merge.
+
+## What changed
+A business can connect its own Cloudflare account under Connections (`/app/connections/cloudflare`), in one of two ways:
+- **Sign in with Cloudflare.** Cloudflare OAuth: authorization code with PKCE and the client secret, on the Z360 pattern. The button shows only when `CF_OAUTH_CLIENT_ID` and `CF_OAUTH_CLIENT_SECRET` are set.
+- **Use an API token.** The owner pastes a token made in Cloudflare. Marzigo checks it with `GET /accounts` before it saves it, on the DataForSEO own login pattern. This works today, without the OAuth client.
+
+The AI can then use two new tools:
+- `cloudflare.accounts` (free, read): the accounts and zones the connection reaches.
+- `cloudflare.run` (free, pass-through like `github.run`): GET runs at once. Every other method needs the owner's tap on the confirm link (`infrastructure_change`). Some paths are refused for every method: any path part with `token`, `secret` or `credential`, TURN and signing keys, the Zero Trust Access tree, members, roles, IAM, memberships, user writes and billing.
+
+`site.connect_cloudflare` is released and returns the screen link. Composio's Cloudflare app is hidden, so the directory offers one Cloudflare.
+
+## How it works
+- Credentials are stored in `connection` (vendor `cloudflare`), encrypted with the key ring and bound to the row id. A sign-in refreshes with the version guard; a pasted token never expires on our side.
+- Every save makes a new row and revokes the business's older Cloudflare rows in one `db.batch`. A pending approval pins `{connection_id, kind}`, so it breaks on any reconnect, and a slow disconnect never clears a newer connection.
+- `external_account_id` stays empty, so several businesses can share one Cloudflare account.
+- A sign-in that is replaced or disconnected is revoked at Cloudflare, best effort. A pasted token is not: the dialog tells the owner to delete it in Cloudflare.
+- New packages: `@cmo/adapters/cloudflare-account` (OAuth and REST client) and `@cmo/core/cloudflare` (`withCloudflare`). The existing `@cmo/adapters/cloudflare` (Workers AI, Browser, Images) is unchanged.
+- No migration: `vendor` is plain text with no CHECK, and `db:generate:core` reports no schema change.
+
+Decision D874 in `docs/decisions.md`.
+
+## How to test
+- `pnpm --filter @cmo/core exec vitest run test/cloudflare.test.ts test/approvals/pass-through.test.ts`
+- `pnpm --filter @cmo/app exec vitest run test/cloudflare`
+- `pnpm contracts`
+- E2E: `pnpm exec e2e run tests/cloudflare-connect` against `pnpm dev`. Seeds a connection through `POST /api/test/cloudflare/connection` (dev and Preview only).
+- By hand on the Preview: open Connections, find Cloudflare under the site group, paste a test token with Account read and Zone read, then ask the AI to list zones and to add a DNS record (it must ask for the tap).
+
+## Review
+- Codex (gpt-6-astra, high) reviewed the whole branch and found five issues: an upload-token read, Access policy writes, approvals surviving a same-kind reconnect, a disconnect racing a new save, and a lost rotated refresh token. All are fixed with tests. A focused recheck confirmed four fixed; the fifth now answers a double database failure as a reconnect, with a test.
+
+## Checks run locally
+Core tests, Worker tests for the Cloudflare routes and tools, catalog tests, web `app-targets` tests, typechecks for core, catalog, web and app, Biome on changed files, and `pnpm contracts` with no drift. Not run locally: the full suite, the e2e file (no dev server here), MCP Inspector and a live Cloudflare account.
+
+## Screenshots
+None yet. The screen needs a running app; screenshots come from the Preview.
+
+## Follow-ups
+- Register Marzigo's Cloudflare OAuth client (K39) and set `CF_OAUTH_CLIENT_ID` and `CF_OAUTH_CLIENT_SECRET` per environment (`docs/runbooks/rotate-secrets.md` lists the secret).
+- Add the DNS, Workers and analytics scope ids once known. Until then a sign-in can read but not write.
+- `apps/app/src/connector/instructions.ts` is at 1,999 of its 2,000 characters, so it does not name `cloudflare.run`. The AI finds it through `catalog_search`.
+- Websites extras on top of `withCloudflare`: instant rollback, build logs, DNS for email, Web Analytics.
+
+## Plan updates
+- `plan/product/rate-card.csv`: add `cloudflare.accounts` and `cloudflare.run` (free); drop "(coming soon)" from `site.connect_cloudflare`.
+- Tool contracts: new `cloudflare` family; `site.connect_cloudflare` is `release: launch`, `site_id` optional, output gains `account`, `needs_reconnect` and `note`.
+
+## Spec questions
+- Cloudflare's docs do not give the OAuth token lifetime, whether refresh tokens rotate, the exact scope ids for DNS, Workers and analytics, or whether the Builds API accepts OAuth tokens (`plan/research/18-website/website-architecture.md` lists the same gaps).
+- `plan/research/13-composio/composio-capabilities.md` says Composio's Cloudflare app has 37 tools and cannot deploy Workers. Composio's docs now list 171 tools, with Worker deploy and build actions.
+- Does revoking a replaced sign-in at Cloudflare end only that grant, or every grant of the same person for this client? The fake ends only that chain.
+
+<!-- codesmith:footer -->
+---
+<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1798894601&installation_model_id=444514&pr_number=574&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F574&variant=get_evidence&signature=dec09c4774a781efb5a307e477cdb37b44775376ab8cbe7088ceee285639e996"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-get-evidence-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-get-evidence-v2-light.svg"><img alt="Get evidence" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-get-evidence-v2-dark-3x.png" width="123" height="28"></picture></a>
+<sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/574?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
+
+<!-- codesmith:autofix:disabled -->
+<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->
