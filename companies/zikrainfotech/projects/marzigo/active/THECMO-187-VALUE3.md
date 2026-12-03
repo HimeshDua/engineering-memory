@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/zernio-value3",
   "claimId": "80a0a0ee-093c-4296-990e-d83d5d019417",
   "startedAt": "2026-12-04T01:17:46.1547457+05:00",
-  "updatedAt": "2026-12-04T02:08:49.8530619+05:00",
+  "updatedAt": "2026-12-03T21:44:16Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -23,8 +23,8 @@
     "state": "draft",
     "isDraft": true,
     "sourceBranch": "feat/zernio-call-message-ads",
-    "title": "Zernio audit: Meta call and message ads, Page images and chat starters (D929, THECMO-187)",
-    "updatedAt": "2026-12-03T20:47:20Z",
+    "title": "Zernio audit: Meta call and message ads, Page images and chat starters (D935, THECMO-187)",
+    "updatedAt": "2026-12-03T21:44:16Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -78,7 +78,7 @@ No fixes recorded yet.
 <!-- engineering-memory:change-description:start -->
 ## What changed
 
-THECMO-187 Zernio audit, Missed value ideas 1 and 4 (D929).
+THECMO-187 Zernio audit, Missed value ideas 1 and 4 (D935).
 
 **Meta call and message ads (idea 1)**
 - `ads.create` takes two more goals on Meta: `calls` and `messages`. Before, both answered "coming soon".
@@ -87,25 +87,30 @@ THECMO-187 Zernio audit, Missed value ideas 1 and 4 (D929).
 - Both are held the same way as every other create: the body's only status is `PAUSED`, with an Idempotency-Key. These routes take no goal, so none is sent.
 - The launch line names the phone number ("calls to +15035550142") or the chat app ("chats in WhatsApp"). So the owner's yes and the confirm tap cover where people go.
 - Refused before any call: these goals on other networks, on boosts and in `ads.draft` (its dry run checks the plain create route only); a `call_to_action` (the goal sets the button); a lead form; a link on a message ad; a phone number or chat app on any other goal.
+- `ads.edit` refuses a creative change on a call or message ad, since a new Meta creative could lose its Call now or Send message button. The answer says to make a new ad and pause this one.
 - zernio.run points the Messaging Ads creates (`call`, `messaging` and the older `ctwa`) to `ads_create`, in place of the closed group refusal.
 
 **Facebook Page images and chat starters (idea 4)**
 - Zernio now has endpoints for a Page's profile picture and cover, its Messenger greeting and ice breakers, and Instagram ice breakers. zernio.find already offered all of them, each behind a yes. Only the skill text said the owner had to do them by hand (D23).
-- `marzigo-social-profiles` 1.2.1 names them. A Library image goes in as its `library.get` `read_url`, fetched just before the ask, since it works for 15 minutes. A greeting or ice breaker change sends back every language already set, since Zernio replaces the whole list.
+- `marzigo-social-profiles` 1.2.2 names them. A Library image goes in as its `library.get` `read_url`. That link works for 15 minutes, and a yes can come later or from the Approvals page. So zernio.run signs a Library read link in the body again right before the call: only after the pin matches the approved request, and only for a link Marzigo signed to a file this business holds and has not deleted. Any other string goes out as it came. A greeting or ice breaker change sends back every language already set, since Zernio replaces the whole list.
 - New guard: zernio.run refuses any body string that starts with `zernio:workflow:`. An ice breaker with that payload starts a Zernio workflow, and workflows are closed because they message people with no consent check.
 
 **Skills**
 - `marzigo-ads-launch` 1.4.0: offers call and message ads on Meta and says what each needs.
-- `marzigo-social-profiles` 1.2.1: as above.
+- `marzigo-social-profiles` 1.2.2: as above.
 
 ## Checks run
 
+- Merged `main` (it had changed the `ads.create` goal text to "not available yet"; this PR keeps the calls and messages text). Renumbered D929 to D935: D929 is also in #605's title.
 - Tests first. The first two commits hold only tests: 3 core and 4 app tests failed before the change, then 1 more core test for the workflow guard.
 - Spec diff over Zernio's 1,429 operations: zernio.find offers exactly the same set as `main`.
-- Tests that pass: core policy, skills and skill parts 255; catalog 1,858; adapters zernio-ads 55; app ads, ads-insight, zernio-run and skills 377.
+- Tests that pass: core policy, skills and skill parts 269; catalog 1,858; adapters zernio-ads 55; app ads, ads-insight, zernio-run and the file route 391 (after the merge and the review fixes).
 - Typecheck of core, adapters, catalog, testing and app. Biome on changed files. `pnpm contracts` and `pnpm skills:check` show no drift.
 - Codex review (gpt-6-astra, high): one real finding, fixed. A greeting or ice breaker set replaces every language, so the skill's first text (send one `default` entry) would have deleted the others. The skill now sends back every locale it read and asks before removing any. It found no issue in the ad create, paused hold, launch line or zernio.run changes.
-- Not run: `skills:eval`, because it calls models and costs money. Not tried on a live Meta ad account.
+- Second review (two Astra xhigh passes from the PR review session): four findings, all fixed. A creative swap could leave a stale call number on the launch line (covered by the `ads.edit` guard); the `ads.create` summary still said "coming soon"; a Page image link could expire before a late yes; one eval case still quoted the old skill line.
+- Codex review of the review fixes (gpt-6-astra, high): the link renewal had no finding. One real finding, fixed: the `ads.edit` guard missed an ad named by Meta's own ad id (found through the ad tree, with no stored row). The edit now reads the stored goal for the campaign, with a test for both id forms.
+- `pnpm skills:eval -- marzigo-social-profiles marzigo-ads-launch --offline`: 23 of 23 cases, routing 11 of 11.
+- Not tried on a live Meta ad account.
 
 ## Plan updates
 
@@ -114,8 +119,7 @@ THECMO-187 Zernio audit, Missed value ideas 1 and 4 (D929).
 
 ## Follow-ups
 
-- `ads.edit` with `change: creative` on a call or message ad replaces the Meta creative. A new creative could drop the Call now or Send message button. Worth a guard or a test once Zernio documents how that route treats these ads.
-- Decision numbers collide across open branches: D924 (#599, #601), D926 (#603 and the perf branches), D927 (perf branches). This PR uses D929.
+- Decision numbers keep colliding across open branches. This PR uses D935; #603 moves to D934.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
@@ -126,4 +130,5 @@ THECMO-187 Zernio audit, Missed value ideas 1 and 4 (D929).
 
 <!-- codesmith:autofix:disabled -->
 <!-- /codesmith:footer -->
+
 <!-- engineering-memory:change-description:end -->

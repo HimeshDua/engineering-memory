@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/cloudflare-connect",
   "claimId": "9891f9e3-1bf4-40b3-b152-0756b8e0fdb1",
   "startedAt": "2026-12-03T15:23:16.9591335+05:00",
-  "updatedAt": "2026-12-03T21:39:12Z",
+  "updatedAt": "2026-12-03T21:43:20Z",
   "completedAt": null,
   "fixCount": 1,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": true,
     "sourceBranch": "cloudflare/connect",
     "title": "Cloudflare: own connection by sign-in or API token, cloudflare.accounts and cloudflare.run (D919, THECMO-185) (Umbrella)",
-    "updatedAt": "2026-12-03T21:39:12Z",
+    "updatedAt": "2026-12-03T21:43:20Z",
     "mergedAt": null,
     "closedAt": null
   }
