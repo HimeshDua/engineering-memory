@@ -22,16 +22,6 @@
 - Fixes recorded: 1
 - Updated: 2026-12-04T02:28:14.9170075+05:00
 
-## MARZIGO-TASK-BUDGET-FLAKE: Make the expired task budget test deterministic
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `fix/task-budget-expiry-flake`
-- Worktree: `/home/hems/projects/marzigo/.claude/worktrees/task-budget-flake`
-- Change request: github #609 (draft): https://github.com/marzigo/marzigo/pull/609
-- Fixes recorded: 0
-- Updated: 2026-12-03T21:16:49Z
-
 ## THECMO-190: Improve the Performance of Marzigo and MCP calls
 
 - Status: Change Open
