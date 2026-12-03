@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/files-sheet-v2",
   "claimId": "46dd034e-f446-444d-99e9-19ba81925816",
   "startedAt": "2026-12-03T14:59:05.9981953+05:00",
-  "updatedAt": "2026-12-03T15:15:32.7607780+05:00",
+  "updatedAt": "2026-12-03T15:32:33.3778303+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -73,6 +73,7 @@ No fixes recorded yet.
 - 2026-12-03T14:59:05.9981953+05:00 — Task claimed.
 - 2026-12-03T14:59:44.6922738+05:00 — Before screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-30\MARZIGO-FILES-SHEET-V2-before.png
 - 2026-12-03T15:13:39.7497933+05:00 — Reviews: reviewer subagent found no gaps; Codex (Sol, medium) found one real issue, lost keyboard focus after a folder move or Cancel, fixed by refocusing the folder list,Rejected Codex point: inline preview retry for an ended frame link; a cross-origin frame failure cannot be detected, Open preview makes a fresh link; noted as a follow-up,Checks: Biome and apps/web tsc clean; Vitest files.test.ts 4 and files-folders.test.ts 5 passed; apps/public share.test.ts 21 passed; e2e not run locally,Draft PR 570 opened
+- 2026-12-03T15:32:33.3778303+05:00 — Local check (cmo-app and cmo-public on localhost, fictional Larkspur Wellness Clinic) found the share panel overlapping the preview: the clipped preview box sat straight in the SheetBody grid and its row shrank once the sheet scrolled. Fixed with a wrapper div; the Only for you foot is now a solid strip under the frame. Committed locally, not pushed,After screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-30\MARZIGO-FILES-SHEET-V2-after.png
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

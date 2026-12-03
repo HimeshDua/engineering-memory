@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/perf-edge-page",
   "claimId": "e80e6a2c-d540-4c2f-bb76-97237ee8dc1e",
   "startedAt": "2026-12-03T14:32:12.3332449+05:00",
-  "updatedAt": "2026-12-03T15:13:16.9665786+05:00",
+  "updatedAt": "2026-12-03T15:20:02.8302928+05:00",
   "completedAt": null,
-  "fixCount": 0,
+  "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "Different work: PR 537 is website text edits (D789) and PR 559 is the GitHub install request (D859). Shared only docs/decisions.md, docs/progress.md and keyword matches; this is the performance sprint from the 2026-12-02 audit.",
   "changeRequest": null
@@ -44,7 +44,7 @@ Not established yet.
 
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
-No fixes recorded yet.
+1. Review fixes 3085ddd9 (only the latest business switch updates the shell; superseded completions and failures change nothing) and 75fdb401 (an early read answering after 10 s is dropped and getMe fetches fresh).
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -56,6 +56,7 @@ No fixes recorded yet.
 <!-- engineering-memory:verification:start -->
 - Unit tests one file at a time: app static-shell 2/2, headers 9/9, guards 10/10, version-metadata 2/2; web early 3/3, api-early 4/4, session 11/11, analytics 5/5, settings/team 4/4, settings/keys 8/8. Typecheck app and web pass; Biome clean.
 - Astra high review (247 s): static serving, CSP hash, headers, immutable caching and missing-asset answers confirmed fine. 2 real P2 issues: out-of-order business switches can show the wrong business; a late early response bypasses the 10 s freshness check. Fixes sent to the implementer.
+- After review fixes: session 13/13, early 4/4, api-early 5/5 (new tests failed first); @cmo/web typecheck and Biome clean.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff

@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/site-connection-states",
   "claimId": "896496c0-3516-49c2-9730-3469c0dd0855",
   "startedAt": "2026-12-02T23:39:37.4862147+05:00",
-  "updatedAt": "2026-12-03T14:58:14.7758742+05:00",
+  "updatedAt": "2026-12-03T10:17:32Z",
   "completedAt": null,
   "fixCount": 2,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "github/site-connection-states",
     "title": "Website connection states for the AI (THECMO-186 release 1)",
-    "updatedAt": "2026-12-03T09:57:41Z",
+    "updatedAt": "2026-12-03T10:17:32Z",
     "mergedAt": null,
     "closedAt": null
   }
