@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/cloudflare-connect",
   "claimId": "9891f9e3-1bf4-40b3-b152-0756b8e0fdb1",
   "startedAt": "2026-12-03T15:23:16.9591335+05:00",
-  "updatedAt": "2026-12-03T13:49:20Z",
+  "updatedAt": "2026-12-03T15:50:15Z",
   "completedAt": null,
   "fixCount": 1,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": true,
     "sourceBranch": "cloudflare/connect",
     "title": "Cloudflare: own connection by sign-in or API token, cloudflare.accounts and cloudflare.run (D874, THECMO-185)",
-    "updatedAt": "2026-12-03T13:49:20Z",
+    "updatedAt": "2026-12-03T15:50:15Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -79,6 +79,10 @@ Not established yet.
 - 2026-12-03T17:27:21.0523603+05:00 — Handoff: 11 local commits on cloudflare/connect, not pushed, no PR; waiting for owner approval to push and open the umbrella PR.
 - 2026-12-03T17:57:02.5133267+05:00 — Rebased on origin/main 684a1e2b, rechecked (contracts, typechecks, core 103, app 38, catalog 1834 tests), pushed, umbrella draft PR 574 opened.
 - 2026-12-03T18:49:27.8905265+05:00 — Token refresh moved onto the shared seam (link.ts -108 lines, Outlook and Google gain one save retry); umbrella PR 574 split into draft PRs 585 (connection), 586 (screen, base 585) and 587 (tools, base 585); union of the splits equals the umbrella exactly.
+- 2026-12-03T20:50:29.6411509+05:00 — Review round 2 (Codex Astra xhigh) on 585, 586 and 587: all findings fixed with tests; 587 r2 added refusals for Stream live inputs, Calls apps and receipts, status_unknown for lost writes, raw text replies, account paging.
+- 2026-12-03T20:50:34.4243081+05:00 — CI fixes: 585 staff view route classification for /api/cloudflare; 586 alert link test once the screen is built.
+- 2026-12-03T20:50:39.1514426+05:00 — Main merged into all splits; umbrella 574 synced to the exact union of 586 and 587; 585, 586, 587 marked ready, CI running.
+- 2026-12-03T20:50:43.5354926+05:00 — Review found real issues: yes, each round (credential paths, save after removal, uncertain writes).
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

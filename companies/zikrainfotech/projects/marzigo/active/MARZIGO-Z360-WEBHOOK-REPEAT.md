@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/z360-webhook-repeat",
   "claimId": "e2f47be6-cec4-4152-97a4-f44d6df55c85",
   "startedAt": "2026-12-03T20:09:36.8678986+05:00",
-  "updatedAt": "2026-12-03T15:44:08Z",
+  "updatedAt": "2026-12-03T15:49:54Z",
   "completedAt": null,
   "fixCount": 2,
   "relatedTaskIds": [],
@@ -20,11 +20,11 @@
     "provider": "github",
     "id": "592",
     "url": "https://github.com/marzigo/marzigo/pull/592",
-    "state": "draft",
-    "isDraft": true,
+    "state": "open",
+    "isDraft": false,
     "sourceBranch": "fix/z360-webhook-repeat",
     "title": "Z360 webhook: a repeat of a finished event changes nothing (D918)",
-    "updatedAt": "2026-12-03T15:44:08Z",
+    "updatedAt": "2026-12-03T15:49:54Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -75,12 +75,16 @@ The suppression UPSERT clears lifted_at, so the effects were not safe to repeat.
 - Core typecheck passed; Biome clean on touched files.
 - Full @cmo/core suite: 3494 of 3499 passed; 5 unrelated 5 s timeouts (forms-design, forms-files, library-r2-retry, task-budget, business-usage) passed alone, 103 of 103.
 - Codex gpt-6-astra high read-only review: no correctness issue in the fix; one real pre-existing concurrency race, recorded as a follow-up and the comment made accurate.
+- apps/app outreach-z360.test.ts: 53 of 53 passed.
+- Two Astra xhigh read-only reviews on origin/main...HEAD: no actionable findings in either (status rule matched the claim in 16 SQLite cases; receiver, metrics, staff queue, failure paths and D1 read replicas checked).
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
 <!-- engineering-memory:progress:start -->
 - 2026-12-03T20:09:36.8678986+05:00 — Task claimed.
 - 2026-12-03T20:41:36.5027808+05:00 — Committed a884b96a on fix/z360-webhook-repeat; not pushed, no PR yet. Waiting for the user to approve push and draft PR.
+- 2026-12-03T20:50:27.6908447+05:00 — Merged origin/main (D916 handoff doc) into the branch; resolved append-only log conflicts in docs/decisions.md and docs/progress.md keeping both lines.
+- 2026-12-03T20:50:32.9377828+05:00 — PR 592 opened as draft, description updated with checks and reviews, marked ready; GitHub reports MERGEABLE with no required checks; CI typecheck, lint, test and build pending at handoff.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -105,12 +109,15 @@ The fix:
 ## How to test
 
 - `pnpm test --filter @cmo/core -- z360`
+- `pnpm test --filter @cmo/app -- outreach-z360` (the receiver end to end, including repeats)
 - New cases in `packages/core/test/z360.test.ts` ("a repeat of a finished Z360 event"):
   - A Do Not Disturb event after a `failed` first try is applied. The owner lifts texts. The same event again answers `repeat`; texts stay on, calls stay off, no new timeline rows.
   - A STOP from an unknown number goes on the list. The person is added and the owner lifts it. The same event again answers `repeat` and changes nothing.
   - Both failed before the fix (texts were back to `unsubscribed`).
 
-Checks run locally: core typecheck, Biome on the touched files, the full `@cmo/core` suite (3,494 of 3,499 passed; the 5 others were 5-second timeouts in heavy unrelated tests and passed when run alone).
+Checks run locally: core typecheck, Biome on the touched files, the full `@cmo/core` suite (3,494 of 3,499 passed; the 5 others were 5-second timeouts in heavy unrelated tests and passed when run alone), and `apps/app/test/tools/outreach-z360.test.ts` (53 of 53).
+
+Reviews: three read-only reviews by a second model (one at high effort, two at extra high). The first found the concurrency race listed under Follow-ups. The other two found no issues: the status rule matches the claim in 16 SQLite cases, and the receiver, metrics, staff queue, failure paths and D1 read replicas behave as before.
 
 ## Screenshots
 
@@ -122,11 +129,4 @@ None. No screen changes.
 - The Zernio branch of `apps/app/src/webhooks/process.ts` has the same check inline; it could call `isWebhookFinished`.
 - Z360 does not send these events yet; the receiver is built and the sender is proposed.
 
-<!-- codesmith:footer -->
----
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1798904647&installation_model_id=444514&pr_number=592&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F592&variant=run_proof&signature=b5edbe85eef2ac5204164867c0c2dbe410acf35511c09027f51cca970142f13f"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-run-proof-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-run-proof-v2-light.svg"><img alt="Run Proof" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-run-proof-v2-dark-3x.png" width="102" height="28"></picture></a>
-<sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/592?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
-
-<!-- codesmith:autofix:disabled -->
-<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->
