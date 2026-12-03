@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-187-RUN-POLICY",
   "title": "zernio.run policy: block refunds, order edits, leads, tracking sites, payment settings, partnerships",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "fix/zernio-run-policy",
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/zernio-run-policy",
   "claimId": "da1e7b7d-3539-41a1-ab00-202c1bffa780",
   "startedAt": "2026-12-03T21:31:10.3137603+05:00",
-  "updatedAt": "2026-12-03T17:09:13Z",
-  "completedAt": null,
+  "updatedAt": "2026-12-03T17:35:53Z",
+  "completedAt": "2026-12-03T17:35:53Z",
   "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "No open PR changes packages/core/src/zernio-run or adapters/zernio; overlaps are keyword matches on perf and Cloudflare work",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "594",
     "url": "https://github.com/marzigo/marzigo/pull/594",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "fix/zernio-run-policy",
     "title": "zernio.run policy: close money, forwarding and access writes (D920, THECMO-187)",
-    "updatedAt": "2026-12-03T17:09:13Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-03T17:35:58Z",
+    "mergedAt": "2026-12-03T17:35:53Z",
+    "closedAt": "2026-12-03T17:35:53Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -74,6 +74,8 @@ Not established yet.
 - 2026-12-03T21:37:12.2610366+05:00 — Root cause: OFF_LIMITS is a denylist by path shape; Zernio added order, lead, tracking-site, sales-settings and partnership paths the list did not name.,Fix (D920): orders and draft-orders rule before MONEY, new-variant rule, leads and tracking-sites rules, -settings by allowlist (OPEN_SETTINGS = bluesky), partnership(-x)+ in ACCESS.,Checks: classify diff over every spec operation, 20 writes now off_limits, no GET changed; core policy 176, app zernio-run 93, jobs zernio-catalog 6, core context and browser-connect 51 pass; tsc and biome clean.,Commits on fix/zernio-run-policy: b16b5dbd failing tests, b648d2a9 fix. Not pushed.
 - 2026-12-03T21:41:44.5497497+05:00 — Codex review (gpt-6-astra high) found one real issue: POST products/{productId}/options with createVariants made new variants. Fixed in checkArguments (any value but false or absent refused), commit 7a2393b7. Core policy 177 and app zernio-run 93 pass; tsc and biome clean.,PR planned: Card-style title "zernio.run policy: close money, forwarding and access writes (D920)". Not pushed; waiting for the owner.
 - 2026-12-03T22:10:13.2506466+05:00 — Pushed 35aeab05 to PR 594 with the three review fixes and the D920 count; PR body updated. Follow-up left open: conversion goal biddable switches.
+- 2026-12-03T22:36:17.6480662+05:00 — PR 594 squash-merged to main (e5a6c792) at the owner request, on the passed check job for 35aeab05 (run 47160550033). Preview, e2e and MCP Inspector were not waited for.
+- 2026-12-03T17:35:53Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -126,7 +128,6 @@ pnpm test --filter @cmo/core -- zernio-run-policy
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1798908334&installation_model_id=444514&pr_number=594&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F594&variant=start_proof&signature=5d1d2442e410e37b95193eeba9ea34f3b0239ea9ddc283b282a007d51826573f"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-start-proof-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-start-proof-v2-light.svg"><img alt="Start Proof" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-start-proof-v2-dark-3x.png" width="108" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/594?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->

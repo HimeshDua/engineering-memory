@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/thecmo-192",
   "claimId": "c0fe6000-5057-47b3-9dff-c8dfa636ce16",
   "startedAt": "2026-12-03T22:13:31.8936506+05:00",
-  "updatedAt": "2026-12-03T22:14:39.7479508+05:00",
+  "updatedAt": "2026-12-03T17:18:28Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -20,11 +20,11 @@
     "provider": "github",
     "id": "595",
     "url": "https://github.com/marzigo/marzigo/pull/595",
-    "state": "draft",
-    "isDraft": true,
+    "state": "open",
+    "isDraft": false,
     "sourceBranch": "fix/thecmo-192-local-sign-in-code",
     "title": "THECMO-192: Display email verification code as toaster on local dev",
-    "updatedAt": "2026-12-03T17:14:03Z",
+    "updatedAt": "2026-12-03T17:18:28Z",
     "mergedAt": null,
     "closedAt": null
   }
