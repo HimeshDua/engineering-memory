@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/perf-speed-sprint",
   "claimId": "45a83eb4-1920-4faf-8cd4-42a9f8f0bc68",
   "startedAt": "2026-12-03T14:51:40.1687112+05:00",
-  "updatedAt": "2026-12-03T20:26:16Z",
+  "updatedAt": "2026-12-04T02:11:17.8144988+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -89,6 +89,7 @@ No fixes recorded yet.
 - 2026-12-03T23:40:03.9212889+05:00 — Handoff: UX commits 1d7a503a..f1bb111e and the main merge 7e63dc2a are local on perf/speed-sprint, not pushed; waiting on where they ship (split PRs or a new PR) and on renumbering the duplicate D877.
 - 2026-12-04T00:48:10.8927330+05:00 — Task resumed.
 - 2026-12-04T00:49:54.6843601+05:00 — Stack cascade done and pushed for all nine branches; the umbrella tree equals part 8's; descriptions updated; local D1 tracker renamed and video migration applied.
+- 2026-12-04T02:11:17.8144988+05:00 — PR 608 review (2 Astra xhigh passes, verified): routing, headers and CSP clean. P2: browsers that cached the HTML shell under a hashed JS URL with the year-long immutable rule stay blank because 608 keeps the same file names; 607 commit b73fe37f renames them. P3: index.ts comment says _redirects cannot do this, cause unproven. PRs 607 and 608 fix the same incident and both claim D932; merge one.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

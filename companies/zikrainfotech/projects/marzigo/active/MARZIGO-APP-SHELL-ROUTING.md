@@ -1,0 +1,69 @@
+<!-- engineering-memory:metadata:start
+{
+  "schemaVersion": 1,
+  "companyId": "zikrainfotech",
+  "projectId": "marzigo",
+  "taskId": "MARZIGO-APP-SHELL-ROUTING",
+  "title": "Serve /app through the Worker again; staging app blank after D886",
+  "status": "in_progress",
+  "repositoryKey": "github.com/marzigo/marzigo",
+  "branch": "fix/app-shell-routing",
+  "worktree": "/home/hems/projects/marzigo/.claude/worktrees/app-shell-routing",
+  "claimId": "ad42acba-ab37-4ef4-9e56-d4baec897573",
+  "startedAt": "2026-12-04T01:50:22.2127871+05:00",
+  "updatedAt": "2026-12-04T02:00:06.6190446+05:00",
+  "completedAt": null,
+  "fixCount": 1,
+  "relatedTaskIds": [],
+  "overlapDecision": "Hotfix for the merged D886 routing; no open PR changes the /app routing. 600/574/585 edit index.ts or wrangler.jsonc for other features",
+  "changeRequest": null
+}
+engineering-memory:metadata:end -->
+
+# MARZIGO-APP-SHELL-ROUTING: Serve /app through the Worker again; staging app blank after D886
+
+## Summary
+<!-- engineering-memory:summary:start -->
+Staging and PR Previews open the web app again: /app goes through cmo-app so its scripts and styles load (D932).
+<!-- engineering-memory:summary:end -->
+
+## Problem
+<!-- engineering-memory:problem:start -->
+After the speed sprint merged, staging.marzigo.com/app and every Preview showed a blank page; e2e failed on parts 3-6 from session setup.
+<!-- engineering-memory:problem:end -->
+
+## Root cause
+<!-- engineering-memory:root-cause:start -->
+D886's _redirects file: on Cloudflare the /app/assets/* pass-through line did not stop /app/* /app/ 200, so every build file came back as the HTML shell and the browser refused it. Local wrangler dev served the files, so local checks passed.
+<!-- engineering-memory:root-cause:end -->
+
+## Decisions
+<!-- engineering-memory:decisions:start -->
+- D932: revert only D886's routing; keep D887 early reads, D888 cache rules, version metadata and the shell CSP. Edge shell needs a Preview check of a real build file before it returns.
+<!-- engineering-memory:decisions:end -->
+
+## Fixes delivered
+<!-- engineering-memory:fixes:start -->
+1. 1. /app, /app/* and !/app/assets/* back in the three run_worker_first lists; cmo-app serves the shell at /app and every extension-less /app path; no _redirects file (build stops if www ships one).
+<!-- engineering-memory:fixes:end -->
+
+## Affected behavior and files
+<!-- engineering-memory:affected:start -->
+- apps/app/src/index.ts, apps/app/wrangler.jsonc, apps/app/src/headers.ts, scripts/assemble-assets.mjs, static-shell tests, docs/decisions.md, docs/progress.md
+<!-- engineering-memory:affected:end -->
+
+## Verification performed
+<!-- engineering-memory:verification:start -->
+- biome on 7 files, apps/app typecheck, tests typecheck, vitest static-shell + headers + guards (23 passed); browser check reproduced the blank page on staging.
+<!-- engineering-memory:verification:end -->
+
+## Progress and handoff
+<!-- engineering-memory:progress:start -->
+- 2026-12-04T01:50:22.2127871+05:00 — Task claimed.
+- 2026-12-04T02:00:06.6190446+05:00 — PR 608 opened from main; side finding: open PR 603 also uses D926, now taken on main by the speed sprint.
+<!-- engineering-memory:progress:end -->
+
+## Change-request description
+<!-- engineering-memory:change-description:start -->
+Not created yet.
+<!-- engineering-memory:change-description:end -->

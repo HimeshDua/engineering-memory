@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "MARZIGO-PERF-JOBS-PUBLIC",
   "title": "Speed: jobs paging and parallel public form reads",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "perf/jobs-public",
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/perf-jobs-public",
   "claimId": "d86590ff-58d3-4aa2-8c05-0b2c7b7929d2",
   "startedAt": "2026-12-03T14:38:06.6068256+05:00",
-  "updatedAt": "2026-12-03T20:26:08Z",
-  "completedAt": null,
+  "updatedAt": "2026-12-03T20:48:02Z",
+  "completedAt": "2026-12-03T20:48:02Z",
   "fixCount": 2,
   "relatedTaskIds": [],
   "overlapDecision": "Speed sprint workstream from the 2026-12-02 perf audit; PR 537 (site edits, policy.ts) and PR 559 (GitHub install request) change different behaviour, and this branch only adds caching, batching or paging",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "583",
     "url": "https://github.com/marzigo/marzigo/pull/583",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "perf/jobs-public",
     "title": "[8/8] THECMO-190: First report within a minute and in parallel; hosted forms read in parallel",
-    "updatedAt": "2026-12-03T20:26:08Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-03T20:48:05Z",
+    "mergedAt": "2026-12-03T20:48:02Z",
+    "closedAt": "2026-12-03T20:48:03Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -82,6 +82,7 @@ Not established yet.
 - 2026-12-03T20:44:49.5605283+05:00 — Astra xhigh review, 2 rounds: font reads without an asset link return early; concurrency test holds the free reads until all start. Decisions now D913-D915 and D917 (D916 is main's). Pushed, ready.
 - 2026-12-04T00:47:37.0820040+05:00 — Task resumed.
 - 2026-12-04T00:49:38.1111370+05:00 — Stack cascade: merged part 7, docs only; pushed bf92ee20; tsc web and app pass.
+- 2026-12-03T20:48:02Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -109,7 +110,6 @@ Decisions D913 to D915 and D917 in `docs/decisions.md`.
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1798897240&installation_model_id=444514&pr_number=583&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F583&variant=see_it_in_action&signature=1257af1b2ae936b9bf897f6a666fc6615e196894ea8f6598d60554f8c4a4a095"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-see-it-in-action-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-see-it-in-action-v2-light.svg"><img alt="See it in action" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-see-it-in-action-v2-dark-3x.png" width="132" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/583?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
