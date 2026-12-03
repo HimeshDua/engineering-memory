@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/perf-web-cache",
   "claimId": "f72aac7a-4880-44f7-a338-f46eedb82fe7",
   "startedAt": "2026-12-03T14:36:52.9427542+05:00",
-  "updatedAt": "2026-12-04T00:49:19.5252256+05:00",
+  "updatedAt": "2026-12-04T01:17:04.3444141+05:00",
   "completedAt": null,
   "fixCount": 1,
   "relatedTaskIds": [],
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-App screens show cached data at once on return visits, prefetch on hover, and keep money values always fresh.
+App screens show cached data at once on return visits and prefetch on hover, money stays always fresh, and every page keeps its error with a busy Try again, guards double saves and sends an ended session to sign in.
 <!-- engineering-memory:summary:end -->
 
 ## Problem

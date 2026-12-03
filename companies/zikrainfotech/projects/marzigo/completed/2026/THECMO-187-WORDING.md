@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-187-WORDING",
   "title": "Zernio wording: tool and skill text matches what the tools do",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "fix/zernio-wording",
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/zernio-wording",
   "claimId": "b518bd12-85ca-405f-9c85-88b2b3687b9b",
   "startedAt": "2026-12-03T22:44:46.7865697+05:00",
-  "updatedAt": "2026-12-03T20:01:53Z",
-  "completedAt": null,
+  "updatedAt": "2026-12-03T20:18:30Z",
+  "completedAt": "2026-12-03T20:18:30Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Wording filter of the THECMO-187 audit; PR 596 changes only error handling in adapters/zernio, other open PRs do not touch catalog social/ads/reviews/local/zernio text or the social skills",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "597",
     "url": "https://github.com/marzigo/marzigo/pull/597",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "fix/zernio-wording",
     "title": "Zernio wording: tool and skill text matches what the tools do (D922, THECMO-187)",
-    "updatedAt": "2026-12-03T20:01:53Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-03T20:18:34Z",
+    "mergedAt": "2026-12-03T20:18:30Z",
+    "closedAt": "2026-12-03T20:18:30Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -76,6 +76,7 @@ No fixes recorded yet.
 - 2026-12-04T00:19:44.7213766+05:00 — PR 597 review (two gpt-6-astra xhigh passes, verified by lead): 4 P2 (LinkedIn mention reads removed though kind_filter mentions works; DM search offered on 7 channels but Zernio searches only stored messages, not TikTok, Bluesky or Slack; social.post keeps per-network text though input has one content; routines skill still offers recycle) and 5 P3 follow-ups. Not posted, not fixed.
 - 2026-12-04T00:27:57.3748313+05:00 — Task resumed.
 - 2026-12-04T00:31:17.7654948+05:00 — Review fixes pushed as 3631ba23: mention reads restored, DM search limited to Facebook, Instagram and Telegram, per-network text dropped, routines recycle removed, delete limit, D920 refusals named, X fee in calendar and repurpose cost lines. Checks: contracts no drift, skills:check, catalog tests 1832 pass, catalog tsc, Biome, offline skill evals 100 percent routing.
+- 2026-12-03T20:18:30Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -145,7 +146,6 @@ pnpm contracts && pnpm test --filter @cmo/catalog
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1798912746&installation_model_id=444514&pr_number=597&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F597&variant=show_it_working&signature=08eb131aca7172c8616632089ac775ca47997992018cfd23155d970dbc1b2f49"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-light.svg"><img alt="Show it working" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark-3x.png" width="140" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/597?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->

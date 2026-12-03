@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/perf-render",
   "claimId": "6d989379-e524-4194-a08e-713ba2cc6c3a",
   "startedAt": "2026-12-03T14:32:28.7334429+05:00",
-  "updatedAt": "2026-12-04T00:49:10.6163644+05:00",
+  "updatedAt": "2026-12-04T01:16:50.8721815+05:00",
   "completedAt": null,
   "fixCount": 1,
   "relatedTaskIds": [],
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Loaded content appears in place without staggered entrance animations or backdrop blur, and analytics loads after the first page draws.
+Pages change with no blank frame or skeleton flash, loaded content appears in place without staggered entrances or backdrop blur, and analytics loads after the first page draws.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
