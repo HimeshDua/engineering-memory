@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/zernio-value3",
   "claimId": "80a0a0ee-093c-4296-990e-d83d5d019417",
   "startedAt": "2026-12-04T01:17:46.1547457+05:00",
-  "updatedAt": "2026-12-04T01:17:46.1547457+05:00",
+  "updatedAt": "2026-12-04T01:43:39.7433413+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Not recorded yet.
+The AI can now make paused Meta call and message ads, and set a Facebook Page's picture, cover, Messenger greeting and ice breakers after the owner's yes.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -39,7 +39,7 @@ Not established yet.
 
 ## Decisions
 <!-- engineering-memory:decisions:start -->
-- None recorded.
+- D929 call and message ads go to the call and messaging routes, PAUSED with an Idempotency-Key and no goal; the launch line names the phone or chat app,D929 drafts, boosts and other networks refuse these goals; zernio.run routes Messaging Ads creates to ads_create,D929 zernio.run refuses any body string that starts a Zernio workflow,D23 superseded for Page picture, cover, greeting and ice breakers, with the owner go-ahead
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
