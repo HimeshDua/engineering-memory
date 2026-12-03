@@ -5,18 +5,29 @@
   "projectId": "marzigo",
   "taskId": "THECMO-187-VALUE",
   "title": "Zernio audit missed value: end a discount early, free Instagram competitor lookups",
-  "status": "in_progress",
+  "status": "change_open",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "feat/zernio-missed-value",
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/zernio-value",
   "claimId": "5e89b186-85a1-41a4-b4f2-c9ded4723da1",
   "startedAt": "2026-12-04T00:14:13.4495810+05:00",
-  "updatedAt": "2026-12-04T00:14:13.4495810+05:00",
+  "updatedAt": "2026-12-03T19:27:31Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Missed value filter of THECMO-187 audit (ideas 2 and 5). Other filters are PRs 596-598, different files.",
-  "changeRequest": null
+  "changeRequest": {
+    "provider": "github",
+    "id": "601",
+    "url": "https://github.com/marzigo/marzigo/pull/601",
+    "state": "draft",
+    "isDraft": true,
+    "sourceBranch": "feat/zernio-missed-value",
+    "title": "End a discount now and free Instagram rival lookups (D924, THECMO-187 missed value)",
+    "updatedAt": "2026-12-03T19:27:31Z",
+    "mergedAt": null,
+    "closedAt": null
+  }
 }
 engineering-memory:metadata:end -->
 
@@ -24,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Not recorded yet.
+An owner can end a leaked store discount at once through the AI, and rival Instagram lookups are free before paid research.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -60,9 +71,62 @@ No fixes recorded yet.
 ## Progress and handoff
 <!-- engineering-memory:progress:start -->
 - 2026-12-04T00:14:13.4495810+05:00 — Task claimed.
+- 2026-12-04T00:24:36.0551223+05:00 — Owner chose missed value ideas 2 and 5. Tests commit a8bf451c (8 fail on main), feature commit 4995ffeb, D924.,Checks: core policy 190, app zernio-run 95, catalog 1858, core skills 56, app skills/catalog/store 153 pass; contracts no drift; skills:check ok; tsc core clean; Biome clean.
+- 2026-12-04T00:27:41.6910478+05:00 — Codex review (gpt-6.1-sol, medium) found 1 real issue: future discount writes could pass. Fixed in ae9b352f with 6 tests. Draft PR 601 opened.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
-Not created yet.
+## Why
+
+The Zernio audit (THECMO-187) listed 6 "missed value" ideas. The owner chose 2 of them. This PR builds both (D924). Neither needs a new tool.
+
+- **End a discount early.** Juniper Street Bakery could not stop a code that leaked. store_discount_create only creates.
+- **Free Instagram rival lookups.** Instagram's own business discovery and hashtag search cost $0 through zernio.run. The research skills only used the paid research.social_posts.
+
+## What changed
+
+**Ending a discount now**
+- zernio.run offers `POST /v1/commerce/discounts/{discountId}/state` with `active` set to false. It asks for the owner's yes first, and the discount id must be the business's own (read first).
+- Ending a discount stops the code at once. Customers pay the list price again, so no price goes above it.
+- Starting a discount is refused: `active` true, `active` as text, or no body. Starting one changes what customers pay.
+- Changing, deleting or adding codes to an existing discount is refused as "not offered yet". The refusal says how to end one. Before, it pointed to store_discount_create, which only creates.
+- A new discount still goes through store_discount_create.
+- `store.discount_create` now says how to end a discount early. The offers skill has the steps. On a store connected through the older Composio route, it gives the owner the admin steps.
+
+**Free Instagram lookups first**
+- The competitor profile skill tries business discovery first for an Instagram rival, in a quick scan too: the rival's public profile and recent posts, for $0.
+- The trends skill tries business discovery and hashtag search first.
+- Both need the business's Instagram connected through Facebook Login, and a Business or Creator account for the rival. If the lookup fails, the skill falls back to the paid research.social_posts.
+
+## How it was checked
+
+- First commit: tests only. 8 core policy tests fail on `main`.
+- A diff of every operation in Zernio's current spec, before and after: only the 4 discount operations changed.
+- Core policy tests: 190 pass. App zernio.run tests: 95 pass, including a full end-a-discount flow (find it, yes, sent with `active: false`, start refused).
+- Catalog: 1,858 pass. `pnpm contracts`: no drift. Skills: `pnpm skills:check` up to date, versions bumped (competitor profile 1.8.1, trends 1.1.2, offers 1.1.6). Core skill tests 56 pass. App skills, connector catalog and store tests 153 pass.
+- `tsc` clean on core. Biome clean.
+- Not run: `pnpm skills:eval` (it calls models and costs money).
+- Codex review (gpt-6.1-sol, medium, read-only) found 1 issue, fixed in the third commit. A discount write Zernio might add later (for example `PATCH /v1/commerce/discounts`, or another method on the state path) would have passed. Now every discount write is closed except a new discount (routed) and `POST` on one discount's state. 6 tests cover it. Core policy tests: 196 pass.
+
+## How to test
+
+```bash
+pnpm test --filter @cmo/core -- zernio-run-policy
+```
+
+## Follow-ups
+
+- The zernio.run description still says "discounts are refused here". PR 597 edits the same line, so I left it alone to avoid a conflict. After 597 merges, change "discounts" to "new discounts".
+- The 4 other "missed value" ideas wait for the owner: Meta call and message ads, pause-only ad rules, Facebook Page images and greetings, store stock.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+<!-- codesmith:footer -->
+---
+<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1798918051&installation_model_id=444514&pr_number=601&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F601&variant=run_proof_on_this_pr&signature=7e131a7fa0fbd7bc9f0770b948b4462b2e7cb3d9c648d39d9de561812affcd84"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-run-proof-on-this-pr-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-run-proof-on-this-pr-v2-light.svg"><img alt="Run Proof on this PR" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-run-proof-on-this-pr-v2-dark-3x.png" width="168" height="28"></picture></a>
+<sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/601?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
+
+<!-- codesmith:autofix:disabled -->
+<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->

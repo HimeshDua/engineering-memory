@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/zernio-wording",
   "claimId": "b518bd12-85ca-405f-9c85-88b2b3687b9b",
   "startedAt": "2026-12-03T22:44:46.7865697+05:00",
-  "updatedAt": "2026-12-04T00:19:44.7213766+05:00",
+  "updatedAt": "2026-12-04T00:27:57.3748313+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -74,6 +74,7 @@ No fixes recorded yet.
 - 2026-12-03T22:56:12.1439212+05:00 — Codex worker (gpt-6.2-sol medium) confirmed and fixed all 11 wording findings; lead checked network sets, moderation table, ads objective refusal and audiences flags against code.,Lead fixes: ads.create text names click-to-message too; dropped the docs/progress.md line (not a card); rewrote D922.,Checks: contracts no drift (265 tools), skills check 117, catalog 1832, app 556 + 60, core skills 50, Biome clean. skills:eval not run.
 - 2026-12-03T22:59:20.5273094+05:00 — Codex review (gpt-6.1-sol medium) found 2 real issues, both fixed: social.inbox offered comment search; post skill cost line called all posting free. Draft PR 597 opened.
 - 2026-12-04T00:19:44.7213766+05:00 — PR 597 review (two gpt-6-astra xhigh passes, verified by lead): 4 P2 (LinkedIn mention reads removed though kind_filter mentions works; DM search offered on 7 channels but Zernio searches only stored messages, not TikTok, Bluesky or Slack; social.post keeps per-network text though input has one content; routines skill still offers recycle) and 5 P3 follow-ups. Not posted, not fixed.
+- 2026-12-04T00:27:57.3748313+05:00 — Task resumed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

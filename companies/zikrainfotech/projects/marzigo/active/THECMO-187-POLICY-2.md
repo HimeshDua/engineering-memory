@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/zernio-policy-2",
   "claimId": "e1205ef1-15f7-4851-8d84-6b7aa563158a",
   "startedAt": "2026-12-03T23:05:07.8087465+05:00",
-  "updatedAt": "2026-12-03T18:23:57Z",
+  "updatedAt": "2026-12-04T00:28:06.3749961+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -73,6 +73,8 @@ No fixes recorded yet.
 - 2026-12-03T23:05:07.8087465+05:00 — Task claimed.
 - 2026-12-03T23:22:24.2440358+05:00 — Confirmed 3 findings; value rules had the same bad pointer, added. ads.schedule exists but is not ready, so no tool is named.,Tests commit 868717bc (11 fail on main), fix commit a2031e09, D923. Spec verdict diff shows only intended changes.,Checks: core policy 187 pass, app zernio-run/catalog/apps 178 pass, jobs sync 6 pass, tsc core+app clean, Biome clean.
 - 2026-12-03T23:24:13.6675878+05:00 — Codex review (gpt-6.1-sol, medium) found no issues. Draft PR 598 opened.
+- 2026-12-04T00:24:30.2805300+05:00 — PR 598 review (two gpt-6-astra xhigh passes, verified by lead): 3 P2 (Metrics reads get both accountId and profileId though Zernio takes exactly one, so account and post id reads fail with 400; zernio_find 300-row SQL cap before ranking drops full matches and the new note then calls them near matches; empty zernio_find reply tells the AI to say Marzigo cannot do it, even for work a named tool does) and 3 P3. Branch conflicts with main in docs/decisions.md. No tenancy bypass found. Not posted, not fixed.
+- 2026-12-04T00:28:06.3749961+05:00 — Task resumed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
