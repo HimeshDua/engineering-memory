@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "MARZIGO-AUDIT-CONNECTORS",
   "title": "Connector audit fixes: all connectors except Z360 and Plunk",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "fix/connector-audit",
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/connector-fixes",
   "claimId": "0458d5c2-501a-42d5-870c-86bcfb1ecc74",
   "startedAt": "2026-12-04T17:50:40.8840059+05:00",
-  "updatedAt": "2026-12-04T14:01:30Z",
-  "completedAt": null,
+  "updatedAt": "2026-12-04T16:30:43Z",
+  "completedAt": "2026-12-04T16:30:43Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "New 2026-12-04 audit findings still open after THECMO-187 PRs 594 to 617 merged; no live PR touches them",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "620",
     "url": "https://github.com/marzigo/marzigo/pull/620",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "fix/connector-audit",
     "title": "Connector audit fixes: Zernio, vendors and platform tools",
-    "updatedAt": "2026-12-04T14:01:30Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-04T16:30:47Z",
+    "mergedAt": "2026-12-04T16:30:43Z",
+    "closedAt": "2026-12-04T16:30:43Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -72,6 +72,8 @@ No fixes recorded yet.
 <!-- engineering-memory:progress:start -->
 - 2026-12-04T17:50:40.8840059+05:00 — Task claimed.
 - 2026-12-04T18:01:55.7680350+05:00 — Tier 1 done: social.reply suppression key, ads.create/boost active-state note, store stock pinned in approval
+- 2026-12-04T21:31:05.7679673+05:00 — Two Astra xhigh reviews; review fixes D964 by five Codex workers; PR 620 merged with a merge commit (938c9a94) after the check job passed; Graph timestamp tie at the page cap left open
+- 2026-12-04T16:30:43Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -118,7 +120,6 @@ Targeted Vitest per touched file and area (app, core, adapters, catalog, contrac
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1798984063&installation_model_id=444514&pr_number=620&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F620&variant=prove_it_works&signature=14150bda1842f64766a721ba39b512207a3154989079a894605fa39d372a9d51"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-light.svg"><img alt="Prove it works" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark-3x.png" width="129" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/620?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
