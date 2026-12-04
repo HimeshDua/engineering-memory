@@ -5,18 +5,29 @@
   "projectId": "marzigo",
   "taskId": "ONBOARDING-PR1-FIRST-CHAT",
   "title": "First chat: shorter intake, tag reuse, clinic questions",
-  "status": "in_progress",
+  "status": "change_open",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "skills/first-chat-intake",
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/first-chat-intake",
   "claimId": "9634e47d-5457-41cf-99e4-d89b01ed9417",
   "startedAt": "2026-12-04T21:08:37.1219155+05:00",
-  "updatedAt": "2026-12-04T21:47:35.6302143+05:00",
+  "updatedAt": "2026-12-04T22:27:13.2047836+05:00",
   "completedAt": null,
   "fixCount": 5,
   "relatedTaskIds": [],
   "overlapDecision": "Open PRs 537, 599 and 620 touch none of this PR's skill folders (checked file lists). Historical THECMO-186/187 records are different scopes.",
-  "changeRequest": null
+  "changeRequest": {
+    "provider": "github",
+    "id": "624",
+    "url": "https://github.com/marzigo/marzigo/pull/624",
+    "state": "draft",
+    "isDraft": true,
+    "sourceBranch": "skills/first-chat-intake",
+    "title": "First chat: shorter intake, clinic questions, tags out of sight",
+    "updatedAt": "2026-12-04T17:26:47Z",
+    "mergedAt": null,
+    "closedAt": null
+  }
 }
 engineering-memory:metadata:end -->
 
@@ -74,9 +85,62 @@ Setup and intake skills each carried their own question limits, tag wording and 
 ## Progress and handoff
 <!-- engineering-memory:progress:start -->
 - 2026-12-04T21:08:37.1219155+05:00 — Task claimed.
+- 2026-12-04T22:27:13.2047836+05:00 — Draft PR 624 opened after a clean trial merge with main (build check, evals 1019 of 1019, routing 485 of 485). Package tests passed alone: core 3710, adapters 1425, web 592.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
-Not created yet.
+## What changed
+
+The first chat after a business connects Marzigo now asks less, and it asks clinics the right questions. Skill text only. No app code changes.
+
+- **Shorter intake.** The intake starts with about 8 core questions, up to four per message, in the chat. A form is offered in one line for anyone who would rather answer later. Later steps ask their own questions when they need them. Site-specific questions are one to three.
+- **First report first.** When `marzigo_start` returns a ready `first_report`, setup and the intake read it before they read the website. When it is missing, running or failed, the `web.read` path runs as before.
+- **Clinic group.** A new Clinic group asks for the specialty, new patients and booking, and three questions with no default: who checks health wording, who decides on patient data, and permission to use reviews and photos. A suggested answer or silence never fills those three, in the intake or the follow-up. When only the Business Profile category suggests a clinic, the AI asks "Is this a clinic?" first.
+- **Brand read on need.** Setup no longer reads the logo, colors and fonts in the first chat. When a step first needs them and the kit is empty, it loads the brand skill, which reads them from the website. The `brand-from-website` eval case moves to `marzigo-brand-identity`.
+- **Tags out of sight.** Setup names the setup tag itself and reuses the saved plan's tag. Eleven step question banks used to suggest `project:setup-2026-10` to the owner. Each now has one fixed line that reads the tag from the saved plan and never shows it. The setup plan shows the job, the gate and a status, with no skill names.
+- **Domain on Cloudflare.** The launch skill told the owner to add DNS records and turn on "Always Use HTTPS" in Cloudflare's screens, though `cloudflare.accounts` and `cloudflare.run` are in the catalog (#587). With the domain active on the owner's Cloudflare account, it now exports the DNS copy, sets only the records the builder names, and turns on "Always Use HTTPS", each after the owner's tap. Email records and the SSL mode stay untouched. Without a connection, the hand steps stay. The tools are named in the text only, so the launch skill does not list Cloudflare as a capability it needs.
+- **Form alert.** The intake form passes `notify` only for a member the owner names. Without it, the alert goes to whoever made the form.
+
+Skills changed (version raised on each): business-context, setup, brand-identity, brand-guide, brand-research, gbp-setup, local-listings, print-collateral, seo-facts, site-launch, web-design, web-plan, web-qa. No `description` or `when_to_use` changed, so routing is unchanged.
+
+## How to test
+
+```bash
+node skills/build/cli.ts --check
+```
+
+```bash
+node skills/build/eval.ts --offline
+```
+
+```bash
+pnpm test --filter @cmo/skills
+```
+
+By hand on a Preview: connect a fresh clinic in Claude and say "let's get started". Expect about 8 questions in two messages, no tag in any reply, and the three clinic questions asked with no suggested name.
+
+## Follow-ups
+
+- `marzigo-market-research/references/questions.md` still suggests a setup tag. PR "Writing checks" owns that folder and changes it.
+- Business memory's tag line does not say to reuse the tag setup already named in the same chat. The month formula gives the same tag, so this is minor.
+
+## Docs lines
+
+Added in one docs commit after the four onboarding PRs merge.
+
+- decisions.md: `- **D968** (2026-12-04, first chat) The intake starts with about 8 core questions in the chat, and later steps ask their own. Three clinic questions (who checks health wording, who decides on patient data, permission to use reviews and photos) never take a suggested answer or silence as a yes. Setup reads a ready first report first, leaves the brand read to the brand skill until a step needs it, and never shows the setup tag or skill names to the owner. The launch skill makes DNS and HTTPS changes on a connected Cloudflare account, each after the owner's tap.`
+- progress.md: `- 2026-12-04 First chat (D968): shorter intake, a Clinic group with three no-default questions, first report read first, brand read on need, setup tag reused and kept out of sight in 11 step question banks, Cloudflare DNS and HTTPS in the launch skill.`
+
+## Spec questions
+
+None.
+
+<!-- codesmith:footer -->
+---
+<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1798997206&installation_model_id=444514&pr_number=624&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F624&variant=run_proof&signature=51659ecfc4448bc4445ef4ca47dfa10db48e6be1dd239fdbeece7cb791d6ae4a"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-run-proof-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-run-proof-v2-light.svg"><img alt="Run Proof" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-run-proof-v2-dark-3x.png" width="102" height="28"></picture></a>
+<sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/624?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
+
+<!-- codesmith:autofix:disabled -->
+<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->
