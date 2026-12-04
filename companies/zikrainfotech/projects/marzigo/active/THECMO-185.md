@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/cloudflare-connect",
   "claimId": "9891f9e3-1bf4-40b3-b152-0756b8e0fdb1",
   "startedAt": "2026-12-03T15:23:16.9591335+05:00",
-  "updatedAt": "2026-12-04T16:34:50.7027309+05:00",
+  "updatedAt": "2026-12-04T17:07:32.0374342+05:00",
   "completedAt": null,
   "fixCount": 1,
   "relatedTaskIds": [],
@@ -71,6 +71,7 @@ Not established yet.
 - Codex gpt-6-astra high review found 5 real issues: upload-token and turn_keys credential reads, Access policy writes, same-kind reconnect kept old approvals, disconnect could clear a replacement row, a failed refresh write lost the rotated token.
 - Codex Sol recheck: findings 1 to 4 fixed; finding 5 reduced to a double DB failure, now answered as a reconnect with a test.
 - Targeted checks run: core 89 tests, app Worker cloudflare 26 tests, web app-targets 7 tests, pnpm contracts no drift, typechecks and Biome on changed files. Not run: e2e, MCP Inspector, live Cloudflare.
+- PR 615 and 618: check job green on the exact head; apps/app/test/cloudflare 46 tests passed locally; wrangler.jsonc parsed with the right id per environment; CF_OAUTH_CLIENT_SECRET present by name on marzigo-app-staging and marzigo-app-production.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -89,6 +90,8 @@ Not established yet.
 - 2026-12-04T14:22:18.0878573+05:00 — Merged to main by squash: 585 (78b6d50f), 586 (8566a4c1), 587 (09015873); 604 (b2f6fcc0) too. 585, 586, 604 merged on a passing build check; 587 merged on the owners call after its check passed on the previous head, the new head only adding main (#613) and the docs logs.,Umbrella 574 stays open, now identical to 587s tree on latest main.,Production still needs its own Cloudflare OAuth client (redirect https://marzigo.com/connect/cloudflare/callback) with CF_OAUTH_CLIENT_ID committed and CF_OAUTH_CLIENT_SECRET set by the owner; stagings CF_OAUTH_CLIENT_ID is empty in wrangler.jsonc too.
 - 2026-12-04T15:50:41.6610399+05:00 — PR 615 merged (3544a3a7): CF_OAUTH_CLIENT_ID set for local and staging; CF_OAUTH_CLIENT_SECRET synced to marzigo-app-staging from the vault /workers/app reference.,Production: owner is registering a separate client (11 scopes, redirect https://marzigo.com/connect/cloudflare/callback); the id PR for env.production and the production.md line 86 fix wait on its client id.
 - 2026-12-04T16:34:50.7027309+05:00 — PR 618 merged (18da2c20): production CF_OAUTH_CLIENT_ID set (own client, marzigo.com callback only, 11 scopes); CF_OAUTH_CLIENT_SECRET already on marzigo-app-production; production.md updated. Live at the next release tag.
+- 2026-12-04T17:06:18.5907466+05:00 — Staging Cloudflare sign-in confirmed working by the owner after PR 615 deployed.,Production still offers only the API token: it runs v0.2.76, cut before PR 618 merged. Sign-in turns on with the next release tag (v0.2.77 would also ship #616 and #617, owned by others).,Production client registered with the 11 CLOUDFLARE_SCOPES (picker Edit equals Write); secret synced to marzigo-app-production from /workers/app.
+- 2026-12-04T17:07:28.8023027+05:00 — Handoff: code complete and merged (585, 586, 587, 604, 615, 618); umbrella PR 574 and origin/cloudflare/connect stay open. Local Cloudflare worktrees and branches removed (all were pushed). Next: the next production release turns on sign-in at marzigo.com, then sign in once there. Open owner decisions: per-site allowlist and read-only by default.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
