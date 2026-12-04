@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/website-platform",
   "claimId": "c57320c5-ffa7-47c9-b666-695525f3924e",
   "startedAt": "2026-12-04T21:22:20.9422391+05:00",
-  "updatedAt": "2026-12-04T21:22:20.9422391+05:00",
+  "updatedAt": "2026-12-04T22:14:38.3002598+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,22 +24,22 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Not recorded yet.
+A website owner whose site runs on a builder such as WordPress is no longer sent a GitHub connect link once they say what the site runs on.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
 <!-- engineering-memory:problem:start -->
-Not recorded yet.
+A builder site (WordPress, Wix) on its own domain reads as not_started, so marzigo_start and site.get offer a GitHub connect link it cannot use.
 <!-- engineering-memory:problem:end -->
 
 ## Root cause
 <!-- engineering-memory:root-cause:start -->
-Not established yet.
+The connection resolver only sees a builder from its own address or a connected builder app; nothing stored what the owner said the site runs on, and an old GitHub sign-in outranked builder evidence.
 <!-- engineering-memory:root-cause:end -->
 
 ## Decisions
 <!-- engineering-memory:decisions:start -->
-- None recorded.
+- website_platform is a nullable context_profile column with a CHECK on 8 values, saved with context.update like industry (D965),Migration 0089 is one ALTER TABLE ADD with a column CHECK, not the drizzle table rebuild, so the 0042 clinic guard triggers survive,The resolver reads the saved platform after the GitHub link and removal trail, before the sign-in branch; custom falls through to the connect link,apps/app/src/tools/context.ts and context/index.ts were touched though the plan omitted them: the handler maps fields one by one
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -60,6 +60,7 @@ No fixes recorded yet.
 ## Progress and handoff
 <!-- engineering-memory:progress:start -->
 - 2026-12-04T21:22:20.9422391+05:00 — Task claimed.
+- 2026-12-04T22:14:38.3002598+05:00 — Tasks 1 to 3 committed on site/website-platform, rebased on origin/main 938c9a94; migration regenerated after rebase,Targeted checks: context.test.ts 26 pass, site-connection.test.ts 18 pass, offline skill evals 1008 of 1008, skills tests 48 pass, contracts no drift, tsc and biome clean,Two host restarts stopped pnpm check (all typechecks passed before the stop), the reviewer and the first Codex run; reruns are sequential to save RAM
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
