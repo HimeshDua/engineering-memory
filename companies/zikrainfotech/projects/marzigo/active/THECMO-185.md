@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/cloudflare-connect",
   "claimId": "9891f9e3-1bf4-40b3-b152-0756b8e0fdb1",
   "startedAt": "2026-12-03T15:23:16.9591335+05:00",
-  "updatedAt": "2026-12-04T17:07:32.0374342+05:00",
+  "updatedAt": "2026-12-04T22:53:49.2276912+05:00",
   "completedAt": null,
   "fixCount": 1,
   "relatedTaskIds": [],
@@ -72,6 +72,7 @@ Not established yet.
 - Codex Sol recheck: findings 1 to 4 fixed; finding 5 reduced to a double DB failure, now answered as a reconnect with a test.
 - Targeted checks run: core 89 tests, app Worker cloudflare 26 tests, web app-targets 7 tests, pnpm contracts no drift, typechecks and Biome on changed files. Not run: e2e, MCP Inspector, live Cloudflare.
 - PR 615 and 618: check job green on the exact head; apps/app/test/cloudflare 46 tests passed locally; wrangler.jsonc parsed with the right id per environment; CF_OAUTH_CLIENT_SECRET present by name on marzigo-app-staging and marzigo-app-production.
+- Production v0.2.77: wrangler versions view shows CF_OAUTH_CLIENT_ID (production client) and the CF_OAUTH_CLIENT_SECRET secret; ads.schedule and the three Cloudflare tools are in /v1/openapi.json.,Production, no connection (Z360): site.connect_cloudflare said not connected with the link; cloudflare.accounts and cloudflare.run GET refused with authorization_required and no charge.,Production, Summit EHR connected: site.connect_cloudflare connected; cloudflare.accounts listed 2 accounts and 33 zones; cloudflare.run GET /zones ran free.,Production write gate: cloudflare.run POST dns_records through catalog_write returned needs_confirmation with a confirm link (not approved); the same call through catalog_read was refused; a GET confirmed no record was created.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -92,6 +93,7 @@ Not established yet.
 - 2026-12-04T16:34:50.7027309+05:00 — PR 618 merged (18da2c20): production CF_OAUTH_CLIENT_ID set (own client, marzigo.com callback only, 11 scopes); CF_OAUTH_CLIENT_SECRET already on marzigo-app-production; production.md updated. Live at the next release tag.
 - 2026-12-04T17:06:18.5907466+05:00 — Staging Cloudflare sign-in confirmed working by the owner after PR 615 deployed.,Production still offers only the API token: it runs v0.2.76, cut before PR 618 merged. Sign-in turns on with the next release tag (v0.2.77 would also ship #616 and #617, owned by others).,Production client registered with the 11 CLOUDFLARE_SCOPES (picker Edit equals Write); secret synced to marzigo-app-production from /workers/app.
 - 2026-12-04T17:07:28.8023027+05:00 — Handoff: code complete and merged (585, 586, 587, 604, 615, 618); umbrella PR 574 and origin/cloudflare/connect stay open. Local Cloudflare worktrees and branches removed (all were pushed). Next: the next production release turns on sign-in at marzigo.com, then sign in once there. Open owner decisions: per-site allowlist and read-only by default.
+- 2026-12-04T22:53:36.7814961+05:00 — Released v0.2.77 to production (release run 47379254672, 100 percent at 17:08 UTC) with release notes on the tag and a GitHub release; it carries the production Cloudflare client id plus PRs 616, 617, 619, 620 and 621.,Owner connected Cloudflare on production for Summit EHR through the sign-in (all 11 scopes); it reaches the whole Z360 Cloudflare account, 33 zones, so the per-site allowlist decision stays open.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

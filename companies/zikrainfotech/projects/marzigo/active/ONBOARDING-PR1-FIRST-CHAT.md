@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/first-chat-intake",
   "claimId": "9634e47d-5457-41cf-99e4-d89b01ed9417",
   "startedAt": "2026-12-04T21:08:37.1219155+05:00",
-  "updatedAt": "2026-12-04T22:27:13.2047836+05:00",
+  "updatedAt": "2026-12-04T17:39:09Z",
   "completedAt": null,
   "fixCount": 5,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": true,
     "sourceBranch": "skills/first-chat-intake",
     "title": "First chat: shorter intake, clinic questions, tags out of sight",
-    "updatedAt": "2026-12-04T17:26:47Z",
+    "updatedAt": "2026-12-04T17:39:09Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -104,6 +104,16 @@ The first chat after a business connects Marzigo now asks less, and it asks clin
 
 Skills changed (version raised on each): business-context, setup, brand-identity, brand-guide, brand-research, gbp-setup, local-listings, print-collateral, seo-facts, site-launch, web-design, web-plan, web-qa. No `description` or `when_to_use` changed, so routing is unchanged.
 
+## Review fixes
+
+Two Astra (xhigh) review passes, one on the intake and consent, one on the Cloudflare path, the step skills and CI. Each finding was checked against the code before the fix, and each fix has an eval that failed first.
+
+- **Clinic consent.** The three no-default clinic questions are never dropped or filled from the website, the first report or the memory. A form answer to one of them counts only after the owner confirms it in the chat. The recon "reviews on another site" question is never used for a clinic. The permission question asks to describe reviews and photos without patient names, photos or visit details.
+- **Intake.** `forms.create` no longer gets `kind: "hosted"`, which the schema refuses. In a setup, the business memory interview leaves its questions to the intake, so the owner gets about 8, not 19. A ready first report is read first, then `web.read` only for what it does not cover; with no website, the interview starts. Without `notify`, the form alert follows the lead alert settings, and the skills now say so.
+- **Brand read.** The empty-kit check moved into the step loop, so a resumed setup still reaches it, and the accepted values are saved with `brand.update`.
+- **Setup tag.** Setup and the 11 step banks find the plan with tag `setup:plan`, tell two plans apart by type and date, and use no tag for one-off work. The tag no longer shows in the setup summary, the mood board or the local foundation report.
+- **Cloudflare.** Nothing changes until the DNS copy is complete; a `truncated` export falls back to the paged record list. Existing records keep their proxy setting. No A, AAAA or CNAME change on a name an MX record points to. "Always Use HTTPS" only after reading the current setting and SSL mode, for a site behind the proxy, with the zone-wide effect named in the preview. Each tap is read back before the next change. A pending zone waits or uses the current DNS host. Each change goes in the launch log, and a rollback reverses each one.
+
 ## How to test
 
 ```bash
@@ -136,11 +146,4 @@ Added in one docs commit after the four onboarding PRs merge.
 
 None.
 
-<!-- codesmith:footer -->
----
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1798997206&installation_model_id=444514&pr_number=624&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F624&variant=run_proof&signature=51659ecfc4448bc4445ef4ca47dfa10db48e6be1dd239fdbeece7cb791d6ae4a"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-run-proof-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-run-proof-v2-light.svg"><img alt="Run Proof" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-run-proof-v2-dark-3x.png" width="102" height="28"></picture></a>
-<sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/624?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
-
-<!-- codesmith:autofix:disabled -->
-<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->
