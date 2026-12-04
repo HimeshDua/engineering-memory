@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "ONBOARDING-PR3-OWNER-VOICE",
   "title": "Owner voice: plain writing rules for drafts and replies",
-  "status": "in_progress",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "skills/owner-voice",
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/owner-voice",
   "claimId": "5c54549d-facb-4c31-8afe-26ecc6d199af",
   "startedAt": "2026-12-04T21:21:37.6274291+05:00",
-  "updatedAt": "2026-12-04T21:21:37.6274291+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-05T00:12:19.8673755+05:00",
+  "completedAt": "2026-12-05T00:12:19.8673755+05:00",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Possible overlaps are sibling onboarding PRs 1, 2 and 4, which own separate files per the four-PR plan.",
@@ -60,6 +60,8 @@ No fixes recorded yet.
 ## Progress and handoff
 <!-- engineering-memory:progress:start -->
 - 2026-12-04T21:21:37.6274291+05:00 — Task claimed.
+- 2026-12-05T00:12:14.8545214+05:00 — PR 628 (Owner voice: plain writing rules for drafts and replies) merged 2026-12-04 18:34 UTC.
+- 2026-12-05T00:12:19.8673755+05:00 — Task closed as completed: PR 628 merged on 2026-12-04.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
