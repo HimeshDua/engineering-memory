@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/social-steps-e2e",
   "claimId": "32e6d1b6-dcac-4b87-8c95-884b51d8ea04",
   "startedAt": "2026-12-04T01:08:38.2525187+05:00",
-  "updatedAt": "2026-12-04T08:13:32Z",
+  "updatedAt": "2026-12-04T08:31:05Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -20,11 +20,11 @@
     "provider": "github",
     "id": "604",
     "url": "https://github.com/marzigo/marzigo/pull/604",
-    "state": "draft",
-    "isDraft": true,
+    "state": "open",
+    "isDraft": false,
     "sourceBranch": "fix/social-steps-e2e",
     "title": "Fix social-steps e2e: read network from the router (D930)",
-    "updatedAt": "2026-12-04T08:13:32Z",
+    "updatedAt": "2026-12-04T08:31:05Z",
     "mergedAt": null,
     "closedAt": null
   }
