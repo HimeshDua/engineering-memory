@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-187-LEFTOVERS",
   "title": "Zernio audit leftovers: close biddable, pin channel publishing, fee wording, preview flag",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "fix/zernio-leftovers-d939",
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/zernio-leftovers",
   "claimId": "43427483-4fa8-4dd7-bd73-1f3f40e5dd18",
   "startedAt": "2026-12-04T14:39:59.6130778+05:00",
-  "updatedAt": "2026-12-04T14:49:18.4171395+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-04T10:18:17Z",
+  "completedAt": "2026-12-04T10:18:17Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Earlier THECMO-187 tasks are merged and covered different items; this covers the four leftovers agreed on 2026-12-04",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "614",
     "url": "https://github.com/marzigo/marzigo/pull/614",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "fix/zernio-leftovers-d939",
     "title": "Zernio audit leftovers: close conversion goal writes, pin sales channels, fee and preview wording (D939, THECMO-187)",
-    "updatedAt": "2026-12-04T09:48:57Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-04T10:18:17Z",
+    "mergedAt": "2026-12-04T10:18:17Z",
+    "closedAt": "2026-12-04T10:18:17Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -72,6 +72,8 @@ No fixes recorded yet.
 <!-- engineering-memory:progress:start -->
 - 2026-12-04T14:39:59.6130778+05:00 — Task claimed.
 - 2026-12-04T14:49:04.6912237+05:00 — Four leftovers in one draft PR 614 with decision D939: conversion goal writes closed, sales channel publishing pinned, fee wording and rate card note, preview flag for checks.,Checks run: typecheck of five packages, contracts and skills check, core 221, catalog 1875, jobs 6, app zernio-run 119 plus social, media fee and ads. Codex focused review found no bugs.,Rule alerts and ads.schedule were spun off to separate sessions.
+- 2026-12-04T15:18:40.8669601+05:00 — Sol 6.2 high review found 3 issues; fixed: new conversion creates must send primaryForGoal false, fee note names a saved post, D939 wording on goal reads and custom goals.,PR 614 merged as 656bea8d after the check job passed; Preview, e2e and MCP Inspector did not run.
+- 2026-12-04T10:18:17Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -99,6 +101,7 @@ The THECMO-187 Zernio audit left six items open. A review chain (two Fable 5.2 p
 
 **4. The preview says when a check changes nothing**
 - `changes_something` in the zernio.run preview was true for every non-GET. A check such as the ad rule preview now shows false. It still asks for the yes (D937).
+- Review follow-up (gpt-6.2-sol high): a new conversion action or destination through zernio.run must now send `primaryForGoal: false`, since a network may make it primary when the field is left out. The fee note names a saved post. D939 now says the goal reads and custom goals are still refused today.
 
 ## Checks run
 
@@ -107,6 +110,8 @@ The THECMO-187 Zernio audit left six items open. A review chain (two Fable 5.2 p
 - Typecheck of testing, catalog, core, app and jobs. Biome on changed files. `pnpm contracts` shows no drift after `contracts:write`. `pnpm skills:check` up to date.
 - Codex review (gpt-6.1-sol, medium): no bugs found. It could not fetch the live vendor schema, so how Zernio treats a foreign channel id is unverified.
 - Not run: Preview, e2e, MCP Inspector, live Shopify or Google Ads calls.
+
+- After the review fixes: core zernio-run-policy 221, app media-fee and zernio-run 124, core typecheck, Biome on changed files. A second Codex review (gpt-6.2-sol high) found 3 issues; all 3 fixed.
 
 ## Plan updates
 
@@ -120,11 +125,4 @@ The THECMO-187 Zernio audit left six items open. A review chain (two Fable 5.2 p
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
-<!-- codesmith:footer -->
----
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1798969736&installation_model_id=444514&pr_number=614&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F614&variant=get_evidence&signature=7707a5a45b5891ba7b8990d4f6152a4739d5e0a291078565e7e983009965393a"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-get-evidence-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-get-evidence-v2-light.svg"><img alt="Get evidence" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-get-evidence-v2-dark-3x.png" width="123" height="28"></picture></a>
-<sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/614?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
-
-<!-- codesmith:autofix:disabled -->
-<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->
