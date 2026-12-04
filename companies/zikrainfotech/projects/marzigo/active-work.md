@@ -12,16 +12,6 @@
 - Fixes recorded: 1
 - Updated: 2026-12-04T16:34:50.7027309+05:00
 
-## CARD-76-ADS-SCHEDULE: Card 76: ad hours and busy periods (ads.schedule)
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `card-76/ads-schedule`
-- Worktree: `/home/hems/projects/marzigo/.claude/worktrees/awesome-darwin-d6d124`
-- Change request: github #617 (draft): https://github.com/marzigo/marzigo/pull/617
-- Fixes recorded: 0
-- Updated: 2026-12-04T11:30:00Z
-
 ## THECMO-190: Improve the Performance of Marzigo and MCP calls
 
 - Status: Change Open

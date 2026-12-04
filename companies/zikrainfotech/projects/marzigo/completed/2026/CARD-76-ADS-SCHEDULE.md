@@ -5,28 +5,28 @@
   "projectId": "marzigo",
   "taskId": "CARD-76-ADS-SCHEDULE",
   "title": "Card 76: ad hours and busy periods (ads.schedule)",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "card-76/ads-schedule",
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/awesome-darwin-d6d124",
   "claimId": "372388e9-75fd-4007-8cb8-64ed298f951b",
   "startedAt": "2026-12-04T14:58:50.6085943+05:00",
-  "updatedAt": "2026-12-04T11:30:00Z",
-  "completedAt": null,
-  "fixCount": 0,
+  "updatedAt": "2026-12-04T11:53:23Z",
+  "completedAt": "2026-12-04T11:53:23Z",
+  "fixCount": 3,
   "relatedTaskIds": [],
   "overlapDecision": "PR 614 closes conversion-goal writes in zernio.run policy (D939); this task builds ads.schedule and only moves the D923 schedule refusal, a different rule",
   "changeRequest": {
     "provider": "github",
     "id": "617",
     "url": "https://github.com/marzigo/marzigo/pull/617",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "card-76/ads-schedule",
     "title": "Card 76: ad hours and busy periods (ads.schedule)",
-    "updatedAt": "2026-12-04T11:30:00Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-04T11:53:26Z",
+    "mergedAt": "2026-12-04T11:53:23Z",
+    "closedAt": "2026-12-04T11:53:23Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -40,7 +40,7 @@ The AI can now set the hours a Google Ads campaign runs and plan a one-time Meta
 
 ## Problem
 <!-- engineering-memory:problem:start -->
-Not recorded yet.
+ads.schedule was a not-ready row, and zernio.run refused ad schedules and busy-period budgets with no tool named (D923).
 <!-- engineering-memory:problem:end -->
 
 ## Root cause
@@ -50,22 +50,29 @@ Not established yet.
 
 ## Decisions
 <!-- engineering-memory:decisions:start -->
-- None recorded.
+- D941: one job per call; Google hours need the chat yes with before and after hours, and the signed tap when they drop a bid adjustment.
+- Busy periods are one-time MULTIPLIER increases on Meta and always need the signed tap; no bidModifier field is offered.
+- Pins are rebuild server fields: hours now, bid drop, live Meta budget, type and currency.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
-No fixes recorded yet.
+1. 1. ads.schedule tool, adapter, catalog row, contracts and Zernio fake (D941).
+2. 2. zernio.run routes the two writes to ads_schedule; other schedule writes stay refused.
+3. 3. Review fixes: live Meta budget and currency, hours re-read before the write, strict time and bid parsing, a preview that never throws.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
 <!-- engineering-memory:affected:start -->
-- None recorded.
+- apps/app/src/ads/schedule.ts, apps/app/src/tools/ads.ts, packages/adapters/zernio/ads-schedule.ts
+- packages/core/src/approvals/rules.ts, packages/core/src/zernio-run/policy.ts, packages/catalog/src/server-fields.ts
+- packages/testing/src/handlers/zernio.ts, skills/marzigo-ads-launch/SKILL.md, docs/decisions.md D941
 <!-- engineering-memory:affected:end -->
 
 ## Verification performed
 <!-- engineering-memory:verification:start -->
-- None performed yet.
+- App Vitest ads, zernio-run and connector 482 passed; core policy and approvals 419; catalog 1877; tsc and Biome clean; pnpm contracts no drift.
+- CI check job passed before the merge.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -76,6 +83,8 @@ No fixes recorded yet.
 - 2026-12-04T15:57:52.7841827+05:00 — Task rebound: Session tools may write only in their own worktree; the empty card-76-ads-schedule worktree was removed with the owner's OK
 - 2026-12-04T16:09:26.4324127+05:00 — Teammate review of PR 617: fixed live Meta budget (accounts/live), hours re-read before the PUT, unreadable non-numeric bidModifier or minutes, busy times need a zone; pushed 1542426a.,Checks: app ads, zernio-run and connector Vitest 478 passed; adapters and testing tsc clean; Biome clean; pnpm contracts no drift.,Follow-up in PR: busy-period Idempotency-Key changes after a lost reply when pins change (finding 3).
 - 2026-12-04T16:30:23.7085654+05:00 — Merged origin/main (PR 616, D940) into the branch as ac48ee46 and pushed with the owners yes.,Second teammate review (two Codex passes): no tap bypass, tenancy or zernio.run gap. Fixed live currency pin, a preview that never throws, budget wording, an expiring test date; pushed bf21c48d.,Checks: app ads, zernio-run and connector Vitest 482 passed; core policy and approvals 419; catalog 1877; app tsc clean; pnpm contracts no drift.
+- 2026-12-04T16:54:12.2010572+05:00 — PR 617 squash-merged at bf21c48d as 9c7289ea by the reviewing session at the owner's request. No visible screen change, so no screenshots.
+- 2026-12-04T11:53:23Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -149,7 +158,6 @@ No screens changed, so there are no screenshots and no e2e.
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1798973713&installation_model_id=444514&pr_number=617&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F617&variant=run_proof_on_this_pr&signature=008f52163645617992342f97eafb75e1cefcd656a771fac205266ec1f0b0c19b"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-run-proof-on-this-pr-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-run-proof-on-this-pr-v2-light.svg"><img alt="Run Proof on this PR" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-run-proof-on-this-pr-v2-dark-3x.png" width="168" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/617?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
