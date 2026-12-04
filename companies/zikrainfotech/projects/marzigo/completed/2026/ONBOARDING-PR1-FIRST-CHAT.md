@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "ONBOARDING-PR1-FIRST-CHAT",
   "title": "First chat: shorter intake, tag reuse, clinic questions",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "skills/first-chat-intake",
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/first-chat-intake",
   "claimId": "9634e47d-5457-41cf-99e4-d89b01ed9417",
   "startedAt": "2026-12-04T21:08:37.1219155+05:00",
-  "updatedAt": "2026-12-04T17:39:09Z",
-  "completedAt": null,
+  "updatedAt": "2026-12-04T17:58:36Z",
+  "completedAt": "2026-12-04T17:58:36Z",
   "fixCount": 5,
   "relatedTaskIds": [],
   "overlapDecision": "Open PRs 537, 599 and 620 touch none of this PR's skill folders (checked file lists). Historical THECMO-186/187 records are different scopes.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "624",
     "url": "https://github.com/marzigo/marzigo/pull/624",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "skills/first-chat-intake",
     "title": "First chat: shorter intake, clinic questions, tags out of sight",
-    "updatedAt": "2026-12-04T17:39:09Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-04T18:00:54Z",
+    "mergedAt": "2026-12-04T17:58:36Z",
+    "closedAt": "2026-12-04T17:58:36Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -86,6 +86,10 @@ Setup and intake skills each carried their own question limits, tag wording and 
 <!-- engineering-memory:progress:start -->
 - 2026-12-04T21:08:37.1219155+05:00 — Task claimed.
 - 2026-12-04T22:27:13.2047836+05:00 — Draft PR 624 opened after a clean trial merge with main (build check, evals 1019 of 1019, routing 485 of 485). Package tests passed alone: core 3710, adapters 1425, web 592.
+- 2026-12-04T23:01:09.1831374+05:00 — Two Astra xhigh review passes: 9 intake findings and 9 Cloudflare, step skill and eval findings verified; P1 and P2 fixed in e6d5af23 with 10 evals red first (1029 of 1029, routing 485 of 485).
+- 2026-12-04T23:01:17.2817326+05:00 — Merged PR 624 with a merge commit (d9eeb29f) after the check job passed on e6d5af23; Preview, e2e and MCP Inspector did not run before merge.
+- 2026-12-04T23:01:23.2559836+05:00 — D965, D966 and D968 are now used by other branches; the onboarding docs lines need fresh numbers from a new scan.
+- 2026-12-04T17:58:36Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -137,10 +141,10 @@ By hand on a Preview: connect a fresh clinic in Claude and say "let's get starte
 
 ## Docs lines
 
-Added in one docs commit after the four onboarding PRs merge.
+Added in one docs commit after the four onboarding PRs merge. D968 is now taken by `fix/seedance-face-guidance`, so the decision number is picked from a fresh scan of every branch when that commit is written.
 
-- decisions.md: `- **D968** (2026-12-04, first chat) The intake starts with about 8 core questions in the chat, and later steps ask their own. Three clinic questions (who checks health wording, who decides on patient data, permission to use reviews and photos) never take a suggested answer or silence as a yes. Setup reads a ready first report first, leaves the brand read to the brand skill until a step needs it, and never shows the setup tag or skill names to the owner. The launch skill makes DNS and HTTPS changes on a connected Cloudflare account, each after the owner's tap.`
-- progress.md: `- 2026-12-04 First chat (D968): shorter intake, a Clinic group with three no-default questions, first report read first, brand read on need, setup tag reused and kept out of sight in 11 step question banks, Cloudflare DNS and HTTPS in the launch skill.`
+- decisions.md: `- **D<next>** (2026-12-04, first chat) The intake starts with about 8 core questions in the chat, and later steps ask their own. Three clinic questions (who checks health wording, who decides on patient data, permission to use reviews and photos) never take a suggested answer or silence as a yes. Setup reads a ready first report first, leaves the brand read to the brand skill until a step needs it, and never shows the setup tag or skill names to the owner. The launch skill makes DNS and HTTPS changes on a connected Cloudflare account, each after the owner's tap.`
+- progress.md: `- 2026-12-04 First chat (D<next>): shorter intake, a Clinic group with three no-default questions, first report read first, brand read on need, setup tag reused and kept out of sight in 11 step question banks, Cloudflare DNS and HTTPS in the launch skill.`
 
 ## Spec questions
 

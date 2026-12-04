@@ -22,16 +22,6 @@
 - Fixes recorded: 0
 - Updated: 2026-12-04T17:53:23Z
 
-## ONBOARDING-PR1-FIRST-CHAT: First chat: shorter intake, tag reuse, clinic questions
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `skills/first-chat-intake`
-- Worktree: `/home/hems/projects/marzigo/.claude/worktrees/first-chat-intake`
-- Change request: github #624 (draft): https://github.com/marzigo/marzigo/pull/624
-- Fixes recorded: 5
-- Updated: 2026-12-04T17:39:09Z
-
 ## ONBOARDING-PR4-WRITING-CHECKS: Writing checks: banned AI words and isolated live first-chat tests
 
 - Status: Change Open
