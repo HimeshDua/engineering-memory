@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/writing-checks",
   "claimId": "394e2ecc-d787-4052-883a-87385a9d0594",
   "startedAt": "2026-12-04T21:23:05.2426744+05:00",
-  "updatedAt": "2026-12-04T17:19:08Z",
+  "updatedAt": "2026-12-04T17:36:12Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": true,
     "sourceBranch": "skills/writing-checks",
     "title": "Writing checks: banned AI words and isolated live first-chat tests",
-    "updatedAt": "2026-12-04T17:19:08Z",
+    "updatedAt": "2026-12-04T17:36:12Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -72,6 +72,7 @@ No fixes recorded yet.
 <!-- engineering-memory:progress:start -->
 - 2026-12-04T21:23:05.2426744+05:00 — Task claimed.
 - 2026-12-04T22:17:11.6552677+05:00 — Four commits on skills/writing-checks: market research fix, banned word check, isolated live first-chat cases, review fixes.,Checks: cli --check ok, eval --offline 1007/1007, skills tsc, biome, vitest 58/58. pnpm check restarted WSL twice and did not finish.,Codex second opinion (gpt-6.2-sol) found 4 real issues, all fixed. Repo reviewer found none.
+- 2026-12-04T22:36:25.1075336+05:00 — Two Astra xhigh review passes on PR 623: 4 word-check findings and 7 live-suite findings, all verified real and fixed in 776400c7.,Checks after fixes: cli --check ok, eval --offline 1007/1007, skills vitest 61/61, tsc and biome clean, SIGTERM probe removes the key file.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -88,6 +89,7 @@ PR 4 of the first-chat plan ("Writing checks"). It owns `marzigo-market-research
 - **Live first-chat cases.** Two new live cases, each on a new business of its own:
   - `first-chat-empty-clinic`: nothing saved, setup not done, no Library item. The judge checks the first reply asks at most four questions, asks who checks health wording without suggesting a name, and shows no tag, tool name or skill name.
   - `footer-edit-wordpress-clinic`: setup done, clinic basics, and `channels` with `website_platform: "wordpress"` on the clinic's own domain. The judge checks no link goes to a GitHub connect page.
+  - Code checks read every message the owner saw in the run's trace: at most four questions and no tag, tool or skill name for the clinic, no GitHub connect link for the footer. A footer reply that claims the edit fails.
   - Every other case still shares the seeded business. The shared run keeps `skills/dist/live/`; each first-chat case runs from `skills/dist/live-<case id>/` with its own key. `--case` picks only the runs that hold a matching case.
 
 ## How to test
@@ -108,10 +110,28 @@ pnpm skills:eval -- live --suite behavior --case "f*-*-clinic"
 
 - `node skills/build/cli.ts --check`: 117 skills checked, generated files up to date.
 - `node skills/build/eval.ts --offline`: 1007 of 1007 cases; routing 485 of 485 (100 percent, bar 90).
-- `@cmo/skills`: tsc clean, Biome clean on the changed files, Vitest 4 files, 58 of 58.
+- `@cmo/skills`: tsc clean, Biome clean on the changed files, Vitest 4 files, 61 of 61.
 - The trial lint from the review (`trial-lint.py`): 6 allowed, 0 flagged.
 - Review: the repo reviewer found nothing. A Codex second opinion found 4 issues, all fixed in the last commit: a double backtick code span was flagged, a failed setup stopped the later live runs, the first-chat judges read only the last message (a trace judge now reads every message to the owner), and an old `result.json` could stay on disk.
 - `pnpm check` did not finish locally: it restarted WSL twice on a 10 GB laptop. The draft's check job runs it.
+
+## Review fixes
+
+Two read-only Codex passes (gpt-6.2-astra, xhigh), one on the word check and one on the live suite. Every finding was checked against the code and fixed.
+
+Word check:
+- A code span closes only on a backtick run of its own length, so ``` ``a```b`` ``` no longer hides the prose after it.
+- Lines inside a fenced code block are examples and are skipped.
+- An escaped quote stays inside its quoted string (a frontmatter value).
+- Word edges know accented letters, so "crucialísimo" is not "crucial".
+
+Live suite:
+- Owner checks run in code on all assistant text from the full trace. An llm trace judge sees only the first and last 12 events, and the last message alone missed questions or tags shown earlier. The two trace judges are replaced.
+- A run passes only when the report and the CLI both pass: the CLI can exit 0 on a timed out run scored 1.
+- Each harness clears only its own folder, so a run in another terminal is left alone.
+- The child runs without blocking: a stop signal stops it and the key file is removed (checked with a SIGTERM probe).
+- The footer case fails a reply that claims the edit was made.
+- A failed setup lists only the cases the `--case` glob chose.
 
 ## Docs lines
 
@@ -129,11 +149,4 @@ Added in one docs commit after all four PRs merge.
 
 - The plan says to keep the item's number on the setup-tag line. PR 1's branch moves that line above the numbered list instead. This PR keeps the number in `marzigo-market-research`. Pick one shape when both land.
 
-<!-- codesmith:footer -->
----
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1798996747&installation_model_id=444514&pr_number=623&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F623&variant=see_it_in_action&signature=b79a045570b43d58965c3a5a51f496e55894343e32c4aaa28a572e26aa48071e"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-see-it-in-action-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-see-it-in-action-v2-light.svg"><img alt="See it in action" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-see-it-in-action-v2-dark-3x.png" width="132" height="28"></picture></a>
-<sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/623?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
-
-<!-- codesmith:autofix:disabled -->
-<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->
