@@ -8,10 +8,10 @@
   "status": "change_open",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "card-76/ads-schedule",
-  "worktree": "/home/hems/projects/marzigo/.claude/worktrees/card-76-ads-schedule",
+  "worktree": "/home/hems/projects/marzigo/.claude/worktrees/awesome-darwin-d6d124",
   "claimId": "372388e9-75fd-4007-8cb8-64ed298f951b",
   "startedAt": "2026-12-04T14:58:50.6085943+05:00",
-  "updatedAt": "2026-12-04T10:55:14Z",
+  "updatedAt": "2026-12-04T15:57:52.7841827+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -73,6 +73,7 @@ No fixes recorded yet.
 - 2026-12-04T14:58:50.6085943+05:00 — Task claimed.
 - 2026-12-04T15:38:54.6433618+05:00 — Owner chose: ads.schedule only from card 76; hours-only change needs chat yes with before and after hours (2026-12-04).,D940 (D939 taken by PR 614). Tests commit 4b538fb8, build commit 9c70e355.,Hidden risk found: Zernio replace drops bid adjustments, which can raise bids, so that case needs the confirm tap.,Checks: core approvals and policy 411 pass; app ads schedule 11 pass; zernio-run app 118 pass; catalog 1877 pass (validator timeout once under load, passes alone); contracts no drift; tsc clean in app, core, catalog, adapters, testing; Biome clean.,Worktree note: branch moved from card-76-ads-schedule to awesome-darwin-d6d124 because session tools may write only in their own worktree; old worktree is clean and detached, removal needs owner OK.
 - 2026-12-04T15:55:24.9993464+05:00 — Reviews: reviewer agent found 4 real gaps (stale or unreadable hours read, lost read error, no Idempotency-Key on busy period, no usage row test); Codex astra high found stale reads, saved-budget fallback and rounded bid pins (real, fixed) and replay conflict after success (rejected: shared by every rebuild pin, fails safe, follow-up).,Renumbered D940 to D941 (D940 taken on origin/zernio/rule-pause-alert). Merged origin/main twice (PR 614, PR 615); kept both policy.ts rules.,After merge: core 433 pass, catalog contracts 1678 pass, app ads/zernio-run/connector 390 pass, tsc clean app and core, Biome clean, contracts no drift.,Draft PR 617 opened.
+- 2026-12-04T15:57:52.7841827+05:00 — Task rebound: Session tools may write only in their own worktree; the empty card-76-ads-schedule worktree was removed with the owner's OK
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

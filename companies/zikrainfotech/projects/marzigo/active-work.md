@@ -7,10 +7,10 @@
 - Status: Change Open
 - Related tasks: None
 - Branch: `card-76/ads-schedule`
-- Worktree: `/home/hems/projects/marzigo/.claude/worktrees/card-76-ads-schedule`
+- Worktree: `/home/hems/projects/marzigo/.claude/worktrees/awesome-darwin-d6d124`
 - Change request: github #617 (draft): https://github.com/marzigo/marzigo/pull/617
 - Fixes recorded: 0
-- Updated: 2026-12-04T10:55:14Z
+- Updated: 2026-12-04T15:57:52.7841827+05:00
 
 ## THECMO-187-RULE-EMAIL: Email the team when a pause ad rule pauses an ad
 
