@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/rule-pause-alert",
   "claimId": "01ef8d24-38e5-4a4b-a8ec-c3fcf69443ea",
   "startedAt": "2026-12-04T14:46:06.4348013+05:00",
-  "updatedAt": "2026-12-04T15:40:35.4881345+05:00",
+  "updatedAt": "2026-12-04T10:53:36Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": true,
     "sourceBranch": "zernio/rule-pause-alert",
     "title": "Pause ad rules email the team when they pause something (D940, THECMO-187 follow-up)",
-    "updatedAt": "2026-12-04T10:39:50Z",
+    "updatedAt": "2026-12-04T10:53:36Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -72,6 +72,7 @@ No fixes recorded yet.
 <!-- engineering-memory:progress:start -->
 - 2026-12-04T14:46:06.4348013+05:00 — Task claimed.
 - 2026-12-04T15:40:16.3451351+05:00 — D940: bare notify allowed and added to pause rules; notify with send stays closed.,ad_rule.triggered parsed separately, D260 pick check, one email per rule run, ad.rule_paused alert.,Codex Astra high review found a real race (two events for one run); fixed by keying the email on the run.,Card reviewer found the old ad switch off case; fixed with a test.,Checks: touched core, adapters, app, jobs tests pass; contracts no drift; skills check; full pnpm check timed out on load only.,Draft PR 616 opened. Old worktree rule-pause-alert still bound; needs owner OK to remove.
+- 2026-12-04T15:53:56.5883026+05:00 — Main session Codex Sol high review: Zernio sends an endpoint only its listed events. Fixed runbooks and D940; person must add ad_rule.triggered to staging and production endpoints.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -91,7 +92,7 @@ When a pause rule made through `zernio.run` (D937) pauses something, the busines
 - **Alert** (`alert.ad_rule_paused`, `adRulePausedMail`, `deliverAdRulePaused`): a new `ad.rule_paused` alert event. It is in the `alerts_set` enum (contracts regenerated) and has a web label. The ad alerts switch mutes it. A business that turned that switch off before this change gets no email either.
 - **Skill:** `marzigo-ads-review` (1.2.1) tells the owner about the email when it offers a pause rule.
 
-Zernio sends every event to each webhook endpoint, so no subscription change is needed.
+- **Runbooks:** Zernio sends a webhook endpoint only the events in its `events` list. The runbooks wrongly said each endpoint gets every event. They now say to add `ad_rule.triggered` to each environment's endpoint.
 
 ## How to test
 
@@ -111,10 +112,14 @@ pnpm --filter @cmo/app exec vitest run test/social/zernio-ad-events.test.ts test
 
 - Codex (gpt-6-astra, high), read-only: found that two events for one rule run at the same moment could both send an email. Fixed: the email is keyed on the rule run.
 - Project `reviewer` subagent: found the same race, plus a business that had turned the ad alerts switch off before this change would still get the email. Both are fixed, with tests.
+- Codex (gpt-6.2-sol, high), from the main review session: found that Zernio sends an endpoint only its listed events. Fixed in the runbooks and D940, with a person's step under Follow-ups. Three smaller notes need no change here: a rule made directly in Zernio for a picked ad account also emails the team, which is fine. The other two were already there before this PR and are listed under Follow-ups.
 
 ## Follow-ups
 
+- **A person's step before this works:** add `ad_rule.triggered` to the `events` list of the staging and production Zernio webhook endpoints. Use the Zernio dashboard or `PUT /v1/webhooks/settings`. Without it, a rule pauses ads and nobody gets an email. No code sets the list.
 - Rules made before this change have no notify, so they stay silent. Nothing is live yet.
+- Already there before this PR: on staging, a late signed event for a revoked connection row can still be archived raw, because the D197 lookup goes by account id (`apps/app/src/webhooks/process.ts`). Rule events now add condition values to such a body.
+- Already there before this PR: an SES timeout marked `retry` (`packages/core/src/alerts/deliver.ts`) can send a second email if SES had accepted the first. This is the shared mail path.
 
 ## Spec questions
 
@@ -122,11 +127,4 @@ None.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
-<!-- codesmith:footer -->
----
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1798972789&installation_model_id=444514&pr_number=616&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F616&variant=run_proof&signature=b8026cd0e3b1d5814990403075ebffaab1e4cc19cf24ca25af7fae949e9b0077"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-run-proof-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-run-proof-v2-light.svg"><img alt="Run Proof" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-run-proof-v2-dark-3x.png" width="102" height="28"></picture></a>
-<sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/616?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
-
-<!-- codesmith:autofix:disabled -->
-<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->
