@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-187-VALUE2",
   "title": "Zernio missed value: store stock and pause-only ad rules",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "feat/zernio-stock-ad-rules",
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/zernio-value2",
   "claimId": "f04afc73-1cc8-47ee-a13a-faaf1cd2615a",
   "startedAt": "2026-12-04T00:37:11.6299569+05:00",
-  "updatedAt": "2026-12-04T08:32:09Z",
-  "completedAt": null,
+  "updatedAt": "2026-12-04T08:54:12Z",
+  "completedAt": "2026-12-04T08:54:12Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Missed value ideas 3 and 6 of the THECMO-187 audit. PR 601 did ideas 2 and 5; PR 598 closed ad rules, which this stacks on and opens for pause-only rules.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "603",
     "url": "https://github.com/marzigo/marzigo/pull/603",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "feat/zernio-stock-ad-rules",
     "title": "Store stock and pause-only ad rules (D937, THECMO-187 missed value)",
-    "updatedAt": "2026-12-04T08:32:09Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-04T08:54:15Z",
+    "mergedAt": "2026-12-04T08:54:12Z",
+    "closedAt": "2026-12-04T08:54:12Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -75,6 +75,8 @@ No fixes recorded yet.
 - 2026-12-04T01:58:45.5446324+05:00 — PR 603 review (two gpt-6-astra xhigh passes, verified by lead): 4 P1 (merge with main leaves two STOP_WORDS declarations and 9 conflicted files, main blanket ad rule refusal must be replaced; stock undo overwrites a sale between read and set; undo can restore stock never removed after a partial failure; two skill evals fail, so CI skills step fails), 5 P2 (rule ownership merges ad account picks across connections; paused connection bypass by rule id; rule preview counted as a write after merge; preview lacks resolved variant, location and old count; empty stock reply counted as success), 1 P3 (D926 taken on main). Not posted, not fixed.
 - 2026-12-04T02:03:31.8334148+05:00 — Task resumed.
 - 2026-12-04T13:32:34.4421286+05:00 — Decision renumbered to D937 after D926, D928, D934 and D936 were taken on main.,Fixed eight Sonnet review findings: stock undo adjusts by the difference after a confirmed write, empty stock answer is unknown, preview shows counts, evals updated, rule held to its own connection picks and pause state, rule preview sent as a check.,Codex high review found a retried undo double add; fixed by striking confirmed stock steps and rereading the saved undo after the claim.,Checks run: typecheck of five packages, contracts and skills check, about three thousand targeted tests, two offline skill evals.,PR base moved from the merged stacked branch to main; pushed 9834e6c8, waiting for the check job.
+- 2026-12-04T13:54:45.7739692+05:00 — Codex medium recheck found overlapping undo requests could double add; fixed by rereading the saved undo after the claim.,First CI run failed in the jobs catalog sync test; the spec fixture put ruleId at path level; moved onto each operation.,Check job passed on b8675f8a; main moved, merged main again, user asked to push and merge; merged as 3597bc21 on 2026-12-04. Preview, e2e and MCP Inspector did not run.
+- 2026-12-04T08:54:12Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -127,7 +129,6 @@ THECMO-187 Zernio audit, Missed value ideas 6 and 3 (D937).
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1798920546&installation_model_id=444514&pr_number=603&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F603&variant=proof_this_pr&signature=4fde18d11550fd8f31b587788b1ba8865d6b17ef8e34d01e4813b330991605da"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-proof-this-pr-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-proof-this-pr-v2-light.svg"><img alt="Proof this PR" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-proof-this-pr-v2-dark-3x.png" width="121" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/603?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->

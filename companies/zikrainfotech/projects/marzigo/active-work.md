@@ -12,26 +12,6 @@
 - Fixes recorded: 0
 - Updated: 2026-12-04T13:35:27.1426674+05:00
 
-## THECMO-187-VALUE2: Zernio missed value: store stock and pause-only ad rules
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `feat/zernio-stock-ad-rules`
-- Worktree: `/home/hems/projects/marzigo/.claude/worktrees/zernio-value2`
-- Change request: github #603 (draft): https://github.com/marzigo/marzigo/pull/603
-- Fixes recorded: 0
-- Updated: 2026-12-04T08:32:09Z
-
-## MARZIGO-SOCIAL-STEPS-E2E: social-steps e2e: a connect link that names the business starts its connect
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `fix/social-steps-e2e`
-- Worktree: `/home/hems/projects/marzigo/.claude/worktrees/social-steps-e2e`
-- Change request: github #604 (open): https://github.com/marzigo/marzigo/pull/604
-- Fixes recorded: 0
-- Updated: 2026-12-04T08:31:05Z
-
 ## MARZIGO-APP-SHELL-ROUTING: Serve /app through the Worker again; staging app blank after D886
 
 - Status: In Progress
