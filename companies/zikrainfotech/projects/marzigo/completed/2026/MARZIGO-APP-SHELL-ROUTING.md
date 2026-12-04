@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "MARZIGO-APP-SHELL-ROUTING",
   "title": "Serve /app through the Worker again; staging app blank after D886",
-  "status": "in_progress",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "fix/app-shell-routing",
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/app-shell-routing",
   "claimId": "ad42acba-ab37-4ef4-9e56-d4baec897573",
   "startedAt": "2026-12-04T01:50:22.2127871+05:00",
-  "updatedAt": "2026-12-04T13:27:08.0052489+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-04T23:06:17.7711737+05:00",
+  "completedAt": "2026-12-04T23:06:17.7711737+05:00",
   "fixCount": 2,
   "relatedTaskIds": [],
   "overlapDecision": "Hotfix for the merged D886 routing; no open PR changes the /app routing. 600/574/585 edit index.ts or wrangler.jsonc for other features",
@@ -69,6 +69,7 @@ D886's _redirects file: on Cloudflare the /app/assets/* pass-through line did no
 - 2026-12-04T02:41:46.7493820+05:00 — Full e2e on staging after the fix: 7 failed, 374 passed (last night all passed). Memory and static-shell are stale e2e expectations (copy and sign-in h1); 5 others under diagnosis. Branch fix/e2e-after-sprint.
 - 2026-12-04T13:13:50.3547360+05:00 — PR 607 (teammate) merged the same e2e fixes and new build file names; nightly e2e on staging passed on main 454788a8. PR 612 closed as a duplicate (branch kept). PR 611 updated with main; merges when its build passes.
 - 2026-12-04T13:27:08.0052489+05:00 — PR 611 merged (c80e730e) on a build pass; its leftover e2e run cancelled. Task done: staging renders and main's staging e2e passed.
+- 2026-12-04T23:06:17.7711737+05:00 — Task closed as completed: PRs 608 and 611 merged; staging app renders and main's staging e2e passed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

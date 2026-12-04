@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-185",
   "title": "CloudFlare Integration in Marzigo connectors",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "cloudflare/connect",
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/cloudflare-connect",
   "claimId": "9891f9e3-1bf4-40b3-b152-0756b8e0fdb1",
   "startedAt": "2026-12-03T15:23:16.9591335+05:00",
-  "updatedAt": "2026-12-04T22:53:49.2276912+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-04T23:06:12.5371570+05:00",
+  "completedAt": "2026-12-04T23:06:12.5371570+05:00",
   "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "Open PRs 558, 559, 562, 570 and THECMO-187 touch GitHub, website states, Files and Zernio connect; none touch a Cloudflare connection, token storage or cloudflare tools",
@@ -94,6 +94,7 @@ Not established yet.
 - 2026-12-04T17:06:18.5907466+05:00 — Staging Cloudflare sign-in confirmed working by the owner after PR 615 deployed.,Production still offers only the API token: it runs v0.2.76, cut before PR 618 merged. Sign-in turns on with the next release tag (v0.2.77 would also ship #616 and #617, owned by others).,Production client registered with the 11 CLOUDFLARE_SCOPES (picker Edit equals Write); secret synced to marzigo-app-production from /workers/app.
 - 2026-12-04T17:07:28.8023027+05:00 — Handoff: code complete and merged (585, 586, 587, 604, 615, 618); umbrella PR 574 and origin/cloudflare/connect stay open. Local Cloudflare worktrees and branches removed (all were pushed). Next: the next production release turns on sign-in at marzigo.com, then sign in once there. Open owner decisions: per-site allowlist and read-only by default.
 - 2026-12-04T22:53:36.7814961+05:00 — Released v0.2.77 to production (release run 47379254672, 100 percent at 17:08 UTC) with release notes on the tag and a GitHub release; it carries the production Cloudflare client id plus PRs 616, 617, 619, 620 and 621.,Owner connected Cloudflare on production for Summit EHR through the sign-in (all 11 scopes); it reaches the whole Z360 Cloudflare account, 33 zones, so the per-site allowlist decision stays open.
+- 2026-12-04T23:06:12.5371570+05:00 — Task closed as completed: Split PRs 585, 586, 587 merged plus client id PRs 615, 618; released to production in v0.2.77 on 2026-12-04.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

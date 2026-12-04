@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/website-platform",
   "claimId": "c57320c5-ffa7-47c9-b666-695525f3924e",
   "startedAt": "2026-12-04T21:22:20.9422391+05:00",
-  "updatedAt": "2026-12-04T17:53:23Z",
+  "updatedAt": "2026-12-04T23:06:22.7442968+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -73,6 +73,7 @@ No fixes recorded yet.
 - 2026-12-04T21:22:20.9422391+05:00 — Task claimed.
 - 2026-12-04T22:14:38.3002598+05:00 — Tasks 1 to 3 committed on site/website-platform, rebased on origin/main 938c9a94; migration regenerated after rebase,Targeted checks: context.test.ts 26 pass, site-connection.test.ts 18 pass, offline skill evals 1008 of 1008, skills tests 48 pass, contracts no drift, tsc and biome clean,Two host restarts stopped pnpm check (all typechecks passed before the stop), the reviewer and the first Codex run; reruns are sequential to save RAM
 - 2026-12-04T22:20:20.3330716+05:00 — Reviews: Codex gpt-6-astra high found a real defect (saved custom still lost the connect link to a guessed builder); the reviewer subagent found no code bug and one real skill gap (no way to change a saved answer). Both fixed in 366128b6 with a new test; Codex recheck found no defects,Catalog search terms from the new enum left as a follow-up: context.update is pinned and industry already adds enum terms
+- 2026-12-04T23:06:22.7442968+05:00 — Status 2026-12-04 23:05 PKT: PR 626 still a draft; review defect fixed; next step is to mark it ready.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/writing-checks",
   "claimId": "394e2ecc-d787-4052-883a-87385a9d0594",
   "startedAt": "2026-12-04T21:23:05.2426744+05:00",
-  "updatedAt": "2026-12-04T17:36:12Z",
+  "updatedAt": "2026-12-04T23:06:28.2989936+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -73,6 +73,7 @@ No fixes recorded yet.
 - 2026-12-04T21:23:05.2426744+05:00 — Task claimed.
 - 2026-12-04T22:17:11.6552677+05:00 — Four commits on skills/writing-checks: market research fix, banned word check, isolated live first-chat cases, review fixes.,Checks: cli --check ok, eval --offline 1007/1007, skills tsc, biome, vitest 58/58. pnpm check restarted WSL twice and did not finish.,Codex second opinion (gpt-6.2-sol) found 4 real issues, all fixed. Repo reviewer found none.
 - 2026-12-04T22:36:25.1075336+05:00 — Two Astra xhigh review passes on PR 623: 4 word-check findings and 7 live-suite findings, all verified real and fixed in 776400c7.,Checks after fixes: cli --check ok, eval --offline 1007/1007, skills vitest 61/61, tsc and biome clean, SIGTERM probe removes the key file.
+- 2026-12-04T23:06:28.2989936+05:00 — Status 2026-12-04 23:05 PKT: PR 623 still a draft; checks green; review findings fixed; next step is to mark it ready.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
