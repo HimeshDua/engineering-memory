@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "ONBOARDING-PR2-WEBSITE-PLATFORM",
   "title": "Website platform: route website edits by what the site runs on",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "site/website-platform",
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/website-platform",
   "claimId": "c57320c5-ffa7-47c9-b666-695525f3924e",
   "startedAt": "2026-12-04T21:22:20.9422391+05:00",
-  "updatedAt": "2026-12-04T23:06:22.7442968+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-04T18:13:59Z",
+  "completedAt": "2026-12-04T18:13:59Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "PRs 537 and 620 and the sibling onboarding branches touch other files; PR 2 of the four-PR onboarding plan owns disjoint files",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "626",
     "url": "https://github.com/marzigo/marzigo/pull/626",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "site/website-platform",
     "title": "Website platform: route website edits by what the site runs on",
-    "updatedAt": "2026-12-04T17:53:23Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-04T18:14:03Z",
+    "mergedAt": "2026-12-04T18:13:59Z",
+    "closedAt": "2026-12-04T18:13:59Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -74,6 +74,8 @@ No fixes recorded yet.
 - 2026-12-04T22:14:38.3002598+05:00 — Tasks 1 to 3 committed on site/website-platform, rebased on origin/main 938c9a94; migration regenerated after rebase,Targeted checks: context.test.ts 26 pass, site-connection.test.ts 18 pass, offline skill evals 1008 of 1008, skills tests 48 pass, contracts no drift, tsc and biome clean,Two host restarts stopped pnpm check (all typechecks passed before the stop), the reviewer and the first Codex run; reruns are sequential to save RAM
 - 2026-12-04T22:20:20.3330716+05:00 — Reviews: Codex gpt-6-astra high found a real defect (saved custom still lost the connect link to a guessed builder); the reviewer subagent found no code bug and one real skill gap (no way to change a saved answer). Both fixed in 366128b6 with a new test; Codex recheck found no defects,Catalog search terms from the new enum left as a follow-up: context.update is pinned and industry already adds enum terms
 - 2026-12-04T23:06:22.7442968+05:00 — Status 2026-12-04 23:05 PKT: PR 626 still a draft; review defect fixed; next step is to mark it ready.
+- 2026-12-04T23:14:41.7823389+05:00 — Astra xhigh passes 2 and 3 found more real gaps (old builder answer vs a later GitHub move, empty installations, ask before sign-in links, channel sources); fixed with website_platform_at so the newer fact wins; one deploy-order finding left as a follow-up,pnpm check failed locally only on load timeouts (catalog and ui pass alone); CI check job green on 0e56817b,PR 626 merged with a merge commit 3cfa66d0 on 2026-12-04; skills check clean on main after PR 624 and 626; D965 and progress lines wait in the PR body for the docs commit
+- 2026-12-04T18:13:59Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -135,7 +137,6 @@ Added in one docs commit after all four onboarding PRs merge.
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1798998803&installation_model_id=444514&pr_number=626&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F626&variant=start_proof&signature=22f8bcbf420c247372106b2ef88c4eeb740e041381718d1fc0f7e0b73885e61e"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-start-proof-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-start-proof-v2-light.svg"><img alt="Start Proof" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-start-proof-v2-dark-3x.png" width="108" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/626?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
