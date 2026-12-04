@@ -10,7 +10,17 @@
 - Worktree: `/home/hems/projects/marzigo/.claude/worktrees/app-shell-routing`
 - Change request: Not opened
 - Fixes recorded: 2
-- Updated: 2026-12-04T02:45:24.3044783+05:00
+- Updated: 2026-12-04T13:27:08.0052489+05:00
+
+## MARZIGO-SOCIAL-STEPS-E2E: social-steps e2e: a connect link that names the business starts its connect
+
+- Status: Change Open
+- Related tasks: None
+- Branch: `fix/social-steps-e2e`
+- Worktree: `/home/hems/projects/marzigo/.claude/worktrees/social-steps-e2e`
+- Change request: github #604 (draft): https://github.com/marzigo/marzigo/pull/604
+- Fixes recorded: 0
+- Updated: 2026-12-04T08:13:32Z
 
 ## THECMO-185: CloudFlare Integration in Marzigo connectors
 
@@ -20,7 +30,7 @@
 - Worktree: `/home/hems/projects/marzigo/.claude/worktrees/cloudflare-connect`
 - Change request: github #574 (draft): https://github.com/marzigo/marzigo/pull/574
 - Fixes recorded: 1
-- Updated: 2026-12-03T21:43:20Z
+- Updated: 2026-12-04T08:13:27Z
 
 ## THECMO-190: Improve the Performance of Marzigo and MCP calls
 
@@ -41,16 +51,6 @@
 - Change request: github #603 (draft): https://github.com/marzigo/marzigo/pull/603
 - Fixes recorded: 0
 - Updated: 2026-12-04T02:03:31.8334148+05:00
-
-## MARZIGO-SOCIAL-STEPS-E2E: social-steps e2e: a connect link that names the business starts its connect
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `fix/social-steps-e2e`
-- Worktree: `/home/hems/projects/marzigo/.claude/worktrees/social-steps-e2e`
-- Change request: github #604 (draft): https://github.com/marzigo/marzigo/pull/604
-- Fixes recorded: 0
-- Updated: 2026-12-03T20:22:20Z
 
 ## THECMO-187-CANT-DO: Live cases for requests Marzigo cannot do
 

@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/app-shell-routing",
   "claimId": "ad42acba-ab37-4ef4-9e56-d4baec897573",
   "startedAt": "2026-12-04T01:50:22.2127871+05:00",
-  "updatedAt": "2026-12-04T02:45:24.3044783+05:00",
+  "updatedAt": "2026-12-04T13:27:08.0052489+05:00",
   "completedAt": null,
   "fixCount": 2,
   "relatedTaskIds": [],
@@ -67,6 +67,8 @@ D886's _redirects file: on Cloudflare the /app/assets/* pass-through line did no
 - 2026-12-04T02:21:55.4530673+05:00 — Staging renders again after PR 608 deployed (21:19 UTC, browser check on 6 pages). Cache rename left to teammate PR 607 (base36 keeps D888's 8-char rule); comment rewording committed locally on fix/app-shell-comments, not pushed. Full e2e on staging run 47205727687 started.
 - 2026-12-04T02:28:14.9170075+05:00 — PR 611 opened: comment-only follow-up to the PR 608 review (unproven Cloudflare cause removed).
 - 2026-12-04T02:41:46.7493820+05:00 — Full e2e on staging after the fix: 7 failed, 374 passed (last night all passed). Memory and static-shell are stale e2e expectations (copy and sign-in h1); 5 others under diagnosis. Branch fix/e2e-after-sprint.
+- 2026-12-04T13:13:50.3547360+05:00 — PR 607 (teammate) merged the same e2e fixes and new build file names; nightly e2e on staging passed on main 454788a8. PR 612 closed as a duplicate (branch kept). PR 611 updated with main; merges when its build passes.
+- 2026-12-04T13:27:08.0052489+05:00 — PR 611 merged (c80e730e) on a build pass; its leftover e2e run cancelled. Task done: staging renders and main's staging e2e passed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
