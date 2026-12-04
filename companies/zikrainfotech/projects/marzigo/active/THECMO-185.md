@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/cloudflare-connect",
   "claimId": "9891f9e3-1bf4-40b3-b152-0756b8e0fdb1",
   "startedAt": "2026-12-03T15:23:16.9591335+05:00",
-  "updatedAt": "2026-12-04T09:05:41Z",
+  "updatedAt": "2026-12-04T14:22:18.0878573+05:00",
   "completedAt": null,
   "fixCount": 1,
   "relatedTaskIds": [],
@@ -86,6 +86,7 @@ Not established yet.
 - 2026-12-04T02:00:46.1450330+05:00 — Merged main into 585 and 574; carried the real OAuth scope ids and refusal log into 585 and the sign-in copy into 586; pushed 585, 586, 587 and 574.,The Cloudflare tools decision is now D931 (D877, D921 and D929 were taken on main or other branches).,D933: the cloudflare.run confirm page says the change in plain words, names the site and lists method, path and body once each.,587 brand-kit e2e failure is a test race on main (logo checked once after it is visible); flagged as a separate task.,Revoke risk: Cloudflare OAuth runs on Ory Hydra; fosite revokes only the presented grant chain, so a newer sign-in should survive. Inferred from source, not documented; live check pending.
 - 2026-12-04T02:13:27.6062477+05:00 — Codex review of D933 found one real issue: a preview over the size limit hid the method and path; fixed by keeping them top level, with a regression test.,Checks 2026-12-04: contracts no drift; core, app and web typecheck; core cloudflare 28, adapters 34, app cloudflare 46, connector/catalog 91, core approvals 153; e2e cloudflare-connect 18 of 18 on the rebuilt 8797 stack.,Still to verify live with the owner: Disconnect ends the grant at Cloudflare, a fresh sign-in after it works, and a refresh of the expired access token.
 - 2026-12-04T02:34:45.0513411+05:00 — Live check on the 8797 stack: Disconnect revoked the sign-in and dropped its tokens; a fresh Cloudflare sign-in after it saved and read accounts with the new grant.,Disconnect now logs cloudflare_disconnected with revoked_at_cloudflare (never the token); 20 of 20 connect tests pass; pushed to 585 and merged into 586, 587 and 574.
+- 2026-12-04T14:22:18.0878573+05:00 — Merged to main by squash: 585 (78b6d50f), 586 (8566a4c1), 587 (09015873); 604 (b2f6fcc0) too. 585, 586, 604 merged on a passing build check; 587 merged on the owners call after its check passed on the previous head, the new head only adding main (#613) and the docs logs.,Umbrella 574 stays open, now identical to 587s tree on latest main.,Production still needs its own Cloudflare OAuth client (redirect https://marzigo.com/connect/cloudflare/callback) with CF_OAUTH_CLIENT_ID committed and CF_OAUTH_CLIENT_SECRET set by the owner; stagings CF_OAUTH_CLIENT_ID is empty in wrangler.jsonc too.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

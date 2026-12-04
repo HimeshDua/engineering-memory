@@ -10,7 +10,7 @@
 - Worktree: `/home/hems/projects/marzigo/.claude/worktrees/cloudflare-connect`
 - Change request: github #574 (draft): https://github.com/marzigo/marzigo/pull/574
 - Fixes recorded: 1
-- Updated: 2026-12-04T09:05:41Z
+- Updated: 2026-12-04T14:22:18.0878573+05:00
 
 ## MARZIGO-APP-SHELL-ROUTING: Serve /app through the Worker again; staging app blank after D886
 
