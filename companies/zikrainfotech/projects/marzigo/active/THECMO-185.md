@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/cloudflare-connect",
   "claimId": "9891f9e3-1bf4-40b3-b152-0756b8e0fdb1",
   "startedAt": "2026-12-03T15:23:16.9591335+05:00",
-  "updatedAt": "2026-12-04T15:50:41.6610399+05:00",
+  "updatedAt": "2026-12-04T16:34:50.7027309+05:00",
   "completedAt": null,
   "fixCount": 1,
   "relatedTaskIds": [],
@@ -88,6 +88,7 @@ Not established yet.
 - 2026-12-04T02:34:45.0513411+05:00 — Live check on the 8797 stack: Disconnect revoked the sign-in and dropped its tokens; a fresh Cloudflare sign-in after it saved and read accounts with the new grant.,Disconnect now logs cloudflare_disconnected with revoked_at_cloudflare (never the token); 20 of 20 connect tests pass; pushed to 585 and merged into 586, 587 and 574.
 - 2026-12-04T14:22:18.0878573+05:00 — Merged to main by squash: 585 (78b6d50f), 586 (8566a4c1), 587 (09015873); 604 (b2f6fcc0) too. 585, 586, 604 merged on a passing build check; 587 merged on the owners call after its check passed on the previous head, the new head only adding main (#613) and the docs logs.,Umbrella 574 stays open, now identical to 587s tree on latest main.,Production still needs its own Cloudflare OAuth client (redirect https://marzigo.com/connect/cloudflare/callback) with CF_OAUTH_CLIENT_ID committed and CF_OAUTH_CLIENT_SECRET set by the owner; stagings CF_OAUTH_CLIENT_ID is empty in wrangler.jsonc too.
 - 2026-12-04T15:50:41.6610399+05:00 — PR 615 merged (3544a3a7): CF_OAUTH_CLIENT_ID set for local and staging; CF_OAUTH_CLIENT_SECRET synced to marzigo-app-staging from the vault /workers/app reference.,Production: owner is registering a separate client (11 scopes, redirect https://marzigo.com/connect/cloudflare/callback); the id PR for env.production and the production.md line 86 fix wait on its client id.
+- 2026-12-04T16:34:50.7027309+05:00 — PR 618 merged (18da2c20): production CF_OAUTH_CLIENT_ID set (own client, marzigo.com callback only, 11 scopes); CF_OAUTH_CLIENT_SECRET already on marzigo-app-production; production.md updated. Live at the next release tag.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
