@@ -10,17 +10,7 @@
 - Worktree: `/home/hems/projects/marzigo/.claude/worktrees/awesome-darwin-d6d124`
 - Change request: github #617 (draft): https://github.com/marzigo/marzigo/pull/617
 - Fixes recorded: 0
-- Updated: 2026-12-04T15:57:52.7841827+05:00
-
-## THECMO-187-RULE-EMAIL: Email the team when a pause ad rule pauses an ad
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `zernio/rule-pause-alert`
-- Worktree: `/home/hems/projects/marzigo/.claude/worktrees/rule-pause-alert`
-- Change request: github #616 (draft): https://github.com/marzigo/marzigo/pull/616
-- Fixes recorded: 0
-- Updated: 2026-12-04T10:53:36Z
+- Updated: 2026-12-04T11:09:15Z
 
 ## THECMO-185: CloudFlare Integration in Marzigo connectors
 

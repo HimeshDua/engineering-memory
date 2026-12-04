@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-187-RULE-EMAIL",
   "title": "Email the team when a pause ad rule pauses an ad",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "zernio/rule-pause-alert",
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/rule-pause-alert",
   "claimId": "01ef8d24-38e5-4a4b-a8ec-c3fcf69443ea",
   "startedAt": "2026-12-04T14:46:06.4348013+05:00",
-  "updatedAt": "2026-12-04T10:53:36Z",
-  "completedAt": null,
+  "updatedAt": "2026-12-04T11:09:09Z",
+  "completedAt": "2026-12-04T11:09:09Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "VALUE2 and staging signup are unrelated finished work; zernio/rule-pause-email is an empty branch from this session.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "616",
     "url": "https://github.com/marzigo/marzigo/pull/616",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "zernio/rule-pause-alert",
     "title": "Pause ad rules email the team when they pause something (D940, THECMO-187 follow-up)",
-    "updatedAt": "2026-12-04T10:53:36Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-04T11:09:23Z",
+    "mergedAt": "2026-12-04T11:09:09Z",
+    "closedAt": "2026-12-04T11:09:09Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -73,6 +73,7 @@ No fixes recorded yet.
 - 2026-12-04T14:46:06.4348013+05:00 — Task claimed.
 - 2026-12-04T15:40:16.3451351+05:00 — D940: bare notify allowed and added to pause rules; notify with send stays closed.,ad_rule.triggered parsed separately, D260 pick check, one email per rule run, ad.rule_paused alert.,Codex Astra high review found a real race (two events for one run); fixed by keying the email on the run.,Card reviewer found the old ad switch off case; fixed with a test.,Checks: touched core, adapters, app, jobs tests pass; contracts no drift; skills check; full pnpm check timed out on load only.,Draft PR 616 opened. Old worktree rule-pause-alert still bound; needs owner OK to remove.
 - 2026-12-04T15:53:56.5883026+05:00 — Main session Codex Sol high review: Zernio sends an endpoint only its listed events. Fixed runbooks and D940; person must add ad_rule.triggered to staging and production endpoints.
+- 2026-12-04T11:09:09Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -116,7 +117,8 @@ pnpm --filter @cmo/app exec vitest run test/social/zernio-ad-events.test.ts test
 
 ## Follow-ups
 
-- **A person's step before this works:** add `ad_rule.triggered` to the `events` list of the staging and production Zernio webhook endpoints. Use the Zernio dashboard or `PUT /v1/webhooks/settings`. Without it, a rule pauses ads and nobody gets an email. No code sets the list.
+- **Zernio endpoints, checked 2026-12-04 with the shared key:** the account has one webhook endpoint, "Marzigo production" at `https://marzigo.com/webhooks/zernio`. It is active and already lists `ad_rule.triggered` (136 events), so production needs no change.
+- **Staging:** staging does not take Zernio webhook endpoints (owner, 2026-12-04), so no webhook change is needed there. The rule email is covered by the unit and route tests in this PR, not by an end-to-end run on staging.
 - Rules made before this change have no notify, so they stay silent. Nothing is live yet.
 - Already there before this PR: on staging, a late signed event for a revoked connection row can still be archived raw, because the D197 lookup goes by account id (`apps/app/src/webhooks/process.ts`). Rule events now add condition values to such a body.
 - Already there before this PR: an SES timeout marked `retry` (`packages/core/src/alerts/deliver.ts`) can send a second email if SES had accepted the first. This is the shared mail path.
