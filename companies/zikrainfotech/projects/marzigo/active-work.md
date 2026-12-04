@@ -10,17 +10,7 @@
 - Worktree: `/home/hems/projects/marzigo/.claude/worktrees/connector-fixes`
 - Change request: github #620 (draft): https://github.com/marzigo/marzigo/pull/620
 - Fixes recorded: 0
-- Updated: 2026-12-04T18:48:16.7214419+05:00
-
-## MARZIGO-AUDIT-Z360-PLUNK: Connector audit fixes: Z360 and Plunk
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `fix/z360-plunk-audit`
-- Worktree: `/home/hems/projects/marzigo/.claude/worktrees/z360-plunk-fixes`
-- Change request: github #619 (draft): https://github.com/marzigo/marzigo/pull/619
-- Fixes recorded: 0
-- Updated: 2026-12-04T13:37:12Z
+- Updated: 2026-12-04T14:01:30Z
 
 ## THECMO-185: CloudFlare Integration in Marzigo connectors
 

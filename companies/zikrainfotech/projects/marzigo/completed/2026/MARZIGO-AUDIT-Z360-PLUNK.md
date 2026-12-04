@@ -5,28 +5,28 @@
   "projectId": "marzigo",
   "taskId": "MARZIGO-AUDIT-Z360-PLUNK",
   "title": "Connector audit fixes: Z360 and Plunk",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "fix/z360-plunk-audit",
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/z360-plunk-fixes",
   "claimId": "f99f1e9c-1fc9-470e-b13a-8cb7bfb2fee5",
   "startedAt": "2026-12-04T17:50:28.3930783+05:00",
-  "updatedAt": "2026-12-04T13:37:12Z",
-  "completedAt": null,
-  "fixCount": 0,
+  "updatedAt": "2026-12-04T14:05:21Z",
+  "completedAt": "2026-12-04T14:05:21Z",
+  "fixCount": 2,
   "relatedTaskIds": [],
   "overlapDecision": "Fixes 2026-12-04 connector audit findings in Z360 outreach and Plunk adapter; PR 599 (connect links) and THECMO-187 records cover other code",
   "changeRequest": {
     "provider": "github",
     "id": "619",
     "url": "https://github.com/marzigo/marzigo/pull/619",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "fix/z360-plunk-audit",
     "title": "Connector audit fixes: Z360 and Plunk",
-    "updatedAt": "2026-12-04T13:37:12Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-04T14:05:22Z",
+    "mergedAt": "2026-12-04T14:05:21Z",
+    "closedAt": "2026-12-04T14:05:21Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -55,7 +55,8 @@ The Plunk MSW fake accepted any key on /v1/track, so tests matched Marzigo's ass
 
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
-No fixes recorded yet.
+1. Round 2: Plunk existing contacts tagged by id with PATCH /contacts/ID and data only; phone pin checked against the send plan; sorted list ids; MCP empty result refused; lost-reply test replays the batch
+2. Round 3: failed local opt-out note retries without stateRead; empty or blank MCP content block refused; unreadable list refused before the ask; lost-reply fake runs the write once
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -66,11 +67,15 @@ No fixes recorded yet.
 ## Verification performed
 <!-- engineering-memory:verification:start -->
 - pnpm contracts no drift; skills:check ok; tsc core, adapters, testing, catalog, app and app tests ok; biome clean on changed files apart from 4 lint hits already on main,vitest: adapters z360 37 passed; app outreach-z360, contacts, email, forms confirmation and platforms, admin queue-actions 486 passed; core outreach, email, forms, z360 344 passed
+- Round 3: biome and tsc (app, adapters, core, testing) clean; vitest adapters z360 37, app outreach-z360, email, forms, inbox reply, z360-actions 474, app forms and outreach 238, core outreach and email 152, all pass
+- Three Astra xhigh review rounds; declined items are listed in the PR 619 body
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
 <!-- engineering-memory:progress:start -->
 - 2026-12-04T17:50:28.3930783+05:00 — Task claimed.
+- 2026-12-04T19:05:37.3467319+05:00 — PR 619 merged with a merge commit after the check job passed on head 60fcf1ca; Preview, e2e and MCP Inspector did not run
+- 2026-12-04T14:05:21Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -109,6 +114,12 @@ Second round (narrow Astra pass on the fixes). Fixed:
 - The send plan's own read must match the approval's phone pin before a batch is made. List ids are sorted before pinning. A binder that cannot read the list pins a value no plan matches.
 - An MCP result with no content and no structured content is not a success.
 - The lost-reply test lets the first text reach Z360, then checks that the same yes texts nobody twice.
+
+Third round (final narrow Astra pass). Fixed:
+- If Plunk shows an opt-out while the tag is saved and Marzigo's own note of it fails, the hand-off retries and does not count as a read state, so no fallback confirmation goes.
+- An MCP reply whose content block is empty or has blank text is not a success.
+- A list that cannot be read is refused before the ask, so no yes is given that could never send.
+- The lost-reply fake runs the write once and drops only its reply (no shared flag juggling).
 
 Not changed, with reasons:
 - Z360's own "action group not found" retry inside one send does not reread consent. That window is one metadata lookup, on a path that only runs after a Z360 reset, and is the same size as the gap every recheck has before its HTTP send.

@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/connector-fixes",
   "claimId": "0458d5c2-501a-42d5-870c-86bcfb1ecc74",
   "startedAt": "2026-12-04T17:50:40.8840059+05:00",
-  "updatedAt": "2026-12-04T18:48:16.7214419+05:00",
+  "updatedAt": "2026-12-04T14:01:30Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": true,
     "sourceBranch": "fix/connector-audit",
     "title": "Connector audit fixes: Zernio, vendors and platform tools",
-    "updatedAt": "2026-12-04T13:47:43Z",
+    "updatedAt": "2026-12-04T14:01:30Z",
     "mergedAt": null,
     "closedAt": null
   }
