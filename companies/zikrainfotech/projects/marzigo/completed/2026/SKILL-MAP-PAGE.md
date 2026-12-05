@@ -5,28 +5,28 @@
   "projectId": "marzigo",
   "taskId": "SKILL-MAP-PAGE",
   "title": "Skill map page behind an access key",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "web/skill-map",
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/skill-map",
   "claimId": "6a4d424f-58ce-4e4a-ab76-1b49de4d4784",
   "startedAt": "2026-12-05T14:21:00.6969242+05:00",
-  "updatedAt": "2026-12-05T17:37:35.6042016+05:00",
-  "completedAt": null,
-  "fixCount": 2,
+  "updatedAt": "2026-12-05T16:40:52Z",
+  "completedAt": "2026-12-05T16:40:52Z",
+  "fixCount": 3,
   "relatedTaskIds": [],
   "overlapDecision": "New page; PR 627 and the historical records touch other features",
   "changeRequest": {
     "provider": "github",
     "id": "629",
     "url": "https://github.com/marzigo/marzigo/pull/629",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "web/skill-map",
     "title": "Skill map page behind a shared access key",
-    "updatedAt": "2026-12-05T10:35:43Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-05T16:40:57Z",
+    "mergedAt": "2026-12-05T16:40:52Z",
+    "closedAt": "2026-12-05T16:40:53Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -58,6 +58,7 @@ Not a bug fix: a new page. The one late bug (full map redraw on each pick) came 
 <!-- engineering-memory:fixes:start -->
 1. 1. Server gate, gated data, find and skill text API, and the skill-map.json generator output,2. Ported page: map, request panel, details, welcome, list and close-call views, key form with eye toggle, theme toggle, Ctrl+B panel,3. Fit and centering via useCardsMeasured, branch grow timing from cards already shown, mini card placement that keeps links visible,4. Word points in live ranking, animated results, address persistence,5. Full map redraw on each pick fixed by passing measured sizes back to React Flow
 2. 6. Sol medium review fixes: transitions no longer drop a waiting change (Escape twice), no stale result after a failed search, key over 200 characters turns the map off, page shell is no-store and noindex, panel restores only when it was open
+3. The skill map e2e secret now lives in the root e2e.config.ts; CI runs every area with the root config, so the area-only secret failed with SECRET_UNAVAILABLE on Preview.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -69,6 +70,7 @@ Not a bug fix: a new page. The one late bug (full map redraw on each pick) came 
 <!-- engineering-memory:verification:start -->
 - App and web tsc, Biome, skill-map server tests, page and router tests, generator tests and skills check passed locally,Headless probes on local wrangler dev: gate, fit, picks, mini placement, persistence, rank switching (no hidden cards or dropped lines after the fix),CI check job green on earlier pushes; e2e not run locally
 - Sol medium review of PR 629: no P1; four P2s and one P3 fixed; the CI secret quoting P2 left as is because the secret has no quote,After fixes: web and app tsc, Biome, 7 page tests and 13 skill-map server tests passed; probes confirmed Escape twice, shell headers and rank switching
+- Skill map e2e passed locally with the root config against the rebuilt local server; CI on c3cab38c: check job, Preview and MCP Inspector passed, e2e failed only on the missing secret.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -77,6 +79,7 @@ Not a bug fix: a new page. The one late bug (full map redraw on each pick) came 
 - 2026-12-05T15:23:09.9375593+05:00 — Built the server gate (SKILL_MAP_KEY, signed __Host- cookie, RL_FORM), the gated data, find and skill text API, the skill-map.json generator output, and the ported page (D969, D970).,Opus review found no P1; fixed error logging, unlock body cap, derived cookie key, expiry cap, key field aria-invalid and the page error view.,Checks: generator --check, app and web tsc, Biome, skill-map server tests, page and router tests, generator tests. e2e not run.
 - 2026-12-05T15:30:43.5225069+05:00 — Live ranking shows word points in the server order; a meaning-only skill says by meaning; a win with fewer word points says it won on meaning (owner chose word points).
 - 2026-12-05T17:21:31.8146679+05:00 — Fixed the full map redraw on each pick: new node objects lacked measured, so React Flow hid every card and dropped every line; now the last size is passed back
+- 2026-12-05T16:40:52Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -111,7 +114,6 @@ None yet.
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1799058943&installation_model_id=444514&pr_number=629&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F629&variant=show_it_working&signature=ef84b1dd222e88119b51da2235beadb53a246ba8eb2208eb64ee92cdeffeddfd"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-light.svg"><img alt="Show it working" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark-3x.png" width="140" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/629?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
