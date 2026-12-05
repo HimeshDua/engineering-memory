@@ -54,6 +54,10 @@ def main(argv=None):
             text = text.replace('\n', '\r\n')
         Path(path).write_bytes(text.encode('utf-8'))
         print(f'synced: {path}')
+    # Report any path in the instruction files that points nowhere (check-links.py).
+    import subprocess, sys
+    sys.stdout.flush()
+    subprocess.run([sys.executable, '-I', os.path.join(HERE, 'check-links.py')], check=False)
 
 
 if __name__ == '__main__':

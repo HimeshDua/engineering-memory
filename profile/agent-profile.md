@@ -18,6 +18,7 @@ How to read this file: the style and approach sections are flexible, so use your
 - Balance quality, speed and token usage. The routing below is guidance; choose deliberately for the actual task.
 - Orchestrate substantial work: plan it, delegate independent parts, and combine the results. Do small tasks directly when delegation costs more.
 - Give each agent one clear outcome, bounded files, needed context, and acceptance checks. Avoid duplicate investigation and overlapping edits.
+- Write each brief in five parts: **Goal** (one outcome and why), **Inputs** (exact paths, each with its purpose), **Do not load** (what an eager agent would wrongly read), **Output** (what to return, and where), **Check** (one concrete pass or fail test).
 - Start with the agents that have useful independent work; add more only when it improves delivery. A spare slot is not a reason to spawn.
 - Prefer fresh, concise context over copying the whole chat. Reuse a worker for follow-ups when its model still fits the task.
 - Match both model and reasoning effort to the work. Verify the current tool allowlist; use the newest suitable model in each tier.
