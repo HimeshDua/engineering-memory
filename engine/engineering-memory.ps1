@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory = $true)]
-    [ValidateSet('init','register-company','register-project','resolve-project','ignore-repository','doctor','inventory','check','claim','start','resume','set','append','set-change','reconcile','close','list','rebuild-index','propose-learning','approve-learning','archive-project','offboard-company','migrate','install-instructions','artifact-init','artifact-import','artifact-list','artifact-link','artifact-classify','artifact-verify','artifact-review-downloads','artifact-rebuild','artifact-preview','artifact-approve','artifact-export')]
+    [ValidateSet('init','register-company','register-project','resolve-project','ignore-repository','doctor','inventory','check','claim','start','resume','set','append','set-change','reconcile','close','commit','list','rebuild-index','propose-learning','approve-learning','archive-project','offboard-company','migrate','install-instructions','artifact-init','artifact-import','artifact-list','artifact-link','artifact-classify','artifact-verify','artifact-review-downloads','artifact-rebuild','artifact-preview','artifact-approve','artifact-export')]
     [string] $Command,
     [string] $MemoryRoot,
     [string] $RepositoryPath = (Get-Location).Path,
@@ -438,6 +438,110 @@ function Resolve-EngineeringCliProject {
     return $resolved
 }
 
+function Invoke-EngineeringCliStoreGit {
+    param([Parameter(Mandatory = $true)][string] $Root, [Parameter(Mandatory = $true)][string[]] $Arguments)
+    $result = & $script:CliCommandInvoker -File 'git' -Arguments $Arguments -WorkingDirectory $Root -EnvironmentVariables @{}
+    if ($null -eq $result) { throw "Git command returned no result: git $($Arguments -join ' ')." }
+    return $result
+}
+
+function Invoke-EngineeringCliTaskCommit {
+    # Commit only this task's files: its record in any lifecycle folder (a move shows as a delete plus an add),
+    # its learning proposals, and the project's generated active-work.md. Other sessions' changes stay
+    # uncommitted. Then push, rebasing with autostash when the remote moved.
+    param([Parameter(Mandatory = $true)][string] $Root, [Parameter(Mandatory = $true)][pscustomobject] $Project, [Parameter(Mandatory = $true)][string] $CanonicalTaskId, [string] $Message)
+
+    $rootFull = [IO.Path]::GetFullPath($Root).TrimEnd([char[]]@('\', '/'))
+    $vaultFull = [IO.Path]::GetFullPath([string]$Project.VaultPath).TrimEnd([char[]]@('\', '/'))
+    if (-not $vaultFull.StartsWith($rootFull, [StringComparison]::Ordinal)) { throw (New-EngineeringCliException -Message 'The project vault is outside the memory root.' -Category 5 -Reason 'validation-failure') }
+    $vaultRelative = $vaultFull.Substring($rootFull.Length).TrimStart([char[]]@('\', '/')) -replace '\\', '/'
+    $vaultPrefix = if ($vaultRelative -eq '') { '' } else { $vaultRelative + '/' }
+    $statusScope = if ($vaultRelative -eq '') { '.' } else { $vaultRelative }
+
+    # -z output is unquoted and NUL-separated. A rename or copy entry is followed by its source path.
+    $status = Invoke-EngineeringCliStoreGit -Root $rootFull -Arguments @('status', '--porcelain=v1', '-z', '--untracked-files=all', '--', $statusScope)
+    if ([int]$status.ExitCode -ne 0) { throw (New-EngineeringCliException -Message ('git status failed: ' + ([string]$status.StdErr).Trim()) -Category 5 -Reason 'store-git-failed') }
+    $taskFile = $CanonicalTaskId + '.md'
+    $tokens = @(([string]$status.StdOut) -split "`0")
+    $paths = New-Object 'System.Collections.Generic.List[string]'
+    for ($i = 0; $i -lt $tokens.Count; $i++) {
+        $entry = $tokens[$i]
+        if ($entry.Length -lt 4) { continue }
+        $code = $entry.Substring(0, 2)
+        $entryPaths = @($entry.Substring(3))
+        if ($code -match '[RC]' -and ($i + 1) -lt $tokens.Count) { $i++; $entryPaths += $tokens[$i] }
+        $include = $false
+        foreach ($path in $entryPaths) {
+            if (-not $path.StartsWith($vaultPrefix, [StringComparison]::Ordinal)) { continue }
+            $relativeInVault = $path.Substring($vaultPrefix.Length)
+            $leaf = ($path -split '/')[-1]
+            if ($leaf -ceq $taskFile -and $relativeInVault -match '^(active|completed|closed)/') { $include = $true }
+            elseif ($relativeInVault -ceq 'active-work.md') { $include = $true }
+            elseif ($relativeInVault -match '^learning-proposals/[^/]+\.md$') {
+                $full = Join-Path $rootFull $path
+                if (Test-Path -LiteralPath $full -PathType Leaf) {
+                    $match = [regex]::Match([IO.File]::ReadAllText($full), '^\s*<!--\s*engineering-memory:[a-z-]+:start\s*(\{.*?\})\s*engineering-memory:[a-z-]+:end\s*-->', [Text.RegularExpressions.RegexOptions]::Singleline)
+                    if ($match.Success) {
+                        $metadata = $null
+                        try { $metadata = $match.Groups[1].Value | ConvertFrom-Json } catch { $metadata = $null }
+                        if ($null -ne $metadata -and $metadata.PSObject.Properties.Name -contains 'sourceTaskId' -and [string]$metadata.sourceTaskId -ceq $CanonicalTaskId) { $include = $true }
+                    }
+                }
+            }
+        }
+        # Keep both sides of a rename, so the source's delete lands in the same commit.
+        if ($include) { foreach ($path in $entryPaths) { if (-not $paths.Contains($path)) { $paths.Add($path) } } }
+    }
+
+    if ($paths.Count -gt 0) {
+        # git add rejects a path whose delete is already staged, so stage deletes with rm --cached instead.
+        $present = @($paths | Where-Object { Test-Path -LiteralPath (Join-Path $rootFull $_) })
+        $missing = @($paths | Where-Object { -not (Test-Path -LiteralPath (Join-Path $rootFull $_)) })
+        if ($present.Count -gt 0) {
+            $add = Invoke-EngineeringCliStoreGit -Root $rootFull -Arguments (@('add', '-A', '--') + $present)
+            if ([int]$add.ExitCode -ne 0) { throw (New-EngineeringCliException -Message ('git add failed: ' + ([string]$add.StdErr).Trim()) -Category 5 -Reason 'store-git-failed') }
+        }
+        if ($missing.Count -gt 0) {
+            $remove = Invoke-EngineeringCliStoreGit -Root $rootFull -Arguments (@('rm', '-q', '--cached', '--ignore-unmatch', '--') + $missing)
+            if ([int]$remove.ExitCode -ne 0) { throw (New-EngineeringCliException -Message ('git rm failed: ' + ([string]$remove.StdErr).Trim()) -Category 5 -Reason 'store-git-failed') }
+        }
+        $text = if ([string]::IsNullOrWhiteSpace($Message)) { 'update record' } else { $Message.Trim() }
+        $commit = Invoke-EngineeringCliStoreGit -Root $rootFull -Arguments (@('commit', '-q', '-m', ($CanonicalTaskId + ': ' + $text), '--') + $paths.ToArray())
+        if ([int]$commit.ExitCode -ne 0) { throw (New-EngineeringCliException -Message ('git commit failed: ' + (([string]$commit.StdErr) + ([string]$commit.StdOut)).Trim()) -Category 5 -Reason 'store-git-failed') }
+        Write-Output ("Committed {0} file(s) for {1}." -f $paths.Count, $CanonicalTaskId)
+        $script:CliResultFields['committed'] = [string]$paths.Count
+    }
+
+    $upstream = Invoke-EngineeringCliStoreGit -Root $rootFull -Arguments @('rev-parse', '--abbrev-ref', '--symbolic-full-name', '@{u}')
+    if ([int]$upstream.ExitCode -ne 0) {
+        Write-Output $(if ($paths.Count -gt 0) { 'No upstream branch; the commit stays local.' } else { "Nothing to commit for $CanonicalTaskId." })
+        $script:CliResultFields['pushed'] = 'no'
+        return
+    }
+    # Push whenever the branch is ahead, so a retry after a failed push still pushes.
+    $ahead = Invoke-EngineeringCliStoreGit -Root $rootFull -Arguments @('rev-list', '--count', '@{u}..HEAD')
+    if ([int]$ahead.ExitCode -eq 0 -and [int](([string]$ahead.StdOut).Trim()) -eq 0) {
+        if ($paths.Count -eq 0) { Write-Output ("Nothing to commit for {0}." -f $CanonicalTaskId) }
+        $script:CliResultFields['pushed'] = 'no'
+        return
+    }
+    $push = Invoke-EngineeringCliStoreGit -Root $rootFull -Arguments @('push', '-q')
+    if ([int]$push.ExitCode -ne 0) {
+        $pull = Invoke-EngineeringCliStoreGit -Root $rootFull -Arguments @('pull', '--rebase', '--autostash', '-q')
+        if ([int]$pull.ExitCode -ne 0) { throw (New-EngineeringCliException -Message ('Push was rejected and the rebase failed: ' + ([string]$pull.StdErr).Trim()) -Category 5 -Reason 'store-push-failed') }
+        # A rebase can succeed while putting back other sessions' edits conflicts. Git keeps those edits in the
+        # stash and exits 0, so look for unmerged files and stop before pushing.
+        $unmerged = Invoke-EngineeringCliStoreGit -Root $rootFull -Arguments @('diff', '--name-only', '--diff-filter=U')
+        $autostashText = ([string]$pull.StdErr) + ([string]$pull.StdOut)
+        if (-not [string]::IsNullOrWhiteSpace([string]$unmerged.StdOut) -or $autostashText -match '(?i)autostash.*conflict') {
+            throw (New-EngineeringCliException -Message 'The rebase put back other sessions'' uncommitted edits with conflicts. Their edits are safe in git stash. Resolve the conflicts, then run commit again to push.' -Category 5 -Reason 'store-autostash-conflict')
+        }
+        $push = Invoke-EngineeringCliStoreGit -Root $rootFull -Arguments @('push', '-q')
+        if ([int]$push.ExitCode -ne 0) { throw (New-EngineeringCliException -Message ('Push failed after the rebase: ' + ([string]$push.StdErr).Trim()) -Category 5 -Reason 'store-push-failed') }
+    }
+    $script:CliResultFields['pushed'] = 'yes'
+}
+
 function Invoke-EngineeringCliCheck {
     param(
         [Parameter(Mandatory = $true)][pscustomobject] $Project,
@@ -561,7 +665,7 @@ function Write-EngineeringCliResult {
     $parts.Add('ENGINEERING_MEMORY_RESULT')
     $parts.Add('command=' + (ConvertTo-EngineeringCliResultValue $Command))
     $parts.Add('status=' + $Status)
-    foreach ($name in @('company','project','task','action','proposal','learning')) {
+    foreach ($name in @('company','project','task','action','proposal','learning','committed','pushed')) {
         if ($script:CliResultFields.Contains($name) -and -not [string]::IsNullOrWhiteSpace([string]$script:CliResultFields[$name])) {
             $parts.Add($name + '=' + (ConvertTo-EngineeringCliResultValue $script:CliResultFields[$name]))
         }
@@ -709,6 +813,13 @@ try {
             $project = Resolve-EngineeringCliProject -Root $root
             $record = Invoke-EngineeringCliOperation -Action { Close-EngineeringTask -Project $project -TaskId $TaskId -Outcome $Outcome -Reason $Reason }
             $script:CliResultFields['task'] = [string]$record.Metadata.taskId
+        }
+        'commit' {
+            if ([string]::IsNullOrWhiteSpace($TaskId)) { throw (New-EngineeringCliException -Message 'TaskId is required.' -Category 5 -Reason 'validation-failure') }
+            $project = Resolve-EngineeringCliProject -Root $root
+            $canonicalTaskId = $TaskId.Trim().ToUpperInvariant()
+            $script:CliResultFields['task'] = $canonicalTaskId
+            Invoke-EngineeringCliTaskCommit -Root $root -Project $project -CanonicalTaskId $canonicalTaskId -Message $Value
         }
         'list' {
             $project = Resolve-EngineeringCliProject -Root $root

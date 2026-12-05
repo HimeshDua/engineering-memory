@@ -45,10 +45,10 @@ Once per task, not before every edit:
 At handoff or completion, first ask for the "after" screenshot (see the next section) when the task changed what users see. Then, at handoff, completion, or close, do all three, without asking:
 
 1. Run `reconcile` for the repository.
-2. Commit the store: `git -C ~/.engineering-memory add -A && git -C ~/.engineering-memory commit -m "<task id>: <what changed>"`.
-3. Push it: `git -C ~/.engineering-memory push`. If the push is rejected because the remote moved, run `git -C ~/.engineering-memory pull --rebase` and push again.
+2. Run `commit -TaskId <id> -Value "<what changed>" -RepositoryPath "$PWD"`. It commits only this task's record, its learning proposals and the project's `active-work.md`, then pushes. When the remote moved, it rebases with autostash and pushes again.
+3. Check the result line: `pushed=yes`, or `pushed=no` when the store has no upstream. On `store-push-failed` or `store-autostash-conflict`, report it to the user; do not commit other sessions' files to work around it. After the cause is fixed, run `commit` again: it pushes any commit still waiting.
 
-This push is an exception to the usual "ask before push" rule. Another session may have uncommitted record changes in the store; including them in your commit is fine.
+This push is an exception to the usual "ask before push" rule. Leave other sessions' uncommitted record changes alone; each session commits its own task.
 
 ## Screenshots and the weekly demo
 

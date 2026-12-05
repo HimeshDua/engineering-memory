@@ -112,6 +112,11 @@ After meaningful work, end with a short summary: what changed, why this way, whi
 - Archive files I share and useful final outputs you create in `/home/hems/work-artifacts`, outside every Git repository. Before you archive, link, classify, export or verify a file, recreate a task's files, or suggest removing one, read the Rules section of `~/.engineering-memory/engine/artifact-archive.md` and follow it.
 - Put throwaway output (probes, benchmarks, test clones, install snapshots, one-off scripts) in the repo's `.tmp/scratch/`, never elsewhere in `.tmp`. A weekly cleanup deletes anything there unchanged for 7 days. Use the rest of `.tmp` only for work I should see, such as diagrams and previews.
 
+## Where knowledge goes
+
+- Each kind of knowledge has one home, and each entry is its own small file. Before you set up a repo for agents, log a decision, write a release note or progress entry, or save a lesson, read `~/.engineering-memory/profile/on-demand/repo-knowledge.md` and follow it.
+- Save each lesson in one home. A lesson the team needs goes in the repo (area rules or docs). A lesson for any repo or for both tools becomes an engineering-memory learning (`propose-learning` from the current task). Claude memory and Codex notes keep only notes about one repo. Search the other homes first; update an entry instead of adding a second copy.
+
 ## Show, not only tell
 
 When a picture explains better than text, make one.
