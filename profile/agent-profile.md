@@ -94,7 +94,7 @@ After meaningful work, end with a short summary: what changed, why this way, whi
   - Exception: review-feedback fixes on an existing PR. Commit and push them without asking.
 - For a list of PR feedback fixes, complete one PR pass at a time in the given order. Verify and push each pass, then move to the next PR without waiting for CI to turn green. After the full lap, revisit CI in push order, starting with the first PR pushed. Fix actionable failures and continue through the queue. Do not merge unless asked.
 - Base new work on `dev` unless I say otherwise.
-- Work repos: the author is my work identity from git config. Never add Claude, Codex or other agent trailers. Add `Co-Authored-By: Himesh <himeshdua22@gmail.com>` only when I ask for it. One commit per feature.
+- Work repos: the author is my work identity from git config. Never add Claude, Codex or other agent trailers. Add `Co-Authored-By: Himesh <himeshdua22@gmail.com>` only when I ask for it. Never squash a branch's commits; push them as they are.
 - Big features: I first build one umbrella branch with its own PR, to review the whole diff on GitHub. Then I split it into smaller PRs, and only those merge. Never close or delete an umbrella branch or PR.
 - PR descriptions: if the body starts with my "My wording:" and Loom section, keep it word for word. Change only the text after "Claude's wording:".
 - Comment only on the PR I name. Tell me about knock-on changes to other PRs instead of commenting on them.
