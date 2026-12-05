@@ -11,7 +11,7 @@ From Windows, run the same CLI through WSL: `wsl.exe -e /home/hems/.local/bin/pw
 ## Which work gets a task
 
 - Create a task only for work that changes code or opens or updates a PR.
-- Do not create tasks for setup, housekeeping, cleanups, copying files, or questions. Those leave no task record. The work-file catalog below is separate from task records.
+- Do not create tasks for setup, housekeeping, cleanups, copying files, or questions. Those leave no task record. The work-file archive (last section) is separate from task records.
 - In an ignored or unregistered repository (scratch, experiment, third-party), engineering memory is off: work normally and create no records.
 - When an unregistered repository looks like long-term company work, offer registration once. If the user declines, run `ignore-repository` so the question never comes back.
 - Never guess the employer, and never inspect another company's records.
@@ -42,7 +42,7 @@ Once per task, not before every edit:
 
 ## End of a task
 
-At handoff or completion, first ask for the "after" screenshot (see the next section). Then, at handoff, completion, or close, do all three, without asking:
+At handoff or completion, first ask for the "after" screenshot (see the next section) when the task changed what users see. Then, at handoff, completion, or close, do all three, without asking:
 
 1. Run `reconcile` for the repository.
 2. Commit the store: `git -C ~/.engineering-memory add -A && git -C ~/.engineering-memory commit -m "<task id>: <what changed>"`.
@@ -50,37 +50,14 @@ At handoff or completion, first ask for the "after" screenshot (see the next sec
 
 This push is an exception to the usual "ask before push" rule. Another session may have uncommitted record changes in the store; including them in your commit is fine.
 
-## Screenshots for the weekly demo
+## Screenshots and the weekly demo
 
-The user shows before/after screenshots in a weekly demo, so that small UI work is visible. Ask only when a task changes what users see. Paths below are Windows paths; in WSL, `C:\Users\User` is `/mnt/c/Users/User`.
+The user shows before/after screenshots in a weekly demo, so that small UI work is visible.
 
-- At the start of such a task, ask for one "before" screenshot.
-- At handoff for lead review, or at completion, ask for one "after" screenshot of the same view. Skip it if the task already has one and the view has not changed since.
-- The user presses Win+Shift+S and says "done". Take the newest image from `C:\Users\User\Pictures\Screenshots`, and look at it to confirm it shows the change.
-- Move it to `C:\Users\User\Pictures\demo-shots\week-of-<Monday's date>\<task-id>-before.png` (or `-after.png`). If the name is taken, add `-2`, `-3`.
-- `append` the Windows path to the record's `progress`, for example `After screenshot: C:\Users\User\Pictures\demo-shots\week-of-<date>\<task-id>-after.png`.
-- Never put screenshots in the store or in any repository. They can show personal or customer data.
+- When a task changes what users see, ask for one "before" screenshot at the start. At handoff for lead review, or at completion, ask for one "after" screenshot of the same view; skip it if the task already has one and the view has not changed since.
 - If the user says skip, or nothing visible changed, ask for nothing.
+- Before you file a screenshot, and when the user asks for the weekly demo, read `~/.engineering-memory/engine/weekly-demo.md` and follow it.
 - For every task, make sure the record's `summary` says in one plain sentence what changed for users, or which risk it removed.
-
-## Weekly demo page
-
-When the user asks for the weekly demo:
-
-- Copy `~/.engineering-memory/profile/weekly-demo-template.html` to `demo.html` in that week's screenshot folder. Replace only its `demo-data` block.
-- Take the work from that week's merged and open PRs in every repository the user worked in, and from the task records.
-- Give each repository its own entry in `projects`, with its own numbers.
-- For a product that real customers use, show their feedback in detail. Give one row per item they raised (where, raised, what we did), list the specific changes as `changes` tags, and add a note when a fix needs one more step before the customer sees it. Show one table per feedback round, and keep earlier rounds that are not fully shipped.
-- When a repository deploys from branches, check which branch each merged PR has reached (for example `stage` is Staging and `main` is Production). Show that as its status, and show the counts in `pipeline`.
-- Set each repository's usual status as `defaultStatus`. A status chip then shows only where a row differs, and the pipeline states the usual status once.
-- For other work, pick 2–3 highlights to show live. Group the rest by theme: functionality, experience, consistency, and reliability and safety.
-- Show unmerged work from active task records under `inProgress`, with its screenshots.
-- Look at every screenshot in the week's folder and use each one where it fits. A "before" saved for one task can also be the "before" of another task that changed the same page.
-- Set `updated` to the time you build the page.
-- End with next week's plan and the decisions needed. Open questions from PR descriptions are good decisions to list.
-- Use image file names only, because the page sits beside them. For an image saved in an earlier week, use a relative path such as `../week-of-<date>/<file>`.
-- Keep the page local. Publish it only if the user asks.
-- When you hand over the page, remind the user to start demo mode before the meeting: in a WSL terminal, `cd ~/projects/summit-ehr && summit-demo on` (the stack must be running; it takes about 2 minutes), and `summit-demo off` after the meeting. Demo mode serves a production build on :3000, so pages load in under a second in place of 8–14 s.
 
 ## Store git rules
 
@@ -88,19 +65,4 @@ The store is a git repository. Commit and push it only as `Himesh Dua <himeshdua
 
 ## Work-file archive
 
-Actual files live in `/home/hems/work-artifacts`, outside Git. Its local catalog is authoritative. Root and category `INDEX.md` files are generated automatically. `~/.engineering-memory/artifacts` contains only approved metadata exports. See [the archive command guide](artifact-archive.md).
-
-- Use the `artifact-*` commands on this CLI. Run from outside the memory repository. For general files, omit `-RepositoryPath`; for project files, pass the actual project path. An exact `-TaskId` links an existing record. No task is created by filing a file.
-- Archive user-shared work files and useful final outputs. Keep transient outputs out. Use `-ArtifactCategory plan` or `rules` for those purposes; other categories follow the file type.
-- Import copies the file. It preserves the original and verifies the stored bytes. Exact duplicates share storage within a project scope. Different contents remain distinct even when names match.
-- New files default to `unknown` sensitivity. Duplicate imports preserve the reviewed label; use `artifact-classify` to change it. Use `safe` only for reviewed non-sensitive material, including generated plans with known safe contents. Unreviewed screenshots and ZIPs remain unknown. Unknown and sensitive entries cannot be approved for export or suggested for cleanup.
-- Files without a clear ticket remain unassigned. Use `artifact-link` later. Do not guess a project or inspect another company's records to find a match.
-- Before recreating a task's files, use `artifact-list -RepositoryPath <product-path> -TaskId <task-id>` to find its existing artifacts. Keep project lookups scoped to that repository.
-- `artifact-preview` shows the exact public fields and an approval hash. Ask the user to approve that preview before running `artifact-approve`. Never derive approval from a broad request to organize files. A metadata change invalidates its earlier approval.
-- `artifact-export` writes approved metadata locally. It never uploads files or pushes Git. Archive export pushes need explicit user approval; the task-record autopush exception does not authorize new artifact publication.
-- `artifact-verify` freshly checks archived bytes and source copies. Its eligible originals are suggestions, valid only while the files remain unchanged. Never delete automatically. Missing or corrupt stored files, uncertain sensitivity, incomplete HTML, and changed originals cannot authorize cleanup.
-- `artifact-review-downloads` lists candidates without reading contents, importing, or deleting them. Review candidates before bulk imports. Do not paste potentially sensitive filenames into Git, task records, or chat logs.
-- HTML resources are never fetched or executed. HTML with dependencies, executable scripts, event handlers, unsupported encoding, or more than 8 MiB of content is marked incomplete. ZIPs remain opaque.
-- Keep existing demo screenshots in their demo folders. Archiving never moves or deletes them and never publishes their contents.
-
-Local WSL storage is not an off-device backup. It protects against removing a verified duplicate from Downloads, not losing WSL or the drive. Moving bytes within the same drive does not reduce total disk usage.
+Actual files live in `/home/hems/work-artifacts`, outside Git. Before any `artifact-*` command, before you recreate a task's files, and before you suggest removing a file, read the Rules section of `~/.engineering-memory/engine/artifact-archive.md` and follow it. That file also holds the commands.

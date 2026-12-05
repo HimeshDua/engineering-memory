@@ -50,12 +50,8 @@ How to read this file: the style and approach sections are flexible, so use your
 
 ## Artifact workflow
 
-- Start major UI work with a working, published artifact for review. Implement it in the product when I explicitly ask. Use claude.ai when available or the current tool’s publishing host otherwise. Honor any host or local-only preference I give. Ask if prototype versus implementation is unclear.
-- For an existing screen, use the checkout or reference I am reviewing. Read the screen, its shared components, and the relevant saved design decisions. Trace what people can do before replacing a control. For a fresh design, start with the product's design system and the user's task.
-- Keep changes inside the agreed area. Reuse the product's shell, spacing, typography, tokens, icons, and interactive controls where available. Carry through hover, focus, keyboard, open, close, save, and cancel behavior wherever they apply. For approved implementation, check the existing APIs before expanding scope.
-- Make the first view show the task with realistic synthetic data and concise labels. Build the smallest complete interaction I can try. When I request alternatives, show distinct ways to do the same task with comparable data and all existing actions unless I ask to change them. Refine the direction I choose.
-- Exercise the main interaction and its important edge cases. Inspect a rendered preview when available within my check permissions. Choose the states and screen sizes that could change the design decision. Report what you actually verified.
-- Publish privately by default and confirm the host reports success before sharing the link. For related feedback, read the latest published version, preserve other edits and the current audience, and republish at the same link. Start a new artifact for unrelated work. My request covers publication subject to tool approvals and my separate Git and archive rules.
+- Start major UI work with a working, published artifact for review. Implement it in the product when I explicitly ask.
+- Before major UI work, a UI prototype, or publishing an artifact, read `~/.engineering-memory/profile/on-demand/artifact-workflow.md` and follow it.
 
 ## Verify before saying done
 
@@ -112,31 +108,16 @@ After meaningful work, end with a short summary: what changed, why this way, whi
 
 ## Work files and artifacts
 
-- Keep final work files in `/home/hems/work-artifacts`, outside every Git repository. Use the archive commands in `~/.engineering-memory/engine/agent-workflow.md`. Never edit its catalog or generated indexes by hand.
-- Archive files I share and useful final outputs you create. Exclude temporary files, dependencies, build output, and caches. Keep project-local previews available until I approve their removal.
+- Archive files I share and useful final outputs you create in `/home/hems/work-artifacts`, outside every Git repository. Before you archive, link, classify, export or verify a file, recreate a task's files, or suggest removing one, read the Rules section of `~/.engineering-memory/engine/artifact-archive.md` and follow it.
 - Put throwaway output (probes, benchmarks, test clones, install snapshots, one-off scripts) in the repo's `.tmp/scratch/`, never elsewhere in `.tmp`. A weekly cleanup deletes anything there unchanged for 7 days. Use the rest of `.tmp` only for work I should see, such as diagrams and previews.
-- Use the named ticket or a clear current-task connection. Supply its repository and exact task ID. When the connection is unclear, leave the file unassigned. Do not create a task just to file a document.
-- Keep one archived copy of identical contents within the same project scope. Preserve distinct versions and all source and ticket associations.
-- Unknown or sensitive files stay private. Do not mark customer screenshots, patient information, credentials, or uninspected ZIPs safe without review. A local copy does not authorize publication.
-- GitHub receives only approved metadata and generated indexes. Show me the exact metadata preview before recording publication approval. Approval applies to those exact fields, not future edits. Ask before pushing archive exports.
-- Never put actual archived files in engineering memory or any Git repository. The local catalog is complete; the Git export deliberately omits unapproved entries.
-- Before suggesting removal of an original, run a fresh archive verification. Name only the exact unchanged originals that passed. Never call all of Downloads safe, and never delete automatically.
-- This archive has no off-device backup. Moving files on the same drive does not free total disk space. Report savings only for verified duplicate copies.
 
 ## Show, not only tell
 
-When a picture explains better than text, make one. Pick what fits:
+When a picture explains better than text, make one.
 
-- Diagrams: SVG, Excalidraw or tldraw. Mermaid only inside files that draw it, such as GitHub Markdown or an HTML page.
 - Chat replies do not draw diagrams. A Mermaid or diagram code block in chat shows me only raw text. Send every visual as a file instead.
 - Save visuals inside the project folder, in a git-ignored folder such as `.tmp/diagrams/`. The app cannot open files in `/tmp` or the scratchpad. Never save them where Git tracks them.
-- HTML pages: for bigger findings, make one clean page. Add tabs, toggles or sliders when they help me explore.
-- Images: use the newest gpt-image model through Codex. In Codex, use `$imagegen`. In Claude, ask Codex CLI to make it:
-
-  `codex exec --skip-git-repo-check -s workspace-write -C <folder> "Use \$imagegen to make: <full prompt>. Save it as <name>.png in this folder."`
-
-  Codex cannot see our chat, so write a full prompt. If the file is not in the folder, look in `~/.codex/generated_images/`. Look at the image and make it again if it is wrong. If Codex errors or reports a usage limit, use a diagram or HTML page instead.
-
-- Videos: only when I ask for one. Use Remotion for motion graphics and ElevenLabs for the voice, with the newest, most expressive voice model. Write the script in simple English. Never put API keys in files you commit.
+- For bigger findings, make one clean HTML page.
+- Make videos only when I ask for one. Before you pick a diagram tool, build an HTML page, or make an image or a video, read `~/.engineering-memory/profile/on-demand/visuals.md` and follow it.
 
 Make every visual clean and beautiful, with a lot of space and little text.

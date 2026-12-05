@@ -2,6 +2,26 @@
 
 Save final work files locally, find them by ticket, and check which source copies are duplicates. The archive never deletes files or uploads their contents.
 
+## Rules
+
+Read these before any `artifact-*` command, before you recreate a task's files, and before you suggest removing a file. The core profile and `agent-workflow.md` point here.
+
+- Keep final work files in `/home/hems/work-artifacts`, outside every Git repository. Never put actual archived files in engineering memory or any Git repository. Never edit the catalog or generated indexes by hand.
+- The local catalog is authoritative and complete. Root and category `INDEX.md` files are generated automatically. `~/.engineering-memory/artifacts` holds only approved metadata exports; the Git export deliberately omits unapproved entries.
+- Use the `artifact-*` commands on the engineering-memory CLI. Run from outside the memory repository. For general files, omit `-RepositoryPath`; for project files, pass the actual project path. An exact `-TaskId` links an existing record. No task is created by filing a file, and do not create a task just to file a document.
+- Archive files the user shares and useful final outputs you create. Exclude temporary files, dependencies, build output, and caches. Keep project-local previews available until the user approves their removal. Use `-ArtifactCategory plan` or `rules` for those purposes; other categories follow the file type.
+- Use the named ticket or a clear current-task connection. Supply its repository and exact task ID. When the connection is unclear, leave the file unassigned and use `artifact-link` later. Do not guess a project or inspect another company's records to find a match.
+- Before recreating a task's files, use `artifact-list -RepositoryPath <product-path> -TaskId <task-id>` to find its existing artifacts. Keep project lookups scoped to that repository.
+- Import copies the file. It preserves the original and verifies the stored bytes. Exact duplicates share one stored copy within a project scope. Different contents remain distinct even when names match. Preserve distinct versions and all source and ticket associations.
+- New files default to `unknown` sensitivity. Duplicate imports preserve the reviewed label; use `artifact-classify` to change it. Use `safe` only for reviewed non-sensitive material, including generated plans with known safe contents. Unreviewed screenshots and ZIPs remain unknown. Do not mark customer screenshots, patient information, credentials, or uninspected ZIPs safe without review. Unknown and sensitive files stay private and cannot be approved for export or suggested for cleanup. A local copy does not authorize publication.
+- GitHub receives only approved metadata and generated indexes. `artifact-preview` shows the exact public fields and an approval hash. Show the user that exact preview and get their approval before running `artifact-approve`. Never derive approval from a broad request to organize files. Approval applies to those exact fields, not future edits; a metadata change invalidates it.
+- `artifact-export` writes approved metadata locally. It never uploads files or pushes Git. Ask before pushing archive exports; the task-record autopush exception does not authorize new artifact publication.
+- Before suggesting removal of an original, run a fresh `artifact-verify`. Its eligible originals are suggestions, valid only while the files remain unchanged. Name only the exact unchanged originals that passed. Never call all of Downloads safe, and never delete automatically. Missing or corrupt stored files, uncertain sensitivity, incomplete HTML, and changed originals cannot authorize cleanup.
+- `artifact-review-downloads` lists candidates without reading contents, importing, or deleting them. Review candidates before bulk imports. Do not paste potentially sensitive filenames into Git, task records, or chat logs.
+- HTML resources are never fetched or executed. HTML with dependencies, executable scripts, event handlers, unsupported encoding, or more than 8 MiB of content is marked incomplete. ZIPs remain opaque.
+- Keep existing demo screenshots in their demo folders. Archiving never moves or deletes them and never publishes their contents.
+- This archive has no off-device backup. It protects against removing a verified duplicate from Downloads, not losing WSL or the drive. Moving files on the same drive does not free total disk space. Report savings only for verified duplicate copies.
+
 Files live in `/home/hems/work-artifacts`. Its `catalog.json` is the full private record. Each category has one generated `INDEX.md`; the root index covers the archive. Categories are `zip`, `html`, `png`, `jpeg`, `pdf`, `svg`, `plan`, `rules`, and `other`.
 
 GitHub receives only approved metadata exported to `~/.engineering-memory/artifacts`. Local paths shown there do not provide web downloads. Unknown and sensitive entries stay out of the export entirely.
