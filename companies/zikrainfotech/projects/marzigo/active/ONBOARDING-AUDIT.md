@@ -5,13 +5,13 @@
   "projectId": "marzigo",
   "taskId": "ONBOARDING-AUDIT",
   "title": "Onboarding audit run by the person's AI",
-  "status": "change_open",
+  "status": "closed_unmerged",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "feat/onboarding-audit",
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/onboarding-audit",
   "claimId": "ccde96e8-626e-4a6a-9904-99b988526c1a",
   "startedAt": "2026-12-07T16:57:14.7937930+05:00",
-  "updatedAt": "2026-12-07T21:15:15.5867644+05:00",
+  "updatedAt": "2026-12-07T16:16:30Z",
   "completedAt": null,
   "fixCount": 2,
   "relatedTaskIds": [],
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "636",
     "url": "https://github.com/marzigo/marzigo/pull/636",
-    "state": "draft",
+    "state": "closed",
     "isDraft": true,
     "sourceBranch": "feat/onboarding-audit",
     "title": "Onboarding audit (umbrella, review only, do not merge)",
-    "updatedAt": "2026-12-07T14:40:22Z",
+    "updatedAt": "2026-12-07T16:16:34Z",
     "mergedAt": null,
-    "closedAt": null
+    "closedAt": "2026-12-07T16:16:30Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -81,6 +81,8 @@ Not established yet.
 - 2026-12-07T18:24:08.0971232+05:00 — Opened umbrella PR 636 and stacked drafts 633, 634, 635 on the new main; check jobs pending; not merged.
 - 2026-12-07T19:42:09.7043031+05:00 — CI fixed (four tool lists, three app tests); all four check jobs green and PRs mergeable; waiting for Himesh to say merge.
 - 2026-12-07T21:15:15.5867644+05:00 — Merged PR 633 (save tool), then PR 634 (skills) and PR 635 (Getting started) after retargeting each to main; PR 635 took a main merge that kept D973, D975 and D977 beside D976 in the docs. Umbrella PR 636 stays open.
+- 2026-12-07T21:16:43.0916795+05:00 — Closed umbrella PR 636 at the owner's request after PRs 633, 634 and 635 merged; branch feat/onboarding-audit kept.
+- 2026-12-07T16:16:30Z — Change request closed without merge.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -105,7 +107,6 @@ The first marketing audit moves from the server-built first report to the busine
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1799241432&installation_model_id=444514&pr_number=636&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F636&variant=proof_this_pr&signature=6a668d6f2b2e9558dc4373b578df696b957d31c0e2f8933570895766df09acd2"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-proof-this-pr-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-proof-this-pr-v2-light.svg"><img alt="Proof this PR" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-proof-this-pr-v2-dark-3x.png" width="121" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/636?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
