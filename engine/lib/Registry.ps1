@@ -22,7 +22,7 @@ function Get-EngineeringDefaultSettingsJson {
   "lockTimeoutSeconds": 10,
   "queryRemoteHeadsBeforeCheck": true,
   "personalLearningRequiresApproval": true,
-  "activeStatuses": ["in_progress", "change_open", "needs_review"],
+  "activeStatuses": ["in_progress", "change_open", "closed_unmerged"],
   "terminalStatuses": ["completed", "cancelled", "superseded"],
   "supportedProviders": ["github", "local"]
 }

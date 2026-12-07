@@ -327,7 +327,7 @@ Describe 'Engineering change-request reconciliation' {
         $first.TransitionCount | Should Be 1
         $second.TransitionCount | Should Be 0
         (Get-ReconciliationRecordSnapshot -Project $script:project) | Should Be $afterFirst
-        $record.Metadata.status | Should Be 'needs_review'
+        $record.Metadata.status | Should Be 'closed_unmerged'
         @((Get-ReconciliationSection -Record $record -Section progress) -split "`r`n" | Where-Object { $_ -match 'closed without merge' }).Count | Should Be 1
     }
 

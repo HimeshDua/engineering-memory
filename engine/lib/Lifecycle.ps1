@@ -933,7 +933,7 @@ function Test-EngineeringMigrationState {
     if ([int]$settings.schemaVersion -lt 1) { throw 'Migration settings schemaVersion must be positive.' }
     if (-not ($settings.queryRemoteHeadsBeforeCheck -is [bool]) -or -not ($settings.personalLearningRequiresApproval -is [bool])) { throw 'Migration settings lifecycle flags must be Boolean values.' }
     foreach ($settingArray in @(
-        [pscustomobject]@{ Name = 'activeStatuses'; Value = $settings.activeStatuses; Expected = @('in_progress','change_open','needs_review') },
+        [pscustomobject]@{ Name = 'activeStatuses'; Value = $settings.activeStatuses; Expected = @('in_progress','change_open','closed_unmerged') },
         [pscustomobject]@{ Name = 'terminalStatuses'; Value = $settings.terminalStatuses; Expected = @('completed','cancelled','superseded') },
         [pscustomobject]@{ Name = 'supportedProviders'; Value = $settings.supportedProviders; Expected = @('github','local') }
     )) {

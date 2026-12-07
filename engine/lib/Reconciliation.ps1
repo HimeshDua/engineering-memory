@@ -103,7 +103,7 @@ function New-EngineeringChangeRecordCandidate {
     param(
         [Parameter(Mandatory = $true)][pscustomobject] $Record,
         [Parameter(Mandatory = $true)][pscustomobject] $Change,
-        [Parameter(Mandatory = $true)][ValidateSet('change_open', 'needs_review')][string] $Status,
+        [Parameter(Mandatory = $true)][ValidateSet('change_open', 'closed_unmerged')][string] $Status,
         [string] $ProgressEvent = $null,
         [string] $ProgressTimestamp = $null
     )
@@ -292,7 +292,7 @@ function Invoke-EngineeringReconciliation {
                 $candidate = New-EngineeringChangeRecordCandidate -Record $record -Change $change -Status change_open
                 $destination = $null
             } elseif ($state -ceq 'closed') {
-                $candidate = New-EngineeringChangeRecordCandidate -Record $record -Change $change -Status needs_review -ProgressEvent 'Change request closed without merge.' -ProgressTimestamp ([string]$change.Metadata.closedAt)
+                $candidate = New-EngineeringChangeRecordCandidate -Record $record -Change $change -Status closed_unmerged -ProgressEvent 'Change request closed without merge.' -ProgressTimestamp ([string]$change.Metadata.closedAt)
                 $destination = $null
             } elseif ($state -ceq 'merged') {
                 $candidate = New-EngineeringChangeRecordCandidate -Record $record -Change $change -Status change_open -ProgressEvent 'Change request merged.' -ProgressTimestamp ([string]$change.Metadata.mergedAt)
