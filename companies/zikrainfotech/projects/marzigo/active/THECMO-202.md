@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.worktrees/thecmo-202-base-ui",
   "claimId": "00be6be8-6ddb-4151-9c20-87b1d990c7b6",
   "startedAt": "2026-12-07T19:53:43.4232919+05:00",
-  "updatedAt": "2026-12-07T15:55:39Z",
+  "updatedAt": "2026-12-07T16:28:54Z",
   "completedAt": null,
   "fixCount": 1,
   "relatedTaskIds": [],
@@ -20,11 +20,11 @@
     "provider": "github",
     "id": "642",
     "url": "https://github.com/marzigo/marzigo/pull/642",
-    "state": "draft",
-    "isDraft": true,
+    "state": "open",
+    "isDraft": false,
     "sourceBranch": "web/thecmo-202-base-ui-migration",
     "title": "THECMO-202: Migrate Frontend Components with Base UI",
-    "updatedAt": "2026-12-07T15:55:39Z",
+    "updatedAt": "2026-12-07T16:28:54Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -50,7 +50,7 @@ Not established yet.
 
 ## Decisions
 <!-- engineering-memory:decisions:start -->
-- None recorded.
+- Third-party agent skills are pinned in skills-lock.json and installed with pnpm agent-skills, not committed (a full copy added 64,000 lines); the repo own skills and e2e stay in Git; a SessionStart hook reports missing skills.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -89,7 +89,7 @@ Ticket: THECMO-202
   - Dialogs and sheets open focus the way Radix did (first tabbable that is not a link, prefilled text selected). Tab stays inside an open menu. `Select` shows the chosen item's label without an `items` prop.
   - `radix-ui` is removed. `cmdk` still brings its own Radix dialog for the command menu.
 - **App call sites.** 60 files in `apps/web`, `packages/ui` cmo and motion components, and 5 e2e tests moved to the new API. The skill map CSS reads `data-open` again.
-- **Agent skills (D978).** `.agents/skills/` (with links in `.claude/skills/`) holds `shadcn`, the 16 `jakubkrehel/skills` skills, `oklch-skill` and `stageshow`, pinned in `skills-lock.json`. `packages/ui/DESIGN.md` maps each design job to a skill; `CLAUDE.md`, `AGENTS.md` and `.claude/rules/web.md` point to it. Biome skips the vendored skill folders. These are for agents working on the repo and never ship through the connector's `skills/`.
+- **Agent skills (D978).** Third-party design skills (`shadcn`, the 16 `jakubkrehel/skills` skills, `oklch-skill`, `stageshow`) are pinned in `skills-lock.json`, not committed: `pnpm agent-skills` installs them into `.agents/skills/` with links in `.claude/skills/`, and their folders are gitignored. A SessionStart hook (`.claude/hooks/agent-skills.mjs`) says when one is missing. `packages/ui/DESIGN.md` maps each design job to a skill; `CLAUDE.md`, `AGENTS.md` and `.claude/rules/web.md` point to it. The repo's own skills and `e2e` stay in Git. These are for agents working on the repo and never ship through the connector's `skills/`.
 
 ## How it was checked
 - Two independent reviews: a Claude reviewer and Codex Sol (high). Real findings are fixed in `6b8b91062`.
@@ -102,6 +102,7 @@ Ticket: THECMO-202
 - Not run locally: e2e. This change touches many screens, so the ready run should carry the `full-e2e` label.
 
 ## How to test
+0. Run `pnpm agent-skills` once if you want the design skills in your agent sessions (not needed for the app).
 1. Open any dialog or sheet (a contact record, Settings key rename). Close it with Escape and with an outside click; focus returns to the button that opened it.
 2. Open the business switcher and press Tab: the menu stays open.
 3. Rename an API key: the old name is selected, so typing replaces it.
@@ -116,11 +117,4 @@ Ticket: THECMO-202
 ## Spec questions
 - `plan/architecture/tech-stack.md` still lists Radix under shadcn/ui. Should the stack pin `@base-ui/react` 1.9.0 instead?
 
-<!-- codesmith:footer -->
----
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1799250938&installation_model_id=444514&pr_number=642&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F642&variant=show_it_working&signature=fefb6133f0745483d7a08ce3a42413663c43fef40698e4c839ee05599b836273"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-light.svg"><img alt="Show it working" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark-3x.png" width="140" height="28"></picture></a>
-<sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/642?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
-
-<!-- codesmith:autofix:disabled -->
-<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->
