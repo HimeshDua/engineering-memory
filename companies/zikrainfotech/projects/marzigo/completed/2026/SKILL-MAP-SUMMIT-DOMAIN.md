@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "SKILL-MAP-SUMMIT-DOMAIN",
   "title": "Add summit-ehr.com to skill map team domains",
-  "status": "in_progress",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "web/skill-map-summit-domain",
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/skill-map-summit-domain",
   "claimId": "4a3fc77d-d3d8-45bc-acdb-b341cabd7f58",
   "startedAt": "2026-12-07T19:51:58.1478947+05:00",
-  "updatedAt": "2026-12-07T19:53:02.4886529+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-07T23:21:31.2791588+05:00",
+  "completedAt": "2026-12-07T23:21:31.2791588+05:00",
   "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "",
@@ -29,7 +29,7 @@ Verified summit-ehr.com accounts can now open the skill map and see it in the ac
 
 ## Problem
 <!-- engineering-memory:problem:start -->
-Not recorded yet.
+People with summit-ehr.com accounts could not open the skill map; only the listed team domains could.
 <!-- engineering-memory:problem:end -->
 
 ## Root cause
@@ -49,7 +49,7 @@ Not established yet.
 
 ## Affected behavior and files
 <!-- engineering-memory:affected:start -->
-- None recorded.
+- apps/app/wrangler.jsonc: SKILL_MAP_TEAM_DOMAINS in all four env blocks,docs/decisions.md: D975
 <!-- engineering-memory:affected:end -->
 
 ## Verification performed
@@ -60,6 +60,8 @@ Not established yet.
 ## Progress and handoff
 <!-- engineering-memory:progress:start -->
 - 2026-12-07T19:51:58.1478947+05:00 — Task claimed.
+- 2026-12-07T23:21:27.0180620+05:00 — PR 639 (https://github.com/marzigo/marzigo/pull/639) merged into main on 2026-12-07 at 48633e47f.
+- 2026-12-07T23:21:31.2791588+05:00 — Task closed as completed: PR 639 merged into main
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

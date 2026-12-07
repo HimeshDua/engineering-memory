@@ -12,16 +12,6 @@
 - Fixes recorded: 0
 - Updated: 2026-12-07T22:09:46.6690998+05:00
 
-## SKILL-MAP-SUMMIT-DOMAIN: Add summit-ehr.com to skill map team domains
-
-- Status: In Progress
-- Related tasks: None
-- Branch: `web/skill-map-summit-domain`
-- Worktree: `/home/hems/projects/marzigo/.claude/worktrees/skill-map-summit-domain`
-- Change request: Not opened
-- Fixes recorded: 1
-- Updated: 2026-12-07T19:53:02.4886529+05:00
-
 ## THECMO-187-CANT-DO: Live cases for requests Marzigo cannot do
 
 - Status: In Progress
