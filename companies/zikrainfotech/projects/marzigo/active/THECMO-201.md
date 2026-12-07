@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.worktrees/library-video-mobile",
   "claimId": "c7ee909c-7549-4732-8cdb-321f25592d23",
   "startedAt": "2026-12-07T17:03:58.8968052+05:00",
-  "updatedAt": "2026-12-07T12:08:46Z",
+  "updatedAt": "2026-12-07T17:10:07.2077072+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Not recorded yet.
+Library and share-link videos play on phones (Safari) and the full screen button works.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -45,7 +45,7 @@ Not recorded yet.
 
 ## Root cause
 <!-- engineering-memory:root-cause:start -->
-Not established yet.
+Safari runs its media controls as script; the file view sandbox had no allow-scripts, so taps on Play did nothing. Frames lacked allow=fullscreen.
 <!-- engineering-memory:root-cause:end -->
 
 ## Decisions
