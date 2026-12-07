@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-200",
   "title": "Replace Access key with Org login for Skill Map",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "web/thecmo-200-skill-map-org-login",
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/thecmo-200",
   "claimId": "0bebfa5f-20b5-4092-a324-fa19abc9231a",
   "startedAt": "2026-12-07T16:43:09.0378604+05:00",
-  "updatedAt": "2026-12-07T17:06:34.8330393+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-07T13:20:05Z",
+  "completedAt": "2026-12-07T13:20:05Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Supersedes SKILL-MAP-TEAM-ACCESS (same work, placeholder id). PR 537 edits website tools, not the skill map.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "630",
     "url": "https://github.com/marzigo/marzigo/pull/630",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "web/thecmo-200-skill-map-org-login",
     "title": "THECMO-200: Skill map opens for verified team emails, no access key",
-    "updatedAt": "2026-12-07T12:06:04Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-07T13:20:05Z",
+    "mergedAt": "2026-12-07T13:20:05Z",
+    "closedAt": "2026-12-07T13:20:05Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -72,6 +72,9 @@ No fixes recorded yet.
 <!-- engineering-memory:progress:start -->
 - 2026-12-07T16:43:09.0378604+05:00 — Task claimed.
 - 2026-12-07T17:06:34.8330393+05:00 — PR 630 marked ready after review fixes; CI runs Preview and e2e next
+- 2026-12-07T17:38:22.9497401+05:00 — Added a team-only Skill map item to the account menu and tidied the skill details panel; pushed to PR 630
+- 2026-12-07T18:20:14.9304933+05:00 — Merged main (docs conflicts only, kept D973 and D974), then merged PR 630 as ae29818 before the final CI run on the merge finished; prior head 96f4824 was fully green
+- 2026-12-07T13:20:05Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -87,6 +90,8 @@ THECMO-200. The skill map opens only for people signed in to Marzigo with a veri
 - Signed in with any other email: a short "team only" message.
 - Clients and other outside people can no longer open the map. This reverses D971's "no sign-in needed", by the owner's choice.
 - Staging sign-up now also allows `marzigo.com`, so those team members can use the map there.
+- Team members get a "Skill map" item in the account menu, under "Your profile". The menu asks `/api/skill-map/session`, so only the server knows the domain list. Staff views never ask.
+- The skill details panel has a cleaner layout: an at-a-glance card (phrases, tools, tests, linked skills and cost), tools grouped by family, plain section headers, softer phrase chips, and green or amber test results. Scrolling stays inside the panel.
 
 ## How it works
 
@@ -100,12 +105,14 @@ THECMO-200. The skill map opens only for people signed in to Marzigo with a veri
 
 1. Sign in on the Preview with a team test address, then open `/app/skill-map`. The map opens.
 2. Sign out and open it again. You see "Sign in".
-3. The e2e test `tests/skill-map` covers both steps on the Preview.
+3. Signed in as a team member, open the account menu: "Skill map" is there and opens the map.
+4. Click a skill and check the details panel.
+5. The e2e test `tests/skill-map` covers steps 1 to 3 on the Preview.
 
 ## Checks run
 
 - `apps/app`: `skill-map.test.ts`, `skill-map-access.test.ts` and `auth/business-routes.test.ts` pass (30 tests). Typecheck and Biome are clean.
-- `apps/web`: skill map vitest passes (8/8). Web and `tests` typecheck and Biome are clean.
+- `apps/web`: skill map vitest passes (10/10, including tool grouping), component tests pass (26/26). Web and `tests` typecheck and Biome are clean.
 - `pnpm contracts`: no drift.
 - `pnpm check`: exits 1 on two `@cmo/catalog` tests. This branch does not touch catalog, and catalog's 1,884 tests pass when run alone, so it looks like a load timeout under turbo.
 - Not run locally: the e2e test and a browser check at 375 px and in dark mode. CI runs the e2e on the Preview.

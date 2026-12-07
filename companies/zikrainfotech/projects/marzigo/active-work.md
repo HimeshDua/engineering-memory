@@ -10,27 +10,27 @@
 - Worktree: `/home/hems/projects/marzigo/.worktrees/skills-local-persist`
 - Change request: Not opened
 - Fixes recorded: 0
-- Updated: 2026-12-07T17:43:41.3281106+05:00
-
-## THECMO-200: Replace Access key with Org login for Skill Map
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `web/thecmo-200-skill-map-org-login`
-- Worktree: `/home/hems/projects/marzigo/.claude/worktrees/thecmo-200`
-- Change request: github #630 (open): https://github.com/marzigo/marzigo/pull/630
-- Fixes recorded: 0
-- Updated: 2026-12-07T12:38:18Z
+- Updated: 2026-12-07T18:19:15.4141510+05:00
 
 ## ONBOARDING-AUDIT: Onboarding audit run by the person's AI
 
-- Status: In Progress
+- Status: Change Open
 - Related tasks: None
 - Branch: `feat/onboarding-audit`
 - Worktree: `/home/hems/projects/marzigo/.claude/worktrees/onboarding-audit`
-- Change request: Not opened
+- Change request: github #636 (draft): https://github.com/marzigo/marzigo/pull/636
+- Fixes recorded: 2
+- Updated: 2026-12-07T13:19:06Z
+
+## SKILL-MAP-DETAILS-TABS: Skill map details: overview and skill file tabs
+
+- Status: Change Open
+- Related tasks: None
+- Branch: `web/skill-map-details-tabs`
+- Worktree: `/home/hems/projects/marzigo/.worktrees/skill-map-details-tabs`
+- Change request: github #637 (draft): https://github.com/marzigo/marzigo/pull/637
 - Fixes recorded: 0
-- Updated: 2026-12-07T16:57:14.7937930+05:00
+- Updated: 2026-12-07T13:18:21Z
 
 ## THECMO-187-CANT-DO: Live cases for requests Marzigo cannot do
 
