@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/onboarding-audit",
   "claimId": "ccde96e8-626e-4a6a-9904-99b988526c1a",
   "startedAt": "2026-12-07T16:57:14.7937930+05:00",
-  "updatedAt": "2026-12-07T18:24:08.0971232+05:00",
+  "updatedAt": "2026-12-07T21:15:15.5867644+05:00",
   "completedAt": null,
   "fixCount": 2,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": true,
     "sourceBranch": "feat/onboarding-audit",
     "title": "Onboarding audit (umbrella, review only, do not merge)",
-    "updatedAt": "2026-12-07T13:19:06Z",
+    "updatedAt": "2026-12-07T14:40:22Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -79,6 +79,8 @@ Not established yet.
 <!-- engineering-memory:progress:start -->
 - 2026-12-07T16:57:14.7937930+05:00 — Task claimed.
 - 2026-12-07T18:24:08.0971232+05:00 — Opened umbrella PR 636 and stacked drafts 633, 634, 635 on the new main; check jobs pending; not merged.
+- 2026-12-07T19:42:09.7043031+05:00 — CI fixed (four tool lists, three app tests); all four check jobs green and PRs mergeable; waiting for Himesh to say merge.
+- 2026-12-07T21:15:15.5867644+05:00 — Merged PR 633 (save tool), then PR 634 (skills) and PR 635 (Getting started) after retargeting each to main; PR 635 took a main merge that kept D973, D975 and D977 beside D976 in the docs. Umbrella PR 636 stays open.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
