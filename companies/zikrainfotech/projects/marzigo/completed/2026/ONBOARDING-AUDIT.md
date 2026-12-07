@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "ONBOARDING-AUDIT",
   "title": "Onboarding audit run by the person's AI",
-  "status": "closed_unmerged",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "feat/onboarding-audit",
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/onboarding-audit",
   "claimId": "ccde96e8-626e-4a6a-9904-99b988526c1a",
   "startedAt": "2026-12-07T16:57:14.7937930+05:00",
-  "updatedAt": "2026-12-07T16:16:30Z",
-  "completedAt": null,
+  "updatedAt": "2026-12-07T21:30:56.6285676+05:00",
+  "completedAt": "2026-12-07T21:30:56.6285676+05:00",
   "fixCount": 2,
   "relatedTaskIds": [],
   "overlapDecision": "Open PRs 537 (website edits) and 599 (connect links) and older first-report records share keywords only; this task adds audit.save, marzigo_start.audit, skill and Getting started changes not covered by them.",
@@ -83,6 +83,7 @@ Not established yet.
 - 2026-12-07T21:15:15.5867644+05:00 — Merged PR 633 (save tool), then PR 634 (skills) and PR 635 (Getting started) after retargeting each to main; PR 635 took a main merge that kept D973, D975 and D977 beside D976 in the docs. Umbrella PR 636 stays open.
 - 2026-12-07T21:16:43.0916795+05:00 — Closed umbrella PR 636 at the owner's request after PRs 633, 634 and 635 merged; branch feat/onboarding-audit kept.
 - 2026-12-07T16:16:30Z — Change request closed without merge.
+- 2026-12-07T21:30:56.6285676+05:00 — Task closed as completed: Shipped through split PRs 633, 634 and 635, all merged to main; umbrella PR 636 closed for review only.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
