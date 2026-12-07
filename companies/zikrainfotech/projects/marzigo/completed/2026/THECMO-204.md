@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-204",
   "title": "Copy .dev.var on new worktrees",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "chore/worktree-env",
   "worktree": "/home/hems/projects/marzigo/.worktrees/worktree-env",
   "claimId": "d2845a78-bb79-4306-9afb-94ed2d58b5ff",
   "startedAt": "2026-12-07T22:43:26.1746798+05:00",
-  "updatedAt": "2026-12-07T22:43:46.4719015+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-07T17:44:46Z",
+  "completedAt": "2026-12-07T17:44:46Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "644",
     "url": "https://github.com/marzigo/marzigo/pull/644",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "chore/worktree-env",
     "title": "THECMO-204: pnpm worktree:env links local secrets into new worktrees",
-    "updatedAt": "2026-12-07T17:42:44Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-07T17:44:50Z",
+    "mergedAt": "2026-12-07T17:44:46Z",
+    "closedAt": "2026-12-07T17:44:46Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -72,6 +72,8 @@ No fixes recorded yet.
 <!-- engineering-memory:progress:start -->
 - 2026-12-07T22:43:26.1746798+05:00 — Task claimed.
 - 2026-12-07T22:43:43.5391914+05:00 — Root cause: new worktrees had no secrets file, so the app used a throwaway BETTER_AUTH_SECRET and every Worker reload signed the owner out,PR 644 opened with the script, CLAUDE.md and AGENTS.md rule exception, D984 and a progress line,Codex Sol high review: no P1; fixed both P2s (absolute git dir from subfolders, dangling links reported with exit 1); P3 (git add -f) left as a follow-up,PR 644 marked ready; the owner merges when CI is green
+- 2026-12-07T22:44:58.8741760+05:00 — Merged PR 644 with a merge commit (245d0bb4e) on the owner request; the run was still pending, no code path needed Preview checks
+- 2026-12-07T17:44:46Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -103,7 +105,6 @@ A new worktree starts without the gitignored secrets file. The app then runs wit
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1799257019&installation_model_id=444514&pr_number=644&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F644&variant=proof_this_pr&signature=98efd048105814d775179e472ab51776fc3beb802053ca7d31b60fd887c29160"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-proof-this-pr-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-proof-this-pr-v2-light.svg"><img alt="Proof this PR" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-proof-this-pr-v2-dark-3x.png" width="121" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/644?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
