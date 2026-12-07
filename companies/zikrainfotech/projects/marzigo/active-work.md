@@ -12,26 +12,6 @@
 - Fixes recorded: 2
 - Updated: 2026-12-07T18:24:08.0971232+05:00
 
-## SKILLS-LOCAL-PERSIST: Local skills publish writes to the shared Wrangler state folder
-
-- Status: In Progress
-- Related tasks: None
-- Branch: `fix/skills-local-persist`
-- Worktree: `/home/hems/projects/marzigo/.worktrees/skills-local-persist`
-- Change request: Not opened
-- Fixes recorded: 0
-- Updated: 2026-12-07T18:19:15.4141510+05:00
-
-## SKILL-MAP-DETAILS-TABS: Skill map details: overview and skill file tabs
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `web/skill-map-details-tabs`
-- Worktree: `/home/hems/projects/marzigo/.worktrees/skill-map-details-tabs`
-- Change request: github #637 (draft): https://github.com/marzigo/marzigo/pull/637
-- Fixes recorded: 0
-- Updated: 2026-12-07T13:18:21Z
-
 ## THECMO-187-CANT-DO: Live cases for requests Marzigo cannot do
 
 - Status: In Progress
