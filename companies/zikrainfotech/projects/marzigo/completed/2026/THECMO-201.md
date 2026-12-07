@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-201",
   "title": "Fix video not showing for mobile",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "fix/library-video-mobile",
   "worktree": "/home/hems/projects/marzigo/.worktrees/library-video-mobile",
   "claimId": "c7ee909c-7549-4732-8cdb-321f25592d23",
   "startedAt": "2026-12-07T17:03:58.8968052+05:00",
-  "updatedAt": "2026-12-07T12:27:35Z",
-  "completedAt": null,
+  "updatedAt": "2026-12-07T12:43:13Z",
+  "completedAt": "2026-12-07T12:43:13Z",
   "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "PR 630 is the skill map login; this is Library video playback in the preview frame",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "631",
     "url": "https://github.com/marzigo/marzigo/pull/631",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "fix/library-video-mobile",
     "title": "THECMO-201: Fix video not playing on mobile in the Library",
-    "updatedAt": "2026-12-07T12:27:35Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-07T12:43:13Z",
+    "mergedAt": "2026-12-07T12:43:13Z",
+    "closedAt": "2026-12-07T12:43:13Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -74,6 +74,7 @@ Safari runs its media controls as script; the file view sandbox had no allow-scr
 <!-- engineering-memory:progress:start -->
 - 2026-12-07T17:03:58.8968052+05:00 — Task claimed.
 - 2026-12-07T17:15:53.8064031+05:00 — Merging on green check job per owner; Preview, e2e and MCP Inspector not waited for.
+- 2026-12-07T12:43:13Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
