@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/marzigo/.worktrees/thecmo-202-base-ui",
   "claimId": "00be6be8-6ddb-4151-9c20-87b1d990c7b6",
   "startedAt": "2026-12-07T19:53:43.4232919+05:00",
-  "updatedAt": "2026-12-07T16:28:54Z",
+  "updatedAt": "2026-12-07T16:39:20Z",
   "completedAt": null,
-  "fixCount": 1,
+  "fixCount": 2,
   "relatedTaskIds": [],
   "overlapDecision": "No Base UI work exists. PR 633 is an onboarding audit tool. Historical hits are unrelated design tasks.",
   "changeRequest": {
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "web/thecmo-202-base-ui-migration",
     "title": "THECMO-202: Migrate Frontend Components with Base UI",
-    "updatedAt": "2026-12-07T16:28:54Z",
+    "updatedAt": "2026-12-07T16:39:20Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -56,6 +56,7 @@ Not established yet.
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
 1. Skill map dialog and sheet CSS read data-open again (entry motion and reduced motion).,Dialogs and sheets open focus like Radix: first non-link tabbable, prefilled text selected.,Tab stays inside an open menu.,Select collects item labels when no items prop is given.
+2. Merged main (onboarding audit): kept the new Get started steps, moved 3 new buttons to render, renumbered decisions to D979 and D980.,Second Sol review: agent-skills names both agents, closed menus ignore Up Arrow, DESIGN.md ListRow and pin notes.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -81,7 +82,7 @@ Not established yet.
 Ticket: THECMO-202
 
 ## What changed
-- **Radix to Base UI.** `packages/ui` now runs on `@base-ui/react` 1.9.0 instead of `radix-ui`, following shadcn's Base UI components (D977). The look stays the same: same classes, tokens, colors, slots and exports.
+- **Radix to Base UI.** `packages/ui` now runs on `@base-ui/react` 1.9.0 instead of `radix-ui`, following shadcn's Base UI components (D979). The look stays the same: same classes, tokens, colors, slots and exports.
   - `asChild` becomes `render` (with `nativeButton={false}` when a link is rendered).
   - Dropdown items use `onClick` in place of `onSelect`.
   - State selectors follow Base UI attributes: `data-open`, `data-closed`, `data-checked`, `data-pressed`, `data-active`, `data-popup-open`, `data-panel-open`, `data-hidden`.
@@ -89,7 +90,7 @@ Ticket: THECMO-202
   - Dialogs and sheets open focus the way Radix did (first tabbable that is not a link, prefilled text selected). Tab stays inside an open menu. `Select` shows the chosen item's label without an `items` prop.
   - `radix-ui` is removed. `cmdk` still brings its own Radix dialog for the command menu.
 - **App call sites.** 60 files in `apps/web`, `packages/ui` cmo and motion components, and 5 e2e tests moved to the new API. The skill map CSS reads `data-open` again.
-- **Agent skills (D978).** Third-party design skills (`shadcn`, the 16 `jakubkrehel/skills` skills, `oklch-skill`, `stageshow`) are pinned in `skills-lock.json`, not committed: `pnpm agent-skills` installs them into `.agents/skills/` with links in `.claude/skills/`, and their folders are gitignored. A SessionStart hook (`.claude/hooks/agent-skills.mjs`) says when one is missing. `packages/ui/DESIGN.md` maps each design job to a skill; `CLAUDE.md`, `AGENTS.md` and `.claude/rules/web.md` point to it. The repo's own skills and `e2e` stay in Git. These are for agents working on the repo and never ship through the connector's `skills/`.
+- **Agent skills (D980).** Third-party design skills (`shadcn`, the 16 `jakubkrehel/skills` skills, `oklch-skill`, `stageshow`) are pinned in `skills-lock.json`, not committed: `pnpm agent-skills` installs them into `.agents/skills/` with links in `.claude/skills/`, and their folders are gitignored. A SessionStart hook (`.claude/hooks/agent-skills.mjs`) says when one is missing. `packages/ui/DESIGN.md` maps each design job to a skill; `CLAUDE.md`, `AGENTS.md` and `.claude/rules/web.md` point to it. The repo's own skills and `e2e` stay in Git. These are for agents working on the repo and never ship through the connector's `skills/`.
 
 ## How it was checked
 - Two independent reviews: a Claude reviewer and Codex Sol (high). Real findings are fixed in `6b8b91062`.
