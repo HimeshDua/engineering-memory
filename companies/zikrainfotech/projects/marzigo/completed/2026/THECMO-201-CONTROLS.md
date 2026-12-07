@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-201-CONTROLS",
   "title": "Video controls cut off in the Library drawer on phones",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "fix/library-video-controls",
   "worktree": "/home/hems/projects/marzigo/.worktrees/library-video-controls",
   "claimId": "44a50f34-403e-41f1-8024-297f87beac6f",
   "startedAt": "2026-12-07T20:44:57.8247117+05:00",
-  "updatedAt": "2026-12-07T15:47:16Z",
-  "completedAt": null,
+  "updatedAt": "2026-12-07T16:06:42Z",
+  "completedAt": "2026-12-07T16:06:42Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Follow-up to completed THECMO-201: controls sit below the preview frame edge",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "640",
     "url": "https://github.com/marzigo/marzigo/pull/640",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "fix/library-video-controls",
     "title": "THECMO-201: Keep video controls inside the Library preview frame",
-    "updatedAt": "2026-12-07T15:47:16Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-07T16:13:24Z",
+    "mergedAt": "2026-12-07T16:06:42Z",
+    "closedAt": "2026-12-07T16:06:42Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -71,6 +71,8 @@ No fixes recorded yet.
 ## Progress and handoff
 <!-- engineering-memory:progress:start -->
 - 2026-12-07T20:44:57.8247117+05:00 — Task claimed.
+- 2026-12-07T21:06:36.7025283+05:00 — Check job green on 0a1145bf0; merging per owner.
+- 2026-12-07T16:06:42Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -101,7 +103,6 @@ Not run: full `pnpm check` and e2e locally. No independent review: a one-line CS
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1799250435&installation_model_id=444514&pr_number=640&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F640&variant=proof_this_pr&signature=259f2447bc1482678329e6874b3b5e12ea4a6db921222b8cf57bff34d5ae5d32"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-proof-this-pr-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-proof-this-pr-v2-light.svg"><img alt="Proof this PR" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-proof-this-pr-v2-dark-3x.png" width="121" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/640?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
