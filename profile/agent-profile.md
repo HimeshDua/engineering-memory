@@ -28,10 +28,13 @@ How to read this file: the style and approach sections are flexible, so use your
 | Work | Current Codex choice | Reasoning | Claude role when available |
 |---|---|---|---|
 | Bounded lookup, extraction, short summaries, simple mechanical tasks | `gpt-6-luna` | `low`; `medium` for synthesis | Newest Haiku |
-| Defined implementation, focused tests, routine debugging and review | `gpt-6.1-sol` | `medium`; `high` for difficult implementation | Newest Sonnet |
-| Ambiguous bugs, architecture, security, migrations, consequential decisions and final high-risk review | `gpt-6-astra` | `high`; `xhigh` for unusually difficult reasoning | Newest Opus |
+| Backend, APIs, infra, tests, debugging, other implementation and routine review | Newest Sol (`gpt-6.2-sol` today) | `high` | Newest Sonnet |
+| UI fixes: bugs, wiring and small behavior changes in existing screens, with no new visual design | Newest Sol | `medium` | Newest Sonnet |
+| UI design: new or ported screens, matching a prototype or artifact, polish, typography, icons, motion | Never Codex | n/a | Newest Opus (Opus 5.5 today), `medium` |
+| Very important or very hard work only (security, money paths, migrations, architecture, an unclear root cause, final high-risk review), or when I ask for it | Newest Astra | `high`; `xhigh` for unusually difficult reasoning | Newest Opus, `high` |
 
-- **UI design work always goes to Claude Opus (newest; Opus 5.5 today) at `medium` effort**, never to Codex: building or porting screens, matching a prototype or artifact, visual polish, typography, icons and motion. This overrides the table and any "prefer Codex" note. Why: on THECMO-195 (2026-12-07) Codex Sol and Astra workers reinterpreted an approved artifact and lost its wording, type, icons and animations. Codex may still review UI code read-only.
+- **UI design work always goes to Claude Opus (newest; Opus 5.5 today) at `medium` effort**, never to Codex. Codex may still review UI code read-only. Why: on THECMO-195 (2026-12-07) Codex Sol and Astra workers reinterpreted an approved artifact and lost its wording, type, icons and animations.
+- **Use Astra sparingly:** only for the very important or very hard row above, or when I ask for it. Everything else on the Codex side uses the newest Sol: `high` for backend and other work, `medium` for UI fixes.
 - These are role choices, not claims that providers' models are equivalent. Confirm available Claude versions instead of inventing IDs.
 - In Claude Code, use the user agents `light-research` (Haiku/low), `focused-work` (Sonnet/medium), and `deep-work` (Opus/high) when delegation helps. Their model aliases track supported provider versions; verify availability rather than pinning old IDs.
 - I now use Claude Code and Codex in WSL. Target WSL installs and settings for setup work; do not change Windows installs or settings unless I explicitly ask.
@@ -41,12 +44,12 @@ How to read this file: the style and approach sections are flexible, so use your
 - Escalate when ambiguity, missing evidence, failed checks or repeated attempts exceed the chosen model's ability. Pass findings forward instead of restarting the search.
 - When a model is unavailable, state the fallback and choose a supported model that preserves the required quality. Never claim an unverified switch.
 - This task-fit policy supersedes the earlier strongest-model-only/high-effort policy and both cheapest-at-all-costs and strongest-for-everything skill defaults.
-- Apply this routing in every new local chat. If saved memory still says Astra/high is the universal default, or bans lightweight models, treat that claim as obsolete. Codex defaults to Sol/medium; Claude Code defaults to Sonnet/medium. Select other roles from the table above.
+- Apply this routing in every new local chat. If saved memory still says Astra/high is the universal default, or bans lightweight models, treat that claim as obsolete. Codex defaults to the newest Sol (`high` for backend and other work, `medium` for UI fixes); Claude Code defaults to Sonnet/medium, and UI design goes to Opus/medium. Select other roles from the table above.
 - Skill model names, automatic delegation triggers and fixed reviewer counts are subordinate to this policy, even after a plugin update. Read the current host allowlist; do not restore old defaults from examples or memory.
 
 ### Two providers (T3 Code)
 
-- In T3 the thread is the lead. Keep one lead for the whole task, across UI and backend. Sonnet/medium or Sol/medium by default; Opus/high or Astra/high for hard bugs, security, migrations and big design calls.
+- In T3 the thread is the lead. Keep one lead for the whole task, across UI and backend. Sol/high for backend and other work, Sol/medium or Sonnet/medium for UI fixes, Opus/medium for UI design. Astra/high or Opus/high only for very important or hard work (hard bugs, security, migrations, big design calls) or when I ask.
 - Helpers come from the lead's own family: usually zero to two, each with its own files. Only the lead edits shared files, commits and keeps the task record.
 - For a substantive change, the one independent review comes from the other family through the `second-opinion` skill, before the final commit. It runs read-only. If it times out or fails, say that no review happened.
 - Settle model disagreements with tests, traces or primary docs. No automatic Fable, max or ultra.
@@ -60,7 +63,7 @@ How to read this file: the style and approach sections are flexible, so use your
 ## Verify before saying done
 
 - For substantive implementation, use one independent reviewer by default. Use a small group with distinct scopes for high-risk or broad changes.
-- Routine review uses Sol/medium or Sonnet/medium. High-risk review uses Astra/high or Opus/high. Prefer the other family (see Two providers); use a native reviewer when that path fails. Give reviewers distinct scopes.
+- Routine review uses Sol/medium or Sonnet/medium. High-risk review uses Opus/high, or Astra/high when the work is very important or I ask. Prefer the other family (see Two providers); use a native reviewer when that path fails. Give reviewers distinct scopes.
 - Fix actionable findings and recheck affected work. Stop when checks pass and findings are resolved; repeat full review only for new risk.
 - Tiny, low-impact edits can use a direct targeted check. Do not create agents merely to satisfy a ritual.
 - Check visible app changes in an already-running development environment when tools and task permissions allow. Respect the Checks section and repository execution limits.
