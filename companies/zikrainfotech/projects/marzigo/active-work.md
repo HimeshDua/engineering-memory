@@ -12,16 +12,6 @@
 - Fixes recorded: 0
 - Updated: 2026-12-07T22:09:46.6690998+05:00
 
-## THECMO-201-OVERLAY: Play and pause overlay button for Library videos
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `fix/library-video-overlay`
-- Worktree: `/home/hems/projects/marzigo/.worktrees/library-video-overlay`
-- Change request: github #641 (draft): https://github.com/marzigo/marzigo/pull/641
-- Fixes recorded: 0
-- Updated: 2026-12-07T17:09:20Z
-
 ## SKILL-MAP-SUMMIT-DOMAIN: Add summit-ehr.com to skill map team domains
 
 - Status: In Progress

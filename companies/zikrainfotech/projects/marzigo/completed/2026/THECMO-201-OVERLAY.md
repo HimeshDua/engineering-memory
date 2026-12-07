@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-201-OVERLAY",
   "title": "Play and pause overlay button for Library videos",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "fix/library-video-overlay",
   "worktree": "/home/hems/projects/marzigo/.worktrees/library-video-overlay",
   "claimId": "686c2826-fca7-4deb-ae15-8373f21afb1b",
   "startedAt": "2026-12-07T20:50:31.7753830+05:00",
-  "updatedAt": "2026-12-07T15:55:15Z",
-  "completedAt": null,
+  "updatedAt": "2026-12-07T17:39:21Z",
+  "completedAt": "2026-12-07T17:39:21Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Builds on PR 640 (controls fit the frame); adds a play and pause overlay",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "641",
     "url": "https://github.com/marzigo/marzigo/pull/641",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "fix/library-video-overlay",
     "title": "THECMO-201: Play and pause button over Library videos",
-    "updatedAt": "2026-12-07T15:55:15Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-07T17:39:24Z",
+    "mergedAt": "2026-12-07T17:39:21Z",
+    "closedAt": "2026-12-07T17:39:21Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -71,6 +71,8 @@ No fixes recorded yet.
 ## Progress and handoff
 <!-- engineering-memory:progress:start -->
 - 2026-12-07T20:50:31.7753830+05:00 — Task claimed.
+- 2026-12-07T22:09:44.5728672+05:00 — Sol gpt-6.2-sol medium review: Safari top-left full screen blocked (fixed: overlay leaves 3rem top and bottom strips), served CSP hash untested (fixed: cmo-public test), D978 hide rule out of date (fixed),Merged origin/main twice (PR 640 and 643 docs conflicts, both sides kept); checks: core tsc, public typecheck, core share 39 and public share 21 tests pass, Biome clean
+- 2026-12-07T17:39:21Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -109,7 +111,6 @@ Not run: full `pnpm check` and e2e locally.
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1799250914&installation_model_id=444514&pr_number=641&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F641&variant=prove_it_works&signature=1a6fa6435e36048ed8d77c7df2f759c821d620a33a3b9aee6ae29fa8914bf71e"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-light.svg"><img alt="Prove it works" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark-3x.png" width="129" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/641?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
