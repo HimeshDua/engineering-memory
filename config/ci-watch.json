@@ -1,0 +1,6 @@
+{
+  "_about": "Default required CI job per repository, read by engine/watch-ci.py when --job is not given. Keys are lowercase owner/name.",
+  "repos": {
+    "marzigo/marzigo": { "job": "Typecheck, lint, test and build" }
+  }
+}

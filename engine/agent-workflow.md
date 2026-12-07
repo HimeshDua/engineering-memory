@@ -50,6 +50,20 @@ At handoff or completion, first ask for the "after" screenshot (see the next sec
 
 This push is an exception to the usual "ask before push" rule. Leave other sessions' uncommitted record changes alone; each session commits its own task.
 
+## Waiting for CI
+
+To wait for a pull request's required CI job, use the shared watcher. Never write your own polling loop.
+
+```bash
+python3 ~/.engineering-memory/engine/watch-ci.py --pr <number> [--repo owner/name] [--job "<check name>"]
+```
+
+- Run it in the background. It ends on its own, and you are notified when it does.
+- With no `--job`, it reads the repository's required job from `~/.engineering-memory/config/ci-watch.json`. Add a repository there the first time you watch one; never guess a job name.
+- It follows the PR's head, so a new push re-pins it. It survives a cancelled run that gets rerun, falls back to `gh pr checks` when the API fails, and backs off on `gh` errors.
+- The last line is JSON with the verdict. Exit codes: 0 pass, 1 fail, 2 cancelled, 3 timeout, 4 error, 5 closed, 6 missing.
+- Merge only on exit 0, and only when the user asked for a merge.
+
 ## Screenshots and the weekly demo
 
 The user shows before/after screenshots in a weekly demo, so that small UI work is visible.
