@@ -142,14 +142,12 @@ function ConvertTo-GitHubChangeState {
         [AllowNull()][object] $MergedAt
     )
 
-    if ($IsDraft) {
-        return 'draft'
-    }
     if ($null -ne $MergedAt -and -not [string]::IsNullOrWhiteSpace([string] $MergedAt)) {
         return 'merged'
     }
+    # GitHub keeps the draft flag on a closed pull request, so the closed state wins over it.
     switch ($State.ToLowerInvariant()) {
-        'open' { return 'open' }
+        'open' { if ($IsDraft) { return 'draft' } else { return 'open' } }
         'closed' { return 'closed' }
         'merged' { return 'merged' }
         default { throw "GitHub returned unsupported change state '$State'." }

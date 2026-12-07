@@ -40,7 +40,7 @@ function New-ReconciliationProviderChange {
 function ConvertTo-ReconciliationAdoptedChange {
     param([pscustomobject] $RawChange)
 
-    $state = if ([bool]$RawChange.isDraft) { 'draft' } elseif ($null -ne $RawChange.mergedAt) { 'merged' } else { ([string]$RawChange.state).ToLowerInvariant() }
+    $state = if ($null -ne $RawChange.mergedAt) { 'merged' } elseif ([string]$RawChange.state -ieq 'closed') { 'closed' } elseif ([bool]$RawChange.isDraft) { 'draft' } else { ([string]$RawChange.state).ToLowerInvariant() }
     return [pscustomobject][ordered]@{
         provider = 'github'
         id = [string]$RawChange.number
@@ -329,6 +329,23 @@ Describe 'Engineering change-request reconciliation' {
         (Get-ReconciliationRecordSnapshot -Project $script:project) | Should Be $afterFirst
         $record.Metadata.status | Should Be 'closed_unmerged'
         @((Get-ReconciliationSection -Record $record -Section progress) -split "`r`n" | Where-Object { $_ -match 'closed without merge' }).Count | Should Be 1
+    }
+
+    It 'moves a closed draft change to closed_unmerged instead of keeping it active' {
+        $draftRaw = New-ReconciliationProviderChange -Id '403' -Branch 'fix/work-403' -State draft
+        $draft = ConvertTo-ReconciliationAdoptedChange -RawChange $draftRaw
+        New-EngineeringTaskClaim -Project $script:project -TaskId 'WORK-403' -Title 'Closed draft lifecycle' -Branch 'fix/work-403' -Worktree 'C:\Worktrees\work-403' -AdoptedChangeRequest $draft | Out-Null
+        $closedDraftRaw = New-ReconciliationProviderChange -Id '403' -Branch 'fix/work-403' -State closed
+        $closedDraftRaw.isDraft = $true
+        $invoker = New-ReconciliationCommandInvoker -CurrentBranch 'fix/work-403' -Changes @{ '403' = $closedDraftRaw }
+
+        $result = Invoke-EngineeringReconciliation -Project $script:project -RepositoryPath 'C:\Clones\Product' -CommandInvoker $invoker
+        $record = @(Get-EngineeringTasks -Project $script:project -Location active)[0]
+
+        $result.TransitionCount | Should Be 1
+        $record.Metadata.status | Should Be 'closed_unmerged'
+        $record.Metadata.changeRequest.state | Should Be 'closed'
+        $record.Metadata.changeRequest.closedAt | Should Not BeNullOrEmpty
     }
 
     It 'fails closed for authentication, lookup, malformed-object, or provider-state failures' {

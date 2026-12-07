@@ -243,6 +243,33 @@ Describe 'Engineering provider adapters' {
         $providerCalls[0].Arguments[4] | Should Be 'github.example/acme/service'
     }
 
+    It 'maps a closed draft change to closed because GitHub keeps the draft flag after closing' {
+        $lookupJson = [ordered]@{
+            number = 401
+            url = 'https://github.example/acme/service/pull/401'
+            state = 'CLOSED'
+            isDraft = $true
+            headRefName = 'feature/umbrella'
+            title = 'Closed draft change'
+            body = $null
+            updatedAt = '2026-08-12T18:15:00Z'
+            mergedAt = $null
+            closedAt = '2026-08-12T18:16:00Z'
+        } | ConvertTo-Json -Depth 5
+        $invoker = {
+            param([string] $File, [string[]] $Arguments, [string] $WorkingDirectory, [hashtable] $EnvironmentVariables)
+            return [pscustomobject]@{ ExitCode = 0; StdOut = $lookupJson; StdErr = '' }
+        }.GetNewClosure()
+        $adapter = Get-ProviderAdapter -Provider 'github' -CommandInvoker $invoker
+        $operation = $adapter.GetChangeByBranch
+
+        $change = & $operation 'github.example/acme/service' 'feature/umbrella'
+
+        $change.state | Should Be 'closed'
+        $change.isDraft | Should Be $true
+        $change.closedAt | Should Be '2026-08-12T18:16:00Z'
+    }
+
     It 'fails closed for malformed JSON, missing changes, invalid repository keys, and nonzero commands without task writes' {
         $testRoot = Join-Path ([System.IO.Path]::GetTempPath()) ('engineering-provider-' + [guid]::NewGuid().ToString('N'))
         New-Item -ItemType Directory -Path $testRoot | Out-Null

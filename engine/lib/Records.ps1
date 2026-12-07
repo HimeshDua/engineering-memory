@@ -108,7 +108,8 @@ function ConvertTo-EngineeringStoredChangeRequest {
     }
     if (-not ($ChangeRequest.isDraft -is [bool])) { throw 'Normalized provider change isDraft must be a Boolean.' }
     $isDraft = [bool]$ChangeRequest.isDraft
-    if (($state -ceq 'draft') -ne $isDraft) { throw 'Normalized provider change draft state and isDraft disagree.' }
+    # A closed pull request keeps its draft flag, so isDraft may be true for draft or closed.
+    if (($state -ceq 'draft' -and -not $isDraft) -or ($isDraft -and $state -cnotin @('draft', 'closed'))) { throw 'Normalized provider change draft state and isDraft disagree.' }
     $sourceBranch = ConvertTo-EngineeringTaskBranch -Branch ([string]$ChangeRequest.sourceBranch)
     $title = [string]$ChangeRequest.title
     if ([string]::IsNullOrWhiteSpace($title)) { throw 'Normalized provider change title is required.' }
@@ -133,7 +134,7 @@ function ConvertTo-EngineeringStoredChangeRequest {
     }
     if ($state -ceq 'merged' -and $null -eq $mergedAt) { throw 'A merged provider change requires mergedAt.' }
     if ($state -ceq 'closed' -and ($null -ne $mergedAt -or $null -eq $closedAt)) { throw 'A closed-unmerged provider change requires closedAt and no mergedAt.' }
-    if ($state -in @('draft', 'open') -and $null -ne $mergedAt) { throw "An active provider change cannot contain mergedAt." }
+    if ($state -in @('draft', 'open') -and ($null -ne $mergedAt -or $null -ne $closedAt)) { throw "An active provider change cannot contain mergedAt or closedAt." }
 
     $body = if ($null -eq $ChangeRequest.body) { '' } else { [string]$ChangeRequest.body }
     Test-EngineeringMarkerValue -Value $body -Name 'Normalized provider change body'
