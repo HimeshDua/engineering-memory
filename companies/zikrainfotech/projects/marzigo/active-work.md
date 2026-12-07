@@ -8,9 +8,9 @@
 - Related tasks: None
 - Branch: `fix/library-video-mobile`
 - Worktree: `/home/hems/projects/marzigo/.worktrees/library-video-mobile`
-- Change request: github #631 (draft): https://github.com/marzigo/marzigo/pull/631
-- Fixes recorded: 0
-- Updated: 2026-12-07T17:13:12.1583301+05:00
+- Change request: github #631 (open): https://github.com/marzigo/marzigo/pull/631
+- Fixes recorded: 1
+- Updated: 2026-12-07T12:27:35Z
 
 ## THECMO-200: Replace Access key with Org login for Skill Map
 

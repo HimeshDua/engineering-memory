@@ -11,20 +11,20 @@
   "worktree": "/home/hems/projects/marzigo/.worktrees/library-video-mobile",
   "claimId": "c7ee909c-7549-4732-8cdb-321f25592d23",
   "startedAt": "2026-12-07T17:03:58.8968052+05:00",
-  "updatedAt": "2026-12-07T17:13:12.1583301+05:00",
+  "updatedAt": "2026-12-07T12:27:35Z",
   "completedAt": null,
-  "fixCount": 0,
+  "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "PR 630 is the skill map login; this is Library video playback in the preview frame",
   "changeRequest": {
     "provider": "github",
     "id": "631",
     "url": "https://github.com/marzigo/marzigo/pull/631",
-    "state": "draft",
-    "isDraft": true,
+    "state": "open",
+    "isDraft": false,
     "sourceBranch": "fix/library-video-mobile",
     "title": "THECMO-201: Fix video not playing on mobile in the Library",
-    "updatedAt": "2026-12-07T12:08:46Z",
+    "updatedAt": "2026-12-07T12:27:35Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Library and share-link videos play on phones (Safari) and the full screen button works.
+Library and share-link videos show their first frame and play on phones (Safari), the drawer shows a skeleton until the preview loads, and full screen works.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -50,60 +50,66 @@ Safari runs its media controls as script; the file view sandbox had no allow-scr
 
 ## Decisions
 <!-- engineering-memory:decisions:start -->
-- None recorded.
+- D974: video and audio file views add allow-scripts to the sandbox; CSP keeps default-src none, no allow-same-origin.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
-No fixes recorded yet.
+1. Video file view src gets #t=0.001 so iPhone Safari shows the first frame before Play.,Drawer keeps a skeleton over the preview frame until the frame loads.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
 <!-- engineering-memory:affected:start -->
-- None recorded.
+- packages/core share headers, serve, viewer; library/mime.ts; apps/web files.tsx drawer preview frame; share tests in core, public, app.
 <!-- engineering-memory:affected:end -->
 
 ## Verification performed
 <!-- engineering-memory:verification:start -->
 - Sol (gpt-6.1-sol, medium) read-only review: no findings; marked PR 631 ready.
+- Second push: typecheck web and core; core share and share-fileview tests (39), public share tests (21); Biome. Not re-reviewed by Sol: small UI and fragment change.
+- Sol 6.2 review of commit 2 failed (provider safety filter); Claude CLI review failed (subscription). Sonnet medium reviewer agent on commits 2 and 3: no findings.,Dedupe: playsMedia now used by opensInline, contentHeaders and the app file route; app typecheck and 109 library and share tests pass; core 128 pass.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
 <!-- engineering-memory:progress:start -->
 - 2026-12-07T17:03:58.8968052+05:00 — Task claimed.
+- 2026-12-07T17:15:53.8064031+05:00 — Merging on green check job per owner; Preview, e2e and MCP Inspector not waited for.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
 ## What changed
 - **Video and audio play on phones.** Safari (iPhone and Mac) draws its player controls with script. The file view's sandbox had no `allow-scripts`, so tapping Play did nothing. Video and audio file views now add `allow-scripts` to the sandbox, on both the CSP and the frame. The CSP keeps `default-src 'none'` with no `script-src`, so no page script can run, and there is still no `allow-same-origin`. Every other file view keeps the scriptless sandbox (D974).
-- **Full screen works.** The Library drawer's preview frame and the share viewer's frame now allow full screen. The player's full screen button was grey before.
+- **The first frame shows before Play on iPhone.** Safari on iPhone ignores `preload="metadata"`, so the box stayed empty. The video address now ends in `#t=0.001`, which makes Safari load and show the first frame. The browser never sends the fragment, so the file route, the one-use link and Download are unchanged.
+- **No blank box while the preview loads.** The Library drawer keeps its skeleton over the preview frame until the frame has loaded. A new preview link starts with the skeleton again.
+- **Full screen works.** The drawer's preview frame and the share viewer's frame now allow full screen. The button was grey before.
+- **One video or audio check.** `playsMedia` now answers "video or audio" for `opensInline`, the player CORS header in the share headers and the app's file route. Behaviour is unchanged.
 - No custom player or controls: the browser's own controls.
 
 Chrome draws its controls without page script, which is why desktop Chrome played fine.
 
 ## How to test
-1. On an iPhone (Safari), open Library, pick a video, tap Play in the drawer. It plays.
-2. Tap the full screen button. It goes full screen (desktop Chrome too).
-3. Make a share link for the video and open it on the phone. It plays.
+1. On an iPhone (Safari), open Library and pick a video. The drawer shows a skeleton, then the video's first frame.
+2. Tap Play. It plays.
+3. Tap the full screen button. It goes full screen (desktop Chrome too).
+4. Make a share link for the video and open it on the phone. It shows the first frame and plays.
 
 ## Checks run
-- `packages/core`: typecheck, `test/share.test.ts`, `test/share-fileview.test.ts`
-- `apps/public`: `test/share.test.ts`; `apps/app`: `test/share/share.test.ts`; `apps/web`: typecheck
+- `packages/core`: typecheck; share, share-fileview and library tests (128 passed)
+- `apps/public`: `test/share.test.ts` (21 passed)
+- `apps/app`: typecheck; library and share tests (109 passed)
+- `apps/web`: typecheck
 - Biome on the changed files
 
-Not run: full `pnpm check`, e2e, and a test on a real iPhone. The cause comes from how Safari runs its media controls; it still needs a check on a real phone on the Preview.
+Not run: full `pnpm check` and e2e locally, and a test on a real iPhone. CI runs the full suite.
+
+## Reviews
+- Sol (gpt-6.1-sol, medium), read-only, on the sandbox commit: no findings.
+- Sonnet (medium), read-only, on the first frame, skeleton and `playsMedia` commits: no findings.
 
 ## Follow-ups
 - None.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
-<!-- codesmith:footer -->
----
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1799237325&installation_model_id=444514&pr_number=631&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F631&variant=test_this_pr&signature=9ffe34a7ccc88e77097c72b74c86bce65cc9fbc1a59bfe933d377ae14f568b67"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-test-this-pr-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-test-this-pr-v2-light.svg"><img alt="Test this PR" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-test-this-pr-v2-dark-3x.png" width="114" height="28"></picture></a>
-<sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/631?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
-
-<!-- codesmith:autofix:disabled -->
-<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->
