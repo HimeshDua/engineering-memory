@@ -9,8 +9,8 @@
 - Branch: `feat/thecmo-195-get-started-redesign`
 - Worktree: `/home/hems/projects/marzigo/.worktrees/thecmo-195-get-started`
 - Change request: Not opened
-- Fixes recorded: 0
-- Updated: 2026-12-07T22:09:46.6690998+05:00
+- Fixes recorded: 2
+- Updated: 2026-12-08T14:16:10.3169649+05:00
 
 ## THECMO-187-CANT-DO: Live cases for requests Marzigo cannot do
 
