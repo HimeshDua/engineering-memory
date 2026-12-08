@@ -10,7 +10,7 @@
 - Worktree: `/home/hems/projects/marzigo/.worktrees/astro-site-path`
 - Change request: github #649 (draft): https://github.com/marzigo/marzigo/pull/649
 - Fixes recorded: 11
-- Updated: 2026-12-08T22:44:56.1088346+05:00
+- Updated: 2026-12-08T22:56:55.5409041+05:00
 
 ## FORMS-EMBED-SUBMITTED-EVENT: Hosted form embed posts a submitted message so sites can fire generate_lead
 

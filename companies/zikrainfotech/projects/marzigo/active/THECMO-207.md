@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.worktrees/astro-site-path",
   "claimId": "c618e92f-adc5-4f64-93a5-5a9b96e959f7",
   "startedAt": "2026-12-08T18:52:01.8828689+05:00",
-  "updatedAt": "2026-12-08T22:44:56.1088346+05:00",
+  "updatedAt": "2026-12-08T22:56:55.5409041+05:00",
   "completedAt": null,
   "fixCount": 11,
   "relatedTaskIds": [],
@@ -111,6 +111,9 @@ The build step had no routing rule and no owner-facing Astro path; code-repo.md 
 - 2026-12-08T19:15:10.0936308+05:00 — Site tool descriptions opened as draft PR 654 (catalog/site-tool-descriptions, f8004ff1f, D996); removed a Generated with Claude Code line from its body; app test timeouts under load were rerun alone and passed (426 tests).
 - 2026-12-08T21:51:01.9507743+05:00 — PR 649: merged main, fixed 19 flow-test findings and 10 Sol review findings, pushed a237abbd9. Briefs for 652, 653 and 654 sent; those sessions had not started on them yet.
 - 2026-12-08T22:27:54.2871683+05:00 — Fixed all 26 flow-test findings across PRs 649, 652, 653 and 654 from the supervising session after the child sessions did not pick up their briefs; all four pushed, none merged or marked ready.
+- 2026-12-08T22:56:53.8109091+05:00 — Himesh asked to merge the reviewed, green PRs: 654 merged as 5ab26a58d, 653 as ce15579ed (migration 0091 on main), 652 as 770ee5653, each with a merge commit after a main merge with docs-only conflicts.
+- 2026-12-08T22:56:54.8492899+05:00 — PR 649: merged main with real skill conflicts (seo-7a and seo-7b, site-launch 1.5.2, listings); combined both sides, bumped seo-pack 1.1.8, setup 2.6.5, site-launch 1.5.3; skills build, check, 74 tests and four evals pass; merge after the check job passes.
+- 2026-12-08T22:56:55.5409041+05:00 — Follow-ups not in these PRs, for new tasks: launch safety (T2-2, T2-3, T2-8) and site service (T2-5, T2-6, T4-6, T4-8) next, then website chat path (T4-2, T4-4, T4-5, T4-9) and form duplicates (T3-1).
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
