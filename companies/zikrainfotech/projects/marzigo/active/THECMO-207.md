@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.worktrees/astro-site-path",
   "claimId": "c618e92f-adc5-4f64-93a5-5a9b96e959f7",
   "startedAt": "2026-12-08T18:52:01.8828689+05:00",
-  "updatedAt": "2026-12-08T13:22:00Z",
+  "updatedAt": "2026-12-08T19:15:10.0936308+05:00",
   "completedAt": null,
   "fixCount": 6,
   "relatedTaskIds": [],
@@ -96,6 +96,7 @@ The build step had no routing rule and no owner-facing Astro path; code-repo.md 
 - 2026-12-08T18:55:06.9398879+05:00 — Known merge conflicts 649 vs 652 are text only: keep both setup-type rows, decisions and progress lines; second to merge bumps marzigo-setup to 2.6.2 and reruns pnpm skills:build.
 - 2026-12-08T18:55:09.7571951+05:00 — Moved from task record WEBSITE-ASTRO-PATH (closed as superseded). Child records SETUP-MAP-TAGS, FORMS-EMBED-SUBMITTED-EVENT and SITE-TOOL-DESCRIPTIONS stay with their sessions.
 - 2026-12-08T18:55:11.7562460+05:00 — Handoff: PRs 649, 652, 653 are drafts with CI passing; site tool descriptions PR pending; never merge or mark ready without Himesh. Next: chat-app path (c) needs site.setup base files, site.add_image, a launch-grade site.check and a higher site.write cap.
+- 2026-12-08T19:15:10.0936308+05:00 — Site tool descriptions opened as draft PR 654 (catalog/site-tool-descriptions, f8004ff1f, D996); removed a Generated with Claude Code line from its body; app test timeouts under load were rerun alone and passed (426 tests).
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
