@@ -4,13 +4,13 @@
 
 ## SKILLS-O11-SEO-ADAPT: Adapt o11 SEO kit ideas into five Marzigo skills with hard-call examples
 
-- Status: In Progress
+- Status: Change Open
 - Related tasks: None
 - Branch: `skills/o11-seo-adapt`
 - Worktree: `/home/hems/projects/marzigo/.worktrees/o11-seo`
-- Change request: Not opened
-- Fixes recorded: 0
-- Updated: 2026-12-08T19:18:25.2789937+05:00
+- Change request: github #655 (draft): https://github.com/marzigo/marzigo/pull/655
+- Fixes recorded: 2
+- Updated: 2026-12-08T15:59:16Z
 
 ## THECMO-207: Astro Build
 
