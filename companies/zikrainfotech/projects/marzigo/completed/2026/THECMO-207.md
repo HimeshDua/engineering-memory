@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-207",
   "title": "Astro Build",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "web/astro-site-path",
   "worktree": "/home/hems/projects/marzigo/.worktrees/astro-site-path",
   "claimId": "c618e92f-adc5-4f64-93a5-5a9b96e959f7",
   "startedAt": "2026-12-08T18:52:01.8828689+05:00",
-  "updatedAt": "2026-12-08T22:56:55.5409041+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-08T18:13:08Z",
+  "completedAt": "2026-12-08T18:13:08Z",
   "fixCount": 11,
   "relatedTaskIds": [],
   "overlapDecision": "Umbrella ticket for the Astro website path. Adopts PR 649 from the superseded WEBSITE-ASTRO-PATH record. PRs 652 and 653 and the site tool descriptions task are follow-ups of this ticket and keep their own records. PR 537 fixes the live site-edit flow, not the build path.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "649",
     "url": "https://github.com/marzigo/marzigo/pull/649",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "web/astro-site-path",
     "title": "Website build path: recommend Astro by default, build it from a coding app (D991)",
-    "updatedAt": "2026-12-08T16:50:46Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-08T18:13:12Z",
+    "mergedAt": "2026-12-08T18:13:08Z",
+    "closedAt": "2026-12-08T18:13:08Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -114,6 +114,7 @@ The build step had no routing rule and no owner-facing Astro path; code-repo.md 
 - 2026-12-08T22:56:53.8109091+05:00 — Himesh asked to merge the reviewed, green PRs: 654 merged as 5ab26a58d, 653 as ce15579ed (migration 0091 on main), 652 as 770ee5653, each with a merge commit after a main merge with docs-only conflicts.
 - 2026-12-08T22:56:54.8492899+05:00 — PR 649: merged main with real skill conflicts (seo-7a and seo-7b, site-launch 1.5.2, listings); combined both sides, bumped seo-pack 1.1.8, setup 2.6.5, site-launch 1.5.3; skills build, check, 74 tests and four evals pass; merge after the check job passes.
 - 2026-12-08T22:56:55.5409041+05:00 — Follow-ups not in these PRs, for new tasks: launch safety (T2-2, T2-3, T2-8) and site service (T2-5, T2-6, T4-6, T4-8) next, then website chat path (T4-2, T4-4, T4-5, T4-9) and form duplicates (T3-1).
+- 2026-12-08T18:13:08Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -154,7 +155,6 @@ Checks run locally: `pnpm skills:check` (117 skills), `pnpm skills:eval -- websi
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1799327397&installation_model_id=444514&pr_number=649&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F649&variant=prove_it_works&signature=edaf661441a7d8fc1e201c3666c25815ad542575cb8b29d0b833f6759252e65c"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-light.svg"><img alt="Prove it works" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark-3x.png" width="129" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/649?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
