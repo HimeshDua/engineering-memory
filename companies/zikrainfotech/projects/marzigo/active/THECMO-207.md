@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/marzigo/.worktrees/astro-site-path",
   "claimId": "c618e92f-adc5-4f64-93a5-5a9b96e959f7",
   "startedAt": "2026-12-08T18:52:01.8828689+05:00",
-  "updatedAt": "2026-12-08T21:29:06.3214354+05:00",
+  "updatedAt": "2026-12-08T16:50:46Z",
   "completedAt": null,
-  "fixCount": 6,
+  "fixCount": 8,
   "relatedTaskIds": [],
   "overlapDecision": "Umbrella ticket for the Astro website path. Adopts PR 649 from the superseded WEBSITE-ASTRO-PATH record. PRs 652 and 653 and the site tool descriptions task are follow-ups of this ticket and keep their own records. PR 537 fixes the live site-edit flow, not the build path.",
   "changeRequest": {
@@ -24,7 +24,7 @@
     "isDraft": true,
     "sourceBranch": "web/astro-site-path",
     "title": "Website build path: recommend Astro by default, build it from a coding app (D991)",
-    "updatedAt": "2026-12-08T13:22:00Z",
+    "updatedAt": "2026-12-08T16:50:46Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -67,6 +67,8 @@ The build step had no routing rule and no owner-facing Astro path; code-repo.md 
 4. PR 652 (skills/setup-map-tags, D992): seo-pack lead event is generate_lead; site-launch (launch-1) needs setup:web-qa and setup:seo-pack; seo-7 split so setup:local is saved once; social-profiles is launch-3 with metadata; reminders schedule.create refuses removed; skill build checks framework.md against step metadata.
 5. PR 653 (forms/embed-submitted-event, D993): embed redirect names the submission; the thank-you page posts the message once to the parent origin; Codex gpt-6.2-sol review fixed a fake-lead path and a script-cache finding was rejected.
 6. Site tool descriptions (catalog/site-tool-descriptions, D996): descriptions match the code; Codex gpt-6.2-sol medium review fixed 5 findings and rejected 1; PR not open yet.
+7. Flow-test fixes in PR 649 (c90957ac6): saved path read first, path change with supersedes and read-back, no-rebuild finish rule, path (c) go-live switch, fixed preview host for allowed_domains, real browser form test and lead listener, working files under docs/, project.buildPlatform, seo-6b and short seo-1 first in the Website type, unready site tools out of tool lists.
+8. Sol medium review fixes in PR 649 (a237abbd9): hide every workers.dev address before the first push, pin the commit behind the approved preview, way back is the pre-switch production commit, lead listener optional until marzigo-forms has it, no-rebuild ends a Website setup, quick pack always has url-inventory.csv, ask platform for path (b).
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -85,6 +87,7 @@ The build step had no routing rule and no owner-facing Astro path; code-repo.md 
 - Every PR in this ticket got a Codex gpt-6.2-sol medium read-only review.
 - Flow test: 4 sequential Codex gpt-6.2-sol high runs (routing, Astro build and launch, setup map and form leads, edits after launch) on local tree test/thecmo-207-flow merging PRs 649, 652, 653, 654; 62 scenarios, throwaway probes under .tmp/scratch; skills check, website eval, build, forms, site and contract tests all passed.
 - Flow test result: 39 findings, 11 high. 26 sit in files these PRs wrote (6 high: changed path not superseded, Website move lacks redirect files, chat fallback assumes a builder, no-rebuild resume, path (c) has no go-live switch, form preview host and listener). 13 are older gaps (5 high: launch waives Critical no-go, no domain cutover checklist, stale site address after move, edit publishes without preview, approvals skill blocks publish). Report: https://claude.ai/artifact/27hdzi4ykHd6cv6qqrq6mG
+- PR 649 after flow fixes: pnpm skills:build and skills:check pass, skills vitest 62 of 62, evals pass for web-design, setup, site-launch, seo-pack, seo-facts, site-structure and approvals with routing 100 percent; Codex gpt-6.2-sol medium review run, 10 findings fixed.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -99,6 +102,7 @@ The build step had no routing rule and no owner-facing Astro path; code-repo.md 
 - 2026-12-08T18:55:09.7571951+05:00 — Moved from task record WEBSITE-ASTRO-PATH (closed as superseded). Child records SETUP-MAP-TAGS, FORMS-EMBED-SUBMITTED-EVENT and SITE-TOOL-DESCRIPTIONS stay with their sessions.
 - 2026-12-08T18:55:11.7562460+05:00 — Handoff: PRs 649, 652, 653 are drafts with CI passing; site tool descriptions PR pending; never merge or mark ready without Himesh. Next: chat-app path (c) needs site.setup base files, site.add_image, a launch-grade site.check and a higher site.write cap.
 - 2026-12-08T19:15:10.0936308+05:00 — Site tool descriptions opened as draft PR 654 (catalog/site-tool-descriptions, f8004ff1f, D996); removed a Generated with Claude Code line from its body; app test timeouts under load were rerun alone and passed (426 tests).
+- 2026-12-08T21:51:01.9507743+05:00 — PR 649: merged main, fixed 19 flow-test findings and 10 Sol review findings, pushed a237abbd9. Briefs for 652, 653 and 654 sent; those sessions had not started on them yet.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

@@ -9,8 +9,8 @@
 - Branch: `web/astro-site-path`
 - Worktree: `/home/hems/projects/marzigo/.worktrees/astro-site-path`
 - Change request: github #649 (draft): https://github.com/marzigo/marzigo/pull/649
-- Fixes recorded: 6
-- Updated: 2026-12-08T21:29:06.3214354+05:00
+- Fixes recorded: 8
+- Updated: 2026-12-08T16:50:46Z
 
 ## SITE-TOOL-DESCRIPTIONS: Site tool descriptions match the code
 
