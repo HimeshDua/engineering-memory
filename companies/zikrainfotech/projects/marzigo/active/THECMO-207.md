@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.worktrees/astro-site-path",
   "claimId": "c618e92f-adc5-4f64-93a5-5a9b96e959f7",
   "startedAt": "2026-12-08T18:52:01.8828689+05:00",
-  "updatedAt": "2026-12-08T19:15:10.0936308+05:00",
+  "updatedAt": "2026-12-08T21:29:06.3214354+05:00",
   "completedAt": null,
   "fixCount": 6,
   "relatedTaskIds": [],
@@ -83,6 +83,8 @@ The build step had no routing rule and no owner-facing Astro path; code-repo.md 
 - PR 652: setup map parser reads 649 rows (29 rows, OK); CI check job passed.
 - PR 653: Biome on touched files clean, skills:check up to date after the D993 rename; CI check job passed on 9eb6deaca.
 - Every PR in this ticket got a Codex gpt-6.2-sol medium read-only review.
+- Flow test: 4 sequential Codex gpt-6.2-sol high runs (routing, Astro build and launch, setup map and form leads, edits after launch) on local tree test/thecmo-207-flow merging PRs 649, 652, 653, 654; 62 scenarios, throwaway probes under .tmp/scratch; skills check, website eval, build, forms, site and contract tests all passed.
+- Flow test result: 39 findings, 11 high. 26 sit in files these PRs wrote (6 high: changed path not superseded, Website move lacks redirect files, chat fallback assumes a builder, no-rebuild resume, path (c) has no go-live switch, form preview host and listener). 13 are older gaps (5 high: launch waives Critical no-go, no domain cutover checklist, stale site address after move, edit publishes without preview, approvals skill blocks publish). Report: https://claude.ai/artifact/27hdzi4ykHd6cv6qqrq6mG
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff

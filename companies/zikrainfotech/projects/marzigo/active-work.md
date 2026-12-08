@@ -8,9 +8,9 @@
 - Related tasks: None
 - Branch: `skills/o11-seo-adapt`
 - Worktree: `/home/hems/projects/marzigo/.worktrees/o11-seo`
-- Change request: github #655 (draft): https://github.com/marzigo/marzigo/pull/655
+- Change request: github #655 (open): https://github.com/marzigo/marzigo/pull/655
 - Fixes recorded: 2
-- Updated: 2026-12-08T21:19:29.9893088+05:00
+- Updated: 2026-12-08T21:29:07.7997834+05:00
 
 ## THECMO-207: Astro Build
 
@@ -20,7 +20,7 @@
 - Worktree: `/home/hems/projects/marzigo/.worktrees/astro-site-path`
 - Change request: github #649 (draft): https://github.com/marzigo/marzigo/pull/649
 - Fixes recorded: 6
-- Updated: 2026-12-08T19:15:10.0936308+05:00
+- Updated: 2026-12-08T21:29:06.3214354+05:00
 
 ## SITE-TOOL-DESCRIPTIONS: Site tool descriptions match the code
 
