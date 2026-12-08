@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/marzigo/.worktrees/astro-site-path",
   "claimId": "c618e92f-adc5-4f64-93a5-5a9b96e959f7",
   "startedAt": "2026-12-08T18:52:01.8828689+05:00",
-  "updatedAt": "2026-12-08T16:50:46Z",
+  "updatedAt": "2026-12-08T22:27:54.2871683+05:00",
   "completedAt": null,
-  "fixCount": 8,
+  "fixCount": 11,
   "relatedTaskIds": [],
   "overlapDecision": "Umbrella ticket for the Astro website path. Adopts PR 649 from the superseded WEBSITE-ASTRO-PATH record. PRs 652 and 653 and the site tool descriptions task are follow-ups of this ticket and keep their own records. PR 537 fixes the live site-edit flow, not the build path.",
   "changeRequest": {
@@ -69,6 +69,9 @@ The build step had no routing rule and no owner-facing Astro path; code-repo.md 
 6. Site tool descriptions (catalog/site-tool-descriptions, D996): descriptions match the code; Codex gpt-6.2-sol medium review fixed 5 findings and rejected 1; PR not open yet.
 7. Flow-test fixes in PR 649 (c90957ac6): saved path read first, path change with supersedes and read-back, no-rebuild finish rule, path (c) go-live switch, fixed preview host for allowed_domains, real browser form test and lead listener, working files under docs/, project.buildPlatform, seo-6b and short seo-1 first in the Website type, unready site tools out of tool lists.
 8. Sol medium review fixes in PR 649 (a237abbd9): hide every workers.dev address before the first push, pin the commit behind the approved preview, way back is the pre-switch production commit, lead listener optional until marzigo-forms has it, no-rebuild ends a Website setup, quick pack always has url-inventory.csv, ask platform for path (b).
+9. PR 652 (4b0d8df05): brand-3 needs the facts sheet and Everything runs seo-1 before brand-3 with brand before SEO copy; setup loads the row skill with skills_get; short brand-3 and brand-7 versions; validator checks every row via metadata.steps, each setup type order, unlisted steps, ranges and conditional steps; Website setup ends at launch-2.
+10. PR 653 (53cabc852): thank-you page renders at once; the frame POSTs a same-origin lead route that claims the one-use message with an atomic D1 update (migration 0091 adds form_submission.parent_notified_at), retries wait for about 17 s and resumes after reload; origin and allowed parent checks; per-IP rate limit; listener snippet guards gtag and consent; forms.test proves intake only.
+11. PR 654 (0f6eea7f5): main merged and decision renamed D996 to D997; site.write refuses astro.config.* and binary paths and any existing non-text file; descriptions match the code.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -88,6 +91,9 @@ The build step had no routing rule and no owner-facing Astro path; code-repo.md 
 - Flow test: 4 sequential Codex gpt-6.2-sol high runs (routing, Astro build and launch, setup map and form leads, edits after launch) on local tree test/thecmo-207-flow merging PRs 649, 652, 653, 654; 62 scenarios, throwaway probes under .tmp/scratch; skills check, website eval, build, forms, site and contract tests all passed.
 - Flow test result: 39 findings, 11 high. 26 sit in files these PRs wrote (6 high: changed path not superseded, Website move lacks redirect files, chat fallback assumes a builder, no-rebuild resume, path (c) has no go-live switch, form preview host and listener). 13 are older gaps (5 high: launch waives Critical no-go, no domain cutover checklist, stale site address after move, edit publishes without preview, approvals skill blocks publish). Report: https://claude.ai/artifact/27hdzi4ykHd6cv6qqrq6mG
 - PR 649 after flow fixes: pnpm skills:build and skills:check pass, skills vitest 62 of 62, evals pass for web-design, setup, site-launch, seo-pack, seo-facts, site-structure and approvals with routing 100 percent; Codex gpt-6.2-sol medium review run, 10 findings fixed.
+- PR 652: skills build and check, skills vitest 74 of 74, setup, site-launch, brand-guide and brand-identity evals pass; Sol medium review plus a recheck, all findings fixed except one low left as designed.
+- PR 653: apps/public forms tests 28, core forms tests pass, db tests and migrate local pass, typecheck and biome clean; Sol medium review plus two rechecks, all findings fixed, residual held-id risk noted in D993.
+- PR 654: pnpm contracts no drift, catalog contract tests 1686, core site tests 105, typecheck and biome clean; Sol medium review, 4 findings fixed.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -103,6 +109,7 @@ The build step had no routing rule and no owner-facing Astro path; code-repo.md 
 - 2026-12-08T18:55:11.7562460+05:00 — Handoff: PRs 649, 652, 653 are drafts with CI passing; site tool descriptions PR pending; never merge or mark ready without Himesh. Next: chat-app path (c) needs site.setup base files, site.add_image, a launch-grade site.check and a higher site.write cap.
 - 2026-12-08T19:15:10.0936308+05:00 — Site tool descriptions opened as draft PR 654 (catalog/site-tool-descriptions, f8004ff1f, D996); removed a Generated with Claude Code line from its body; app test timeouts under load were rerun alone and passed (426 tests).
 - 2026-12-08T21:51:01.9507743+05:00 — PR 649: merged main, fixed 19 flow-test findings and 10 Sol review findings, pushed a237abbd9. Briefs for 652, 653 and 654 sent; those sessions had not started on them yet.
+- 2026-12-08T22:27:54.2871683+05:00 — Fixed all 26 flow-test findings across PRs 649, 652, 653 and 654 from the supervising session after the child sessions did not pick up their briefs; all four pushed, none merged or marked ready.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

@@ -9,18 +9,8 @@
 - Branch: `web/astro-site-path`
 - Worktree: `/home/hems/projects/marzigo/.worktrees/astro-site-path`
 - Change request: github #649 (draft): https://github.com/marzigo/marzigo/pull/649
-- Fixes recorded: 8
-- Updated: 2026-12-08T16:50:46Z
-
-## SITE-TOOL-DESCRIPTIONS: Site tool descriptions match the code
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `catalog/site-tool-descriptions`
-- Worktree: `/home/hems/projects/marzigo/.claude/worktrees/priceless-franklin-c66090`
-- Change request: github #654 (draft): https://github.com/marzigo/marzigo/pull/654
-- Fixes recorded: 0
-- Updated: 2026-12-08T14:15:01Z
+- Fixes recorded: 11
+- Updated: 2026-12-08T22:27:54.2871683+05:00
 
 ## FORMS-EMBED-SUBMITTED-EVENT: Hosted form embed posts a submitted message so sites can fire generate_lead
 
@@ -30,7 +20,7 @@
 - Worktree: `/home/hems/projects/marzigo/.worktrees/forms-embed-submitted-event`
 - Change request: github #653 (draft): https://github.com/marzigo/marzigo/pull/653
 - Fixes recorded: 0
-- Updated: 2026-12-08T13:36:56Z
+- Updated: 2026-12-08T17:27:17Z
 
 ## SETUP-MAP-TAGS: Setup map tags match skill metadata, enforced by build
 
@@ -40,7 +30,17 @@
 - Worktree: `/home/hems/projects/marzigo/.claude/worktrees/dreamy-joliot-a2e060`
 - Change request: github #652 (draft): https://github.com/marzigo/marzigo/pull/652
 - Fixes recorded: 1
-- Updated: 2026-12-08T13:29:27Z
+- Updated: 2026-12-08T17:20:56Z
+
+## SITE-TOOL-DESCRIPTIONS: Site tool descriptions match the code
+
+- Status: Change Open
+- Related tasks: None
+- Branch: `catalog/site-tool-descriptions`
+- Worktree: `/home/hems/projects/marzigo/.claude/worktrees/priceless-franklin-c66090`
+- Change request: github #654 (draft): https://github.com/marzigo/marzigo/pull/654
+- Fixes recorded: 0
+- Updated: 2026-12-08T17:15:18Z
 
 ## THECMO-195: Get started redesign
 
