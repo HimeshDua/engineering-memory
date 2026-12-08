@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "SKILLS-O11-SEO-ADAPT",
   "title": "Adapt o11 SEO kit ideas into five Marzigo skills with hard-call examples",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "skills/o11-seo-adapt",
   "worktree": "/home/hems/projects/marzigo/.worktrees/o11-seo",
   "claimId": "9c6c1222-fcf9-456f-8580-8bdd693aa4f2",
   "startedAt": "2026-12-08T18:51:46.9331162+05:00",
-  "updatedAt": "2026-12-08T21:34:27.7193120+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-08T16:36:43Z",
+  "completedAt": "2026-12-08T16:36:43Z",
   "fixCount": 2,
   "relatedTaskIds": [],
   "overlapDecision": "Only file overlap is feat/onboarding-audit (PR 636 closed); its site-audit changes are identical to origin/main. No open PR touches these five skills.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "655",
     "url": "https://github.com/marzigo/marzigo/pull/655",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "skills/o11-seo-adapt",
     "title": "THECMO-209: Teach five SEO skills to judge before they write from o11.ai",
-    "updatedAt": "2026-12-08T16:28:10Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-08T16:36:48Z",
+    "mergedAt": "2026-12-08T16:36:43Z",
+    "closedAt": "2026-12-08T16:36:43Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -78,6 +78,8 @@ Not established yet.
 - 2026-12-08T19:18:25.2789937+05:00 — Committed bf7550705 on skills/o11-seo-adapt; not pushed, no PR yet (waiting for Himesh)
 - 2026-12-08T21:27:45.8145554+05:00 — Ticket THECMO-209 created by Himesh; PR 655 retitled "THECMO-209: Teach five SEO skills to judge before they write from o11.ai"; D996 and progress tagged (local commit, pushed after the running CI ends)
 - 2026-12-08T21:28:40.4725394+05:00 — Handoff 2026-12-08: PR 655 ready for review; check and Preview passed on f4a451efb; e2e and MCP Inspector running; local commit df9f99c51 (ticket tag in D996 and progress) to push after they finish; not merged, merge only on Himesh go
+- 2026-12-08T21:36:37.1935785+05:00 — Himesh said merge; merging PR 655 into main with a merge commit pinned to df9f99c51 (check job green). Follow-ups: behaviour evals and live skill evals for the new rules; review the other o11 kits; worktree .worktrees/o11-seo removal needs his yes
+- 2026-12-08T16:36:43Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -155,7 +157,6 @@ No release note: nothing visible changed in the app, only skill guidance.
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1799335623&installation_model_id=444514&pr_number=655&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F655&variant=test_this_pr&signature=161ba5f0e30ba3ea90cda55d3c143e4d71d02bf59238102f5997df86187cf8f9"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-test-this-pr-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-test-this-pr-v2-light.svg"><img alt="Test this PR" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-test-this-pr-v2-dark-3x.png" width="114" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/655?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
