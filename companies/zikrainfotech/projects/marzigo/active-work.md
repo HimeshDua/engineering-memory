@@ -4,13 +4,13 @@
 
 ## THECMO-206: Check submiting images/ video through the connected AI
 
-- Status: In Progress
+- Status: Change Open
 - Related tasks: None
 - Branch: `fix/thecmo-206-ai-media-submit`
 - Worktree: `/home/hems/projects/marzigo/.worktrees/thecmo-206`
-- Change request: Not opened
+- Change request: github #648 (draft): https://github.com/marzigo/marzigo/pull/648
 - Fixes recorded: 4
-- Updated: 2026-12-08T16:51:40.2346941+05:00
+- Updated: 2026-12-08T17:00:51.6244454+05:00
 
 ## THECMO-205: Zernio Leader Board and Balance Update
 
