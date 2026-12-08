@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.worktrees/astro-site-path",
   "claimId": "c618e92f-adc5-4f64-93a5-5a9b96e959f7",
   "startedAt": "2026-12-08T18:52:01.8828689+05:00",
-  "updatedAt": "2026-12-08T22:27:54.2871683+05:00",
+  "updatedAt": "2026-12-08T22:44:56.1088346+05:00",
   "completedAt": null,
   "fixCount": 11,
   "relatedTaskIds": [],
@@ -94,6 +94,7 @@ The build step had no routing rule and no owner-facing Astro path; code-repo.md 
 - PR 652: skills build and check, skills vitest 74 of 74, setup, site-launch, brand-guide and brand-identity evals pass; Sol medium review plus a recheck, all findings fixed except one low left as designed.
 - PR 653: apps/public forms tests 28, core forms tests pass, db tests and migrate local pass, typecheck and biome clean; Sol medium review plus two rechecks, all findings fixed, residual held-id risk noted in D993.
 - PR 654: pnpm contracts no drift, catalog contract tests 1686, core site tests 105, typecheck and biome clean; Sol medium review, 4 findings fixed.
+- CI check job passed on the new heads: 649 a237abbd9, 652 4b0d8df05, 653 53cabc852, 654 0f6eea7f5. 11 older-code gaps from the flow tests stay open for follow-up tickets.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
