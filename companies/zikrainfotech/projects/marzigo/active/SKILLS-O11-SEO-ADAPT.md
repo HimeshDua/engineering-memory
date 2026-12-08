@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.worktrees/o11-seo",
   "claimId": "9c6c1222-fcf9-456f-8580-8bdd693aa4f2",
   "startedAt": "2026-12-08T18:51:46.9331162+05:00",
-  "updatedAt": "2026-12-08T21:19:29.9893088+05:00",
+  "updatedAt": "2026-12-08T16:28:10Z",
   "completedAt": null,
   "fixCount": 2,
   "relatedTaskIds": [],
@@ -20,11 +20,11 @@
     "provider": "github",
     "id": "655",
     "url": "https://github.com/marzigo/marzigo/pull/655",
-    "state": "draft",
-    "isDraft": true,
+    "state": "open",
+    "isDraft": false,
     "sourceBranch": "skills/o11-seo-adapt",
-    "title": "Teach five SEO skills to judge before they write",
-    "updatedAt": "2026-12-08T15:59:16Z",
+    "title": "THECMO-209: Teach five SEO skills to judge before they write from o11.ai",
+    "updatedAt": "2026-12-08T16:28:10Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -35,12 +35,12 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Five SEO skills now judge before they write: intent lock and skip path for articles, sale-first content order, swap test, money-first audit fixes with three new checks, and stable AI-visibility question ids, each with Hard calls examples.
+THECMO-209: five SEO skills now check whether a piece can win before they write it (intent lock, sale-first order, swap test, money-first audit fixes with three new checks, stable AI-visibility question ids), each with Hard calls examples, adapted from o11's MIT SEO kit.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
 <!-- engineering-memory:problem:start -->
-Not recorded yet.
+Marzigo's SEO skills told the AI to always produce something and taught with one success story per skill; o11's MIT SEO kit had sharper gates (intent lock, money-first audit order, stable question ids) that our skills lacked.
 <!-- engineering-memory:problem:end -->
 
 ## Root cause
@@ -61,7 +61,7 @@ Not established yet.
 
 ## Affected behavior and files
 <!-- engineering-memory:affected:start -->
-- None recorded.
+- skills/marzigo-{blog-article,content-plan,humanize,site-audit,ai-visibility}/ (SKILL.md, NOTICE, evals, references),packages/core/src/skills/generated/{index,skill-map}.json, skills/NOTICE.md,docs/decisions.md D996, docs/progress.md
 <!-- engineering-memory:affected:end -->
 
 ## Verification performed
@@ -75,10 +75,14 @@ Not established yet.
 <!-- engineering-memory:progress:start -->
 - 2026-12-08T18:51:46.9331162+05:00 — Task claimed.
 - 2026-12-08T19:18:25.2789937+05:00 — Committed bf7550705 on skills/o11-seo-adapt; not pushed, no PR yet (waiting for Himesh)
+- 2026-12-08T21:27:45.8145554+05:00 — Ticket THECMO-209 created by Himesh; PR 655 retitled "THECMO-209: Teach five SEO skills to judge before they write from o11.ai"; D996 and progress tagged (local commit, pushed after the running CI ends)
+- 2026-12-08T21:28:40.4725394+05:00 — Handoff 2026-12-08: PR 655 ready for review; check and Preview passed on f4a451efb; e2e and MCP Inspector running; local commit df9f99c51 (ticket tag in D996 and progress) to push after they finish; not merged, merge only on Himesh go
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
+Ticket: THECMO-209
+
 ## What changed
 
 Five SEO skills now decide whether a piece can win before writing it. Each gains a short "Hard calls" section of contrast pairs: the situation, the wrong move, the right move and why. The rules are adapted from o11's MIT SEO kit (o11-ai/o11-wallet-sdk, `src/ostack/content/playbooks/seo` at f9f1b0d), rewritten in Marzigo's own words (D996).
@@ -155,5 +159,6 @@ No release note: nothing visible changed in the app, only skill guidance.
 
 <!-- codesmith:autofix:disabled -->
 <!-- /codesmith:footer -->
+
 
 <!-- engineering-memory:change-description:end -->
