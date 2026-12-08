@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-206",
   "title": "Check submiting images/ video through the connected AI",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "fix/thecmo-206-ai-media-submit",
   "worktree": "/home/hems/projects/marzigo/.worktrees/thecmo-206",
   "claimId": "65c122d8-e625-4cf4-989a-898377947c50",
   "startedAt": "2026-12-08T16:14:34.0883070+05:00",
-  "updatedAt": "2026-12-08T17:00:51.6244454+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-08T12:19:00Z",
+  "completedAt": "2026-12-08T12:19:00Z",
   "fixCount": 4,
   "relatedTaskIds": [],
   "overlapDecision": "Investigation of AI-made image and video submission into post tools; PR 599 (connect links) and 537 (website edits) and THECMO-187/201 records cover other areas",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "648",
     "url": "https://github.com/marzigo/marzigo/pull/648",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "fix/thecmo-206-ai-media-submit",
     "title": "THECMO-206: Save a file from the chat with library_save",
-    "updatedAt": "2026-12-08T12:00:35Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-08T12:19:03Z",
+    "mergedAt": "2026-12-08T12:19:00Z",
+    "closedAt": "2026-12-08T12:19:00Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -83,6 +83,8 @@ Marzigo takes media only as a public HTTPS link, base64 up to 5 MB, or a browser
 - 2026-12-08T16:30:18.1729330+05:00 — Four read-only Sol 6.2 workers mapped similar gaps. Plan updated: library_save file hand-off with a streamed import above 25 MB, AI guidance and library_upload contract fixes in scope; store, site, email, MMS, ads size limits as follow-ups.
 - 2026-12-08T16:51:40.2346941+05:00 — Built on branch fix/thecmo-206-ai-media-submit, two local commits, review fixed. Not pushed; waiting for the go-ahead to push and open a draft PR.
 - 2026-12-08T17:00:51.6244454+05:00 — Draft PR 648 opened; check job running. Next: green check, then mark ready for Preview and a live ChatGPT test.
+- 2026-12-08T17:18:51.5883375+05:00 — Merged PR 648 on a green check job (head 1213b6b) per the owner's merge rule; Preview, e2e and MCP Inspector did not run before merge. Next: live ChatGPT test on staging (attached and generated images).
+- 2026-12-08T12:19:00Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -131,7 +133,6 @@ Sami found that an image or video made in the AI chat could not be posted throug
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1799323234&installation_model_id=444514&pr_number=648&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F648&variant=proof_this_pr&signature=06f7706324bd2c12794753304be8973894389d6b595ea03e4761d8e42e2847a6"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-proof-this-pr-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-proof-this-pr-v2-light.svg"><img alt="Proof this PR" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-proof-this-pr-v2-dark-3x.png" width="121" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/648?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
