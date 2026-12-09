@@ -10,17 +10,7 @@
 - Worktree: `/home/hems/projects/marzigo/.worktrees/thecmo-213-remove-skill-page`
 - Change request: github #661 (open): https://github.com/marzigo/marzigo/pull/661
 - Fixes recorded: 0
-- Updated: 2026-12-09T19:48:08.4419898+05:00
-
-## THECMO-211-CLEANUP-5: Share CSS across redesign pages
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `codex/thecmo-211-cleanup-5`
-- Worktree: `/home/hems/projects/marzigo/.worktrees/thecmo-211-cleanup-5`
-- Change request: github #667 (draft): https://github.com/marzigo/marzigo/pull/667
-- Fixes recorded: 0
-- Updated: 2026-12-09T14:41:57Z
+- Updated: 2026-12-09T14:49:12Z
 
 ## THECMO-212: Redesign Remaining Pages of Marzigo
 
