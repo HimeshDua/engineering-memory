@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.worktrees/thecmo-195-get-started",
   "claimId": "10a6de2f-a0aa-4246-afa6-13bccd9665c4",
   "startedAt": "2026-12-07T21:57:10.8621474+05:00",
-  "updatedAt": "2026-12-08T17:56:54.9360180+05:00",
+  "updatedAt": "2026-12-09T14:36:52.1537791+05:00",
   "completedAt": null,
   "fixCount": 5,
   "relatedTaskIds": [],
@@ -63,6 +63,7 @@ Not established yet.
 - Codex gpt-6.2-sol medium review of the fix pass found 4 real issues (Continue gate, website draft, heading focus, clipboard fallback); all fixed
 - web tsc, Biome, getting-started vitest 24 of 24 passed; screenshots light, dark and 375 px; e2e not rerun after the last edits
 - web tsc and tests tsc, app and core tsc, web vitest 108 passed, app pages.test 40 passed, core spend and filters 9 passed; screenshots desktop and 375px light and dark. e2e not run.
+- After main merge: apps/web tsc passed locally; CI on c93bc32b3 watched before merge
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -71,6 +72,9 @@ Not established yet.
 - 2026-12-07T22:09:42.4304527+05:00 — Branch feat/thecmo-195-get-started-redesign cut from the Base UI branch, then fast-forwarded onto main at 439300ee0 after PR 642 merged,Slice 1 done: brand button variant in packages/ui (blue face, black primary kept),Slices 2 and 3 in progress: two Codex Sol workers build the sidebar shell and the Get started stepper page; nothing committed yet,Dev stack runs from this worktree on 8787; it serves the Base UI build until apps/web is rebuilt
 - 2026-12-08T14:16:10.3169649+05:00 — Fix pass and setup-step rework committed locally as ad932a774; not pushed
 - 2026-12-08T17:56:54.9360180+05:00 — Activity redesign committed locally as 254af8d29 on feat/thecmo-195-activity-redesign; not pushed.
+- 2026-12-08T18:13:15.7342038+05:00 — Started feat/thecmo-195-app-redesign on top of Activity: redesign every app page one at a time to the Get started and Activity look, each checked by screenshots in light, dark and 375px.
+- 2026-12-08T23:05:28.6881937+05:00 — Himesh asked to merge 650 (Get started) and 651 (Activity) into main; 656 (all-pages redesign) stays open. Main merged into 650 as e6e69f03f (docs logs kept both sides),Library file sheet and uploads card restyled to the shell look on 656 as 891a04988
+- 2026-12-09T14:36:43.8981920+05:00 — Merged origin/main into PR 656 (only docs/decisions.md conflicted: kept D998 follow-up and D1000/D1001), retargeted 656 to main for merge at owner request
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
