@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo",
   "claimId": "1f42cec0-4aa4-471b-b1a2-22b9d94f4628",
   "startedAt": "2026-12-09T19:21:30.4810641+05:00",
-  "updatedAt": "2026-12-09T19:26:48.5666478+05:00",
+  "updatedAt": "2026-12-09T19:45:30.0831032+05:00",
   "completedAt": null,
   "fixCount": 2,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": true,
     "sourceBranch": "fix/thecmo-214-wallet-card",
     "title": "THECMO-214: Explain the wallet total and show the free post price",
-    "updatedAt": "2026-12-09T14:26:29Z",
+    "updatedAt": "2026-12-09T14:29:46Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -67,6 +67,8 @@ credits.tsx read tool prices only from ready tools; social.post is needs_connect
 ## Verification performed
 <!-- engineering-memory:verification:start -->
 - vitest getting-started.test.tsx 27 passed and fails with the fix removed; web tsc clean; biome clean on 4 files. No e2e or browser check run.
+- Codex gpt-6.2-sol medium review found real issues: breakdown precision differed from the total, raw CSS values; both fixed. Rejected: connection note on the post row and aria-hidden pane (pre-existing design).
+- CI check job "Typecheck, lint, test and build" passed on 80cba2172 (14m29s).
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -75,6 +77,8 @@ credits.tsx read tool prices only from ready tools; social.post is needs_connect
 - 2026-12-09T19:22:19.1323421+05:00 — Task rebound: Desktop session works in the main checkout; the planned worktree was never created.
 - 2026-12-09T19:25:01.3327820+05:00 — Committed 4c5f1ea3d on fix/thecmo-214-wallet-card; not pushed, no PR.
 - 2026-12-09T19:26:48.5666478+05:00 — Pushed and opened draft PR 668.
+- 2026-12-09T19:29:55.4826034+05:00 — Pushed review fixes to PR 668.
+- 2026-12-09T19:45:30.0831032+05:00 — Merged PR 668 into main with a merge commit at the owner request.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
