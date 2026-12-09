@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/thecmo-212-remaining-redesign",
   "claimId": "c618cff5-2038-4565-af36-09f05f502b46",
   "startedAt": "2026-12-09T17:24:19.2681878+05:00",
-  "updatedAt": "2026-12-09T17:25:01.8782872+05:00",
+  "updatedAt": "2026-12-09T17:28:47.1308521+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -61,6 +61,7 @@ No fixes recorded yet.
 <!-- engineering-memory:progress:start -->
 - 2026-12-09T17:24:19.2681878+05:00 — Task claimed.
 - 2026-12-09T17:25:01.8782872+05:00 — Published artifact v1 with all 23 screens; v2 reworked invite, add business, approve an AI and the success hand-off after Himesh feedback; v3 made success cards wide landscape.,Handoff: waiting on Himesh review of the artifact; next is polish of connection pages or confirm and skill, then implementation in apps/web only when asked.
+- 2026-12-09T17:28:47.1308521+05:00 — v4: invite (all states) and add business are wide cards on desktop, with a colored side panel holding the business mark and Zeke; phones keep the stacked card. Sign in side panel now shows AI app tiles and a mail tile instead of fake app cards.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
