@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "OPENAI-ADS-KEY-FORM",
   "title": "Open the key and region forms from the new connection page",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "fix/openai-ads-key-form",
   "worktree": "/home/hems/projects/marzigo",
   "claimId": "c24f0dd3-8618-4e94-a51d-1fc492956351",
   "startedAt": "2026-12-09T22:45:44.9482321+05:00",
-  "updatedAt": "2026-12-09T17:51:36Z",
-  "completedAt": null,
+  "updatedAt": "2026-12-09T18:11:04Z",
+  "completedAt": "2026-12-09T18:11:04Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "PR 673 restyles buttons; this fixes the ads connect route in connect-now.ts and zernio.tsx",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "674",
     "url": "https://github.com/marzigo/marzigo/pull/674",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "fix/openai-ads-key-form",
     "title": "Fix: ad apps that need a key, region or login choice open that step",
-    "updatedAt": "2026-12-09T17:51:36Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-09T18:15:44Z",
+    "mergedAt": "2026-12-09T18:11:04Z",
+    "closedAt": "2026-12-09T18:11:05Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -72,6 +72,7 @@ No fixes recorded yet.
 <!-- engineering-memory:progress:start -->
 - 2026-12-09T22:45:44.9482321+05:00 — Task claimed.
 - 2026-12-09T22:45:54.8251836+05:00 — Task rebound: Session works in the main checkout on the new branch
+- 2026-12-09T18:11:04Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
