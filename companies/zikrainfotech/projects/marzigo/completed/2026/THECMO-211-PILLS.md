@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-211-PILLS",
   "title": "Move surface pill buttons into packages/ui Button shell variants",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "codex/thecmo-211-pills",
   "worktree": "/home/hems/projects/marzigo/.worktrees/thecmo-211-pills",
   "claimId": "5bc1f2d4-dee7-42f3-8a8a-ad9e7b6c53a7",
   "startedAt": "2026-12-09T22:00:25.3447691+05:00",
-  "updatedAt": "2026-12-09T17:52:57Z",
-  "completedAt": null,
+  "updatedAt": "2026-12-09T18:17:26Z",
+  "completedAt": "2026-12-09T18:17:26Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Follow-up to merged THECMO-211 composes PR 669; plan in .tmp/plans/pill-buttons.md",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "673",
     "url": "https://github.com/marzigo/marzigo/pull/673",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "codex/thecmo-211-pills",
     "title": "THECMO-211: One pill button in packages/ui",
-    "updatedAt": "2026-12-09T17:52:57Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-09T18:17:26Z",
+    "mergedAt": "2026-12-09T18:17:26Z",
+    "closedAt": "2026-12-09T18:17:26Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Not recorded yet.
+Every redesign pill button now comes from the shared Button with one behavior, and keyboard users see a solid focus outline on every pill.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -50,7 +50,7 @@ Not established yet.
 
 ## Decisions
 <!-- engineering-memory:decisions:start -->
-- None recorded.
+- D1009: shell variants and sizes on packages/ui Button, styles in one global stylesheet at single-class specificity,Owner chose consistent pills over exact parity: one focus outline, no shrink, no hover when disabled, unselectable label
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -65,13 +65,14 @@ No fixes recorded yet.
 
 ## Verification performed
 <!-- engineering-memory:verification:start -->
-- None performed yet.
+- Computed-style harness: 704 captures vs main; exact-parity build matched, consistent build differs only in the four chosen behaviors,web and tests tsc, packages/ui tsc, biome, web vitest 658, ui vitest 162,3 Astra xhigh reviews: 3 P1s and 2 P2s fixed; fix pass no findings,CI check job green on b4b6fae3f; Preview, e2e and MCP Inspector not run before merge
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
 <!-- engineering-memory:progress:start -->
 - 2026-12-09T22:00:25.3447691+05:00 — Task claimed.
 - 2026-12-09T22:04:27.7151789+05:00 — Task resumed.
+- 2026-12-09T18:17:26Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
