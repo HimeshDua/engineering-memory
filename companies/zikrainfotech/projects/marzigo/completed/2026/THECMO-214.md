@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-214",
   "title": "Fix the Wallet card on Get started credits",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "fix/thecmo-214-wallet-card",
   "worktree": "/home/hems/projects/marzigo",
   "claimId": "1f42cec0-4aa4-471b-b1a2-22b9d94f4628",
   "startedAt": "2026-12-09T19:21:30.4810641+05:00",
-  "updatedAt": "2026-12-09T19:45:30.0831032+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-09T14:45:54Z",
+  "completedAt": "2026-12-09T14:45:54Z",
   "fixCount": 2,
   "relatedTaskIds": [],
   "overlapDecision": "PR 664 (THECMO-211) edits other lines of credits.tsx and illustrations.tsx; 665 and 666 touch no wallet card code. This fixes the wallet total line and the blank post price only.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "668",
     "url": "https://github.com/marzigo/marzigo/pull/668",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "fix/thecmo-214-wallet-card",
     "title": "THECMO-214: Explain the wallet total and show the free post price",
-    "updatedAt": "2026-12-09T14:29:46Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-09T14:45:58Z",
+    "mergedAt": "2026-12-09T14:45:54Z",
+    "closedAt": "2026-12-09T14:45:54Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -79,6 +79,7 @@ credits.tsx read tool prices only from ready tools; social.post is needs_connect
 - 2026-12-09T19:26:48.5666478+05:00 — Pushed and opened draft PR 668.
 - 2026-12-09T19:29:55.4826034+05:00 — Pushed review fixes to PR 668.
 - 2026-12-09T19:45:30.0831032+05:00 — Merged PR 668 into main with a merge commit at the owner request.
+- 2026-12-09T14:45:54Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -107,7 +108,6 @@ To add: Credits step after the fix.
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1799418389&installation_model_id=444514&pr_number=668&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F668&variant=proof_this_pr&signature=e59e2bfb0f3fab6bac187419af2d04bb4a3f38d7c7f6de4b22a3d9a09c0a6789"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-proof-this-pr-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-proof-this-pr-v2-light.svg"><img alt="Proof this PR" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-proof-this-pr-v2-dark-3x.png" width="121" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/668?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
