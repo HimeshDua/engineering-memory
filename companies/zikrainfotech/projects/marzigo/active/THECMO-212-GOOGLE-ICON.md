@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/marzigo/.worktrees/thecmo-212-google-icon",
   "claimId": "d53e3dbf-148b-4d21-8456-1550e4a1eaf0",
   "startedAt": "2026-12-09T21:15:49.0033536+05:00",
-  "updatedAt": "2026-12-09T21:47:12.7893929+05:00",
+  "updatedAt": "2026-12-09T21:59:49.9026123+05:00",
   "completedAt": null,
-  "fixCount": 0,
+  "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "THECMO-211-composes does not touch the .wide button rule; this fixes one CSS selector",
   "changeRequest": {
@@ -24,7 +24,7 @@
     "isDraft": true,
     "sourceBranch": "fix/thecmo-212-google-icon",
     "title": "THECMO-212: Size the Google logo on the sign-in button",
-    "updatedAt": "2026-12-09T16:46:58Z",
+    "updatedAt": "2026-12-09T16:53:16Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -55,7 +55,7 @@ auth.module.css sized only svg inside .wide buttons; AppLogo renders the Google 
 
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
-No fixes recorded yet.
+1. Review fix: the Google logo test removes its auth-config stub in a finally block
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -73,6 +73,7 @@ No fixes recorded yet.
 <!-- engineering-memory:progress:start -->
 - 2026-12-09T21:15:49.0033536+05:00 — Task claimed.
 - 2026-12-09T21:17:03.0393024+05:00 — Fix committed locally on fix/thecmo-212-google-icon (d90724cd7); not pushed, no PR.
+- 2026-12-09T21:59:49.9026123+05:00 — Marked ready; merging with a merge commit once the check job passes, at the owner's request
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
