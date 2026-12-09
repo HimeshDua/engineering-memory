@@ -11,20 +11,20 @@
   "worktree": "/home/hems/projects/marzigo/.worktrees/thecmo-212-business-name",
   "claimId": "6e78e55d-ec95-4f25-b842-0a93e5fe093b",
   "startedAt": "2026-12-09T21:26:05.1078425+05:00",
-  "updatedAt": "2026-12-09T21:47:30.2003616+05:00",
+  "updatedAt": "2026-12-09T16:59:18Z",
   "completedAt": null,
-  "fixCount": 0,
+  "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "Only the sign-up name field's starting value changes; no other task edits business-form.tsx",
   "changeRequest": {
     "provider": "github",
     "id": "671",
     "url": "https://github.com/marzigo/marzigo/pull/671",
-    "state": "draft",
-    "isDraft": true,
+    "state": "open",
+    "isDraft": false,
     "sourceBranch": "fix/thecmo-212-business-name",
     "title": "THECMO-212: Start the sign-up business name empty",
-    "updatedAt": "2026-12-09T16:47:01Z",
+    "updatedAt": "2026-12-09T16:59:18Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -55,7 +55,7 @@ BusinessForm prefilled the sign-up name guess (My business), so Save was enabled
 
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
-No fixes recorded yet.
+1. Review fix: the sign-in deep link e2e test types a business name; the BusinessStep comment no longer says prefill
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -72,6 +72,7 @@ No fixes recorded yet.
 ## Progress and handoff
 <!-- engineering-memory:progress:start -->
 - 2026-12-09T21:26:05.1078425+05:00 — Task claimed.
+- 2026-12-09T21:59:56.2481425+05:00 — Marked ready; merging with a merge commit once the check job passes, at the owner's request
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

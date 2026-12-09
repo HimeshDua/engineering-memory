@@ -8,9 +8,9 @@
 - Related tasks: None
 - Branch: `fix/thecmo-195-x-orbit-tile`
 - Worktree: `/home/hems/projects/marzigo/.worktrees/thecmo-195-x-orbit-tile`
-- Change request: github #672 (draft): https://github.com/marzigo/marzigo/pull/672
+- Change request: github #672 (open): https://github.com/marzigo/marzigo/pull/672
 - Fixes recorded: 0
-- Updated: 2026-12-09T22:00:02.7013728+05:00
+- Updated: 2026-12-09T16:59:21Z
 
 ## THECMO-212-BUSINESS-NAME: Sign-up business step starts with an empty name
 
@@ -18,9 +18,9 @@
 - Related tasks: None
 - Branch: `fix/thecmo-212-business-name`
 - Worktree: `/home/hems/projects/marzigo/.worktrees/thecmo-212-business-name`
-- Change request: github #671 (draft): https://github.com/marzigo/marzigo/pull/671
+- Change request: github #671 (open): https://github.com/marzigo/marzigo/pull/671
 - Fixes recorded: 1
-- Updated: 2026-12-09T21:59:56.2481425+05:00
+- Updated: 2026-12-09T16:59:18Z
 
 ## THECMO-212-GOOGLE-ICON: Size the Google logo on the sign-in button
 
@@ -28,9 +28,9 @@
 - Related tasks: None
 - Branch: `fix/thecmo-212-google-icon`
 - Worktree: `/home/hems/projects/marzigo/.worktrees/thecmo-212-google-icon`
-- Change request: github #670 (draft): https://github.com/marzigo/marzigo/pull/670
+- Change request: github #670 (open): https://github.com/marzigo/marzigo/pull/670
 - Fixes recorded: 1
-- Updated: 2026-12-09T21:59:49.9026123+05:00
+- Updated: 2026-12-09T16:59:16Z
 
 ## THECMO-195-CLOUDFLARE-UI: Clarify connected connector and Cloudflare token screens
 
