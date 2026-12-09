@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.worktrees/thecmo-195-x-orbit-tile",
   "claimId": "aae6af53-50cf-4c84-9543-5fd011cdce20",
   "startedAt": "2026-12-09T21:51:02.9957581+05:00",
-  "updatedAt": "2026-12-09T16:54:19Z",
+  "updatedAt": "2026-12-09T16:59:21Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -20,11 +20,11 @@
     "provider": "github",
     "id": "672",
     "url": "https://github.com/marzigo/marzigo/pull/672",
-    "state": "draft",
-    "isDraft": true,
+    "state": "open",
+    "isDraft": false,
     "sourceBranch": "fix/thecmo-195-x-orbit-tile",
     "title": "THECMO-195: Fill the X tile in the Getting started accounts orbit",
-    "updatedAt": "2026-12-09T16:54:19Z",
+    "updatedAt": "2026-12-09T16:59:21Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -71,6 +71,7 @@ No fixes recorded yet.
 ## Progress and handoff
 <!-- engineering-memory:progress:start -->
 - 2026-12-09T21:51:02.9957581+05:00 — Task claimed.
+- 2026-12-09T22:00:02.7013728+05:00 — Marked ready; merging with a merge commit once the check job passes, at the owner's request
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
