@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/thecmo-212-remaining-redesign",
   "claimId": "c618cff5-2038-4565-af36-09f05f502b46",
   "startedAt": "2026-12-09T17:24:19.2681878+05:00",
-  "updatedAt": "2026-12-09T17:42:44.6066659+05:00",
+  "updatedAt": "2026-12-09T17:58:08.2308392+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -43,6 +43,7 @@ Not established yet.
 - Form buttons show a loading state: spinner plus a short doing label (Sending code, Checking code, Saving, Joining, Declining, Adding, Approving, Disconnecting, Confirming), width held, brand color kept, aria-busy; spinner only when the label does not fit. Buttons that only move between pages (Open, Connect your AI) use the grow hand-off instead.
 - Businesses without a logo get a WebGL shader mark: a slow three-color flow whose colors come from a hash of the business name (OKLCH, letter stays white). One shared offscreen WebGL context draws every mark into 2D canvases, about 30 fps, paused when the tab is hidden, a still frame for reduced motion, and a matching CSS gradient when WebGL is missing. The add-business side panel takes the same hue.
 - Mark shader rebuilt with the shader-art-coding skill (installed globally in WSL): library warpedFbm over PCG-hashed gradient noise in place of a sin hash, linear-light mixing with sRGB decode and encode, TPDF dither, WebGL2. Source mark.glsl, bundled to mark.bundle.glsl; build.py swaps the art constants for name-hash uniforms. The checker caught a reversed smoothstep (undefined in GLSL), now fixed.
+- Skill detail screen dropped from the redesign: Marzigo does not show its skills to users (Himesh, 2026-12-09).
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -69,6 +70,7 @@ No fixes recorded yet.
 - 2026-12-09T17:33:26.8846975+05:00 — v5: loading states on form buttons.
 - 2026-12-09T17:39:29.4958114+05:00 — v6: shader marks for initial-letter businesses.
 - 2026-12-09T17:42:44.6066659+05:00 — v7: shader marks rebuilt with shader-art-coding and calmed (broader scale, 3 octaves, softer warp).
+- 2026-12-09T17:58:08.2308392+05:00 — v9: skill detail screen removed; confirm screen lost the raw details panel and gained a Starts row and a ref line.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
