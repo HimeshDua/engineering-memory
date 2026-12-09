@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-212-GOOGLE-ICON",
   "title": "Size the Google logo on the sign-in button",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "fix/thecmo-212-google-icon",
   "worktree": "/home/hems/projects/marzigo/.worktrees/thecmo-212-google-icon",
   "claimId": "d53e3dbf-148b-4d21-8456-1550e4a1eaf0",
   "startedAt": "2026-12-09T21:15:49.0033536+05:00",
-  "updatedAt": "2026-12-09T21:59:49.9026123+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-09T17:24:28Z",
+  "completedAt": "2026-12-09T17:24:28Z",
   "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "THECMO-211-composes does not touch the .wide button rule; this fixes one CSS selector",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "670",
     "url": "https://github.com/marzigo/marzigo/pull/670",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "fix/thecmo-212-google-icon",
     "title": "THECMO-212: Size the Google logo on the sign-in button",
-    "updatedAt": "2026-12-09T16:53:16Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-09T17:29:50Z",
+    "mergedAt": "2026-12-09T17:24:28Z",
+    "closedAt": "2026-12-09T17:24:28Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -74,6 +74,7 @@ auth.module.css sized only svg inside .wide buttons; AppLogo renders the Google 
 - 2026-12-09T21:15:49.0033536+05:00 — Task claimed.
 - 2026-12-09T21:17:03.0393024+05:00 — Fix committed locally on fix/thecmo-212-google-icon (d90724cd7); not pushed, no PR.
 - 2026-12-09T21:59:49.9026123+05:00 — Marked ready; merging with a merge commit once the check job passes, at the owner's request
+- 2026-12-09T17:24:28Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -108,7 +109,6 @@ None.
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1799426818&installation_model_id=444514&pr_number=670&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F670&variant=show_it_working&signature=4bc0e6cb5b50800ae60c1f7c31298151c5fb6aa3096093526951a0cba319702d"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-light.svg"><img alt="Show it working" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark-3x.png" width="140" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/670?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->

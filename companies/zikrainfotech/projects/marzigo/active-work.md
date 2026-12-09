@@ -10,37 +10,7 @@
 - Worktree: `/home/hems/projects/marzigo/.worktrees/thecmo-211-pills`
 - Change request: Not opened
 - Fixes recorded: 0
-- Updated: 2026-12-09T22:00:25.3447691+05:00
-
-## THECMO-195-X-ORBIT-TILE: Fill the X tile in the Getting started accounts orbit
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `fix/thecmo-195-x-orbit-tile`
-- Worktree: `/home/hems/projects/marzigo/.worktrees/thecmo-195-x-orbit-tile`
-- Change request: github #672 (open): https://github.com/marzigo/marzigo/pull/672
-- Fixes recorded: 0
-- Updated: 2026-12-09T16:59:21Z
-
-## THECMO-212-BUSINESS-NAME: Sign-up business step starts with an empty name
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `fix/thecmo-212-business-name`
-- Worktree: `/home/hems/projects/marzigo/.worktrees/thecmo-212-business-name`
-- Change request: github #671 (open): https://github.com/marzigo/marzigo/pull/671
-- Fixes recorded: 1
-- Updated: 2026-12-09T16:59:18Z
-
-## THECMO-212-GOOGLE-ICON: Size the Google logo on the sign-in button
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `fix/thecmo-212-google-icon`
-- Worktree: `/home/hems/projects/marzigo/.worktrees/thecmo-212-google-icon`
-- Change request: github #670 (open): https://github.com/marzigo/marzigo/pull/670
-- Fixes recorded: 1
-- Updated: 2026-12-09T16:59:16Z
+- Updated: 2026-12-09T22:04:27.7151789+05:00
 
 ## THECMO-195-CLOUDFLARE-UI: Clarify connected connector and Cloudflare token screens
 
