@@ -5,18 +5,29 @@
   "projectId": "marzigo",
   "taskId": "THECMO-212",
   "title": "Redesign Remaining Pages of Marzigo",
-  "status": "in_progress",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "feat/thecmo-212-remaining-redesign",
-  "worktree": "/home/hems/projects/marzigo/.claude/worktrees/thecmo-212-remaining-redesign",
+  "worktree": "/home/hems/projects/marzigo/.worktrees/thecmo-212-remaining-redesign",
   "claimId": "c618cff5-2038-4565-af36-09f05f502b46",
   "startedAt": "2026-12-09T17:24:19.2681878+05:00",
-  "updatedAt": "2026-12-09T17:58:08.2308392+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-09T15:54:48Z",
+  "completedAt": "2026-12-09T15:54:48Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Separate Claude redesign of the 23 audit screens, replacing the rejected Codex attempt in MARZIGO-REMAINING-UI-REFRESH (codex/remaining-ui-refresh). No shared files: artifact only so far, no branch yet. THECMO-211 is dedupe of merged code, THECMO-205 is billing research.",
-  "changeRequest": null
+  "changeRequest": {
+    "provider": "github",
+    "id": "665",
+    "url": "https://github.com/marzigo/marzigo/pull/665",
+    "state": "merged",
+    "isDraft": false,
+    "sourceBranch": "feat/thecmo-212-remaining-redesign",
+    "title": "THECMO-212: Redesign the account, confirm link and connection pages",
+    "updatedAt": "2026-12-09T15:54:52Z",
+    "mergedAt": "2026-12-09T15:54:48Z",
+    "closedAt": "2026-12-09T15:54:48Z"
+  }
 }
 engineering-memory:metadata:end -->
 
@@ -24,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Planned: the 23 screens the first redesign skipped (sign-in, invite, add business, approve an AI, confirm a step, skill detail and 17 connection pages) get the Get started look; a reviewed artifact exists, no app code yet.
+Sign in, invite, add a business, approve an AI, the confirm link page and every connection page now match the approved redesign, with one shared connection kit and a shader mark for businesses without a logo.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -60,6 +71,7 @@ No fixes recorded yet.
 <!-- engineering-memory:verification:start -->
 - Script syntax check passed (node --check).,Headless sweep of every screen and state at 1280 px light and 375 px dark: no page errors, no horizontal overflow, no empty icons.,Clicked through the grow hand-off for sign up, joining Tidewell and adding Juniper; screenshots reviewed by eye. Motion not checked by eye in a real browser.
 - Shader bundle passed glsl_tools check (lint only; glslangValidator not installed) and compiled in headless Chromium WebGL2 via SwiftShader; marks render, differ by name and drift slowly.
+- apps/web tsc, tests tsc, biome, all 658 apps/web vitest tests pass.,Three Astra high review passes (account and confirm, connection pages, tests): 13 findings fixed.,Preview screenshots: sign in and invite at 1280 light and 375 dark, no overflow; e2e screenshots of Slack and Drive reviewed.,CI on ba74b842: check job and Preview green. e2e before the stub cleanup: 4 failed, 2 pre-existing (switcher-invites, shell/refresh, also failing on PR 661) and 2 stub leaks fixed in ba74b842.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -71,9 +83,48 @@ No fixes recorded yet.
 - 2026-12-09T17:39:29.4958114+05:00 — v6: shader marks for initial-letter businesses.
 - 2026-12-09T17:42:44.6066659+05:00 — v7: shader marks rebuilt with shader-art-coding and calmed (broader scale, 3 octaves, softer warp).
 - 2026-12-09T17:58:08.2308392+05:00 — v9: skill detail screen removed; confirm screen lost the raw details panel and gained a Starts row and a ref line.
+- 2026-12-09T18:27:10.7803635+05:00 — Task rebound: Planned worktree was never created; app work now lives in .worktrees/thecmo-212-remaining-redesign on feat/thecmo-212-remaining-redesign
+- 2026-12-09T20:10:06.8917069+05:00 — PR 665: three Astra high review passes found 13 issues, all fixed (221267266). First ready run: check and Preview green, e2e 7 failed (5 ours: hero pill on Preview without vendor logins, stale stub order, app return heading; 2 pre-existing switcher-invites and shell/refresh also failing on PR 661). Main merged in, e2e fixed in db8aa759.
+- 2026-12-09T20:54:44.6537390+05:00 — Merged on the green check job at ba74b842 per Himesh (merge when green). e2e for that commit still running at merge time.
+- 2026-12-09T15:54:48Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
-Not created yet.
+## What changed for owners
+
+The screens the first redesign skipped now match the rest of the app (artifact: https://claude.ai/artifact/2iWfTiAstYuqWtPTAgVA6h, D1005).
+
+- **Sign in, accept an invite, add a business, approve an AI:** split cards with an art panel and Zeke. Success is one mint card that grows to full screen when clicked; nothing moves on by itself.
+- **Business mark:** a business without a logo gets a slow color mark from its name (WebGL, one shared context, paused when the tab is hidden, still under reduced motion, plain letter when WebGL is missing).
+- **Confirm this step** (`/app/approvals/:id`): facts list, a Starts row and one ref line. The raw request panel is gone.
+- **Connection pages** (Google, Workspace, Slack, mail, Calendar, Outlook, Plunk, social, Z360, GitHub, Cloudflare, search data, app return): one shared kit in `apps/web/src/pages/connection-kit.tsx`.
+  - The hero pill is the only place a status shows. Callouts give the reason once and never repeat a button.
+  - Connected pages use a two-column grid: picks on the left, account card and "Your AI can" on the right.
+  - Every page ends with "More in <group>".
+- Busy form buttons show a spinner and a short doing label.
+
+Behavior, API calls, redirects and error paths are unchanged. Demo data in the artifact (ad stats, Slack channels, the asker's name) is left out where the API has none.
+
+## How to test
+
+- Open each page in light and dark at 1280 px and 375 px.
+- Connect and disconnect a Google service, GitHub (pause by clearing the repository pick) and Plunk.
+- Sign up with a new email, add a second business, accept an invite.
+
+## Follow-ups
+
+- "Sign-in stopped" on the consent flow is drawn by `apps/app/src/connector/consent.ts` and keeps the old look.
+- Add a business still sits outside the app shell (router choice).
+- Move `REFUSAL_TEXT` into a leaf module so the web app can import it instead of repeating the owner callout copy.
+- The single-network social flow (`?network=`) is not restyled yet.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+<!-- codesmith:footer -->
+---
+<sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/665?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
+
+<!-- codesmith:autofix:disabled -->
+<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->
