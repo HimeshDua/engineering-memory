@@ -4,13 +4,43 @@
 
 ## THECMO-214: Fix the Wallet card on Get started credits
 
-- Status: In Progress
+- Status: Change Open
 - Related tasks: None
 - Branch: `fix/thecmo-214-wallet-card`
 - Worktree: `/home/hems/projects/marzigo`
-- Change request: Not opened
+- Change request: github #668 (draft): https://github.com/marzigo/marzigo/pull/668
 - Fixes recorded: 2
-- Updated: 2026-12-09T19:25:22.1275896+05:00
+- Updated: 2026-12-09T19:26:48.5666478+05:00
+
+## THECMO-211-CLEANUP-3: Dedupe Setup, Settings, shell and list states
+
+- Status: Change Open
+- Related tasks: None
+- Branch: `codex/thecmo-211-cleanup-3`
+- Worktree: `/home/hems/projects/marzigo/.worktrees/thecmo-211-cleanup-3`
+- Change request: github #664 (draft): https://github.com/marzigo/marzigo/pull/664
+- Fixes recorded: 0
+- Updated: 2026-12-09T19:26:21.3829233+05:00
+
+## THECMO-211-CLEANUP-2: Dedupe Activity and record details
+
+- Status: Change Open
+- Related tasks: None
+- Branch: `codex/thecmo-211-cleanup-2`
+- Worktree: `/home/hems/projects/marzigo/.worktrees/thecmo-211-cleanup-2`
+- Change request: github #663 (draft): https://github.com/marzigo/marzigo/pull/663
+- Fixes recorded: 0
+- Updated: 2026-12-09T19:26:17.9701080+05:00
+
+## THECMO-211-CLEANUP-1: Remove dead redesign code in Catalog and Connections
+
+- Status: Change Open
+- Related tasks: None
+- Branch: `codex/thecmo-211-cleanup-dead-code`
+- Worktree: `/home/hems/projects/marzigo/.worktrees/thecmo-211-cleanup`
+- Change request: github #662 (draft): https://github.com/marzigo/marzigo/pull/662
+- Fixes recorded: 0
+- Updated: 2026-12-09T19:26:14.0270506+05:00
 
 ## THECMO-211-CLEANUP-5: Share CSS across redesign pages
 
@@ -42,16 +72,6 @@
 - Fixes recorded: 0
 - Updated: 2026-12-09T14:10:53Z
 
-## THECMO-211-CLEANUP-3: Dedupe Setup, Settings, shell and list states
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `codex/thecmo-211-cleanup-3`
-- Worktree: `/home/hems/projects/marzigo/.worktrees/thecmo-211-cleanup-3`
-- Change request: github #664 (draft): https://github.com/marzigo/marzigo/pull/664
-- Fixes recorded: 0
-- Updated: 2026-12-09T14:02:55Z
-
 ## THECMO-213: Remove Skills/:id page from user side
 
 - Status: Change Open
@@ -61,26 +81,6 @@
 - Change request: github #661 (open): https://github.com/marzigo/marzigo/pull/661
 - Fixes recorded: 0
 - Updated: 2026-12-09T13:46:42Z
-
-## THECMO-211-CLEANUP-2: Dedupe Activity and record details
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `codex/thecmo-211-cleanup-2`
-- Worktree: `/home/hems/projects/marzigo/.worktrees/thecmo-211-cleanup-2`
-- Change request: github #663 (draft): https://github.com/marzigo/marzigo/pull/663
-- Fixes recorded: 0
-- Updated: 2026-12-09T13:44:16Z
-
-## THECMO-211-CLEANUP-1: Remove dead redesign code in Catalog and Connections
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `codex/thecmo-211-cleanup-dead-code`
-- Worktree: `/home/hems/projects/marzigo/.worktrees/thecmo-211-cleanup`
-- Change request: github #662 (draft): https://github.com/marzigo/marzigo/pull/662
-- Fixes recorded: 0
-- Updated: 2026-12-09T13:28:41Z
 
 ## THECMO-195-CLOUDFLARE-UI: Clarify connected connector and Cloudflare token screens
 
