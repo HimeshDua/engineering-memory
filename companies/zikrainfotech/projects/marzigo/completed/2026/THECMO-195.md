@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-195",
   "title": "Get started redesign",
-  "status": "in_progress",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "feat/thecmo-195-get-started-redesign",
   "worktree": "/home/hems/projects/marzigo/.worktrees/thecmo-195-get-started",
   "claimId": "10a6de2f-a0aa-4246-afa6-13bccd9665c4",
   "startedAt": "2026-12-07T21:57:10.8621474+05:00",
-  "updatedAt": "2026-12-09T14:36:52.1537791+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-09T15:07:32.8148905+05:00",
+  "completedAt": "2026-12-09T15:07:32.8148905+05:00",
   "fixCount": 5,
   "relatedTaskIds": [],
   "overlapDecision": "New redesign task; PR 642 (Base UI) is its base branch and PR 599 is unrelated; earlier onboarding audit is finished",
@@ -75,6 +75,8 @@ Not established yet.
 - 2026-12-08T18:13:15.7342038+05:00 — Started feat/thecmo-195-app-redesign on top of Activity: redesign every app page one at a time to the Get started and Activity look, each checked by screenshots in light, dark and 375px.
 - 2026-12-08T23:05:28.6881937+05:00 — Himesh asked to merge 650 (Get started) and 651 (Activity) into main; 656 (all-pages redesign) stays open. Main merged into 650 as e6e69f03f (docs logs kept both sides),Library file sheet and uploads card restyled to the shell look on 656 as 891a04988
 - 2026-12-09T14:36:43.8981920+05:00 — Merged origin/main into PR 656 (only docs/decisions.md conflicted: kept D998 follow-up and D1000/D1001), retargeted 656 to main for merge at owner request
+- 2026-12-09T15:07:26.9393394+05:00 — PRs 650 (Getting started and app shell), 651 (Activity) and 656 (remaining app pages) all merged into main; 656 merged 2026-12-09.
+- 2026-12-09T15:07:32.8148905+05:00 — Task closed as completed: PRs 650, 651 and 656 merged into main
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
