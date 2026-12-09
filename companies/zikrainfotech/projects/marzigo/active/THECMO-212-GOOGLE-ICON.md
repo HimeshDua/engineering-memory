@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.worktrees/thecmo-212-google-icon",
   "claimId": "d53e3dbf-148b-4d21-8456-1550e4a1eaf0",
   "startedAt": "2026-12-09T21:15:49.0033536+05:00",
-  "updatedAt": "2026-12-09T21:17:03.0393024+05:00",
+  "updatedAt": "2026-12-09T21:17:18.4307446+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -34,7 +34,7 @@ Not recorded yet.
 
 ## Root cause
 <!-- engineering-memory:root-cause:start -->
-Not established yet.
+auth.module.css sized only svg inside .wide buttons; AppLogo renders the Google logo as an img, so it drew at the SVG file size.
 <!-- engineering-memory:root-cause:end -->
 
 ## Decisions
