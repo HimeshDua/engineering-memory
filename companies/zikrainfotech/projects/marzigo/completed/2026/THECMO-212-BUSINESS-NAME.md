@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-212-BUSINESS-NAME",
   "title": "Sign-up business step starts with an empty name",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "fix/thecmo-212-business-name",
   "worktree": "/home/hems/projects/marzigo/.worktrees/thecmo-212-business-name",
   "claimId": "6e78e55d-ec95-4f25-b842-0a93e5fe093b",
   "startedAt": "2026-12-09T21:26:05.1078425+05:00",
-  "updatedAt": "2026-12-09T16:59:18Z",
-  "completedAt": null,
+  "updatedAt": "2026-12-09T17:30:55Z",
+  "completedAt": "2026-12-09T17:30:55Z",
   "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "Only the sign-up name field's starting value changes; no other task edits business-form.tsx",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "671",
     "url": "https://github.com/marzigo/marzigo/pull/671",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "fix/thecmo-212-business-name",
     "title": "THECMO-212: Start the sign-up business name empty",
-    "updatedAt": "2026-12-09T16:59:18Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-09T17:30:59Z",
+    "mergedAt": "2026-12-09T17:30:55Z",
+    "closedAt": "2026-12-09T17:30:55Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -73,6 +73,7 @@ BusinessForm prefilled the sign-up name guess (My business), so Save was enabled
 <!-- engineering-memory:progress:start -->
 - 2026-12-09T21:26:05.1078425+05:00 — Task claimed.
 - 2026-12-09T21:59:56.2481425+05:00 — Marked ready; merging with a merge commit once the check job passes, at the owner's request
+- 2026-12-09T17:30:55Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -113,7 +114,6 @@ Card 06 names the first business from the email domain. This change keeps that n
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1799426821&installation_model_id=444514&pr_number=671&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F671&variant=test_this_pr&signature=b1c562956fea54d420d263a510d25886a33f0eea4302905db319bb21e507d312"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-test-this-pr-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-test-this-pr-v2-light.svg"><img alt="Test this PR" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-test-this-pr-v2-dark-3x.png" width="114" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/671?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
