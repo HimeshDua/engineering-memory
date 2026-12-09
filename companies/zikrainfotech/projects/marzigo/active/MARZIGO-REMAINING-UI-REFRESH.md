@@ -11,7 +11,7 @@
   "worktree": "/home/hems/.codex/worktrees/remaining-ui-refresh/marzigo",
   "claimId": "cfe8d1b5-50c0-4d29-be65-6a5b528d2f40",
   "startedAt": "2026-12-09T16:07:22.2165961+05:00",
-  "updatedAt": "2026-12-09T16:08:48.5255147+05:00",
+  "updatedAt": "2026-12-09T16:33:36.4244846+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Mapped the remaining Marzigo customer screens and preserved the branch for the visual refresh. Implementation is waiting for access to the required Claude Opus provider.
+Refreshed Marzigo customer screens outside the first app redesign, and published a private walkthrough of the updated design.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -55,6 +55,7 @@ No fixes recorded yet.
 ## Verification performed
 <!-- engineering-memory:verification:start -->
 - Three read-only source reviews covered the 23 app routes, overlays and fallback states, public Worker pages, and marketing routes at 399d9dd9e. No app code changed and no tests ran.
+- Local b2d0e7d66 passed targeted Biome, package and test typechecks, and 312 focused tests. The private stageshow passed 224 browser combinations and final phone crop checks. Full product e2e was not run.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff

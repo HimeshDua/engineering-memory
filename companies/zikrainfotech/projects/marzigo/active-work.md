@@ -10,7 +10,17 @@
 - Worktree: `/home/hems/.codex/worktrees/remaining-ui-refresh/marzigo`
 - Change request: Not opened
 - Fixes recorded: 0
-- Updated: 2026-12-09T16:08:48.5255147+05:00
+- Updated: 2026-12-09T16:33:36.4244846+05:00
+
+## THECMO-195-CLOUDFLARE-UI: Clarify connected connector and Cloudflare token screens
+
+- Status: In Progress
+- Related tasks: None
+- Branch: `codex/cloudflare-connected-preview`
+- Worktree: `/home/hems/.codex/worktrees/cloudflare-connected-preview/marzigo`
+- Change request: Not opened
+- Fixes recorded: 0
+- Updated: 2026-12-09T16:28:44.1128035+05:00
 
 ## THECMO-210: Verify email shares of Marzigo
 
@@ -20,7 +30,7 @@
 - Worktree: `/home/hems/.codex/worktrees/thecmo-210-auth-email-errors/marzigo`
 - Change request: Not opened
 - Fixes recorded: 0
-- Updated: 2026-12-09T16:07:31.9878407+05:00
+- Updated: 2026-12-09T16:11:42.0340231+05:00
 
 ## THECMO-211: DeDupe the codebase of merged Redesigned UI/UX
 
