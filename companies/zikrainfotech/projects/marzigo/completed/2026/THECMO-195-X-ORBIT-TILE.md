@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-195-X-ORBIT-TILE",
   "title": "Fill the X tile in the Getting started accounts orbit",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "fix/thecmo-195-x-orbit-tile",
   "worktree": "/home/hems/projects/marzigo/.worktrees/thecmo-195-x-orbit-tile",
   "claimId": "aae6af53-50cf-4c84-9543-5fd011cdce20",
   "startedAt": "2026-12-09T21:51:02.9957581+05:00",
-  "updatedAt": "2026-12-09T16:59:21Z",
-  "completedAt": null,
+  "updatedAt": "2026-12-09T17:20:42Z",
+  "completedAt": "2026-12-09T17:20:42Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "One color fallback in illustrations.tsx; no open task edits the accounts orbit",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "672",
     "url": "https://github.com/marzigo/marzigo/pull/672",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "fix/thecmo-195-x-orbit-tile",
     "title": "THECMO-195: Fill the X tile in the Getting started accounts orbit",
-    "updatedAt": "2026-12-09T16:59:21Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-09T17:26:39Z",
+    "mergedAt": "2026-12-09T17:20:42Z",
+    "closedAt": "2026-12-09T17:20:42Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -72,6 +72,7 @@ No fixes recorded yet.
 <!-- engineering-memory:progress:start -->
 - 2026-12-09T21:51:02.9957581+05:00 — Task claimed.
 - 2026-12-09T22:00:02.7013728+05:00 — Marked ready; merging with a merge commit once the check job passes, at the owner's request
+- 2026-12-09T17:20:42Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -97,7 +98,6 @@ No fixes recorded yet.
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1799427258&installation_model_id=444514&pr_number=672&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F672&variant=proof_this_pr&signature=358125853e5091ba20d0454c1be611d71eaeba88d6d2ca353dfd1b0fe5deb3fb"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-proof-this-pr-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-proof-this-pr-v2-light.svg"><img alt="Proof this PR" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-proof-this-pr-v2-dark-3x.png" width="121" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/672?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
