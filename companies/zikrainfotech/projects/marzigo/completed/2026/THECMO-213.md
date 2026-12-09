@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-213",
   "title": "Remove Skills/:id page from user side",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "web/thecmo-213-remove-skill-page",
   "worktree": "/home/hems/projects/marzigo/.worktrees/thecmo-213-remove-skill-page",
   "claimId": "b5a20ed0-6aec-4a9c-aa59-3b91a3fa1d1f",
   "startedAt": "2026-12-09T18:02:10.1152681+05:00",
-  "updatedAt": "2026-12-09T18:22:37.4409841+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-09T15:02:19Z",
+  "completedAt": "2026-12-09T15:02:19Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "THECMO-212 is the design-only artifact; this removes the live /skills/:name page and API in code. MARZIGO-REMOVE-SKILL-PAGE is the same work, closed as superseded.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "661",
     "url": "https://github.com/marzigo/marzigo/pull/661",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "web/thecmo-213-remove-skill-page",
     "title": "THECMO-213: Remove the skill page from the owner side",
-    "updatedAt": "2026-12-09T13:08:18Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-09T15:02:23Z",
+    "mergedAt": "2026-12-09T15:02:19Z",
+    "closedAt": "2026-12-09T15:02:19Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Not recorded yet.
+Owners no longer see skills in the web app: /app/skills/<name> opens the Catalog and the skill detail API is gone.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -72,6 +72,9 @@ No fixes recorded yet.
 <!-- engineering-memory:progress:start -->
 - 2026-12-09T18:02:10.1152681+05:00 — Task claimed.
 - 2026-12-09T18:22:37.4409841+05:00 — PR 661 draft: check job green (13m44s). Preview, e2e and MCP Inspector skip on drafts. Not merged.
+- 2026-12-09T19:48:05.0467715+05:00 — Main merged into the branch to clear a docs/progress.md conflict (head 6cfabfab). Check job, Preview and MCP Inspector passed; e2e hit its 45 min limit with failures in auth, memory, wallet and onboarding areas this PR does not touch. Merged on the green check job per Himesh rule.
+- 2026-12-09T20:01:47.5579289+05:00 — Second main merge (catalog cleanup overlap: took main and re-removed the ToolSheet skills list). Check job green on ebec3c61; merging.
+- 2026-12-09T15:02:19Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -108,7 +111,6 @@ No release note needed beyond the decision: the page had no link in the app.
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1799413698&installation_model_id=444514&pr_number=661&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F661&variant=prove_it_works&signature=67f45fd5d3f17ed7cc31fedfd06784c52f949f61aa744783c48f623dbe9b1ada"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-light.svg"><img alt="Prove it works" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark-3x.png" width="129" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/661?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
