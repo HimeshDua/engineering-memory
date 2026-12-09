@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-211",
   "title": "DeDupe the codebase of merged Redesigned UI/UX",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "codex/thecmo-195-dedupe",
   "worktree": "/home/hems/.codex/worktrees/thecmo-195-dedupe/marzigo",
   "claimId": "0ab6456d-f320-458c-a11b-0fbac6559ed8",
   "startedAt": "2026-12-09T15:40:12.8299197+05:00",
-  "updatedAt": "2026-12-09T15:59:20.6581663+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-09T13:24:29Z",
+  "completedAt": "2026-12-09T13:24:29Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "The owner assigned THECMO-211 to the local dedupe follow-up to merged PR 656. The provisional record will be superseded and this record will be bound to the existing feature worktree.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "659",
     "url": "https://github.com/marzigo/marzigo/pull/659",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "codex/thecmo-195-dedupe",
     "title": "THECMO-211: Deduplicate the merged app redesign",
-    "updatedAt": "2026-12-09T10:58:51Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-09T13:24:33Z",
+    "mergedAt": "2026-12-09T13:24:29Z",
+    "closedAt": "2026-12-09T13:24:29Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -72,6 +72,8 @@ No fixes recorded yet.
 - The full check was stopped after failures in untouched backend suites. The parser timing test also exceeded its 15-second limit on the unchanged baseline. No Preview check has run because the branch is local.
 - Final local end-to-end rerun after stopping the full suite: 4 failed | 12 passed | 14 skipped (30).
 - The four originally failing browser cases now pass locally. Targeted app, web and tests type checks, Biome and contracts passed. Later e2e found existing accessibility failures on Connections counts and Forms copy buttons.
+- The ready-for-review CI run passed typecheck, lint, tests, build, Preview and MCP Inspector. Preview e2e reported 128 passed, 13 failed, and 47 skipped across Catalog, Connections, Library and Forms. PR 659 remains open because e2e failed.
+- The browser follow-up fixed chip contrast, copy button labels, Connections loading and stale selectors, and the Library share field locator. Targeted Chromium tests and axe probes passed. Resolved both documentation conflicts while preserving the entries from main and this branch.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -79,6 +81,8 @@ No fixes recorded yet.
 - 2026-12-09T15:40:12.8299197+05:00 — Task claimed.
 - 2026-12-09T15:40:34.7423296+05:00 — Task rebound: The owner assigned THECMO-211 to work already isolated on codex/thecmo-195-dedupe.
 - 2026-12-09T15:42:14.0074787+05:00 — Implementation is local on codex/thecmo-195-dedupe, based on main at 399d9dd9e. The diff is for review before push or PR creation.
+- 2026-12-09T17:13:16.2551923+05:00 — Task resumed.
+- 2026-12-09T13:24:29Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -103,7 +107,6 @@ No fixes recorded yet.
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1799405931&installation_model_id=444514&pr_number=659&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F659&variant=test_this_pr&signature=6788bbd9099d183098e9895667e3494ee1957ebf37c15010c9690a98ef9e0485"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-test-this-pr-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-test-this-pr-v2-light.svg"><img alt="Test this PR" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-test-this-pr-v2-dark-3x.png" width="114" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/659?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->

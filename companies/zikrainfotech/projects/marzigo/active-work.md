@@ -8,9 +8,9 @@
 - Related tasks: None
 - Branch: `web/thecmo-213-remove-skill-page`
 - Worktree: `/home/hems/projects/marzigo/.worktrees/thecmo-213-remove-skill-page`
-- Change request: github #661 (draft): https://github.com/marzigo/marzigo/pull/661
+- Change request: github #661 (open): https://github.com/marzigo/marzigo/pull/661
 - Fixes recorded: 0
-- Updated: 2026-12-09T18:22:37.4409841+05:00
+- Updated: 2026-12-09T13:23:25Z
 
 ## THECMO-211-CLEANUP-1: Remove dead redesign code in Catalog and Connections
 
@@ -21,16 +21,6 @@
 - Change request: github #662 (draft): https://github.com/marzigo/marzigo/pull/662
 - Fixes recorded: 0
 - Updated: 2026-12-09T13:14:46Z
-
-## THECMO-211: DeDupe the codebase of merged Redesigned UI/UX
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `codex/thecmo-195-dedupe`
-- Worktree: `/home/hems/.codex/worktrees/thecmo-195-dedupe/marzigo`
-- Change request: github #659 (open): https://github.com/marzigo/marzigo/pull/659
-- Fixes recorded: 0
-- Updated: 2026-12-09T13:01:11Z
 
 ## THECMO-212: Redesign Remaining Pages of Marzigo
 
