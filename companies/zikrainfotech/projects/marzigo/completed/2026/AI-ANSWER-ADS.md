@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "AI-ANSWER-ADS",
   "title": "Ads skills: plan ads in Copilot and Google AI answers",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "skills/ai-answer-ads",
   "worktree": "/home/hems/projects/marzigo/.worktrees/ai-answer-ads",
   "claimId": "646691b8-ad69-4969-966b-d31b44164175",
   "startedAt": "2026-12-10T21:10:45.3085933+05:00",
-  "updatedAt": "2026-12-10T21:17:54.1479077+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-10T17:31:28Z",
+  "completedAt": "2026-12-10T17:31:28Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "PR 675 is Marzigo's own ChatGPT ad tracking and landing pages, no skill files; THECMO-218 merged in PR 682 and covered ChatGPT only; this task adds Copilot and Google AI answer placements to the ads skills",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "690",
     "url": "https://github.com/marzigo/marzigo/pull/690",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "skills/ai-answer-ads",
     "title": "AI-ANSWER-ADS: Plan ads in Google AI answers, Copilot and Alexa for Shopping",
-    "updatedAt": "2026-12-10T16:17:00Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-10T17:31:29Z",
+    "mergedAt": "2026-12-10T17:31:28Z",
+    "closedAt": "2026-12-10T17:31:28Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -72,6 +72,8 @@ No fixes recorded yet.
 <!-- engineering-memory:progress:start -->
 - 2026-12-10T21:10:45.3085933+05:00 — Task claimed.
 - 2026-12-10T21:17:24.3627317+05:00 — Draft PR 690 open; waiting on CI check job and owner review
+- 2026-12-10T22:31:11.5304770+05:00 — Merged main (log conflicts), decision renumbered D1051 to D1058; merging PR 690 on the green check job, Preview and e2e not run
+- 2026-12-10T17:31:28Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -85,7 +87,7 @@ No fixes recorded yet.
 - **Amazon Alexa for Shopping (once Rufus):** sponsored ads show there with no setup; US Sponsored Products and Brands also show as suggested questions.
 - **Perplexity, the Gemini app, Meta AI, Claude:** no ads in their answers. The skill says so and offers `ai-visibility`.
 
-Also: `ads.edit` in the tools line and table, version 1.7.0, a content eval, D1051, a progress line. No routing words change (description is at its 400 character limit; D1036 keeps platform names out of `when_to_use`).
+Also: `ads.edit` in the tools line and table, version 1.7.0, a content eval, D1058, a progress line. No routing words change (description is at its 400 character limit; D1036 keeps platform names out of `when_to_use`).
 
 Sources, read 2026-12-10: Google Ads help 16297775 and the AI Mode ads post (2026-10-28); Microsoft Advertising blog (2025-07, 2026-04, 2026-08); Amazon Ads agentic shopping news (2026-06-11) and prompts GA (2026-03-10); Anthropic "Claude is a space to think" (2026-02-04).
 
@@ -113,11 +115,4 @@ One read-only Codex review (gpt-6.2-sol, medium). All five findings were checked
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
-<!-- codesmith:footer -->
----
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1799511420&installation_model_id=444514&pr_number=690&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F690&variant=show_it_working&signature=fc5eda07a359450be3d714dfa9c6447326c5f9c8259659b6ccccb3795fc7cd46"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-light.svg"><img alt="Show it working" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark-3x.png" width="140" height="28"></picture></a>
-<sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/690?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
-
-<!-- codesmith:autofix:disabled -->
-<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->
