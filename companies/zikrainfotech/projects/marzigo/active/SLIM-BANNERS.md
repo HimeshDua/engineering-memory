@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.worktrees/slim-banners",
   "claimId": "3b7ddddd-2705-494f-ac51-919addd57024",
   "startedAt": "2026-12-10T17:16:09.7339843+05:00",
-  "updatedAt": "2026-12-10T17:42:29.5295734+05:00",
+  "updatedAt": "2026-12-10T17:43:03.1995675+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -34,7 +34,7 @@ Not recorded yet.
 
 ## Root cause
 <!-- engineering-memory:root-cause:start -->
-Not established yet.
+The Contacts banner window treated a missing person as loading, so a filter matching nobody showed the skeleton forever. It now reads the unfiltered first page.
 <!-- engineering-memory:root-cause:end -->
 
 ## Decisions
