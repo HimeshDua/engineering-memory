@@ -4,13 +4,13 @@
 
 ## COMPOSIO-DRIVE-FILEID: Fix Composio Drive metadata argument name
 
-- Status: In Progress
+- Status: Change Open
 - Related tasks: None
 - Branch: `fix/composio-drive-file-id`
 - Worktree: `/home/hems/projects/marzigo/.claude/worktrees/stoic-torvalds-4354f6`
-- Change request: Not opened
+- Change request: github #683 (draft): https://github.com/marzigo/marzigo/pull/683
 - Fixes recorded: 1
-- Updated: 2026-12-10T17:01:39.5903335+05:00
+- Updated: 2026-12-10T12:05:38Z
 
 ## ACTIVITY-POLISH-UI: Activity page polish
 
