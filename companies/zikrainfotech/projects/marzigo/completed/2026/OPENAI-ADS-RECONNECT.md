@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "OPENAI-ADS-RECONNECT",
   "title": "OpenAI ads reconnect keeps the same account",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "fix/openai-ads-reconnect",
   "worktree": "/home/hems/projects/marzigo/.worktrees/openai-reconnect",
   "claimId": "e0b4156d-195e-472a-a0ff-08de66619c4d",
   "startedAt": "2026-12-10T04:36:13.5227936+05:00",
-  "updatedAt": "2026-12-10T05:25:31.9101922+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-10T00:25:38Z",
+  "completedAt": "2026-12-10T00:25:38Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Follow-up fixes from the PR 676 UX review, separate files from other work",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "681",
     "url": "https://github.com/marzigo/marzigo/pull/681",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "fix/openai-ads-reconnect",
     "title": "OpenAI ads: a reconnect keeps the same ad account",
-    "updatedAt": "2026-12-09T23:54:02Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-10T00:30:22Z",
+    "mergedAt": "2026-12-10T00:25:38Z",
+    "closedAt": "2026-12-10T00:25:38Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -72,6 +72,7 @@ No fixes recorded yet.
 <!-- engineering-memory:progress:start -->
 - 2026-12-10T04:36:13.5227936+05:00 — Task claimed.
 - 2026-12-10T04:53:26.5984052+05:00 — Task resumed.
+- 2026-12-10T00:25:38Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -98,7 +99,6 @@ Zernio's docs: "Reposting a rotated key for the same ad account updates the conn
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1799452400&installation_model_id=444514&pr_number=681&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F681&variant=prove_it_works&signature=7c533d68466d770280827a7084d127f2932228fb963ad0af79e195ce8831449f"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-light.svg"><img alt="Prove it works" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark-3x.png" width="129" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/681?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
