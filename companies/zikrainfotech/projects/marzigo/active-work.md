@@ -12,16 +12,6 @@
 - Fixes recorded: 0
 - Updated: 2026-12-11T01:32:52.6491143+05:00
 
-## SHARE-SANDBOX-LINKS: Shared pages: links to sites like Drive open blocked, embedded media fails
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `fix/share-sandbox-links`
-- Worktree: `/home/hems/projects/marzigo/.worktrees/share-sandbox-links`
-- Change request: github #694 (draft): https://github.com/marzigo/marzigo/pull/694
-- Fixes recorded: 2
-- Updated: 2026-12-10T20:17:31Z
-
 ## THECMO-228: Issues team found with Marzigo
 
 - Status: In Progress

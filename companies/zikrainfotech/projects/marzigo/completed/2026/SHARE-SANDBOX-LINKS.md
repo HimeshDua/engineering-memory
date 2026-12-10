@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "SHARE-SANDBOX-LINKS",
   "title": "Shared pages: links to sites like Drive open blocked, embedded media fails",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "fix/share-sandbox-links",
   "worktree": "/home/hems/projects/marzigo/.worktrees/share-sandbox-links",
   "claimId": "2e05a5e7-e9d4-456a-93e1-d1808b24c010",
   "startedAt": "2026-12-11T00:57:00.1143668+05:00",
-  "updatedAt": "2026-12-10T20:17:31Z",
-  "completedAt": null,
+  "updatedAt": "2026-12-10T20:37:21Z",
+  "completedAt": "2026-12-10T20:37:21Z",
   "fixCount": 2,
   "relatedTaskIds": [],
   "overlapDecision": "No open branch or PR touches share/headers.ts, library/mime.ts or share/viewer.ts; matches are keyword-only",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "694",
     "url": "https://github.com/marzigo/marzigo/pull/694",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "fix/share-sandbox-links",
     "title": "Fix new-tab links and Drive media on shared pages",
-    "updatedAt": "2026-12-10T20:17:31Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-10T20:37:24Z",
+    "mergedAt": "2026-12-10T20:37:21Z",
+    "closedAt": "2026-12-10T20:37:21Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -74,6 +74,7 @@ New tabs from a shared page kept the CSP sandbox, and Drive (COOP same-origin-al
 <!-- engineering-memory:progress:start -->
 - 2026-12-11T00:57:00.1143668+05:00 — Task claimed.
 - 2026-12-11T01:09:57.4260050+05:00 — Codex astra high review found real regex gaps (fixed) and an opener risk (accepted, D1059); draft PR 694 open.
+- 2026-12-10T20:37:21Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -112,7 +113,6 @@ No release note: nothing new to announce, two broken behaviours fixed.
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1799525382&installation_model_id=444514&pr_number=694&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F694&variant=show_it_working&signature=61dad90e6066bb8d4df0c06c2dcea9efd0a5dee973dcaefc5044740a37a323a5"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-light.svg"><img alt="Show it working" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark-3x.png" width="140" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/694?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
