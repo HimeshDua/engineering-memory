@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "COMPOSIO-DRIVE-FILEID",
   "title": "Fix Composio Drive metadata argument name",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "fix/composio-drive-file-id",
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/stoic-torvalds-4354f6",
   "claimId": "e6dd198f-3926-49f9-853e-b868aaff30c1",
   "startedAt": "2026-12-10T16:54:56.6375001+05:00",
-  "updatedAt": "2026-12-10T12:05:38Z",
-  "completedAt": null,
+  "updatedAt": "2026-12-10T12:23:53Z",
+  "completedAt": "2026-12-10T12:23:53Z",
   "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "PR 537 is website edits; matched branches and old tasks do not touch Composio Drive argument names",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "683",
     "url": "https://github.com/marzigo/marzigo/pull/683",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "fix/composio-drive-file-id",
     "title": "Send fileId to Composio's Drive folder check",
-    "updatedAt": "2026-12-10T12:05:38Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-10T12:23:56Z",
+    "mergedAt": "2026-12-10T12:23:53Z",
+    "closedAt": "2026-12-10T12:23:53Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -50,7 +50,7 @@ composioDriveHasFolder sent file_id to GOOGLEDRIVE_GET_FILE_METADATA; the Compos
 
 ## Decisions
 <!-- engineering-memory:decisions:start -->
-- None recorded.
+- Made the MSW fakes refuse a Drive call without the toolkit argument name, so a looser fake cannot hide a wrong name again.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -60,12 +60,13 @@ composioDriveHasFolder sent file_id to GOOGLEDRIVE_GET_FILE_METADATA; the Compos
 
 ## Affected behavior and files
 <!-- engineering-memory:affected:start -->
-- None recorded.
+- packages/adapters/composio/drive.ts,packages/testing/src/handlers/composio.ts,packages/testing/src/handlers/cloud-drive.ts,packages/adapters/test/composio-workspace.test.ts
 <!-- engineering-memory:affected:end -->
 
 ## Verification performed
 <!-- engineering-memory:verification:start -->
 - adapters composio-workspace test 13 pass (failed first with old name); app workspace-google-composio, library-import, drive-accounts, apps, connections-page 127 pass; jobs library-import 7 pass; tsc adapters and testing clean; biome clean on 4 files.,Prod usage DB read-only: workspace.drive_save 8 ok, 12 needs_approval, 9 refused; no error rows yet.
+- Codex gpt-6.2-sol high read-only review of d10f0a432: no findings (noted parent_id untested; no caller passes it, left as is).
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -73,6 +74,8 @@ composioDriveHasFolder sent file_id to GOOGLEDRIVE_GET_FILE_METADATA; the Compos
 - 2026-12-10T16:54:56.6375001+05:00 — Task claimed.
 - 2026-12-10T16:55:13.0631197+05:00 — Task rebound: Desktop session edits only its own worktree; planned path was never created
 - 2026-12-10T17:01:39.5903335+05:00 — Committed d10f0a432 on fix/composio-drive-file-id; not pushed, no PR yet.
+- 2026-12-10T17:24:06.1337908+05:00 — Check job green on d10f0a432; merged PR 683 with a merge commit (0ca92f935). Preview, e2e and MCP Inspector did not run before merge.
+- 2026-12-10T12:23:53Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -112,7 +115,6 @@ None.
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1799496338&installation_model_id=444514&pr_number=683&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F683&variant=test_this_pr&signature=abbe60d77072069e302b3d17f2c27e27cf225f209b41e8fbd98691715b4261a1"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-test-this-pr-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-test-this-pr-v2-light.svg"><img alt="Test this PR" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-test-this-pr-v2-dark-3x.png" width="114" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/683?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
