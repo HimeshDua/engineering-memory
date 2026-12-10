@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "APP-PAGE-CONNECT-GAPS",
   "title": "App page connect gaps: Meta Page pick, Shopify cancel, Klaviyo duplicate, Cloudflare",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "ui/app-page-connect-gaps",
   "worktree": "/home/hems/projects/marzigo/.worktrees/app-page-gaps",
   "claimId": "3025e9a8-66c4-4783-9070-6dfdf22cb3f8",
   "startedAt": "2026-12-10T04:35:59.8502895+05:00",
-  "updatedAt": "2026-12-10T05:08:52.4954833+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-10T00:08:59Z",
+  "completedAt": "2026-12-10T00:08:59Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Follow-up fixes from the PR 676 UX review, separate files from other work",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "680",
     "url": "https://github.com/marzigo/marzigo/pull/680",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "ui/app-page-connect-gaps",
     "title": "Connections app page: Meta Page pick, Shopify cancel, duplicate destination link, both Cloudflare ways",
-    "updatedAt": "2026-12-09T23:53:59Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-10T00:18:10Z",
+    "mergedAt": "2026-12-10T00:08:59Z",
+    "closedAt": "2026-12-10T00:08:59Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -72,6 +72,7 @@ No fixes recorded yet.
 <!-- engineering-memory:progress:start -->
 - 2026-12-10T04:35:59.8502895+05:00 — Task claimed.
 - 2026-12-10T04:52:26.7625481+05:00 — Task resumed.
+- 2026-12-10T00:08:59Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -98,7 +99,6 @@ Stacked on #678. It retargets to main once #678 merges.
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1799452341&installation_model_id=444514&pr_number=680&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F680&variant=proof_this_pr&signature=269964b686b4c6e8af5d96930101a05d7389fba783d19be92637a47fe049bde1"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-proof-this-pr-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-proof-this-pr-v2-light.svg"><img alt="Proof this PR" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-proof-this-pr-v2-dark-3x.png" width="121" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/680?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
