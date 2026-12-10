@@ -11,9 +11,9 @@
   "worktree": "/home/hems/projects/marzigo/.worktrees/layout-jitter",
   "claimId": "d1770820-b910-4a74-bc16-bb582b80873c",
   "startedAt": "2026-12-10T17:18:03.8076114+05:00",
-  "updatedAt": "2026-12-10T17:30:09.8810119+05:00",
+  "updatedAt": "2026-12-10T17:54:59.9364984+05:00",
   "completedAt": null,
-  "fixCount": 1,
+  "fixCount": 2,
   "relatedTaskIds": [],
   "overlapDecision": "Overlaps are link flush, website edits, ChatGPT ads and Composio Drive PRs; none touch the web app shell layout",
   "changeRequest": null
@@ -45,6 +45,7 @@ The desktop page canvas .app-shell-main scrolls with overflow-y auto and no scro
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
 1. scrollbar-gutter stable on .app-shell-main (desktop) and on html in the narrow layout, painted with --shell-page (D1052),Regression test apps/web/src/components/shell/app-shell-css.test.ts
+2. Review fix 81a3746d9: dropped the narrow root gutter; Chrome paints an empty root gutter outside fixed backdrops, so short pages showed an undimmed strip
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -55,6 +56,7 @@ The desktop page canvas .app-shell-main scrolls with overflow-y auto and no scro
 ## Verification performed
 <!-- engineering-memory:verification:start -->
 - Local probe (Chrome, inset scrollbars, 1440x900): canvas width flipped 1168/1153 px on Contacts filters and Activity load before; stayed 1153 px after, layout shift on Activity 0.0204 to 0.0009,Web tsc, web vitest 85 files 678 tests, Biome on changed files (4 pre-existing CSS warnings)
+- At 820 px, short page, Menu open: backdrop spans 820 px and the edge pixel matches the dim; long page keeps the Base UI strip seen on main
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
