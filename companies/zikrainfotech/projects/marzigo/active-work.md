@@ -4,23 +4,23 @@
 
 ## THECMO-243: Tools Refusing input they could have accepted
 
-- Status: In Progress
+- Status: Change Open
 - Related tasks: None
 - Branch: `fix/thecmo-243-input-repair`
 - Worktree: `/home/hems/projects/marzigo/.worktrees/thecmo-243`
-- Change request: Not opened
-- Fixes recorded: 1
-- Updated: 2026-12-11T22:52:57.2364942+05:00
+- Change request: github #711 (draft): https://github.com/marzigo/marzigo/pull/711
+- Fixes recorded: 2
+- Updated: 2026-12-11T23:23:49.7220646+05:00
 
 ## SEO-BACKLINK-LOST-FLAG: Show whether each backlink is lost
 
-- Status: In Progress
+- Status: Change Open
 - Related tasks: None
 - Branch: `seo/backlink-lost-flag`
 - Worktree: `/home/hems/projects/marzigo/.worktrees/seo-backlink-lost-flag`
-- Change request: Not opened
+- Change request: github #710 (draft): https://github.com/marzigo/marzigo/pull/710
 - Fixes recorded: 0
-- Updated: 2026-12-11T22:48:53.3407353+05:00
+- Updated: 2026-12-11T18:14:50Z
 
 ## THECMO-231: Z360 video limit issue - billing
 
