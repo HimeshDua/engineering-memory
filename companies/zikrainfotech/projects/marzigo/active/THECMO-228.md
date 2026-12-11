@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.worktrees/thecmo-228-umbrella",
   "claimId": "deca13a8-660d-4eef-b8e7-432abf714e41",
   "startedAt": "2026-12-10T22:09:31.8221798+05:00",
-  "updatedAt": "2026-12-11T01:08:33.0097421+05:00",
+  "updatedAt": "2026-12-11T05:39:34.3622018+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -64,6 +64,7 @@ No fixes recorded yet.
 - 2026-12-10T22:10:58.8324850+05:00 — Audit done and plan written; SITE-GITHUB-GUARD and SITE-PROOF-VALUES claimed with worktrees in .worktrees/ and being built by Opus high workers.
 - 2026-12-10T22:12:07.8677503+05:00 — Problem 8 (403 rate limit vs access, garbled wording) fixed by the THECMO-219 session in PR 686 commit 337de42da; covered when PR 686 merges.,Ticket THECMO-228 holds the audit; code runs in SITE-GITHUB-GUARD (fix/site-github-guard) and SITE-PROOF-VALUES (fix/site-proof-values).
 - 2026-12-10T22:38:08.7939488+05:00 — Parallel fix branches started 2026-12-10 (Himesh asked to fix every issue at once): site-search D1060, auto-report D1061, skills D1062, add-image D1063, unsupported-options D1064, klaviyo D1065, wordpress-connect D1066; guard D1058 and proof-values D1059 already running.,Queued after proof-values lands: proof head and base binding, repeated edits, large drafts, stuck publishing drafts; after the guard lands: cloudflare.run guard for linked sites.
+- 2026-12-11T05:39:34.3622018+05:00 — All 10 PRs merged (695 to 704); released v0.2.89 (fixes) and v0.2.90 (image tool); v0.2.91 (skill) releasing.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
