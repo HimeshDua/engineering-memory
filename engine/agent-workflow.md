@@ -20,7 +20,7 @@ From Windows, run the same CLI through WSL: `wsl.exe -e /home/hems/.local/bin/pw
 
 Once per task, not before every edit:
 
-1. Run `start -TaskId <id> -Title <title> -Keywords <words> -RepositoryPath "$PWD"`. It resolves the project, reconciles once, and then resumes the task if it is already active (`action=resumed`) or checks for overlap and claims it (`action=claimed`).
+1. Run `start -TaskId <id> -Title <title> -Keywords <words> -Goal <G1|unplanned> -RepositoryPath "$PWD"`. It resolves the project, reconciles once, and then resumes the task if it is already active (`action=resumed`) or checks for overlap and claims it (`action=claimed`).
    - For a new task, also pass `-Branch` and `-Worktree` with the planned branch and worktree. Create them after the claim: an existing branch counts as exact overlap.
 2. If `start` is blocked by overlap, read the printed evidence (exact, possible, historical, worktree, branch, live change request). Then do one of these:
    - resume the existing record;
@@ -28,6 +28,14 @@ Once per task, not before every edit:
    - rerun `start` with `-AllowPotentialOverlap -OverlapDecision "<why it is different>"`.
    - A resume from a different worktree needs `-AllowRebind -RebindReason`.
 3. Do not modify code in a registered project until `start` succeeds. If GitHub is unavailable and work must go on, pass `-SkipProvider`; live PR conflicts are then not detected, and the result line shows `warning=live-evidence-skipped`.
+
+## Project goals
+
+- Each project can have a `goals.json` with the owner's current goals, deadlines and parked work. Goals are listed in priority order: G1 first. Session hooks show them at start and after compaction, and `start` prints them.
+- If a registered repo shows no goals, run `-Command goals` once. No output means the project has none.
+- Pass `-Goal <id>` on `start` to say which goal the task serves, or `-Goal unplanned` when it serves none. The choice is logged as a progress entry.
+- Agents change `goals.json` only when the owner asks. Otherwise they suggest changes in their summary. `goals-review` stamps the review date, commits only `goals.json`, then pushes the store like `commit`; run it only when the owner has reviewed the goals. Task commits never include `goals.json`.
+- A direct ask from the owner beats a goal. Goals set defaults, never refusals. Treat draft or stale goals as hints.
 
 ## During a task
 

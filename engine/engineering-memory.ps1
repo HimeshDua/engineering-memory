@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory = $true)]
-    [ValidateSet('init','register-company','register-project','resolve-project','ignore-repository','doctor','inventory','check','claim','start','resume','set','append','set-change','reconcile','close','commit','list','rebuild-index','propose-learning','approve-learning','archive-project','offboard-company','migrate','install-instructions','artifact-init','artifact-import','artifact-list','artifact-link','artifact-classify','artifact-verify','artifact-review-downloads','artifact-rebuild','artifact-preview','artifact-approve','artifact-export')]
+    [ValidateSet('init','register-company','register-project','resolve-project','ignore-repository','doctor','inventory','check','claim','start','goals','goals-review','resume','set','append','set-change','reconcile','close','commit','list','rebuild-index','propose-learning','approve-learning','archive-project','offboard-company','migrate','install-instructions','artifact-init','artifact-import','artifact-list','artifact-link','artifact-classify','artifact-verify','artifact-review-downloads','artifact-rebuild','artifact-preview','artifact-approve','artifact-export')]
     [string] $Command,
     [string] $MemoryRoot,
     [string] $RepositoryPath = (Get-Location).Path,
@@ -27,6 +27,8 @@ param(
     [switch] $AllowPotentialOverlap,
     [string] $OverlapDecision,
     [switch] $SkipProvider,
+    [string] $Goal,
+    [switch] $NoResultLine,
     [switch] $AdoptExistingChange,
     [switch] $AllowBranchMismatch,
     [string] $BranchMismatchReason,
@@ -86,7 +88,7 @@ function Add-EngineeringCliWarning {
     if ([string]::IsNullOrWhiteSpace($Warning)) { return }
     foreach ($value in @($Warning -split ',')) {
         $trimmed = $value.Trim()
-        if ($trimmed -in @('index-stale','live-evidence-skipped')) { [void]$script:CliWarnings.Add($trimmed) }
+        if ($trimmed -in @('index-stale','live-evidence-skipped','goals-invalid')) { [void]$script:CliWarnings.Add($trimmed) }
     }
 }
 
@@ -449,7 +451,8 @@ function Invoke-EngineeringCliTaskCommit {
     # Commit only this task's files: its record in any lifecycle folder (a move shows as a delete plus an add),
     # its learning proposals, and the project's generated active-work.md. Other sessions' changes stay
     # uncommitted. Then push, rebasing with autostash when the remote moved.
-    param([Parameter(Mandatory = $true)][string] $Root, [Parameter(Mandatory = $true)][pscustomobject] $Project, [Parameter(Mandatory = $true)][string] $CanonicalTaskId, [string] $Message)
+    # With -GoalsOnly it commits only the project's goals.json (goals-review); a task commit never includes it.
+    param([Parameter(Mandatory = $true)][string] $Root, [Parameter(Mandatory = $true)][pscustomobject] $Project, [Parameter(Mandatory = $true)][string] $CanonicalTaskId, [string] $Message, [switch] $GoalsOnly)
 
     $rootFull = [IO.Path]::GetFullPath($Root).TrimEnd([char[]]@('\', '/'))
     $vaultFull = [IO.Path]::GetFullPath([string]$Project.VaultPath).TrimEnd([char[]]@('\', '/'))
@@ -475,6 +478,9 @@ function Invoke-EngineeringCliTaskCommit {
             if (-not $path.StartsWith($vaultPrefix, [StringComparison]::Ordinal)) { continue }
             $relativeInVault = $path.Substring($vaultPrefix.Length)
             $leaf = ($path -split '/')[-1]
+            # goals.json moves only on its own: a rename or copy that touches it is left out of both kinds of commit.
+            if ($entryPaths.Count -gt 1 -and @($entryPaths | Where-Object { $_ -ceq ($vaultPrefix + 'goals.json') }).Count -gt 0) { $include = $false; break }
+            if ($GoalsOnly) { if ($relativeInVault -ceq 'goals.json') { $include = $true }; continue }
             if ($leaf -ceq $taskFile -and $relativeInVault -match '^(active|completed|closed)/') { $include = $true }
             elseif ($relativeInVault -ceq 'active-work.md') { $include = $true }
             elseif ($relativeInVault -match '^learning-proposals/[^/]+\.md$') {
@@ -647,6 +653,35 @@ function Invoke-EngineeringCliClaim {
     return [pscustomobject]@{ ExitCode = 0; Status = 'ok'; Reason = $null }
 }
 
+function Write-EngineeringCliGoals {
+    # Print the goals block (or the "invalid" line). Never throws and never changes the exit code.
+    param([Parameter(Mandatory = $true)] $Project)
+
+    try {
+        $goalsText = Get-EngineeringGoalsText -Project $Project
+        if ($null -eq $goalsText) { return }
+        Write-Output ([string]$goalsText.Text)
+        if ([bool]$goalsText.Invalid) { Add-EngineeringCliWarning -Warning 'goals-invalid' }
+    } catch { return }
+}
+
+function Assert-EngineeringCliGoalChoice {
+    # -Goal must be 'unplanned' or the id of an existing goal that is not done. Returns the progress text.
+    param([Parameter(Mandatory = $true)] $Project, [Parameter(Mandatory = $true)][string] $GoalValue)
+
+    $wanted = $GoalValue.Trim()
+    if ($wanted -ieq 'unplanned') { return 'Unplanned: not tied to a project goal' }
+    $read = Read-EngineeringGoals -Project $Project
+    if ($read.Exists -and $read.Valid) {
+        foreach ($item in @($read.Data.goals)) {
+            if ($null -ne $item -and [string]$item.id -ieq $wanted -and [string]$item.status -ne 'done') {
+                return ('Serves goal {0}: {1}' -f [string]$item.id, [string]$item.outcome)
+            }
+        }
+    }
+    throw (New-EngineeringCliException -Message "Goal '$wanted' is not an open goal of this project. Use a goal id from the goals block, or unplanned." -Category 5 -Reason 'validation-failure')
+}
+
 function ConvertTo-EngineeringCliResultValue {
     param([AllowNull()] $Value)
 
@@ -759,6 +794,8 @@ try {
             if ([string]::IsNullOrWhiteSpace($TaskId)) { throw (New-EngineeringCliException -Message 'TaskId is required.' -Category 5 -Reason 'validation-failure') }
             $project = Resolve-EngineeringCliProject -Root $root
             $script:CliResultFields['task'] = $TaskId.Trim().ToUpperInvariant()
+            $goalProgress = $null
+            if (-not [string]::IsNullOrWhiteSpace($Goal)) { $goalProgress = Assert-EngineeringCliGoalChoice -Project $project -GoalValue $Goal }
             $reconciliation = Invoke-EngineeringCliOperation -Action { Invoke-EngineeringReconciliation -Project $project -RepositoryPath $RepositoryPath -SkipProvider ([bool]$SkipProvider) -CommandInvoker $script:CliCommandInvoker }
             if ($null -ne $reconciliation) {
                 Add-EngineeringCliWarning -Warning ([string]$reconciliation.Warning)
@@ -778,6 +815,29 @@ try {
                 $exitCode = $claimResult.ExitCode; $status = $claimResult.Status; $resultReason = $claimResult.Reason
                 if ($claimResult.ExitCode -eq 0) { $script:CliResultFields['action'] = 'claimed' }
             }
+            if ($exitCode -eq 0) {
+                # The progress writer skips an entry that is already logged, so a resume does not repeat it.
+                if ($null -ne $goalProgress) {
+                    [void](Invoke-EngineeringCliOperation -Action { Add-EngineeringTaskItem -Project $project -TaskId $TaskId -Section progress -Value $goalProgress })
+                }
+                Write-EngineeringCliGoals -Project $project
+            }
+        }
+        'goals' {
+            # Read-only and never fatal: it never initializes the store, takes no lock, and prints nothing for an
+            # unregistered or ignored repository or a missing file. Session hooks run it in every repository.
+            $project = Resolve-EngineeringGoalsProject -MemoryRoot $root -RepositoryPath $RepositoryPath -CommandInvoker $script:CliCommandInvoker
+            if ($null -ne $project) {
+                $script:CliResultFields['company'] = $project.CompanyId
+                $script:CliResultFields['project'] = $project.ProjectId
+                Write-EngineeringCliGoals -Project $project
+            }
+        }
+        'goals-review' {
+            $project = Resolve-EngineeringCliProject -Root $root
+            $stamp = Invoke-EngineeringCliOperation -Action { Set-EngineeringGoalsReviewed -Project $project }
+            Write-Output ("Goals reviewed on {0}." -f [string]$stamp)
+            Invoke-EngineeringCliTaskCommit -Root $root -Project $project -CanonicalTaskId 'GOALS' -Message ("Goals reviewed " + [string]$stamp) -GoalsOnly
         }
         'resume' {
             $project = Resolve-EngineeringCliProject -Root $root
@@ -868,21 +928,26 @@ try {
         }
     }
 } catch {
-    $status = 'blocked'
-    $category = $_.Exception.Data['ExitCategory']
-    $exitCode = if ($null -ne $category -and [int]$category -in @(2,3,4,5,6,7)) { [int]$category } else { 5 }
-    $exceptionReason = $_.Exception.Data['Reason']
-    if (-not [string]::IsNullOrWhiteSpace([string]$exceptionReason)) { $resultReason = [string]$exceptionReason }
-    elseif ($exitCode -eq 4) { $resultReason = 'provider-unavailable' }
-    elseif ($exitCode -eq 6) { $resultReason = 'project-resolution-failed' }
-    elseif ($exitCode -eq 7) { $resultReason = 'approval-required' }
-    else { $resultReason = 'validation-failure' }
-    Write-Output ("Engineering-memory command '{0}' was blocked ({1})." -f $Command, $resultReason)
-    if ($env:ENGINEERING_MEMORY_DEBUG -eq '1') {
-        Write-Output ('Detail: ' + $_.Exception.Message)
-        Write-Output ('At: ' + (($_.ScriptStackTrace -split "`r?`n") | Select-Object -First 4) -join ' <- ')
+    if ($Command -ieq 'goals') {
+        # The goals verb runs in session hooks, so it never fails a session.
+        $status = 'ok'; $exitCode = 0; $resultReason = $null
+    } else {
+        $status = 'blocked'
+        $category = $_.Exception.Data['ExitCategory']
+        $exitCode = if ($null -ne $category -and [int]$category -in @(2,3,4,5,6,7)) { [int]$category } else { 5 }
+        $exceptionReason = $_.Exception.Data['Reason']
+        if (-not [string]::IsNullOrWhiteSpace([string]$exceptionReason)) { $resultReason = [string]$exceptionReason }
+        elseif ($exitCode -eq 4) { $resultReason = 'provider-unavailable' }
+        elseif ($exitCode -eq 6) { $resultReason = 'project-resolution-failed' }
+        elseif ($exitCode -eq 7) { $resultReason = 'approval-required' }
+        else { $resultReason = 'validation-failure' }
+        Write-Output ("Engineering-memory command '{0}' was blocked ({1})." -f $Command, $resultReason)
+        if ($env:ENGINEERING_MEMORY_DEBUG -eq '1') {
+            Write-Output ('Detail: ' + $_.Exception.Message)
+            Write-Output ('At: ' + (($_.ScriptStackTrace -split "`r?`n") | Select-Object -First 4) -join ' <- ')
+        }
     }
 }
 
-Write-EngineeringCliResult -Status $status -ExitCode $exitCode -ReasonValue $resultReason
+if (-not $NoResultLine) { Write-EngineeringCliResult -Status $status -ExitCode $exitCode -ReasonValue $resultReason }
 exit $exitCode

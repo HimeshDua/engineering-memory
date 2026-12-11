@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-11",
+  "goals": [
+    { "id": "G1", "outcome": "Launch the new signup flow", "why": "New clients wait on it", "by": "2027-01-15", "rough": true, "window": "mid-January", "status": "active" },
+    { "id": "G2", "outcome": "Move billing to the new plan", "why": "The old plan ends soon", "status": "paused" }
+  ],
+  "parked": [ { "item": "Faster CI runners", "note": "do not raise" } ],
+  "watch": [ { "item": "Vendor v1 API ends", "by": "2027-03-07", "rough": false, "note": "plan the move" } ]
+}
