@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-228",
   "title": "Issues team found with Marzigo",
-  "status": "in_progress",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "thecmo-228/umbrella",
   "worktree": "/home/hems/projects/marzigo/.worktrees/thecmo-228-umbrella",
   "claimId": "deca13a8-660d-4eef-b8e7-432abf714e41",
   "startedAt": "2026-12-10T22:09:31.8221798+05:00",
-  "updatedAt": "2026-12-11T05:39:34.3622018+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-11T22:53:03.5324548+05:00",
+  "completedAt": "2026-12-11T22:53:03.5324548+05:00",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Umbrella record for the 2026-12-10 team issue audit; code work runs in SITE-GITHUB-GUARD and SITE-PROOF-VALUES",
@@ -65,6 +65,8 @@ No fixes recorded yet.
 - 2026-12-10T22:12:07.8677503+05:00 — Problem 8 (403 rate limit vs access, garbled wording) fixed by the THECMO-219 session in PR 686 commit 337de42da; covered when PR 686 merges.,Ticket THECMO-228 holds the audit; code runs in SITE-GITHUB-GUARD (fix/site-github-guard) and SITE-PROOF-VALUES (fix/site-proof-values).
 - 2026-12-10T22:38:08.7939488+05:00 — Parallel fix branches started 2026-12-10 (Himesh asked to fix every issue at once): site-search D1060, auto-report D1061, skills D1062, add-image D1063, unsupported-options D1064, klaviyo D1065, wordpress-connect D1066; guard D1058 and proof-values D1059 already running.,Queued after proof-values lands: proof head and base binding, repeated edits, large drafts, stuck publishing drafts; after the guard lands: cloudflare.run guard for linked sites.
 - 2026-12-11T05:39:34.3622018+05:00 — All 10 PRs merged (695 to 704); released v0.2.89 (fixes) and v0.2.90 (image tool); v0.2.91 (skill) releasing.
+- 2026-12-11T22:53:00.1275710+05:00 — Confirmed on GitHub 2026-12-11: PRs 695 to 704 and PR 686 (problem 8) all merged into main; every THECMO-228 problem is covered.
+- 2026-12-11T22:53:03.5324548+05:00 — Task closed as completed: PRs 695 to 704 and 686 merged into main
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
