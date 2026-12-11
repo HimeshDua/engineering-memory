@@ -127,6 +127,13 @@ Describe 'project goals' {
         $block | Should Not Match 'Old thing'
     }
 
+    It 'shows a rough window without a date and marks rough and overdue watch items' {
+        $data = '{"schemaVersion":1,"reviewedOn":"2026-12-11","goals":[{"id":"G1","outcome":"One","why":"Because","rough":true,"window":"Q1","status":"active"}],"parked":[],"watch":[{"item":"Check usage","by":"2026-12-14","rough":true},{"item":"Old cutoff","by":"2026-12-01","rough":false}]}' | ConvertFrom-Json
+        $lines = (Format-EngineeringGoalsBlock -Data $data -DisplayName 'Marzigo' -Today ([datetime]'2026-12-11')).Split("`n")
+        $lines[1] | Should BeExactly '- G1, rough: Q1: One. Why: Because'
+        $lines[2] | Should BeExactly 'Watch: Check usage by 2026-12-14 (rough); Old cutoff by 2026-12-01, overdue'
+    }
+
     It 'omits empty parked and watch lines and marks a draft file' {
         $data = '{"schemaVersion":1,"reviewedOn":null,"goals":[{"id":"G1","outcome":"One","why":"Because","status":"active"}],"parked":[],"watch":[]}' | ConvertFrom-Json
         $block = Format-EngineeringGoalsBlock -Data $data -DisplayName 'Marzigo' -Today ([datetime]'2026-12-11')
@@ -233,6 +240,16 @@ Describe 'project goals' {
         Assert-Ok (Start-Task $fixture 'GOAL-2' @('-Goal', 'unplanned'))
         ([IO.File]::ReadAllText((Join-Path $fixture.Root "$script:Vault/active/GOAL-1.md"))) | Should Match 'Serves goal G2: Fix billing'
         ([IO.File]::ReadAllText((Join-Path $fixture.Root "$script:Vault/active/GOAL-2.md"))) | Should Match 'Unplanned: not tied to a project goal'
+    }
+
+    It 'start -Goal on a resumed task does not log the same goal twice' {
+        $fixture = New-GoalsFixture
+        Write-GoalsFile $fixture $script:SampleJson
+        Assert-Ok (Start-Task $fixture 'GOAL-1' @('-Goal', 'G2'))
+        # The planned worktree was never created, so the resume rebinds to the fixture repository.
+        Assert-Ok (Start-Task $fixture 'GOAL-1' @('-Goal', 'G2', '-AllowRebind', '-RebindReason', 'resume in test'))
+        $text = [IO.File]::ReadAllText((Join-Path $fixture.Root "$script:Vault/active/GOAL-1.md"))
+        ([regex]::Matches($text, 'Serves goal G2')).Count | Should Be 1
     }
 
     It 'commit includes goals.json' {

@@ -104,11 +104,14 @@ function Format-EngineeringGoalsBlock {
         if ($status -eq 'done') { continue }
         if ($status -eq 'paused') { $paused.Add(([string]$goal.id + ' ' + [string]$goal.outcome)); continue }
         $by = ConvertTo-EngineeringGoalsDateText (Get-EngineeringGoalsField $goal 'by')
+        $window = [string](Get-EngineeringGoalsField $goal 'window')
         $when = 'no date'
         if ($null -ne $by) {
             $when = "by $by"
-            if ($true -eq (Get-EngineeringGoalsField $goal 'rough')) { $when += " (rough: $([string]$goal.window))" }
+            if ($true -eq (Get-EngineeringGoalsField $goal 'rough')) { $when += " (rough: $window)" }
             if ([datetime]::ParseExact($by, 'yyyy-MM-dd', $culture) -lt $today) { $when += ', overdue' }
+        } elseif (-not [string]::IsNullOrWhiteSpace($window)) {
+            $when = "rough: $window"
         }
         $lines.Add("- $([string]$goal.id), ${when}: $([string]$goal.outcome). Why: $([string]$goal.why)")
     }
@@ -120,10 +123,16 @@ function Format-EngineeringGoalsBlock {
     if ($parked.Count -gt 0) { $lines.Add('Parked, do not start or raise: ' + ($parked -join '; ')) }
     $watch = @(Get-EngineeringGoalsField $Data 'watch' | Where-Object { $null -ne $_ } | ForEach-Object {
         $text = [string]$_.item
+        $extras = New-Object 'System.Collections.Generic.List[string]'
         $by = ConvertTo-EngineeringGoalsDateText (Get-EngineeringGoalsField $_ 'by')
-        if ($null -ne $by) { $text += " by $by" }
+        if ($null -ne $by) {
+            $text += " by $by"
+            if ($true -eq (Get-EngineeringGoalsField $_ 'rough')) { $extras.Add('rough') }
+            if ([datetime]::ParseExact($by, 'yyyy-MM-dd', $culture) -lt $today) { $text += ', overdue' }
+        }
         $note = [string](Get-EngineeringGoalsField $_ 'note')
-        if (-not [string]::IsNullOrWhiteSpace($note)) { $text += " ($note)" }
+        if (-not [string]::IsNullOrWhiteSpace($note)) { $extras.Add($note) }
+        if ($extras.Count -gt 0) { $text += ' (' + ($extras -join '; ') + ')' }
         $text
     })
     if ($watch.Count -gt 0) { $lines.Add('Watch: ' + ($watch -join '; ')) }

@@ -813,7 +813,9 @@ try {
                 if ($claimResult.ExitCode -eq 0) { $script:CliResultFields['action'] = 'claimed' }
             }
             if ($exitCode -eq 0) {
-                if ($null -ne $goalProgress) {
+                # A resumed task that already logged this goal choice does not log it again.
+                $alreadyLogged = $existing.Count -gt 0 -and $null -ne $goalProgress -and ([string]$existing[0].Content).Contains($goalProgress)
+                if ($null -ne $goalProgress -and -not $alreadyLogged) {
                     [void](Invoke-EngineeringCliOperation -Action { Add-EngineeringTaskItem -Project $project -TaskId $TaskId -Section progress -Value $goalProgress })
                 }
                 Write-EngineeringCliGoals -Project $project
