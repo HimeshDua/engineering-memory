@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "SEO-AUDIT-BLOCKED",
   "title": "Explain blocked site audits and give the crawler a public identity",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "seo/audit-blocked",
   "worktree": "/home/hems/projects/marzigo/.worktrees/seo-audit-blocked",
   "claimId": "2dda9bef-c08d-4361-9f34-3962b3553ef6",
   "startedAt": "2026-12-11T20:09:52.7742331+05:00",
-  "updatedAt": "2026-12-11T20:42:09.8590097+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-11T15:52:23Z",
+  "completedAt": "2026-12-11T15:52:23Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "PRs 537 and 675 touch no site-audit or crawler files; 675 adds other www pages and sitemap.xml.ts, which this task leaves alone; existing audit/* branches are about a connector audit, not seo.audit",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "707",
     "url": "https://github.com/marzigo/marzigo/pull/707",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "seo/audit-blocked",
     "title": "Explain blocked site audits and give the crawler a public identity",
-    "updatedAt": "2026-12-11T15:25:54Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-11T15:52:27Z",
+    "mergedAt": "2026-12-11T15:52:23Z",
+    "closedAt": "2026-12-11T15:52:24Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -72,6 +72,8 @@ No fixes recorded yet.
 <!-- engineering-memory:progress:start -->
 - 2026-12-11T20:09:52.7742331+05:00 — Task claimed.
 - 2026-12-11T20:42:09.8590097+05:00 — Draft PR 707 pushed at 48ebb14ac; needs /crawler screenshots and e2e on Preview before ready.
+- 2026-12-11T20:52:10.1027536+05:00 — Merged on the green check job per owner rule; Preview, e2e, Lighthouse and axe for /crawler did not run before merge.
+- 2026-12-11T15:52:23Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -124,7 +126,6 @@ None.
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1799594753&installation_model_id=444514&pr_number=707&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F707&variant=test_this_pr&signature=4d61ce158dc511053a26ec2e676d52d6592cdd7892ae17029a07c8d4691203f8"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-test-this-pr-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-test-this-pr-v2-light.svg"><img alt="Test this PR" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-test-this-pr-v2-dark-3x.png" width="114" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/707?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
