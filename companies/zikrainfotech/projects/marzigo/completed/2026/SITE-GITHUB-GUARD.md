@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "SITE-GITHUB-GUARD",
   "title": "Block raw GitHub writes on linked website repos",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "fix/site-github-guard",
   "worktree": "/home/hems/projects/marzigo/.worktrees/fix-site-github-guard",
   "claimId": "15134619-7b77-4563-999c-2bc156c6cd01",
   "startedAt": "2026-12-10T22:05:14.3701217+05:00",
-  "updatedAt": "2026-12-11T01:32:52.6491143+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-10T21:39:25Z",
+  "completedAt": "2026-12-10T21:39:25Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Historical records only; new guard on github.run for linked site repos, found in the 2026-12-10 prod audit",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "695",
     "url": "https://github.com/marzigo/marzigo/pull/695",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "fix/site-github-guard",
     "title": "THECMO-228: Keep github_run to reads on website repositories",
-    "updatedAt": "2026-12-10T20:32:32Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-10T21:44:54Z",
+    "mergedAt": "2026-12-10T21:39:25Z",
+    "closedAt": "2026-12-10T21:39:25Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Not recorded yet.
+AI apps can no longer change a business's live website through the raw GitHub tool; every website change goes through Marzigo's draft, preview and approval.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -71,6 +71,8 @@ No fixes recorded yet.
 ## Progress and handoff
 <!-- engineering-memory:progress:start -->
 - 2026-12-10T22:05:14.3701217+05:00 — Task claimed.
+- 2026-12-11T01:56:36.1853681+05:00 — PR 695 check job green on the merge head; merged into main with a merge commit.
+- 2026-12-10T21:39:25Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -113,7 +115,6 @@ Codex (gpt-6-astra, high) ran three review rounds:
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1799526752&installation_model_id=444514&pr_number=695&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F695&variant=test_this_pr&signature=d6aea8df34243556e042de28e4612cc830c7aba5b8e9b9532d763506b8631c92"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-test-this-pr-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-test-this-pr-v2-light.svg"><img alt="Test this PR" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-test-this-pr-v2-dark-3x.png" width="114" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/695?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
