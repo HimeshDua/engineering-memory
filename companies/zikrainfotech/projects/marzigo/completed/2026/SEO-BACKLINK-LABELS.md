@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "SEO-BACKLINK-LABELS",
   "title": "Label backlink numbers clearly and show the links behind them",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "seo/backlink-labels",
   "worktree": "/home/hems/projects/marzigo/.worktrees/seo-backlink-labels",
   "claimId": "2082e566-f5d4-46b1-b5bc-7267428a5177",
   "startedAt": "2026-12-11T20:09:38.8508437+05:00",
-  "updatedAt": "2026-12-11T15:41:43Z",
-  "completedAt": null,
+  "updatedAt": "2026-12-11T15:59:43Z",
+  "completedAt": "2026-12-11T15:59:43Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "PR 537 is website edits and touches none of the backlink adapter, seo tool, catalog or skills files; historical SHARE-SANDBOX-LINKS is unrelated",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "706",
     "url": "https://github.com/marzigo/marzigo/pull/706",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "seo/backlink-labels",
     "title": "Label backlink numbers clearly and show the links behind them",
-    "updatedAt": "2026-12-11T15:41:43Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-11T15:59:43Z",
+    "mergedAt": "2026-12-11T15:59:43Z",
+    "closedAt": "2026-12-11T15:59:43Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -72,6 +72,8 @@ No fixes recorded yet.
 <!-- engineering-memory:progress:start -->
 - 2026-12-11T20:09:38.8508437+05:00 — Task claimed.
 - 2026-12-11T20:42:02.3518118+05:00 — Draft PR 706 pushed at a1ca3a0f3; waiting for owner review before ready.
+- 2026-12-11T20:59:13.9172737+05:00 — Check job green on a1ca3a0f3; main merged with log-only resolution (D1071 beside D1072) and merged without a second run per owner rule. Preview, e2e and MCP Inspector did not run before merge.
+- 2026-12-11T15:59:43Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

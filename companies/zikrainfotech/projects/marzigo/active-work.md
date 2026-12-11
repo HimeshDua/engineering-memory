@@ -22,16 +22,6 @@
 - Fixes recorded: 0
 - Updated: 2026-12-11T15:42:52Z
 
-## SEO-BACKLINK-LABELS: Label backlink numbers clearly and show the links behind them
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `seo/backlink-labels`
-- Worktree: `/home/hems/projects/marzigo/.worktrees/seo-backlink-labels`
-- Change request: github #706 (draft): https://github.com/marzigo/marzigo/pull/706
-- Fixes recorded: 0
-- Updated: 2026-12-11T15:41:43Z
-
 ## THECMO-231: Z360 video limit issue - billing
 
 - Status: In Progress
