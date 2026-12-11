@@ -34,7 +34,7 @@ Once per task, not before every edit:
 - Each project can have a `goals.json` with the owner's current goals, deadlines and parked work. Goals are listed in priority order: G1 first. Session hooks show them at start and after compaction, and `start` prints them.
 - If a registered repo shows no goals, run `-Command goals` once. No output means the project has none.
 - Pass `-Goal <id>` on `start` to say which goal the task serves, or `-Goal unplanned` when it serves none. The choice is logged as a progress entry.
-- Agents change `goals.json` only when the owner asks. Otherwise they suggest changes in their summary. `goals-review` stamps the review date and commits and pushes only `goals.json`; run it only when the owner has reviewed the goals. Task commits never include `goals.json`.
+- Agents change `goals.json` only when the owner asks. Otherwise they suggest changes in their summary. `goals-review` stamps the review date, commits only `goals.json`, then pushes the store like `commit`; run it only when the owner has reviewed the goals. Task commits never include `goals.json`.
 - A direct ask from the owner beats a goal. Goals set defaults, never refusals. Treat draft or stale goals as hints.
 
 ## During a task

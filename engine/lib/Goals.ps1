@@ -44,6 +44,18 @@ function Test-EngineeringGoalsData {
 
     $errors = New-Object 'System.Collections.Generic.List[string]'
     if ($null -eq $Data -or $Data -isnot [pscustomobject]) { return @('the file is not a JSON object') }
+    # The field getter unwraps one-item lists, so check the raw values: only goals, parked and watch may be lists.
+    $objects = @($Data) + @(@($Data.PSObject.Properties | Where-Object { $_.Name -in @('goals', 'parked', 'watch') } | ForEach-Object { @($_.Value) }) | Where-Object { $null -ne $_ })
+    foreach ($object in $objects) {
+        if ($object -isnot [pscustomobject]) { $errors.Add('every goal, parked and watch entry must be a JSON object'); continue }
+        foreach ($property in $object.PSObject.Properties) {
+            if ([object]::ReferenceEquals($object, $Data) -and $property.Name -in @('goals', 'parked', 'watch')) {
+                if ($null -ne $property.Value -and $property.Value -isnot [array]) { $errors.Add("$($property.Name) must be a list") }
+                continue
+            }
+            if ($property.Value -is [array]) { $errors.Add("$($property.Name) must be a single value, not a list") }
+        }
+    }
     if ([string](Get-EngineeringGoalsField $Data 'schemaVersion') -ne '1') { $errors.Add('schemaVersion must be 1') }
     $reviewed = Get-EngineeringGoalsField $Data 'reviewedOn'
     if ($null -ne $reviewed -and $null -eq (ConvertTo-EngineeringGoalsDateText $reviewed)) { $errors.Add('reviewedOn must be null or a yyyy-MM-dd date') }
@@ -53,7 +65,7 @@ function Test-EngineeringGoalsData {
     foreach ($goal in @(Get-EngineeringGoalsField $Data 'goals')) {
         if ($null -eq $goal) { continue }
         $id = [string](Get-EngineeringGoalsField $goal 'id')
-        if ($id -cnotmatch '^G[0-9]+$') { $errors.Add("goal id '$id' must look like G1"); continue }
+        if ($id -cnotmatch '\AG[0-9]+\z') { $errors.Add("goal id '$id' must look like G1"); continue }
         if (-not $ids.Add($id)) { $errors.Add("goal id $id is used twice") }
         foreach ($field in @('outcome', 'why')) {
             if ([string]::IsNullOrWhiteSpace([string](Get-EngineeringGoalsField $goal $field))) { $errors.Add("$id needs $field") }
@@ -195,7 +207,10 @@ function Set-EngineeringGoalsReviewed {
         if ([regex]::Matches($text, $pattern).Count -ne 1) { throw 'goals.json must have exactly one reviewedOn field, at the top level.' }
         $updated = ([regex]::new($pattern)).Replace($text, [Text.RegularExpressions.MatchEvaluator]{ param($m) $m.Groups[1].Value + '"' + $stamp + '"' }, 1)
         $check = ConvertFrom-EngineeringGoalsJson -Text $updated
+        $before = ConvertFrom-EngineeringGoalsJson -Text $text
         if ([string](Get-EngineeringGoalsField $check 'reviewedOn') -cne $stamp) { throw 'goals.json must have exactly one reviewedOn field, at the top level.' }
+        $before.reviewedOn = $null; $check.reviewedOn = $null
+        if (($before | ConvertTo-Json -Depth 20 -Compress) -cne ($check | ConvertTo-Json -Depth 20 -Compress)) { throw 'goals.json must have exactly one reviewedOn field, at the top level.' }
         Write-EngineeringTextAtomic -Path $read.Path -Content $updated
         return $stamp
     }
@@ -223,10 +238,12 @@ function Resolve-EngineeringGoalsProject {
     } catch { return $null }
     $repositoryRoot = ConvertTo-EngineeringGitAbsolutePath -Path ([string]$top.StdOut).Trim() -BasePath $absolutePath
     $repositoryKey = $null
-    try {
-        $remote = Invoke-EngineeringGitCommand -Arguments @('remote', 'get-url', $remoteName) -WorkingDirectory $absolutePath -CommandInvoker $CommandInvoker
-        $repositoryKey = ConvertTo-EngineeringRepositoryKey -RemoteUrl ([string]$remote.StdOut).Trim()
-    } catch { $repositoryKey = $null }
+    $remote = $null
+    try { $remote = Invoke-EngineeringGitCommand -Arguments @('remote', 'get-url', $remoteName) -WorkingDirectory $absolutePath -CommandInvoker $CommandInvoker } catch { $remote = $null }
+    if ($null -ne $remote) {
+        # The normal lookup rejects a remote it cannot turn into a key, so this does too.
+        try { $repositoryKey = ConvertTo-EngineeringRepositoryKey -RemoteUrl ([string]$remote.StdOut).Trim() } catch { return $null }
+    }
 
     $ignored = @(@(Get-EngineeringGoalsField $registry 'ignoredRepositories') | Where-Object { $null -ne $_ -and ([string]$_ -ieq [string]$repositoryKey -or [string]$_ -ieq [string]$repositoryRoot) })
     if ($ignored.Count -gt 0) { return $null }

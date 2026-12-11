@@ -478,6 +478,8 @@ function Invoke-EngineeringCliTaskCommit {
             if (-not $path.StartsWith($vaultPrefix, [StringComparison]::Ordinal)) { continue }
             $relativeInVault = $path.Substring($vaultPrefix.Length)
             $leaf = ($path -split '/')[-1]
+            # goals.json moves only on its own: a rename or copy that touches it is left out of both kinds of commit.
+            if ($entryPaths.Count -gt 1 -and @($entryPaths | Where-Object { $_ -ceq ($vaultPrefix + 'goals.json') }).Count -gt 0) { $include = $false; break }
             if ($GoalsOnly) { if ($relativeInVault -ceq 'goals.json') { $include = $true }; continue }
             if ($leaf -ceq $taskFile -and $relativeInVault -match '^(active|completed|closed)/') { $include = $true }
             elseif ($relativeInVault -ceq 'active-work.md') { $include = $true }

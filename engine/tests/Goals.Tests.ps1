@@ -171,6 +171,15 @@ Describe 'project goals' {
         (@(Test-EngineeringGoalsData $marker) -join ';') | Should Match 'parked item must be one line of text'
     }
 
+    It 'rejects list values for single fields and an id with a trailing newline' {
+        $list = '{"schemaVersion":1,"reviewedOn":["2026-12-11"],"goals":[],"watch":[{"item":"x","rough":[true]}]}' | ConvertFrom-Json
+        $errors = (@(Test-EngineeringGoalsData $list) -join ';')
+        $errors | Should Match 'reviewedOn must be a single value'
+        $errors | Should Match 'rough must be a single value'
+        $newline = '{"schemaVersion":1,"reviewedOn":null,"goals":[{"id":"G1\n","outcome":"o","why":"w","status":"active"}]}' | ConvertFrom-Json
+        (@(Test-EngineeringGoalsData $newline) -join ';') | Should Match 'must look like G1'
+    }
+
     It 'goals rejects a root array and a timestamp date instead of shifting the day' {
         $fixture = New-GoalsFixture
         Write-GoalsFile $fixture '[{"schemaVersion":1,"reviewedOn":null,"goals":[]}]'
@@ -235,6 +244,10 @@ Describe 'project goals' {
         $head -contains "$script:Vault/goals.json" | Should Be $true
         $head -contains "$script:Vault/active/GOAL-1.md" | Should Be $false
         Write-GoalsFile $fixture '{"schemaVersion":1,"meta":{"reviewedOn":null},"reviewedOn":null,"goals":[]}'
+        (Invoke-GoalsCli $fixture @('-Command', 'goals-review')).ExitCode | Should Not Be 0
+        [IO.File]::ReadAllText((Join-Path $fixture.Root "$script:Vault/goals.json")) | Should Match '"meta":\{"reviewedOn":null\}'
+        $today = (Get-Date).ToString('yyyy-MM-dd')
+        Write-GoalsFile $fixture ('{"schemaVersion":1,"reviewed\u004fn":"' + $today + '","goals":[],"meta":{"reviewedOn":null}}')
         (Invoke-GoalsCli $fixture @('-Command', 'goals-review')).ExitCode | Should Not Be 0
         [IO.File]::ReadAllText((Join-Path $fixture.Root "$script:Vault/goals.json")) | Should Match '"meta":\{"reviewedOn":null\}'
     }
@@ -306,5 +319,14 @@ Describe 'project goals' {
         $head = @(Invoke-Git $fixture.Root show '--name-only' '--format=' HEAD | Where-Object { $_ })
         $head -contains "$script:Vault/goals.json" | Should Be $false
         $head -contains "$script:Vault/active/GOAL-1.md" | Should Be $true
+        # A staged rename that touches goals.json stays out of a task commit too.
+        Invoke-Git $fixture.Root add '--' "$script:Vault/goals.json" | Out-Null
+        Invoke-Git $fixture.Root -c user.name=t -c user.email=t@example.com commit '-q' '-m' 'goals' '--' "$script:Vault/goals.json" | Out-Null
+        Invoke-Git $fixture.Root mv "$script:Vault/goals.json" "$script:Vault/goals-old.json" | Out-Null
+        Assert-Ok (Invoke-GoalsCli $fixture @('-Command', 'append', '-TaskId', 'GOAL-1', '-Section', 'progress', '-Value', 'more'))
+        Assert-Ok (Invoke-GoalsCli $fixture @('-Command', 'commit', '-TaskId', 'GOAL-1', '-Value', 'after rename'))
+        $last = @(Invoke-Git $fixture.Root show '--name-only' '--format=' HEAD | Where-Object { $_ })
+        $last -contains "$script:Vault/goals.json" | Should Be $false
+        $last -contains "$script:Vault/goals-old.json" | Should Be $false
     }
 }
