@@ -451,7 +451,8 @@ function Invoke-EngineeringCliTaskCommit {
     # Commit only this task's files: its record in any lifecycle folder (a move shows as a delete plus an add),
     # its learning proposals, and the project's generated active-work.md. Other sessions' changes stay
     # uncommitted. Then push, rebasing with autostash when the remote moved.
-    param([Parameter(Mandatory = $true)][string] $Root, [Parameter(Mandatory = $true)][pscustomobject] $Project, [Parameter(Mandatory = $true)][string] $CanonicalTaskId, [string] $Message)
+    # With -GoalsOnly it commits only the project's goals.json (goals-review); a task commit never includes it.
+    param([Parameter(Mandatory = $true)][string] $Root, [Parameter(Mandatory = $true)][pscustomobject] $Project, [Parameter(Mandatory = $true)][string] $CanonicalTaskId, [string] $Message, [switch] $GoalsOnly)
 
     $rootFull = [IO.Path]::GetFullPath($Root).TrimEnd([char[]]@('\', '/'))
     $vaultFull = [IO.Path]::GetFullPath([string]$Project.VaultPath).TrimEnd([char[]]@('\', '/'))
@@ -477,9 +478,9 @@ function Invoke-EngineeringCliTaskCommit {
             if (-not $path.StartsWith($vaultPrefix, [StringComparison]::Ordinal)) { continue }
             $relativeInVault = $path.Substring($vaultPrefix.Length)
             $leaf = ($path -split '/')[-1]
+            if ($GoalsOnly) { if ($relativeInVault -ceq 'goals.json') { $include = $true }; continue }
             if ($leaf -ceq $taskFile -and $relativeInVault -match '^(active|completed|closed)/') { $include = $true }
             elseif ($relativeInVault -ceq 'active-work.md') { $include = $true }
-            elseif ($relativeInVault -ceq 'goals.json') { $include = $true }
             elseif ($relativeInVault -match '^learning-proposals/[^/]+\.md$') {
                 $full = Join-Path $rootFull $path
                 if (Test-Path -LiteralPath $full -PathType Leaf) {
@@ -813,23 +814,28 @@ try {
                 if ($claimResult.ExitCode -eq 0) { $script:CliResultFields['action'] = 'claimed' }
             }
             if ($exitCode -eq 0) {
-                # A resumed task that already logged this goal choice does not log it again.
-                $alreadyLogged = $existing.Count -gt 0 -and $null -ne $goalProgress -and ([string]$existing[0].Content).Contains($goalProgress)
-                if ($null -ne $goalProgress -and -not $alreadyLogged) {
+                # The progress writer skips an entry that is already logged, so a resume does not repeat it.
+                if ($null -ne $goalProgress) {
                     [void](Invoke-EngineeringCliOperation -Action { Add-EngineeringTaskItem -Project $project -TaskId $TaskId -Section progress -Value $goalProgress })
                 }
                 Write-EngineeringCliGoals -Project $project
             }
         }
         'goals' {
-            # Read-only and never fatal: an unregistered repository or a missing file prints nothing.
-            $project = Resolve-EngineeringCliProject -Root $root
-            Write-EngineeringCliGoals -Project $project
+            # Read-only and never fatal: it never initializes the store, takes no lock, and prints nothing for an
+            # unregistered or ignored repository or a missing file. Session hooks run it in every repository.
+            $project = Resolve-EngineeringGoalsProject -MemoryRoot $root -RepositoryPath $RepositoryPath -CommandInvoker $script:CliCommandInvoker
+            if ($null -ne $project) {
+                $script:CliResultFields['company'] = $project.CompanyId
+                $script:CliResultFields['project'] = $project.ProjectId
+                Write-EngineeringCliGoals -Project $project
+            }
         }
         'goals-review' {
             $project = Resolve-EngineeringCliProject -Root $root
             $stamp = Invoke-EngineeringCliOperation -Action { Set-EngineeringGoalsReviewed -Project $project }
             Write-Output ("Goals reviewed on {0}." -f [string]$stamp)
+            Invoke-EngineeringCliTaskCommit -Root $root -Project $project -CanonicalTaskId 'GOALS' -Message ("Goals reviewed " + [string]$stamp) -GoalsOnly
         }
         'resume' {
             $project = Resolve-EngineeringCliProject -Root $root
@@ -920,7 +926,7 @@ try {
         }
     }
 } catch {
-    if ($Command -ceq 'goals') {
+    if ($Command -ieq 'goals') {
         # The goals verb runs in session hooks, so it never fails a session.
         $status = 'ok'; $exitCode = 0; $resultReason = $null
     } else {

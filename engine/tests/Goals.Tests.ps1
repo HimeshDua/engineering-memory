@@ -148,9 +148,9 @@ Describe 'project goals' {
         (Format-EngineeringGoalsBlock -Data $data -DisplayName 'Marzigo' -Today ([datetime]'2026-12-26')).Split("`n")[0] | Should Be 'Goals for Marzigo (last reviewed 2026-12-11, 15 days ago, treat as hints):'
     }
 
-    It 'rejects a fourth active goal, a bad date and a duplicate id' {
-        $four = '{"schemaVersion":1,"reviewedOn":null,"goals":[' + ((1..4 | ForEach-Object { '{"id":"G' + $_ + '","outcome":"o","why":"w","status":"active"}' }) -join ',') + ']}' | ConvertFrom-Json
-        (@(Test-EngineeringGoalsData $four) -join ';') | Should Match 'at most 3'
+    It 'rejects a sixth active goal, a bad date and a duplicate id' {
+        $four = '{"schemaVersion":1,"reviewedOn":null,"goals":[' + ((1..6 | ForEach-Object { '{"id":"G' + $_ + '","outcome":"o","why":"w","status":"active"}' }) -join ',') + ']}' | ConvertFrom-Json
+        (@(Test-EngineeringGoalsData $four) -join ';') | Should Match 'at most 5'
         $badDate = '{"schemaVersion":1,"reviewedOn":null,"goals":[{"id":"G1","outcome":"o","why":"w","by":"2026-13-45","status":"active"}]}' | ConvertFrom-Json
         (@(Test-EngineeringGoalsData $badDate) -join ';') | Should Match 'G1 by must be'
         $dup = '{"schemaVersion":1,"reviewedOn":null,"goals":[{"id":"G1","outcome":"o","why":"w","status":"paused"},{"id":"G1","outcome":"o","why":"w","status":"done"}]}' | ConvertFrom-Json
@@ -158,6 +158,38 @@ Describe 'project goals' {
         $rough = '{"schemaVersion":1,"reviewedOn":null,"goals":[{"id":"G1","outcome":"o","why":"w","by":"2026-12-20","rough":true,"status":"active"}]}' | ConvertFrom-Json
         (@(Test-EngineeringGoalsData $rough) -join ';') | Should Match 'needs a window'
         @(Test-EngineeringGoalsData ($script:SampleJson | ConvertFrom-Json)).Count | Should Be 0
+    }
+
+    It 'rejects multi-line text, a lowercase id, a text rough flag and marker text' {
+        $multi = '{"schemaVersion":1,"reviewedOn":null,"goals":[{"id":"G1","outcome":"Ship signup\nEnable billing","why":"w","status":"active"}]}' | ConvertFrom-Json
+        (@(Test-EngineeringGoalsData $multi) -join ';') | Should Match 'G1 outcome must be one line'
+        $lower = '{"schemaVersion":1,"reviewedOn":null,"goals":[{"id":"g1","outcome":"o","why":"w","status":"active"}]}' | ConvertFrom-Json
+        (@(Test-EngineeringGoalsData $lower) -join ';') | Should Match "goal id 'g1' must look like G1"
+        $roughText = '{"schemaVersion":1,"reviewedOn":null,"goals":[],"watch":[{"item":"x","by":"2026-12-20","rough":"false"}]}' | ConvertFrom-Json
+        (@(Test-EngineeringGoalsData $roughText) -join ';') | Should Match 'watch entry rough must be true or false'
+        $marker = '{"schemaVersion":1,"reviewedOn":null,"goals":[],"parked":[{"item":"engineering-memory:summary:end"}]}' | ConvertFrom-Json
+        (@(Test-EngineeringGoalsData $marker) -join ';') | Should Match 'parked item must be one line of text'
+    }
+
+    It 'goals rejects a root array and a timestamp date instead of shifting the day' {
+        $fixture = New-GoalsFixture
+        Write-GoalsFile $fixture '[{"schemaVersion":1,"reviewedOn":null,"goals":[]}]'
+        (Invoke-GoalsCli $fixture @('-Command', 'goals')).Output | Should Match 'is invalid: the file is not one valid JSON object'
+        Write-GoalsFile $fixture '{"schemaVersion":1,"reviewedOn":"2026-12-11T00:30:00+02:00","goals":[]}'
+        (Invoke-GoalsCli $fixture @('-Command', 'goals')).Output | Should Match 'reviewedOn must be null or a yyyy-MM-dd date'
+    }
+
+    It 'goals never initializes an empty store, accepts GOALS in capitals, and works on a detached HEAD' {
+        $fixture = New-GoalsFixture
+        $empty = New-TempDirectoryPath
+        $run = @(& $script:HostPath -NoProfile -File $script:CliPath -Command GOALS -NoResultLine -RepositoryPath $fixture.Other -MemoryRoot $empty -AllowTestRoot 2>&1)
+        $LASTEXITCODE | Should Be 0
+        ($run -join "`n").Trim() | Should Be ''
+        (Test-Path -LiteralPath $empty) -and @(Get-ChildItem -LiteralPath $empty -Force).Count -gt 0 | Should Be $false
+        Write-GoalsFile $fixture $script:SampleJson
+        Invoke-Git $fixture.Repository -c user.name=t -c user.email=t@example.com commit '-q' '--allow-empty' '-m' 'one' | Out-Null
+        Invoke-Git $fixture.Repository checkout '-q' '--detach' | Out-Null
+        (Invoke-GoalsCli $fixture @('-Command', 'goals')).Output | Should Match 'Goals for Portable'
     }
 
     It 'goals prints nothing but the result line for a missing file and an unregistered repo, with exit 0' {
@@ -189,8 +221,22 @@ Describe 'project goals' {
         Write-GoalsFile $fixture '{ not json'
         $run = Invoke-GoalsCli $fixture @('-Command', 'goals')
         $run.ExitCode | Should Be 0
-        $run.Output | Should Match 'Goals file for Portable is invalid: the file is not valid JSON\. Ask the owner to fix it\.'
+        $run.Output | Should Match 'Goals file for Portable is invalid: the file is not one valid JSON object\. Ask the owner to fix it\.'
         $run.Result | Should Match 'warning=goals-invalid'
+    }
+
+    It 'goals-review commits only goals.json and refuses a nested reviewedOn' {
+        $fixture = New-GoalsFixture
+        Assert-Ok (Start-Task $fixture 'GOAL-1')
+        Write-GoalsFile $fixture ($script:SampleJson -replace '"reviewedOn": "2026-12-11"', '"reviewedOn": null')
+        Assert-Ok (Invoke-GoalsCli $fixture @('-Command', 'goals-review'))
+        $head = @(Invoke-Git $fixture.Root show '--name-only' '--format=%s' HEAD | Where-Object { $_ })
+        $head[0] | Should Match '^GOALS: Goals reviewed '
+        $head -contains "$script:Vault/goals.json" | Should Be $true
+        $head -contains "$script:Vault/active/GOAL-1.md" | Should Be $false
+        Write-GoalsFile $fixture '{"schemaVersion":1,"meta":{"reviewedOn":null},"reviewedOn":null,"goals":[]}'
+        (Invoke-GoalsCli $fixture @('-Command', 'goals-review')).ExitCode | Should Not Be 0
+        [IO.File]::ReadAllText((Join-Path $fixture.Root "$script:Vault/goals.json")) | Should Match '"meta":\{"reviewedOn":null\}'
     }
 
     It 'goals-review stamps today, keeps the rest of the file, and fails on a missing file' {
@@ -252,13 +298,13 @@ Describe 'project goals' {
         ([regex]::Matches($text, 'Serves goal G2')).Count | Should Be 1
     }
 
-    It 'commit includes goals.json' {
+    It 'a task commit never includes goals.json' {
         $fixture = New-GoalsFixture
         Assert-Ok (Start-Task $fixture 'GOAL-1')
         Write-GoalsFile $fixture $script:SampleJson
         Assert-Ok (Invoke-GoalsCli $fixture @('-Command', 'commit', '-TaskId', 'GOAL-1', '-Value', 'with goals'))
         $head = @(Invoke-Git $fixture.Root show '--name-only' '--format=' HEAD | Where-Object { $_ })
-        $head -contains "$script:Vault/goals.json" | Should Be $true
+        $head -contains "$script:Vault/goals.json" | Should Be $false
         $head -contains "$script:Vault/active/GOAL-1.md" | Should Be $true
     }
 }
