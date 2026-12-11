@@ -4,23 +4,13 @@
 
 ## THECMO-242-ACTIVITY: Activity shows the real reason a tool failed
 
-- Status: In Progress
+- Status: Change Open
 - Related tasks: None
 - Branch: `feat/activity-error-reasons`
 - Worktree: `/home/hems/projects/marzigo/.worktrees/activity-error-reasons`
-- Change request: Not opened
+- Change request: github #709 (draft): https://github.com/marzigo/marzigo/pull/709
 - Fixes recorded: 0
-- Updated: 2026-12-11T20:43:30.5012186+05:00
-
-## POSTING-LIMITS: Posting limits: warn before, explain after
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `feat/posting-limits`
-- Worktree: `/home/hems/projects/marzigo/.worktrees/posting-limits`
-- Change request: github #708 (draft): https://github.com/marzigo/marzigo/pull/708
-- Fixes recorded: 0
-- Updated: 2026-12-11T15:42:52Z
+- Updated: 2026-12-11T16:19:49Z
 
 ## THECMO-231: Z360 video limit issue - billing
 
