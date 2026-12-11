@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "SEO-BACKLINK-LOST-FLAG",
   "title": "Show whether each backlink is lost",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "seo/backlink-lost-flag",
   "worktree": "/home/hems/projects/marzigo/.worktrees/seo-backlink-lost-flag",
   "claimId": "2b23f754-2ca7-47ea-83d8-6260f6ad626b",
   "startedAt": "2026-12-11T22:48:52.7166226+05:00",
-  "updatedAt": "2026-12-11T18:14:50Z",
-  "completedAt": null,
+  "updatedAt": "2026-12-11T18:34:25Z",
+  "completedAt": "2026-12-11T18:34:25Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "710",
     "url": "https://github.com/marzigo/marzigo/pull/710",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "seo/backlink-lost-flag",
     "title": "Show whether each backlink is lost",
-    "updatedAt": "2026-12-11T18:14:50Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-11T18:34:25Z",
+    "mergedAt": "2026-12-11T18:34:25Z",
+    "closedAt": "2026-12-11T18:34:25Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -73,6 +73,7 @@ No fixes recorded yet.
 - 2026-12-11T22:48:52.7166226+05:00 — Task claimed.
 - 2026-12-11T22:48:53.3407353+05:00 — Serves goal G2: Make SEO results accurate
 - 2026-12-11T23:18:19.8971496+05:00 — Renumbered the duplicate THECMO-242 decision from D1071 to D1075 in the same PR, at the owner request,Owner asked to mark ready and merge once the check job is green
+- 2026-12-11T18:34:25Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

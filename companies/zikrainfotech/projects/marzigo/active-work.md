@@ -10,17 +10,7 @@
 - Worktree: `/home/hems/projects/marzigo/.worktrees/thecmo-243`
 - Change request: github #711 (draft): https://github.com/marzigo/marzigo/pull/711
 - Fixes recorded: 2
-- Updated: 2026-12-11T23:23:49.7220646+05:00
-
-## SEO-BACKLINK-LOST-FLAG: Show whether each backlink is lost
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `seo/backlink-lost-flag`
-- Worktree: `/home/hems/projects/marzigo/.worktrees/seo-backlink-lost-flag`
-- Change request: github #710 (draft): https://github.com/marzigo/marzigo/pull/710
-- Fixes recorded: 0
-- Updated: 2026-12-11T18:14:50Z
+- Updated: 2026-12-11T23:24:02.3891986+05:00
 
 ## THECMO-231: Z360 video limit issue - billing
 
