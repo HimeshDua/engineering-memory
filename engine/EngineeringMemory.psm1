@@ -13,10 +13,11 @@ $implementationFiles = @(
     'lib/Reconciliation.ps1',
     'lib/Learnings.ps1',
     'lib/Lifecycle.ps1',
-    'lib/Instructions.ps1'
+    'lib/Instructions.ps1',
+    'lib/Goals.ps1'
 )
 foreach ($relativePath in $implementationFiles) {
     . (Join-Path $PSScriptRoot $relativePath)
 }
 
-Export-ModuleMember -Function Get-EngineeringMemoryRoot, Initialize-EngineeringMemory, Get-EngineeringMemorySettings, Get-EngineeringMemoryRegistry, Register-EngineeringCompany, Register-EngineeringProject, Resolve-EngineeringProject, Add-EngineeringIgnoredRepository, Get-GitRepositoryContext, Get-ProviderAdapter, Find-EngineeringOverlap, New-EngineeringTaskClaim, Resume-EngineeringTask, Get-EngineeringTasks, Test-EngineeringSupersededWorktreeTakeover, Set-EngineeringTaskSection, Add-EngineeringTaskItem, Set-EngineeringChangeRequest, Invoke-EngineeringReconciliation, Close-EngineeringTask, Write-EngineeringActiveIndex, New-EngineeringLearningProposal, Approve-EngineeringLearning, Get-EngineeringInventory, Disable-EngineeringProject, Invoke-EngineeringCompanyOffboarding, Invoke-EngineeringStoreMigration, Install-EngineeringMemoryInstructions, Test-EngineeringMemoryHealth
+Export-ModuleMember -Function Get-EngineeringMemoryRoot, Initialize-EngineeringMemory, Get-EngineeringMemorySettings, Get-EngineeringMemoryRegistry, Register-EngineeringCompany, Register-EngineeringProject, Resolve-EngineeringProject, Add-EngineeringIgnoredRepository, Get-GitRepositoryContext, Get-ProviderAdapter, Find-EngineeringOverlap, New-EngineeringTaskClaim, Resume-EngineeringTask, Get-EngineeringTasks, Test-EngineeringSupersededWorktreeTakeover, Set-EngineeringTaskSection, Add-EngineeringTaskItem, Set-EngineeringChangeRequest, Invoke-EngineeringReconciliation, Close-EngineeringTask, Write-EngineeringActiveIndex, New-EngineeringLearningProposal, Approve-EngineeringLearning, Get-EngineeringInventory, Disable-EngineeringProject, Invoke-EngineeringCompanyOffboarding, Invoke-EngineeringStoreMigration, Install-EngineeringMemoryInstructions, Test-EngineeringMemoryHealth, Get-EngineeringGoalsPath, Test-EngineeringGoalsData, Read-EngineeringGoals, Format-EngineeringGoalsBlock, Get-EngineeringGoalsText, Set-EngineeringGoalsReviewed
