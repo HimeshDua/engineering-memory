@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-11",
+  "goals": [
+    {
+      "id": "G1",
+      "outcome": "Improve the landing page",
+      "why": "It is the first thing a prospect sees",
+      "by": "2026-12-31", "rough": true, "window": "December",
+      "status": "active"
+    },
+    {
+      "id": "G2",
+      "outcome": "Make SEO results accurate",
+      "why": "Owners act on these numbers, so wrong data costs trust",
+      "by": "2026-12-31", "rough": true, "window": "December",
+      "status": "active"
+    },
+    {
+      "id": "G3",
+      "outcome": "Improve the first business setup flow",
+      "why": "Setup is where a new business decides if Marzigo works for them",
+      "by": "2026-12-31", "rough": true, "window": "December",
+      "status": "active"
+    },
+    {
+      "id": "G4",
+      "outcome": "Move every Zernio call from API v1 to v2",
+      "why": "v2 unlocks parking unused accounts for billing and is better overall; v1 ends 2027-03-07",
+      "by": "2026-12-31", "rough": true, "window": "December",
+      "status": "active"
+    },
+    {
+      "id": "G5",
+      "outcome": "Let people's own AI agents chat with the Marzigo landing page agent",
+      "why": "It shows the product working and builds the brand",
+      "by": "2026-12-31", "rough": true, "window": "December",
+      "status": "active"
+    }
+  ],
+  "parked": [
+    { "item": "AWS CI runners", "note": "owner said not now; do not raise" },
+    { "item": "Staff conversations view and daily report" },
+    { "item": "Monid as a vendor", "note": "scout only; Google calls go through LiteScrape" },
+    { "item": "Sami's extra MillOS asks", "note": "video and cloned face or voice are Sami's" }
+  ],
+  "watch": [
+    { "item": "Zernio v1 API ends", "by": "2027-03-07", "rough": false },
+    { "item": "Zernio parking: run GET /v2/usage on both keys", "by": "2026-12-14", "rough": true, "note": "parking pays off only above 100 billable accounts" },
+    { "item": "Main e2e failures: restore the invites count or drop the check", "by": "2026-12-15", "rough": true, "note": "every full e2e run is red until decided" }
+  ]
+}
