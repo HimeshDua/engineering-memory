@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "LAUNCH-MONEY",
   "title": "New wallet brakes, sign-up credit state, auto top-up limit, over-hold log",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "launch/money-new-wallet-brakes",
   "worktree": "/home/hems/Projects/marzigo/.worktrees/launch-money",
   "claimId": "4807f923-efc2-41cf-9ef3-83a0c6058828",
   "startedAt": "2026-12-14T16:10:38.8601306+05:00",
-  "updatedAt": "2026-12-14T17:03:04.0741606+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-14T12:27:12Z",
+  "completedAt": "2026-12-14T12:27:12Z",
   "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "Launch audit fix set of 2026-12-14, one area per branch. Matches are keyword hits: sibling LAUNCH-* tasks own other areas and files, PR 599 is the business-link connect flow, and the historical records are closed.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "719",
     "url": "https://github.com/marzigo/marzigo/pull/719",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "launch/money-new-wallet-brakes",
     "title": "Launch money: brakes on new wallets, honest sign-up credit, late auto top-ups counted",
-    "updatedAt": "2026-12-14T12:02:30Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-14T12:27:15Z",
+    "mergedAt": "2026-12-14T12:27:12Z",
+    "closedAt": "2026-12-14T12:27:12Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -73,6 +73,8 @@ Not established yet.
 - 2026-12-14T16:10:38.8601306+05:00 — Task claimed.
 - 2026-12-14T16:10:39.6013800+05:00 — Unplanned: not tied to a project goal
 - 2026-12-14T17:03:04.0741606+05:00 — Draft PR passed the check job and is marked ready for review; Preview e2e runs next.
+- 2026-12-14T17:27:07.9198664+05:00 — Main merged in with a real conflict in notify/index.ts (reliability and money both added exports; kept both); typecheck of core, workflows, web, app and jobs and 6 shared-area test files passed locally, then the check job passed on 0188a9d01. Merged with a merge commit; Preview, e2e and MCP Inspector did not finish before merge.
+- 2026-12-14T12:27:12Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -132,7 +134,6 @@ Screenshots: to add from the Preview.
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1799840947&installation_model_id=444514&pr_number=719&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F719&variant=show_it_working&signature=981fa8f8be3754bee05ac6b4385440412ef3776e0bdc7e6e4a506d21f4449b3c"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-light.svg"><img alt="Show it working" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark-3x.png" width="140" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/719?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
