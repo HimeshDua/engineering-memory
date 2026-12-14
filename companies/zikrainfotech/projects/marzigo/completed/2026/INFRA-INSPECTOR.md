@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "INFRA-INSPECTOR",
   "title": "Run MCP Inspector checks in parallel groups",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "infra/inspector-parallel",
   "worktree": "/home/hems/Projects/marzigo/.worktrees/infra-inspector",
   "claimId": "f7f2c035-2c32-47ca-843a-798dcef1e680",
   "startedAt": "2026-12-14T16:58:10.3901955+05:00",
-  "updatedAt": "2026-12-14T12:48:00Z",
-  "completedAt": null,
+  "updatedAt": "2026-12-14T13:36:19Z",
+  "completedAt": "2026-12-14T13:36:19Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Infra audit 2026-12-14 fix on its own files; open launch PRs 715-719 and older records cover other code",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "724",
     "url": "https://github.com/marzigo/marzigo/pull/724",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "infra/inspector-parallel",
     "title": "Infra savings: MCP Inspector checks run in four parallel groups (D1116, D1117)",
-    "updatedAt": "2026-12-14T12:48:00Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-14T13:36:22Z",
+    "mergedAt": "2026-12-14T13:36:19Z",
+    "closedAt": "2026-12-14T13:36:19Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -76,6 +76,8 @@ No fixes recorded yet.
 - 2026-12-14T16:58:10.3901955+05:00 — Task claimed.
 - 2026-12-14T16:58:11.4678840+05:00 — Unplanned: not tied to a project goal
 - 2026-12-14T17:41:12.5131993+05:00 — Local branch infra/inspector-parallel ready for a draft PR.
+- 2026-12-14T18:36:08.4699809+05:00 — Merged to main with a merge commit after a main merge (log files only); check job green on 326c46079; Preview, e2e and Inspector did not run before merge, so the parallel groups first run on the next ready PR.
+- 2026-12-14T13:36:19Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -99,7 +101,6 @@ The MCP Inspector step took about 330 seconds, running every check one after ano
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1799844479&installation_model_id=444514&pr_number=724&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F724&variant=prove_it_works&signature=6d6d93e23ee71cc2be4f11cd07489e21656ca2305b5dff49a51ec5cab68b2e1a"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-light.svg"><img alt="Prove it works" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark-3x.png" width="129" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/724?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
