@@ -4,13 +4,13 @@
 
 ## INFRA-OPS-GH: Ops script gh wrapper crash
 
-- Status: In Progress
+- Status: Change Open
 - Related tasks: None
 - Branch: `fix/cloudflare-ops-gh`
 - Worktree: `/home/hems/Projects/marzigo/.worktrees/infra-ops-gh`
-- Change request: Not opened
+- Change request: github #744 (draft): https://github.com/marzigo/marzigo/pull/744
 - Fixes recorded: 1
-- Updated: 2026-12-14T21:21:57.5548189+05:00
+- Updated: 2026-12-14T21:25:03.2674421+05:00
 
 ## LAUNCH-OPS-ALERTS: Vendor alerts, daily cron alerts, ledger check, health rate limit
 
