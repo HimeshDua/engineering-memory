@@ -4,13 +4,13 @@
 
 ## THECMO-256: Gemini tool call payload issue
 
-- Status: In Progress
+- Status: Change Open
 - Related tasks: None
 - Branch: `fix/thecmo-256-gemini-payload`
 - Worktree: `/home/hems/Projects/marzigo/.worktrees/mcp-one-text-block`
-- Change request: Not opened
+- Change request: github #751 (draft): https://github.com/marzigo/marzigo/pull/751
 - Fixes recorded: 1
-- Updated: 2026-12-15T01:08:00.5462660+05:00
+- Updated: 2026-12-15T01:10:17.9480746+05:00
 
 ## CHATGPT-ANY-PLAN: Stop saying ChatGPT needs a Business, Enterprise or Edu plan
 
