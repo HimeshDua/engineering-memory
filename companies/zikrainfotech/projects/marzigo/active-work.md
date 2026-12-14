@@ -8,19 +8,59 @@
 - Related tasks: None
 - Branch: `launch/design-carousel-logo`
 - Worktree: `/home/hems/Projects/marzigo/.worktrees/launch-design`
-- Change request: github #734 (draft): https://github.com/marzigo/marzigo/pull/734
+- Change request: github #734 (open): https://github.com/marzigo/marzigo/pull/734
 - Fixes recorded: 0
-- Updated: 2026-12-14T19:22:44.8421720+05:00
+- Updated: 2026-12-14T14:22:42Z
 
-## AUDIT-COMPARE-REDIRECT: Site audit compare: skip content checks when a redirect target changed
+## LAUNCH-ADS-SAFETY: Ads end-date pause, OpenAI eligibility and plain launch skill
 
 - Status: Change Open
 - Related tasks: None
-- Branch: `fix/audit-compare-redirect-target`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/site-audit-access`
-- Change request: github #740 (draft): https://github.com/marzigo/marzigo/pull/740
-- Fixes recorded: 1
-- Updated: 2026-12-14T14:10:48Z
+- Branch: `launch/ads-safety`
+- Worktree: `/home/hems/Projects/marzigo/.worktrees/launch-ads`
+- Change request: github #738 (open): https://github.com/marzigo/marzigo/pull/738
+- Fixes recorded: 0
+- Updated: 2026-12-14T14:20:02Z
+
+## LAUNCH-OPS-ALERTS: Vendor alerts, daily cron alerts, ledger check, health rate limit
+
+- Status: Change Open
+- Related tasks: None
+- Branch: `launch/ops-alerts`
+- Worktree: `/home/hems/Projects/marzigo/.worktrees/launch-ops`
+- Change request: github #739 (open): https://github.com/marzigo/marzigo/pull/739
+- Fixes recorded: 0
+- Updated: 2026-12-14T14:19:54Z
+
+## LAUNCH-POSTS-LISTING: Bulk posts for two accounts, IG and FB connect help, GBP paths
+
+- Status: Change Open
+- Related tasks: None
+- Branch: `launch/posts-listing`
+- Worktree: `/home/hems/Projects/marzigo/.worktrees/launch-posts`
+- Change request: github #736 (open): https://github.com/marzigo/marzigo/pull/736
+- Fixes recorded: 0
+- Updated: 2026-12-14T14:16:35Z
+
+## LAUNCH-FIRST-RUN-CHATGPT: First run routing, ChatGPT plans and honest landing copy
+
+- Status: Change Open
+- Related tasks: None
+- Branch: `launch/first-run-chatgpt`
+- Worktree: `/home/hems/Projects/marzigo/.worktrees/launch-first-run`
+- Change request: github #735 (open): https://github.com/marzigo/marzigo/pull/735
+- Fixes recorded: 0
+- Updated: 2026-12-14T14:15:00Z
+
+## LAUNCH-WEBSITES-HONEST: Honest website skills and share link previews
+
+- Status: Change Open
+- Related tasks: None
+- Branch: `launch/websites-honest`
+- Worktree: `/home/hems/Projects/marzigo/.worktrees/launch-websites`
+- Change request: github #737 (open): https://github.com/marzigo/marzigo/pull/737
+- Fixes recorded: 0
+- Updated: 2026-12-14T14:08:23Z
 
 ## WWW-CALM-PUBLIC-PAGES: Calm landing port and public page polish
 
@@ -31,56 +71,6 @@
 - Change request: Not opened
 - Fixes recorded: 0
 - Updated: 2026-12-14T19:04:17.6049107+05:00
-
-## LAUNCH-WEBSITES-HONEST: Honest website skills and share link previews
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `launch/websites-honest`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/launch-websites`
-- Change request: github #737 (open): https://github.com/marzigo/marzigo/pull/737
-- Fixes recorded: 0
-- Updated: 2026-12-14T14:03:47Z
-
-## LAUNCH-FIRST-RUN-CHATGPT: First run routing, ChatGPT plans and honest landing copy
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `launch/first-run-chatgpt`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/launch-first-run`
-- Change request: github #735 (draft): https://github.com/marzigo/marzigo/pull/735
-- Fixes recorded: 0
-- Updated: 2026-12-14T14:01:33Z
-
-## LAUNCH-OPS-ALERTS: Vendor alerts, daily cron alerts, ledger check, health rate limit
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `launch/ops-alerts`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/launch-ops`
-- Change request: github #739 (draft): https://github.com/marzigo/marzigo/pull/739
-- Fixes recorded: 0
-- Updated: 2026-12-14T14:00:48Z
-
-## LAUNCH-ADS-SAFETY: Ads end-date pause, OpenAI eligibility and plain launch skill
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `launch/ads-safety`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/launch-ads`
-- Change request: github #738 (draft): https://github.com/marzigo/marzigo/pull/738
-- Fixes recorded: 0
-- Updated: 2026-12-14T13:56:22Z
-
-## LAUNCH-POSTS-LISTING: Bulk posts for two accounts, IG and FB connect help, GBP paths
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `launch/posts-listing`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/launch-posts`
-- Change request: github #736 (draft): https://github.com/marzigo/marzigo/pull/736
-- Fixes recorded: 0
-- Updated: 2026-12-14T13:52:13Z
 
 ## THECMO-231: Z360 video limit issue - billing
 
