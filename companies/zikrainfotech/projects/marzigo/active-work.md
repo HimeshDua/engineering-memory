@@ -4,13 +4,113 @@
 
 ## CRAWLER-SIGNING: Sign site audit crawler requests with Web Bot Auth
 
-- Status: In Progress
+- Status: Change Open
 - Related tasks: None
 - Branch: `feat/site-audit-web-bot-auth`
 - Worktree: `/home/hems/Projects/marzigo/.worktrees/site-audit-access`
-- Change request: Not opened
+- Change request: github #721 (draft): https://github.com/marzigo/marzigo/pull/721
 - Fixes recorded: 1
-- Updated: 2026-12-14T17:25:36.2200680+05:00
+- Updated: 2026-12-14T17:49:06.3133437+05:00
+
+## INFRA-RELEASE: Release cache, fresh builds and changed-only skill uploads
+
+- Status: In Progress
+- Related tasks: None
+- Branch: `infra/release-skills`
+- Worktree: `/home/hems/Projects/marzigo/.worktrees/infra-release`
+- Change request: Not opened
+- Fixes recorded: 0
+- Updated: 2026-12-14T17:48:53.9543273+05:00
+
+## INFRA-INSPECTOR: Run MCP Inspector checks in parallel groups
+
+- Status: Change Open
+- Related tasks: None
+- Branch: `infra/inspector-parallel`
+- Worktree: `/home/hems/Projects/marzigo/.worktrees/infra-inspector`
+- Change request: github #724 (draft): https://github.com/marzigo/marzigo/pull/724
+- Fixes recorded: 0
+- Updated: 2026-12-14T12:48:00Z
+
+## INFRA-PREVIEW-E2E: Core e2e set on PRs and lighter Preview steps
+
+- Status: Change Open
+- Related tasks: None
+- Branch: `infra/preview-e2e-trim`
+- Worktree: `/home/hems/Projects/marzigo/.worktrees/infra-preview-e2e`
+- Change request: github #723 (draft): https://github.com/marzigo/marzigo/pull/723
+- Fixes recorded: 0
+- Updated: 2026-12-14T12:47:45Z
+
+## INFRA-CI-CLOSE: Cancel CI on PR close and delete Previews in one job
+
+- Status: Change Open
+- Related tasks: None
+- Branch: `infra/ci-close-cleanup`
+- Worktree: `/home/hems/Projects/marzigo/.worktrees/infra-ci-close`
+- Change request: github #722 (draft): https://github.com/marzigo/marzigo/pull/722
+- Fixes recorded: 0
+- Updated: 2026-12-14T12:47:31Z
+
+## INFRA-WF-HARDEN: Deploy tokens in step env and actions pinned by SHA
+
+- Status: In Progress
+- Related tasks: None
+- Branch: `infra/workflow-hardening`
+- Worktree: `/home/hems/Projects/marzigo/.worktrees/infra-wf-harden`
+- Change request: Not opened
+- Fixes recorded: 0
+- Updated: 2026-12-14T17:46:19.9309877+05:00
+
+## INFRA-TEST-DATA: Remove old test data on staging and Previews
+
+- Status: In Progress
+- Related tasks: None
+- Branch: `infra/test-data-hygiene`
+- Worktree: `/home/hems/Projects/marzigo/.worktrees/infra-test-data`
+- Change request: Not opened
+- Fixes recorded: 0
+- Updated: 2026-12-14T17:45:53.7532642+05:00
+
+## INFRA-D1-WRITES: Fewer D1 writes from Plunk, Composio and cron backstops
+
+- Status: In Progress
+- Related tasks: None
+- Branch: `infra/d1-write-load`
+- Worktree: `/home/hems/Projects/marzigo/.worktrees/infra-d1-writes`
+- Change request: Not opened
+- Fixes recorded: 0
+- Updated: 2026-12-14T17:45:22.8254727+05:00
+
+## INFRA-CF-OPS: Trace sampling, DLQ and an account settings script
+
+- Status: In Progress
+- Related tasks: None
+- Branch: `infra/cloudflare-ops`
+- Worktree: `/home/hems/Projects/marzigo/.worktrees/infra-cf-ops`
+- Change request: Not opened
+- Fixes recorded: 0
+- Updated: 2026-12-14T17:44:39.2233517+05:00
+
+## INFRA-D1-PAGES: Bounded D1 page queries for Activity, search and invites
+
+- Status: In Progress
+- Related tasks: None
+- Branch: `infra/d1-page-queries`
+- Worktree: `/home/hems/Projects/marzigo/.worktrees/infra-d1-pages`
+- Change request: Not opened
+- Fixes recorded: 0
+- Updated: 2026-12-14T17:44:14.6370281+05:00
+
+## INFRA-D1-SWEEPS: Indexed D1 sweeps for holds, forms, dreams and notifications
+
+- Status: In Progress
+- Related tasks: None
+- Branch: `infra/d1-sweeps`
+- Worktree: `/home/hems/Projects/marzigo/.worktrees/infra-d1-sweeps`
+- Change request: Not opened
+- Fixes recorded: 0
+- Updated: 2026-12-14T17:43:52.8349798+05:00
 
 ## SITE-AUDIT-STAGING-FIXES: Site audit: fix false findings from the 14 Dec staging run
 
@@ -32,96 +132,6 @@
 - Fixes recorded: 1
 - Updated: 2026-12-14T17:11:58.4926534+05:00
 
-## INFRA-WF-HARDEN: Deploy tokens in step env and actions pinned by SHA
-
-- Status: In Progress
-- Related tasks: None
-- Branch: `infra/workflow-hardening`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/infra-wf-harden`
-- Change request: Not opened
-- Fixes recorded: 0
-- Updated: 2026-12-14T17:00:31.0386975+05:00
-
-## INFRA-TEST-DATA: Remove old test data on staging and Previews
-
-- Status: In Progress
-- Related tasks: None
-- Branch: `infra/test-data-hygiene`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/infra-test-data`
-- Change request: Not opened
-- Fixes recorded: 0
-- Updated: 2026-12-14T17:00:12.9373776+05:00
-
-## INFRA-CF-OPS: Trace sampling, DLQ and an account settings script
-
-- Status: In Progress
-- Related tasks: None
-- Branch: `infra/cloudflare-ops`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/infra-cf-ops`
-- Change request: Not opened
-- Fixes recorded: 0
-- Updated: 2026-12-14T16:59:54.2912623+05:00
-
-## INFRA-D1-PAGES: Bounded D1 page queries for Activity, search and invites
-
-- Status: In Progress
-- Related tasks: None
-- Branch: `infra/d1-page-queries`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/infra-d1-pages`
-- Change request: Not opened
-- Fixes recorded: 0
-- Updated: 2026-12-14T16:59:31.3046139+05:00
-
-## INFRA-D1-SWEEPS: Indexed D1 sweeps for holds, forms, dreams and notifications
-
-- Status: In Progress
-- Related tasks: None
-- Branch: `infra/d1-sweeps`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/infra-d1-sweeps`
-- Change request: Not opened
-- Fixes recorded: 0
-- Updated: 2026-12-14T16:59:13.2439977+05:00
-
-## INFRA-D1-WRITES: Fewer D1 writes from Plunk, Composio and cron backstops
-
-- Status: In Progress
-- Related tasks: None
-- Branch: `infra/d1-write-load`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/infra-d1-writes`
-- Change request: Not opened
-- Fixes recorded: 0
-- Updated: 2026-12-14T16:58:57.1562539+05:00
-
-## INFRA-RELEASE: Release cache, fresh builds and changed-only skill uploads
-
-- Status: In Progress
-- Related tasks: None
-- Branch: `infra/release-skills`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/infra-release`
-- Change request: Not opened
-- Fixes recorded: 0
-- Updated: 2026-12-14T16:58:34.9156192+05:00
-
-## INFRA-INSPECTOR: Run MCP Inspector checks in parallel groups
-
-- Status: In Progress
-- Related tasks: None
-- Branch: `infra/inspector-parallel`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/infra-inspector`
-- Change request: Not opened
-- Fixes recorded: 0
-- Updated: 2026-12-14T16:58:11.4678840+05:00
-
-## INFRA-PREVIEW-E2E: Core e2e set on PRs and lighter Preview steps
-
-- Status: In Progress
-- Related tasks: None
-- Branch: `infra/preview-e2e-trim`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/infra-preview-e2e`
-- Change request: Not opened
-- Fixes recorded: 0
-- Updated: 2026-12-14T16:57:52.6358121+05:00
-
 ## INFRA-CHECK-SPEED: Apply test migrations in one batch and trim check job deps
 
 - Status: In Progress
@@ -131,16 +141,6 @@
 - Change request: Not opened
 - Fixes recorded: 0
 - Updated: 2026-12-14T16:57:35.3547344+05:00
-
-## INFRA-CI-CLOSE: Cancel CI on PR close and delete Previews in one job
-
-- Status: In Progress
-- Related tasks: None
-- Branch: `infra/ci-close-cleanup`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/infra-ci-close`
-- Change request: Not opened
-- Fixes recorded: 0
-- Updated: 2026-12-14T16:57:18.2133431+05:00
 
 ## THECMO-231: Z360 video limit issue - billing
 
