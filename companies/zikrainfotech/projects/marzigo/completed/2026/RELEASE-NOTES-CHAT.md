@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "RELEASE-NOTES-CHAT",
   "title": "Release notes posted to the Marzigo team chat",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "infra/release-notes",
   "worktree": "/home/hems/Projects/marzigo/.worktrees/release-notes",
   "claimId": "8e5a80a2-1878-4300-a843-cc1c2822c82b",
   "startedAt": "2026-12-14T22:01:55.3535626+05:00",
-  "updatedAt": "2026-12-14T18:11:04Z",
-  "completedAt": null,
+  "updatedAt": "2026-12-14T18:14:33Z",
+  "completedAt": "2026-12-14T18:14:33Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Matches are keyword hits only: none of PRs 537, 734, 735, 744 touch the release workflow or release notes; LAUNCH-OPS-ALERTS posts ops alerts, not release notes",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "746",
     "url": "https://github.com/marzigo/marzigo/pull/746",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "infra/release-notes",
     "title": "Release notes: post each release's changes to the team space (D1163)",
-    "updatedAt": "2026-12-14T18:11:04Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-14T18:14:36Z",
+    "mergedAt": "2026-12-14T18:14:33Z",
+    "closedAt": "2026-12-14T18:14:33Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -78,6 +78,7 @@ No fixes recorded yet.
 - 2026-12-14T22:17:41.5569694+05:00 — Draft PR 746 opened and bound to the session. Preview artifact of the chat post (desktop and phone): https://claude.ai/artifact/PLtvRzGfzRyPgHvHLxXtdV. Handoff: Himesh adds RELEASE_CHAT_WEBHOOK_URL, then reviews and marks ready.
 - 2026-12-14T22:28:21.7033941+05:00 — Post format: Chat list markup with each notes first sentence in bold; notes rewritten with short lead sentences; webhook avatar set to the Marzigo icon (pushed c672beb77, 27d0f4f3a).
 - 2026-12-14T23:11:40.5484734+05:00 — Still to do by a person: add the Marzigo releases webhook in the team space (avatar URL in docs/runbooks/production.md) and set RELEASE_CHAT_WEBHOOK_URL with gh secret set. Until then releases save the GitHub release and warn.
+- 2026-12-14T18:14:33Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
