@@ -5,18 +5,29 @@
   "projectId": "marzigo",
   "taskId": "ACTIVITY-REFUSED-CALM",
   "title": "Activity: show refused calls calmly and fix time column wrap",
-  "status": "in_progress",
+  "status": "change_open",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "fix/activity-refused-calm",
   "worktree": "/home/hems/Projects/marzigo/.worktrees/activity-refused",
   "claimId": "5c3afa2d-6508-4bf8-9e6f-a2b6b659b0f0",
   "startedAt": "2026-12-14T16:37:47.9091419+05:00",
-  "updatedAt": "2026-12-14T16:53:10.4427436+05:00",
+  "updatedAt": "2026-12-14T17:11:58.4926534+05:00",
   "completedAt": null,
   "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "PRs 715 and 716 touch share, Google tokens, connect guides and legal pages; no Activity files",
-  "changeRequest": null
+  "changeRequest": {
+    "provider": "github",
+    "id": "720",
+    "url": "https://github.com/marzigo/marzigo/pull/720",
+    "state": "draft",
+    "isDraft": true,
+    "sourceBranch": "fix/activity-refused-calm",
+    "title": "Activity: count only real failures and show their reasons (D1098)",
+    "updatedAt": "2026-12-14T12:11:37Z",
+    "mergedAt": null,
+    "closedAt": null
+  }
 }
 engineering-memory:metadata:end -->
 
@@ -63,9 +74,35 @@ callStatusOf maps refused, error and cancelled to one error status, so Activity 
 - 2026-12-14T16:37:47.9091419+05:00 — Task claimed.
 - 2026-12-14T16:37:48.6279879+05:00 — Unplanned: not tied to a project goal
 - 2026-12-14T16:53:10.4427436+05:00 — Committed 96931e188 on fix/activity-refused-calm; not pushed, waiting for the owner to approve push and draft PR
+- 2026-12-14T17:11:58.4926534+05:00 — Merged origin/main (log conflicts only), targeted tests green, pushed, draft PR 720 opened; UX proposal artifact 82RhUwoNY3M6U93ryErTYP
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
-Not created yet.
+## What changed
+On one ads audit, Activity showed "9 steps did not work". Most of those were requests the AI got wrong and Marzigo refused before anything ran. The AI fixed them itself, so they are not failures for the owner. Real failures showed raw field names in place of a reason.
+
+- **Server rule (D1098):** `/api/activity` and `/api/activity/summary` leave out refused calls marked as the customer's mistake (`whose_error = 'customer'`). Refusals the owner must act on still show: reconnect (`authorization_required`, `unauthorized`), funds (`insufficient_funds`, `topup_required`) and caps (`cap_reached`). The rule is `AI_SLIP_SQL` in `filterSql`, so the list, the day chart, the counts and the Failed filter agree. The CSV export and the single-call view still show every row.
+- **Real reasons:** the "Each one" list in the What happened sheet shows the failure reason. Field names like `campaignId` or `query.platform` read as plain words. Links, paths, hashtags and names stay unchanged.
+- **Zernio 501:** says the service does not offer this for this network yet, that nothing ran, and not to retry.
+- **Sheet:** the time in the "Each one" list stays on one line.
+
+Row layout is unchanged. Badges show smaller numbers because only real failures count.
+
+## How to test
+- `packages/core`: `vitest run test/usage` (new `ai-slips.test.ts` covers hidden rows, counts, the Failed filter and NULL `whose_error`).
+- `apps/web`: `vitest run src/lib/activity-words.test.ts src/pages/activity.test.tsx`.
+- `packages/adapters`: `zernio-errors-d921.test.ts`.
+- On the Preview: open Activity for an org with refused `invalid_input` calls. They no longer show or count, and a reconnect refusal still shows.
+
+## Follow-ups
+- UX proposal for clearer step names and a calmer sheet, for review only: https://claude.ai/artifact/82RhUwoNY3M6U93ryErTYP
+
+<!-- codesmith:footer -->
+---
+<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1799842296&installation_model_id=444514&pr_number=720&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F720&variant=prove_it_works&signature=43ea3fe247f1e674eaa63080e6d22e0f3c00693fae0236afb81fc07a42de8e4a"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-light.svg"><img alt="Prove it works" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark-3x.png" width="129" height="28"></picture></a>
+<sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/720?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
+
+<!-- codesmith:autofix:disabled -->
+<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->
