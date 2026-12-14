@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "CRAWLER-SIGNING",
   "title": "Sign site audit crawler requests with Web Bot Auth",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "feat/site-audit-web-bot-auth",
   "worktree": "/home/hems/Projects/marzigo/.worktrees/site-audit-access",
   "claimId": "ae7fbf68-8d2d-4ff0-af28-329a5437c6cb",
   "startedAt": "2026-12-14T17:07:11.6208441+05:00",
-  "updatedAt": "2026-12-14T17:49:06.3133437+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-14T13:36:51Z",
+  "completedAt": "2026-12-14T13:36:51Z",
   "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "New feature: Ed25519 request signing and a public key directory for the crawler, planned and approved 14 Dec; SITE-AUDIT-STAGING-FIXES is a separate unpushed fix branch; launch PRs 715-719 do not touch the crawler",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "721",
     "url": "https://github.com/marzigo/marzigo/pull/721",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "feat/site-audit-web-bot-auth",
     "title": "Site audit: sign crawler requests with Web Bot Auth (D1100)",
-    "updatedAt": "2026-12-14T12:33:30Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-14T13:36:55Z",
+    "mergedAt": "2026-12-14T13:36:51Z",
+    "closedAt": "2026-12-14T13:36:51Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -67,6 +67,7 @@ The crawler sent only User-Agent and Accept, which anyone can copy; no signature
 <!-- engineering-memory:verification:start -->
 - Golden test: signer reproduces Cloudflare published example Signature byte for byte (RFC 9421 test key); RFC 8037 thumbprint vector passes,Live: signed request to crawltest.com/cdn-cgi/web-bot-auth answered 401 unknown key (format accepted), unsigned 400,adapters web-bot-auth + crawl 25/25; app crawler-keys, ai-visibility, first-report, business-routes, picks 76/76; jobs site-audit + first-report 26/26,tsc clean for adapters (src and test), workflows, testing, app (src and test), jobs (src and test); Biome clean on touched files
 - PR 721 check job (Typecheck, lint, test and build) passed on 1c2c141e1
+- After merging main with PR 732: core and workflows tsc clean, jobs site-audit 10/10; check job last green on 1c2c141e1, later heads are main merges with docs-only resolution; merged on the owner's go without waiting for a new run; Preview, e2e and MCP Inspector did not run before merge
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -75,6 +76,8 @@ The crawler sent only User-Agent and Accept, which anyone can copy; no signature
 - 2026-12-14T17:07:12.4044561+05:00 — Serves goal G2: Make SEO results accurate
 - 2026-12-14T17:07:23.2954489+05:00 — Task rebound: Built in the existing site-audit-access session worktree on branch feat/site-audit-web-bot-auth from origin/main
 - 2026-12-14T17:49:06.3133437+05:00 — Draft PR 721 open and green; waiting on owner key setup (staging then production) and Cloudflare Verified Bots submission
+- 2026-12-14T18:35:17.5625342+05:00 — Merged to main; next: owner sets CRAWLER_SIGNING_KEY on staging then production and submits the production directory to Cloudflare Verified Bots (docs/runbooks/crawler-signing.md)
+- 2026-12-14T13:36:51Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -125,7 +128,6 @@ None.
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1799843610&installation_model_id=444514&pr_number=721&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F721&variant=show_it_working&signature=8557c6e51ca6949c083f63a9f3d1fa1984aa0efd4e65dd691db31dd397c4db3c"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-light.svg"><img alt="Show it working" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark-3x.png" width="140" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/721?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
