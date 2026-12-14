@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "INFRA-CF-OPS",
   "title": "Trace sampling, DLQ and an account settings script",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "infra/cloudflare-ops",
   "worktree": "/home/hems/Projects/marzigo/.worktrees/infra-cf-ops",
   "claimId": "4faa4577-0214-4b99-bb8b-3677afafb32c",
   "startedAt": "2026-12-14T16:59:53.5973609+05:00",
-  "updatedAt": "2026-12-14T12:50:17Z",
-  "completedAt": null,
+  "updatedAt": "2026-12-14T13:38:26Z",
+  "completedAt": "2026-12-14T13:38:26Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Infra audit 2026-12-14 fix on its own files; open launch PRs 715-719 and older records cover other code",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "726",
     "url": "https://github.com/marzigo/marzigo/pull/726",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "infra/cloudflare-ops",
     "title": "Infra savings: sampled traces, first-report dead letters, monthly restore check and a Cloudflare ops script (D1126, D1127, D1133)",
-    "updatedAt": "2026-12-14T12:50:17Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-14T13:38:28Z",
+    "mergedAt": "2026-12-14T13:38:26Z",
+    "closedAt": "2026-12-14T13:38:26Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -76,6 +76,8 @@ No fixes recorded yet.
 - 2026-12-14T16:59:53.5973609+05:00 — Task claimed.
 - 2026-12-14T16:59:54.2912623+05:00 — Unplanned: not tied to a project goal
 - 2026-12-14T17:44:39.2233517+05:00 — Local branch infra/cloudflare-ops ready for a draft PR; BLOCKER: create the two first-report DLQ queues (cloudflare-ops.sh --apply queues) before merge; owner picks the webhook retention window.
+- 2026-12-14T18:38:14.0463586+05:00 — The two first-report dead-letter queues were created in Cloudflare (staging and production) before merge; merged to main with a merge commit after a main merge (logs and a separate runbook line); check job green on 0c26f34ee.
+- 2026-12-14T13:38:26Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -105,7 +107,6 @@ Cloudflare spend and stored data grew with no limits (infra audit CF-02, CF-03, 
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1799844616&installation_model_id=444514&pr_number=726&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F726&variant=prove_it_works&signature=0459aa4f52948fa157142cfd582424ada88bdc9a304032e324db5c853a5d4a27"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-light.svg"><img alt="Prove it works" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark-3x.png" width="129" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/726?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
