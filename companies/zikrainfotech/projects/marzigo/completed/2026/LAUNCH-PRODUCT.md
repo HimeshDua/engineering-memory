@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "LAUNCH-PRODUCT",
   "title": "One set of connect steps, honest guides and legal pages",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "launch/product-connect-legal",
   "worktree": "/home/hems/Projects/marzigo/.worktrees/launch-product",
   "claimId": "17ddcef7-e454-4a75-b585-dd0934a5c509",
   "startedAt": "2026-12-14T16:10:09.4892105+05:00",
-  "updatedAt": "2026-12-14T17:02:56.9155090+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-14T12:06:37Z",
+  "completedAt": "2026-12-14T12:06:37Z",
   "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "Launch audit fix set of 2026-12-14, one area per branch. Matches are keyword hits: sibling LAUNCH-* tasks own other areas and files, PR 599 is the business-link connect flow, and the historical records are closed.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "716",
     "url": "https://github.com/marzigo/marzigo/pull/716",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "launch/product-connect-legal",
     "title": "Launch product fixes: one set of connect steps, honest guides and legal pages",
-    "updatedAt": "2026-12-14T12:01:53Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-14T12:06:39Z",
+    "mergedAt": "2026-12-14T12:06:37Z",
+    "closedAt": "2026-12-14T12:06:37Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -73,6 +73,8 @@ Not established yet.
 - 2026-12-14T16:10:09.4892105+05:00 — Task claimed.
 - 2026-12-14T16:10:09.9799839+05:00 — Serves goal G3: Improve the first business setup flow
 - 2026-12-14T17:02:56.9155090+05:00 — Draft PR passed the check job and is marked ready for review; Preview e2e runs next.
+- 2026-12-14T17:06:13.5769702+05:00 — Merged into main with a merge commit after the check job passed; main was merged in first to resolve the decisions and progress log lines; Preview, e2e and MCP Inspector did not finish before merge.
+- 2026-12-14T12:06:37Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -135,7 +137,6 @@ D1087 (one source for steps), D1088 (guides and legal pages), D1089 (agree line,
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1799840177&installation_model_id=444514&pr_number=716&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F716&variant=prove_it_works&signature=4eeaaf68abfbf62c54a53aa9be809e59d9a80aaceaba4bd6724cc832ff25913f"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-light.svg"><img alt="Prove it works" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark-3x.png" width="129" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/716?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
