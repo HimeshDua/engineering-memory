@@ -10,7 +10,7 @@
 - Worktree: `/home/hems/Projects/marzigo/.worktrees/www-calm-public-pages`
 - Change request: github #742 (draft): https://github.com/marzigo/marzigo/pull/742
 - Fixes recorded: 2
-- Updated: 2026-12-14T15:11:30Z
+- Updated: 2026-12-14T15:24:07Z
 
 ## LAUNCH-POSTS-LISTING: Bulk posts for two accounts, IG and FB connect help, GBP paths
 

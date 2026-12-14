@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/www-calm-public-pages",
   "claimId": "f8db6664-896b-4494-ad5a-0b57484dacae",
   "startedAt": "2026-12-14T19:04:17.1019589+05:00",
-  "updatedAt": "2026-12-14T15:11:30Z",
+  "updatedAt": "2026-12-14T15:24:07Z",
   "completedAt": null,
   "fixCount": 2,
   "relatedTaskIds": [],
@@ -23,8 +23,8 @@
     "state": "draft",
     "isDraft": true,
     "sourceBranch": "www/calm-public-pages",
-    "title": "Calm public and fallback pages (D1159)",
-    "updatedAt": "2026-12-14T15:11:30Z",
+    "title": "Calm public and fallback pages (D1160)",
+    "updatedAt": "2026-12-14T15:24:07Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -51,6 +51,7 @@ Not established yet.
 ## Decisions
 <!-- engineering-memory:decisions:start -->
 - D1159: one calm look for the landing, inner pages and Worker fallback pages,Step list uses h3 > button with a stretched ::after, since a button cannot hold a heading,Shared fixes live in site.css (.mz-hero--page, .mz-hero--calm, .mz-card, .mz-job) so inner pages change together,Share viewer, hosted forms and /s/ pages left out (another PR edits the viewer)
+- Decision renumbered D1159 to D1160: PR 741 merged first with D1159; older commit messages keep the old number
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -80,7 +81,7 @@ Not established yet.
 <!-- engineering-memory:change-description:start -->
 ## What changed
 
-One calm look for every marketing, public and fallback page (D1159), then two copy audits that cut repeats and filler.
+One calm look for every marketing, public and fallback page (D1160), then two copy audits that cut repeats and filler.
 
 **Landing (approved artifacts, ported)**
 - Jobs grid: seven tiles, one small real object each; the descriptions stay for screen readers.
@@ -126,14 +127,10 @@ One calm look for every marketing, public and fallback page (D1159), then two co
 - #735 (`launch/first-run-chatgpt`): home steps 2 and 3 keep main's text here, so that PR's new lines merge cleanly. The med spas jobs intro is now "Everything on this list works today." Keep #735's `{CHATGPT_PLAN_LINE}` after it when merging.
 - #737 (share viewer): the viewer takes the new shared chrome (page ground, hairline card, square icon tiles, the arrival) through `chromeCss`. Its own file is untouched.
 
+## Decision number
+- This change is D1160. Older commit messages on this branch say D1159; that number went to the site audit fixes (#741) that merged first.
+
 ## Follow-ups
 - Screenshots for the weekly demo: before and after of the home page, pricing and a fallback page.
 
-<!-- codesmith:footer -->
----
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1799853090&installation_model_id=444514&pr_number=742&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F742&variant=prove_it_works&signature=c9b6ffde9977d35002a90cdf71d3d7e159b86e35c76dbe0e03a04118b3adcea8"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-light.svg"><img alt="Prove it works" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark-3x.png" width="129" height="28"></picture></a>
-<sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/742?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
-
-<!-- codesmith:autofix:disabled -->
-<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->
