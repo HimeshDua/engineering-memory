@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "INFRA-OPS-GH",
   "title": "Ops script gh wrapper crash",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "fix/cloudflare-ops-gh",
   "worktree": "/home/hems/Projects/marzigo/.worktrees/infra-ops-gh",
   "claimId": "6e886823-de3c-42d2-971c-47c598dfe357",
   "startedAt": "2026-12-14T21:20:16.7398449+05:00",
-  "updatedAt": "2026-12-14T21:25:03.2674421+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-14T17:20:57Z",
+  "completedAt": "2026-12-14T17:20:57Z",
   "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "Follow-up fix to merged INFRA-CF-OPS (PR 726); PR 737 and the merged remote branch do not touch scripts/infra/cloudflare-ops.sh",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "744",
     "url": "https://github.com/marzigo/marzigo/pull/744",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "fix/cloudflare-ops-gh",
     "title": "Infra: stop the ops script's gh wrapper calling itself",
-    "updatedAt": "2026-12-14T16:23:40Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-14T17:20:57Z",
+    "mergedAt": "2026-12-14T17:20:57Z",
+    "closedAt": "2026-12-14T17:20:57Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -74,6 +74,8 @@ The gh() wrapper ran gh_cmd=(gh), which resolved back to the gh function, so it 
 - 2026-12-14T21:20:17.3104001+05:00 — Unplanned: not tied to a project goal
 - 2026-12-14T21:21:57.5548189+05:00 — Committed b4efec386 on fix/cloudflare-ops-gh; not pushed, waiting for Himesh to approve a draft PR.
 - 2026-12-14T21:25:03.2674421+05:00 — PR 744 opened as draft; check job passed on b4efec386. Waiting for Himesh to decide on merge.
+- 2026-12-14T22:20:50.9476358+05:00 — Himesh asked to merge; PR 744 merged into main with a merge commit after its green check (main had not touched its files).
+- 2026-12-14T17:20:57Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
