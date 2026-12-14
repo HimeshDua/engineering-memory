@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-256",
   "title": "Gemini tool call payload issue",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "fix/thecmo-256-gemini-payload",
   "worktree": "/home/hems/Projects/marzigo/.worktrees/mcp-one-text-block",
   "claimId": "054c97a3-e992-415b-9c2d-1fcad21c4b11",
   "startedAt": "2026-12-15T00:54:45.8292262+05:00",
-  "updatedAt": "2026-12-15T01:10:17.9480746+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-14T20:26:48Z",
+  "completedAt": "2026-12-14T20:26:48Z",
   "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "Keyword-only matches (PR 537 is website edits); MCP-ONE-TEXT-BLOCK is this same work, closed as superseded by THECMO-256",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "751",
     "url": "https://github.com/marzigo/marzigo/pull/751",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "fix/thecmo-256-gemini-payload",
     "title": "THECMO-256: send every MCP reply as one text block (D1168)",
-    "updatedAt": "2026-12-14T20:10:05Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-14T20:26:51Z",
+    "mergedAt": "2026-12-14T20:26:48Z",
+    "closedAt": "2026-12-14T20:26:48Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -67,6 +67,7 @@ mcpResult (apps/app/src/registry/results.ts) sent a direct reply as several text
 <!-- engineering-memory:verification:start -->
 - New tests failed first (4 failures: content had 2 to 4 blocks), committed before the fix.,After fix: usage-list and call-path tests 32/32; connector, gateway, approvals and dataforseo-own 18 files, 208 tests pass.,apps/app typecheck (wrangler types, tsc src and test) exit 0; biome clean on changed files.,Staging marzigo_start before the fix: Claude Code showed the body without the call_id line, so Claude Code also drops extra blocks (reads content[0] or structuredContent; not settled).
 - Independent review: Codex CLI not logged in, so no Codex review happened; native Sonnet/medium read-only reviewer found no findings (two P3 notes, no change needed).
+- CI 'Typecheck, lint, test and build' passed on bb0a617c5 (PR 751). Preview, e2e and MCP Inspector did not run before merge (merge-when-green on the check job only).
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -76,6 +77,8 @@ mcpResult (apps/app/src/registry/results.ts) sent a direct reply as several text
 - 2026-12-15T00:54:59.2983341+05:00 — Task rebound: Work started under MCP-ONE-TEXT-BLOCK in this worktree before Himesh named the ticket
 - 2026-12-15T01:08:00.5462660+05:00 — Fix and tests committed on fix/thecmo-256-gemini-payload (3 commits, not pushed); waiting for Himesh to approve push and draft PR.
 - 2026-12-15T01:10:17.9480746+05:00 — Merged origin/main (docs append conflict with D1166, kept both), pushed, opened draft PR 751.
+- 2026-12-15T01:26:32.6606992+05:00 — Himesh approved merge when green; merging PR 751 with a merge commit. Follow-up: check from Claude Code after deploy whether call_id shows (structuredContent-only reader).
+- 2026-12-14T20:26:48Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -112,7 +115,6 @@ No screenshots: no screen changed.
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1799871004&installation_model_id=444514&pr_number=751&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F751&variant=show_it_working&signature=20ead41d925557770943b32267e4055bee91618269f2e9ca73ee34e9489270ca"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-light.svg"><img alt="Show it working" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark-3x.png" width="140" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/751?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
