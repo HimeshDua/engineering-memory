@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/www-calm-public-pages",
   "claimId": "f8db6664-896b-4494-ad5a-0b57484dacae",
   "startedAt": "2026-12-14T19:04:17.1019589+05:00",
-  "updatedAt": "2026-12-14T15:24:07Z",
+  "updatedAt": "2026-12-14T20:40:23.6471790+05:00",
   "completedAt": null,
   "fixCount": 2,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": true,
     "sourceBranch": "www/calm-public-pages",
     "title": "Calm public and fallback pages (D1160)",
-    "updatedAt": "2026-12-14T15:24:07Z",
+    "updatedAt": "2026-12-14T15:26:43Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -69,6 +69,7 @@ Not established yet.
 <!-- engineering-memory:verification:start -->
 - astro check 0 errors; Biome clean on changed files,Vitest: core pages and share 46, ui tokens 9, app test:site 44, app library, connector and share 145, all pass,Landing e2e against a static build: 22 pass; /health fails only because the static server is not cmo-app
 - tsc 0 errors: app, public, core, web, tests; Biome clean on 38 changed files,Landing e2e on a static build: 66 to 70 pass per run; only app-Worker checks fail (health, headers, /app deep link),Vitest: app test:site 44, connector 133, library upload 4, web router 7, core share and pages 46
+- CI check job on PR 742 head 22cd977ae: pass (typecheck, lint, build, all tests, contracts, skills); first run failed on a blank line in pricing.astro
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff

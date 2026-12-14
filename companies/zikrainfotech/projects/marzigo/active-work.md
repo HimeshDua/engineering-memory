@@ -10,7 +10,37 @@
 - Worktree: `/home/hems/Projects/marzigo/.worktrees/www-calm-public-pages`
 - Change request: github #742 (draft): https://github.com/marzigo/marzigo/pull/742
 - Fixes recorded: 2
-- Updated: 2026-12-14T15:24:07Z
+- Updated: 2026-12-14T20:40:23.6471790+05:00
+
+## SITE-AUDIT-ROUND-2: Site audit round 2 staging fixes
+
+- Status: In Progress
+- Related tasks: None
+- Branch: `fix/site-audit-round-2`
+- Worktree: `/home/hems/Projects/marzigo/.worktrees/site-audit-access`
+- Change request: Not opened
+- Fixes recorded: 0
+- Updated: 2026-12-14T20:36:47.3414011+05:00
+
+## LAUNCH-ADS-SAFETY: Ads end-date pause, OpenAI eligibility and plain launch skill
+
+- Status: Change Open
+- Related tasks: None
+- Branch: `launch/ads-safety`
+- Worktree: `/home/hems/Projects/marzigo/.worktrees/launch-ads`
+- Change request: github #738 (open): https://github.com/marzigo/marzigo/pull/738
+- Fixes recorded: 0
+- Updated: 2026-12-14T15:36:13Z
+
+## LAUNCH-OPS-ALERTS: Vendor alerts, daily cron alerts, ledger check, health rate limit
+
+- Status: Change Open
+- Related tasks: None
+- Branch: `launch/ops-alerts`
+- Worktree: `/home/hems/Projects/marzigo/.worktrees/launch-ops`
+- Change request: github #739 (open): https://github.com/marzigo/marzigo/pull/739
+- Fixes recorded: 0
+- Updated: 2026-12-14T15:34:51Z
 
 ## LAUNCH-POSTS-LISTING: Bulk posts for two accounts, IG and FB connect help, GBP paths
 
@@ -21,26 +51,6 @@
 - Change request: github #736 (open): https://github.com/marzigo/marzigo/pull/736
 - Fixes recorded: 0
 - Updated: 2026-12-14T14:59:23Z
-
-## LAUNCH-ADS-SAFETY: Ads end-date pause, OpenAI eligibility and plain launch skill
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `launch/ads-safety`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/launch-ads`
-- Change request: github #738 (open): https://github.com/marzigo/marzigo/pull/738
-- Fixes recorded: 0
-- Updated: 2026-12-14T14:57:21Z
-
-## LAUNCH-OPS-ALERTS: Vendor alerts, daily cron alerts, ledger check, health rate limit
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `launch/ops-alerts`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/launch-ops`
-- Change request: github #739 (open): https://github.com/marzigo/marzigo/pull/739
-- Fixes recorded: 0
-- Updated: 2026-12-14T14:56:37Z
 
 ## LAUNCH-FIRST-RUN-CHATGPT: First run routing, ChatGPT plans and honest landing copy
 
