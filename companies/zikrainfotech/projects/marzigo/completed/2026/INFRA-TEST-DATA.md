@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "INFRA-TEST-DATA",
   "title": "Remove old test data on staging and Previews",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "infra/test-data-hygiene",
   "worktree": "/home/hems/Projects/marzigo/.worktrees/infra-test-data",
   "claimId": "8c0f36b9-ed63-418a-a8e0-00a7037a9a76",
   "startedAt": "2026-12-14T17:00:12.3422763+05:00",
-  "updatedAt": "2026-12-14T12:50:41Z",
-  "completedAt": null,
+  "updatedAt": "2026-12-14T13:38:59Z",
+  "completedAt": "2026-12-14T13:38:59Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Infra audit 2026-12-14 fix on its own files; open launch PRs 715-719 and older records cover other code",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "727",
     "url": "https://github.com/marzigo/marzigo/pull/727",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "infra/test-data-hygiene",
     "title": "Infra savings: staging removes old test businesses and the large-video e2e deletes its uploads (D1128, D1129)",
-    "updatedAt": "2026-12-14T12:50:41Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-14T13:39:02Z",
+    "mergedAt": "2026-12-14T13:38:59Z",
+    "closedAt": "2026-12-14T13:38:59Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -75,6 +75,8 @@ No fixes recorded yet.
 - 2026-12-14T17:00:12.3422763+05:00 — Task claimed.
 - 2026-12-14T17:00:12.9373776+05:00 — Unplanned: not tied to a project goal
 - 2026-12-14T17:45:53.7532642+05:00 — Local branch infra/test-data-hygiene ready for a draft PR; the e2e confirm-link path is typechecked, not yet run on a Preview.
+- 2026-12-14T18:38:46.6739576+05:00 — Merged to main with a merge commit after a main merge (log files only); check job green on 1826db58c; the large-video e2e confirm-link path did not run on a Preview before merge.
+- 2026-12-14T13:38:59Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -98,7 +100,6 @@ Staging kept every business the e2e tests signed up (2,895 against 55 in product
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1799844641&installation_model_id=444514&pr_number=727&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F727&variant=show_it_working&signature=ff58d6ad6be320daa17c1f4fecd0ab410320e6f224e2d0a9d709817344f49822"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-light.svg"><img alt="Show it working" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark-3x.png" width="140" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/727?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
