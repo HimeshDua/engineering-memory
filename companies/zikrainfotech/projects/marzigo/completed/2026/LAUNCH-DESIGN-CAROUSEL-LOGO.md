@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "LAUNCH-DESIGN-CAROUSEL-LOGO",
   "title": "Fix 4:5 carousel refusal and SVG logo to PNG",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "launch/design-carousel-logo",
   "worktree": "/home/hems/Projects/marzigo/.worktrees/launch-design",
   "claimId": "4f4c5b86-741e-4c9f-98f9-6b20295f1311",
   "startedAt": "2026-12-14T17:50:51.3809331+05:00",
-  "updatedAt": "2026-12-14T19:22:44.8421720+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-14T17:49:25Z",
+  "completedAt": "2026-12-14T17:49:25Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "PR 720 changes Activity failure counts; this task changes image skills and media.transform, no shared files",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "734",
     "url": "https://github.com/marzigo/marzigo/pull/734",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "launch/design-carousel-logo",
     "title": "Launch designs: SVG logos become PNGs, 4:5 carousel slides work",
-    "updatedAt": "2026-12-14T14:04:48Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-14T17:49:27Z",
+    "mergedAt": "2026-12-14T17:49:25Z",
+    "closedAt": "2026-12-14T17:49:25Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -69,6 +69,7 @@ No fixes recorded yet.
 - Codex Sol review could not run (codex not signed in); Sonnet medium reviewer instead: 2 findings fixed (SVG over 5 MB now invalid_input, product-photos best at 4:5), guard test now checks sentences with several levels
 - Opus high rereview: P2 namespace-less SVG drew blank, P3 box size reported, carousel price missed logo input, fast makes no 4:5; all fixed; svg-draw 14, web-media 33, skills 82, evals 7 and 14, no contract drift
 - CI check job failed twice and was fixed: TextDecoder fatal option in the adapters test typecheck, and media.transform listed as a plan description update in the catalog contracts test (1688 pass); check green at 3585b1b64
+- Merged main (docs only) at d95ca706f; skills index unchanged, contracts no drift; check job passed on d95ca706f
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -76,6 +77,8 @@ No fixes recorded yet.
 - 2026-12-14T17:50:51.3809331+05:00 — Task claimed.
 - 2026-12-14T17:50:52.3174935+05:00 — Unplanned: not tied to a project goal
 - 2026-12-14T18:11:48.6949086+05:00 — Committed eb91504f8 on launch/design-carousel-logo; not pushed, no PR yet
+- 2026-12-14T22:49:19.7337542+05:00 — Himesh asked to merge all six launch PRs one by one; 734 merged first with a merge commit
+- 2026-12-14T17:49:25Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -87,6 +90,10 @@ No fixes recorded yet.
 - **The logo goes into images the right way.** Image skills pass the logo's Library item in `reference_item_ids` (a PNG copy for an SVG logo), instead of a `logo_url` input no tool takes. (D1135)
 
 No price change. No migration.
+
+## Plan updates
+
+- The `media.transform` description in `plan/architecture/tool-contracts` should say an SVG becomes a PNG. `packages/catalog/test/contracts.test.ts` lists it as a known difference until then.
 
 ## How to test
 
