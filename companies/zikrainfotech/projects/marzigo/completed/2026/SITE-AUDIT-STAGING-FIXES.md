@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "SITE-AUDIT-STAGING-FIXES",
   "title": "Site audit: fix false findings from the 14 Dec staging run",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "fix/site-audit-staging-findings",
   "worktree": "/home/hems/Projects/marzigo/.worktrees/site-audit-access",
   "claimId": "9f768591-a122-4ad7-a4d6-2fcae3b50b12",
   "startedAt": "2026-12-14T16:51:50.7237494+05:00",
-  "updatedAt": "2026-12-14T18:09:08.4061437+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-14T13:33:56Z",
+  "completedAt": "2026-12-14T13:33:56Z",
   "fixCount": 4,
   "relatedTaskIds": [],
   "overlapDecision": "Follow-up to merged PR 714 (THECMO-244) from the staging rerun; open PRs 715, 716, 718, 719 are launch security, connect, alerts and wallet work, not the crawler",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "732",
     "url": "https://github.com/marzigo/marzigo/pull/732",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "fix/site-audit-staging-findings",
     "title": "Site audit: skip hidden email links, ask a busy link twice, follow a start page across sites (D1099)",
-    "updatedAt": "2026-12-14T12:53:26Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-14T13:33:59Z",
+    "mergedAt": "2026-12-14T13:33:56Z",
+    "closedAt": "2026-12-14T13:33:56Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -72,6 +72,7 @@ Email links were skipped only by scheme (mailto), not Cloudflare obfuscation pat
 - Core audit tests 107 passed (4 new: hidden email skip, passing 5xx retry, craigslist-style chain, too many sites and robots row address); jobs 8, app 16; core tsc and biome clean.
 - Staging rerun of 21 sites after PR 714 (deployed 11:34:50 UTC): feelgoodtx.com and zingermansdeli.com now read 5 of 5; amazon reads 4; cloudflare and wikipedia false rows gone; nytimes honest turned-away reason; every failing row checked by curl with crawler and Chrome names. Ledger in .tmp/scratch/live-audit/staging-ledger.md.
 - After merging main: core site-audit 67/67, jobs site-audit 8/8, app seo-audit 16/16, core tsc clean, Biome clean,PR 732 check job (Typecheck, lint, test and build) passed on c4be41d82
+- PR 732 check job passed on 48d7a3c4c (after the second main merge, docs-only resolution); merged with a merge commit on the owners go; Preview, e2e and MCP Inspector did not run before merge
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -79,6 +80,8 @@ Email links were skipped only by scheme (mailto), not Cloudflare obfuscation pat
 - 2026-12-14T16:51:50.7237494+05:00 — Task claimed.
 - 2026-12-14T16:51:51.4192782+05:00 — Serves goal G2: Make SEO results accurate
 - 2026-12-14T16:52:04.1095500+05:00 — Task rebound: Work happens in the existing site-audit-access session worktree, on a new branch from origin/main
+- 2026-12-14T18:33:43.5103951+05:00 — Merged to main; next: rerun craigslist.org, zingermansdeli.com, kababjees.com and github.com on staging after deploy
+- 2026-12-14T13:33:56Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -116,7 +119,6 @@ None.
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1799844805&installation_model_id=444514&pr_number=732&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F732&variant=prove_it_works&signature=11c0ed7b86eba1f473a0b677a979abd37de109bf21497ae27bd8a7ff343a913f"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-light.svg"><img alt="Prove it works" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark-3x.png" width="129" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/732?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
