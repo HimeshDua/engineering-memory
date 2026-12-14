@@ -5,28 +5,28 @@
   "projectId": "marzigo",
   "taskId": "LAUNCH-FIRST-RUN-CHATGPT",
   "title": "First run routing, ChatGPT plans and honest landing copy",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "launch/first-run-chatgpt",
   "worktree": "/home/hems/Projects/marzigo/.worktrees/launch-first-run",
   "claimId": "0f708d1c-3327-4927-9a8b-0dd78d7f1b2d",
   "startedAt": "2026-12-14T18:07:48.3331561+05:00",
-  "updatedAt": "2026-12-14T14:01:33Z",
-  "completedAt": null,
-  "fixCount": 0,
+  "updatedAt": "2026-12-14T18:10:54Z",
+  "completedAt": "2026-12-14T18:10:54Z",
+  "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "Launch audit fix for one area; files kept apart from open PRs 720 to 725 and the other launch branches",
   "changeRequest": {
     "provider": "github",
     "id": "735",
     "url": "https://github.com/marzigo/marzigo/pull/735",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "launch/first-run-chatgpt",
     "title": "Launch first run: honest ChatGPT plans, broad asks start setup, one first line",
-    "updatedAt": "2026-12-14T14:01:33Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-14T18:10:56Z",
+    "mergedAt": "2026-12-14T18:10:54Z",
+    "closedAt": "2026-12-14T18:10:54Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -55,7 +55,7 @@ Not established yet.
 
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
-No fixes recorded yet.
+1. Account e2e expected the old Gemini limit line; matched it to the text that names Gemini history (stale on main since f1ea0a851)
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -67,6 +67,7 @@ No fixes recorded yet.
 <!-- engineering-memory:verification:start -->
 - Worker: core start 23, start-brief 25, web getting-started 29, connect-guides 10, skills 74, astro check 0 errors, tsc and biome clean,Lead review: fixed two routing false positives (platform names, verb review), start.test 24 of 24; e2e landing pins edited but not run
 - Opus high rereview: P1 broad-ask rule ran before ranking (campaign and repurpose asks lost), P2 website hint hid with a saved platform, P3 Gemini CLI got @ step; all fixed; start 26, start-brief 26, getting-started 30, skills 80, evals 17 and 28
+- Merged main (docs only) at b59b0d4e0; skills index unchanged, contracts no drift; check job passed on b59b0d4e0,Onboarding save-a-website e2e fails on main too (PR 719); left as a follow-up
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -74,6 +75,8 @@ No fixes recorded yet.
 - 2026-12-14T18:07:48.3331561+05:00 — Task claimed.
 - 2026-12-14T18:07:49.0629616+05:00 — Serves goal G3: Improve the first business setup flow
 - 2026-12-14T18:23:44.7461244+05:00 — Commits c1cfefd3a, 282f2d2e9, 34465a436, 1b5bfde63 on launch/first-run-chatgpt; not pushed
+- 2026-12-14T23:10:49.4367024+05:00 — Himesh asked to merge all six launch PRs one by one; 735 merged second with a merge commit
+- 2026-12-14T18:10:54Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
