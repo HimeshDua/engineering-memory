@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "INFRA-CHECK-SPEED",
   "title": "Apply test migrations in one batch and trim check job deps",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "infra/check-job-speed",
   "worktree": "/home/hems/Projects/marzigo/.worktrees/infra-check-speed",
   "claimId": "dbdeb8a5-c077-48c6-82dc-57bc2fc26e1e",
   "startedAt": "2026-12-14T16:57:34.8548991+05:00",
-  "updatedAt": "2026-12-14T18:14:02.9751971+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-14T13:43:43Z",
+  "completedAt": "2026-12-14T13:43:43Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Infra audit 2026-12-14 fix on its own files; open launch PRs 715-719 and older records cover other code",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "733",
     "url": "https://github.com/marzigo/marzigo/pull/733",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "infra/check-job-speed",
     "title": "Infra savings: faster app test setup, app tests skip web-only changes, 2 vCPU main check (D1112, D1113)",
-    "updatedAt": "2026-12-14T13:13:05Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-14T13:43:46Z",
+    "mergedAt": "2026-12-14T13:43:43Z",
+    "closedAt": "2026-12-14T13:43:43Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -75,6 +75,8 @@ No fixes recorded yet.
 - 2026-12-14T16:57:34.8548991+05:00 — Task claimed.
 - 2026-12-14T16:57:35.3547344+05:00 — Unplanned: not tied to a project goal
 - 2026-12-14T18:14:02.9751971+05:00 — Draft PR 733 open; check job watcher running; merge with a main merge first (log files conflict after each merge).
+- 2026-12-14T18:43:31.4883247+05:00 — Merged to main with a merge commit after a main merge (ci.yml and package.json merged cleanly) and a fresh green check job.
+- 2026-12-14T13:43:43Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -104,7 +106,6 @@ Measured locally on a busy machine (load 4 to 13 on 8 cores), so wall times are 
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1799845985&installation_model_id=444514&pr_number=733&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F733&variant=show_it_working&signature=ddafc7723d0ad8345dc2a0c9f5d717e206841576539d2513fdb3966a55487db6"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-light.svg"><img alt="Show it working" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark-3x.png" width="140" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/733?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
