@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "LAUNCH-SECURITY",
   "title": "Shared pages framed by the viewer, encrypted Google token cache",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "launch/security-share-frame",
   "worktree": "/home/hems/Projects/marzigo/.worktrees/launch-security",
   "claimId": "8c06b30e-e8ec-4e89-a9fa-639b83d2b121",
   "startedAt": "2026-12-14T16:08:44.1063429+05:00",
-  "updatedAt": "2026-12-14T17:02:51.5709127+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-14T12:06:03Z",
+  "completedAt": "2026-12-14T12:06:03Z",
   "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "715",
     "url": "https://github.com/marzigo/marzigo/pull/715",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "launch/security-share-frame",
     "title": "Launch security: shared pages open only in the viewer, cached Google tokens encrypted",
-    "updatedAt": "2026-12-14T12:01:51Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-14T12:06:06Z",
+    "mergedAt": "2026-12-14T12:06:03Z",
+    "closedAt": "2026-12-14T12:06:03Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -73,6 +73,8 @@ Not established yet.
 - 2026-12-14T16:08:44.1063429+05:00 — Task claimed.
 - 2026-12-14T16:08:44.5664864+05:00 — Unplanned: not tied to a project goal
 - 2026-12-14T17:02:51.5709127+05:00 — Draft PR passed the check job and is marked ready for review; Preview e2e runs next.
+- 2026-12-14T17:05:35.3986118+05:00 — Merged into main with a merge commit after the check job passed; main was merged in first to resolve the decisions and progress log lines; Preview, e2e and MCP Inspector did not finish before merge.
+- 2026-12-14T12:06:03Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -129,7 +131,6 @@ Not established yet.
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1799840170&installation_model_id=444514&pr_number=715&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F715&variant=show_it_working&signature=8adb530a1d8a31e6a5c75ac6ee2682177a8a021a2247d77ac22da3e3f1a8279e"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-light.svg"><img alt="Show it working" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark-3x.png" width="140" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/715?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
