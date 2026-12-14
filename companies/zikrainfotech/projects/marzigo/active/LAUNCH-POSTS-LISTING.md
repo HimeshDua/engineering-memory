@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/launch-posts",
   "claimId": "1a21f685-bc5a-41af-9a85-b1477658b4ad",
   "startedAt": "2026-12-14T18:09:17.0720139+05:00",
-  "updatedAt": "2026-12-14T13:52:13Z",
+  "updatedAt": "2026-12-14T19:37:41.5875439+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -20,11 +20,11 @@
     "provider": "github",
     "id": "736",
     "url": "https://github.com/marzigo/marzigo/pull/736",
-    "state": "draft",
-    "isDraft": true,
+    "state": "open",
+    "isDraft": false,
     "sourceBranch": "launch/posts-listing",
     "title": "Launch posts and listing: two accounts per network, connect help, no-profile path",
-    "updatedAt": "2026-12-14T13:52:13Z",
+    "updatedAt": "2026-12-14T14:16:35Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -67,6 +67,7 @@ No fixes recorded yet.
 <!-- engineering-memory:verification:start -->
 - Worker: app social 112, web zernio 30, location-choice 2, skills 74, offline eval 31 cases and routing 12 of 12, tsc and biome clean,Lead review: diff read, owner texts are plain words; e2e and screenshots for 4 changed screens not done
 - Opus high rereview: P2 Instagram copy required a Facebook Page (Zernio default is Instagram Login), P2 no e2e, P3 article and name cap; all fixed; social 113, zernio 30, location-choice 2, e2e cases typechecked not run
+- Preview e2e: the zernio-connect Instagram failure text was stale after D1145 (an unreadable reason now says what Instagram needs); test updated to the unit-pinned text (956e669f3); OpenAI ads page test fix copied from PR 738; main merged; tests tsc, biome and web zernio unit tests (30) pass
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
