@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "LAUNCH-ADS-SAFETY",
   "title": "Ads end-date pause, OpenAI eligibility and plain launch skill",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "launch/ads-safety",
   "worktree": "/home/hems/Projects/marzigo/.worktrees/launch-ads",
   "claimId": "bef707c5-5641-4466-9659-fa76efb407cf",
   "startedAt": "2026-12-14T18:08:16.9139820+05:00",
-  "updatedAt": "2026-12-14T19:37:38.7886025+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-14T19:20:54Z",
+  "completedAt": "2026-12-14T19:20:54Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Launch audit fix for one area; files kept apart from open PRs 720 to 725 and the other launch branches",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "738",
     "url": "https://github.com/marzigo/marzigo/pull/738",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "launch/ads-safety",
     "title": "Launch ads: pause at the end date, OpenAI requirements, plain launch skill",
-    "updatedAt": "2026-12-14T14:35:16Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-14T19:20:57Z",
+    "mergedAt": "2026-12-14T19:20:54Z",
+    "closedAt": "2026-12-14T19:20:54Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -68,6 +68,7 @@ No fixes recorded yet.
 - Worker: app watch 30, core ad-guard 7 alerts 20 watch-email-settings 5, adapters zernio-ads 55, catalog contracts 1688 and no drift, skills 74, ads evals 58 and routing 25 of 25, tsc and biome clean; e2e pins not run
 - Opus high rereview: P2 preview said watch changes nothing, P2 normal end got still-on email, six P3s; all fixed; watch 32, ad-guard 9, alerts 20, zernio-ads 56, skills 80, ads evals 58 and routing 25, no contract drift
 - Preview e2e failed on the OpenAI ads app page test, failing on every Preview since PR 676: Previews have no Zernio key, so the app page shows not set up. Fixed the test to mark the Zernio and ads accounts set up on the connections read (c2ef25504); main merged (0e5f094a4); tests tsc and biome clean
+- Merged main (docs only) at ddc7e7c5d; skills index unchanged, contracts no drift; added the release note changes/launch-ads-safety.md (D1163)
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -75,6 +76,9 @@ No fixes recorded yet.
 - 2026-12-14T18:08:16.9139820+05:00 — Task claimed.
 - 2026-12-14T18:08:17.9733418+05:00 — Unplanned: not tied to a project goal
 - 2026-12-14T18:39:11.4492759+05:00 — Six commits pushed on launch/ads-safety; draft PR 738 open; Opus high rereview running
+- 2026-12-14T23:44:47.0314158+05:00 — Himesh asked to merge all six launch PRs one by one; 738 merged fifth with a merge commit after its check job passed on ddc7e7c5d
+- 2026-12-15T00:04:38.3756313+05:00 — PR 747 landed on main before the merge, so main was merged in again (clean) at 7d9d8e6e4; 738 merged after its check job passed there
+- 2026-12-14T19:20:54Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -86,7 +90,7 @@ No fixes recorded yet.
 - **The launch skill prepares the founder.** A "Before you start" list for Meta, Google and ChatGPT, plain words for ad set, pixel and Performance Max, and after launch it offers the daily ads guard with a spend limit. (D1150)
 - **Budgets name the right unit.** Every ad budget field says millionths of the ad account's currency (before, two said micro-USD). The monthly limit dialog says ad spend is billed by the ad network and is outside the limit. (D1151)
 
-No price change. No migration.
+No price change. No migration. Release note: `changes/launch-ads-safety.md`.
 
 ## Plan updates
 
@@ -121,5 +125,6 @@ Opus 5.5 high reviewed the branch: no P1. Fixed: the guard's approval preview sa
 - Two guard watches on one business can each send a pause; the email is still sent once.
 - OpenAI's help page names no country list, so the copy names none.
 - Whether Zernio refreshes `schedule.endDate` after an owner edits the end date in the network's own ads manager is unverified.
+
 
 <!-- engineering-memory:change-description:end -->
