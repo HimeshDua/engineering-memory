@@ -11,20 +11,20 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/www-calm-public-pages",
   "claimId": "f8db6664-896b-4494-ad5a-0b57484dacae",
   "startedAt": "2026-12-14T19:04:17.1019589+05:00",
-  "updatedAt": "2026-12-14T20:40:23.6471790+05:00",
+  "updatedAt": "2026-12-14T16:42:53Z",
   "completedAt": null,
-  "fixCount": 2,
+  "fixCount": 3,
   "relatedTaskIds": [],
   "overlapDecision": "Visual redesign of the landing jobs grid, hub, steps and header plus public page polish. PR 735 only edits copy strings in setupSteps, hero, FAQ and page description; this task keeps those strings and does not edit Hero or Faq. PR 737 edits share viewer.ts; this task does not edit viewer.ts.",
   "changeRequest": {
     "provider": "github",
     "id": "742",
     "url": "https://github.com/marzigo/marzigo/pull/742",
-    "state": "draft",
-    "isDraft": true,
+    "state": "open",
+    "isDraft": false,
     "sourceBranch": "www/calm-public-pages",
     "title": "Calm public and fallback pages (D1160)",
-    "updatedAt": "2026-12-14T15:26:43Z",
+    "updatedAt": "2026-12-14T16:42:53Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -58,6 +58,7 @@ Not established yet.
 <!-- engineering-memory:fixes:start -->
 1. 1. Landing: jobs grid, hub picture, pinned steps and scrollspy header ported from the approved artifact,2. Inner pages: quiet head, calm cards and panels, no hover lift or sliding arrows (D998),3. Worker pages: chrome drops aurora, glows, badge dots and the blue button glow; notice card flattened; brand-tint token copied into tokens.ts
 2. 4. Web app not-found, error and reload screens: Zeke on the ground, one action, offline line with Try again,5. Review fixes: space tokens, no-JS header and steps, step race, pill remeasure, hub replay, dark-safe drop, hairline server card,6. Copy audit round 1 and 2 applied; pricing shared-line hoist tried and reverted (it hid paid rows)
+3. 7. Home hero, Spring facial week demo, Say and film intro ported from the approved artifact after owner review; teal main buttons site wide; first hero runs under the clear header (no seam); share viewer e2e pin follows the new notice text
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -70,6 +71,7 @@ Not established yet.
 - astro check 0 errors; Biome clean on changed files,Vitest: core pages and share 46, ui tokens 9, app test:site 44, app library, connector and share 145, all pass,Landing e2e against a static build: 22 pass; /health fails only because the static server is not cmo-app
 - tsc 0 errors: app, public, core, web, tests; Biome clean on 38 changed files,Landing e2e on a static build: 66 to 70 pass per run; only app-Worker checks fail (health, headers, /app deep link),Vitest: app test:site 44, connector 133, library upload 4, web router 7, core share and pages 46
 - CI check job on PR 742 head 22cd977ae: pass (typecheck, lint, build, all tests, contracts, skills); first run failed on a blank line in pricing.astro
+- Hero port: astro check 0, biome clean repo wide, test:site 44 pass, landing e2e 49 of 50 on a static build (only /health); Preview e2e before the port: 356 pass, 5 fail, 4 of them also red on other PRs
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
