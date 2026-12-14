@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "INFRA-D1-SWEEPS",
   "title": "Indexed D1 sweeps for holds, forms, dreams and notifications",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "infra/d1-sweeps",
   "worktree": "/home/hems/Projects/marzigo/.worktrees/infra-d1-sweeps",
   "claimId": "c2d016c1-cb1e-4dd6-b443-f162269a7e45",
   "startedAt": "2026-12-14T16:59:12.6226659+05:00",
-  "updatedAt": "2026-12-14T12:51:44Z",
-  "completedAt": null,
+  "updatedAt": "2026-12-14T13:41:03Z",
+  "completedAt": "2026-12-14T13:41:03Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Infra audit 2026-12-14 fix on its own files; open launch PRs 715-719 and older records cover other code",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "729",
     "url": "https://github.com/marzigo/marzigo/pull/729",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "infra/d1-sweeps",
     "title": "Infra savings: timed sweeps read only due rows (D1122, D1123)",
-    "updatedAt": "2026-12-14T12:51:44Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-14T13:41:06Z",
+    "mergedAt": "2026-12-14T13:41:03Z",
+    "closedAt": "2026-12-14T13:41:03Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -75,6 +75,8 @@ No fixes recorded yet.
 - 2026-12-14T16:59:12.6226659+05:00 — Task claimed.
 - 2026-12-14T16:59:13.2439977+05:00 — Unplanned: not tied to a project goal
 - 2026-12-14T17:43:52.8349798+05:00 — Local branch infra/d1-sweeps ready for a draft PR; merge after infra/d1-write-load (core 0095), then regenerate 0096's journal entry and snapshot.
+- 2026-12-14T18:40:49.1149195+05:00 — After PR 728 merged, regenerated 0096's snapshot and journal entry on top of 0095 with drizzle-kit (statements identical to the hand-edited SQL); db 68 and sweep-plans 5 tests passed; merged after a fresh green check job.
+- 2026-12-14T13:41:03Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -99,7 +101,6 @@ The timed sweeps read whole tables every minute to find a few due rows (infra au
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1799844703&installation_model_id=444514&pr_number=729&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F729&variant=show_it_working&signature=8feb4ba57f50951f41a5720132fc6f4bcf0c616b6e183d5d6c139490373fe418"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-light.svg"><img alt="Show it working" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark-3x.png" width="140" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/729?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
