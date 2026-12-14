@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "ACTIVITY-REFUSED-CALM",
   "title": "Activity: show refused calls calmly and fix time column wrap",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "fix/activity-refused-calm",
   "worktree": "/home/hems/Projects/marzigo/.worktrees/activity-refused",
   "claimId": "5c3afa2d-6508-4bf8-9e6f-a2b6b659b0f0",
   "startedAt": "2026-12-14T16:37:47.9091419+05:00",
-  "updatedAt": "2026-12-14T17:11:58.4926534+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-14T13:09:49Z",
+  "completedAt": "2026-12-14T13:09:49Z",
   "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "PRs 715 and 716 touch share, Google tokens, connect guides and legal pages; no Activity files",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "720",
     "url": "https://github.com/marzigo/marzigo/pull/720",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "fix/activity-refused-calm",
     "title": "Activity: count only real failures and show their reasons (D1098)",
-    "updatedAt": "2026-12-14T12:11:37Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-14T13:09:51Z",
+    "mergedAt": "2026-12-14T13:09:49Z",
+    "closedAt": "2026-12-14T13:09:49Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -75,6 +75,8 @@ callStatusOf maps refused, error and cancelled to one error status, so Activity 
 - 2026-12-14T16:37:48.6279879+05:00 — Unplanned: not tied to a project goal
 - 2026-12-14T16:53:10.4427436+05:00 — Committed 96931e188 on fix/activity-refused-calm; not pushed, waiting for the owner to approve push and draft PR
 - 2026-12-14T17:11:58.4926534+05:00 — Merged origin/main (log conflicts only), targeted tests green, pushed, draft PR 720 opened; UX proposal artifact 82RhUwoNY3M6U93ryErTYP
+- 2026-12-14T17:50:53.2902928+05:00 — Owner asked to merge PR 720 once the check job is green; merging with a merge commit
+- 2026-12-14T13:09:49Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -100,7 +102,6 @@ Row layout is unchanged. Badges show smaller numbers because only real failures 
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1799842296&installation_model_id=444514&pr_number=720&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F720&variant=prove_it_works&signature=43ea3fe247f1e674eaa63080e6d22e0f3c00693fae0236afb81fc07a42de8e4a"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-light.svg"><img alt="Prove it works" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark-3x.png" width="129" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/720?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
