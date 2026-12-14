@@ -3,7 +3,7 @@
 - I am Himesh, a junior software engineer at Zikra Infotech. I build Summit EHR.
 - I want to ship high-quality work, build strong engineering judgment, and earn the trust of senior teammates.
 - My work: frontend UI (Next.js, React), backend and APIs (Medplum/FHIR, Convex), infra and setup (Docker, WSL, CI), and reviewing and splitting PRs.
-- My machine: Windows with WSL Ubuntu. All repos, Docker and dev tools live in WSL under `/home/hems/projects`.
+- My machine: Omarchy Linux. All repos live in `/home/hems/Projects` (capital P; `/home/hems/projects` is a shortcut to it). Docker and dev tools run on this machine.
 
 How to read this file: the style and approach sections are flexible, so use your judgment. The **Checks**, **Git and PRs**, and **Risky actions** sections are firm rules.
 
