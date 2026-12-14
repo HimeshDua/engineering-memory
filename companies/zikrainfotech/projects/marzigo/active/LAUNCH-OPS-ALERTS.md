@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/launch-ops",
   "claimId": "a8a2a25f-2e84-47e3-87cb-725a484f18ee",
   "startedAt": "2026-12-14T18:08:47.1191460+05:00",
-  "updatedAt": "2026-12-14T14:00:48Z",
+  "updatedAt": "2026-12-14T19:37:44.5672907+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -20,11 +20,11 @@
     "provider": "github",
     "id": "739",
     "url": "https://github.com/marzigo/marzigo/pull/739",
-    "state": "draft",
-    "isDraft": true,
+    "state": "open",
+    "isDraft": false,
     "sourceBranch": "launch/ops-alerts",
     "title": "Launch ops: alerts before customers notice, a daily wallet check, health rate limit",
-    "updatedAt": "2026-12-14T14:00:48Z",
+    "updatedAt": "2026-12-14T14:19:54Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -67,6 +67,7 @@ No fixes recorded yet.
 <!-- engineering-memory:verification:start -->
 - Worker: core ops-alert 12 reconcile 1 brake 2, adapters openrouter 56, app media-openrouter 214 health 7, jobs vendor-outage+usage 6 cron 5 wallet-check 3 media-job 5, tsc and biome clean,Lead: merged main (PR 727 test_data step) at e029687d0, jobs tsc src and test, cron-steps cron wallet-check 8 of 8
 - Opus high rereview: P2 burst told-claim on failed send, P2 runbook missed support, pictures and ai-raw R2 prefixes, P3 key limit named as credit, P3 Zernio count noise; all fixed; ops-alert 13, media-openrouter 214, jobs vendor-outage 3 media-job 55 cron-steps 3 support 26
+- Preview e2e: sign-up credit test looked for a Payments table, but Billing lists payments as a list since the 2026-12-08 Settings redesign; test reads the list now (666f847f8); main merged; tests tsc and biome clean
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
