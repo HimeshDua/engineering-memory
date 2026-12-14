@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "INFRA-CI-CLOSE",
   "title": "Cancel CI on PR close and delete Previews in one job",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "infra/ci-close-cleanup",
   "worktree": "/home/hems/Projects/marzigo/.worktrees/infra-ci-close",
   "claimId": "3ca928a4-c13f-4a65-928b-d246f060699d",
   "startedAt": "2026-12-14T16:57:17.4121561+05:00",
-  "updatedAt": "2026-12-14T12:47:31Z",
-  "completedAt": null,
+  "updatedAt": "2026-12-14T13:35:26Z",
+  "completedAt": "2026-12-14T13:35:26Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Infra audit 2026-12-14 fix on its own files; open launch PRs 715-719 and older records cover other code",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "722",
     "url": "https://github.com/marzigo/marzigo/pull/722",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "infra/ci-close-cleanup",
     "title": "Infra savings: closing a pull request cancels its CI and deletes its Previews (D1110, D1111)",
-    "updatedAt": "2026-12-14T12:47:31Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-14T13:35:30Z",
+    "mergedAt": "2026-12-14T13:35:26Z",
+    "closedAt": "2026-12-14T13:35:26Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -75,6 +75,8 @@ No fixes recorded yet.
 - 2026-12-14T16:57:17.4121561+05:00 — Task claimed.
 - 2026-12-14T16:57:18.2133431+05:00 — Unplanned: not tied to a project goal
 - 2026-12-14T17:40:29.9776852+05:00 — Local branch infra/ci-close-cleanup ready for a draft PR; not pushed.
+- 2026-12-14T18:35:15.0099404+05:00 — Merged to main with a merge commit after a main merge (log files only); check job green on a3ae57f51; Preview, e2e and Inspector did not run before merge.
+- 2026-12-14T13:35:26Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -97,7 +99,6 @@ Closed pull requests kept their CI runs going and their Previews alive. Over 12 
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1799844450&installation_model_id=444514&pr_number=722&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F722&variant=prove_it_works&signature=c5c6b1a2658033806e53db2a065bda04ea2697c5eda17055d6063668646b4c2d"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-light.svg"><img alt="Prove it works" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark-3x.png" width="129" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/722?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
