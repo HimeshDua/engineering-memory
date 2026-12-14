@@ -10,7 +10,17 @@
 - Worktree: `/home/hems/Projects/marzigo/.worktrees/infra-preview-node`
 - Change request: Not opened
 - Fixes recorded: 1
-- Updated: 2026-12-14T22:34:14.9529913+05:00
+- Updated: 2026-12-14T22:35:23.4392294+05:00
+
+## SITE-AUDIT-ROUND-4: Site audit round 4 staging fixes
+
+- Status: In Progress
+- Related tasks: None
+- Branch: `fix/site-audit-round-4`
+- Worktree: `/home/hems/Projects/marzigo/.worktrees/site-audit-access`
+- Change request: Not opened
+- Fixes recorded: 1
+- Updated: 2026-12-14T22:35:15.1969777+05:00
 
 ## RELEASE-NOTES-CHAT: Release notes posted to the Marzigo team chat
 
@@ -31,16 +41,6 @@
 - Change request: github #742 (open): https://github.com/marzigo/marzigo/pull/742
 - Fixes recorded: 3
 - Updated: 2026-12-14T17:28:57Z
-
-## SITE-AUDIT-ROUND-4: Site audit round 4 staging fixes
-
-- Status: In Progress
-- Related tasks: None
-- Branch: `fix/site-audit-round-4`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/site-audit-access`
-- Change request: Not opened
-- Fixes recorded: 1
-- Updated: 2026-12-14T22:26:10.4465052+05:00
 
 ## LAUNCH-DESIGN-CAROUSEL-LOGO: Fix 4:5 carousel refusal and SVG logo to PNG
 
