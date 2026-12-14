@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "INFRA-WF-HARDEN",
   "title": "Deploy tokens in step env and actions pinned by SHA",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "infra/workflow-hardening",
   "worktree": "/home/hems/Projects/marzigo/.worktrees/infra-wf-harden",
   "claimId": "04fd5913-ee44-42df-9579-4e9fd7ccd205",
   "startedAt": "2026-12-14T17:00:30.4166309+05:00",
-  "updatedAt": "2026-12-14T12:52:48Z",
-  "completedAt": null,
+  "updatedAt": "2026-12-14T13:44:47Z",
+  "completedAt": "2026-12-14T13:44:47Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Infra audit 2026-12-14 fix on its own files; open launch PRs 715-719 and older records cover other code",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "731",
     "url": "https://github.com/marzigo/marzigo/pull/731",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "infra/workflow-hardening",
     "title": "Infra savings: pinned actions and step-only Cloudflare tokens (D1130, D1131)",
-    "updatedAt": "2026-12-14T12:52:48Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-14T13:44:50Z",
+    "mergedAt": "2026-12-14T13:44:47Z",
+    "closedAt": "2026-12-14T13:44:47Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -74,6 +74,8 @@ No fixes recorded yet.
 - 2026-12-14T17:00:30.4166309+05:00 — Task claimed.
 - 2026-12-14T17:00:31.0386975+05:00 — Unplanned: not tied to a project goal
 - 2026-12-14T17:46:19.9309877+05:00 — Local branch infra/workflow-hardening merges last: rebase on main, run node scripts/workflow-hardening.ts then --check, fix any step it names.
+- 2026-12-14T18:44:34.2385987+05:00 — Merged last, after a main merge: kept PR 725's side-by-side staging deploy and PR 722's ARM cleanup job, pinned their 2 new actions, and gave 2 steps from main their own staging token (the staging deploy and PR 723's Preview index build, which --check named); --check exits 0; merged after a fresh green check job.
+- 2026-12-14T13:44:47Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -97,7 +99,6 @@ Cloudflare tokens sat in job `env:`, where every step of the job saw them, and t
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1799844768&installation_model_id=444514&pr_number=731&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F731&variant=show_it_working&signature=5542e174bbcf3a2e87bcd4d5f3968ce3f0e19274fb5ded7c2147511be84967ad"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-light.svg"><img alt="Show it working" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark-3x.png" width="140" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/731?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
