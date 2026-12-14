@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/launch-ads",
   "claimId": "bef707c5-5641-4466-9659-fa76efb407cf",
   "startedAt": "2026-12-14T18:08:16.9139820+05:00",
-  "updatedAt": "2026-12-14T13:56:22Z",
+  "updatedAt": "2026-12-14T19:37:38.7886025+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -20,11 +20,11 @@
     "provider": "github",
     "id": "738",
     "url": "https://github.com/marzigo/marzigo/pull/738",
-    "state": "draft",
-    "isDraft": true,
+    "state": "open",
+    "isDraft": false,
     "sourceBranch": "launch/ads-safety",
     "title": "Launch ads: pause at the end date, OpenAI requirements, plain launch skill",
-    "updatedAt": "2026-12-14T13:56:22Z",
+    "updatedAt": "2026-12-14T14:35:16Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -67,6 +67,7 @@ No fixes recorded yet.
 <!-- engineering-memory:verification:start -->
 - Worker: app watch 30, core ad-guard 7 alerts 20 watch-email-settings 5, adapters zernio-ads 55, catalog contracts 1688 and no drift, skills 74, ads evals 58 and routing 25 of 25, tsc and biome clean; e2e pins not run
 - Opus high rereview: P2 preview said watch changes nothing, P2 normal end got still-on email, six P3s; all fixed; watch 32, ad-guard 9, alerts 20, zernio-ads 56, skills 80, ads evals 58 and routing 25, no contract drift
+- Preview e2e failed on the OpenAI ads app page test, failing on every Preview since PR 676: Previews have no Zernio key, so the app page shows not set up. Fixed the test to mark the Zernio and ads accounts set up on the connections read (c2ef25504); main merged (0e5f094a4); tests tsc and biome clean
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
