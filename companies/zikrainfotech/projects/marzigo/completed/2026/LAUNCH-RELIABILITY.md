@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "LAUNCH-RELIABILITY",
   "title": "Ops alerts fan out, deep health in releases, cron steps fail alone",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "launch/reliability-alerts-release",
   "worktree": "/home/hems/Projects/marzigo/.worktrees/launch-reliability",
   "claimId": "bb1efd48-9b34-4d47-afab-aa9e9b8cb3ee",
   "startedAt": "2026-12-14T16:10:23.4917866+05:00",
-  "updatedAt": "2026-12-14T17:03:01.0103634+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-14T12:07:11Z",
+  "completedAt": "2026-12-14T12:07:11Z",
   "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "Launch audit fix set of 2026-12-14, one area per branch. Matches are keyword hits: sibling LAUNCH-* tasks own other areas and files, PR 599 is the business-link connect flow, and the historical records are closed.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "718",
     "url": "https://github.com/marzigo/marzigo/pull/718",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "launch/reliability-alerts-release",
     "title": "Launch reliability: alerts reach more than one place, releases check real health, cron steps fail alone",
-    "updatedAt": "2026-12-14T12:01:59Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-14T12:07:13Z",
+    "mergedAt": "2026-12-14T12:07:11Z",
+    "closedAt": "2026-12-14T12:07:11Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -73,6 +73,8 @@ Not established yet.
 - 2026-12-14T16:10:23.4917866+05:00 — Task claimed.
 - 2026-12-14T16:10:24.0598044+05:00 — Unplanned: not tied to a project goal
 - 2026-12-14T17:03:01.0103634+05:00 — Draft PR passed the check job and is marked ready for review; Preview e2e runs next.
+- 2026-12-14T17:06:47.2020098+05:00 — Merged into main with a merge commit after the check job passed; main was merged in first to resolve the decisions and progress log lines; Preview, e2e and MCP Inspector did not finish before merge. The first release after this merge is the first real test of the version override header.
+- 2026-12-14T12:07:11Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -175,7 +177,6 @@ Review fixes commit:
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1799840669&installation_model_id=444514&pr_number=718&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F718&variant=prove_it_works&signature=3851bfc4e356fe783d7a47d2a0913ac5490354ec92bb9345c79b0f7d45242107"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-light.svg"><img alt="Prove it works" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark-3x.png" width="129" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/718?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
