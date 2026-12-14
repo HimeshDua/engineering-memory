@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/launch-design",
   "claimId": "4f4c5b86-741e-4c9f-98f9-6b20295f1311",
   "startedAt": "2026-12-14T17:50:51.3809331+05:00",
-  "updatedAt": "2026-12-14T14:01:28Z",
+  "updatedAt": "2026-12-14T19:22:44.8421720+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": true,
     "sourceBranch": "launch/design-carousel-logo",
     "title": "Launch designs: SVG logos become PNGs, 4:5 carousel slides work",
-    "updatedAt": "2026-12-14T14:01:28Z",
+    "updatedAt": "2026-12-14T14:04:48Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -68,6 +68,7 @@ No fixes recorded yet.
 - Biome on changed files clean; tsc clean in adapters, testing, skills, apps/app (src and test),Tests: adapters svg-draw 7, cloudflare and crawl 101; app web-media 33, brand and browser users 82; skills 76; core skills 50 and site-audit 63; contracts no drift
 - Codex Sol review could not run (codex not signed in); Sonnet medium reviewer instead: 2 findings fixed (SVG over 5 MB now invalid_input, product-photos best at 4:5), guard test now checks sentences with several levels
 - Opus high rereview: P2 namespace-less SVG drew blank, P3 box size reported, carousel price missed logo input, fast makes no 4:5; all fixed; svg-draw 14, web-media 33, skills 82, evals 7 and 14, no contract drift
+- CI check job failed twice and was fixed: TextDecoder fatal option in the adapters test typecheck, and media.transform listed as a plan description update in the catalog contracts test (1688 pass); check green at 3585b1b64
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
