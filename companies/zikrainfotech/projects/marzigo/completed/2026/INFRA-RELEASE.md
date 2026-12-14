@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "INFRA-RELEASE",
   "title": "Release cache, fresh builds and changed-only skill uploads",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "infra/release-skills",
   "worktree": "/home/hems/Projects/marzigo/.worktrees/infra-release",
   "claimId": "2538d816-9545-4036-81de-e3d95649ae7c",
   "startedAt": "2026-12-14T16:58:34.3461265+05:00",
-  "updatedAt": "2026-12-14T12:49:48Z",
-  "completedAt": null,
+  "updatedAt": "2026-12-14T13:37:45Z",
+  "completedAt": "2026-12-14T13:37:45Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Infra audit 2026-12-14 fix on its own files; open launch PRs 715-719 and older records cover other code",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "725",
     "url": "https://github.com/marzigo/marzigo/pull/725",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "infra/release-skills",
     "title": "Infra savings: faster releases with cached checks, changed-only skill uploads and a 90 second soak (D1118, D1119, D1132)",
-    "updatedAt": "2026-12-14T12:49:48Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-14T13:37:48Z",
+    "mergedAt": "2026-12-14T13:37:45Z",
+    "closedAt": "2026-12-14T13:37:45Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -76,6 +76,8 @@ No fixes recorded yet.
 - 2026-12-14T16:58:34.3461265+05:00 — Task claimed.
 - 2026-12-14T16:58:34.9156192+05:00 — Unplanned: not tied to a project goal
 - 2026-12-14T17:41:36.1909658+05:00 — Local branch infra/release-skills ready for a draft PR; owner to confirm the remote cache source (D1118).
+- 2026-12-14T18:36:40.7442890+05:00 — Merged to main with a merge commit after a main merge (ci.yml merged cleanly with PR 723) and a fresh green check job; Preview, e2e and Inspector did not run before merge.
+- 2026-12-14T13:37:45Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -103,7 +105,6 @@ A release took about 7.3 minutes, and a 5 minute soak took 69 percent of it (inf
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1799844587&installation_model_id=444514&pr_number=725&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F725&variant=show_it_working&signature=b64cc70aa2a4fd1284987a69f2774e236e0d69b8ab9914b733c3049ab567841a"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-light.svg"><img alt="Show it working" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark-3x.png" width="140" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/725?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
