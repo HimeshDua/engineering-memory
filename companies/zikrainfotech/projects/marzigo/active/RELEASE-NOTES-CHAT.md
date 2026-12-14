@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/release-notes",
   "claimId": "8e5a80a2-1878-4300-a843-cc1c2822c82b",
   "startedAt": "2026-12-14T22:01:55.3535626+05:00",
-  "updatedAt": "2026-12-14T17:28:11Z",
+  "updatedAt": "2026-12-14T17:33:53Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -20,11 +20,11 @@
     "provider": "github",
     "id": "746",
     "url": "https://github.com/marzigo/marzigo/pull/746",
-    "state": "draft",
-    "isDraft": true,
+    "state": "open",
+    "isDraft": false,
     "sourceBranch": "infra/release-notes",
     "title": "Release notes: post each release's changes to the team space (D1163)",
-    "updatedAt": "2026-12-14T17:28:11Z",
+    "updatedAt": "2026-12-14T17:33:53Z",
     "mergedAt": null,
     "closedAt": null
   }
