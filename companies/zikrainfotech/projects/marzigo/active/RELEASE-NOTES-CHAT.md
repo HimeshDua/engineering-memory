@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/release-notes",
   "claimId": "8e5a80a2-1878-4300-a843-cc1c2822c82b",
   "startedAt": "2026-12-14T22:01:55.3535626+05:00",
-  "updatedAt": "2026-12-14T17:33:53Z",
+  "updatedAt": "2026-12-14T18:11:04Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "infra/release-notes",
     "title": "Release notes: post each release's changes to the team space (D1163)",
-    "updatedAt": "2026-12-14T17:33:53Z",
+    "updatedAt": "2026-12-14T18:11:04Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-After each Marzigo release, the team space in Google Chat gets a plain-words list of what is new, improved and fixed; the same notes become the GitHub release.
+After each production release, the team space gets one post listing what is new, improved and fixed, each note led by a bold headline, and the same notes become the GitHub release.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -67,6 +67,7 @@ No fixes recorded yet.
 <!-- engineering-memory:verification:start -->
 - packages/testing scripts project: 19 tests pass (11 new).,packages/testing tsc --noEmit passes; Biome clean on new files; workflow-hardening --check passes; release.yml parses.,Dry run on real history: v0.2.95 picks v0.2.94 and lists PR 713 with no post; HEAD gives 9 notes and 24 PRs.,jq plus curl post shape checked against a local server: JSON {text}, charset UTF-8. No real chat post made.
 - Independent review (repo reviewer, Sonnet): 4 findings. Fixed 3: non-version tags refused, git diff --no-renames (R100 rename repro confirmed), announce only on tag push. Rejected 1: Google Chat limit is 32,000 bytes per message, not 4,096 characters.
+- After merging origin/main (only docs/decisions.md and docs/progress.md conflicted, both kept): release-notes tests 19 of 19, workflow-hardening check, release-notes.ts HEAD dry run (9 notes, 24 PRs).,PR 746 at 27d0f4f3a: check job, Preview, MCP Inspector and e2e all passed before the main merge.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -76,6 +77,7 @@ No fixes recorded yet.
 - 2026-12-14T22:10:36.0702886+05:00 — Two commits on infra/release-notes (1265a34b4, d489042d1), not pushed. Waiting for Himesh: push and draft PR, and adding the Google Chat webhook secret RELEASE_CHAT_WEBHOOK_URL.
 - 2026-12-14T22:17:41.5569694+05:00 — Draft PR 746 opened and bound to the session. Preview artifact of the chat post (desktop and phone): https://claude.ai/artifact/PLtvRzGfzRyPgHvHLxXtdV. Handoff: Himesh adds RELEASE_CHAT_WEBHOOK_URL, then reviews and marks ready.
 - 2026-12-14T22:28:21.7033941+05:00 — Post format: Chat list markup with each notes first sentence in bold; notes rewritten with short lead sentences; webhook avatar set to the Marzigo icon (pushed c672beb77, 27d0f4f3a).
+- 2026-12-14T23:11:40.5484734+05:00 — Still to do by a person: add the Marzigo releases webhook in the team space (avatar URL in docs/runbooks/production.md) and set RELEASE_CHAT_WEBHOOK_URL with gh secret set. Until then releases save the GitHub release and warn.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
