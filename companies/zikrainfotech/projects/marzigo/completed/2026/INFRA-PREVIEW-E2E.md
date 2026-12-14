@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "INFRA-PREVIEW-E2E",
   "title": "Core e2e set on PRs and lighter Preview steps",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "infra/preview-e2e-trim",
   "worktree": "/home/hems/Projects/marzigo/.worktrees/infra-preview-e2e",
   "claimId": "521c9e45-8b2c-4382-ae94-ffee9d952fce",
   "startedAt": "2026-12-14T16:57:52.0591583+05:00",
-  "updatedAt": "2026-12-14T12:47:45Z",
-  "completedAt": null,
+  "updatedAt": "2026-12-14T13:35:54Z",
+  "completedAt": "2026-12-14T13:35:54Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Infra audit 2026-12-14 fix on its own files; open launch PRs 715-719 and older records cover other code",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "723",
     "url": "https://github.com/marzigo/marzigo/pull/723",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "infra/preview-e2e-trim",
     "title": "Infra savings: pull request e2e runs a core set plus the touched areas (D1114, D1115)",
-    "updatedAt": "2026-12-14T12:47:45Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-14T13:35:57Z",
+    "mergedAt": "2026-12-14T13:35:54Z",
+    "closedAt": "2026-12-14T13:35:54Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -74,6 +74,8 @@ No fixes recorded yet.
 - 2026-12-14T16:57:52.0591583+05:00 — Task claimed.
 - 2026-12-14T16:57:52.6358121+05:00 — Unplanned: not tied to a project goal
 - 2026-12-14T17:40:47.8715685+05:00 — Local branch infra/preview-e2e-trim ready for a draft PR; follow-ups GH-06 nightly dispatch (needs a token) and e2e sharding.
+- 2026-12-14T18:35:43.3796319+05:00 — Merged to main with a merge commit after a main merge (log files only); check job green on 835d26a18; Preview, e2e and Inspector did not run before merge.
+- 2026-12-14T13:35:54Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -98,7 +100,6 @@ Pull request e2e ran about 58 files on average, and 56 of 160 recent pull reques
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1799844465&installation_model_id=444514&pr_number=723&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F723&variant=show_it_working&signature=9c2cb05d3160c128acb1e803a06e45650991aea0418b2549c4459ab5e44d1194"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-light.svg"><img alt="Show it working" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark-3x.png" width="140" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/723?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
