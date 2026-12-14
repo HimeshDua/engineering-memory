@@ -10,17 +10,17 @@
 - Worktree: `/home/hems/Projects/marzigo/.worktrees/www-calm-public-pages`
 - Change request: github #742 (open): https://github.com/marzigo/marzigo/pull/742
 - Fixes recorded: 3
-- Updated: 2026-12-14T16:42:53Z
+- Updated: 2026-12-14T16:43:48Z
 
-## SITE-AUDIT-ROUND-3: Site audit round 3 staging fixes
+## LAUNCH-OPS-ALERTS: Vendor alerts, daily cron alerts, ledger check, health rate limit
 
 - Status: Change Open
 - Related tasks: None
-- Branch: `fix/site-audit-round-3`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/site-audit-access`
-- Change request: github #745 (draft): https://github.com/marzigo/marzigo/pull/745
-- Fixes recorded: 1
-- Updated: 2026-12-14T16:41:17Z
+- Branch: `launch/ops-alerts`
+- Worktree: `/home/hems/Projects/marzigo/.worktrees/launch-ops`
+- Change request: github #739 (open): https://github.com/marzigo/marzigo/pull/739
+- Fixes recorded: 0
+- Updated: 2026-12-14T16:29:57Z
 
 ## INFRA-OPS-GH: Ops script gh wrapper crash
 
@@ -31,16 +31,6 @@
 - Change request: github #744 (draft): https://github.com/marzigo/marzigo/pull/744
 - Fixes recorded: 1
 - Updated: 2026-12-14T21:25:03.2674421+05:00
-
-## LAUNCH-OPS-ALERTS: Vendor alerts, daily cron alerts, ledger check, health rate limit
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `launch/ops-alerts`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/launch-ops`
-- Change request: github #739 (open): https://github.com/marzigo/marzigo/pull/739
-- Fixes recorded: 0
-- Updated: 2026-12-14T16:06:28Z
 
 ## LAUNCH-ADS-SAFETY: Ads end-date pause, OpenAI eligibility and plain launch skill
 
