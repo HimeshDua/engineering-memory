@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/release-notes",
   "claimId": "8e5a80a2-1878-4300-a843-cc1c2822c82b",
   "startedAt": "2026-12-14T22:01:55.3535626+05:00",
-  "updatedAt": "2026-12-14T22:17:41.5569694+05:00",
+  "updatedAt": "2026-12-14T17:28:11Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": true,
     "sourceBranch": "infra/release-notes",
     "title": "Release notes: post each release's changes to the team space (D1163)",
-    "updatedAt": "2026-12-14T17:15:19Z",
+    "updatedAt": "2026-12-14T17:28:11Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -75,6 +75,7 @@ No fixes recorded yet.
 - 2026-12-14T22:01:56.1013748+05:00 — Unplanned: not tied to a project goal
 - 2026-12-14T22:10:36.0702886+05:00 — Two commits on infra/release-notes (1265a34b4, d489042d1), not pushed. Waiting for Himesh: push and draft PR, and adding the Google Chat webhook secret RELEASE_CHAT_WEBHOOK_URL.
 - 2026-12-14T22:17:41.5569694+05:00 — Draft PR 746 opened and bound to the session. Preview artifact of the chat post (desktop and phone): https://claude.ai/artifact/PLtvRzGfzRyPgHvHLxXtdV. Handoff: Himesh adds RELEASE_CHAT_WEBHOOK_URL, then reviews and marks ready.
+- 2026-12-14T22:28:21.7033941+05:00 — Post format: Chat list markup with each notes first sentence in bold; notes rewritten with short lead sentences; webhook avatar set to the Marzigo icon (pushed c672beb77, 27d0f4f3a).
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -83,7 +84,7 @@ No fixes recorded yet.
 
 After each production release, the Marzigo team space in Google Chat gets a short list of what is new, improved and fixed in that version. The same notes become the GitHub release, with every merged pull request listed under them.
 
-- **Notes come from the pull requests.** A pull request that changes something people can see adds one file to `changes/` (`changes/README.md`): a type (`new`, `improved` or `fixed`) and one or two plain sentences.
+- **Notes come from the pull requests.** A pull request that changes something people can see adds one file to `changes/` (`changes/README.md`): a type (`new`, `improved` or `fixed`) and one or two plain sentences. The first sentence is a short headline that the post shows in bold, in Chat's own bullet list, so the post can be scanned.
 - **The Release workflow posts them.** A new job, "Post the release notes", runs after production passes its checks. It collects the notes added since the last release whose Release run succeeded, so a failed release's notes go out with the next one. It then saves the GitHub release and posts to the space through a Google Chat webhook.
 - **Quiet releases post nothing.** Most releases are internal, so a release with no notes sends no message.
 - **Only a tag push posts.** A deploy run by hand posts nothing, and its notes go out with the next tagged release. A tag that is not `vN.N.N` posts nothing.
@@ -110,11 +111,4 @@ Add the webhook once: in the Marzigo space, the space name, Apps and integration
 
 No release note: nothing visible changed for Marzigo users.
 
-<!-- codesmith:footer -->
----
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1799860519&installation_model_id=444514&pr_number=746&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F746&variant=prove_it_works&signature=e7a887fbdbe3ff6b3da7b22a33623db7e18f86e7ec1d20e4a31b3d2a3dd8bd0a"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-light.svg"><img alt="Prove it works" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark-3x.png" width="129" height="28"></picture></a>
-<sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/746?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
-
-<!-- codesmith:autofix:disabled -->
-<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->
