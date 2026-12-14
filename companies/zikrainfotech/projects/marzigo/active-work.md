@@ -8,19 +8,9 @@
 - Related tasks: None
 - Branch: `www/calm-public-pages`
 - Worktree: `/home/hems/Projects/marzigo/.worktrees/www-calm-public-pages`
-- Change request: github #742 (draft): https://github.com/marzigo/marzigo/pull/742
+- Change request: github #742 (open): https://github.com/marzigo/marzigo/pull/742
 - Fixes recorded: 2
-- Updated: 2026-12-14T20:40:23.6471790+05:00
-
-## SITE-AUDIT-ROUND-2: Site audit round 2 staging fixes
-
-- Status: In Progress
-- Related tasks: None
-- Branch: `fix/site-audit-round-2`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/site-audit-access`
-- Change request: Not opened
-- Fixes recorded: 0
-- Updated: 2026-12-14T20:36:47.3414011+05:00
+- Updated: 2026-12-14T16:03:42Z
 
 ## LAUNCH-ADS-SAFETY: Ads end-date pause, OpenAI eligibility and plain launch skill
 
