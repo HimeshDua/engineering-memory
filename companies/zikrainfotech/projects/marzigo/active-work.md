@@ -4,13 +4,13 @@
 
 ## GBP-IMAGE-FETCH-LABEL: Post failure labels: media fetch reads as retryable, honest refusal text, network checks on bulk posts
 
-- Status: In Progress
+- Status: Change Open
 - Related tasks: None
 - Branch: `fix/post-failure-labels`
 - Worktree: `/home/hems/Projects/marzigo/.worktrees/post-failure-labels`
-- Change request: Not opened
+- Change request: github #762 (draft): https://github.com/marzigo/marzigo/pull/762
 - Fixes recorded: 0
-- Updated: 2026-12-15T18:30:51.7795374+05:00
+- Updated: 2026-12-15T13:45:02Z
 
 ## THECMO-215: Zernio API v1 to v2 migration
 
@@ -21,16 +21,6 @@
 - Change request: Not opened
 - Fixes recorded: 0
 - Updated: 2026-12-15T18:26:33.2646422+05:00
-
-## VIDEO-REAPI-FACE: reAPI Seedance 2.5 face model for real people with consent
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `feat/reapi-seedance-face`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/reapi-seedance-face`
-- Change request: github #758 (open): https://github.com/marzigo/marzigo/pull/758
-- Fixes recorded: 0
-- Updated: 2026-12-15T13:14:10Z
 
 ## TOKEN-IMAGE-PRICING: Price token-billed image models with family token profiles
 
