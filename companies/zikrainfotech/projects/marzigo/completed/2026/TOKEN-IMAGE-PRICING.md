@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "TOKEN-IMAGE-PRICING",
   "title": "Price token-billed image models with family token profiles",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "feat/token-image-pricing",
   "worktree": "/home/hems/Projects/marzigo/.worktrees/token-image-pricing",
   "claimId": "90ac4e1f-e250-4978-896f-70039f11a176",
   "startedAt": "2026-12-15T16:20:00.9169225+05:00",
-  "updatedAt": "2026-12-15T12:22:09Z",
-  "completedAt": null,
+  "updatedAt": "2026-12-15T14:09:06Z",
+  "completedAt": "2026-12-15T14:09:06Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Parallel THECMO-258 parts 2 and 3 touch the video parser and a video supplier; this touches only the image price reader and image rows; other open PRs are site, connect and Activity work",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "759",
     "url": "https://github.com/marzigo/marzigo/pull/759",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "feat/token-image-pricing",
     "title": "THECMO-258: image models priced per token run by id (D1179)",
-    "updatedAt": "2026-12-15T12:22:09Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-15T14:09:11Z",
+    "mergedAt": "2026-12-15T14:09:06Z",
+    "closedAt": "2026-12-15T14:09:06Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -65,7 +65,8 @@ No fixes recorded yet.
 
 ## Verification performed
 <!-- engineering-memory:verification:start -->
-- None performed yet.
+- Stacked head 0684498fe: media-openrouter 218, video 25, connector catalog 44, core media models 34, catalog contracts 1688, skills build 49, openrouter-token-rows 17, openrouter-catalog 35, reapi 14, media-video-reapi 4, jobs media-job-reapi 5; tsc adapters, core, app src and test clean; contracts no drift; skills:check up to date; Biome clean.
+- PR 759 head 6be71dfb1 (main incl. PRs 758 and 761 merged in) all green before merge: check job, Preview, MCP Inspector, e2e. Pre-push: contracts no drift, skills:check up to date, app tsc clean, connector catalog and media-openrouter 262/262, openrouter token rows and catalog 52/52.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -74,6 +75,9 @@ No fixes recorded yet.
 - 2026-12-15T16:20:01.6087912+05:00 — Unplanned: not tied to a project goal
 - 2026-12-15T17:01:55.4433128+05:00 — Built on feat/token-image-pricing (4 commits): token profiles per family, token-aware live reader with 1.5x on live models, 10 new rows from scripts/image-token-rows.ts, levels moved to Nano Banana 3, GPT Image 2.6 Sunburst and MAI-Image 2.7 Flash, MAI-Image 2.7 named; decision D1176. Two Opus high reviews running (price math, level-move regressions).
 - 2026-12-15T17:18:40.9257479+05:00 — Two Opus high reviews: token math sound; moving the levels to unmeasured models was the money risk and caused every regression. Fix round 6db30c389 (now 60701ca7d): levels and rate card exactly as main, token models run by id on media.any_model at 1.5x, GPT-5.4 Image 2 off, no-1K listings dropped, dearer price wins, rowAtCost rounds up, live GPT Image sends quality high. Level move saved on wip/image-levels-move for a measured follow-up. Decision renumbered D1176 to D1179 (D1176 used by www-calm-public-pages).
+- 2026-12-15T18:02:19.2963932+05:00 — Fix 556fdcb13: model list note, media.models text and the image studio, ad creative and video skills now say image models priced per token from Google, OpenAI and Microsoft are reachable. Stacked on feat/reapi-seedance-face (20991d864, 0684498fe); marzigo-video 1.4.6; decisions D1177, D1178, D1179 in order.
+- 2026-12-15T19:08:51.8617767+05:00 — Merged PR 759 with a merge commit. Still open: staging calls for the new image models to measure real token counts; then the level move kept on local branch wip/image-levels-move can be judged on data.
+- 2026-12-15T14:09:06Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -117,7 +121,6 @@ None.
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1799929329&installation_model_id=444514&pr_number=759&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F759&variant=show_it_working&signature=a8b19c870f4f9a7b57ea417b4085c7a87b3b3b36e9a63d2a3036a1085d704d24"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-light.svg"><img alt="Show it working" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark-3x.png" width="140" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/759?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->

@@ -8,9 +8,9 @@
 - Related tasks: None
 - Branch: `fix/post-failure-labels`
 - Worktree: `/home/hems/Projects/marzigo/.worktrees/post-failure-labels`
-- Change request: github #762 (draft): https://github.com/marzigo/marzigo/pull/762
+- Change request: github #762 (open): https://github.com/marzigo/marzigo/pull/762
 - Fixes recorded: 0
-- Updated: 2026-12-15T13:45:02Z
+- Updated: 2026-12-15T14:09:07Z
 
 ## THECMO-215: Zernio API v1 to v2 migration
 
@@ -21,16 +21,6 @@
 - Change request: Not opened
 - Fixes recorded: 0
 - Updated: 2026-12-15T18:26:33.2646422+05:00
-
-## TOKEN-IMAGE-PRICING: Price token-billed image models with family token profiles
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `feat/token-image-pricing`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/token-image-pricing`
-- Change request: github #759 (draft): https://github.com/marzigo/marzigo/pull/759
-- Fixes recorded: 0
-- Updated: 2026-12-15T18:02:22.1936476+05:00
 
 ## INFRA-PREVIEW-NODE: Preview cleanup job fails at Node setup
 
