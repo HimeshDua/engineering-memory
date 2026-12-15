@@ -4,13 +4,13 @@
 
 ## THECMO-215: Zernio API v1 to v2 migration
 
-- Status: In Progress
+- Status: Change Open
 - Related tasks: None
 - Branch: `feat/zernio-v2`
 - Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/zernio-v2`
-- Change request: Not opened
+- Change request: github #764 (draft): https://github.com/marzigo/marzigo/pull/764
 - Fixes recorded: 1
-- Updated: 2026-12-15T19:49:45.1079651+05:00
+- Updated: 2026-12-15T15:32:22Z
 
 ## INFRA-PREVIEW-NODE: Preview cleanup job fails at Node setup
 
@@ -20,7 +20,7 @@
 - Worktree: `/home/hems/Projects/marzigo/.worktrees/infra-preview-node`
 - Change request: Not opened
 - Fixes recorded: 1
-- Updated: 2026-12-14T22:35:23.4392294+05:00
+- Updated: 2026-12-15T20:28:42.5773574+05:00
 
 ## THECMO-231: Z360 video limit issue - billing
 

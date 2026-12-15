@@ -5,18 +5,29 @@
   "projectId": "marzigo",
   "taskId": "THECMO-215",
   "title": "Zernio API v1 to v2 migration",
-  "status": "in_progress",
+  "status": "change_open",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "feat/zernio-v2",
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/zernio-v2",
   "claimId": "8b79c93e-5b97-49da-8920-4594743018d5",
   "startedAt": "2026-12-15T14:57:36.5083714+05:00",
-  "updatedAt": "2026-12-15T19:49:45.1079651+05:00",
+  "updatedAt": "2026-12-15T15:32:22Z",
   "completedAt": null,
   "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "All matching branches are merged PRs (594 to 617, 387, 592, 593) from the THECMO-187 audit and other work; none moves Zernio calls from v1 to v2",
-  "changeRequest": null
+  "changeRequest": {
+    "provider": "github",
+    "id": "764",
+    "url": "https://github.com/marzigo/marzigo/pull/764",
+    "state": "draft",
+    "isDraft": true,
+    "sourceBranch": "feat/zernio-v2",
+    "title": "THECMO-215: Zernio v2, first group (client, posts, inbox, webhooks)",
+    "updatedAt": "2026-12-15T15:32:22Z",
+    "mergedAt": null,
+    "closedAt": null
+  }
 }
 engineering-memory:metadata:end -->
 
@@ -46,6 +57,7 @@ Not established yet.
 - Stored comment, review and message ids keep their v1 shape (platformCommentId, review name); composite v2 ids are built only for v2 endpoint calls, so auto-replies (comment_rule_send PK) and inbox done marks keep matching
 - The generic deferred settle for running v2 jobs moves to the ads group: in the first group, post create 202 carries the Post and post edit, delete and retry are free ($0 rate card), so a still-running job returns ok with its job id and the webhook reports the end, as v1 does today
 - D1191 to D1193 logged in docs/decisions.md: first group in one umbrella PR with version from the path; stored ids keep v1 shape; inbox search and review parity,A losing webhook copy takes over a claim still running after 5 minutes, so a v2-only bug cannot get both webhooks disabled
+- Decision ids renumbered to D1192 to D1194: main took D1191 (release soak) while PR 764 was open
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -62,6 +74,7 @@ Not established yet.
 <!-- engineering-memory:verification:start -->
 - Plan revision 4 reviewed read-only by Opus (high effort) against code and the v2 spec 2.20261215: 4 P1, 5 P2, 1 P3 findings; the 4 P1s were re-checked in code and spec and all 10 are fixed in the plan. No code changed, no tests run.
 - Merged branch targeted checks: typecheck adapters, testing, core, app, jobs pass; biome pass; contracts no drift (272 tools); tests adapters 513, core 278, jobs 31, app 674 all pass,Four Opus-high area reviews: client 0 P1 3 P2 5 P3 (fixed in 8de6e6963); posts 1 P1 (publish-now billed at 202) 4 P2 6 P3; inbox 1 unconfirmed P1 (LinkedIn comment id shape) 4 P2 4 P3; webhooks 1 P1 (twin window drops real repeats) 5 P2 4 P3; fixes in progress by the area builders
+- After the cleanup pass, on PR head: typecheck adapters, testing, core, catalog, app, jobs pass; biome clean (69 files); contracts no drift; tests adapters 539, core 280, jobs 31, app 806 pass; catalog contract test 1688 pass
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -72,9 +85,58 @@ Not established yet.
 - 2026-12-15T18:07:40.5635003+05:00 — Coding started on feat/zernio-v2: client layer and webhooks agents running; posts and inbox start on the client layer
 - 2026-12-15T18:26:33.2646422+05:00 — Ticket branches: feat/zernio-v2, feat/zernio-v2-inbox, feat/zernio-v2-posts, feat/zernio-v2-webhooks; worktrees .claude/worktrees/zernio-v2, zv2-inbox, zv2-posts, zv2-webhooks
 - 2026-12-15T19:49:45.1079651+05:00 — Four area reviews done; client, inbox and webhook fixes merged into feat/zernio-v2; posts fixes in progress; docs and release note committed (951c53a88); push and draft PR next
+- 2026-12-15T20:32:27.6414166+05:00 — Draft PR 764 open; review fixes, main merges and a 3-agent cleanup pass (about 130 lines removed net, behavior unchanged) pushed; live checks for Himesh listed in the PR
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
-Planned: one client with a version per call; each adapter group moves to v2 in its own PR; plan revision 4 at .tmp/plans/zernio-v2/2026-12-15-zernio-v2-migration-rev4.md in the Marzigo repo.
+## What changed
+
+THECMO-215, first group of the Zernio v1 to v2 move (v1 ends 2027-03-07). This is the umbrella pull request for review. Ads, connect and zernio.run follow in January.
+
+- **Client layer:** a `/v2/` path goes to `https://api.zernio.com`. Each v2 error maps to the same tool error v1 gave. Required Idempotency-Keys are enforced. Cursor pages are read up to the existing caps. A 202 job is followed for 8 s at most. A job that may have run reads as status_unknown (D1191).
+- **Posts:** create, validate, media, queue, edit, takedown, retry, reads and settle run on v2.
+  - A post due now is billed from its publish job's end, not from the 202 reply.
+  - Takedowns are all sent first, then followed together.
+  - A second call under the same yes is recognized by its key.
+- **Inbox:** comments, messages, reviews and mail run on v2. Stored ids keep their v1 shape, so done marks and auto-reply keys survive (D1192). Search adds contact matches, and message text is searched over 31 days (D1193). Google reviews keep their link and location name.
+- **Webhooks:** a signed v2 route, `POST /webhooks/zernio/v2` (Standard Webhooks), runs beside v1.
+  - Each event acts once across both routes.
+  - A failed first copy never loses the event: the other copy waits, and takes over after 5 minutes.
+  - Truncated events are read back. A 404 on a read is final.
+- **Docs:** `docs/runbooks/zernio-webhooks.md` covers setup and cutover. The production and staging runbooks point to it.
+
+`calendar.ts`, `files.ts` and the shared `GET /v1/accounts` stay on v1 for later groups.
+
+## How to test
+
+- `pnpm contracts`: no drift. `social_inbox` `query` now takes 2 to 200 characters.
+- Adapter tests: `packages/adapters/test/zernio*.test.ts`.
+- App tests: `apps/app/test/social/zernio-webhook-v2.test.ts`, `test/tools/social.test.ts`, `social-inbox`, `business-profile`.
+
+## Live checks for a person (Claude does not run live Zernio calls)
+
+1. One LinkedIn comment through `GET /v1/inbox/comments/{postId}` and `GET /v2/comments`: is v2 `platformCommentId` a bare id or the URN, and is the thread part `urn:li:share` or `urn:li:activity`?
+2. One publish-now post on staging: what the 202 body holds.
+3. One Facebook review reply: does the write id `{accountId}:{v1 id}` work?
+4. Set up the v2 webhook on staging per the runbook. Check that one event acts once across both routes.
+
+## Follow-ups
+
+- Cutover blockers before deleting the v1 webhook: `ad_account.status_changed` is unmapped, and truncated `balance.low` and `balance.empty` cannot be read.
+- REMOVE notes (v1 settle fallback, v1 webhook readers): 7 days after release.
+- The rule-run mapping of the v2 automations run read is assumed from the spec, so live payloads should confirm it.
+
+## Spec questions
+
+- Facebook review links: v2 gives none. They stay empty until one URL shape is checked live.
+
+## Plan updates
+
+- `social.inbox` input: `query` takes 2 to 200 characters (the v2 search limits). Copy `minLength: 2` and `maxLength: 200` to the plan contract.
+
+No price changed.
+
+Release note: `changes/feat-zernio-v2.md`.
+
 <!-- engineering-memory:change-description:end -->
