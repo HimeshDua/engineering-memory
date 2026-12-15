@@ -10,17 +10,7 @@
 - Worktree: `/home/hems/Projects/marzigo/.worktrees/www-calm-public-pages`
 - Change request: github #754 (draft): https://github.com/marzigo/marzigo/pull/754
 - Fixes recorded: 1
-- Updated: 2026-12-15T12:58:22.0218589+05:00
-
-## LIBRARY-FILE-NAME-DASH: Library: no dash before a file extension
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `fix/library-file-name-dash`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/site-audit-access`
-- Change request: github #753 (draft): https://github.com/marzigo/marzigo/pull/753
-- Fixes recorded: 1
-- Updated: 2026-12-15T04:31:20Z
+- Updated: 2026-12-15T09:17:59Z
 
 ## RELEASE-NOTES-IN-APP: Release notes and version in the app, not Google Chat
 
