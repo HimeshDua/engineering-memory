@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "MEDIA-HAPPYWAN",
   "title": "Name HappyWan and read input video price keys on the live video list",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "feat/media-happywan",
   "worktree": "/home/hems/Projects/marzigo/.worktrees/media-happywan",
   "claimId": "214ef464-2214-404b-b1e8-7ec35445dc2e",
   "startedAt": "2026-12-15T16:09:15.4596985+05:00",
-  "updatedAt": "2026-12-15T12:22:02Z",
-  "completedAt": null,
+  "updatedAt": "2026-12-15T12:45:33Z",
+  "completedAt": "2026-12-15T12:45:33Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Open PRs 537, 599, 748, 754 and the flagged branches touch site edits, connect links, Activity and the landing page; none touches named video models or the live video price parser",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "757",
     "url": "https://github.com/marzigo/marzigo/pull/757",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "feat/media-happywan",
     "title": "THECMO-258: HappyWan on media.video, clips up to 45 seconds (D1177)",
-    "updatedAt": "2026-12-15T12:22:02Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-15T12:45:36Z",
+    "mergedAt": "2026-12-15T12:45:33Z",
+    "closedAt": "2026-12-15T12:45:33Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -67,6 +67,7 @@ No fixes recorded yet.
 <!-- engineering-memory:verification:start -->
 - Independent read-only review (reviewer subagent, Sonnet) on 2026-12-15: no findings; checked 45 s ceiling, row choice for draft, best, continue and video_item_id, hold vs bill, parser scope, dashes.
 - After the fix round: pnpm contracts no drift (272 tools); app media-openrouter 217, video 25, connector catalog 44; catalog contracts 1688; core media models 34; skills:check up to date; app tsc src and test clean; Biome clean on changed files.
+- PR 757 head 8e7b3a3d9: all CI green before merge (Typecheck, lint, test and build; Preview; MCP Inspector; e2e). Deploy to staging and Proof skipped as on every PR.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -75,6 +76,8 @@ No fixes recorded yet.
 - 2026-12-15T16:09:16.3278839+05:00 — Unplanned: not tied to a project goal
 - 2026-12-15T16:31:10.5401242+05:00 — Built on feat/media-happywan: live video reader skips never-sent input_video_seconds keys; HappyWan named on three rows (720p, 1080p, 480p draft), all charged on the bill; duration ceiling 45 s; decision D1177.,Targeted checks passed: adapters (1904 tests), catalog (1576), core media tests, app media-openrouter, video, d877, connector catalog; pnpm contracts no drift; tsc clean for adapters, catalog, core.
 - 2026-12-15T17:01:36.9726129+05:00 — Opus high re-review: ship after fixes, no money bug; fixed in 57d39474b and 00510b2ee: tool text and skill say 2 to 45 s, length refusal points at alibaba/happywan, bill-charged rows no longer claim a 5 s charge, continue refusal lists HappyWan.
+- 2026-12-15T17:45:29.2567887+05:00 — Merged PR 757 into main with a merge commit after every check passed; #758 and #759 stacked on it so they stay mergeable. Follow-up: one 2 to 3 s HappyWan staging call to confirm the request shape and shortest billed clip.
+- 2026-12-15T12:45:33Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -122,7 +125,6 @@ None.
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1799929322&installation_model_id=444514&pr_number=757&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F757&variant=show_it_working&signature=187d8a15509fb32057c2004ec7ad483367f331d0992dc82a962b587b4829553e"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-light.svg"><img alt="Show it working" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark-3x.png" width="140" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/757?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
