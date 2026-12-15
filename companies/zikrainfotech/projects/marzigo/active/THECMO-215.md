@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/zernio-v2",
   "claimId": "8b79c93e-5b97-49da-8920-4594743018d5",
   "startedAt": "2026-12-15T14:57:36.5083714+05:00",
-  "updatedAt": "2026-12-15T21:50:21.5481291+05:00",
+  "updatedAt": "2026-12-15T22:20:27.9405049+05:00",
   "completedAt": null,
   "fixCount": 1,
   "relatedTaskIds": [],
@@ -89,6 +89,7 @@ Not established yet.
 - 2026-12-15T20:32:27.6414166+05:00 — Draft PR 764 open; review fixes, main merges and a 3-agent cleanup pass (about 130 lines removed net, behavior unchanged) pushed; live checks for Himesh listed in the PR
 - 2026-12-15T21:48:01.3762087+05:00 — Unplanned: not tied to a project goal
 - 2026-12-15T21:50:03.1170102+05:00 — CI fix b6f09bf58: contract-compat failed on the social.inbox query 2-200 limit (breaks apps on v0.2.96/97); limit moved from the schema to the adapter (refuse under 2, cut over 200), plan deviation removed, D1194 text updated
+- 2026-12-15T22:20:27.9405049+05:00 — Split plan for umbrella #764 drafted (.tmp/plans/zernio-v2/2026-12-15-split-pr-764.md): 4 PRs (client, webhooks, inbox, posts) built by file from the umbrella head; comment-ids.ts moves to the client PR; awaiting owner answers on merge order and agents
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
