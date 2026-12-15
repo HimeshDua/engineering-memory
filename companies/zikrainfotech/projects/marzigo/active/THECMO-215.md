@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/zernio-v2",
   "claimId": "8b79c93e-5b97-49da-8920-4594743018d5",
   "startedAt": "2026-12-15T14:57:36.5083714+05:00",
-  "updatedAt": "2026-12-15T15:32:22Z",
+  "updatedAt": "2026-12-15T16:49:57Z",
   "completedAt": null,
   "fixCount": 1,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": true,
     "sourceBranch": "feat/zernio-v2",
     "title": "THECMO-215: Zernio v2, first group (client, posts, inbox, webhooks)",
-    "updatedAt": "2026-12-15T15:32:22Z",
+    "updatedAt": "2026-12-15T16:49:57Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -86,6 +86,8 @@ Not established yet.
 - 2026-12-15T18:26:33.2646422+05:00 — Ticket branches: feat/zernio-v2, feat/zernio-v2-inbox, feat/zernio-v2-posts, feat/zernio-v2-webhooks; worktrees .claude/worktrees/zernio-v2, zv2-inbox, zv2-posts, zv2-webhooks
 - 2026-12-15T19:49:45.1079651+05:00 — Four area reviews done; client, inbox and webhook fixes merged into feat/zernio-v2; posts fixes in progress; docs and release note committed (951c53a88); push and draft PR next
 - 2026-12-15T20:32:27.6414166+05:00 — Draft PR 764 open; review fixes, main merges and a 3-agent cleanup pass (about 130 lines removed net, behavior unchanged) pushed; live checks for Himesh listed in the PR
+- 2026-12-15T21:48:01.3762087+05:00 — Unplanned: not tied to a project goal
+- 2026-12-15T21:50:03.1170102+05:00 — CI fix b6f09bf58: contract-compat failed on the social.inbox query 2-200 limit (breaks apps on v0.2.96/97); limit moved from the schema to the adapter (refuse under 2, cut over 200), plan deviation removed, D1194 text updated
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

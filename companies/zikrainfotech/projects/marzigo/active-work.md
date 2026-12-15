@@ -10,7 +10,7 @@
 - Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/zernio-v2`
 - Change request: github #764 (draft): https://github.com/marzigo/marzigo/pull/764
 - Fixes recorded: 1
-- Updated: 2026-12-15T15:32:22Z
+- Updated: 2026-12-15T16:49:57Z
 
 ## THECMO-231: Z360 video limit issue - billing
 
