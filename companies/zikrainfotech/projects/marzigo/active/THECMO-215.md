@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/zernio-v2",
   "claimId": "8b79c93e-5b97-49da-8920-4594743018d5",
   "startedAt": "2026-12-15T14:57:36.5083714+05:00",
-  "updatedAt": "2026-12-15T16:49:57Z",
+  "updatedAt": "2026-12-15T21:50:21.5481291+05:00",
   "completedAt": null,
   "fixCount": 1,
   "relatedTaskIds": [],
@@ -75,6 +75,7 @@ Not established yet.
 - Plan revision 4 reviewed read-only by Opus (high effort) against code and the v2 spec 2.20261215: 4 P1, 5 P2, 1 P3 findings; the 4 P1s were re-checked in code and spec and all 10 are fixed in the plan. No code changed, no tests run.
 - Merged branch targeted checks: typecheck adapters, testing, core, app, jobs pass; biome pass; contracts no drift (272 tools); tests adapters 513, core 278, jobs 31, app 674 all pass,Four Opus-high area reviews: client 0 P1 3 P2 5 P3 (fixed in 8de6e6963); posts 1 P1 (publish-now billed at 202) 4 P2 6 P3; inbox 1 unconfirmed P1 (LinkedIn comment id shape) 4 P2 4 P3; webhooks 1 P1 (twin window drops real repeats) 5 P2 4 P3; fixes in progress by the area builders
 - After the cleanup pass, on PR head: typecheck adapters, testing, core, catalog, app, jobs pass; biome clean (69 files); contracts no drift; tests adapters 539, core 280, jobs 31, app 806 pass; catalog contract test 1688 pass
+- b6f09bf58: contract-compat 0 breaks vs v0.2.97 and v0.2.96; pnpm contracts no drift; tsc adapters and catalog pass; biome clean on 4 files; tests adapters zernio-inbox 44, catalog contracts 1688, app inbox 23
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
