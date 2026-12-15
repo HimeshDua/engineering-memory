@@ -12,16 +12,6 @@
 - Fixes recorded: 0
 - Updated: 2026-12-15T18:30:51.7795374+05:00
 
-## SHELL-E2E-TESTS: Fix the shell e2e tests for Report a problem and What is new
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `fix/shell-e2e-tests`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/shell-e2e-tests`
-- Change request: github #761 (open): https://github.com/marzigo/marzigo/pull/761
-- Fixes recorded: 0
-- Updated: 2026-12-15T18:28:50.6285831+05:00
-
 ## THECMO-215: Zernio API v1 to v2 migration
 
 - Status: In Progress
