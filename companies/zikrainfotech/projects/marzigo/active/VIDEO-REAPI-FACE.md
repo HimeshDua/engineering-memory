@@ -5,18 +5,29 @@
   "projectId": "marzigo",
   "taskId": "VIDEO-REAPI-FACE",
   "title": "reAPI Seedance 2.5 face model for real people with consent",
-  "status": "in_progress",
+  "status": "change_open",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "feat/reapi-seedance-face",
   "worktree": "/home/hems/Projects/marzigo/.worktrees/reapi-seedance-face",
   "claimId": "ddc693f2-6e46-41be-a74e-a689bef913d5",
   "startedAt": "2026-12-15T16:09:32.4220155+05:00",
-  "updatedAt": "2026-12-15T17:03:20.5106121+05:00",
+  "updatedAt": "2026-12-15T12:22:05Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "No open PR adds a video supplier; fix/seedance-face-guidance (D968) only changed skill guidance and is merged; open PRs 537, 599 are site edits and connect links",
-  "changeRequest": null
+  "changeRequest": {
+    "provider": "github",
+    "id": "758",
+    "url": "https://github.com/marzigo/marzigo/pull/758",
+    "state": "draft",
+    "isDraft": true,
+    "sourceBranch": "feat/reapi-seedance-face",
+    "title": "THECMO-258: Seedance 2.5 with real faces through reAPI, consent on every call (D1178)",
+    "updatedAt": "2026-12-15T12:22:05Z",
+    "mergedAt": null,
+    "closedAt": null
+  }
 }
 engineering-memory:metadata:end -->
 
@@ -67,5 +78,64 @@ No fixes recorded yet.
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
-Not created yet.
+## What changed
+- A second video supplier, reAPI (`packages/adapters/reapi/`), behind the secret `REAPI_API_KEY`. A supplier registry picks the supplier by model for `media.video` and for the media job. Stored jobs keep going to OpenRouter.
+- `media.video` takes `model: "reapi/seedance-2.5-face"` ("Seedance 2.5 with real faces", reAPI's `doubao-seedance-2.5-face`): 4 to 30 seconds, 480p draft, 720p, 1080p at quality best.
+- Consent: every call asks for its own yes, with the line "This clip uses real people's faces. Say yes only if each person agreed to appear in it." A timed job or a task budget never skips it.
+- Off without the key: the model is not listed, and a call naming it is refused before any hold ("That video model is not available yet").
+- Money (D1178): at cost (D851), $0.104, $0.234 and $0.539 a second, reAPI's text-only price. Charged on reAPI's `usage.credits` bill, never more than the hold, so a clip with a reference picture is charged its lower bill. A clip with no usable cost logs `media_cost_missing`. Race test in core.
+- Hardened after review:
+  - The status reply is read by `id` or `task_id`.
+  - Credits are read on their own and rounded up to whole micro-USD.
+  - The download refuses any redirect and needs https on `cdn.reapi.ai`.
+  - A submit id wrapped in `data` is read. A submit reply with no id is logged.
+- `content_filter` stays on. Pictures go to reAPI as public https links only.
+
+## Before this can run
+- `.dev.vars.example` still needs a `REAPI_API_KEY=` line.
+- A person sets the key with `pnpm secret <env> REAPI_API_KEY`, staging first. Until then nothing changes for users.
+- reAPI names no legal entity and offers no data processing agreement yet. Its terms put all likeness liability on us, so the consent yes is our record. Ask through reapi.ai/contact before setting the key.
+
+## How to test
+```bash
+cd packages/adapters && npx vitest run test/reapi.test.ts
+cd apps/jobs && npx vitest run test/media-job-reapi.test.ts test/media-job.test.ts
+cd apps/app && npx vitest run test/tools/media-video-reapi.test.ts test/tools/media-openrouter.test.ts
+cd packages/core && npx vitest run test/media.test.ts -t D1178
+```
+
+## Checks run locally
+- Adapter reapi 14. Jobs media-job-reapi 5, media-job 55.
+- App: media-video-reapi 3, media-openrouter 214, video 25, d877 48, d982 18, media-input-before-yes 14, connector catalog 44.
+- Core: D1178 race tests 5, media models 34. Catalog contracts 1688.
+- `tsc --noEmit` clean for adapters, core, workflows, catalog, testing, apps/app and apps/jobs.
+- `pnpm contracts` no drift, `pnpm skills:check` up to date, Biome clean on changed files.
+- Two Opus high reviews (consent and money; regressions): no blocker, no regression. Their fixes are in this branch.
+
+## Plan updates
+New rows in `packages/catalog/rate-card.csv`, to copy into `plan/product/rate-card.csv`:
+
+| Row | Unit | Price |
+|---|---|---|
+| `media.video_seedance_face_480` | second | $0.104 |
+| `media.video_seedance_face` | second | $0.234 |
+| `media.video_seedance_face_1080` | second | $0.539 |
+
+New secret: `REAPI_API_KEY` (app and jobs, in `scripts/secrets-map.json`).
+
+## Follow-ups
+- After the key is set on staging: one short call to confirm reAPI's real reply shape, its credits value and its download host.
+- PiAPI as another supplier was not built.
+- Merge order: after the HappyWan PR. This branch then needs a rebase and a `marzigo-video` bump to 1.4.5.
+
+## Spec questions
+- Should real-face clips be offered before reAPI names a legal entity and signs a data processing agreement? This ships off, so the answer can wait.
+
+<!-- codesmith:footer -->
+---
+<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1799929325&installation_model_id=444514&pr_number=758&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F758&variant=prove_it_works&signature=262765adb0e47b7a3703c72dc357990bae7f0769c9554772f6e8fbeda49534e8"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-light.svg"><img alt="Prove it works" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark-3x.png" width="129" height="28"></picture></a>
+<sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/758?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
+
+<!-- codesmith:autofix:disabled -->
+<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->
