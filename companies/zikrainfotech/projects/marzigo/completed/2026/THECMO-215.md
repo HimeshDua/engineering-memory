@@ -5,26 +5,26 @@
   "projectId": "marzigo",
   "taskId": "THECMO-215",
   "title": "Zernio API v1 to v2 migration",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "feat/zernio-v2",
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/zernio-v2",
   "claimId": "8b79c93e-5b97-49da-8920-4594743018d5",
   "startedAt": "2026-12-15T14:57:36.5083714+05:00",
-  "updatedAt": "2026-12-15T22:20:27.9405049+05:00",
-  "completedAt": null,
-  "fixCount": 1,
+  "updatedAt": "2026-12-15T22:42:53.1071124+05:00",
+  "completedAt": "2026-12-15T22:42:53.1071124+05:00",
+  "fixCount": 4,
   "relatedTaskIds": [],
   "overlapDecision": "All matching branches are merged PRs (594 to 617, 387, 592, 593) from the THECMO-187 audit and other work; none moves Zernio calls from v1 to v2",
   "changeRequest": {
     "provider": "github",
     "id": "764",
     "url": "https://github.com/marzigo/marzigo/pull/764",
-    "state": "draft",
-    "isDraft": true,
+    "state": "open",
+    "isDraft": false,
     "sourceBranch": "feat/zernio-v2",
     "title": "THECMO-215: Zernio v2, first group (client, posts, inbox, webhooks)",
-    "updatedAt": "2026-12-15T16:49:57Z",
+    "updatedAt": "2026-12-15T17:40:14Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -45,7 +45,7 @@ Every Zernio call in Marzigo (about 203 paths in packages/adapters/zernio) uses 
 
 ## Root cause
 <!-- engineering-memory:root-cause:start -->
-Not established yet.
+No bug: Zernio deprecates API v1 on 2027-03-07, and every Marzigo Zernio call still used v1 paths, ids and webhooks.
 <!-- engineering-memory:root-cause:end -->
 
 ## Decisions
@@ -63,11 +63,17 @@ Not established yet.
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
 1. Client review fixes (8de6e6963): v2 missing_required_field is AI input; 402 account_deletion_scheduled and workspace_billing_required read as empty balance; only 412 account_scope_missing asks reconnect; scoped 429 is not posting_limit; hasMore without cursor says more; job read keeps the wait budget; failed job that may have run is status_unknown; /v2 base suffix dropped,Inbox review fixes (merged aeccf2726): encoded composite comment ids; LinkedIn bare ids rebuilt as v1 URN; search window within 31 days plus contact search, cross-page dedupe, skipped-account note; unreplied_only with query refused; query 2 to 200 chars (contract change); since sent as ISO; ad rows skipped in post scan; Google review link and location name restored,Webhook review fixes (merged 623701d3c): twin claims paired by version over 3 days; claim marked done only after the winner finishes, loser waits up to 3 s then 503; stale claim (over 5 min) taken over by the other copy; STOP handle read from the conversation; truncated posts read with metadata; reads added for comments, messages, leads, rule runs; 404 on a read is final; zernio_twin left out of health; runbook cutover order fixed,Posts review fixes in progress on feat/zernio-v2-posts: publish-now billed from the job end, replay recognized on key reuse, retry returns per-network reasons, TikTok cap caught before the yes; takedown, retry body, Slack threads, v1 settle fallback, leftovers, YouTube thumbnail and D1 fault still open
+2. Posts review fixes merged (93dfe6085): publish-now billed from the job end, replay recognized on key reuse, retry per-network reasons, TikTok cap and Slack threads refused before the yes, takedowns sent first then followed together, v1 settle fallback only for v1 rows, v2 post option names, YouTube thumbnailUrl
+3. Cleanup pass (3 agents) merged: about 130 lines removed net with behavior unchanged; one nextCursorOf client helper for v2 cursors
+4. CI fix b6f09bf58: social.inbox query length checked in the adapter so the contract stays compatible with v0.2.96 and v0.2.97
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
 <!-- engineering-memory:affected:start -->
-- None recorded.
+- Adapter: packages/adapters/zernio (client, posts, inbox, reviews, mail, comment-ids, webhook fetcher) and its tests
+- App: Zernio v1 and new signed v2 webhook routes with twin claims, social tools and inbox; jobs rule runs; core social services
+- Testing: Zernio MSW fakes for v2 (202 jobs, cursors, inbox); contracts: social_inbox query note
+- Docs: docs/runbooks/zernio-webhooks.md (new), production and marzigo runbooks, decisions D1192 to D1194, progress, changes/feat-zernio-v2.md
 <!-- engineering-memory:affected:end -->
 
 ## Verification performed
@@ -90,6 +96,9 @@ Not established yet.
 - 2026-12-15T21:48:01.3762087+05:00 — Unplanned: not tied to a project goal
 - 2026-12-15T21:50:03.1170102+05:00 — CI fix b6f09bf58: contract-compat failed on the social.inbox query 2-200 limit (breaks apps on v0.2.96/97); limit moved from the schema to the adapter (refuse under 2, cut over 200), plan deviation removed, D1194 text updated
 - 2026-12-15T22:20:27.9405049+05:00 — Split plan for umbrella #764 drafted (.tmp/plans/zernio-v2/2026-12-15-split-pr-764.md): 4 PRs (client, webhooks, inbox, posts) built by file from the umbrella head; comment-ids.ts moves to the client PR; awaiting owner answers on merge order and agents
+- 2026-12-15T22:30:32.8155065+05:00 — Built the four split branches from the umbrella with .tmp/plans/zernio-v2/split/split.py (file owners plus hunk rules); union of the four equals origin/main plus the umbrella; typecheck (6 packages) and Biome pass on each; PR 3 contracts no drift and contract-compat 0 breaks.
+- 2026-12-15T22:42:11.3475581+05:00 — Handoff: umbrella PR 764 open and ready for review; split branches feat/zernio-v2-1-client, -2-webhooks, -3-inbox, -4-posts built locally, not pushed; de43b0c72 (progress lines split per PR) not pushed; live Zernio checks listed in PR 764 wait for a person; ads, connect and zernio.run group due 2027-01-31
+- 2026-12-15T22:42:53.1071124+05:00 — Task closed as completed: Owner marked complete on 2026-12-15: first group (client, posts, inbox, webhooks) built, reviewed and in PR 764; split branches ready; live checks and the January ads group continue under new tasks
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -98,12 +107,12 @@ Not established yet.
 
 THECMO-215, first group of the Zernio v1 to v2 move (v1 ends 2027-03-07). This is the umbrella pull request for review. Ads, connect and zernio.run follow in January.
 
-- **Client layer:** a `/v2/` path goes to `https://api.zernio.com`. Each v2 error maps to the same tool error v1 gave. Required Idempotency-Keys are enforced. Cursor pages are read up to the existing caps. A 202 job is followed for 8 s at most. A job that may have run reads as status_unknown (D1191).
+- **Client layer:** a `/v2/` path goes to `https://api.zernio.com`. Each v2 error maps to the same tool error v1 gave. Required Idempotency-Keys are enforced. Cursor pages are read up to the existing caps. A 202 job is followed for 8 s at most. A job that may have run reads as status_unknown (D1192).
 - **Posts:** create, validate, media, queue, edit, takedown, retry, reads and settle run on v2.
   - A post due now is billed from its publish job's end, not from the 202 reply.
   - Takedowns are all sent first, then followed together.
   - A second call under the same yes is recognized by its key.
-- **Inbox:** comments, messages, reviews and mail run on v2. Stored ids keep their v1 shape, so done marks and auto-reply keys survive (D1192). Search adds contact matches, and message text is searched over 31 days (D1193). Google reviews keep their link and location name.
+- **Inbox:** comments, messages, reviews and mail run on v2. Stored ids keep their v1 shape, so done marks and auto-reply keys survive (D1193). Search adds contact matches, and message text is searched over 31 days (D1194). Google reviews keep their link and location name.
 - **Webhooks:** a signed v2 route, `POST /webhooks/zernio/v2` (Standard Webhooks), runs beside v1.
   - Each event acts once across both routes.
   - A failed first copy never loses the event: the other copy waits, and takes over after 5 minutes.
@@ -137,10 +146,11 @@ THECMO-215, first group of the Zernio v1 to v2 move (v1 ends 2027-03-07). This i
 
 ## Plan updates
 
-- `social.inbox` input: `query` takes 2 to 200 characters (the v2 search limits). Copy `minLength: 2` and `maxLength: 200` to the plan contract.
+- None. The `social.inbox` `query` limit (2 to 200 characters) is checked in the adapter, and the schema is unchanged.
 
 No price changed.
 
 Release note: `changes/feat-zernio-v2.md`.
+
 
 <!-- engineering-memory:change-description:end -->
