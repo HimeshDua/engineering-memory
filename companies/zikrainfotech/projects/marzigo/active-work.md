@@ -12,16 +12,6 @@
 - Fixes recorded: 1
 - Updated: 2026-12-15T15:32:22Z
 
-## INFRA-PREVIEW-NODE: Preview cleanup job fails at Node setup
-
-- Status: In Progress
-- Related tasks: None
-- Branch: `fix/preview-cleanup-node`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/infra-preview-node`
-- Change request: Not opened
-- Fixes recorded: 1
-- Updated: 2026-12-15T20:28:42.5773574+05:00
-
 ## THECMO-231: Z360 video limit issue - billing
 
 - Status: In Progress
