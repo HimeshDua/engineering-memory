@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/zernio-v2",
   "claimId": "8b79c93e-5b97-49da-8920-4594743018d5",
   "startedAt": "2026-12-15T14:57:36.5083714+05:00",
-  "updatedAt": "2026-12-15T15:08:08.7027993+05:00",
+  "updatedAt": "2026-12-15T17:56:58.2371382+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -41,6 +41,7 @@ Not established yet.
 <!-- engineering-memory:decisions:start -->
 - Full move to Zernio v2, no lasting v1 exception list (Himesh, 2026-12-15).,Catalog ads reuse product sets already in the checked catalog, whole-catalog set by default; Marzigo stops making a new set per ad, since v2 has no create-product-set call (Himesh, 2026-12-15).,Mapping uses the v2 spec field x-replaces-v1 (spec 2.20261215); the zernio-api skill lags the spec, so the spec wins on conflict.
 - Keep the existing idempotency key derivations (posts: business plus approval token; ads: business plus arguments); keys from the call id would let a second call with the same yes post twice.,A v2 job still running takes the deferred path in callTool, never status_unknown, whose hold the reaper returns after 24 hours.,Telegram connect needs no change: v2 POST /connections still answers a 15-minute access code without chatId (the skill note was wrong).
+- Plan revision 4 approved by Himesh on 2026-12-15 with the recommended answers to its open questions.,Reddit search and comments are removed in the migration (they answer 503 PLATFORM_DISABLED on v1 today).,Dates: client layer, posts, inbox and webhooks by 2026-12-31; ads, connect and zernio.run by 2027-01-31.,Before the first group merges, a person runs GET /v2/accounts/<stored id> with an ads login that has several ad accounts, plus the pending GET /v2/usage check; Zernio is asked about the catalog permission date and a v2 product set create.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
