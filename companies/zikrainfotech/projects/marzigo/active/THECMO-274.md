@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/landing-medspa",
   "claimId": "201a9b56-8f61-45be-b252-3cd52e478271",
   "startedAt": "2026-12-16T16:10:46.2310115+05:00",
-  "updatedAt": "2026-12-16T12:26:57Z",
+  "updatedAt": "2026-12-16T12:35:12Z",
   "completedAt": null,
   "fixCount": 6,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/landing-medspa-examples",
     "title": "THECMO-274: Landing page shows a med spa example instead of the bakery",
-    "updatedAt": "2026-12-16T12:26:57Z",
+    "updatedAt": "2026-12-16T12:35:12Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -103,6 +103,8 @@ Examples were added section by section using the four repo fixture businesses, w
 - 2026-12-16T16:59:03.4034240+05:00 — CI check job failed: apps/app/test/med-spas-page.test.ts still expected Larkspur Wellness Clinic (rename search had covered only apps/www and tests/landing). Fixed; site tests 44 of 44 pass locally after an apps/www build; pushed.
 - 2026-12-16T17:10:27.9006413+05:00 — Check job green on eb77f45ca (10m29s); PR 773 marked ready, so Preview and e2e start. Auto-fix on.
 - 2026-12-16T17:19:15.9270905+05:00 — Preview e2e: 1 of 148 failed, landing.e2e.ts asserted the home page never says med spa (pre-ticket rule). Now asserts the grid shows Larkspur Med Spa and no other business. 5 changed landing e2e tests pass locally against the dev server; pushed.
+- 2026-12-16T17:28:37.2667139+05:00 — CI on e78b2d31e: check, Preview and MCP Inspector green; landing e2e 37 of 37 green; one unrelated forms e2e (forms.e2e.ts:124, Paused badge) failed and had passed on the previous run with the same forms code, so reran the failed job.
+- 2026-12-16T17:35:35.4459407+05:00 — PR 773 fully green on e78b2d31e: check, Preview, MCP Inspector and e2e (forms flake passed on rerun attempt 2); merge state clean. Handoff: waiting for Himesh review and merge; open question on the film four owners line.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
