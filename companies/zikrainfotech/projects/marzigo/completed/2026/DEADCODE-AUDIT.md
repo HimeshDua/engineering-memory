@@ -5,28 +5,28 @@
   "projectId": "marzigo",
   "taskId": "DEADCODE-AUDIT",
   "title": "Remove unused web dependencies and retired skipped tests",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "chore/deadcode-cleanup",
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/deadcode-audit-eae0d2",
   "claimId": "b6bb5e72-2296-4134-87f9-077ef622aa97",
   "startedAt": "2026-12-16T15:03:00.5194878+05:00",
-  "updatedAt": "2026-12-16T15:57:37.8889304+05:00",
-  "completedAt": null,
-  "fixCount": 0,
+  "updatedAt": "2026-12-16T11:12:20Z",
+  "completedAt": "2026-12-16T11:12:20Z",
+  "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "Open PRs 537, 764, 770 touch neither apps/web/package.json nor the workspace tests; earlier cleanup tasks covered CSS and test data, not these items",
   "changeRequest": {
     "provider": "github",
     "id": "772",
     "url": "https://github.com/marzigo/marzigo/pull/772",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "chore/deadcode-cleanup",
     "title": "Remove unused web dependencies and the tests skipped since D847",
-    "updatedAt": "2026-12-16T10:40:38Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-16T11:12:23Z",
+    "mergedAt": "2026-12-16T11:12:20Z",
+    "closedAt": "2026-12-16T11:12:20Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -55,7 +55,7 @@ Not established yet.
 
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
-No fixes recorded yet.
+1. Fixed stale e2e: switcher-invites checks the switcher button text; onboarding opens the folded audit line (same edits as PR 768)
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -67,6 +67,7 @@ No fixes recorded yet.
 <!-- engineering-memory:verification:start -->
 - Full check before: typecheck 20/20, Biome 2917 files, tests green when run alone (core, jobs, skills 5 s timeouts under load); build and contracts pass,After removal: frozen install, typecheck, Biome, 18/19 test tasks (jobs schedule timeout, passes alone 11/11), build with web cache miss pass,Independent Sonnet read-only review: no problems in 5 risk areas
 - Pre-merge Opus review: merge-safe; fixed two facts in D1197 (22 cases, Activity dropped the table 2026-11-29); Recent-list coverage gap noted as follow-up
+- PR 772 CI on 25312b87f: check job, Preview, MCP Inspector and e2e all pass
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -76,6 +77,8 @@ No fixes recorded yet.
 - 2026-12-16T15:03:05.4814825+05:00 — Task rebound: Desktop session works in its own worktree
 - 2026-12-16T15:27:26.3456271+05:00 — Draft PR 772 open; CI pending; handoff: mark ready after the draft check job is green
 - 2026-12-16T15:57:37.8889304+05:00 — Merge held: PR 772 e2e red on two known main failures (switcher-invites "invites waiting", onboarding save-a-website); check, Preview, MCP Inspector green; waiting on owner choice
+- 2026-12-16T16:12:13.9480290+05:00 — Owner approved merge when fully green; merged with a merge commit pinned to 25312b87f
+- 2026-12-16T11:12:20Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -90,6 +93,10 @@ Nothing users can see. This is a cleanup.
   - `packages/ui` uses `react-hook-form` in `form.tsx` and lists it in its own dependencies, so the web entry was a duplicate.
 - **Tests:** deletes 22 test cases skipped since D847 (14 `it.skip` in `workspace.test.ts`, 2 `describe.skip` blocks with 8 cases in `workspace-google-composio.test.ts`). They covered Google Docs, Sheets and Slides, which answer "not available" since D847, and they never ran. The `skipIf(RETIRED)` cases stay, because they run for the live workspace tools.
 - **D1197** in `docs/decisions.md` records both choices.
+- **Two stale e2e tests** that failed on `main` and on this Preview:
+  - `tests/auth/switcher-invites.e2e.ts`: the invite count now sits inside the switcher button (" · 2 invites"), so the test checks the button text instead of the removed "2 invites waiting" line.
+  - `tests/onboarding/onboarding.e2e.ts`: "Start your audit" is a folded details block until the step is done, so the test opens it first.
+  - Both edits match PR 768 line for line, so the two merge cleanly.
 
 No release note: nothing visible changed.
 
