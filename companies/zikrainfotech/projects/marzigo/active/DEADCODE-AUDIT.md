@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/deadcode-audit-eae0d2",
   "claimId": "b6bb5e72-2296-4134-87f9-077ef622aa97",
   "startedAt": "2026-12-16T15:03:00.5194878+05:00",
-  "updatedAt": "2026-12-16T10:40:38Z",
+  "updatedAt": "2026-12-16T15:57:37.8889304+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -75,6 +75,7 @@ No fixes recorded yet.
 - 2026-12-16T15:03:01.7440712+05:00 — Unplanned: not tied to a project goal
 - 2026-12-16T15:03:05.4814825+05:00 — Task rebound: Desktop session works in its own worktree
 - 2026-12-16T15:27:26.3456271+05:00 — Draft PR 772 open; CI pending; handoff: mark ready after the draft check job is green
+- 2026-12-16T15:57:37.8889304+05:00 — Merge held: PR 772 e2e red on two known main failures (switcher-invites "invites waiting", onboarding save-a-website); check, Preview, MCP Inspector green; waiting on owner choice
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
