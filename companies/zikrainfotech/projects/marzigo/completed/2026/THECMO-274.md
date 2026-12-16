@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-274",
   "title": "Landing page: show a med spa example instead of the bakery",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "feat/landing-medspa-examples",
   "worktree": "/home/hems/Projects/marzigo/.worktrees/landing-medspa",
   "claimId": "201a9b56-8f61-45be-b252-3cd52e478271",
   "startedAt": "2026-12-16T16:10:46.2310115+05:00",
-  "updatedAt": "2026-12-16T12:35:12Z",
-  "completedAt": null,
+  "updatedAt": "2026-12-16T17:40:19.5647997+05:00",
+  "completedAt": "2026-12-16T17:40:19.5647997+05:00",
   "fixCount": 6,
   "relatedTaskIds": [],
   "overlapDecision": "Only swaps the bakery example on the home page for Larkspur; PRs 599 and 772 touch no apps/www files; other hits are past landing tasks",
@@ -105,6 +105,9 @@ Examples were added section by section using the four repo fixture businesses, w
 - 2026-12-16T17:19:15.9270905+05:00 — Preview e2e: 1 of 148 failed, landing.e2e.ts asserted the home page never says med spa (pre-ticket rule). Now asserts the grid shows Larkspur Med Spa and no other business. 5 changed landing e2e tests pass locally against the dev server; pushed.
 - 2026-12-16T17:28:37.2667139+05:00 — CI on e78b2d31e: check, Preview and MCP Inspector green; landing e2e 37 of 37 green; one unrelated forms e2e (forms.e2e.ts:124, Paused badge) failed and had passed on the previous run with the same forms code, so reran the failed job.
 - 2026-12-16T17:35:35.4459407+05:00 — PR 773 fully green on e78b2d31e: check, Preview, MCP Inspector and e2e (forms flake passed on rerun attempt 2); merge state clean. Handoff: waiting for Himesh review and merge; open question on the film four owners line.
+- 2026-12-16T17:39:51.8587230+05:00 — Handoff: Himesh asked to close the task as completed. PR 773 open, all checks green, merge state clean, not merged (Himesh merges). Open: film line Four owners ask in plain words waits on what the film shows. Local leftovers: backup/landing-medspa-trailers branch and the www dev server on 4374.
+- 2026-12-16T17:40:08.6973644+05:00 — Correction: PR 773 was merged by Himesh at 2026-12-16 12:35 UTC (merge commit 631c64a3d), all checks green. The previous entry saying not merged is wrong.
+- 2026-12-16T17:40:19.5647997+05:00 — Task closed as completed: PR 773 merged with all checks green; public site follows Larkspur Med Spa.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
