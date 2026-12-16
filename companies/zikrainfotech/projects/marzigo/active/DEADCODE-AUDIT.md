@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/deadcode-audit-eae0d2",
   "claimId": "b6bb5e72-2296-4134-87f9-077ef622aa97",
   "startedAt": "2026-12-16T15:03:00.5194878+05:00",
-  "updatedAt": "2026-12-16T15:27:26.3456271+05:00",
+  "updatedAt": "2026-12-16T10:40:38Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -20,11 +20,11 @@
     "provider": "github",
     "id": "772",
     "url": "https://github.com/marzigo/marzigo/pull/772",
-    "state": "draft",
-    "isDraft": true,
+    "state": "open",
+    "isDraft": false,
     "sourceBranch": "chore/deadcode-cleanup",
     "title": "Remove unused web dependencies and the tests skipped since D847",
-    "updatedAt": "2026-12-16T10:26:59Z",
+    "updatedAt": "2026-12-16T10:40:38Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -66,6 +66,7 @@ No fixes recorded yet.
 ## Verification performed
 <!-- engineering-memory:verification:start -->
 - Full check before: typecheck 20/20, Biome 2917 files, tests green when run alone (core, jobs, skills 5 s timeouts under load); build and contracts pass,After removal: frozen install, typecheck, Biome, 18/19 test tasks (jobs schedule timeout, passes alone 11/11), build with web cache miss pass,Independent Sonnet read-only review: no problems in 5 risk areas
+- Pre-merge Opus review: merge-safe; fixed two facts in D1197 (22 cases, Activity dropped the table 2026-11-29); Recent-list coverage gap noted as follow-up
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -84,9 +85,9 @@ Nothing users can see. This is a cleanup.
 
 - **Web app dependencies:** removes `better-auth`, `@tanstack/react-table` and `react-hook-form` from `apps/web/package.json`. No web file imports them.
   - Sign-in still works the same way. The web app calls Better Auth over HTTP at `/api/auth` (`apps/web/src/lib/api.ts`), and `cmo-app` keeps its own `better-auth`.
-  - The Activity table stopped using `@tanstack/react-table` in the 2026-12-08 Forms and Contacts redesigns.
+  - Activity stopped using `@tanstack/react-table` on 2026-11-29 (D802). The last uses left with the 2026-12-08 Forms and Contacts redesigns.
   - `packages/ui` uses `react-hook-form` in `form.tsx` and lists it in its own dependencies, so the web entry was a duplicate.
-- **Tests:** deletes 16 tests skipped since D847 (14 `it.skip` in `workspace.test.ts`, 2 `describe.skip` in `workspace-google-composio.test.ts`). They covered Google Docs, Sheets and Slides, which answer "not available" since D847, and they never ran. The `skipIf(RETIRED)` cases stay, because they run for the live workspace tools.
+- **Tests:** deletes 22 test cases skipped since D847 (14 `it.skip` in `workspace.test.ts`, 2 `describe.skip` blocks with 8 cases in `workspace-google-composio.test.ts`). They covered Google Docs, Sheets and Slides, which answer "not available" since D847, and they never ran. The `skipIf(RETIRED)` cases stay, because they run for the live workspace tools.
 - **D1197** in `docs/decisions.md` records both choices.
 
 No release note: nothing visible changed.
@@ -104,22 +105,16 @@ No release note: nothing visible changed.
 - Tests, every package one at a time: 18 of 19 tasks pass. `@cmo/jobs` `test/schedule.test.ts` hit the 5 s timeout under load. It passes alone (11 of 11) and failed the same way on `main` before this change. This PR does not touch `apps/jobs`.
 - `pnpm build`: pass. `@cmo/web` rebuilt with a cache miss after the dependency removal.
 - After rebasing on `main`: web typecheck, app test typecheck and the two edited test files pass again.
-- An independent read-only review checked for hidden imports, `@cmo/ui` resolution of `react-hook-form`, peer dependencies and shared test setup. It found no problems.
+- Two independent read-only reviews (Sonnet, then Opus before merge) checked for hidden imports, `@cmo/ui` resolution of `react-hook-form`, peer dependencies and shared test setup. Neither found a breaking problem; the second fixed two facts in D1197.
 
 ## Follow-ups
 
 - The retired Docs, Sheets and Slides route code and screens (kept by D847 for a later card) now have no tests. If those tools are not coming back, remove that code in its own PR.
+- Two Recent from Google rules were only asserted in the deleted Sheets and Docs tests: another business never sees your Recent rows, and a failed Recent write never fails the tool. Drive save uses the same `recordGoogleRecent` and could assert both.
 - Some local test timeouts (`@cmo/jobs` schedule, `@cmo/core` library chat file, `@cmo/skills` build) fail at 5 s when the machine is busy. Not changed here.
 
 ## Spec questions
 
 None.
 
-<!-- codesmith:footer -->
----
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1800008819&installation_model_id=444514&pr_number=772&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F772&variant=prove_it_works&signature=d514e2c85a4d663269f52198b65f93cf506f268b6f04a717cb3f220ad8cd9cf7"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-light.svg"><img alt="Prove it works" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark-3x.png" width="129" height="28"></picture></a>
-<sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/772?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
-
-<!-- codesmith:autofix:disabled -->
-<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->

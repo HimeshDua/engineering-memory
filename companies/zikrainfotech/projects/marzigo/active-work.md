@@ -8,9 +8,9 @@
 - Related tasks: None
 - Branch: `chore/deadcode-cleanup`
 - Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/deadcode-audit-eae0d2`
-- Change request: github #772 (draft): https://github.com/marzigo/marzigo/pull/772
+- Change request: github #772 (open): https://github.com/marzigo/marzigo/pull/772
 - Fixes recorded: 0
-- Updated: 2026-12-16T15:27:26.3456271+05:00
+- Updated: 2026-12-16T10:40:38Z
 
 ## THECMO-231: Z360 video limit issue - billing
 
