@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/landing-medspa",
   "claimId": "201a9b56-8f61-45be-b252-3cd52e478271",
   "startedAt": "2026-12-16T16:10:46.2310115+05:00",
-  "updatedAt": "2026-12-16T16:54:28.6245356+05:00",
+  "updatedAt": "2026-12-16T12:10:25Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -20,11 +20,11 @@
     "provider": "github",
     "id": "773",
     "url": "https://github.com/marzigo/marzigo/pull/773",
-    "state": "draft",
-    "isDraft": true,
+    "state": "open",
+    "isDraft": false,
     "sourceBranch": "feat/landing-medspa-examples",
     "title": "THECMO-274: Landing page shows a med spa example instead of the bakery",
-    "updatedAt": "2026-12-16T11:54:13Z",
+    "updatedAt": "2026-12-16T12:10:25Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -81,6 +81,8 @@ No fixes recorded yet.
 - 2026-12-16T16:49:37.4159386+05:00 — Scanned all 18 public pages (text, meta, alt, JSON-LD, images): no off-theme examples left; store and customers wording is product scope. Toggle present and working on every page, phone menu row OK at 375 px. Added the release note and fixed the site note that said there was no switch.
 - 2026-12-16T16:51:34.9373280+05:00 — Merged origin/main (decisions.md order conflict resolved). Independent review (reviewer subagent, Sonnet): two stale e2e locators in jobs.e2e.ts (rank grid bakery wording, Regulars radio), fixed; no other findings.,Held before push: 4 local commits carry a Claude Co-Authored-By trailer against the owner rule; asked Himesh before rewriting them.
 - 2026-12-16T16:54:28.6245356+05:00 — Trailers removed from 4 local commits with Himesh OK (backup branch backup/landing-medspa-trailers, same tree). Pushed and opened draft PR 773 against main.
+- 2026-12-16T16:59:03.4034240+05:00 — CI check job failed: apps/app/test/med-spas-page.test.ts still expected Larkspur Wellness Clinic (rename search had covered only apps/www and tests/landing). Fixed; site tests 44 of 44 pass locally after an apps/www build; pushed.
+- 2026-12-16T17:10:27.9006413+05:00 — Check job green on eb77f45ca (10m29s); PR 773 marked ready, so Preview and e2e start. Auto-fix on.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -115,7 +117,7 @@ The public pages now show one example business, the fictional **Larkspur Med Spa
 
 ## Screenshots
 
-To add: the email tile, the film after play, and the header switch in both themes.
+None attached. Run the steps under How to test to see each change.
 
 ## Checks run
 
@@ -134,11 +136,4 @@ To add: the email tile, the film after play, and the header switch in both theme
 
 None.
 
-<!-- codesmith:footer -->
----
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1800014052&installation_model_id=444514&pr_number=773&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F773&variant=show_it_working&signature=88dc302f220ce8b51a93365b190313639792cf8247751c249c9be0cfa3d85772"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-light.svg"><img alt="Show it working" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark-3x.png" width="140" height="28"></picture></a>
-<sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/773?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
-
-<!-- codesmith:autofix:disabled -->
-<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->

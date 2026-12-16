@@ -8,9 +8,9 @@
 - Related tasks: None
 - Branch: `feat/landing-medspa-examples`
 - Worktree: `/home/hems/Projects/marzigo/.worktrees/landing-medspa`
-- Change request: github #773 (draft): https://github.com/marzigo/marzigo/pull/773
+- Change request: github #773 (open): https://github.com/marzigo/marzigo/pull/773
 - Fixes recorded: 0
-- Updated: 2026-12-16T16:54:28.6245356+05:00
+- Updated: 2026-12-16T12:10:25Z
 
 ## THECMO-231: Z360 video limit issue - billing
 
