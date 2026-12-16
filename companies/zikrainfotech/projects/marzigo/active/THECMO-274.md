@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/landing-medspa",
   "claimId": "201a9b56-8f61-45be-b252-3cd52e478271",
   "startedAt": "2026-12-16T16:10:46.2310115+05:00",
-  "updatedAt": "2026-12-16T16:16:57.9089221+05:00",
+  "updatedAt": "2026-12-16T16:39:14.3308056+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-The home page's jobs grid and how-it-works steps now show the fictional med spa Larkspur Wellness Clinic instead of Juniper Street Bakery.
+The home page now shows only one example business, the fictional Larkspur Med Spa, in place of the bakery and the other businesses, with a clearer email tile and a film player whose own controls work.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -63,6 +63,10 @@ No fixes recorded yet.
 - 2026-12-16T16:10:46.8406477+05:00 — Serves goal G1: Improve the landing page
 - 2026-12-16T16:16:46.5771671+05:00 — Commit 0fe27f501 on feat/landing-medspa-examples (worktree .worktrees/landing-medspa): new Larkspur logo and glow-facial post picture, bakery logo and pumpkin pie picture removed; Jobs.astro social, reviews, holiday hours, med spa near me rank map and gift card email; Steps.astro credit and approve scenes.,Scan of every rendered public page (home, pricing, med spas, guides, legal, crawler, 404, sitemap), meta tags, JSON-LD, og image and film poster: only the film caption list (filmCast in apps/www/src/data/home.ts) still names the bakery.,Checks run: astro check 0 errors, biome on edited files clean, browser check at desktop and 375 px with no overflow. Light mode not checked.
 - 2026-12-16T16:16:55.0686481+05:00 — Handoff: open question for Himesh, does the launch film show Juniper Street Bakery? If not, change the In the film caption; if yes, keep it.,Handoff: signed-in app screens (catalog art, connections art, automations, social connect placeholder) still use bakery examples; not public, possible follow-up.,Handoff: not pushed, no PR. Astro dev server for this worktree runs on 127.0.0.1:4374 (npx astro dev stop in apps/www).
+- 2026-12-16T16:24:01.1131973+05:00 — Task resumed.
+- 2026-12-16T16:28:20.7037096+05:00 — Second scan of every home section: ad tile Fall offer renamed Glow facial offer, email audience Regulars renamed Members (e2e locator and CSS hook updated). Hero, Say, Steps, Hub, pricing and FAQ already fit a med spa.,Checks: astro check 0 errors, Biome clean on edited files, browser check desktop and 375 px with no overflow; Members radio switches the count to 386.
+- 2026-12-16T16:35:32.2881077+05:00 — Commit on feat/landing-medspa-examples: public example renamed Larkspur Med Spa (D1198, app fixtures keep the old name), email tile rebuilt with a gift card picture, film pills removed, film button plays then leaves so YouTube double-click full screen works.,Checks: astro check 0 errors, Biome clean on 12 changed files, browser check desktop dark and 375 px light, no overflow; film button removed after play.,Open: Himesh asked for a theme toggle in the nav; D1176 (owner, 2026-12-15) removed it, so asked before building.
+- 2026-12-16T16:39:14.3308056+05:00 — Theme switch back in the header and phone menu (D1199, owner OK, supersedes D1176): animated sun and moon swap, page cross-fade via view transitions, choice saved across pages; e2e test restored to the switch version.,Checks: astro check 0 errors, Biome clean; browser: toggle sets and saves light and dark, choice kept on /guides/claude.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
