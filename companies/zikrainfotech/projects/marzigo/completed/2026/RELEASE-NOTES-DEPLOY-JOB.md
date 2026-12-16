@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "RELEASE-NOTES-DEPLOY-JOB",
   "title": "What's new repeats notes when a release's notes step fails after deploy",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "fix/release-notes-deploy-job",
   "worktree": "/home/hems/Projects/marzigo/.worktrees/release-notes-deploy-job",
   "claimId": "97611b4d-392f-461e-959f-a307052628bc",
   "startedAt": "2026-12-16T17:26:10.1958359+05:00",
-  "updatedAt": "2026-12-16T17:40:17.5915636+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-16T12:55:47Z",
+  "completedAt": "2026-12-16T12:55:47Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Open PRs 773/599/537 are unrelated; earlier release-notes tasks are merged. This fixes which run counts as deployed.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "774",
     "url": "https://github.com/marzigo/marzigo/pull/774",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "fix/release-notes-deploy-job",
     "title": "What's new lists only the new release's changes (D1200)",
-    "updatedAt": "2026-12-16T12:39:48Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-16T12:55:50Z",
+    "mergedAt": "2026-12-16T12:55:47Z",
+    "closedAt": "2026-12-16T12:55:47Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -66,6 +66,7 @@ No fixes recorded yet.
 ## Verification performed
 <!-- engineering-memory:verification:start -->
 - vitest packages/testing release-notes.test.ts: 15 passed,tsc packages/testing and apps/web clean; biome on the 3 changed code files clean,live: node scripts/release-notes.ts v0.2.98 --json gives 1 note (was 76),independent review (reviewer subagent, Sonnet): no findings; rollback fails the deploy job, so it is not counted
+- PR 774 CI on dfcb547: check job, Preview, MCP Inspector and e2e (3 of 3) all passed; Deploy to staging and Proof skip on PRs
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -74,6 +75,8 @@ No fixes recorded yet.
 - 2026-12-16T17:26:11.0154939+05:00 — Unplanned: not tied to a project goal
 - 2026-12-16T17:29:13.8013742+05:00 — Committed e094f04ed on fix/release-notes-deploy-job, local only. Waiting for an OK to push and open a draft PR.
 - 2026-12-16T17:40:17.5915636+05:00 — Merged main (decisions.md append conflict, kept both), pushed, opened draft PR 774.
+- 2026-12-16T17:55:40.2852711+05:00 — All checks green on dfcb547; merging PR 774 with a merge commit on Himesh's ask. Takes effect from the next release tag.
+- 2026-12-16T12:55:47Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -118,7 +121,6 @@ None.
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1800016788&installation_model_id=444514&pr_number=774&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F774&variant=prove_it_works&signature=9b2e0f227b199caf799084e37faf8eec6b1520b34871626708b894d9aeaf4fd5"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-light.svg"><img alt="Prove it works" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark-3x.png" width="129" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/774?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
