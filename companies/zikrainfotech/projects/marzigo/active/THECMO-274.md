@@ -11,9 +11,9 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/landing-medspa",
   "claimId": "201a9b56-8f61-45be-b252-3cd52e478271",
   "startedAt": "2026-12-16T16:10:46.2310115+05:00",
-  "updatedAt": "2026-12-16T12:10:25Z",
+  "updatedAt": "2026-12-16T12:26:57Z",
   "completedAt": null,
-  "fixCount": 0,
+  "fixCount": 6,
   "relatedTaskIds": [],
   "overlapDecision": "Only swaps the bakery example on the home page for Larkspur; PRs 599 and 772 touch no apps/www files; other hits are past landing tasks",
   "changeRequest": {
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/landing-medspa-examples",
     "title": "THECMO-274: Landing page shows a med spa example instead of the bakery",
-    "updatedAt": "2026-12-16T12:10:25Z",
+    "updatedAt": "2026-12-16T12:26:57Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -40,32 +40,51 @@ The home page now shows only one example business, the fictional Larkspur Med Sp
 
 ## Problem
 <!-- engineering-memory:problem:start -->
-Not recorded yet.
+Campaigns target med spas, but the home page mixed a med spa hero with bakery, plumber and candle shop examples further down, which looked unplanned. Owner review in the session added: a weak email tile, film pills, a film button that blocked YouTube controls and double click full screen, and no theme switch.
 <!-- engineering-memory:problem:end -->
 
 ## Root cause
 <!-- engineering-memory:root-cause:start -->
-Not established yet.
+Examples were added section by section using the four repo fixture businesses, with no rule that the public site follows one business. The film button stayed layered over the player after it started.
 <!-- engineering-memory:root-cause:end -->
 
 ## Decisions
 <!-- engineering-memory:decisions:start -->
-- None recorded.
+- D1198: the public site example is named Larkspur Med Spa (home, med spa page and their tests); app code, seeds and fixtures keep Larkspur Wellness Clinic (1,266 mentions, separate change).
+- Checked the name: no real business is called exactly Larkspur Med Spa (one real med spa in Larkspur, California has the town in its name).
+- Film: In the film pills removed; the round button only starts the film, then is removed so YouTube owns pause and full screen.
+- D1199: header and phone menu theme switch restored with owner OK, superseding D1176 from the day before; icons cross-fade and the page uses a view transition.
+- Kept Shopify store in the accounts picture and store or customers wording on pricing, privacy and terms: they describe product scope, not an example business.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
-No fixes recorded yet.
+1. 1. Jobs grid, Steps and hero alt text use Larkspur Med Spa: new logo and glow facial picture, med spa near me rank map, facial review, clinic hours, gift card email, Glow facial offer ad, Members audience.
+2. 2. Email tile rebuilt as the email as it lands: gift card picture, placeholder lines, audience switch and count on one row; send time hides on phones.
+3. 3. Film pills and cast data removed; film button plays then leaves; pause and resume code and styles removed.
+4. 4. Theme switch back in the header and phone menu with an animated icon swap and page cross-fade.
+5. 5. Release note added; the site note no longer says there is no switch.
+6. 6. CI fixes: med spa page site test and three landing e2e checks updated to the new wording.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
 <!-- engineering-memory:affected:start -->
-- None recorded.
+- apps/www/src/components/home: Jobs.astro, Steps.astro, HeroDemo.astro, Film.astro; components/Header.astro; components/med-spas Hero and Start comments
+- apps/www/src/data: home.ts (filmCast removed), med-spas.ts (EXAMPLE_BUSINESS)
+- apps/www/src/styles: front.css (email tile, film button), site.css (theme switch); scripts: theme.ts (new), site.ts, motion.ts; layouts/Base.astro (saved theme before paint)
+- apps/www/public/brand/demo: larkspur-med-spa.svg (renamed), larkspur-gift-card.svg (new), glow-facial.svg
+- tests/landing: landing.e2e.ts, jobs.e2e.ts, med-spas.e2e.ts; apps/app/test/med-spas-page.test.ts; docs/decisions.md D1198 and D1199; changes/ notes
 <!-- engineering-memory:affected:end -->
 
 ## Verification performed
 <!-- engineering-memory:verification:start -->
 - astro check 0 errors; biome on edited files clean; browser check desktop and 375 px, no overflow; light mode not checked
+- astro check 0 errors and Biome clean on all changed files.
+- Site tests (apps/app vitest.site.config): 44 of 44 pass locally after an apps/www build.
+- Landing e2e against the local dev server: 5 of 5 changed tests pass (grid, rank map, audience, film, theme switch).
+- Browser: desktop dark and 375 px light, no sideways scroll; scan of all 18 public pages (text, meta, alt, JSON-LD, images) found no off-theme example.
+- CI: check job green on eb77f45ca; preview e2e then failed 1 of 148 (old no med spa rule), fixed in e78b2d31e, rerun in progress.
+- Independent review (Sonnet reviewer subagent): 2 stale e2e locators found and fixed. Not verified: a real double click to full screen in the YouTube player.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -83,6 +102,7 @@ No fixes recorded yet.
 - 2026-12-16T16:54:28.6245356+05:00 — Trailers removed from 4 local commits with Himesh OK (backup branch backup/landing-medspa-trailers, same tree). Pushed and opened draft PR 773 against main.
 - 2026-12-16T16:59:03.4034240+05:00 — CI check job failed: apps/app/test/med-spas-page.test.ts still expected Larkspur Wellness Clinic (rename search had covered only apps/www and tests/landing). Fixed; site tests 44 of 44 pass locally after an apps/www build; pushed.
 - 2026-12-16T17:10:27.9006413+05:00 — Check job green on eb77f45ca (10m29s); PR 773 marked ready, so Preview and e2e start. Auto-fix on.
+- 2026-12-16T17:19:15.9270905+05:00 — Preview e2e: 1 of 148 failed, landing.e2e.ts asserted the home page never says med spa (pre-ticket rule). Now asserts the grid shows Larkspur Med Spa and no other business. 5 changed landing e2e tests pass locally against the dev server; pushed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
