@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/zernio-v2-connect-16db70",
   "claimId": "434d6c0e-6dc9-43c9-a019-1bdd4f9d8016",
   "startedAt": "2026-12-17T17:25:24.8376542+05:00",
-  "updatedAt": "2026-12-17T18:35:18.2021075+05:00",
+  "updatedAt": "2026-12-17T18:53:51.6068818+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -64,6 +64,7 @@ No fixes recorded yet.
 - 2026-12-17T17:25:45.9486828+05:00 — Task rebound: Desktop session worktree; claimed with a planned path never created
 - 2026-12-17T18:23:54.6737392+05:00 — 2026-12-17 checks: adapters 1751 tests pass; apps/app social, connections and tools suites pass; jobs zernio files pass; turbo typecheck 20 of 20; biome clean; pnpm contracts no drift; no /v1/ paths left in the four adapter files
 - 2026-12-17T18:35:18.2021075+05:00 — Reviewer pass: 3 defects fixed (hostedSelection on hosted connects, running disconnect not marked removed, unknown disconnect outcome is status_unknown). Decisions D1210 to D1215. Head 7c482366d, not pushed.
+- 2026-12-17T18:53:51.6068818+05:00 — Merged origin/main (D1205 parking, THECMO-288); disconnect unparks first on v2; head d91516ed8, not pushed
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
