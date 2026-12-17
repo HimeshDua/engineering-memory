@@ -11,9 +11,9 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/landing-medspa",
   "claimId": "71e9fc4a-2046-4249-b3c9-53f315f07e6d",
   "startedAt": "2026-12-17T17:38:39.8639316+05:00",
-  "updatedAt": "2026-12-17T18:51:03.3088551+05:00",
+  "updatedAt": "2026-12-17T13:16:11Z",
   "completedAt": null,
-  "fixCount": 2,
+  "fixCount": 3,
   "relatedTaskIds": [],
   "overlapDecision": "PR 781 is THECMO-273 setup flow and THECMO-231 is the OpenRouter budget; this is the SustainMD blog publish feedback from the marketing team",
   "changeRequest": {
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Traced the SustainMD 'cannot schedule blogs' report: it came from the old linked repository; after the team picked the right one, all 6 posts were published and the Dec 17 post is live.
+Marzigo now warns when a business's linked website code looks older than the live site, and reports website posts dated ahead as scheduled with their day (PR 783, merged); the Library page items under this ticket run in a separate session (PR 784).
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -60,6 +60,7 @@ On 2026-11-19 the business linked Zikra-Infotech-LLC/sustainmd (last change Sep 
 <!-- engineering-memory:fixes:start -->
 1. 1. D1206: site_get warns (code_last_changed, code_check_needed, pick_code_url) when no host builds the picked code and its newest change is over 30 days old.
 2. 2. D1207: site_write takes shows_from; site_status reports a published future-dated change as scheduled (scheduled_for) until that day; publishing does not wait 5 minutes for it.
+3. 3. Review fixes (7c13737ae): scheduled publishing waits for a known host's finished build; list never marks discarded or failed changes scheduled; shows_from within a year; note says the post should show from that day, with a 30-minute build check.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -96,6 +97,7 @@ On 2026-11-19 the business linked Zikra-Infotech-LLC/sustainmd (last change Sep 
 - 2026-12-17T18:24:00.6657674+05:00 — Library page guards on own branch fix/thecmo-288-library-page-guards (worktree .worktrees/library-page-guards) so the site session is not disturbed; draft PR 784,Commit 804396310 (D1209): a new version of an HTML item must stay HTML with a tag, on every save path; Claude frame-runtime block stripped before size and type checks; video storyboard falls back to a new item when its item became a page,Checks: core vitest 108 pass, app vitest (video + library) 115 pass, tsc core and app clean, biome; Opus reviewer found 5 defects, all fixed with tests
 - 2026-12-17T18:34:09.8717819+05:00 — Review fixes pushed to PR 783; watching CI; merge only when every check is green.
 - 2026-12-17T18:51:03.3088551+05:00 — PR 783 all green and mergeable; merging with a merge commit on Himesh's ask.
+- 2026-12-17T18:54:38.6291769+05:00 — PR 783 merged as acbbeb96f with every check green; reaches production with the next v0.2.N release tag. Handoff: worktree .worktrees/thecmo-288-site and its merged branch await Himesh's OK to remove; SustainMD should close draft PR 27 in sustain_MD; Library items (PR 784) belong to the other session.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

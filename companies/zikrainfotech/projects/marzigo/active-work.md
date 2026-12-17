@@ -12,16 +12,6 @@
 - Fixes recorded: 0
 - Updated: 2026-12-17T18:53:51.6068818+05:00
 
-## THECMO-288: Resolve Marketing Team's Feedback - Thursday
-
-- Status: Closed Unmerged
-- Related tasks: None
-- Branch: `fix/thecmo-288-marketing-feedback`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/landing-medspa`
-- Change request: github #782 (closed): https://github.com/marzigo/marzigo/pull/782
-- Fixes recorded: 2
-- Updated: 2026-12-17T18:51:03.3088551+05:00
-
 ## THECMO-284: Zernio v2: ads management and Google negatives fix
 
 - Status: In Progress
@@ -31,6 +21,16 @@
 - Change request: Not opened
 - Fixes recorded: 0
 - Updated: 2026-12-17T18:41:41.6174169+05:00
+
+## THECMO-288: Resolve Marketing Team's Feedback - Thursday
+
+- Status: Closed Unmerged
+- Related tasks: None
+- Branch: `fix/thecmo-288-marketing-feedback`
+- Worktree: `/home/hems/Projects/marzigo/.worktrees/landing-medspa`
+- Change request: github #782 (closed): https://github.com/marzigo/marzigo/pull/782
+- Fixes recorded: 3
+- Updated: 2026-12-17T13:16:11Z
 
 ## THECMO-273: Make the first business setup flow short and clear
 
