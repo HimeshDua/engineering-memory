@@ -10,7 +10,7 @@
 - Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/zernio-v2-connect-16db70`
 - Change request: github #786 (draft): https://github.com/marzigo/marzigo/pull/786
 - Fixes recorded: 0
-- Updated: 2026-12-17T19:20:39.0336045+05:00
+- Updated: 2026-12-17T19:57:09.3020732+05:00
 
 ## THECMO-288: Resolve Marketing Team's Feedback - Thursday
 
@@ -20,7 +20,27 @@
 - Worktree: `/home/hems/Projects/marzigo/.worktrees/landing-medspa`
 - Change request: github #782 (closed): https://github.com/marzigo/marzigo/pull/782
 - Fixes recorded: 4
-- Updated: 2026-12-17T19:17:53.2575646+05:00
+- Updated: 2026-12-17T19:56:58.8502999+05:00
+
+## THECMO-288-MEDIA-LIMITS: Non-video media model limits match vendor pages
+
+- Status: In Progress
+- Related tasks: None
+- Branch: `fix/thecmo-288-media-limits`
+- Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/trusting-elbakyan-f59875`
+- Change request: Not opened
+- Fixes recorded: 0
+- Updated: 2026-12-17T19:55:37.9599275+05:00
+
+## THECMO-288-SAVED-WEB-PAGES: Library opens browser-saved web pages (MHTML and Webpage Complete)
+
+- Status: In Progress
+- Related tasks: None
+- Branch: `fix/thecmo-288-saved-web-pages`
+- Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/determined-brattain-2a900e`
+- Change request: Not opened
+- Fixes recorded: 0
+- Updated: 2026-12-17T19:54:18.1363772+05:00
 
 ## THECMO-284: Zernio v2: ads management and Google negatives fix
 
@@ -30,7 +50,7 @@
 - Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/zernio-v2-ads-manage-28dd69`
 - Change request: github #785 (draft): https://github.com/marzigo/marzigo/pull/785
 - Fixes recorded: 0
-- Updated: 2026-12-17T14:12:00Z
+- Updated: 2026-12-17T14:49:46Z
 
 ## THECMO-273: Make the first business setup flow short and clear
 

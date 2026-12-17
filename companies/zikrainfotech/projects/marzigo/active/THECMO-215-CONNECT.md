@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/zernio-v2-connect-16db70",
   "claimId": "434d6c0e-6dc9-43c9-a019-1bdd4f9d8016",
   "startedAt": "2026-12-17T17:25:24.8376542+05:00",
-  "updatedAt": "2026-12-17T19:20:39.0336045+05:00",
+  "updatedAt": "2026-12-17T19:57:09.3020732+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": true,
     "sourceBranch": "feat/zernio-v2-c-connect",
     "title": "THECMO-215 (4): Zernio v2 connect, accounts and files",
-    "updatedAt": "2026-12-17T14:04:34Z",
+    "updatedAt": "2026-12-17T14:45:27Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Zernio connect, accounts, account health, disconnect, chat-network connects and Files moved from API v1 to v2; owners see no change.
+Zernio connect, accounts and files calls moved from API v1 to v2 (PR 786, THECMO-215 group 4); owners see no change, v1 ends 2027-03-07.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -77,6 +77,7 @@ No fixes recorded yet.
 - 2026-12-17T18:35:18.2021075+05:00 — Reviewer pass: 3 defects fixed (hostedSelection on hosted connects, running disconnect not marked removed, unknown disconnect outcome is status_unknown). Decisions D1210 to D1215. Head 7c482366d, not pushed.
 - 2026-12-17T18:53:51.6068818+05:00 — Merged origin/main (D1205 parking, THECMO-288); disconnect unparks first on v2; head d91516ed8, not pushed
 - 2026-12-17T19:20:39.0336045+05:00 — PR 786 opened; Sonnet review fixes pushed (pick tenancy, lost pick reply, createProfile recovery, decisions renumbered D1219 to D1224); head c501ef5b7
+- 2026-12-17T19:57:09.3020732+05:00 — Checks run: turbo typecheck 20 of 20; adapters 1774 tests; apps/app social 189, connections 42, drive-accounts 19; jobs zernio and connect-cleanup 29; pnpm contracts no drift; biome clean. e2e not run locally.,Sonnet review: 6 findings fixed (pick tenancy by profile, lost pick reply recovery, createProfile recovery, D1213 and D1210 wording, decisions renumbered D1219 to D1224),Handoff: draft PR 786 head 37470ae22 after merging main; waits for PR 785 to merge, then merge main again (shared fake and routes.ts), rerun checks, push once. Parent session marks ready and merges.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -94,7 +95,7 @@ Zernio's API v1 ends on 2027-03-07. This moves the connect, accounts and files c
 - Files creates carry an Idempotency-Key built from the approval.
 - 0 `/v1/` paths are left in `accounts.ts`, `chat-connect.ts`, `files.ts` and `account-client.ts` (about 29 before).
 - New exports for the ads group to reuse in wave 2: `startConnection`, `readConnection`, `completeConnection`, `listAccountRows`.
-- Decisions: D1210 to D1215.
+- Decisions: D1219 to D1224.
 
 ## How to test
 
@@ -115,9 +116,9 @@ Run on this branch at its merge with `origin/main`: typecheck 20 of 20, adapters
 - `GET /v1/accounts` and `/v1/connect/:platform/ads` stay in the shared fake for the ads group.
 - A Telegram code asked before the move reads as expired (codes live 15 minutes).
 - The v2 Shopify body has no `reconnectAccountId`, so a Shopify reconnect link omits it.
-- A GA/GSC pick that ends `status_unknown` reads as a connected connection with no options on reload.
+
 - The v2 return sends `error_message`, not `error_reason`.
-- The drive Idempotency-Key has no dedicated replay test; the existing two-approvals test depends on the keys differing.
+- A Drive file save that is retried after a lost reply answers `status_unknown` (its upload url differs, so the key is refused). No duplicate is made. A folder create replays.
 
 ## Open questions
 
@@ -145,11 +146,4 @@ This PR and the ads PR (#785) both edit `packages/testing/src/handlers/zernio.ts
 
 Plan updates: none
 
-<!-- codesmith:footer -->
----
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1800108274&installation_model_id=444514&pr_number=786&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F786&variant=prove_it_works&signature=95f2c62f80c989df63c9c3cb492312070d79763a262324921607c50db641c30a"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-light.svg"><img alt="Prove it works" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark-3x.png" width="129" height="28"></picture></a>
-<sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/786?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
-
-<!-- codesmith:autofix:disabled -->
-<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->
