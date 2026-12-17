@@ -22,6 +22,16 @@
 - Fixes recorded: 1
 - Updated: 2026-12-17T20:44:58Z
 
+## THECMO-215-ANALYTICS: Zernio v2: analytics, Google data, Business Profile, CRM, calendar, research
+
+- Status: Change Open
+- Related tasks: None
+- Branch: `feat/zernio-v2-d-analytics`
+- Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/zernio-v2-analytics-a11a0e`
+- Change request: github #795 (draft): https://github.com/marzigo/marzigo/pull/795
+- Fixes recorded: 0
+- Updated: 2026-12-17T20:44:57Z
+
 ## CHATGPT-ADS-BUDGET-CHAT: ChatGPT ads budget changes work from chat
 
 - Status: Change Open
@@ -41,16 +51,6 @@
 - Change request: github #793 (draft): https://github.com/marzigo/marzigo/pull/793
 - Fixes recorded: 0
 - Updated: 2026-12-17T20:44:19Z
-
-## THECMO-215-ANALYTICS: Zernio v2: analytics, Google data, Business Profile, CRM, calendar, research
-
-- Status: In Progress
-- Related tasks: None
-- Branch: `feat/zernio-v2-d-analytics`
-- Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/zernio-v2-analytics-a11a0e`
-- Change request: Not opened
-- Fixes recorded: 0
-- Updated: 2026-12-18T00:17:43.4656893+05:00
 
 ## SITE-PUBLISH-RATE-LIMIT: Site publish: rate limit is not a missing picture; prove large drafts by pages
 
