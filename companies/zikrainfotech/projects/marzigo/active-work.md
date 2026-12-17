@@ -10,7 +10,17 @@
 - Worktree: `/home/hems/Projects/marzigo/.worktrees/setup-flow`
 - Change request: Not opened
 - Fixes recorded: 0
-- Updated: 2026-12-17T15:20:39.5111400+05:00
+- Updated: 2026-12-17T16:28:09.0296319+05:00
+
+## THECMO-282: Zernio: park unpaid accounts, unpark on top-up (API v2)
+
+- Status: In Progress
+- Related tasks: None
+- Branch: `feat/thecmo-282-zernio-parking`
+- Worktree: `/home/hems/Projects/marzigo/.worktrees/landing-medspa/.tmp/wt-zernio-parking`
+- Change request: Not opened
+- Fixes recorded: 0
+- Updated: 2026-12-17T16:12:56.4712177+05:00
 
 ## THECMO-231: Z360 video limit issue - billing
 
