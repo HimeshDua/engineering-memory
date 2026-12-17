@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "repo": "marzigo/marzigo",
+  "number": 779,
+  "reviewedOn": "2026-12-17",
+  "rounds": 2,
+  "title": "THECMO 266 - Simpler sidebar 2: one plain sidebar list with no group titles",
+  "url": "https://github.com/marzigo/marzigo/pull/779",
+  "author": {
+    "login": "Maryam14-git",
+    "name": ""
+  },
+  "verdict": "approve",
+  "findings": 0,
+  "posted": true,
+  "note": "Re-review: renumbered to D1203 in af89d67; screenshots still to come"
+}
