@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/landing-medspa/.tmp/wt-zernio-parking",
   "claimId": "c4cc25e6-a445-4991-af0d-2d2b01927624",
   "startedAt": "2026-12-17T16:12:55.7233025+05:00",
-  "updatedAt": "2026-12-17T12:08:18Z",
+  "updatedAt": "2026-12-17T12:53:12Z",
   "completedAt": null,
   "fixCount": 2,
   "relatedTaskIds": [],
@@ -20,11 +20,11 @@
     "provider": "github",
     "id": "780",
     "url": "https://github.com/marzigo/marzigo/pull/780",
-    "state": "draft",
-    "isDraft": true,
+    "state": "open",
+    "isDraft": false,
     "sourceBranch": "feat/thecmo-282-zernio-parking",
     "title": "THECMO-282: Zernio parking, park unpaid accounts and unpark on top-up",
-    "updatedAt": "2026-12-17T12:08:18Z",
+    "updatedAt": "2026-12-17T12:53:12Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -68,6 +68,8 @@ Not established yet.
 <!-- engineering-memory:verification:start -->
 - 2026-12-17 all exit 0: biome on changed files; @cmo/adapters typecheck + 1762 tests; @cmo/core typecheck + 4197 tests; cmo-jobs typecheck + 402 tests; @cmo/db typecheck + 140 tests; @cmo/testing typecheck; cmo-app tsc.,Independent Opus high review: P1 and three P2s fixed and retested; multi-account drafting kept (owner decision); unparkPaidAccounts org scoping and the paused email 14-day text left as follow-ups.,Not run: e2e, MCP Inspector, live Zernio (staging has under 100 accounts, so every park is refused there).
 - 2026-12-17 after second review fixes, all exit 0: biome on changed files; @cmo/adapters typecheck + 1762 tests; @cmo/core typecheck + 4198 tests; cmo-jobs typecheck + 402 tests; @cmo/testing typecheck.
+- CI on 9fbe95d (PR 780, ready): Typecheck lint test and build, Preview, MCP Inspector and e2e passed; Deploy to staging and Proof skipped, as on other PRs.
+- CI on 9dca5b4 (after merging main): Typecheck lint test and build, Preview, MCP Inspector and e2e all passed; Deploy to staging and Proof skipped; merge state clean.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -78,6 +80,8 @@ Not established yet.
 - 2026-12-17T16:50:51.0525157+05:00 — Review fixes committed locally (7d4b35072); all package checks green; waiting for Himesh yes before push and draft PR.
 - 2026-12-17T16:52:55.9915317+05:00 — Draft PR 780 opened (head 7d4b350); waiting for the draft check job before marking it ready.
 - 2026-12-17T17:08:33.5890602+05:00 — Second review fixes pushed to PR 780 (head 9fbe95d); PR body updated; still a draft.
+- 2026-12-17T17:37:26.8891722+05:00 — PR 780 marked ready; check job, Preview, MCP Inspector and e2e all passed on 9fbe95d.,Merged origin/main (sidebar PRs 778 and 779, D1203) into the branch at 9dca5b4 to clear append conflicts in decisions and progress; D1205 stays unique; Himesh asked to merge once every check is green.
+- 2026-12-17T17:54:23.1429458+05:00 — All checks green on 9dca5b4; merging PR 780 with a merge commit, as Himesh asked. After release: check GET /v2/accounts?status=parked against parked rows, and watch zernio_parking logs for held.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
