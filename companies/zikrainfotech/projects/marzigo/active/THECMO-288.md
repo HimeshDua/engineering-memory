@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/landing-medspa",
   "claimId": "71e9fc4a-2046-4249-b3c9-53f315f07e6d",
   "startedAt": "2026-12-17T17:38:39.8639316+05:00",
-  "updatedAt": "2026-12-17T21:08:57.4850559+05:00",
+  "updatedAt": "2026-12-17T21:25:10.9229360+05:00",
   "completedAt": null,
   "fixCount": 4,
   "relatedTaskIds": [],
@@ -105,6 +105,7 @@ On 2026-11-19 the business linked Zikra-Infotech-LLC/sustainmd (last change Sep 
 - 2026-12-17T19:58:39.7883843+05:00 — Review fixes pushed to PR 787 as 516ad32; decisions renumbered to D1234 to D1236 (D1219 to D1225 taken on other branches; media-limits branch holds D1230 to D1233).
 - 2026-12-17T20:35:46.6401985+05:00 — Claude viewer pages: PR 788 merged (5b51eef15, D1225); browser-saved Claude viewer becomes the real page with pictures, refused with a reason when Claude does not give it; review 2 P1 + 4 P2 fixed with tests; all four checks green
 - 2026-12-17T21:08:57.4850559+05:00 — PR 787 merged to main with a merge commit (2b548e8) after every check passed; PR 789 retargeted to main, still a draft.
+- 2026-12-17T21:25:10.9229360+05:00 — PR 789 (image, presenter and music limits, D1230 to D1233) merged to main with a merge commit after every check passed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

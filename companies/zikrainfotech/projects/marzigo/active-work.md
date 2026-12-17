@@ -10,37 +10,7 @@
 - Worktree: `/home/hems/Projects/marzigo/.worktrees/landing-medspa`
 - Change request: github #782 (closed): https://github.com/marzigo/marzigo/pull/782
 - Fixes recorded: 4
-- Updated: 2026-12-17T21:08:57.4850559+05:00
-
-## THECMO-288-MEDIA-LIMITS: Non-video media model limits match vendor pages
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `fix/thecmo-288-media-limits`
-- Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/trusting-elbakyan-f59875`
-- Change request: github #789 (open): https://github.com/marzigo/marzigo/pull/789
-- Fixes recorded: 0
-- Updated: 2026-12-17T16:08:47Z
-
-## THECMO-215-CONNECT: Zernio v2: connect, accounts and files
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `feat/zernio-v2-c-connect`
-- Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/zernio-v2-connect-16db70`
-- Change request: github #786 (open): https://github.com/marzigo/marzigo/pull/786
-- Fixes recorded: 0
-- Updated: 2026-12-17T15:42:46Z
-
-## THECMO-288-SAVED-WEB-PAGES: Library opens browser-saved web pages (MHTML and Webpage Complete)
-
-- Status: In Progress
-- Related tasks: None
-- Branch: `fix/thecmo-288-saved-web-pages`
-- Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/determined-brattain-2a900e`
-- Change request: Not opened
-- Fixes recorded: 0
-- Updated: 2026-12-17T20:23:05.9838493+05:00
+- Updated: 2026-12-17T21:25:10.9229360+05:00
 
 ## THECMO-273: Make the first business setup flow short and clear
 
@@ -50,7 +20,27 @@
 - Worktree: `/home/hems/Projects/marzigo/.worktrees/setup-flow`
 - Change request: github #781 (draft): https://github.com/marzigo/marzigo/pull/781
 - Fixes recorded: 0
-- Updated: 2026-12-17T14:02:31Z
+- Updated: 2026-12-17T21:21:57.3139500+05:00
+
+## THECMO-288-SAVED-WEB-PAGES: Library opens browser-saved web pages (MHTML and Webpage Complete)
+
+- Status: Change Open
+- Related tasks: None
+- Branch: `fix/thecmo-288-saved-web-pages`
+- Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/determined-brattain-2a900e`
+- Change request: github #790 (draft): https://github.com/marzigo/marzigo/pull/790
+- Fixes recorded: 0
+- Updated: 2026-12-17T16:15:20Z
+
+## THECMO-215-CONNECT: Zernio v2: connect, accounts and files
+
+- Status: Change Open
+- Related tasks: None
+- Branch: `feat/zernio-v2-c-connect`
+- Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/zernio-v2-connect-16db70`
+- Change request: github #786 (open): https://github.com/marzigo/marzigo/pull/786
+- Fixes recorded: 0
+- Updated: 2026-12-17T16:13:00Z
 
 ## THECMO-231: Z360 video limit issue - billing
 
