@@ -72,6 +72,20 @@ python3 ~/.engineering-memory/engine/watch-ci.py --pr <number> [--repo owner/nam
 - The last line is JSON with the verdict. Exit codes: 0 pass, 1 fail, 2 cancelled, 3 timeout, 4 error, 5 closed, 6 missing.
 - Merge only on exit 0, and only when the user asked for a merge.
 
+## PR reviews and the daily summary
+
+The user's daily summary counts the PRs they reviewed, per person. Most reviews run in chat and never reach GitHub, so log each one.
+
+```bash
+python3 ~/.engineering-memory/engine/reviews.py log --pr <number> [--repo owner/name] [--verdict approve|changes|comment] [--findings <n>] [--posted]
+python3 ~/.engineering-memory/engine/reviews.py summary [--since today|yesterday|7d|YYYY-MM-DD] [--json]
+```
+
+- Run `log` once when you finish a review of someone else's PR for the user: posted or not, by you or by a reviewer agent you ran. Do not log the user's own PRs or a reviewer pass on your own work.
+- `log` commits and pushes only its own file, like `commit`. Another review of the same PR that day adds a round.
+- For a daily summary, status or weekly report, run `summary` and include its per-person lines. It merges the log with reviews posted on GitHub and counts each PR once a day.
+- `config/people.json` maps a GitHub login to a name. Add a person there when the summary shows only a login.
+
 ## Screenshots and the weekly demo
 
 The user shows before/after screenshots in a weekly demo, so that small UI work is visible.
