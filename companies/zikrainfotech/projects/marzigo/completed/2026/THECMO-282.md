@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-282",
   "title": "Zernio: park unpaid accounts, unpark on top-up (API v2)",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "feat/thecmo-282-zernio-parking",
   "worktree": "/home/hems/Projects/marzigo/.worktrees/landing-medspa/.tmp/wt-zernio-parking",
   "claimId": "c4cc25e6-a445-4991-af0d-2d2b01927624",
   "startedAt": "2026-12-17T16:12:55.7233025+05:00",
-  "updatedAt": "2026-12-17T12:53:12Z",
-  "completedAt": null,
+  "updatedAt": "2026-12-17T12:55:03Z",
+  "completedAt": "2026-12-17T12:55:03Z",
   "fixCount": 2,
   "relatedTaskIds": [],
   "overlapDecision": "THECMO-205 is a no-PR research branch on Zernio spend, THECMO-231 a media key alert, THECMO-273 the setup flow; none parks accounts or touches the unpaid removal",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "780",
     "url": "https://github.com/marzigo/marzigo/pull/780",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "feat/thecmo-282-zernio-parking",
     "title": "THECMO-282: Zernio parking, park unpaid accounts and unpark on top-up",
-    "updatedAt": "2026-12-17T12:53:12Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-17T12:55:05Z",
+    "mergedAt": "2026-12-17T12:55:03Z",
+    "closedAt": "2026-12-17T12:55:03Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -82,6 +82,7 @@ Not established yet.
 - 2026-12-17T17:08:33.5890602+05:00 — Second review fixes pushed to PR 780 (head 9fbe95d); PR body updated; still a draft.
 - 2026-12-17T17:37:26.8891722+05:00 — PR 780 marked ready; check job, Preview, MCP Inspector and e2e all passed on 9fbe95d.,Merged origin/main (sidebar PRs 778 and 779, D1203) into the branch at 9dca5b4 to clear append conflicts in decisions and progress; D1205 stays unique; Himesh asked to merge once every check is green.
 - 2026-12-17T17:54:23.1429458+05:00 — All checks green on 9dca5b4; merging PR 780 with a merge commit, as Himesh asked. After release: check GET /v2/accounts?status=parked against parked rows, and watch zernio_parking logs for held.
+- 2026-12-17T12:55:03Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
