@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/zernio-v2-ads-manage-28dd69",
   "claimId": "20c85715-df92-4ccf-aa2b-74d79b59ab78",
   "startedAt": "2026-12-17T17:25:39.7251333+05:00",
-  "updatedAt": "2026-12-17T14:12:00Z",
+  "updatedAt": "2026-12-17T20:09:00.8361910+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": true,
     "sourceBranch": "zernio-v2/ads-manage",
     "title": "THECMO-284: Zernio v2 ads management and Google negatives fix",
-    "updatedAt": "2026-12-17T14:12:00Z",
+    "updatedAt": "2026-12-17T14:49:46Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -77,6 +77,7 @@ No fixes recorded yet.
 - 2026-12-17T18:21:15.5671981+05:00 — Ads management, keywords, ad hours, busy periods, recommendations, ad accounts, finance, health and alerts moved to Zernio v2; 9 calls stay v1 pending a scope answer (connect x5, boost, product sets, ad create, chat ad create).,Fakes and tests rebuilt on v2: adapter zernio suite 538 pass, app ads 245, ads-insight 67, watch 32, ad-events 35, jobs ads smoke 2, contracts no drift.,Decisions D1212 (THECMO-284 negatives one change at a time), D1213 (ads on v2), D1214 (ad account list and picker); release note changes/zernio-v2-ads-manage.md.
 - 2026-12-17T18:37:53.5772860+05:00 — Parent scope answer: 10 calls stay v1 for wave 2 (ad create, call and message ads, boost, product sets, 5 ads connect calls), each marked // v2: wave 2.,Opus review: 7 findings fixed (PMax asset group Zernio id, settling ad set not believed, brake sends all chunks first, partial negatives job unknown, running copy gives no id, Amazon job list, removal key names keywords) plus recommendation id match.,Checks after fixes: adapter zernio 541 pass, app ads 246 (copy test added), watch 32, typecheck clean, biome clean. Branch zernio-v2/ads-manage head fe1897671, not pushed.
 - 2026-12-17T19:27:21.1502800+05:00 — Draft PR 785 opened; merged origin/main again (conflict blocked CI), head 874bbd65b; check job Typecheck, lint, test and build passed in 13m50s. Not ready, not merged.
+- 2026-12-17T20:09:00.8361910+05:00 — Sonnet review on PR 785: 2 low findings, both fixed (staged negatives change never read as done; removal with nothing to send says so). Merged origin/main again; head b1fad256c; check job passed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
