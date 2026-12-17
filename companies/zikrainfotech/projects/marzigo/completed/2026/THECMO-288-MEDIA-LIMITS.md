@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-288-MEDIA-LIMITS",
   "title": "Non-video media model limits match vendor pages",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "fix/thecmo-288-media-limits",
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/trusting-elbakyan-f59875",
   "claimId": "aa762c3e-fd27-4e69-8a41-3a70a95a4c36",
   "startedAt": "2026-12-17T19:38:23.4661133+05:00",
-  "updatedAt": "2026-12-17T15:17:27Z",
-  "completedAt": null,
+  "updatedAt": "2026-12-17T16:25:07Z",
+  "completedAt": "2026-12-17T16:25:07Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Non-video media limits (images, presenter, music, edit); stacks on fix/thecmo-288-video-models; other PRs are ads, setup flow and site work",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "789",
     "url": "https://github.com/marzigo/marzigo/pull/789",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "fix/thecmo-288-media-limits",
     "title": "THECMO-288 follow-ups: media limits match the model pages",
-    "updatedAt": "2026-12-17T15:17:27Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-17T16:25:11Z",
+    "mergedAt": "2026-12-17T16:25:07Z",
+    "closedAt": "2026-12-17T16:25:07Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -75,6 +75,7 @@ No fixes recorded yet.
 - 2026-12-17T19:38:24.5736397+05:00 — Unplanned: not tied to a project goal
 - 2026-12-17T19:38:41.7124648+05:00 — Task rebound: Desktop session worktree is the task worktree
 - 2026-12-17T20:05:35.2749143+05:00 — Handoff: fix/thecmo-288-media-limits has 5 local commits on fix/thecmo-288-video-models (PR 787), not pushed; PR body in .tmp/pr; rebase on PR 787 and rescan D-numbers before push
+- 2026-12-17T16:25:07Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -118,7 +119,6 @@ No release note change needed beyond `changes/fix-thecmo-288-media-limits.md`.
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1800112647&installation_model_id=444514&pr_number=789&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F789&variant=show_it_working&signature=81d7f47c13a5cae54ee665c8a140f252874d6773e081c481a2d9cdcb5f6ab260"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-light.svg"><img alt="Show it working" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark-3x.png" width="140" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/789?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
