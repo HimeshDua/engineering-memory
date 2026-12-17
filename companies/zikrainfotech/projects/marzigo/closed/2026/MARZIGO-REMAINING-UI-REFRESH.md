@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "MARZIGO-REMAINING-UI-REFRESH",
   "title": "Refresh remaining Marzigo customer screens",
-  "status": "in_progress",
+  "status": "superseded",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "codex/remaining-ui-refresh",
   "worktree": "/home/hems/.codex/worktrees/remaining-ui-refresh/marzigo",
   "claimId": "cfe8d1b5-50c0-4d29-be65-6a5b528d2f40",
   "startedAt": "2026-12-09T16:07:22.2165961+05:00",
-  "updatedAt": "2026-12-09T16:33:36.4244846+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-17T22:37:12.2024148+05:00",
+  "completedAt": "2026-12-17T22:37:12.2024148+05:00",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Visual changes in previously untouched route components only. Keep PR 659 design cleanup out, preserve THECMO-210 auth services and shared API email changes, preserve PR 599 connection callback behavior, and preserve site publishing. Separate worktree.",
@@ -61,6 +61,7 @@ No fixes recorded yet.
 ## Progress and handoff
 <!-- engineering-memory:progress:start -->
 - 2026-12-09T16:07:22.2165961+05:00 — Task claimed.
+- 2026-12-17T22:37:12.2024148+05:00 — Task closed as superseded: Codex branch and worktree are gone, never pushed, no PR; the same screens were redesigned in PRs 656 and 665.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
