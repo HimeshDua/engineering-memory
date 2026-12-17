@@ -5,18 +5,29 @@
   "projectId": "marzigo",
   "taskId": "THECMO-288",
   "title": "Resolve Marketing Team's Feedback - Thursday",
-  "status": "in_progress",
+  "status": "change_open",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "fix/thecmo-288-marketing-feedback",
   "worktree": "/home/hems/Projects/marzigo/.worktrees/landing-medspa",
   "claimId": "71e9fc4a-2046-4249-b3c9-53f315f07e6d",
   "startedAt": "2026-12-17T17:38:39.8639316+05:00",
-  "updatedAt": "2026-12-17T18:07:44.6464203+05:00",
+  "updatedAt": "2026-12-17T18:12:27.4805353+05:00",
   "completedAt": null,
   "fixCount": 2,
   "relatedTaskIds": [],
   "overlapDecision": "PR 781 is THECMO-273 setup flow and THECMO-231 is the OpenRouter budget; this is the SustainMD blog publish feedback from the marketing team",
-  "changeRequest": null
+  "changeRequest": {
+    "provider": "github",
+    "id": "782",
+    "url": "https://github.com/marzigo/marzigo/pull/782",
+    "state": "open",
+    "isDraft": false,
+    "sourceBranch": "fix/thecmo-288-marketing-feedback",
+    "title": "THECMO-288: warn on stale website code and report dated-ahead changes as scheduled",
+    "updatedAt": "2026-12-17T13:11:44Z",
+    "mergedAt": null,
+    "closedAt": null
+  }
 }
 engineering-memory:metadata:end -->
 
@@ -75,9 +86,50 @@ On 2026-11-19 the business linked Zikra-Infotech-LLC/sustainmd (last change Sep 
 - 2026-12-17T17:59:17.6564327+05:00 — Task resumed.
 - 2026-12-17T18:06:35.5745958+05:00 — Library share showed a report page in Marzigo colors: the AI saved a Markdown copy (6 KB) of a 62 KB HTML artifact; Marzigo stored it as text/markdown (root cause outside Marzigo),Commit 29644aa50 (D1208): library_save reads comment-led or head/body-led content as HTML, any tag with kind page; reply note asks for full HTML on a Markdown page copy or relative img; content description updated,Checks: vitest library-page-format + library (61 pass), tsc core clean, biome, pnpm contracts no drift; Opus reviewer found 2 defects (lost note, slow regex), both fixed
 - 2026-12-17T18:07:41.4173524+05:00 — Committed 79a35d026 on fix/thecmo-288-marketing-feedback; not pushed; no PR yet; full pnpm check not run.
+- 2026-12-17T18:12:27.4805353+05:00 — PR 782 opened ready; it also carries 29644aa50 (Library page format) that another session committed and pushed on this branch at 18:06; backup branch backup/library-page-format-29644aa50; asked Himesh before rewriting.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
-THECMO-288: site_get warns when no host builds the picked code and it is over 30 days old (D1206); site_write shows_from and site_status scheduled_for for dated-ahead changes (D1207).
+## What changed
+
+A SustainMD report from the marketing team (THECMO-288) said Marzigo could not schedule 6 blog posts. Production records show the cause: on Nov 19 the business linked an old repository that no host builds and that had not changed since Sep 13, while the live site builds from another one. Once the team picked the right repository on Dec 16, all 6 posts published, and the Dec 17 post is live. This PR fixes the two gaps that made the issue hard to see:
+
+- **D1206, stale code warning:** `site_get` checks whether no host is seen building the picked code and the live branch's newest change is over 30 days old. In that case it returns `code_last_changed`, `code_check_needed` and `pick_code_url`. The note tells the AI to compare the live site with the code before drafting and not to publish over a newer live site. This is a warning, not a refusal, because sites deployed by their own scripts also show no host. A GitHub error only means no warning.
+- **D1207, scheduled changes:** `site_write` takes an optional `shows_from` (YYYY-MM-DD) for a change the website's own code shows later, such as a blog post dated ahead and put up by a scheduled build. The day is saved in the same write as the draft commit. Later saves keep it, and `null` clears it. After publish, `site_status` returns `scheduled_for` and a "Published and scheduled" note until that day, even when the owner confirmed from pictures. The publishing step also stops waiting 5 minutes for the live page. Draft lists show `scheduled_for`.
+
+Contracts are regenerated for `site.get`, `site.write` and `site.status`. There is no migration: the day lives in the existing `edits_json` meta.
+
+## How to test
+
+- `cd apps/app && npx vitest run test/github/site-tools.test.ts`: 38 pass, 4 of them new (stale-code warning, no warning when a host builds, scheduled after publish including the owner-confirmed case, and keeping or clearing the day).
+- MCP Inspector against the Preview: call `site_get` on a business whose picked repository has no host and is older than 30 days, and `site_write` with `shows_from` set.
+
+## Checks run locally
+
+- `apps/app` site-tools tests: 38 passed. Core site tests (`test/site`, `github-site-guard`): 282 passed. Catalog tests: 1904 passed.
+- `generate.ts`: no contract drift. `tsc` is clean for apps/app, its tests and packages/core. Biome adds no new warnings on the changed files.
+- The full `pnpm check` was not run locally. CI runs it.
+- One independent review was done. Its 3 minor findings are fixed: the day is saved in one write, the scheduled note wins over the owner-confirmed note, and `null` clears the day.
+
+## Screenshots
+
+None. No screen changed: these are tool replies to the AI.
+
+## Follow-ups
+
+- SustainMD's `sustain_MD` repository still has an open combined draft (PR 27) that duplicates the 6 published posts. The business should close it. This is outside the Marzigo code.
+- The preview proof for a post dated ahead may not find it on the preview either, because the preview build also hides future posts. This needs a separate look if drafts like that keep going to the owner check.
+
+## Spec questions
+
+None.
+
+<!-- codesmith:footer -->
+---
+<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1800105104&installation_model_id=444514&pr_number=782&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F782&variant=prove_it_works&signature=f37ec928c0ac6fb02b4966bd3ce9cc19d86994adabcacff6c193615a599b2668"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-light.svg"><img alt="Prove it works" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark-3x.png" width="129" height="28"></picture></a>
+<sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/782?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
+
+<!-- codesmith:autofix:disabled -->
+<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->
