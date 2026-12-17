@@ -11,9 +11,9 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/landing-medspa",
   "claimId": "71e9fc4a-2046-4249-b3c9-53f315f07e6d",
   "startedAt": "2026-12-17T17:38:39.8639316+05:00",
-  "updatedAt": "2026-12-17T13:16:11Z",
+  "updatedAt": "2026-12-17T19:58:39.7883843+05:00",
   "completedAt": null,
-  "fixCount": 3,
+  "fixCount": 4,
   "relatedTaskIds": [],
   "overlapDecision": "PR 781 is THECMO-273 setup flow and THECMO-231 is the OpenRouter budget; this is the SustainMD blog publish feedback from the marketing team",
   "changeRequest": {
@@ -61,6 +61,7 @@ On 2026-11-19 the business linked Zikra-Infotech-LLC/sustainmd (last change Sep 
 1. 1. D1206: site_get warns (code_last_changed, code_check_needed, pick_code_url) when no host builds the picked code and its newest change is over 30 days old.
 2. 2. D1207: site_write takes shows_from; site_status reports a published future-dated change as scheduled (scheduled_for) until that day; publishing does not wait 5 minutes for it.
 3. 3. Review fixes (7c13737ae): scheduled publishing waits for a known host's finished build; list never marks discarded or failed changes scheduled; shows_from within a year; note says the post should show from that day, with a 30-minute build check.
+4. HappyWan takes 6 reference images and 1 voice sample (D1219, commit 40ce374).,Wan 3.0 takes a voice sample; Veo 3.1 takes 3 reference images at 8 seconds only (D1220).
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -98,6 +99,10 @@ On 2026-11-19 the business linked Zikra-Infotech-LLC/sustainmd (last change Sep 
 - 2026-12-17T18:34:09.8717819+05:00 — Review fixes pushed to PR 783; watching CI; merge only when every check is green.
 - 2026-12-17T18:51:03.3088551+05:00 — PR 783 all green and mergeable; merging with a merge commit on Himesh's ask.
 - 2026-12-17T18:54:38.6291769+05:00 — PR 783 merged as acbbeb96f with every check green; reaches production with the next v0.2.N release tag. Handoff: worktree .worktrees/thecmo-288-site and its merged branch await Himesh's OK to remove; SustainMD should close draft PR 27 in sustain_MD; Library items (PR 784) belong to the other session.
+- 2026-12-17T19:09:08.0319397+05:00 — Video model fixes continue on branch fix/thecmo-288-video-models in the same worktree; the record stays bound to the old branch (owner kept the old record).,Seedance face on reAPI: 5 tasks completed and billed $7.41, but Marzigo refused each clip link and said nothing was charged.,HappyWan: OpenRouter description lists up to 50 reference images, 10 clips and 10 audio files; Marzigo set it to no references.
+- 2026-12-17T19:12:45.9155053+05:00 — PR 784 independent Opus review: no P1; 2 P2 fixed in 3342713b3 (type re-checked inside writeVersion version guard; source_url strip test),PR 784 merged main twice (docs-only conflicts); final head 43de9facb all green: check, Preview, MCP Inspector, e2e
+- 2026-12-17T19:56:58.8502999+05:00 — Draft PR 787 (https://github.com/marzigo/marzigo/pull/787) on fix/thecmo-288-video-models; set-change refused because the record stays on the old branch.,Seedance face root cause: live reAPI tasks name clips on file.deepytb.com, not cdn.reapi.ai; allowed both hosts and log others (D1227).,Review (Opus, read-only): no money or security bug; fixed decision id clash (now D1225 to D1227), HappyWan hint on continued clips, redirect host in the log, progress line.
+- 2026-12-17T19:58:39.7883843+05:00 — Review fixes pushed to PR 787 as 516ad32; decisions renumbered to D1234 to D1236 (D1219 to D1225 taken on other branches; media-limits branch holds D1230 to D1233).
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
