@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-284",
   "title": "Zernio v2: ads management and Google negatives fix",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "zernio-v2/ads-manage",
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/zernio-v2-ads-manage-28dd69",
   "claimId": "20c85715-df92-4ccf-aa2b-74d79b59ab78",
   "startedAt": "2026-12-17T17:25:39.7251333+05:00",
-  "updatedAt": "2026-12-17T20:10:40.5911847+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-17T15:13:19Z",
+  "completedAt": "2026-12-17T15:13:19Z",
   "fixCount": 4,
   "relatedTaskIds": [],
   "overlapDecision": "Wave 1 ads management only; sibling session owns connect/accounts/files, PR 780 is account parking, THECMO-215-SPLIT merged client/posts/inbox/webhooks",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "785",
     "url": "https://github.com/marzigo/marzigo/pull/785",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "zernio-v2/ads-manage",
     "title": "THECMO-284: Zernio v2 ads management and Google negatives fix",
-    "updatedAt": "2026-12-17T14:49:46Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-17T15:13:24Z",
+    "mergedAt": "2026-12-17T15:13:19Z",
+    "closedAt": "2026-12-17T15:13:19Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -87,6 +87,7 @@ changeNegatives read the whole negative list and PUT it back, so old negatives G
 - 2026-12-17T19:27:21.1502800+05:00 — Draft PR 785 opened; merged origin/main again (conflict blocked CI), head 874bbd65b; check job Typecheck, lint, test and build passed in 13m50s. Not ready, not merged.
 - 2026-12-17T20:09:00.8361910+05:00 — Sonnet review on PR 785: 2 low findings, both fixed (staged negatives change never read as done; removal with nothing to send says so). Merged origin/main again; head b1fad256c; check job passed.
 - 2026-12-17T20:09:58.9055772+05:00 — Handoff: PR 785 ready, head b1fad256c; parent session merges when every check is green (Himesh: merge when green). After merge: reconcile, commit, tell the connect session. Open questions and live staging checks are in the PR body.
+- 2026-12-17T15:13:19Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -156,7 +157,6 @@ Plan updates: none
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1800107782&installation_model_id=444514&pr_number=785&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F785&variant=show_it_working&signature=5e2ebd74ac2de858f6e27c92821010be95cbffb288fe5be74065e488f2f448ae"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-light.svg"><img alt="Show it working" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark-3x.png" width="140" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/785?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
