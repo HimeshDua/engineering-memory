@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/zernio-v2-ads-manage-28dd69",
   "claimId": "20c85715-df92-4ccf-aa2b-74d79b59ab78",
   "startedAt": "2026-12-17T17:25:39.7251333+05:00",
-  "updatedAt": "2026-12-17T18:37:53.5772860+05:00",
+  "updatedAt": "2026-12-17T18:41:41.6174169+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -40,6 +40,7 @@ Not established yet.
 ## Decisions
 <!-- engineering-memory:decisions:start -->
 - Ad set status reads its own switch (platformStatus); v2 status is derived and reads paused under a paused campaign.,Ad account list reads every account; v2 selected kept as a flag; picker shows all; Marzigo picks decide use (D260).,Running negatives job answers with a note like merged post edits (D1192); no deferred settle job exists yet for free edits: raised to parent.
+- Decisions renumbered D1212 to D1214 -> D1216 to D1218 (connect branch took D1210 to D1215); origin/main merged into the branch.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
