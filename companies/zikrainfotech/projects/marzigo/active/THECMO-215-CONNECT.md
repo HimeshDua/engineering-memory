@@ -5,18 +5,29 @@
   "projectId": "marzigo",
   "taskId": "THECMO-215-CONNECT",
   "title": "Zernio v2: connect, accounts and files",
-  "status": "in_progress",
+  "status": "change_open",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "feat/zernio-v2-c-connect",
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/zernio-v2-connect-16db70",
   "claimId": "434d6c0e-6dc9-43c9-a019-1bdd4f9d8016",
   "startedAt": "2026-12-17T17:25:24.8376542+05:00",
-  "updatedAt": "2026-12-17T18:53:51.6068818+05:00",
+  "updatedAt": "2026-12-17T19:20:39.0336045+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Wave 1 group of THECMO-215 plan rev 4 (connect, accounts, files); earlier THECMO-215 records cover client, posts, inbox, webhooks",
-  "changeRequest": null
+  "changeRequest": {
+    "provider": "github",
+    "id": "786",
+    "url": "https://github.com/marzigo/marzigo/pull/786",
+    "state": "draft",
+    "isDraft": true,
+    "sourceBranch": "feat/zernio-v2-c-connect",
+    "title": "THECMO-215 (4): Zernio v2 connect, accounts and files",
+    "updatedAt": "2026-12-17T14:04:34Z",
+    "mergedAt": null,
+    "closedAt": null
+  }
 }
 engineering-memory:metadata:end -->
 
@@ -65,9 +76,80 @@ No fixes recorded yet.
 - 2026-12-17T18:23:54.6737392+05:00 — 2026-12-17 checks: adapters 1751 tests pass; apps/app social, connections and tools suites pass; jobs zernio files pass; turbo typecheck 20 of 20; biome clean; pnpm contracts no drift; no /v1/ paths left in the four adapter files
 - 2026-12-17T18:35:18.2021075+05:00 — Reviewer pass: 3 defects fixed (hostedSelection on hosted connects, running disconnect not marked removed, unknown disconnect outcome is status_unknown). Decisions D1210 to D1215. Head 7c482366d, not pushed.
 - 2026-12-17T18:53:51.6068818+05:00 — Merged origin/main (D1205 parking, THECMO-288); disconnect unparks first on v2; head d91516ed8, not pushed
+- 2026-12-17T19:20:39.0336045+05:00 — PR 786 opened; Sonnet review fixes pushed (pick tenancy, lost pick reply, createProfile recovery, decisions renumbered D1219 to D1224); head c501ef5b7
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
-Profiles tie to a business by externalId. Every connect is POST /v2/connections with a strict body per platform; GA/GSC and Discord picks complete the connection. Disconnect keeps a 10 minute key and follows the job. Files creates carry an Idempotency-Key from the approval. Fakes and tests moved to v2. Commit fafcf59a7, not pushed.
+## What changed for users
+
+No release note: nothing visible changed.
+
+Zernio's API v1 ends on 2027-03-07. This moves the connect, accounts and files calls to API v2 (THECMO-215, group 4). Tool contracts do not change (`pnpm contracts`: no drift).
+
+- Profiles tie to their business by `externalId` (`marzigo-business-<orgId>`). The create key `cmo-profile-<orgId>` is unchanged. Stored profile and account ids keep working.
+- Every connect is `POST /v2/connections` with a strict body per platform. Platforms that can show a pick send `hostedSelection: true`, so the service's own picker runs as on v1. Google Analytics and Search Console keep Marzigo's picker, now on the connection id.
+- Bluesky, Telegram and the Discord channel pick are on v2. A write is never sent twice: a 5xx on a write is `status_unknown`.
+- Disconnect is `DELETE /v2/accounts/{id}` with a 10 minute key, and follows the job. A job still running is not marked removed; an unreadable outcome is `status_unknown`. D1205 (unpark before removing a parked account) still applies.
+- Files creates carry an Idempotency-Key built from the approval.
+- 0 `/v1/` paths are left in `accounts.ts`, `chat-connect.ts`, `files.ts` and `account-client.ts` (about 29 before).
+- New exports for the ads group to reuse in wave 2: `startConnection`, `readConnection`, `completeConnection`, `listAccountRows`.
+- Decisions: D1210 to D1215.
+
+## How to test
+
+```bash
+pnpm contracts
+npx turbo run typecheck --concurrency=1
+cd packages/adapters && npx vitest run
+cd apps/app && npx vitest run test/social test/connections test/tools/drive-accounts.test.ts test/tools/import-accounts.test.ts test/tools/social-chat-networks.test.ts
+cd apps/jobs && npx vitest run test/zernio.test.ts test/connect-cleanup.test.ts
+```
+
+Run on this branch at its merge with `origin/main`: typecheck 20 of 20, adapters 1771 tests, `apps/app` 22 files and 804 tests, jobs and parking suites, contracts no drift. e2e was not run locally.
+
+## Follow-ups
+
+- `listPendingItems` and `selectPendingItem` in `google-data.ts` are dead now. Wave 2 can delete them.
+- `calendar.ts` events and list stay on v1.
+- `GET /v1/accounts` and `/v1/connect/:platform/ads` stay in the shared fake for the ads group.
+- A Telegram code asked before the move reads as expired (codes live 15 minutes).
+- The v2 Shopify body has no `reconnectAccountId`, so a Shopify reconnect link omits it.
+- A GA/GSC pick that ends `status_unknown` reads as a connected connection with no options on reload.
+- The v2 return sends `error_message`, not `error_reason`.
+- The drive Idempotency-Key has no dedicated replay test; the existing two-approvals test depends on the keys differing.
+
+## Open questions
+
+- Does `GET /v2/profiles/{id}` return `description` for profiles made on v1? The code accepts either `externalId` or the old description.
+- Is a Search Console option's `id` the site URL? `data-pick.ts` uses it as both the name and the stored site.
+
+## Live checks for Himesh
+
+1. `GET /v2/accounts/<stored v1 id>`, including a login with several ad accounts.
+2. `GET /v2/profiles/<id>` returns `description`.
+3. A real Telegram code and its status on v2.
+4. A hosted connect return carries `connectionId` and `accountId`.
+5. A Google or Microsoft health check returns `scopeAreas`.
+6. Real WordPress failure behaviour: a `failed` connection or an HTTP error.
+7. A Search Console option's `id` is the site URL.
+8. A Discord or Slack hosted connect shows the service's picker and returns with an `accountId`.
+
+Staging has no Zernio webhooks, so webhook-driven parts are proven only by unit and route tests.
+
+## Merge order
+
+This PR and the ads PR (#785) both edit `packages/testing/src/handlers/zernio.ts` and `apps/app/src/zernio/routes.ts`. Whichever merges second must merge main again.
+
+## Plan updates
+
+Plan updates: none
+
+<!-- codesmith:footer -->
+---
+<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1800108274&installation_model_id=444514&pr_number=786&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F786&variant=prove_it_works&signature=95f2c62f80c989df63c9c3cb492312070d79763a262324921607c50db641c30a"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-light.svg"><img alt="Prove it works" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark-3x.png" width="129" height="28"></picture></a>
+<sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/786?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
+
+<!-- codesmith:autofix:disabled -->
+<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->
