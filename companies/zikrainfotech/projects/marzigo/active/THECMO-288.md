@@ -8,12 +8,12 @@
   "status": "in_progress",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "fix/thecmo-288-marketing-feedback",
-  "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-288",
+  "worktree": "/home/hems/Projects/marzigo/.worktrees/landing-medspa",
   "claimId": "71e9fc4a-2046-4249-b3c9-53f315f07e6d",
   "startedAt": "2026-12-17T17:38:39.8639316+05:00",
-  "updatedAt": "2026-12-17T17:40:16.0544776+05:00",
+  "updatedAt": "2026-12-17T18:07:44.6464203+05:00",
   "completedAt": null,
-  "fixCount": 0,
+  "fixCount": 2,
   "relatedTaskIds": [],
   "overlapDecision": "PR 781 is THECMO-273 setup flow and THECMO-231 is the OpenRouter budget; this is the SustainMD blog publish feedback from the marketing team",
   "changeRequest": null
@@ -41,23 +41,29 @@ On 2026-11-19 the business linked Zikra-Infotech-LLC/sustainmd (last change Sep 
 <!-- engineering-memory:decisions:start -->
 - No code change needed for the report itself: the team re-picked sustain_MD at 2026-12-16 16:28 UTC and the flow then worked.
 - Treat the old-repo case as a product gap (Marzigo kept a repo no host builds as the website for 4 weeks), not a SustainMD-only fix.
+- Review (Sonnet reviewer): fixed 3 minor gaps; the day is saved in the draft's own write (no second update), scheduled wins over the owner-confirmed note, and null clears shows_from.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
-No fixes recorded yet.
+1. 1. D1206: site_get warns (code_last_changed, code_check_needed, pick_code_url) when no host builds the picked code and its newest change is over 30 days old.
+2. 2. D1207: site_write takes shows_from; site_status reports a published future-dated change as scheduled (scheduled_for) until that day; publishing does not wait 5 minutes for it.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
 <!-- engineering-memory:affected:start -->
 - Production org Sustain MD: site rows for sustainmd (host unknown) and sustain_MD (workers_builds); site_change PRs 28 to 33 merged, state still publishing; PR 27 (combined 6-post draft) still open and ready.
 - packages/core/src/site/service.ts: publishing moves to published only on a later site_status read; future-dated posts will read as not seen live.
+- apps/app/src/tools/site.ts, packages/core/src/site/service.ts, store.ts, index.ts, packages/catalog/src/tools/site.ts, generated contracts, packages/testing/src/handlers/github-site.ts (commit dates).
 <!-- engineering-memory:affected:end -->
 
 ## Verification performed
 <!-- engineering-memory:verification:start -->
 - Read-only production D1: github_link, github_repo_pick, github_pick_event, site, site_change, and usage call_record for Dec 16 to 17.
 - curl sustainmd.net: /metabolic-syndrome-diet/ 200 and in rss.xml; /prediabetes-diet-plan/ 404 as expected before Dec 20.
+- All production orgs: no Marzigo call has read the old sustainmd repo since 2026-12-16 15:26 UTC; only SustainMD ever linked it; sustain_MD PR 33 merge is what the live Dec 17 post serves.
+- apps/app site-tools.test.ts 38 passed (4 new); catalog 1904 passed; core site tests 282 passed; contracts no drift; tsc app, app tests and core clean; biome clean on changed files.
+- After review fixes: site-tools 38 passed; core site 282 passed; catalog 1904 passed; contracts no drift; tsc clean; no new lint warnings.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -65,9 +71,13 @@ No fixes recorded yet.
 - 2026-12-17T17:38:39.8639316+05:00 — Task claimed.
 - 2026-12-17T17:38:40.6204091+05:00 — Unplanned: not tied to a project goal
 - 2026-12-17T17:39:46.1673461+05:00 — Investigation done; owner decision pending on closing PR 27 and on product follow-ups.
+- 2026-12-17T17:46:30.5846131+05:00 — Task rebound: Desktop session works in its own worktree; planned path was never created
+- 2026-12-17T17:59:17.6564327+05:00 — Task resumed.
+- 2026-12-17T18:06:35.5745958+05:00 — Library share showed a report page in Marzigo colors: the AI saved a Markdown copy (6 KB) of a 62 KB HTML artifact; Marzigo stored it as text/markdown (root cause outside Marzigo),Commit 29644aa50 (D1208): library_save reads comment-led or head/body-led content as HTML, any tag with kind page; reply note asks for full HTML on a Markdown page copy or relative img; content description updated,Checks: vitest library-page-format + library (61 pass), tsc core clean, biome, pnpm contracts no drift; Opus reviewer found 2 defects (lost note, slow regex), both fixed
+- 2026-12-17T18:07:41.4173524+05:00 — Committed 79a35d026 on fix/thecmo-288-marketing-feedback; not pushed; no PR yet; full pnpm check not run.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
-Not created yet.
+THECMO-288: site_get warns when no host builds the picked code and it is over 30 days old (D1206); site_write shows_from and site_status scheduled_for for dated-ahead changes (D1207).
 <!-- engineering-memory:change-description:end -->
