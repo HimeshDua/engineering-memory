@@ -11,9 +11,9 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/zernio-v2-ads-manage-28dd69",
   "claimId": "20c85715-df92-4ccf-aa2b-74d79b59ab78",
   "startedAt": "2026-12-17T17:25:39.7251333+05:00",
-  "updatedAt": "2026-12-17T20:09:58.9055772+05:00",
+  "updatedAt": "2026-12-17T20:10:40.5911847+05:00",
   "completedAt": null,
-  "fixCount": 0,
+  "fixCount": 4,
   "relatedTaskIds": [],
   "overlapDecision": "Wave 1 ads management only; sibling session owns connect/accounts/files, PR 780 is account parking, THECMO-215-SPLIT merged client/posts/inbox/webhooks",
   "changeRequest": {
@@ -56,17 +56,25 @@ changeNegatives read the whole negative list and PUT it back, so old negatives G
 
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
-No fixes recorded yet.
+1. Google negatives_add and negatives_remove send only the changed keywords with PATCH /v2/campaigns/{id}/negative-keywords and an Idempotency-Key (D1216).
+2. Ads management calls moved to v2; 10 calls marked for wave 2 (D1217).
+3. Ad account list reads every account; picker shows all; Marzigo picks decide use (D1218).
+4. Review fixes: PMax asset group by Zernio id, settling ad set not believed paused, pause-all sends all chunks first, partial negatives job unknown, running copy gives no id, staged negatives change never done.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
 <!-- engineering-memory:affected:start -->
-- None recorded.
+- packages/adapters/zernio/ads-manage.ts, ads.ts, ads-schedule.ts, ads-health.ts
+- apps/app/src/tools/ads.ts, apps/app/src/zernio/routes.ts
+- packages/testing/src/handlers/zernio.ts and ads tests in adapters, app and jobs
+- docs/decisions.md, docs/progress.md, changes/zernio-v2-ads-manage.md
 <!-- engineering-memory:affected:end -->
 
 ## Verification performed
 <!-- engineering-memory:verification:start -->
-- None performed yet.
+- Local: adapter zernio suite 559 pass, adapter zernio-ads 60, app tools/ads 246, ads-insight 67, watch 32, social/zernio-ad-events 35, jobs zernio and ads 23, core parking and account-day 57; typecheck clean (adapters, core, testing, app, jobs); biome clean; pnpm contracts no drift.
+- CI on b1fad256c: Typecheck, lint, test and build pass; Preview pass; MCP Inspector and e2e pending at handoff.
+- Reviews: Opus high review (7 findings fixed), Sonnet review on PR 785 (2 low findings fixed).
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
