@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "PR-776-777-REVIEW",
   "title": "Review Maryam's PRs 776 (Activity Asked by) and 777 (no agent attribution)",
-  "status": "in_progress",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "review/pr-776-777",
   "worktree": "/home/hems/Projects/marzigo/.worktrees/review-pr-776-777",
   "claimId": "dbaa24d3-3d81-4a55-ba39-92a5c045fce3",
   "startedAt": "2026-12-17T15:47:08.5450843+05:00",
-  "updatedAt": "2026-12-17T15:48:36.1230886+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-17T15:49:07.0945935+05:00",
+  "completedAt": "2026-12-17T15:49:07.0945935+05:00",
   "fixCount": 3,
   "relatedTaskIds": [],
   "overlapDecision": "Review-only record of Himesh's review of Maryam's PRs 776 and 777. No code written here; matches are older Activity tasks, the earlier 767-768 review and Maryam's own PR branches.",
@@ -70,6 +70,7 @@ Not established yet.
 - 2026-12-17T15:47:09.3206924+05:00 — Unplanned: not tied to a project goal
 - 2026-12-17T15:47:29.7604403+05:00 — Both reviews done: 776 ready to merge (screenshots missing from body), 777 ready after Maryam's fix commit 691d2a1e9. Himesh merges them.
 - 2026-12-17T15:48:36.1230886+05:00 — The decisions entry x is a stray line from a debug run of the CLI; ignore it.
+- 2026-12-17T15:49:07.0945935+05:00 — Task closed as completed: Review-only task: no code or PR of its own; both reviewed PRs are Maryam's and Himesh merges them.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
