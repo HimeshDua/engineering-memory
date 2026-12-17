@@ -22,6 +22,16 @@
 - Fixes recorded: 4
 - Updated: 2026-12-17T19:17:53.2575646+05:00
 
+## THECMO-284: Zernio v2: ads management and Google negatives fix
+
+- Status: Change Open
+- Related tasks: None
+- Branch: `zernio-v2/ads-manage`
+- Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/zernio-v2-ads-manage-28dd69`
+- Change request: github #785 (draft): https://github.com/marzigo/marzigo/pull/785
+- Fixes recorded: 0
+- Updated: 2026-12-17T14:12:00Z
+
 ## THECMO-273: Make the first business setup flow short and clear
 
 - Status: Change Open
@@ -31,16 +41,6 @@
 - Change request: github #781 (draft): https://github.com/marzigo/marzigo/pull/781
 - Fixes recorded: 0
 - Updated: 2026-12-17T14:02:31Z
-
-## THECMO-284: Zernio v2: ads management and Google negatives fix
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `zernio-v2/ads-manage`
-- Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/zernio-v2-ads-manage-28dd69`
-- Change request: github #785 (draft): https://github.com/marzigo/marzigo/pull/785
-- Fixes recorded: 0
-- Updated: 2026-12-17T13:56:23Z
 
 ## THECMO-231: Z360 video limit issue - billing
 
