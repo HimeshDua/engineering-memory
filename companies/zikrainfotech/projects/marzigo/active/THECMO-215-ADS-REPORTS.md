@@ -1,0 +1,70 @@
+<!-- engineering-memory:metadata:start
+{
+  "schemaVersion": 1,
+  "companyId": "zikrainfotech",
+  "projectId": "marzigo",
+  "taskId": "THECMO-215-ADS-REPORTS",
+  "title": "Zernio v2: ads reports, lead forms, conversions, commerce",
+  "status": "in_progress",
+  "repositoryKey": "github.com/marzigo/marzigo",
+  "branch": "feat/zernio-v2-f-ads-reports",
+  "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/zernio-v2-ads-reports-4a7d27",
+  "claimId": "7ba6426b-a82e-4621-b158-ce65998555fe",
+  "startedAt": "2026-12-18T00:18:03.7327586+05:00",
+  "updatedAt": "2026-12-18T00:52:55.9850951+05:00",
+  "completedAt": null,
+  "fixCount": 0,
+  "relatedTaskIds": [],
+  "overlapDecision": "Wave 2 group 6 of THECMO-215: ads-insight, lead-forms, conversions, commerce files only. Ad create and boost sessions own ads.ts and ads-manage.ts.",
+  "changeRequest": null
+}
+engineering-memory:metadata:end -->
+
+# THECMO-215-ADS-REPORTS: Zernio v2: ads reports, lead forms, conversions, commerce
+
+## Summary
+<!-- engineering-memory:summary:start -->
+Zernio ads reports, lead forms, conversion destinations and the store tools now use API v2, so they keep working after v1 ends on 2027-03-07; users see no change.
+<!-- engineering-memory:summary:end -->
+
+## Problem
+<!-- engineering-memory:problem:start -->
+Not recorded yet.
+<!-- engineering-memory:problem:end -->
+
+## Root cause
+<!-- engineering-memory:root-cause:start -->
+Not established yet.
+<!-- engineering-memory:root-cause:end -->
+
+## Decisions
+<!-- engineering-memory:decisions:start -->
+- None recorded.
+<!-- engineering-memory:decisions:end -->
+
+## Fixes delivered
+<!-- engineering-memory:fixes:start -->
+No fixes recorded yet.
+<!-- engineering-memory:fixes:end -->
+
+## Affected behavior and files
+<!-- engineering-memory:affected:start -->
+- None recorded.
+<!-- engineering-memory:affected:end -->
+
+## Verification performed
+<!-- engineering-memory:verification:start -->
+- None performed yet.
+<!-- engineering-memory:verification:end -->
+
+## Progress and handoff
+<!-- engineering-memory:progress:start -->
+- 2026-12-18T00:18:03.7327586+05:00 — Task claimed.
+- 2026-12-18T00:18:04.5930932+05:00 — Serves goal G4: Move every Zernio call from API v1 to v2
+- 2026-12-18T00:18:08.1352236+05:00 — Task rebound: Desktop session worktree; claimed with a never-created planned path first
+<!-- engineering-memory:progress:end -->
+
+## Change-request description
+<!-- engineering-memory:change-description:start -->
+Not created yet.
+<!-- engineering-memory:change-description:end -->
