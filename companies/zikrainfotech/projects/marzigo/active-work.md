@@ -9,18 +9,18 @@
 - Branch: `feat/zernio-v2-zernio-run`
 - Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/zernio-v2-zernio-run-0ea511`
 - Change request: Not opened
-- Fixes recorded: 0
-- Updated: 2026-12-18T02:18:39.2423980+05:00
+- Fixes recorded: 1
+- Updated: 2026-12-18T02:33:19.9627201+05:00
 
-## THECMO-215-ADS-REPORTS: Zernio v2: ads reports, lead forms, conversions, commerce
+## THECMO-215-ANALYTICS: Zernio v2: analytics, Google data, Business Profile, CRM, calendar, research
 
 - Status: Change Open
 - Related tasks: None
-- Branch: `feat/zernio-v2-f-ads-reports`
-- Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/zernio-v2-ads-reports-4a7d27`
-- Change request: github #797 (draft): https://github.com/marzigo/marzigo/pull/797
+- Branch: `feat/zernio-v2-d-analytics`
+- Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/zernio-v2-analytics-a11a0e`
+- Change request: github #795 (draft): https://github.com/marzigo/marzigo/pull/795
 - Fixes recorded: 0
-- Updated: 2026-12-18T01:56:11.1713767+05:00
+- Updated: 2026-12-17T21:31:22Z
 
 ## CHATGPT-ADS-UTM: UTM tags on ads Marzigo creates
 
@@ -30,7 +30,27 @@
 - Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/clever-lehmann-8ca476`
 - Change request: github #793 (draft): https://github.com/marzigo/marzigo/pull/793
 - Fixes recorded: 0
-- Updated: 2026-12-17T20:50:58Z
+- Updated: 2026-12-17T21:24:50Z
+
+## THECMO-215-ADS-REPORTS: Zernio v2: ads reports, lead forms, conversions, commerce
+
+- Status: Change Open
+- Related tasks: None
+- Branch: `feat/zernio-v2-f-ads-reports`
+- Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/zernio-v2-ads-reports-4a7d27`
+- Change request: github #797 (draft): https://github.com/marzigo/marzigo/pull/797
+- Fixes recorded: 0
+- Updated: 2026-12-17T20:56:06Z
+
+## CHATGPT-ADS-BUDGET-CHAT: ChatGPT ads budget changes work from chat
+
+- Status: Change Open
+- Related tasks: None
+- Branch: `feat/chatgpt-ads-budget-from-chat`
+- Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/lucid-archimedes-447230`
+- Change request: github #794 (draft): https://github.com/marzigo/marzigo/pull/794
+- Fixes recorded: 0
+- Updated: 2026-12-17T20:54:57Z
 
 ## CHATGPT-ADS-BEFORE-AFTER: ChatGPT ads show before and after on ad edits
 
@@ -51,26 +71,6 @@
 - Change request: github #796 (draft): https://github.com/marzigo/marzigo/pull/796
 - Fixes recorded: 1
 - Updated: 2026-12-17T20:44:58Z
-
-## THECMO-215-ANALYTICS: Zernio v2: analytics, Google data, Business Profile, CRM, calendar, research
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `feat/zernio-v2-d-analytics`
-- Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/zernio-v2-analytics-a11a0e`
-- Change request: github #795 (draft): https://github.com/marzigo/marzigo/pull/795
-- Fixes recorded: 0
-- Updated: 2026-12-17T20:44:57Z
-
-## CHATGPT-ADS-BUDGET-CHAT: ChatGPT ads budget changes work from chat
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `feat/chatgpt-ads-budget-from-chat`
-- Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/lucid-archimedes-447230`
-- Change request: github #794 (draft): https://github.com/marzigo/marzigo/pull/794
-- Fixes recorded: 0
-- Updated: 2026-12-17T20:44:20Z
 
 ## SITE-PUBLISH-RATE-LIMIT: Site publish: rate limit is not a missing picture; prove large drafts by pages
 
