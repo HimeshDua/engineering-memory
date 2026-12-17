@@ -8,9 +8,29 @@
 - Related tasks: None
 - Branch: `feat/thecmo-282-zernio-parking`
 - Worktree: `/home/hems/Projects/marzigo/.worktrees/landing-medspa/.tmp/wt-zernio-parking`
-- Change request: github #780 (draft): https://github.com/marzigo/marzigo/pull/780
+- Change request: github #780 (open): https://github.com/marzigo/marzigo/pull/780
 - Fixes recorded: 2
-- Updated: 2026-12-17T12:08:18Z
+- Updated: 2026-12-17T12:35:46Z
+
+## THECMO-284: Zernio v2: ads management and Google negatives fix
+
+- Status: In Progress
+- Related tasks: None
+- Branch: `zernio-v2/ads-manage`
+- Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/zernio-v2-ads-manage-28dd69`
+- Change request: Not opened
+- Fixes recorded: 0
+- Updated: 2026-12-17T17:25:50.4101160+05:00
+
+## THECMO-215-CONNECT: Zernio v2: connect, accounts and files
+
+- Status: In Progress
+- Related tasks: None
+- Branch: `feat/zernio-v2-c-connect`
+- Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/zernio-v2-connect-16db70`
+- Change request: Not opened
+- Fixes recorded: 0
+- Updated: 2026-12-17T17:25:45.9486828+05:00
 
 ## THECMO-273: Make the first business setup flow short and clear
 
