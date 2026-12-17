@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/zernio-v2-ads-reports-4a7d27",
   "claimId": "7ba6426b-a82e-4621-b158-ce65998555fe",
   "startedAt": "2026-12-18T00:18:03.7327586+05:00",
-  "updatedAt": "2026-12-18T01:03:43.9933060+05:00",
+  "updatedAt": "2026-12-18T01:04:22.3496791+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -39,7 +39,11 @@ Not established yet.
 
 ## Decisions
 <!-- engineering-memory:decisions:start -->
-- None recorded.
+- D1255 store job still running reads as status_unknown, not deferred
+- D1256 pre-move undo plans refused
+- D1257 conversion destination connectable, id read from tracking destinations
+- D1258 blog ownership read first
+- D1259 validateCreate stays on v1, moves in THECMO-215 (5)
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -55,6 +59,8 @@ No fixes recorded yet.
 ## Verification performed
 <!-- engineering-memory:verification:start -->
 - ads.test.ts passes 246 of 246
+- Adapters zernio tests, app store, ads, ads-insight, conversion, watch and zernio-run tests, core store-orders and site tests pass; pnpm contracts shows no drift
+- apps/app typecheck not run: worker-configuration.d.ts is missing in this worktree
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
