@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-205",
   "title": "Zernio Leader Board and Balance Update",
-  "status": "in_progress",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "research/thecmo-205-zernio-billing",
   "worktree": "/home/hems/projects/marzigo/.worktrees/thecmo-205",
   "claimId": "54a45cf6-abb9-406d-9ca3-4cd1daa424c2",
   "startedAt": "2026-12-08T16:12:11.7550945+05:00",
-  "updatedAt": "2026-12-08T16:13:09.0247716+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-17T22:37:02.2577604+05:00",
+  "completedAt": "2026-12-17T22:37:02.2577604+05:00",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "",
@@ -63,6 +63,7 @@ No fixes recorded yet.
 <!-- engineering-memory:progress:start -->
 - 2026-12-08T16:12:11.7550945+05:00 — Task claimed.
 - 2026-12-08T16:12:42.2793619+05:00 — Investigation done and explainer published; waiting on the owner for the leaderboard and on a check of Zernio's card on file and balance auto top-up.
+- 2026-12-17T22:37:02.2577604+05:00 — Task closed as completed: Investigation only, no code change needed; leaderboard listing stays with the owner.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
