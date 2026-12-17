@@ -11,9 +11,9 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/landing-medspa/.tmp/wt-zernio-parking",
   "claimId": "c4cc25e6-a445-4991-af0d-2d2b01927624",
   "startedAt": "2026-12-17T16:12:55.7233025+05:00",
-  "updatedAt": "2026-12-17T16:52:55.9915317+05:00",
+  "updatedAt": "2026-12-17T12:08:18Z",
   "completedAt": null,
-  "fixCount": 1,
+  "fixCount": 2,
   "relatedTaskIds": [],
   "overlapDecision": "THECMO-205 is a no-PR research branch on Zernio spend, THECMO-231 a media key alert, THECMO-273 the setup flow; none parks accounts or touches the unpaid removal",
   "changeRequest": {
@@ -24,7 +24,7 @@
     "isDraft": true,
     "sourceBranch": "feat/thecmo-282-zernio-parking",
     "title": "THECMO-282: Zernio parking, park unpaid accounts and unpark on top-up",
-    "updatedAt": "2026-12-17T11:52:22Z",
+    "updatedAt": "2026-12-17T12:08:18Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -56,6 +56,7 @@ Not established yet.
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
 1. 1. Removal of a parked account unparks first inside disconnectAccount (owner remove, unpaid removal, unheld cleanup).,2. One GET /v2/usage gates each run (usage-based, room above 100); a team-wide refusal ends the run, so posts are not drafted for refused parks.,3. Drafted posts rows close in a finally, even when a later move fails.,4. Parked-call hook counts not_parked as success; fresh unpark key when the row is not marked parked.,5. 30-day wait after an unpark or reparked_too_soon; nightly check makes rows follow Zernio; account sync never revokes a parked row.
+2. 6. Second Opus high review P1: nightly check also reads status=disconnected and keeps accounts with parkedAt (disconnected wins over parked), so an expired parked account is not disconnected at 14 days.,7. Second review P2: usage gate keeps only the documented 100 floor (usageBased rule had no source); a team-wide refusal holds parks for a day; held runs are logged; nightly updates batched by 50.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -66,6 +67,7 @@ Not established yet.
 ## Verification performed
 <!-- engineering-memory:verification:start -->
 - 2026-12-17 all exit 0: biome on changed files; @cmo/adapters typecheck + 1762 tests; @cmo/core typecheck + 4197 tests; cmo-jobs typecheck + 402 tests; @cmo/db typecheck + 140 tests; @cmo/testing typecheck; cmo-app tsc.,Independent Opus high review: P1 and three P2s fixed and retested; multi-account drafting kept (owner decision); unparkPaidAccounts org scoping and the paused email 14-day text left as follow-ups.,Not run: e2e, MCP Inspector, live Zernio (staging has under 100 accounts, so every park is refused there).
+- 2026-12-17 after second review fixes, all exit 0: biome on changed files; @cmo/adapters typecheck + 1762 tests; @cmo/core typecheck + 4198 tests; cmo-jobs typecheck + 402 tests; @cmo/testing typecheck.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -75,6 +77,7 @@ Not established yet.
 - 2026-12-17T16:32:06.0065655+05:00 — Built and committed locally (b2becec84); targeted tests pass: adapters parking 14, core parking 19, account-day 30, jobs zernio 14, db schema 69; per-package checks and an Opus review running.
 - 2026-12-17T16:50:51.0525157+05:00 — Review fixes committed locally (7d4b35072); all package checks green; waiting for Himesh yes before push and draft PR.
 - 2026-12-17T16:52:55.9915317+05:00 — Draft PR 780 opened (head 7d4b350); waiting for the draft check job before marking it ready.
+- 2026-12-17T17:08:33.5890602+05:00 — Second review fixes pushed to PR 780 (head 9fbe95d); PR body updated; still a draft.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -86,12 +89,12 @@ When a business runs out of credits, Zernio stops billing Marzigo for its social
 - **Park after the charge.** Right after the hourly account charge, a new step parks each paused Zernio account at Zernio (API v2). It unparks each account the charge made active again.
 - **Who is never parked.** Ad accounts and conversion destinations (capability `ads`). Accounts under 30 days old.
 - **Posts first.** Before a park, the account's scheduled posts go back to drafts at Zernio. Their rows in Marzigo close with a note: "Moved back to drafts because this business ran out of credits. Add credits, then schedule it again."
-- **Usage gate.** One free `GET /v2/usage` per run checks the plan is usage-based and counts the room above Zernio's 100-account floor. When Zernio would refuse every park, no posts move.
+- **Usage gate.** One free `GET /v2/usage` per run counts the billed accounts above Zernio's 100-account floor. When Zernio would refuse every park, no posts move. A refusal for the whole team (`owner_not_eligible`, `would_leave_under_100`, `parking_unavailable`) holds every park for a day, and each held run is logged.
 - **Refusals.** A refused park keeps Zernio's reason and waits a day. After an unpark, or `reparked_too_soon`, it waits 30 days.
 - **90 days when parked.** A parked account stays paused for 90 unpaid days, not 14. Credits added in that time turn it back on with no new sign-in. Only the state rule in the charge changed, no amount. A race test covers it.
 - **Parked calls.** A call Zernio refuses as `account_parked` unparks the account when its business pays now, then goes once more. Otherwise the owner reads: "This account is paused because your credits ran out. Add credits to turn it back on. Nothing was changed."
 - **Removal.** Every removal Zernio refuses as parked unparks the account first. The owner's account sync never marks a parked account removed.
-- **Nightly check.** At 04:49 UTC, Zernio's parked list is compared with Marzigo's. A difference is logged, and the rows follow Zernio.
+- **Nightly check.** At 04:49 UTC, Zernio's parked list is compared with Marzigo's. A difference is logged, and the rows follow Zernio. The list includes parked accounts Zernio shows as `disconnected` (their login stopped working), since they are still parked.
 - **Email.** The disconnected email names the real unpaid days: 14, or 90 when parked.
 - **Migration 0098.** Adds `zernio_parked_at`, `park_skip_reason` and `park_checked_at` to `connection`. Expand only.
 
@@ -107,7 +110,7 @@ Decision D1205. Task THECMO-282.
 
 - `GET /v2/accounts?status=parked` matches the rows with `zernio_parked_at`.
 - `GET /v2/usage/spend?groupBy=account` shows less `accounts` spend within one billing period.
-- Check the Zernio Billing page shows a usage-based plan. If it does not, every run logs `held: owner_not_eligible` and parks nothing.
+- Look for `zernio_parking` log lines with `held`. `owner_not_eligible` means Zernio will not park for this team at all; ask Zernio why.
 
 ## Follow-ups
 
@@ -117,6 +120,7 @@ Decision D1205. Task THECMO-282.
 - Removal still uses v1 `DELETE /v1/accounts/{id}`. The accounts v2 move is a separate task (January 2027).
 - The owner park button and AI tool go on a second card.
 - A post aimed at several accounts goes back to draft as a whole when one of them is parked.
+- If a removal unparks an account and then the second delete fails, the row keeps its parked mark until the next hourly retry or the nightly check.
 
 ## Spec questions
 
@@ -126,11 +130,4 @@ Decision D1205. Task THECMO-282.
 
 None. No price changed.
 
-<!-- codesmith:footer -->
----
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1800100342&installation_model_id=444514&pr_number=780&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F780&variant=prove_it_works&signature=5bfc4841288503a7f3e6096be94a8bf86727f22c154932ba60889eabef0968a7"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-light.svg"><img alt="Prove it works" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark-3x.png" width="129" height="28"></picture></a>
-<sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/780?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
-
-<!-- codesmith:autofix:disabled -->
-<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->
