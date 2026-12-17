@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "repo": "marzigo/marzigo",
+  "number": 778,
+  "reviewedOn": "2026-12-17",
+  "rounds": 1,
+  "title": "THECMO 266 - Simpler sidebar 1: command menu keeps the setup and records search words",
+  "url": "https://github.com/marzigo/marzigo/pull/778",
+  "author": {
+    "login": "Maryam14-git",
+    "name": ""
+  },
+  "verdict": "approve",
+  "findings": 0,
+  "posted": false,
+  "note": "Command menu keeps setup and records search words"
+}
