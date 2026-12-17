@@ -5,13 +5,13 @@
   "projectId": "marzigo",
   "taskId": "THECMO-288",
   "title": "Resolve Marketing Team's Feedback - Thursday",
-  "status": "change_open",
+  "status": "closed_unmerged",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "fix/thecmo-288-marketing-feedback",
   "worktree": "/home/hems/Projects/marzigo/.worktrees/landing-medspa",
   "claimId": "71e9fc4a-2046-4249-b3c9-53f315f07e6d",
   "startedAt": "2026-12-17T17:38:39.8639316+05:00",
-  "updatedAt": "2026-12-17T18:12:27.4805353+05:00",
+  "updatedAt": "2026-12-17T18:16:39.0890144+05:00",
   "completedAt": null,
   "fixCount": 2,
   "relatedTaskIds": [],
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "782",
     "url": "https://github.com/marzigo/marzigo/pull/782",
-    "state": "open",
+    "state": "closed",
     "isDraft": false,
     "sourceBranch": "fix/thecmo-288-marketing-feedback",
     "title": "THECMO-288: warn on stale website code and report dated-ahead changes as scheduled",
-    "updatedAt": "2026-12-17T13:11:44Z",
+    "updatedAt": "2026-12-17T13:16:11Z",
     "mergedAt": null,
-    "closedAt": null
+    "closedAt": "2026-12-17T13:16:08Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -87,6 +87,8 @@ On 2026-11-19 the business linked Zikra-Infotech-LLC/sustainmd (last change Sep 
 - 2026-12-17T18:06:35.5745958+05:00 — Library share showed a report page in Marzigo colors: the AI saved a Markdown copy (6 KB) of a 62 KB HTML artifact; Marzigo stored it as text/markdown (root cause outside Marzigo),Commit 29644aa50 (D1208): library_save reads comment-led or head/body-led content as HTML, any tag with kind page; reply note asks for full HTML on a Markdown page copy or relative img; content description updated,Checks: vitest library-page-format + library (61 pass), tsc core clean, biome, pnpm contracts no drift; Opus reviewer found 2 defects (lost note, slow regex), both fixed
 - 2026-12-17T18:07:41.4173524+05:00 — Committed 79a35d026 on fix/thecmo-288-marketing-feedback; not pushed; no PR yet; full pnpm check not run.
 - 2026-12-17T18:12:27.4805353+05:00 — PR 782 opened ready; it also carries 29644aa50 (Library page format) that another session committed and pushed on this branch at 18:06; backup branch backup/library-page-format-29644aa50; asked Himesh before rewriting.
+- 2026-12-17T13:16:08Z — Change request closed without merge.
+- 2026-12-17T18:16:39.0890144+05:00 — Moved the site change to fix/thecmo-288-site-scheduled-posts (fae330545, own worktree .worktrees/thecmo-288-site) and opened PR 783 ready; closed PR 782 and kept its branch, which holds the sibling session's Library commit.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -127,7 +129,6 @@ None.
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1800105104&installation_model_id=444514&pr_number=782&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F782&variant=prove_it_works&signature=f37ec928c0ac6fb02b4966bd3ce9cc19d86994adabcacff6c193615a599b2668"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-light.svg"><img alt="Prove it works" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark-3x.png" width="129" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/782?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
