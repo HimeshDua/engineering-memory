@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-288",
   "title": "Resolve Marketing Team's Feedback - Thursday",
-  "status": "closed_unmerged",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "fix/thecmo-288-marketing-feedback",
   "worktree": "/home/hems/Projects/marzigo/.worktrees/landing-medspa",
   "claimId": "71e9fc4a-2046-4249-b3c9-53f315f07e6d",
   "startedAt": "2026-12-17T17:38:39.8639316+05:00",
-  "updatedAt": "2026-12-17T22:08:16.2887239+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-17T22:37:00.2529178+05:00",
+  "completedAt": "2026-12-17T22:37:00.2529178+05:00",
   "fixCount": 7,
   "relatedTaskIds": [],
   "overlapDecision": "PR 781 is THECMO-273 setup flow and THECMO-231 is the OpenRouter budget; this is the SustainMD blog publish feedback from the marketing team",
@@ -116,6 +116,7 @@ On 2026-11-19 the business linked Zikra-Infotech-LLC/sustainmd (last change Sep 
 - 2026-12-17T21:08:57.4850559+05:00 — PR 787 merged to main with a merge commit (2b548e8) after every check passed; PR 789 retargeted to main, still a draft.
 - 2026-12-17T21:25:10.9229360+05:00 — PR 789 (image, presenter and music limits, D1230 to D1233) merged to main with a merge commit after every check passed.
 - 2026-12-17T22:07:07.8252644+05:00 — PR 790 merged as 7df14a737 with every check green. Library follow-ups: Jersey Family Health page must be uploaded again after the next release; .webarchive and chat files over 25 MB not handled; upload page does not show the conversion note; peak memory of a 20 MB .mhtml unmeasured.
+- 2026-12-17T22:37:00.2529178+05:00 — Task closed as completed: All fixes merged to main through PRs 783, 784, 787, 788, 789 and 790; PR 782 was closed and replaced by 783.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
