@@ -11,9 +11,9 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/landing-medspa",
   "claimId": "71e9fc4a-2046-4249-b3c9-53f315f07e6d",
   "startedAt": "2026-12-17T17:38:39.8639316+05:00",
-  "updatedAt": "2026-12-17T21:25:10.9229360+05:00",
+  "updatedAt": "2026-12-17T22:08:16.2887239+05:00",
   "completedAt": null,
-  "fixCount": 4,
+  "fixCount": 7,
   "relatedTaskIds": [],
   "overlapDecision": "PR 781 is THECMO-273 setup flow and THECMO-231 is the OpenRouter budget; this is the SustainMD blog publish feedback from the marketing team",
   "changeRequest": {
@@ -35,17 +35,17 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Marzigo now warns when a business's linked website code looks older than the live site, and reports website posts dated ahead as scheduled with their day (PR 783, merged); the Library page items under this ticket run in a separate session (PR 784).
+Marzigo warns when a business's linked website code looks older than the live site and reports website posts dated ahead as scheduled (PR 783); Library pages keep their own design, and pages saved from Claude or from the browser open with their pictures (PRs 784, 788, 790).
 <!-- engineering-memory:summary:end -->
 
 ## Problem
 <!-- engineering-memory:problem:start -->
-Marketing team (SustainMD) shared a Marzigo reply saying it cannot schedule 6 blogs: the linked repository is older than the live site, and the site has no publish-later option.
+Marketing team (SustainMD) shared a Marzigo reply saying it cannot schedule 6 blogs: the linked repository is older than the live site, and the site has no publish-later option. Also: a client's Claude report page showed in Marzigo colors on its Library share link, and a page saved with the browser from claude.ai showed only Claude's Couldn't load artifact screen.
 <!-- engineering-memory:problem:end -->
 
 ## Root cause
 <!-- engineering-memory:root-cause:start -->
-On 2026-11-19 the business linked Zikra-Infotech-LLC/sustainmd (last change Sep 13, no host builds it). The live sustainmd.net builds from Zikra-Infotech-LLC/sustain_MD on Workers Builds, which has a scheduled-publish.yml GitHub Action. The screenshot reply was written at 2026-12-16 15:26 UTC from the old repository.
+On 2026-11-19 the business linked Zikra-Infotech-LLC/sustainmd (last change Sep 13, no host builds it). The live sustainmd.net builds from Zikra-Infotech-LLC/sustain_MD on Workers Builds, which has a scheduled-publish.yml GitHub Action. The screenshot reply was written at 2026-12-16 15:26 UTC from the old repository. Library: the AI saved a 6 KB Markdown copy of a 62 KB HTML artifact, which renders in Marzigo's document view; and browser Save page as on claude.ai/artifact saves Claude's viewer, whose frame loads the real page from the artifact host and never loads outside claude.ai, while uploads stored HTML as sent.
 <!-- engineering-memory:root-cause:end -->
 
 ## Decisions
@@ -54,6 +54,9 @@ On 2026-11-19 the business linked Zikra-Infotech-LLC/sustainmd (last change Sep 
 - Treat the old-repo case as a product gap (Marzigo kept a repo no host builds as the website for 4 weeks), not a SustainMD-only fix.
 - Review (Sonnet reviewer): fixed 3 minor gaps; the day is saved in the draft's own write (no second update), scheduled wins over the owner-confirmed note, and null clears shows_from.
 - Opus high review of PR 783: fixed 4 findings (scheduled publishing waits for a known host's build; list never marks discarded or failed changes scheduled; shows_from within a year; note says should show, plus a 30-minute build check). Commit 7c13737ae.
+- D1208/D1209 (PR 784): wider HTML detection, warnings to the AI, a web page never gets a non-HTML version on any save path, Claude's frame-runtime block is stripped.
+- D1225 (PR 788): a saved Claude viewer is replaced by the exact page version from Claude's artifact host with its pictures inlined, or refused with a plain reason; the rewrite is guarded by the R2 etag so the upload page and event job never undo each other.
+- D1237 (PR 790, other session): .mhtml becomes one HTML page; Webpage Complete without its _files folder fetches missing files, allowing any public host the page itself names (CDNs).
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -62,6 +65,9 @@ On 2026-11-19 the business linked Zikra-Infotech-LLC/sustainmd (last change Sep 
 2. 2. D1207: site_write takes shows_from; site_status reports a published future-dated change as scheduled (scheduled_for) until that day; publishing does not wait 5 minutes for it.
 3. 3. Review fixes (7c13737ae): scheduled publishing waits for a known host's finished build; list never marks discarded or failed changes scheduled; shows_from within a year; note says the post should show from that day, with a 30-minute build check.
 4. HappyWan takes 6 reference images and 1 voice sample (D1219, commit 40ce374).,Wan 3.0 takes a voice sample; Veo 3.1 takes 3 reference images at 8 seconds only (D1220).
+5. PR 784 merged (b14a74d41): Library pages keep their own design; a Markdown or text version of an HTML page is refused; Claude runtime stripped.
+6. PR 788 merged (5b51eef15): a browser-saved Claude viewer is kept as the real page with pictures, or refused with a reason on the upload page and to the AI.
+7. PR 790 merged (7df14a737, other session): .mhtml and Webpage Complete pages open with their pictures.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -69,6 +75,7 @@ On 2026-11-19 the business linked Zikra-Infotech-LLC/sustainmd (last change Sep 
 - Production org Sustain MD: site rows for sustainmd (host unknown) and sustain_MD (workers_builds); site_change PRs 28 to 33 merged, state still publishing; PR 27 (combined 6-post draft) still open and ready.
 - packages/core/src/site/service.ts: publishing moves to published only on a later site_status read; future-dated posts will read as not seen live.
 - apps/app/src/tools/site.ts, packages/core/src/site/service.ts, store.ts, index.ts, packages/catalog/src/tools/site.ts, generated contracts, packages/testing/src/handlers/github-site.ts (commit dates).
+- Library: packages/core/src/library/page-format.ts, claude-page.ts, saved-page.ts (new), service.ts (saveChecked), uploads.ts (completeUploadObject, saveFromUpload), apps/app/src/tools/video.ts (storyboard fallback), catalog library.save description and contracts.
 <!-- engineering-memory:affected:end -->
 
 ## Verification performed
@@ -80,6 +87,8 @@ On 2026-11-19 the business linked Zikra-Infotech-LLC/sustainmd (last change Sep 
 - After review fixes: site-tools 38 passed; core site 282 passed; catalog 1904 passed; contracts no drift; tsc clean; no new lint warnings.
 - PR 783 branch after review fixes: site-tools 40 passed (2 new); core site 282 passed; catalog 1904 passed; contracts no drift; tsc app, app tests, core clean.
 - PR 783 CI on 7c13737ae: Typecheck, lint, test and build pass; Preview pass; MCP Inspector pass; e2e pass; Deploy to staging and Proof skipped as usual for PRs.
+- PR 784: core 108 and app 115 tests, tsc core and app, biome, contracts no drift; Opus reviews fixed all findings; all four checks green on 43de9facb.
+- PR 790: check job, Preview, MCP Inspector and e2e green on 55353abbe, checked with gh after the merge.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -106,6 +115,7 @@ On 2026-11-19 the business linked Zikra-Infotech-LLC/sustainmd (last change Sep 
 - 2026-12-17T20:35:46.6401985+05:00 — Claude viewer pages: PR 788 merged (5b51eef15, D1225); browser-saved Claude viewer becomes the real page with pictures, refused with a reason when Claude does not give it; review 2 P1 + 4 P2 fixed with tests; all four checks green
 - 2026-12-17T21:08:57.4850559+05:00 — PR 787 merged to main with a merge commit (2b548e8) after every check passed; PR 789 retargeted to main, still a draft.
 - 2026-12-17T21:25:10.9229360+05:00 — PR 789 (image, presenter and music limits, D1230 to D1233) merged to main with a merge commit after every check passed.
+- 2026-12-17T22:07:07.8252644+05:00 — PR 790 merged as 7df14a737 with every check green. Library follow-ups: Jersey Family Health page must be uploaded again after the next release; .webarchive and chat files over 25 MB not handled; upload page does not show the conversion note; peak memory of a 20 MB .mhtml unmeasured.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
