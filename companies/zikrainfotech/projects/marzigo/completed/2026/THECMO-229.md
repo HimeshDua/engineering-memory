@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-229",
   "title": "Marzigo and Seedance 2.5 model integration issues",
-  "status": "in_progress",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "fix/thecmo-229-seedance-faces",
   "worktree": "/home/hems/projects/marzigo/.worktrees/thecmo-229",
   "claimId": "086a2c1d-e7f9-4807-b731-b2465909607e",
   "startedAt": "2026-12-10T22:15:00.9530846+05:00",
-  "updatedAt": "2026-12-10T22:16:23.5909979+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-17T22:37:04.5642923+05:00",
+  "completedAt": "2026-12-17T22:37:04.5642923+05:00",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Seedance face refusal investigation; THECMO-228 and THECMO-205 do not cover Seedance or video",
@@ -61,6 +61,7 @@ No fixes recorded yet.
 <!-- engineering-memory:progress:start -->
 - 2026-12-10T22:15:00.9530846+05:00 — Task claimed.
 - 2026-12-10T22:16:23.5909979+05:00 — Investigation done and findings reported to Himesh; optional follow-up is a note for the teammate. Planned branch and worktree were never created.
+- 2026-12-17T22:37:04.5642923+05:00 — Task closed as completed: Investigation only, no code change; later Seedance face work shipped in PR 787 under THECMO-288.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
