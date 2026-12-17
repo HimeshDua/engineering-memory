@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/ci-aws-runners",
   "claimId": "fa64ca00-aff0-41a5-ac68-e01a2f12aa21",
   "startedAt": "2026-12-02T15:31:08.0052942+05:00",
-  "updatedAt": "2026-12-02T16:16:32.5915496+05:00",
+  "updatedAt": "2026-12-17T22:37:17.1702946+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -64,6 +64,7 @@ No fixes recorded yet.
 - 2026-12-02T15:40:37.8618553+05:00 — Checks: tsc, 9 vitest tests, env-agnostic cdk synth, biome, YAML parse. Codex review: one real issue (preview cleanup on spot), fixed; preview and PR e2e kept on spot by choice.
 - 2026-12-02T15:40:39.9351568+05:00 — Open: Sami picks the AWS account and alert email; owner approval for the new CDK libraries; not pushed, no PR.
 - 2026-12-02T16:16:32.5915496+05:00 — On hold 2026-12-02: owner said the migration is not happening now. Branch ci/aws-runners kept locally, unpushed.
+- 2026-12-17T22:37:17.1702946+05:00 — Still on hold. Checked 2026-12-17: branch ci/aws-runners and its worktree no longer exist in the local repo or on origin, so the built stack is not recoverable from git here.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
