@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-231",
   "title": "Z360 video limit issue - billing",
-  "status": "in_progress",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "fix/thecmo-231-media-key-alert",
   "worktree": "/home/hems/projects/marzigo/.worktrees/thecmo-231",
   "claimId": "2686103e-1581-474d-8d3f-8a1c910a3d63",
   "startedAt": "2026-12-11T14:41:48.1594306+05:00",
-  "updatedAt": "2026-12-11T14:42:29.3395937+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-17T22:37:07.1740986+05:00",
+  "completedAt": "2026-12-17T22:37:07.1740986+05:00",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Matches are keyword hits; THECMO-205 is the Zernio balance, this is Marzigo's own OpenRouter key spending cap",
@@ -61,6 +61,7 @@ No fixes recorded yet.
 <!-- engineering-memory:progress:start -->
 - 2026-12-11T14:41:48.1594306+05:00 — Task claimed.
 - 2026-12-11T14:42:11.9008214+05:00 — Root cause found in code and ticket description written; handed to billing for the top-up; code follow-up not started and no branch created.
+- 2026-12-17T22:37:07.1740986+05:00 — Task closed as completed: Investigation only, top-up handed to billing; the proposed team alert was never started and has no branch.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
