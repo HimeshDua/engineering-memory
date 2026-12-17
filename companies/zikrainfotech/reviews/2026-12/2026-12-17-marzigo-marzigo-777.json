@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "repo": "marzigo/marzigo",
+  "number": 777,
+  "reviewedOn": "2026-12-17",
+  "rounds": 2,
+  "title": "THECMO 261 - Add a rule: no agent attribution in git",
+  "url": "https://github.com/marzigo/marzigo/pull/777",
+  "author": {
+    "login": "Maryam14-git",
+    "name": ""
+  },
+  "verdict": "approve",
+  "findings": 0,
+  "posted": true,
+  "note": "Re-review: all 3 fixed in 691d2a1"
+}
