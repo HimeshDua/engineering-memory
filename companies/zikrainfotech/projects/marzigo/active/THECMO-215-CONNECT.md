@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/zernio-v2-connect-16db70",
   "claimId": "434d6c0e-6dc9-43c9-a019-1bdd4f9d8016",
   "startedAt": "2026-12-17T17:25:24.8376542+05:00",
-  "updatedAt": "2026-12-17T19:57:09.3020732+05:00",
+  "updatedAt": "2026-12-17T17:33:10Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -20,11 +20,11 @@
     "provider": "github",
     "id": "786",
     "url": "https://github.com/marzigo/marzigo/pull/786",
-    "state": "draft",
-    "isDraft": true,
+    "state": "open",
+    "isDraft": false,
     "sourceBranch": "feat/zernio-v2-c-connect",
     "title": "THECMO-215 (4): Zernio v2 connect, accounts and files",
-    "updatedAt": "2026-12-17T14:45:27Z",
+    "updatedAt": "2026-12-17T17:33:10Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -78,6 +78,7 @@ No fixes recorded yet.
 - 2026-12-17T18:53:51.6068818+05:00 — Merged origin/main (D1205 parking, THECMO-288); disconnect unparks first on v2; head d91516ed8, not pushed
 - 2026-12-17T19:20:39.0336045+05:00 — PR 786 opened; Sonnet review fixes pushed (pick tenancy, lost pick reply, createProfile recovery, decisions renumbered D1219 to D1224); head c501ef5b7
 - 2026-12-17T19:57:09.3020732+05:00 — Checks run: turbo typecheck 20 of 20; adapters 1774 tests; apps/app social 189, connections 42, drive-accounts 19; jobs zernio and connect-cleanup 29; pnpm contracts no drift; biome clean. e2e not run locally.,Sonnet review: 6 findings fixed (pick tenancy by profile, lost pick reply recovery, createProfile recovery, D1213 and D1210 wording, decisions renumbered D1219 to D1224),Handoff: draft PR 786 head 37470ae22 after merging main; waits for PR 785 to merge, then merge main again (shared fake and routes.ts), rerun checks, push once. Parent session marks ready and merges.
+- 2026-12-17T22:33:20.0266349+05:00 — PR 786 is ready; the parent session merges it on Himesh's yes,Main moved 4 times (PRs 787 to 790) and caused docs-only conflicts in decisions.md and progress.md, resolved by keeping both sides,e2e failed once on head 33e1e250c in sign-in setup and Library large-video; both are outside this PR (no tests changed, no Zernio or connect files involved) and the same code passed on f9d1435b6,MCP Inspector failed once on head 1a815dfcd at the sign-in test 'the signed-in person has no business'; reported by the parent session as outside this PR (sign-up does not call Zernio) and passed on 3 earlier heads,Main merged again with PR 781 (setup flow, no conflicts); new head 087fecd6c is on a full CI run
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
