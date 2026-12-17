@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-273",
   "title": "Make the first business setup flow short and clear",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "feat/thecmo-273-setup-flow",
   "worktree": "/home/hems/Projects/marzigo/.worktrees/setup-flow",
   "claimId": "3ad811b7-cabc-4423-b189-8b2ec917a403",
   "startedAt": "2026-12-17T14:18:25.3462083+05:00",
-  "updatedAt": "2026-12-17T14:02:31Z",
-  "completedAt": null,
+  "updatedAt": "2026-12-17T17:31:56Z",
+  "completedAt": "2026-12-17T17:31:56Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Matches are keyword and branch-name hits; no open PR or active task changes the getting-started flow, funnel tracking or connect-your-AI step",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "781",
     "url": "https://github.com/marzigo/marzigo/pull/781",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "feat/thecmo-273-setup-flow",
     "title": "THECMO-273: Make the first business setup flow short and clear",
-    "updatedAt": "2026-12-17T14:02:31Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-17T17:31:58Z",
+    "mergedAt": "2026-12-17T17:31:56Z",
+    "closedAt": "2026-12-17T17:31:56Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -70,6 +70,8 @@ No fixes recorded yet.
 - Web unit 816 pass; tsc web, app, app test, tests pass; biome clean on changed files,e2e local serial: home, onboarding, auth, account, add-business, always-on, shell, audit-step, first-report all pass (90 tests over two runs; one 429 rate limit retried),Two Opus high code reviews and one browser walk; 25 findings fixed in fix round 1, 6 left as follow-ups
 - Round 2: web vitest 823 pass, app checklist and credit tests 21 pass, web and tests tsc pass,Round 2 local e2e serial with rate_limit cleared per area: home 6, onboarding 5, shell 54, account 25, auth 24 all pass,Browser: grow cover keeps the mint fill, starts at 18px radius, reaches full window, lands on the audit; goal tiles match the artifact,Opus high review found 7 defects (1 P1 invisible grow); all fixed and rechecked
 - Round 2: tsc web/core/app/db/tests pass; vitest web 825, core auth 33, core audit 149, checklist 9, db 140; local e2e auth 23, add-business 8, home 6, onboarding 4, always-on 3, meta-ad-source 2, shell 55 (switcher invite test passes alone; 429 when last in area),Round 2 Opus high review: no P1, 3 P2 and 5 P3, all fixed; browser walk of local sign-up to Getting started
+- Connected AIs polish and main merge 8e7b95d44: tsc core, app, web ok; web tests 94 passed; local e2e home 6, account 26 passed; browser check light 1280 and dark 375
+- PR 781 CI on ce5aba06e all green: check 14m24s, Preview, MCP Inspector, e2e 11m23s; Deploy to staging and Proof skipped by design
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -77,6 +79,8 @@ No fixes recorded yet.
 - 2026-12-17T14:18:25.3462083+05:00 — Task claimed.
 - 2026-12-17T14:18:26.0966125+05:00 — Unplanned: not tied to a project goal
 - 2026-12-17T16:28:09.0296319+05:00 — Round 2 built locally on feat/thecmo-273-setup-flow (HEAD ce84ea76e), not pushed; awaiting owner review before draft PR
+- 2026-12-17T22:32:16.5909993+05:00 — PR 781 merged into main by Himesh as merge commit 906233ad9 after all checks green
+- 2026-12-17T17:31:56Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -109,6 +113,7 @@ Review artifact (approved): https://claude.ai/artifact/NK4FeMqvyjuEo1A8oe66nS
 **After setup**
 - Once this person's own AI is connected and the audit is saved, Getting started leaves the sidebar and the command menu, and home opens Activity. The decision is made on entry, so nobody is moved off the page mid-visit.
 - Settings, Your profile has "Your AI apps" with "Set up another AI".
+- "Your connected AIs" on Getting started and "Your AI apps" in Settings say "These work in every business you belong to." Connections are per person (D800), so owners saw the same list in every business with no hint why. The list is one ringed card with dividers, a "Connected <date>" line per row and Disconnect on Getting started. An app connected twice gets a note to disconnect the one no longer used (`apps/web/src/lib/ai-apps.ts`). "Main tools" is gone; "Every tool" shows only for a full connection.
 
 **Drop-off tracking (D1204)**
 - PostHog setup events from `trackSetup`, now starting with `setup_business_named`. Properties are an allow-list: ids, yes or no, and whole numbers only.
@@ -134,6 +139,7 @@ Release note: `changes/feat-thecmo-273-setup-flow.md`.
 - Local e2e, one area at a time with the local sign-in limit cleared between areas: auth 23, add-business 8, home 6, onboarding 4, connector always-on 3, landing meta-ad-source 2, shell 55, all passed.
 - Browser: signed up locally, the code went straight to "You are in" with the domain guess, a typed name was saved and shown in the switcher, and the grow landed on Getting started.
 - Opus review of this round: no blockers; all 8 findings fixed.
+- After the connected AIs change and the merge of main: typecheck core, app and web pass; web tests for getting started, auth and settings 94 passed; local e2e home 6 and account 26 passed; browser check of both lists with three sample connections at 1280 px light and 375 px dark, no sideways scroll.
 
 Not checked: a real Claude, ChatGPT or Gemini connection, and production.
 
@@ -144,6 +150,7 @@ Not checked: a real Claude, ChatGPT or Gemini connection, and production.
 - The banner's example post is a spring facial for every business (already on main).
 - "Welcome" breaks mid-word at about 800 px wide (already on main).
 - "Your setup: Your AI, Not yet" shows when the AI connected only through an API key.
+- A "last used" date per AI connection, so an owner can tell two rows of the same app apart. Needs server work.
 
 ## Spec questions
 
@@ -151,10 +158,10 @@ Not checked: a real Claude, ChatGPT or Gemini connection, and production.
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1800100623&installation_model_id=444514&pr_number=781&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F781&variant=show_it_working&signature=e758f1012c771b1d34698e9ebccfce7e6c1b90133269a60bcf102108e85a5e53"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-light.svg"><img alt="Show it working" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark-3x.png" width="140" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/781?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
 <!-- /codesmith:footer -->
+
 
 <!-- engineering-memory:change-description:end -->
