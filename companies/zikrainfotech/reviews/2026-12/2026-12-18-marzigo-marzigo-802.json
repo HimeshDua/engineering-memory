@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "repo": "marzigo/marzigo",
+  "number": 802,
+  "reviewedOn": "2026-12-18",
+  "rounds": 1,
+  "title": "THECMO 286 p2: Date range filters on Library and Memory",
+  "url": "https://github.com/marzigo/marzigo/pull/802",
+  "author": {
+    "login": "Maryam14-git",
+    "name": ""
+  },
+  "verdict": "approve",
+  "posted": false,
+  "note": "Backfilled 2026-12-18; Himesh confirmed the review; merged by Himesh; findings not recorded"
+}
