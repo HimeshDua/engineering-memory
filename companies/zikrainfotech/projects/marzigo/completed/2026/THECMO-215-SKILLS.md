@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-215-SKILLS",
   "title": "Zernio v2: move 5 skills off v1 operations and Reddit research",
-  "status": "in_progress",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "claude/silly-lehmann-e99a33",
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/silly-lehmann-e99a33",
   "claimId": "dd8b5cb2-8222-4b29-b040-0a0eeeb47182",
   "startedAt": "2026-12-18T13:49:54.8374969+05:00",
-  "updatedAt": "2026-12-18T15:09:18.2195842+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-18T15:09:45.6318975+05:00",
+  "completedAt": "2026-12-18T15:09:45.6318975+05:00",
   "fixCount": 6,
   "relatedTaskIds": [],
   "overlapDecision": "skills only; no adapter or zernio.run code",
@@ -75,6 +75,7 @@ Not established yet.
 - 2026-12-18T14:42:22.4145957+05:00 — Task resumed.
 - 2026-12-18T14:42:48.3605230+05:00 — Draft PR 800 opened, head feat/zernio-v2-skills, same commits as local branch claude/silly-lehmann-e99a33. set-change refused: the record's branch is the local name.
 - 2026-12-18T15:09:18.2195842+05:00 — PR 800 (feat/zernio-v2-skills) merged to main at c93467e67 with every check green on c7740e316.
+- 2026-12-18T15:09:45.6318975+05:00 — Task closed as completed: PR 800 merged to main at c93467e67; the record could not link it because the PR head feat/zernio-v2-skills differs from the recorded session branch
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
