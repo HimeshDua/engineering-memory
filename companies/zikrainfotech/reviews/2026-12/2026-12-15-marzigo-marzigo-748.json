@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "repo": "marzigo/marzigo",
+  "number": 748,
+  "reviewedOn": "2026-12-15",
+  "rounds": 1,
+  "title": "Fix the empty strip after the Activity sheet closes",
+  "url": "https://github.com/marzigo/marzigo/pull/748",
+  "author": {
+    "login": "Maryam14-git",
+    "name": ""
+  },
+  "verdict": "comment",
+  "findings": 3,
+  "posted": true,
+  "note": "Backfilled 2026-12-18 from Himesh's posted PR comment"
+}
