@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/zernio-v2-settle-cleanup-478833",
   "claimId": "ee4d4121-3e0e-4403-8fdb-5d4baea7e9bd",
   "startedAt": "2026-12-18T15:20:38.0423215+05:00",
-  "updatedAt": "2026-12-18T15:34:37.3785105+05:00",
+  "updatedAt": "2026-12-18T17:34:10.7594068+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -20,11 +20,11 @@
     "provider": "github",
     "id": "803",
     "url": "https://github.com/marzigo/marzigo/pull/803",
-    "state": "draft",
-    "isDraft": true,
+    "state": "open",
+    "isDraft": false,
     "sourceBranch": "feat/zernio-v2-settle-cleanup",
     "title": "THECMO-291 (C): remove the Zernio v1 settle fallback",
-    "updatedAt": "2026-12-18T10:33:24Z",
+    "updatedAt": "2026-12-18T12:28:03Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -74,10 +74,13 @@ No fixes recorded yet.
 - 2026-12-18T15:20:38.6886841+05:00 — Serves goal G4: Move every Zernio call from API v1 to v2
 - 2026-12-18T15:20:47.4219732+05:00 — Task rebound: Session worktree exists; planned path was never created
 - 2026-12-18T15:34:37.3785105+05:00 — Change-request branch mismatch accepted: Local branch renamed to feat/zernio-v2-settle-cleanup before the first push
+- 2026-12-18T17:34:10.7594068+05:00 — #803 stacked on #805 and #804, both merged; main merged in at 9601e8dae,Marked ready; check job, Preview, MCP Inspector and e2e all pass on 9601e8dae,Merge on or after 2026-12-23 only, after Himesh runs the production count query in the PR body and gets 0
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
+Stacked on #805 (which is stacked on #804). Merge #804, then #805, then this one, on or after 2026-12-23.
+
 **Merge on or after 2026-12-23 only**, after the production query below answers 0.
 
 ## What changed
@@ -119,4 +122,5 @@ Rows made by a v2 create carry `zernio_api = "v2"` in `args_json` and have the k
 
 <!-- codesmith:autofix:disabled -->
 <!-- /codesmith:footer -->
+
 <!-- engineering-memory:change-description:end -->
