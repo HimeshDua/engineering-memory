@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-291-WEBHOOK",
   "title": "Zernio v2 webhook handles ad account status and truncated balance events",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "claude/zernio-v2-webhook-gaps-cdba14",
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/zernio-v2-webhook-gaps-cdba14",
   "claimId": "c6160a75-028c-42bc-b711-7b6a18212e10",
   "startedAt": "2026-12-18T15:21:24.5311731+05:00",
-  "updatedAt": "2026-12-18T11:12:13Z",
-  "completedAt": null,
+  "updatedAt": "2026-12-18T12:22:37Z",
+  "completedAt": "2026-12-18T12:22:37Z",
   "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "PR B of THECMO-291 wave 3 part 2: webhook-v2 gaps only; PR A (THECMO-291-GUARD) and PR C touch other files",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "805",
     "url": "https://github.com/marzigo/marzigo/pull/805",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "feat/zernio-v2-webhook-gaps",
     "title": "THECMO-291 (B): v2 webhook handles ad account status and truncated balance events",
-    "updatedAt": "2026-12-18T11:12:13Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-18T12:22:40Z",
+    "mergedAt": "2026-12-18T12:22:37Z",
+    "closedAt": "2026-12-18T12:22:37Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -77,6 +77,7 @@ v2's AdAccount carries no connection or profile id and its status is the platfor
 - 2026-12-18T15:59:29.5725385+05:00 — Merged origin/main (PR 801), pushed feat/zernio-v2-webhook-gaps, opened draft PR 805 at head 85a2d59a1; parent session watches CI
 - 2026-12-18T16:04:20.9429180+05:00 — Stacked PR 805 on PR 804 by merging origin/feat/zernio-v2-guard (no conflicts); head 428939d70; merge order 804, 805, 803
 - 2026-12-18T16:12:22.5796830+05:00 — Review fixes on PR 805: each ad account copy runs on its own and the delivery answers 503 after the others ran; an unknown previous status is unmapped only before active, else told with no previous. Merged main; head db9ede18d.,Checks: tsc adapters, core, app, catalog (src and test); catalog guard 7; adapters webhook and ad events 100; core ad events 37; app webhook files 10 files 438.
+- 2026-12-18T12:22:37Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
