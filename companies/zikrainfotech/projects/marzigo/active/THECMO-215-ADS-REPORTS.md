@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/zernio-v2-ads-reports-4a7d27",
   "claimId": "7ba6426b-a82e-4621-b158-ce65998555fe",
   "startedAt": "2026-12-18T00:18:03.7327586+05:00",
-  "updatedAt": "2026-12-18T01:56:11.1713767+05:00",
+  "updatedAt": "2026-12-18T13:49:33.0366774+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": true,
     "sourceBranch": "feat/zernio-v2-f-ads-reports",
     "title": "THECMO-215 (6): Zernio v2 ads reports, lead forms, conversions and commerce",
-    "updatedAt": "2026-12-17T20:45:02Z",
+    "updatedAt": "2026-12-18T08:32:10Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -80,6 +80,7 @@ No fixes recorded yet.
 - 2026-12-18T00:18:03.7327586+05:00 — Task claimed.
 - 2026-12-18T00:18:04.5930932+05:00 — Serves goal G4: Move every Zernio call from API v1 to v2
 - 2026-12-18T00:18:08.1352236+05:00 — Task rebound: Desktop session worktree; claimed with a never-created planned path first
+- 2026-12-18T13:49:33.0366774+05:00 — Merged origin/main (after 796) at 181d1b2af; ads-insight, shared fake and docs conflicts resolved, affected tests pass, pushed
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -128,6 +129,8 @@ v2's campaign list has no channel type, so `isPerformanceMax` (`apps/app/src/too
 
 ## Follow-ups
 - Wave 3: `zernio-run/*` and `spec.ts` still name v1 operation strings.
+- The campaign tree reads page N by following N cursors, so a full 20-page read costs about 210 calls (P(P+1)/2). A cursor-passing or single-walk reader would cut it; the callers are in `apps/app/src/tools/ads.ts`.
+- Old daily rows with no ad account are kept in an ad account's timeline (dropping them would under-report a single account); a connection with two ad accounts and such rows could count one day twice.
 
 <!-- codesmith:footer -->
 ---
@@ -136,4 +139,5 @@ v2's campaign list has no channel type, so `isPerformanceMax` (`apps/app/src/too
 
 <!-- codesmith:autofix:disabled -->
 <!-- /codesmith:footer -->
+
 <!-- engineering-memory:change-description:end -->
