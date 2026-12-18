@@ -10,7 +10,17 @@
 - Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/zernio-v2-zernio-run-0ea511`
 - Change request: github #799 (draft): https://github.com/marzigo/marzigo/pull/799
 - Fixes recorded: 1
-- Updated: 2026-12-18T13:32:18.3504868+05:00
+- Updated: 2026-12-18T08:37:02Z
+
+## CHATGPT-ADS-UTM: UTM tags on ads Marzigo creates
+
+- Status: Change Open
+- Related tasks: None
+- Branch: `feat/chatgpt-ads-utm`
+- Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/clever-lehmann-8ca476`
+- Change request: github #793 (open): https://github.com/marzigo/marzigo/pull/793
+- Fixes recorded: 0
+- Updated: 2026-12-18T08:36:14Z
 
 ## THECMO-215-ADS-REPORTS: Zernio v2: ads reports, lead forms, conversions, commerce
 
@@ -21,26 +31,6 @@
 - Change request: github #797 (draft): https://github.com/marzigo/marzigo/pull/797
 - Fixes recorded: 0
 - Updated: 2026-12-18T08:32:10Z
-
-## CHATGPT-ADS-UTM: UTM tags on ads Marzigo creates
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `feat/chatgpt-ads-utm`
-- Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/clever-lehmann-8ca476`
-- Change request: github #793 (open): https://github.com/marzigo/marzigo/pull/793
-- Fixes recorded: 0
-- Updated: 2026-12-18T08:31:35Z
-
-## THECMO-215-ADS-CREATE: Zernio v2 ad create, boost, ads connect and product sets
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `feat/zernio-v2-ads-create`
-- Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/zernio-v2-ads-create-49418c`
-- Change request: github #796 (open): https://github.com/marzigo/marzigo/pull/796
-- Fixes recorded: 1
-- Updated: 2026-12-18T08:30:52Z
 
 ## THECMO-215-ANALYTICS: Zernio v2: analytics, Google data, Business Profile, CRM, calendar, research
 

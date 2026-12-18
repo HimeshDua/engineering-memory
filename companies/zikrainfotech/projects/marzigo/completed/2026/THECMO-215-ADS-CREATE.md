@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-215-ADS-CREATE",
   "title": "Zernio v2 ad create, boost, ads connect and product sets",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "feat/zernio-v2-ads-create",
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/zernio-v2-ads-create-49418c",
   "claimId": "05dca854-6ca1-46d5-9904-b70cd70247a1",
   "startedAt": "2026-12-18T00:17:08.1317375+05:00",
-  "updatedAt": "2026-12-17T20:44:58Z",
-  "completedAt": null,
+  "updatedAt": "2026-12-18T08:39:55Z",
+  "completedAt": "2026-12-18T08:39:55Z",
   "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "Wave 2 group 1 of THECMO-215: ad create, boost, ads connect and product sets files only; sibling sessions own reports/analytics; merged groups are done",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "796",
     "url": "https://github.com/marzigo/marzigo/pull/796",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "feat/zernio-v2-ads-create",
     "title": "THECMO-215 (5): Zernio v2 ad create, boost, ads connect and product sets",
-    "updatedAt": "2026-12-17T20:44:58Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-18T08:39:58Z",
+    "mergedAt": "2026-12-18T08:39:55Z",
+    "closedAt": "2026-12-18T08:39:56Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -74,6 +74,8 @@ Not established yet.
 - 2026-12-18T00:17:08.9077801+05:00 — Serves goal G4: Move every Zernio call from API v1 to v2
 - 2026-12-18T00:17:14.5519583+05:00 — Task rebound: Desktop session worktree is the working path; planned path never created
 - 2026-12-18T01:14:23.4087113+05:00 — Local commits done and checks green; waiting for parent session and Himesh to push and open the PR
+- 2026-12-18T13:40:06.9020838+05:00 — PR 796 merged to main at 8a38ac5f9 with every check green
+- 2026-12-18T08:39:55Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -145,7 +147,6 @@ These need a real Zernio account and cannot run in CI.
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1800132298&installation_model_id=444514&pr_number=796&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F796&variant=prove_it_works&signature=a720714d5bdc0252418d02a3b5b2cfdddb011196baec3daf5bd0657cf2fcbef2"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-light.svg"><img alt="Prove it works" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark-3x.png" width="129" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/796?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
