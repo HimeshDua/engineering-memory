@@ -3,7 +3,7 @@
   "repo": "marzigo/marzigo",
   "number": 810,
   "reviewedOn": "2026-12-18",
-  "rounds": 1,
+  "rounds": 2,
   "title": "Simplify the OAuth consent screen",
   "url": "https://github.com/marzigo/marzigo/pull/810",
   "author": {
@@ -12,5 +12,5 @@
   },
   "verdict": "changes",
   "findings": 3,
-  "posted": false
+  "posted": true
 }
