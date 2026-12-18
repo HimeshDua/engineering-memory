@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-215-ANALYTICS",
   "title": "Zernio v2: analytics, Google data, Business Profile, CRM, calendar, research",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "feat/zernio-v2-d-analytics",
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/zernio-v2-analytics-a11a0e",
   "claimId": "db3c789e-5032-4080-972f-7e00c68f00e5",
   "startedAt": "2026-12-18T00:17:35.6373920+05:00",
-  "updatedAt": "2026-12-18T13:47:29.0347934+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-18T09:02:21Z",
+  "completedAt": "2026-12-18T09:02:21Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Sibling group of THECMO-215 (wave 2): analytics, Google data, Business Profile, CRM, calendar, research; other groups own different adapter files",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "795",
     "url": "https://github.com/marzigo/marzigo/pull/795",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "feat/zernio-v2-d-analytics",
     "title": "THECMO-215 (7): Zernio v2 analytics, Google data, CRM, calendar and research",
-    "updatedAt": "2026-12-17T21:52:57Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-18T09:02:24Z",
+    "mergedAt": "2026-12-18T09:02:21Z",
+    "closedAt": "2026-12-18T09:02:21Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -74,6 +74,8 @@ No fixes recorded yet.
 - 2026-12-18T00:17:36.3876817+05:00 — Serves goal G4: Move every Zernio call from API v1 to v2
 - 2026-12-18T00:17:43.4656893+05:00 — Task rebound: Session worktree replaces the planned path that was never created
 - 2026-12-18T13:47:29.0347934+05:00 — Work sits under ProjectOS ticket THECMO-291 Complete Migration of Zernio from v1 to v2 (PR titles keep THECMO-215),Merged main after PR 796 into the branch (head dfd978dec); PR 795 check job passed on b72c4fb96,The parent marks PR 795 ready once its check job passes and merges it when fully green (Himesh approved); PR 799 updates the Business Profile fake after PR 795 merges
+- 2026-12-18T14:02:33.5487276+05:00 — PR 795 merged to main at c1809ee10 with every check green on dfd978dec (check job, Preview, MCP Inspector, e2e)
+- 2026-12-18T09:02:21Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -142,7 +144,6 @@ None. No price or rate card change.
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1800132296&installation_model_id=444514&pr_number=795&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F795&variant=show_it_working&signature=296b861fd5fdd4f67d55f1dc02a887005a9b9a25b0ba53eb2ce75ed3373b5c05"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-light.svg"><img alt="Show it working" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark-3x.png" width="140" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/795?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->

@@ -62,16 +62,6 @@
 - Fixes recorded: 1
 - Updated: 2026-12-18T13:48:34.4799440+05:00
 
-## THECMO-215-ANALYTICS: Zernio v2: analytics, Google data, Business Profile, CRM, calendar, research
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `feat/zernio-v2-d-analytics`
-- Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/zernio-v2-analytics-a11a0e`
-- Change request: github #795 (draft): https://github.com/marzigo/marzigo/pull/795
-- Fixes recorded: 0
-- Updated: 2026-12-18T08:41:26Z
-
 ## SITE-PUBLISH-RATE-LIMIT: Site publish: rate limit is not a missing picture; prove large drafts by pages
 
 - Status: In Progress
