@@ -11,9 +11,9 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/zernio-v2-guard",
   "claimId": "4fae67aa-db38-41fd-9c39-2297370210c0",
   "startedAt": "2026-12-18T15:19:31.2161521+05:00",
-  "updatedAt": "2026-12-18T15:36:39.1768021+05:00",
+  "updatedAt": "2026-12-18T15:42:37.5048869+05:00",
   "completedAt": null,
-  "fixCount": 4,
+  "fixCount": 5,
   "relatedTaskIds": [],
   "overlapDecision": "Open PRs 792 to 802 are date filters, site publish and ChatGPT ads; none touch Zernio v1 paths. PR A of the wave 3 plan; B and C touch other files.",
   "changeRequest": null
@@ -42,6 +42,7 @@ PR 799 moved zernio.run to the v2 spec but left the catalog tool text (packages/
 - D1275: tool examples are GET /v2/metrics/posts, GET /v2/accounts/{accountId}/locations/{locationId}, GET /v2/reviews and GET /v2/comments, each checked with offered() against the saved v2 spec; GET /v2/posts/{postId} rejected (not offered, no scope).
 - D1276: guard in packages/catalog/test (Node env) with four rules (v1 path in a Zernio file, v1 host, v1 settle lookup, v1 webhook) over apps, packages and scripts; nine allowed files tied to PR C, D or E; stale entries fail too; turbo inputs added so the CI cache never skips it.
 - Allowlist grew beyond the kickoff five: settle.ts, routes.ts and twin.ts hold no /v1/ path, so the guard also tracks the settle lookup and v1 webhook markers; added adapters/zernio/index.ts (C), adapters/zernio/webhook.ts and scripts/replay-webhook.ts (D), scripts/zernio-ownership-check.ts (E).
+- D1277: MCP Inspector step 3b14 zernio_run probes use the v2 operations of the app test "a business with no Zernio account" and accept /app/connections/social (D657); Previews still answer not_set_up.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -50,6 +51,7 @@ PR 799 moved zernio.run to the v2 spec but left the catalog tool text (packages/
 2. Fix 2: guard test packages/catalog/test/zernio-v1-guard.test.ts plus turbo.json inputs for @cmo/catalog#test.
 3. Fix 3: comments in 11 files that named v1 paths now name the v2 call or say v1 in words (comments only).
 4. Fix 4 (review): scan roots and @cmo/catalog#test turbo inputs are one list, checked by a test; the path rule also matches /v1 before $ or ?.
+5. Fix 5 (parent ask): scripts/mcp-inspector-check.sh 3b14 probes moved from v1 names to v2 operations; no-account check reads /app/connections/social.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -63,6 +65,7 @@ PR 799 moved zernio.run to the v2 spec but left the catalog tool text (packages/
 - Catalog vitest 21 files 1913 tests pass; contracts vitest 2 files 16 tests pass; generate.ts reports no drift; tsc --noEmit passes for catalog, adapters, db, core, app; Biome clean on all changed files.
 - Independent Sonnet review: no correctness issue; three low gaps, two fixed (regex terminators, turbo inputs vs scan roots), one documented in D1276 (mcp-inspector-check.sh is a test script and not read).
 - After the review fixes: guard 7/7, a planted v1 call in apps/app/src fails it with file and line; catalog 21 files 1914 tests pass; catalog tsc and Biome clean.
+- Inspector 3b14: bash -n passes; its node check run on sample answers passes not_set_up and the social link, fails the old zernio link and not_found; app test "a business with no Zernio account" 1 passed; guard 7/7.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -72,6 +75,7 @@ PR 799 moved zernio.run to the v2 spec but left the catalog tool text (packages/
 - 2026-12-18T15:19:49.5049724+05:00 — Task rebound: Session worktree created by the app; planned path never created
 - 2026-12-18T15:33:29.3025499+05:00 — Four local commits on feat/zernio-v2-guard; not pushed, no PR until the parent session relays the approval.
 - 2026-12-18T15:36:39.1768021+05:00 — Handoff: five local commits on feat/zernio-v2-guard, not pushed. PR body draft in the parent session notes folder (pr-body-thecmo-291-a.md). Push and draft PR wait for the parent to relay Himesh approval.
+- 2026-12-18T15:42:37.5048869+05:00 — Handoff: six local commits, head d07502454, not pushed. Steps 3b7 and 3b8 of the inspector still expect /app/connections/zernio (reported, not changed).
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
