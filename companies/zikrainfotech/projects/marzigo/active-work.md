@@ -9,8 +9,18 @@
 - Branch: `claude/silly-lehmann-e99a33`
 - Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/silly-lehmann-e99a33`
 - Change request: Not opened
-- Fixes recorded: 0
-- Updated: 2026-12-18T13:50:25.3944418+05:00
+- Fixes recorded: 6
+- Updated: 2026-12-18T13:52:02.9105048+05:00
+
+## THECMO-215-ZERNIO-RUN: Zernio v2 zernio.run, spec loader and spend rules
+
+- Status: Change Open
+- Related tasks: None
+- Branch: `feat/zernio-v2-zernio-run`
+- Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/zernio-v2-zernio-run-0ea511`
+- Change request: github #799 (draft): https://github.com/marzigo/marzigo/pull/799
+- Fixes recorded: 1
+- Updated: 2026-12-18T08:52:00Z
 
 ## THECMO-215-ADS-REPORTS: Zernio v2: ads reports, lead forms, conversions, commerce
 
@@ -51,16 +61,6 @@
 - Change request: github #793 (open): https://github.com/marzigo/marzigo/pull/793
 - Fixes recorded: 1
 - Updated: 2026-12-18T13:48:34.4799440+05:00
-
-## THECMO-215-ZERNIO-RUN: Zernio v2 zernio.run, spec loader and spend rules
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `feat/zernio-v2-zernio-run`
-- Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/zernio-v2-zernio-run-0ea511`
-- Change request: github #799 (draft): https://github.com/marzigo/marzigo/pull/799
-- Fixes recorded: 1
-- Updated: 2026-12-18T13:47:37.5743305+05:00
 
 ## THECMO-215-ANALYTICS: Zernio v2: analytics, Google data, Business Profile, CRM, calendar, research
 
