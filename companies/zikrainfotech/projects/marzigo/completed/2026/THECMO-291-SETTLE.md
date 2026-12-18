@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-291-SETTLE",
   "title": "THECMO-291 (C): remove the Zernio v1 settle fallback",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "claude/zernio-v2-settle-cleanup-478833",
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/zernio-v2-settle-cleanup-478833",
   "claimId": "ee4d4121-3e0e-4403-8fdb-5d4baea7e9bd",
   "startedAt": "2026-12-18T15:20:38.0423215+05:00",
-  "updatedAt": "2026-12-18T17:34:10.7594068+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-18T12:39:30Z",
+  "completedAt": "2026-12-18T12:39:30Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Earlier THECMO-215 tasks moved features to v2; this removes only the v1 settle fallback, a separate unit (wave 3 PR C)",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "803",
     "url": "https://github.com/marzigo/marzigo/pull/803",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "feat/zernio-v2-settle-cleanup",
     "title": "THECMO-291 (C): remove the Zernio v1 settle fallback",
-    "updatedAt": "2026-12-18T12:28:03Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-18T12:39:32Z",
+    "mergedAt": "2026-12-18T12:39:30Z",
+    "closedAt": "2026-12-18T12:39:30Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -75,6 +75,7 @@ No fixes recorded yet.
 - 2026-12-18T15:20:47.4219732+05:00 — Task rebound: Session worktree exists; planned path was never created
 - 2026-12-18T15:34:37.3785105+05:00 — Change-request branch mismatch accepted: Local branch renamed to feat/zernio-v2-settle-cleanup before the first push
 - 2026-12-18T17:34:10.7594068+05:00 — #803 stacked on #805 and #804, both merged; main merged in at 9601e8dae,Marked ready; check job, Preview, MCP Inspector and e2e all pass on 9601e8dae,Merge on or after 2026-12-23 only, after Himesh runs the production count query in the PR body and gets 0
+- 2026-12-18T12:39:30Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -117,7 +118,6 @@ Rows made by a v2 create carry `zernio_api = "v2"` in `args_json` and have the k
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1800182004&installation_model_id=444514&pr_number=803&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F803&variant=show_it_working&signature=f9c7dcb9860aabc2e2d30064218b394e3fb44df3645c8e86e07309033f4ee08b"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-light.svg"><img alt="Show it working" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark-3x.png" width="140" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/803?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
