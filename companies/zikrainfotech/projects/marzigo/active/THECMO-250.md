@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/landing-medspa/.tmp/wt-dfs-skills",
   "claimId": "0a1bc274-1426-4b83-9844-de717bd9c512",
   "startedAt": "2026-12-18T21:37:25.6813221+05:00",
-  "updatedAt": "2026-12-18T22:06:33.2002232+05:00",
+  "updatedAt": "2026-12-18T22:12:30.7225729+05:00",
   "completedAt": null,
   "fixCount": 7,
   "relatedTaskIds": [],
@@ -81,6 +81,8 @@ The skills predate the data the tools already read; gap rows, backlink gap targe
 - vitest: adapters dataforseo 64/64; app dataforseo, site-root and ai-visibility 158/158; core visibility 32/32; core skills 68/68; skills build 82/82; catalog 1914/1914 (tool agent run)
 - skills build 117 skills; offline evals 1115/1115; routing 498/498
 - After review fixes: app dataforseo and site-root 123/123; adapters 64/64; tsc clean for adapters, app, app tests, testing; skills build --check up to date; evals 1115/1115; routing 498/498; contracts no drift; docs check ok
+- Not run: pnpm check (full suite, CI runs it); catalog 1914/1914 is from the tool agent before the review fixes; no test yet for the followed share when a row has no link count
+- Field names checked against docs.dataforseo.com domain_intersection page: referring_links_attributes lists only attributes that occur; Labs cpc order path matches DataForSEO's own notes
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -88,6 +90,10 @@ The skills predate the data the tools already read; gap rows, backlink gap targe
 - 2026-12-18T21:37:25.6813221+05:00 — Task claimed.
 - 2026-12-18T21:37:28.2557863+05:00 — Serves goal G2: Make SEO results accurate
 - 2026-12-18T22:05:54.8541817+05:00 — Draft PR 815 opened with both commits; plan updates and 3 spec questions in the body; merge not asked
+- 2026-12-18T22:12:20.6197768+05:00 — Handoff: PR 815 is a draft on 2 commits (56d781664, 8cf463ad6); check job pending, mergeable; Auto-fix off and offered; not merged and merge not asked
+- 2026-12-18T22:12:23.6510869+05:00 — Open owner calls in the PR: AI volume price gap (seo.ai_mentions vs seo.data_run), 6 percent click share at position 5, a status word for a 3+ place rise outside the top 20
+- 2026-12-18T22:12:27.0167999+05:00 — Next: when the draft check is green, mark ready (Preview, MCP Inspector, e2e); follow-ups: one live domain_intersection reply, one live Labs gap with cpc > 0, a test for the followed-share guard
+- 2026-12-18T22:12:30.7225729+05:00 — Record note: the first Decisions item is a garbled duplicate of D1300 to D1303 from a failed multi-value call; the CLI cannot remove items
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
