@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "CHATGPT-ADS-BEFORE-AFTER",
   "title": "ChatGPT ads show before and after on ad edits",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "feat/chatgpt-ads-before-after",
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/objective-sinoussi-4c9208",
   "claimId": "d7f45eb9-ff52-4f6a-8284-8c3384915f70",
   "startedAt": "2026-12-17T22:28:33.4509745+05:00",
-  "updatedAt": "2026-12-18T13:49:23.2880610+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-18T12:27:52Z",
+  "completedAt": "2026-12-18T12:27:52Z",
   "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "Plan B of goal 3: ads.edit before/after preview rows only; budget (plan A) and UTM (plan C) run in sibling sessions",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "798",
     "url": "https://github.com/marzigo/marzigo/pull/798",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "feat/chatgpt-ads-before-after",
     "title": "THECMO-290 (2 of 3): ChatGPT ads show before and after on ad edits",
-    "updatedAt": "2026-12-17T20:48:11Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-18T12:27:55Z",
+    "mergedAt": "2026-12-18T12:27:52Z",
+    "closedAt": "2026-12-18T12:27:52Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -78,6 +78,8 @@ Not established yet.
 - 2026-12-17T23:14:26.8279692+05:00 — Task resumed.
 - 2026-12-17T23:14:46.4909296+05:00 — Ticket THECMO-290, part 2 of 3 (lands after part 1, budget changes); PR title: THECMO-290 (2 of 3): ChatGPT ads show before and after on ad edits
 - 2026-12-18T13:49:23.2880610+05:00 — PR 798 draft, check job green on 16d98d33c; fix 980dcae24 local only. Waits for PR 794 to merge, then merges main once (796 and 794), keeps both previewAds changes, reruns ads tests and confirm e2e, and pushes with Himesh yes. Confirm-page screenshots still to add.
+- 2026-12-18T17:28:03.7235681+05:00 — PR 798 merged into main as b21372195 after all checks passed; docs lines placed beside part 1 so 792 and 798 merge in either order
+- 2026-12-18T12:27:52Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -123,7 +125,6 @@ Confirm page at 375 px, light and dark: (screenshots to be added). Before this c
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1800132358&installation_model_id=444514&pr_number=798&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F798&variant=prove_it_works&signature=b6b5b866c3e579c47a181d163e2a97355631bac49b664f976e3c2dd8a0e6a893"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-light.svg"><img alt="Prove it works" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark-3x.png" width="129" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/798?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
