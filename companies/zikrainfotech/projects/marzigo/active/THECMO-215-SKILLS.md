@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/silly-lehmann-e99a33",
   "claimId": "dd8b5cb2-8222-4b29-b040-0a0eeeb47182",
   "startedAt": "2026-12-18T13:49:54.8374969+05:00",
-  "updatedAt": "2026-12-18T14:42:48.3605230+05:00",
+  "updatedAt": "2026-12-18T15:09:18.2195842+05:00",
   "completedAt": null,
   "fixCount": 6,
   "relatedTaskIds": [],
@@ -74,6 +74,7 @@ Not established yet.
 - 2026-12-18T13:50:45.1839670+05:00 — Committed locally as 487afa94f on claude/silly-lehmann-e99a33. Not pushed, no PR. Merges after PR 799 (zernio.run v2) or in the same release.
 - 2026-12-18T14:42:22.4145957+05:00 — Task resumed.
 - 2026-12-18T14:42:48.3605230+05:00 — Draft PR 800 opened, head feat/zernio-v2-skills, same commits as local branch claude/silly-lehmann-e99a33. set-change refused: the record's branch is the local name.
+- 2026-12-18T15:09:18.2195842+05:00 — PR 800 (feat/zernio-v2-skills) merged to main at c93467e67 with every check green on c7740e316.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
