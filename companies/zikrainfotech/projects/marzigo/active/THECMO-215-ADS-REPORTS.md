@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/zernio-v2-ads-reports-4a7d27",
   "claimId": "7ba6426b-a82e-4621-b158-ce65998555fe",
   "startedAt": "2026-12-18T00:18:03.7327586+05:00",
-  "updatedAt": "2026-12-18T13:49:58.0853373+05:00",
+  "updatedAt": "2026-12-18T14:08:46.4582566+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -82,6 +82,7 @@ No fixes recorded yet.
 - 2026-12-18T00:18:08.1352236+05:00 — Task rebound: Desktop session worktree; claimed with a never-created planned path first
 - 2026-12-18T13:49:33.0366774+05:00 — Merged origin/main (after 796) at 181d1b2af; ads-insight, shared fake and docs conflicts resolved, affected tests pass, pushed
 - 2026-12-18T13:49:58.0853373+05:00 — Work now sits under ProjectOS ticket THECMO-291 Complete Migration of Zernio from v1 to v2 (PR titles keep THECMO-215). PR 796 merged at 8a38ac5f9 and main is merged into this branch; head 181d1b2af. Merge order: 795, 797, 799. Handoff: PR 797 is a draft, waiting for green CI and Himesh's ready.
+- 2026-12-18T14:08:46.4582566+05:00 — PR 795 merged at c1809ee10; main merged into this branch, head 929582bf8, conflicts only in docs and two test imports, affected tests pass, pushed. Still a draft.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
