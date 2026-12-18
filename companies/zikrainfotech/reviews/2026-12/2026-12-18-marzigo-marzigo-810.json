@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "repo": "marzigo/marzigo",
+  "number": 810,
+  "reviewedOn": "2026-12-18",
+  "rounds": 1,
+  "title": "Simplify the OAuth consent screen",
+  "url": "https://github.com/marzigo/marzigo/pull/810",
+  "author": {
+    "login": "Maryam14-git",
+    "name": ""
+  },
+  "verdict": "changes",
+  "findings": 3,
+  "posted": false
+}
