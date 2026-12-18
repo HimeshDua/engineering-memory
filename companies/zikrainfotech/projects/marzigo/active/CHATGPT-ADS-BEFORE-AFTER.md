@@ -11,9 +11,9 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/objective-sinoussi-4c9208",
   "claimId": "d7f45eb9-ff52-4f6a-8284-8c3384915f70",
   "startedAt": "2026-12-17T22:28:33.4509745+05:00",
-  "updatedAt": "2026-12-17T20:45:58Z",
+  "updatedAt": "2026-12-18T13:49:23.2880610+05:00",
   "completedAt": null,
-  "fixCount": 0,
+  "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "Plan B of goal 3: ads.edit before/after preview rows only; budget (plan A) and UTM (plan C) run in sibling sessions",
   "changeRequest": {
@@ -24,7 +24,7 @@
     "isDraft": true,
     "sourceBranch": "feat/chatgpt-ads-before-after",
     "title": "THECMO-290 (2 of 3): ChatGPT ads show before and after on ad edits",
-    "updatedAt": "2026-12-17T20:45:58Z",
+    "updatedAt": "2026-12-17T20:48:11Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -55,7 +55,7 @@ Not established yet.
 
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
-No fixes recorded yet.
+1. Fix 1 (980dcae24, local, review P2): a bid change always pins the bid type it read in bound_shown; a strategy switch before the tap is refused and nothing is written; D1246 updated.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -66,6 +66,7 @@ No fixes recorded yet.
 ## Verification performed
 <!-- engineering-memory:verification:start -->
 - typecheck app web catalog tests; biome; contracts no drift,vitest web 800, app ads+approvals+connector 408, OpenAI block 109, preview unit 8,e2e tests/confirm 7 of 7 locally at 375 light and dark,Opus reviewer: 1 medium fixed (network text in refusal), 2 low noted in PR
+- Sonnet review: 0 P1, 1 P2, fixed locally; app typecheck, ads tests 261 pass, new test fails without the fix; draft check job passed on 16d98d33c.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -76,12 +77,13 @@ No fixes recorded yet.
 - 2026-12-17T23:13:31.1605040+05:00 — Two local commits on feat/chatgpt-ads-before-after; waiting for Himesh's yes to push and open a draft PR; plan A not merged, not rebased on it
 - 2026-12-17T23:14:26.8279692+05:00 — Task resumed.
 - 2026-12-17T23:14:46.4909296+05:00 — Ticket THECMO-290, part 2 of 3 (lands after part 1, budget changes); PR title: THECMO-290 (2 of 3): ChatGPT ads show before and after on ad edits
+- 2026-12-18T13:49:23.2880610+05:00 — PR 798 draft, check job green on 16d98d33c; fix 980dcae24 local only. Waits for PR 794 to merge, then merges main once (796 and 794), keeps both previewAds changes, reruns ads tests and confirm e2e, and pushes with Himesh yes. Confirm-page screenshots still to add.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
 
-Lands after part 1 (THECMO-290 1 of 3, branch `feat/chatgpt-ads-budget-from-chat`). Both change `previewAds` in `apps/app/src/tools/ads.ts`; this PR touches only its `ads.edit` branch. Whichever merges second takes main and settles that file.
+Lands after part 1: https://github.com/marzigo/marzigo/pull/794 (THECMO-290 1 of 3). 794 merges first. Both change `previewAds` in `apps/app/src/tools/ads.ts`; this PR touches only its `ads.edit` branch. After 794 merges, this branch takes main, keeps both `previewAds` changes, and stays a draft until then.
 
 ## What changed
 
@@ -126,4 +128,5 @@ Confirm page at 375 px, light and dark: (screenshots to be added). Before this c
 
 <!-- codesmith:autofix:disabled -->
 <!-- /codesmith:footer -->
+
 <!-- engineering-memory:change-description:end -->
