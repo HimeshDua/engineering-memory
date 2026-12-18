@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-215-ADS-REPORTS",
   "title": "Zernio v2: ads reports, lead forms, conversions, commerce",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "feat/zernio-v2-f-ads-reports",
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/zernio-v2-ads-reports-4a7d27",
   "claimId": "7ba6426b-a82e-4621-b158-ce65998555fe",
   "startedAt": "2026-12-18T00:18:03.7327586+05:00",
-  "updatedAt": "2026-12-18T14:08:46.4582566+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-18T09:28:00Z",
+  "completedAt": "2026-12-18T09:28:00Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Wave 2 group 6 of THECMO-215: ads-insight, lead-forms, conversions, commerce files only. Ad create and boost sessions own ads.ts and ads-manage.ts.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "797",
     "url": "https://github.com/marzigo/marzigo/pull/797",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "feat/zernio-v2-f-ads-reports",
     "title": "THECMO-215 (6): Zernio v2 ads reports, lead forms, conversions and commerce",
-    "updatedAt": "2026-12-18T08:49:30Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-18T09:28:03Z",
+    "mergedAt": "2026-12-18T09:28:00Z",
+    "closedAt": "2026-12-18T09:28:00Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -83,6 +83,8 @@ No fixes recorded yet.
 - 2026-12-18T13:49:33.0366774+05:00 — Merged origin/main (after 796) at 181d1b2af; ads-insight, shared fake and docs conflicts resolved, affected tests pass, pushed
 - 2026-12-18T13:49:58.0853373+05:00 — Work now sits under ProjectOS ticket THECMO-291 Complete Migration of Zernio from v1 to v2 (PR titles keep THECMO-215). PR 796 merged at 8a38ac5f9 and main is merged into this branch; head 181d1b2af. Merge order: 795, 797, 799. Handoff: PR 797 is a draft, waiting for green CI and Himesh's ready.
 - 2026-12-18T14:08:46.4582566+05:00 — PR 795 merged at c1809ee10; main merged into this branch, head 929582bf8, conflicts only in docs and two test imports, affected tests pass, pushed. Still a draft.
+- 2026-12-18T14:28:13.5922473+05:00 — PR 797 merged to main at 4d313f6da with every check green on 929582bf8 (check job, Preview, MCP Inspector, e2e). Task closed; worktree and branch left in place.
+- 2026-12-18T09:28:00Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -136,7 +138,6 @@ v2's campaign list has no channel type, so `isPerformanceMax` (`apps/app/src/too
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1800132302&installation_model_id=444514&pr_number=797&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F797&variant=show_it_working&signature=b6d7708c5ba9ba1f4e67623e53002de31e2034d8a1f97719f2b0af6b85579344"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-light.svg"><img alt="Show it working" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark-3x.png" width="140" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/797?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
