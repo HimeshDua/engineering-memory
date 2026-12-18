@@ -12,6 +12,16 @@
 - Fixes recorded: 3
 - Updated: 2026-12-18T15:33:29.3025499+05:00
 
+## CHATGPT-ADS-BUDGET-CHAT: ChatGPT ads budget changes work from chat
+
+- Status: Change Open
+- Related tasks: None
+- Branch: `feat/chatgpt-ads-budget-from-chat`
+- Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/lucid-archimedes-447230`
+- Change request: github #794 (open): https://github.com/marzigo/marzigo/pull/794
+- Fixes recorded: 1
+- Updated: 2026-12-18T10:31:36Z
+
 ## THECMO-291-SETTLE: THECMO-291 (C): remove the Zernio v1 settle fallback
 
 - Status: In Progress
@@ -51,16 +61,6 @@
 - Change request: github #798 (draft): https://github.com/marzigo/marzigo/pull/798
 - Fixes recorded: 1
 - Updated: 2026-12-18T10:17:57Z
-
-## CHATGPT-ADS-BUDGET-CHAT: ChatGPT ads budget changes work from chat
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `feat/chatgpt-ads-budget-from-chat`
-- Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/lucid-archimedes-447230`
-- Change request: github #794 (draft): https://github.com/marzigo/marzigo/pull/794
-- Fixes recorded: 1
-- Updated: 2026-12-18T10:16:57Z
 
 ## MARZIGO-CI-RUNNERS: Move Marzigo CI from Blacksmith to AWS runners
 
