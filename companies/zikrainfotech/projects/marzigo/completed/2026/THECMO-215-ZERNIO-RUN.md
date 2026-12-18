@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-215-ZERNIO-RUN",
   "title": "Zernio v2 zernio.run, spec loader and spend rules",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "feat/zernio-v2-zernio-run",
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/zernio-v2-zernio-run-0ea511",
   "claimId": "7f43986d-925e-4912-a71d-03fa19d9aefb",
   "startedAt": "2026-12-18T01:53:45.4389946+05:00",
-  "updatedAt": "2026-12-18T09:31:09Z",
-  "completedAt": null,
+  "updatedAt": "2026-12-18T09:51:20Z",
+  "completedAt": "2026-12-18T09:51:20Z",
   "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "Wave 3 part 1 of THECMO-215: only zernio.run policy, spec loader and catalog job; sibling wave-2 tasks own the adapter files, PR 792 is unrelated date filters",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "799",
     "url": "https://github.com/marzigo/marzigo/pull/799",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "feat/zernio-v2-zernio-run",
     "title": "THECMO-215 (8): Zernio v2 zernio.run, spec loader and spend rules",
-    "updatedAt": "2026-12-18T09:31:09Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-18T09:51:23Z",
+    "mergedAt": "2026-12-18T09:51:20Z",
+    "closedAt": "2026-12-18T09:51:20Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -77,6 +77,8 @@ Not established yet.
 - 2026-12-18T13:32:18.3504868+05:00 — Pushed by the parent session after Himesh said yes; draft PR 799 open; merge order 796, 795, 797, then 799
 - 2026-12-18T13:47:37.5743305+05:00 — Work sits under ProjectOS ticket THECMO-291 "Complete Migration of Zernio from v1 to v2"; PR titles keep THECMO-215,PR 799 first check job failed on a 5 s timeout in apps/jobs schedule.test.ts (Facebook review poll, not touched by 799; runner setup took 497 s); the parent reran it,PR 799 now has a docs-only conflict with main and merges last, after 795 and 797,Next: merge main into the branch and point the zernio-run fake at the v2 location list route; no code pushed yet
 - 2026-12-18T14:31:21.2369466+05:00 — Merged main after 795 and 797 (docs kept both sides); fake answers the v2 destinations location list; checks pass; pushed head 4d307486a
+- 2026-12-18T14:51:30.7850572+05:00 — PR 799 merged to main at 5e712e5eb; all checks green on 4d307486a (check job, Preview, MCP Inspector, e2e); worktree and branch kept
+- 2026-12-18T09:51:20Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -165,7 +167,6 @@ An independent reviewer (Opus) checked the policy and the tenancy wall diff, inc
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1800174688&installation_model_id=444514&pr_number=799&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F799&variant=show_it_working&signature=7b44d6b4c2f099c4ae6eb2cbe3222dc678e51cab93cb82d4ca13e36e1b1262be"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-light.svg"><img alt="Show it working" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark-3x.png" width="140" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/799?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->

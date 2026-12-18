@@ -12,6 +12,16 @@
 - Fixes recorded: 1
 - Updated: 2026-12-18T14:44:30.8924524+05:00
 
+## CHATGPT-ADS-UTM: UTM tags on ads Marzigo creates
+
+- Status: Change Open
+- Related tasks: None
+- Branch: `feat/chatgpt-ads-utm`
+- Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/clever-lehmann-8ca476`
+- Change request: github #793 (open): https://github.com/marzigo/marzigo/pull/793
+- Fixes recorded: 1
+- Updated: 2026-12-18T09:44:05Z
+
 ## THECMO-215-SKILLS: Zernio v2: move 5 skills off v1 operations and Reddit research
 
 - Status: In Progress
@@ -21,26 +31,6 @@
 - Change request: Not opened
 - Fixes recorded: 6
 - Updated: 2026-12-18T14:42:48.3605230+05:00
-
-## CHATGPT-ADS-UTM: UTM tags on ads Marzigo creates
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `feat/chatgpt-ads-utm`
-- Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/clever-lehmann-8ca476`
-- Change request: github #793 (open): https://github.com/marzigo/marzigo/pull/793
-- Fixes recorded: 1
-- Updated: 2026-12-18T09:39:00Z
-
-## THECMO-215-ZERNIO-RUN: Zernio v2 zernio.run, spec loader and spend rules
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `feat/zernio-v2-zernio-run`
-- Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/zernio-v2-zernio-run-0ea511`
-- Change request: github #799 (draft): https://github.com/marzigo/marzigo/pull/799
-- Fixes recorded: 1
-- Updated: 2026-12-18T09:31:09Z
 
 ## CHATGPT-ADS-BUDGET-CHAT: ChatGPT ads budget changes work from chat
 
