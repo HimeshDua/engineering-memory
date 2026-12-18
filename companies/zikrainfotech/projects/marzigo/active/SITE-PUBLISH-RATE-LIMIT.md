@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/landing-medspa/.tmp/wt-site-publish",
   "claimId": "579e41f1-2c40-4966-88b6-1ece5e45cd3b",
   "startedAt": "2026-12-17T22:58:02.5175805+05:00",
-  "updatedAt": "2026-12-18T14:44:30.8924524+05:00",
+  "updatedAt": "2026-12-18T15:19:32.6544437+05:00",
   "completedAt": null,
   "fixCount": 1,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "fix/site-publish-rate-limit-proof",
     "title": "SITE-PUBLISH-RATE-LIMIT: wait out GitHub rate limits; prove large drafts by pages",
-    "updatedAt": "2026-12-18T09:44:04Z",
+    "updatedAt": "2026-12-18T10:19:11Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -66,6 +66,7 @@ buildOf treated any non-200 reply as 'no checks' and afterPictureAddress errors 
 ## Verification performed
 <!-- engineering-memory:verification:start -->
 - biome on changed files; tsc core and app (src and test); vitest packages/core test/site 132 passed; apps/app site-tools 41 passed; catalog 1907 passed; pnpm contracts no drift,New tests fail on old code and pass on the fix; Opus high read-only review: no safety hole, 4 findings fixed with tests
+- After the second main merge: pnpm contracts no drift (272 tools); core and app tsc exit 0; core test/site 277 passed; app site-tools 41 passed.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -74,6 +75,7 @@ buildOf treated any non-200 reply as 'no checks' and afterPictureAddress errors 
 - 2026-12-17T22:58:04.4078588+05:00 — Unplanned: not tied to a project goal
 - 2026-12-17T23:21:31.9302263+05:00 — Committed 4124d6c15 on fix/site-publish-rate-limit-proof in .tmp/wt-site-publish; not pushed, no PR yet (waiting for Himesh). Recheck D1239 is free before push.
 - 2026-12-18T14:44:30.8924524+05:00 — D1239 was taken on feat/date-range-filters; renumbered to D1270. Merged origin/main (docs conflicts, both sides kept); site tests 132 and 41 pass, contracts no drift. Pushed; PR 801 opened ready.
+- 2026-12-18T15:19:28.4077535+05:00 — Merged main again (25 commits); only docs/decisions.md and docs/progress.md conflicted, kept both sides; decision renumbered D1270 to D1280 because two other branches now use D1270.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

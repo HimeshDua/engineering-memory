@@ -10,17 +10,17 @@
 - Worktree: `/home/hems/Projects/marzigo/.worktrees/landing-medspa/.tmp/wt-site-publish`
 - Change request: github #801 (open): https://github.com/marzigo/marzigo/pull/801
 - Fixes recorded: 1
-- Updated: 2026-12-18T10:00:26Z
+- Updated: 2026-12-18T15:19:32.6544437+05:00
 
-## CHATGPT-ADS-BUDGET-CHAT: ChatGPT ads budget changes work from chat
+## THECMO-291-GUARD: THECMO-291 (A): Zernio v1 guard test, v2 tool examples, stale comments
 
-- Status: Change Open
+- Status: In Progress
 - Related tasks: None
-- Branch: `feat/chatgpt-ads-budget-from-chat`
-- Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/lucid-archimedes-447230`
-- Change request: github #794 (draft): https://github.com/marzigo/marzigo/pull/794
-- Fixes recorded: 1
-- Updated: 2026-12-18T13:49:49.8158809+05:00
+- Branch: `feat/zernio-v2-guard`
+- Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/zernio-v2-guard-planned`
+- Change request: Not opened
+- Fixes recorded: 0
+- Updated: 2026-12-18T15:19:31.8913917+05:00
 
 ## CHATGPT-ADS-BEFORE-AFTER: ChatGPT ads show before and after on ad edits
 
@@ -30,7 +30,17 @@
 - Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/objective-sinoussi-4c9208`
 - Change request: github #798 (draft): https://github.com/marzigo/marzigo/pull/798
 - Fixes recorded: 1
-- Updated: 2026-12-18T13:49:23.2880610+05:00
+- Updated: 2026-12-18T10:17:57Z
+
+## CHATGPT-ADS-BUDGET-CHAT: ChatGPT ads budget changes work from chat
+
+- Status: Change Open
+- Related tasks: None
+- Branch: `feat/chatgpt-ads-budget-from-chat`
+- Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/lucid-archimedes-447230`
+- Change request: github #794 (draft): https://github.com/marzigo/marzigo/pull/794
+- Fixes recorded: 1
+- Updated: 2026-12-18T10:16:57Z
 
 ## MARZIGO-CI-RUNNERS: Move Marzigo CI from Blacksmith to AWS runners
 
