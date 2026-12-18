@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/zernio-v2-zernio-run-0ea511",
   "claimId": "7f43986d-925e-4912-a71d-03fa19d9aefb",
   "startedAt": "2026-12-18T01:53:45.4389946+05:00",
-  "updatedAt": "2026-12-18T13:32:18.3504868+05:00",
+  "updatedAt": "2026-12-18T13:47:37.5743305+05:00",
   "completedAt": null,
   "fixCount": 1,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": true,
     "sourceBranch": "feat/zernio-v2-zernio-run",
     "title": "THECMO-215 (8): Zernio v2 zernio.run, spec loader and spend rules",
-    "updatedAt": "2026-12-18T08:31:28Z",
+    "updatedAt": "2026-12-18T08:37:02Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -75,6 +75,7 @@ Not established yet.
 - 2026-12-18T01:54:02.7038847+05:00 — Task rebound: Desktop session may edit only its own worktree; planned path was never created
 - 2026-12-18T02:33:19.9627201+05:00 — Seven local commits on feat/zernio-v2-zernio-run, not pushed; PR body in side-session notes pr-body-thecmo-215-8.md
 - 2026-12-18T13:32:18.3504868+05:00 — Pushed by the parent session after Himesh said yes; draft PR 799 open; merge order 796, 795, 797, then 799
+- 2026-12-18T13:47:37.5743305+05:00 — Work sits under ProjectOS ticket THECMO-291 "Complete Migration of Zernio from v1 to v2"; PR titles keep THECMO-215,PR 799 first check job failed on a 5 s timeout in apps/jobs schedule.test.ts (Facebook review poll, not touched by 799; runner setup took 497 s); the parent reran it,PR 799 now has a docs-only conflict with main and merges last, after 795 and 797,Next: merge main into the branch and point the zernio-run fake at the v2 location list route; no code pushed yet
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
