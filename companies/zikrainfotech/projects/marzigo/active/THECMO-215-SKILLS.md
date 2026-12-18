@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/silly-lehmann-e99a33",
   "claimId": "dd8b5cb2-8222-4b29-b040-0a0eeeb47182",
   "startedAt": "2026-12-18T13:49:54.8374969+05:00",
-  "updatedAt": "2026-12-18T13:52:02.9105048+05:00",
+  "updatedAt": "2026-12-18T14:42:22.4145957+05:00",
   "completedAt": null,
   "fixCount": 6,
   "relatedTaskIds": [],
@@ -72,6 +72,7 @@ Not established yet.
 - 2026-12-18T13:49:55.9182196+05:00 — Serves goal G4: Move every Zernio call from API v1 to v2
 - 2026-12-18T13:50:25.3944418+05:00 — Task rebound: Desktop session edits only its own worktree; planned path was never created
 - 2026-12-18T13:50:45.1839670+05:00 — Committed locally as 487afa94f on claude/silly-lehmann-e99a33. Not pushed, no PR. Merges after PR 799 (zernio.run v2) or in the same release.
+- 2026-12-18T14:42:22.4145957+05:00 — Task resumed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
