@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-250",
   "title": "Take DataForSEO AI skill ideas into Marzigo skills and tools",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "feat/thecmo-250-dataforseo-skill-ideas",
   "worktree": "/home/hems/Projects/marzigo/.worktrees/landing-medspa/.tmp/wt-dfs-skills",
   "claimId": "0a1bc274-1426-4b83-9844-de717bd9c512",
   "startedAt": "2026-12-18T21:37:25.6813221+05:00",
-  "updatedAt": "2026-12-18T22:12:30.7225729+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-18T17:48:42Z",
+  "completedAt": "2026-12-18T17:48:42Z",
   "fixCount": 7,
   "relatedTaskIds": [],
   "overlapDecision": "Keyword matches only: PR 813 adds an image model (image-studio skill), PR 537 is website edits; this task changes SEO, keyword, link, AI visibility and agency skills plus seo.competitors, seo.backlink_gap and seo.ai_report",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "815",
     "url": "https://github.com/marzigo/marzigo/pull/815",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "feat/thecmo-250-dataforseo-skill-ideas",
     "title": "Card THECMO-250: DataForSEO skill ideas in 8 skills and 3 SEO tools",
-    "updatedAt": "2026-12-18T17:04:53Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-18T17:48:45Z",
+    "mergedAt": "2026-12-18T17:48:42Z",
+    "closedAt": "2026-12-18T17:48:42Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -83,6 +83,7 @@ The skills predate the data the tools already read; gap rows, backlink gap targe
 - After review fixes: app dataforseo and site-root 123/123; adapters 64/64; tsc clean for adapters, app, app tests, testing; skills build --check up to date; evals 1115/1115; routing 498/498; contracts no drift; docs check ok
 - Not run: pnpm check (full suite, CI runs it); catalog 1914/1914 is from the tool agent before the review fixes; no test yet for the followed share when a row has no link count
 - Field names checked against docs.dataforseo.com domain_intersection page: referring_links_attributes lists only attributes that occur; Labs cpc order path matches DataForSEO's own notes
+- PR CI on e631dd376 (main merged in, run 50351695818): check job, Preview, MCP Inspector and e2e all success; the first draft run failed once on an unrelated 5 s timeout (apps/jobs schedule test, Facebook review poll) and passed on rerun
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -94,6 +95,8 @@ The skills predate the data the tools already read; gap rows, backlink gap targe
 - 2026-12-18T22:12:23.6510869+05:00 — Open owner calls in the PR: AI volume price gap (seo.ai_mentions vs seo.data_run), 6 percent click share at position 5, a status word for a 3+ place rise outside the top 20
 - 2026-12-18T22:12:27.0167999+05:00 — Next: when the draft check is green, mark ready (Preview, MCP Inspector, e2e); follow-ups: one live domain_intersection reply, one live Labs gap with cpc > 0, a test for the followed-share guard
 - 2026-12-18T22:12:30.7225729+05:00 — Record note: the first Decisions item is a garbled duplicate of D1300 to D1303 from a failed multi-value call; the CLI cannot remove items
+- 2026-12-18T22:48:32.0811686+05:00 — Himesh asked to merge when green and release; all checks green, merging PR 815 with a merge commit, then tag v0.2.102
+- 2026-12-18T17:48:42Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -176,7 +179,6 @@ Two independent reviews ran before this pull request: one on the tool code and o
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1800205493&installation_model_id=444514&pr_number=815&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F815&variant=show_it_working&signature=9545ba59599542683d70ba4bc727448680931798def92032b57dca44d14c2bb1"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-light.svg"><img alt="Show it working" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark-3x.png" width="140" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/815?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
