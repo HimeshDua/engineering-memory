@@ -11,20 +11,20 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/clever-lehmann-8ca476",
   "claimId": "50a7f747-b34f-462c-ac74-b9d4aa33fa38",
   "startedAt": "2026-12-17T22:28:30.0448580+05:00",
-  "updatedAt": "2026-12-17T20:44:19Z",
+  "updatedAt": "2026-12-18T13:48:34.4799440+05:00",
   "completedAt": null,
-  "fixCount": 0,
+  "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "THECMO-231 is video billing and THECMO-288 is marketing feedback fixes; this task adds UTM tags to ads.create and a read-time ChatGPT channel",
   "changeRequest": {
     "provider": "github",
     "id": "793",
     "url": "https://github.com/marzigo/marzigo/pull/793",
-    "state": "draft",
-    "isDraft": true,
+    "state": "open",
+    "isDraft": false,
     "sourceBranch": "feat/chatgpt-ads-utm",
     "title": "THECMO-290 (3 of 3): UTM tags on ads Marzigo creates",
-    "updatedAt": "2026-12-17T20:44:19Z",
+    "updatedAt": "2026-12-18T08:36:14Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -55,7 +55,7 @@ Not established yet.
 
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
-No fixes recorded yet.
+1. Fix 1 (44a84e797, review P2): UTM append keeps the link raw query instead of re-serializing it.,Fix 2 (44a84e797, review P2): the tagged link joins the derived ads.create idempotency key, so a retry with new UTM rules is a new create.,Fix 3 (cd05f5f40): call ad test expects copperline.example?utm_source with no slash; this, not a media-job flake, failed CI twice.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -66,6 +66,7 @@ No fixes recorded yet.
 ## Verification performed
 <!-- engineering-memory:verification:start -->
 - pnpm check steps run one at a time: typecheck 0, biome 0; tests all pass except jobs dataforseo cron 5 s timeout (passes alone, load flake) and catalog plan contract (fixed via PLAN_DEVIATIONS).,pnpm contracts: no drift. After merging origin/main: ads.test.ts + ads-create-utm.test.ts 251 passed; app, core, web tsc 0.,Opus high review: GROUP BY alias bug fixed with same-day test; e2e added; retry link_tags edge case noted as follow-up. e2e not run locally (no dev server per Himesh rule).
+- Sonnet review: 0 P1, 2 P2, both fixed; ads and UTM tests 252 of 252, other ad create tests 99 of 99.,CI on cd05f5f40 after ready (2026-12-18): check job, Preview, MCP Inspector and e2e all passed.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -77,6 +78,7 @@ No fixes recorded yet.
 - 2026-12-17T22:38:23.5846248+05:00 — Ticket THECMO-290, part 3 of 3 (keywords include THECMO-290). PR title: THECMO-290 (3 of 3): UTM tags on ads Marzigo creates.
 - 2026-12-17T23:28:59.0447295+05:00 — Handoff: local branch feat/chatgpt-ads-utm (5 commits + main merge), not pushed; waiting for Himesh yes to push and open draft PR.
 - 2026-12-18T00:15:33.4688313+05:00 — Chart colors fixed (Direct to neutral tone 5, ChatGPT ads tone 4). Push and draft PR refused by the auto mode permission check; waiting for Himesh to approve the push in this session.
+- 2026-12-18T13:48:34.4799440+05:00 — PR 793 marked ready by the parent session on cd05f5f40 with Himesh yes; all checks green; Himesh approved the merge, but main moved (PR 796, Zernio v2 ad create) and 793 now conflicts in ads.ts, contracts.test.ts and the docs; plan C is merging main, push waits for Himesh yes in its chat, then CI again and the parent merges.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -111,18 +113,10 @@ The Team dashboard gains a "ChatGPT ads" option in the source filter and its own
 
 ## Follow-ups
 
-- A retry of `ads_create` after the owner changes the UTM rules can report a different `link_tags` than the ad that was made. The idempotency key hashes the args only, so the network replays the first ad. This is rare, and the live ad keeps its own link.
 - Dark theme: Meta ads (tone 1) and ChatGPT ads (tone 4) are still fairly close blues. Separating them means changing the shared dark chart-4 token, which other charts use.
 
 ## Spec questions
 
 - `utm_source=chatgpt` was chosen over `openai` (the plan's open question). The dashboard accepts both.
 
-<!-- codesmith:footer -->
----
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1800132259&installation_model_id=444514&pr_number=793&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F793&variant=show_it_working&signature=22d572db5b521475e231e1c4b51b15759649c1900dd4cff7e1b2367e59a21555"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-light.svg"><img alt="Show it working" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark-3x.png" width="140" height="28"></picture></a>
-<sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/793?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
-
-<!-- codesmith:autofix:disabled -->
-<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->
