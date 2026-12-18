@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/zernio-v2-webhook-gaps-cdba14",
   "claimId": "c6160a75-028c-42bc-b711-7b6a18212e10",
   "startedAt": "2026-12-18T15:21:24.5311731+05:00",
-  "updatedAt": "2026-12-18T16:04:20.9429180+05:00",
+  "updatedAt": "2026-12-18T11:12:13Z",
   "completedAt": null,
   "fixCount": 1,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": true,
     "sourceBranch": "feat/zernio-v2-webhook-gaps",
     "title": "THECMO-291 (B): v2 webhook handles ad account status and truncated balance events",
-    "updatedAt": "2026-12-18T11:04:06Z",
+    "updatedAt": "2026-12-18T11:12:13Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -76,18 +76,19 @@ v2's AdAccount carries no connection or profile id and its status is the platfor
 - 2026-12-18T15:59:22.2148950+05:00 — Change-request branch mismatch accepted: Rebind recorded the app worktree branch before the local rename to feat/zernio-v2-webhook-gaps
 - 2026-12-18T15:59:29.5725385+05:00 — Merged origin/main (PR 801), pushed feat/zernio-v2-webhook-gaps, opened draft PR 805 at head 85a2d59a1; parent session watches CI
 - 2026-12-18T16:04:20.9429180+05:00 — Stacked PR 805 on PR 804 by merging origin/feat/zernio-v2-guard (no conflicts); head 428939d70; merge order 804, 805, 803
+- 2026-12-18T16:12:22.5796830+05:00 — Review fixes on PR 805: each ad account copy runs on its own and the delivery answers 503 after the others ran; an unknown previous status is unmapped only before active, else told with no previous. Merged main; head db9ede18d.,Checks: tsc adapters, core, app, catalog (src and test); catalog guard 7; adapters webhook and ad events 100; core ad events 37; app webhook files 10 files 438.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
-Stacked on #804. Merge #804 first; until then this diff also shows #804's changes.
+Stacked on #804. Merge #804 first.
 
 ## What changed
 
 The v2 Zernio webhook now handles the two events only the v1 webhook handled. The v1 webhook can be turned off without owners or the Marzigo team missing an alert.
 
-- `ad_account.status_changed`: v2 names the ad account but no ads connection, and sends the platform's own status. Marzigo finds the live ads connections whose business picked that ad account (its own picks, no new Zernio read). It then runs one v1 body for each connection, under the event id `<v2 id>:<connection id>`. The business is still matched by the handler from the connection and its profile, never from the event (D1283).
-- Platform statuses (Meta, Google, TikTok, X) become v1's four words through Marzigo's own table. An unknown current or previous value answers `unmapped`, with the value in the log reason (D1281).
+- `ad_account.status_changed`: v2 names the ad account but no ads connection, and sends the platform's own status. Marzigo finds the live ads connections whose business picked that ad account (its own picks, no new Zernio read). It then runs one v1 body for each connection, under the event id `<v2 id>:<connection id>`. Each copy runs on its own: a connection that cannot be read holds back only its own copy, and the delivery answers 503 after the others ran. The business is still matched by the handler from the connection and its profile, never from the event (D1283).
+- Platform statuses (Meta, Google, TikTok, X) become v1's four words through Marzigo's own table. An unknown current value answers `unmapped`, with the value in the log reason. An unknown previous value answers `unmapped` only before `active`; any other new status is told with no previous one (D1281).
 - A truncated `balance.low` or `balance.empty` runs without its amounts; the team email already leaves them out. The balance twin key drops the amount, so the truncated copy still pairs with the v1 copy (D1282).
 - A business with two connections that picked one ad account hears once: an ad account status no newer than the one already told is skipped.
 - Runbook: "Cutover blockers" now lists no blocker, only the log checks to run before the overlap ends.
@@ -97,12 +98,16 @@ No release note: nothing visible changed.
 ## How to test
 
 - `pnpm test --filter @cmo/adapters` (the `zernio-webhook-v2` tests: the twin matrix now includes `ad_account.status_changed`, the status table, and truncated balance events).
-- `cd apps/app && npx vitest run test/social/zernio-webhook-v2.test.ts`: signed v2 deliveries send the same alert as their v1 twins, a paired v1 and v2 delivery sends one alert, two businesses each hear once, and a failed read or queue answers 503 and the resend alerts once.
+- `cd apps/app && npx vitest run test/social/zernio-webhook-v2.test.ts`: signed v2 deliveries send the same alert as their v1 twins, a paired v1 and v2 delivery sends one alert, two businesses each hear once, and a failed read or queue answers 503 and the resend alerts once, and with two businesses the one whose connection reads is told at once while the resend tells only the other.
 - Only production has a Zernio webhook; staging cannot receive these events.
 
 ## Follow-ups
 
 - Zernio publishes no table from raw ad account statuses to v1's words. Before ending the overlap, check the logs for `unmapped` lines and for two ad account emails for one change (runbook, "Cutover blockers").
 - PR D (remove the v1 route and twin code) can start once this merges.
+
+## Open questions
+
+- Does Zernio send one v2 `ad_account.status_changed` per connection for the same ad account? Each would fan out to every business that picked it, and two different `createdAt` values would not be skipped. The runbook's cutover checks name this case; no code handles it yet.
 
 <!-- engineering-memory:change-description:end -->
