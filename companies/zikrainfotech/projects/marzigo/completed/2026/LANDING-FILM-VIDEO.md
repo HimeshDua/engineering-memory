@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "LANDING-FILM-VIDEO",
   "title": "Swap the landing film to the new YouTube video",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "fix/landing-film-video",
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/landing-film-video",
   "claimId": "0a019e29-bd14-4797-aaeb-4ecb87b2e862",
   "startedAt": "2026-12-18T17:01:05.9485641+05:00",
-  "updatedAt": "2026-12-18T18:02:38.4632395+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-18T13:02:02Z",
+  "completedAt": "2026-12-18T13:02:02Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "809",
     "url": "https://github.com/marzigo/marzigo/pull/809",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "fix/landing-film-video",
     "title": "Landing: play the new Meet Zeke film",
-    "updatedAt": "2026-12-18T12:01:40Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-18T13:02:04Z",
+    "mergedAt": "2026-12-18T13:02:02Z",
+    "closedAt": "2026-12-18T13:02:02Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -73,9 +73,29 @@ No fixes recorded yet.
 - 2026-12-18T17:01:05.9485641+05:00 — Task claimed.
 - 2026-12-18T17:01:06.5464339+05:00 — Unplanned: not tied to a project goal
 - 2026-12-18T18:02:38.4632395+05:00 — Draft PR 809 opened; check job passed in 58 s; marked ready on the owner yes.,Owner asked to merge as soon as possible; Typecheck and Preview passed on f2f40c9, e2e and MCP Inspector running; merge waits for all green.,watch-ci.py --job e2e returned pass on the skipped e2e job from the earlier draft run, before the ready run started it; real status read from the current run instead.
+- 2026-12-18T13:02:02Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
-Swap FILM_ID in Film.astro to 3oWkfwt0eAc, update the landing e2e watch and embed links, add a release note.
+## What changed
+- The home page film now plays the new Meet Zeke video: https://youtu.be/3oWkfwt0eAc (46 seconds, same length as before).
+- `Film.astro` swaps the video id. The poster, title and player stay the same.
+- `tests/landing/landing.e2e.ts` expects the new watch and embed links.
+- Release note in `changes/fix-landing-film-video.md`.
+
+## How to test
+1. Open the home page and scroll to the film.
+2. Press play. The new video starts in place.
+3. Ctrl+click the poster. YouTube opens the new video in a new tab.
+
+## Follow-ups
+None.
+
+<!-- codesmith:footer -->
+---
+<sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/809?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
+
+<!-- codesmith:autofix:disabled -->
+<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->
