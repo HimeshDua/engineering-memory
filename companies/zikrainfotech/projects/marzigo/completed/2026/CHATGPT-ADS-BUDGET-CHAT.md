@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "CHATGPT-ADS-BUDGET-CHAT",
   "title": "ChatGPT ads budget changes work from chat",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "feat/chatgpt-ads-budget-from-chat",
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/lucid-archimedes-447230",
   "claimId": "a2acdd10-df7a-4965-8985-cde1f8da14b4",
   "startedAt": "2026-12-17T22:28:46.4868078+05:00",
-  "updatedAt": "2026-12-18T13:49:49.8158809+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-18T10:59:27Z",
+  "completedAt": "2026-12-18T10:59:27Z",
   "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "781 is the setup flow and 786 is Zernio v2 connect/accounts; neither touches ads.budget direction, the confirm page or ads-review skill",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "794",
     "url": "https://github.com/marzigo/marzigo/pull/794",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "feat/chatgpt-ads-budget-from-chat",
     "title": "THECMO-290 (1 of 3): ChatGPT ads budget changes work from chat",
-    "updatedAt": "2026-12-17T20:54:57Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-18T10:59:29Z",
+    "mergedAt": "2026-12-18T10:59:27Z",
+    "closedAt": "2026-12-18T10:59:27Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -79,6 +79,7 @@ liveBudgetOf read only one ad's live status, and an Ads Manager campaign with se
 - 2026-12-17T23:34:31.3707097+05:00 — Local branch ready; waiting for Himesh to approve push and draft PR, and for one read-only Zernio campaign read to confirm OpenAI budgets are returned
 - 2026-12-18T13:49:09.6397535+05:00 — PR 794 draft, check job green on 5970b2059. Blocked on one real Zernio GET /v2/campaigns read plus the Ads Manager daily budget to prove dollars vs cents (if cents, raises read as cuts and skip the yes). Main moved (PR 796): docs-only conflict, merge of main committed locally, not pushed. Screenshots for the staff view still to add. 798 lands after this.
 - 2026-12-18T13:49:49.8158809+05:00 — Correction to the line above: at record time plan A was still merging main (merge in progress, not yet committed).
+- 2026-12-18T10:59:27Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -89,7 +90,7 @@ liveBudgetOf read only one ad's live status, and an Ads Manager campaign with se
 - **A change Marzigo cannot read still asks, with honest words.** It keeps the yes and the confirm tap, but the preview says "Change an ad budget" and explains why it asks. "Raise an ad budget" shows only for a known raise.
 - **A refused tap says why.** If the budget reads differently at the tap and the change is now a raise, the tap is refused: "The ad's budget reads differently now than when you were asked. Ask your AI to show the change again." If it now reads as a cut, it runs, since a cut needs no yes.
 - **Staff view on a confirm link says who confirms.** The server already refuses the approval read in staff view. The page showed "This link cannot be opened". It now says "Staff view is read only" and "The owner confirms this from their own sign-in. Send them this link."
-- **Words.** Activity says "Budget lowered from $60.00 to $40.00 on ...". The `ads.budget` catalog text and the `rules.ts` comment match what happens now. ads-review says OpenAI pauses a campaign or ad group, never one ad (skill 1.3.3).
+- **Words.** Activity says "Budget lowered from $60.00 to $40.00 on ...". The `ads.budget` catalog text and the `rules.ts` comment match what happens now. ads-review says OpenAI pauses a campaign or ad group, never one ad (skill 1.3.4).
 
 Decisions D1240 to D1243. Release note in `changes/feat-chatgpt-ads-budget-from-chat.md`.
 
@@ -110,7 +111,7 @@ None. No price changes.
 
 - Amazon and The Trade Desk also keep budgets on the campaign. They still read by ad, so their Ads Manager campaigns with several ads still ask on every cut.
 - `directionOf` in `apps/app/src/tools/ads.ts` (existing code) takes the amount as the row's own type when the read gives no type. A read with an amount and no type could compare a daily amount against a lifetime one.
-- Unit check: the fake assumes Zernio sends `budget.amount` in whole units (40 means $40). If the real `GET /v2/campaigns/{id}` reply is in cents, every raise reads as a cut. Compare a real reply with Ads Manager before release, then record its shape in the MSW fixture.
+- Unit: confirmed from Zernio's v2 spec (`Campaign.budget.amount` is in the ad account currency, whole units; cent fields are named `...Cents`), which matches the fake. A live read of one ChatGPT ads campaign against Ads Manager is still welcome after release.
 - Live check after release, by the owner in Claude on Z360's ChatGPT ads: report, pause and resume one campaign, cut a budget by $1 and read it back, then restore it.
 
 ## Spec questions
