@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "SITE-PUBLISH-RATE-LIMIT",
   "title": "Site publish: rate limit is not a missing picture; prove large drafts by pages",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "fix/site-publish-rate-limit-proof",
   "worktree": "/home/hems/Projects/marzigo/.worktrees/landing-medspa/.tmp/wt-site-publish",
   "claimId": "579e41f1-2c40-4966-88b6-1ece5e45cd3b",
   "startedAt": "2026-12-17T22:58:02.5175805+05:00",
-  "updatedAt": "2026-12-18T15:19:32.6544437+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-18T10:35:51Z",
+  "completedAt": "2026-12-18T10:35:51Z",
   "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "Overlaps are keyword hits only: 786 Zernio, 791 audit wait, 537/599 old site and link PRs. None touches buildOf, owner pictures or the proof cap.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "801",
     "url": "https://github.com/marzigo/marzigo/pull/801",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "fix/site-publish-rate-limit-proof",
     "title": "SITE-PUBLISH-RATE-LIMIT: wait out GitHub rate limits; prove large drafts by pages",
-    "updatedAt": "2026-12-18T10:19:11Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-18T10:35:54Z",
+    "mergedAt": "2026-12-18T10:35:51Z",
+    "closedAt": "2026-12-18T10:35:51Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -76,6 +76,8 @@ buildOf treated any non-200 reply as 'no checks' and afterPictureAddress errors 
 - 2026-12-17T23:21:31.9302263+05:00 — Committed 4124d6c15 on fix/site-publish-rate-limit-proof in .tmp/wt-site-publish; not pushed, no PR yet (waiting for Himesh). Recheck D1239 is free before push.
 - 2026-12-18T14:44:30.8924524+05:00 — D1239 was taken on feat/date-range-filters; renumbered to D1270. Merged origin/main (docs conflicts, both sides kept); site tests 132 and 41 pass, contracts no drift. Pushed; PR 801 opened ready.
 - 2026-12-18T15:19:28.4077535+05:00 — Merged main again (25 commits); only docs/decisions.md and docs/progress.md conflicted, kept both sides; decision renumbered D1270 to D1280 because two other branches now use D1270.
+- 2026-12-18T15:36:03.1617987+05:00 — PR 801 merged to main with a merge commit (324212d09) after all checks passed: typecheck/lint/test/build, Preview, e2e, MCP Inspector. Not released yet; needs the next v0.2.N tag.
+- 2026-12-18T10:35:51Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -118,7 +120,6 @@ None.
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1800179044&installation_model_id=444514&pr_number=801&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F801&variant=show_it_working&signature=45bbf4af182b420855bd4c63fecacbbd7f882418f71a96d409f575ba91cac2e1"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-light.svg"><img alt="Show it working" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark-3x.png" width="140" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/801?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
