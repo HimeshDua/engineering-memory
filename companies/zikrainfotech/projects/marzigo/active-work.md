@@ -10,7 +10,7 @@
 - Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/zernio-v2-guard`
 - Change request: Not opened
 - Fixes recorded: 4
-- Updated: 2026-12-18T15:36:17.3809561+05:00
+- Updated: 2026-12-18T15:36:39.1768021+05:00
 
 ## THECMO-291-SETTLE: THECMO-291 (C): remove the Zernio v1 settle fallback
 
