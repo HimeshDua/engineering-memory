@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "CHATGPT-ADS-UTM",
   "title": "UTM tags on ads Marzigo creates",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "feat/chatgpt-ads-utm",
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/clever-lehmann-8ca476",
   "claimId": "50a7f747-b34f-462c-ac74-b9d4aa33fa38",
   "startedAt": "2026-12-17T22:28:30.0448580+05:00",
-  "updatedAt": "2026-12-18T13:48:34.4799440+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-18T10:01:23Z",
+  "completedAt": "2026-12-18T10:01:23Z",
   "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "THECMO-231 is video billing and THECMO-288 is marketing feedback fixes; this task adds UTM tags to ads.create and a read-time ChatGPT channel",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "793",
     "url": "https://github.com/marzigo/marzigo/pull/793",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "feat/chatgpt-ads-utm",
     "title": "THECMO-290 (3 of 3): UTM tags on ads Marzigo creates",
-    "updatedAt": "2026-12-18T08:36:14Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-18T10:01:26Z",
+    "mergedAt": "2026-12-18T10:01:23Z",
+    "closedAt": "2026-12-18T10:01:23Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -79,6 +79,7 @@ Not established yet.
 - 2026-12-17T23:28:59.0447295+05:00 — Handoff: local branch feat/chatgpt-ads-utm (5 commits + main merge), not pushed; waiting for Himesh yes to push and open draft PR.
 - 2026-12-18T00:15:33.4688313+05:00 — Chart colors fixed (Direct to neutral tone 5, ChatGPT ads tone 4). Push and draft PR refused by the auto mode permission check; waiting for Himesh to approve the push in this session.
 - 2026-12-18T13:48:34.4799440+05:00 — PR 793 marked ready by the parent session on cd05f5f40 with Himesh yes; all checks green; Himesh approved the merge, but main moved (PR 796, Zernio v2 ad create) and 793 now conflicts in ads.ts, contracts.test.ts and the docs; plan C is merging main, push waits for Himesh yes in its chat, then CI again and the parent merges.
+- 2026-12-18T10:01:23Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

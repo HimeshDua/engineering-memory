@@ -10,17 +10,7 @@
 - Worktree: `/home/hems/Projects/marzigo/.worktrees/landing-medspa/.tmp/wt-site-publish`
 - Change request: github #801 (open): https://github.com/marzigo/marzigo/pull/801
 - Fixes recorded: 1
-- Updated: 2026-12-18T14:44:30.8924524+05:00
-
-## CHATGPT-ADS-UTM: UTM tags on ads Marzigo creates
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `feat/chatgpt-ads-utm`
-- Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/clever-lehmann-8ca476`
-- Change request: github #793 (open): https://github.com/marzigo/marzigo/pull/793
-- Fixes recorded: 1
-- Updated: 2026-12-18T09:44:05Z
+- Updated: 2026-12-18T10:00:26Z
 
 ## THECMO-215-SKILLS: Zernio v2: move 5 skills off v1 operations and Reddit research
 
