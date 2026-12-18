@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "repo": "marzigo/marzigo",
+  "number": 760,
+  "reviewedOn": "2026-12-15",
+  "rounds": 1,
+  "title": "Show shared files and previews in a panel with a file header",
+  "url": "https://github.com/marzigo/marzigo/pull/760",
+  "author": {
+    "login": "Maryam14-git",
+    "name": ""
+  },
+  "verdict": "approve",
+  "posted": false,
+  "note": "Backfilled 2026-12-18; Himesh confirmed the review; merged by Himesh; findings not recorded"
+}
