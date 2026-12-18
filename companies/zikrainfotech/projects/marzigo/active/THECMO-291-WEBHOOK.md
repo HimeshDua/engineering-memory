@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/zernio-v2-webhook-gaps-cdba14",
   "claimId": "c6160a75-028c-42bc-b711-7b6a18212e10",
   "startedAt": "2026-12-18T15:21:24.5311731+05:00",
-  "updatedAt": "2026-12-18T15:59:29.5725385+05:00",
+  "updatedAt": "2026-12-18T16:04:20.9429180+05:00",
   "completedAt": null,
   "fixCount": 1,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": true,
     "sourceBranch": "feat/zernio-v2-webhook-gaps",
     "title": "THECMO-291 (B): v2 webhook handles ad account status and truncated balance events",
-    "updatedAt": "2026-12-18T10:58:53Z",
+    "updatedAt": "2026-12-18T11:04:06Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -75,10 +75,13 @@ v2's AdAccount carries no connection or profile id and its status is the platfor
 - 2026-12-18T15:21:36.0445248+05:00 — Task rebound: Session worktree created by the app before the claim
 - 2026-12-18T15:59:22.2148950+05:00 — Change-request branch mismatch accepted: Rebind recorded the app worktree branch before the local rename to feat/zernio-v2-webhook-gaps
 - 2026-12-18T15:59:29.5725385+05:00 — Merged origin/main (PR 801), pushed feat/zernio-v2-webhook-gaps, opened draft PR 805 at head 85a2d59a1; parent session watches CI
+- 2026-12-18T16:04:20.9429180+05:00 — Stacked PR 805 on PR 804 by merging origin/feat/zernio-v2-guard (no conflicts); head 428939d70; merge order 804, 805, 803
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
+Stacked on #804. Merge #804 first; until then this diff also shows #804's changes.
+
 ## What changed
 
 The v2 Zernio webhook now handles the two events only the v1 webhook handled. The v1 webhook can be turned off without owners or the Marzigo team missing an alert.
@@ -102,11 +105,4 @@ No release note: nothing visible changed.
 - Zernio publishes no table from raw ad account statuses to v1's words. Before ending the overlap, check the logs for `unmapped` lines and for two ad account emails for one change (runbook, "Cutover blockers").
 - PR D (remove the v1 route and twin code) can start once this merges.
 
-<!-- codesmith:footer -->
----
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1800183533&installation_model_id=444514&pr_number=805&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F805&variant=show_it_working&signature=acbde548f31c61ad061749081de5857e21de7dd6a84f4b2b8c2992d224e66124"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-light.svg"><img alt="Show it working" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark-3x.png" width="140" height="28"></picture></a>
-<sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/805?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
-
-<!-- codesmith:autofix:disabled -->
-<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->
