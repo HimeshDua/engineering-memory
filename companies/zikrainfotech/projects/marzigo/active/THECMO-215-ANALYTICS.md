@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/zernio-v2-analytics-a11a0e",
   "claimId": "db3c789e-5032-4080-972f-7e00c68f00e5",
   "startedAt": "2026-12-18T00:17:35.6373920+05:00",
-  "updatedAt": "2026-12-17T20:44:57Z",
+  "updatedAt": "2026-12-18T13:47:29.0347934+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": true,
     "sourceBranch": "feat/zernio-v2-d-analytics",
     "title": "THECMO-215 (7): Zernio v2 analytics, Google data, CRM, calendar and research",
-    "updatedAt": "2026-12-17T20:44:57Z",
+    "updatedAt": "2026-12-17T21:52:57Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -73,6 +73,7 @@ No fixes recorded yet.
 - 2026-12-18T00:17:35.6373920+05:00 — Task claimed.
 - 2026-12-18T00:17:36.3876817+05:00 — Serves goal G4: Move every Zernio call from API v1 to v2
 - 2026-12-18T00:17:43.4656893+05:00 — Task rebound: Session worktree replaces the planned path that was never created
+- 2026-12-18T13:47:29.0347934+05:00 — Work sits under ProjectOS ticket THECMO-291 Complete Migration of Zernio from v1 to v2 (PR titles keep THECMO-215),Merged main after PR 796 into the branch (head dfd978dec); PR 795 check job passed on b72c4fb96,The parent marks PR 795 ready once its check job passes and merges it when fully green (Himesh approved); PR 799 updates the Business Profile fake after PR 795 merges
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

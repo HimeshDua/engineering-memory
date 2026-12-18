@@ -10,7 +10,17 @@
 - Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/zernio-v2-zernio-run-0ea511`
 - Change request: github #799 (draft): https://github.com/marzigo/marzigo/pull/799
 - Fixes recorded: 1
-- Updated: 2026-12-18T08:37:02Z
+- Updated: 2026-12-18T13:47:37.5743305+05:00
+
+## THECMO-215-ANALYTICS: Zernio v2: analytics, Google data, Business Profile, CRM, calendar, research
+
+- Status: Change Open
+- Related tasks: None
+- Branch: `feat/zernio-v2-d-analytics`
+- Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/zernio-v2-analytics-a11a0e`
+- Change request: github #795 (draft): https://github.com/marzigo/marzigo/pull/795
+- Fixes recorded: 0
+- Updated: 2026-12-18T13:47:29.0347934+05:00
 
 ## CHATGPT-ADS-UTM: UTM tags on ads Marzigo creates
 
@@ -31,16 +41,6 @@
 - Change request: github #797 (draft): https://github.com/marzigo/marzigo/pull/797
 - Fixes recorded: 0
 - Updated: 2026-12-18T08:32:10Z
-
-## THECMO-215-ANALYTICS: Zernio v2: analytics, Google data, Business Profile, CRM, calendar, research
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `feat/zernio-v2-d-analytics`
-- Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/zernio-v2-analytics-a11a0e`
-- Change request: github #795 (draft): https://github.com/marzigo/marzigo/pull/795
-- Fixes recorded: 0
-- Updated: 2026-12-17T21:52:57Z
 
 ## CHATGPT-ADS-BUDGET-CHAT: ChatGPT ads budget changes work from chat
 
