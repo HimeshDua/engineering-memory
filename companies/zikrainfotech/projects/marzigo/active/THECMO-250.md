@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/landing-medspa/.tmp/wt-dfs-skills",
   "claimId": "0a1bc274-1426-4b83-9844-de717bd9c512",
   "startedAt": "2026-12-18T21:37:25.6813221+05:00",
-  "updatedAt": "2026-12-18T22:05:54.8541817+05:00",
+  "updatedAt": "2026-12-18T22:06:33.2002232+05:00",
   "completedAt": null,
   "fixCount": 7,
   "relatedTaskIds": [],
@@ -70,7 +70,9 @@ The skills predate the data the tools already read; gap rows, backlink gap targe
 
 ## Affected behavior and files
 <!-- engineering-memory:affected:start -->
-- None recorded.
+- 8 skills: keywords, ads-launch, content-plan, ai-visibility, link-building, monthly-review, seo-baseline, pack-agency
+- Tool outputs: seo.competitors gap rows and sort, seo.backlink_gap targets and by_rival, seo.ai_report cited score
+- Files: packages/adapters/dataforseo/labs.ts and backlinks.ts, apps/app/src/tools/seo-dataforseo.ts, new apps/app/src/dataforseo/site-root.ts, packages/core/src/visibility/report.ts
 <!-- engineering-memory:affected:end -->
 
 ## Verification performed
