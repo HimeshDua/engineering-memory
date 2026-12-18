@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/zernio-v2-ads-reports-4a7d27",
   "claimId": "7ba6426b-a82e-4621-b158-ce65998555fe",
   "startedAt": "2026-12-18T00:18:03.7327586+05:00",
-  "updatedAt": "2026-12-18T13:49:33.0366774+05:00",
+  "updatedAt": "2026-12-18T13:49:58.0853373+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": true,
     "sourceBranch": "feat/zernio-v2-f-ads-reports",
     "title": "THECMO-215 (6): Zernio v2 ads reports, lead forms, conversions and commerce",
-    "updatedAt": "2026-12-18T08:32:10Z",
+    "updatedAt": "2026-12-18T08:49:30Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -81,6 +81,7 @@ No fixes recorded yet.
 - 2026-12-18T00:18:04.5930932+05:00 — Serves goal G4: Move every Zernio call from API v1 to v2
 - 2026-12-18T00:18:08.1352236+05:00 — Task rebound: Desktop session worktree; claimed with a never-created planned path first
 - 2026-12-18T13:49:33.0366774+05:00 — Merged origin/main (after 796) at 181d1b2af; ads-insight, shared fake and docs conflicts resolved, affected tests pass, pushed
+- 2026-12-18T13:49:58.0853373+05:00 — Work now sits under ProjectOS ticket THECMO-291 Complete Migration of Zernio from v1 to v2 (PR titles keep THECMO-215). PR 796 merged at 8a38ac5f9 and main is merged into this branch; head 181d1b2af. Merge order: 795, 797, 799. Handoff: PR 797 is a draft, waiting for green CI and Himesh's ready.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -92,7 +93,7 @@ No fixes recorded yet.
 - Store tools (`commerce.ts`, `core/store/service.ts`, `blog.ts`): `/v2/stores/{accountId}/...` and `/v2/blogs/{blogId}/...`. Store jobs (state changes, collection products, catalog syncs) are followed with `followJob`.
 - Fixtures: the shared Zernio fake and the commerce fake now answer v2 shapes (unwrapped items, `{data, pagination}`, v2 errors, 202 jobs).
 - Decisions D1255 to D1259, one progress line. No tool contract changed (`pnpm contracts`: no drift, 272 tools).
-- Still on v1 on purpose: `validateCreate` and `pauseMadeByDryRun` (`POST /v1/ads/create`, `ads-insight.ts:528`). They move in THECMO-215 (5) (D1259).
+- `validateCreate` and `pauseMadeByDryRun` moved to v2 in THECMO-215 (5) (merged); the v1 grep for this group is now clean (D1259).
 
 ## Rules held
 - Money stays integer micro-USD (test pins 12.345678 + 1.1 = 13,445,678).
@@ -106,7 +107,7 @@ No fixes recorded yet.
 - `cd packages/core && npx vitest run test/store-orders.test.ts test/site/site.test.ts`
 - `cd apps/app && npx vitest run test/tools/store.test.ts test/tools/store-blogs.test.ts test/tools/store-composio.test.ts test/tools/ads-insight.test.ts test/tools/conversion-destinations.test.ts test/tools/watch.test.ts test/tools/ads.test.ts` (one file at a time)
 - `pnpm contracts`
-- `git grep -nE "[\"\`']/v1/" -- packages/adapters/zernio/ads-insight.ts packages/adapters/zernio/lead-forms.ts packages/adapters/zernio/conversions.ts packages/adapters/zernio/commerce.ts packages/core/src/store` prints only the `validateCreate` line.
+- `git grep -nE "[\"\`']/v1/" -- packages/adapters/zernio/ads-insight.ts packages/adapters/zernio/lead-forms.ts packages/adapters/zernio/conversions.ts packages/adapters/zernio/commerce.ts packages/core/src/store` prints nothing.
 
 ## Performance Max pause
 v2's campaign list has no channel type, so `isPerformanceMax` (`apps/app/src/tools/ads.ts`) now reads the channel once through `adTree({campaignId})` for any Google campaign with an unknown channel (it dropped `&& campaign.row`). `ads.test.ts` passes in full (246 of 246).
@@ -139,5 +140,6 @@ v2's campaign list has no channel type, so `isPerformanceMax` (`apps/app/src/too
 
 <!-- codesmith:autofix:disabled -->
 <!-- /codesmith:footer -->
+
 
 <!-- engineering-memory:change-description:end -->
