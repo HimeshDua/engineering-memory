@@ -12,16 +12,6 @@
 - Fixes recorded: 7
 - Updated: 2026-12-18T22:06:33.2002232+05:00
 
-## MUSE-IMAGE-2: Add Muse Image 2 as a named image model
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `feat/media-muse-image-2`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/muse-image-2`
-- Change request: github #813 (open): https://github.com/marzigo/marzigo/pull/813
-- Fixes recorded: 0
-- Updated: 2026-12-18T16:48:25Z
-
 ## MARZIGO-CI-RUNNERS: Move Marzigo CI from Blacksmith to AWS runners
 
 - Status: In Progress
