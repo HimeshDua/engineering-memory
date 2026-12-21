@@ -5,18 +5,29 @@
   "projectId": "marzigo",
   "taskId": "MARZIGO-LEAD-EMAIL-DETAILS",
   "title": "Lead details in lead alert emails, per-business off switch",
-  "status": "in_progress",
+  "status": "change_open",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "feat/lead-email-details",
   "worktree": "/home/hems/Projects/marzigo/.worktrees/lead-email-details",
   "claimId": "6a12aa67-1b94-4f80-a3c7-e5a21cbea6df",
   "startedAt": "2026-12-21T16:28:12.7557833+05:00",
-  "updatedAt": "2026-12-21T16:49:09.0533894+05:00",
+  "updatedAt": "2026-12-21T17:13:18.6473516+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "No open PR or branch changes forms/alerts.ts; 817 is Meta pixel and 818/THECMO-296 is Plunk automation templates, not lead alert emails",
-  "changeRequest": null
+  "changeRequest": {
+    "provider": "github",
+    "id": "819",
+    "url": "https://github.com/marzigo/marzigo/pull/819",
+    "state": "draft",
+    "isDraft": true,
+    "sourceBranch": "feat/lead-email-details",
+    "title": "Lead alert emails show the lead's details (D1311)",
+    "updatedAt": "2026-12-21T12:02:13Z",
+    "mergedAt": null,
+    "closedAt": null
+  }
 }
 engineering-memory:metadata:end -->
 
@@ -55,6 +66,7 @@ No fixes recorded yet.
 ## Verification performed
 <!-- engineering-memory:verification:start -->
 - core lead-alerts, email-layout, ad-lead-email-privacy, forms: 128 pass; forms-files 18 pass,app schedule-alerts 28 pass; web automations 28 pass (agent run); catalog contracts 1691 pass, no drift,db tests 140 pass; tsc core, app, web; biome on changed files,Independent Opus review: 0 P1; fixed page query and non-ASCII Reply-To; declined page-host check; e2e tile test deferred
+- PR 819 draft check job (Typecheck, lint, test and build) green on 5bcb8980b in 9m11s.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -62,9 +74,50 @@ No fixes recorded yet.
 - 2026-12-21T16:28:12.7557833+05:00 — Task claimed.
 - 2026-12-21T16:28:15.3149798+05:00 — Unplanned: not tied to a project goal
 - 2026-12-21T16:49:09.0533894+05:00 — Six commits on feat/lead-email-details, not pushed. Next: push and draft PR after Himesh says yes; add e2e tile test before ready.
+- 2026-12-21T17:02:21.4333348+05:00 — Added tests/automations/lead-details.e2e.ts (flips lead_details over /v1, checks the Automations tile); typecheck and lint pass; not run locally; pushed to PR 819.
+- 2026-12-21T17:13:18.6473516+05:00 — Himesh approved merge if PR 819 is fully green; marking ready to run Preview, MCP Inspector and e2e. PR 818 also adds migration 0101: whichever merges second renumbers.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
-Not created yet.
+## What changed
+
+Lead alert emails now show who the lead is. Marketers and a client asked to act on a lead straight from the email. This replaces D487, which kept all lead data out of the email (D1311).
+
+- **Details on (the default):** the email lists the lead's name, email, phone, each answer by its field label, and the page they came from. Reply-To is the lead, so Reply answers them.
+- **Details off:** a business turns them off with `alerts_set lead_details: false`, sent on its own like `pause_all`. The email is then exactly the one from before this PR.
+- **Kept out in both:** the subject never names the lead, and the visitor's `_subject`, referrer and UTM tags stay out. The page is shown without its query, so tags and click ids stay out too.
+- **Reply-To safety:** set only for a plain ASCII address. SES refuses other addresses, which would stop the whole lead email.
+- **Long leads:** each answer is cut at 500 characters, and the email lists at most 30 answers, then says more are in Marzigo.
+- **Storage:** new column `org_data_settings.lead_email_details` (1 or 0, default 1). Migration `0101` is one `ALTER TABLE ... ADD`, edited by hand because drizzle-kit wanted a table rebuild whose copy step would fail on real data.
+- **Tools:** `alerts_list` returns `lead_details`; `alerts_set` takes it. Contracts regenerated. `marzigo-routines` skill mentions it (1.0.13).
+- **Automations page:** shows "Lead emails hide the lead's details" only when a business turned them off.
+
+## How to test
+
+- `cd packages/core && npx vitest run test/lead-alerts.test.ts test/email-layout.test.ts test/ad-lead-email-privacy.test.ts test/forms.test.ts` (128 pass)
+- `cd apps/app && npx vitest run test/tools/schedule-alerts.test.ts` (28 pass)
+- `cd apps/web && npx vitest run src/pages/automations.test.tsx` (28 pass)
+- `node packages/catalog/scripts/generate.ts`: no drift, 272 tools
+- `pnpm exec e2e run tests/automations/lead-details.e2e.ts`: sets `lead_details` over /v1 and checks the Automations line appears and goes away. Not run locally yet; the Preview runs it once the PR is ready.
+- In a client: submit a test lead and check the email shows the answers. Ask the AI to hide lead details, submit again, and check the email has none.
+
+## Checks run
+
+- Core, app and web tests above; catalog contracts (1691 pass); `packages/db` tests (140 pass).
+- Typecheck for core, app and web; Biome on every changed file.
+- Independent Opus review: no P1. Fixed the page query and the non-ASCII Reply-To. Declined a check on the page's host, since any answer can already hold a link.
+
+## Screenshots
+
+None yet. The email is the main change; the Automations tile shows only when details are hidden.
+
+## Follow-ups
+
+- Migration number: open PR #818 also adds `0101`. Whichever merges second renumbers its migration.
+
+## Spec questions
+
+None. The owner changed D487 on 2026-12-21.
+
 <!-- engineering-memory:change-description:end -->
