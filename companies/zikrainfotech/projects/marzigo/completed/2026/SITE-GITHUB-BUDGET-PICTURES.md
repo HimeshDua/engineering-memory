@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "SITE-GITHUB-BUDGET-PICTURES",
   "title": "Website tools: honest GitHub rate-limit waits, fewer GitHub reads, and build-optimized pictures",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "feat/site-github-budget-pictures",
   "worktree": "/home/hems/Projects/marzigo/.worktrees/site-github-budget",
   "claimId": "824a089b-71ba-4d1e-94e3-76683d8d0bf8",
   "startedAt": "2026-12-21T22:10:21.4942371+05:00",
-  "updatedAt": "2026-12-21T17:36:59Z",
-  "completedAt": null,
+  "updatedAt": "2026-12-21T18:00:10Z",
+  "completedAt": "2026-12-21T18:00:10Z",
   "fixCount": 2,
   "relatedTaskIds": [],
   "overlapDecision": "Matches are merged earlier site work (D1063 pictures, D1280 rate-limit errors, D1323 rebuild). This adds the reset-based wait, shared busy flag, sha caching and src/ pictures, none of which exist on main.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "829",
     "url": "https://github.com/marzigo/marzigo/pull/829",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "feat/site-github-budget-pictures",
     "title": "Website tools: wait for GitHub's reset, read GitHub less, and add blog covers under src (D1324, D1325)",
-    "updatedAt": "2026-12-21T17:36:59Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-21T18:00:13Z",
+    "mergedAt": "2026-12-21T18:00:10Z",
+    "closedAt": "2026-12-21T18:00:10Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -74,6 +74,9 @@ rateLimitOf ignores x-ratelimit-reset and says wait 60 s; finished builds and tr
 - 2026-12-21T22:10:21.4942371+05:00 — Task claimed.
 - 2026-12-21T22:10:22.7665149+05:00 — Unplanned: not tied to a project goal
 - 2026-12-21T22:17:24.7552226+05:00 — Opus high review: 15 findings. Sent to builders: KV write per call, busy flag per resource incl. secondary, busy check in request path, full build cache never failed, cron quiet while busy and hourly backoff, blobRead rate limit, buildOf and site_write read cuts, github.run strict wait; PROOF_VERSION gate must not drop published proofs, dated-ahead posts need a live check after their day (also D1323), Astro image URL forms and hash match, skill text. Follow-ups: KV/GraphQL text cache, list input for site_add_image.
+- 2026-12-21T23:00:52.3149296+05:00 — PR 829 merged as c3d1492ea with all checks green (check, Preview, MCP Inspector, e2e). Release v0.2.103 to be tagged on it after main CI passes; follow-ups: text cache by tree sha, list input for site_add_image, fair share per business.
+- 2026-12-21T23:09:02.1660641+05:00 — Released v0.2.103 (tag on c3d1492ea): release run passed (verify, deploy to production, release notes). Includes PR 827 and 828 (scheduled rebuild) too.
+- 2026-12-21T18:00:10Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -116,7 +119,6 @@ None.
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1800466618&installation_model_id=444514&pr_number=829&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F829&variant=show_it_working&signature=7239ef5ca2b23fa0f345d5ded63c6b40b59c755bb36eaf9a8524a92fae07cd5d"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-light.svg"><img alt="Show it working" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark-3x.png" width="140" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/829?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
