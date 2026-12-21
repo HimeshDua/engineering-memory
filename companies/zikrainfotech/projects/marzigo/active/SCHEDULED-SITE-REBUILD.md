@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/scheduled-site-rebuild",
   "claimId": "77029ed8-d892-48ba-b44f-3b529ddbb991",
   "startedAt": "2026-12-21T20:17:56.3132627+05:00",
-  "updatedAt": "2026-12-21T20:53:58.6710482+05:00",
+  "updatedAt": "2026-12-21T21:04:04.9320842+05:00",
   "completedAt": null,
   "fixCount": 1,
   "relatedTaskIds": [],
@@ -41,6 +41,7 @@ D1207 assumed each website rebuilds itself on the day; most static sites do not,
 <!-- engineering-memory:decisions:start -->
 - D1323: cmo-jobs asks cmo-app every 5 min to rebuild each site once on the day (empty commit, PR, merge), day in the business time zone, live check, missed report after 6 h.
 - Owner email on a missed post deferred; team ops alert plus a site_status note instead.
+- Rebuild writes the day into .marzigo/rebuilt-on instead of an empty commit (Himesh, via side chat): hosts may skip a commit with no changed file; a live stamp holding the day counts as done.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -56,6 +57,7 @@ D1207 assumed each website rebuilds itself on the day; most static sites do not,
 ## Verification performed
 <!-- engineering-memory:verification:start -->
 - Local: core site tests 289 pass, jobs site-rebuild 3 pass, app site-tools 42 pass, catalog 1921 pass, core skills 56 pass; tsc core/app/jobs clean; biome clean on changed files; contracts no drift; skill evals website 19/19, blog 16/16, routing 100 percent.
+- After stamp change: core site 289 pass, scheduled 12 pass, cmo-app github 107 pass, tsc core clean, biome clean.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -63,6 +65,7 @@ D1207 assumed each website rebuilds itself on the day; most static sites do not,
 - 2026-12-21T20:17:56.3132627+05:00 — Task claimed.
 - 2026-12-21T20:17:59.5589633+05:00 — Unplanned: not tied to a project goal
 - 2026-12-21T20:53:58.6710482+05:00 — Two local commits, not pushed: c5a54c1a4 on feat/scheduled-site-rebuild (rebuild step), e63ecf9db on feat/scheduled-site-posts-skills stacked on it (skills and tool text).
+- 2026-12-21T21:03:48.8866691+05:00 — Local only: d7877aa0b stamp-file rebuild on feat/scheduled-site-rebuild, merged into feat/scheduled-site-posts-skills (cc593322f). D1323 free on all branches; merges cleanly with origin/main 7e14b3d70.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
