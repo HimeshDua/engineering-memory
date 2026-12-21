@@ -4,13 +4,13 @@
 
 ## THECMO-296: Automation emails become Plunk templates
 
-- Status: In Progress
+- Status: Change Open
 - Related tasks: None
 - Branch: `feat/thecmo-296-plunk-templates`
 - Worktree: `/home/hems/Projects/marzigo/.worktrees/thecmo-296-plunk-templates`
-- Change request: Not opened
+- Change request: github #818 (draft): https://github.com/marzigo/marzigo/pull/818
 - Fixes recorded: 0
-- Updated: 2026-12-21T16:07:16.9263655+05:00
+- Updated: 2026-12-21T11:11:26Z
 
 ## MARZIGO-CI-RUNNERS: Move Marzigo CI from Blacksmith to AWS runners
 
