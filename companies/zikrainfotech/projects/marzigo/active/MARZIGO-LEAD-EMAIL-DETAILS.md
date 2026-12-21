@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/lead-email-details",
   "claimId": "6a12aa67-1b94-4f80-a3c7-e5a21cbea6df",
   "startedAt": "2026-12-21T16:28:12.7557833+05:00",
-  "updatedAt": "2026-12-21T17:13:18.6473516+05:00",
+  "updatedAt": "2026-12-21T12:25:23Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -20,11 +20,11 @@
     "provider": "github",
     "id": "819",
     "url": "https://github.com/marzigo/marzigo/pull/819",
-    "state": "draft",
-    "isDraft": true,
+    "state": "open",
+    "isDraft": false,
     "sourceBranch": "feat/lead-email-details",
     "title": "Lead alert emails show the lead's details (D1311)",
-    "updatedAt": "2026-12-21T12:02:13Z",
+    "updatedAt": "2026-12-21T12:25:23Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -67,6 +67,7 @@ No fixes recorded yet.
 <!-- engineering-memory:verification:start -->
 - core lead-alerts, email-layout, ad-lead-email-privacy, forms: 128 pass; forms-files 18 pass,app schedule-alerts 28 pass; web automations 28 pass (agent run); catalog contracts 1691 pass, no drift,db tests 140 pass; tsc core, app, web; biome on changed files,Independent Opus review: 0 P1; fixed page query and non-ASCII Reply-To; declined page-host check; e2e tile test deferred
 - PR 819 draft check job (Typecheck, lint, test and build) green on 5bcb8980b in 9m11s.
+- Preview e2e round 1 (head 5bcb8980b): 151 passed, 1 failed (lead-details test 403, key had member role), 18 skipped as not local.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -76,6 +77,9 @@ No fixes recorded yet.
 - 2026-12-21T16:49:09.0533894+05:00 — Six commits on feat/lead-email-details, not pushed. Next: push and draft PR after Himesh says yes; add e2e tile test before ready.
 - 2026-12-21T17:02:21.4333348+05:00 — Added tests/automations/lead-details.e2e.ts (flips lead_details over /v1, checks the Automations tile); typecheck and lint pass; not run locally; pushed to PR 819.
 - 2026-12-21T17:13:18.6473516+05:00 — Himesh approved merge if PR 819 is fully green; marking ready to run Preview, MCP Inspector and e2e. PR 818 also adds migration 0101: whichever merges second renumbers.
+- 2026-12-21T17:23:57.6464285+05:00 — PR 818 merged its own 0101 first; merged main into 819, kept main 0101, regenerated ours as 0102 (same ADD COLUMN, snapshot prevId checked, no drift); db 140 and core 37 tests pass; pushed 60d9f2527.
+- 2026-12-21T17:25:24.4347179+05:00 — Preview e2e failed: lead-details test key had no role (member) so alerts.set returned 403; ownerOf now takes an optional admin role; pushed.
+- 2026-12-21T17:26:18.9452821+05:00 — Waiting on full CI for b1f3d7ef1; merge with a merge commit when every check is green (Himesh approved).
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -89,7 +93,7 @@ Lead alert emails now show who the lead is. Marketers and a client asked to act 
 - **Kept out in both:** the subject never names the lead, and the visitor's `_subject`, referrer and UTM tags stay out. The page is shown without its query, so tags and click ids stay out too.
 - **Reply-To safety:** set only for a plain ASCII address. SES refuses other addresses, which would stop the whole lead email.
 - **Long leads:** each answer is cut at 500 characters, and the email lists at most 30 answers, then says more are in Marzigo.
-- **Storage:** new column `org_data_settings.lead_email_details` (1 or 0, default 1). Migration `0101` is one `ALTER TABLE ... ADD`, edited by hand because drizzle-kit wanted a table rebuild whose copy step would fail on real data.
+- **Storage:** new column `org_data_settings.lead_email_details` (1 or 0, default 1). Migration `0102` is one `ALTER TABLE ... ADD`, edited by hand because drizzle-kit wanted a table rebuild whose copy step would fail on real data.
 - **Tools:** `alerts_list` returns `lead_details`; `alerts_set` takes it. Contracts regenerated. `marzigo-routines` skill mentions it (1.0.13).
 - **Automations page:** shows "Lead emails hide the lead's details" only when a business turned them off.
 
@@ -114,7 +118,7 @@ None yet. The email is the main change; the Automations tile shows only when det
 
 ## Follow-ups
 
-- Migration number: open PR #818 also adds `0101`. Whichever merges second renumbers its migration.
+None.
 
 ## Spec questions
 
