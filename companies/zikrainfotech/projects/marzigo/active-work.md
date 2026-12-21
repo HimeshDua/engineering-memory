@@ -22,16 +22,6 @@
 - Fixes recorded: 0
 - Updated: 2026-12-21T22:25:20.0190581+05:00
 
-## PR817-REVIEW-FIXES: Fix PR 817 review findings (Meta pixel and CAPI)
-
-- Status: In Progress
-- Related tasks: None
-- Branch: `fix/pr-817-review`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/pr817-fixes`
-- Change request: Not opened
-- Fixes recorded: 0
-- Updated: 2026-12-21T19:50:14.7070497+05:00
-
 ## MARZIGO-CI-RUNNERS: Move Marzigo CI from Blacksmith to AWS runners
 
 - Status: In Progress
