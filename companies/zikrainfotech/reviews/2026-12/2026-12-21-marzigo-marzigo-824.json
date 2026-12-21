@@ -3,14 +3,14 @@
   "repo": "marzigo/marzigo",
   "number": 824,
   "reviewedOn": "2026-12-21",
-  "rounds": 1,
+  "rounds": 2,
   "title": "THECMO 298 - Feedback page: clear rows, full reports and screenshots on the page",
   "url": "https://github.com/marzigo/marzigo/pull/824",
   "author": {
     "login": "Maryam14-git",
     "name": ""
   },
-  "verdict": "approve",
+  "verdict": "comment",
   "findings": 2,
-  "posted": false
+  "posted": true
 }
