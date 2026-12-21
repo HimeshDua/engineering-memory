@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/goal5-ai-visibility-fixes-cc01d0",
   "claimId": "a2bc9cf1-6d42-47c8-a185-d45d47225433",
   "startedAt": "2026-12-21T22:24:27.2086563+05:00",
-  "updatedAt": "2026-12-21T23:09:04.8193202+05:00",
+  "updatedAt": "2026-12-21T23:09:52.3095865+05:00",
   "completedAt": null,
   "fixCount": 3,
   "relatedTaskIds": [],
@@ -74,5 +74,5 @@ Machine-read parts (robots.txt, JSON-LD) look the same in before and after pictu
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
-Not created yet.
+Planned draft PR, title THECMO-301 AI visibility agent fixes the website itself. seo.ai_site_check returns a fix route per failed check and a check_run_id; site.write takes ai_fix to link a draft to failed checks of the same site; robots.txt, sitemap, llms.txt, IndexNow key and JSON-LD edits are proven at their address or by their block, with training and facts guards; an unproven ai_fix draft is refused at publish; the next live check marks each check fixed or not fixed; seo.ai_files merges robots.txt, uses saved facts and the stored IndexNow key; skill 1.10.0 adds the fix-the-website step. Decisions Himesh can change (D1328): owner calls Q1 to Q5; Astro or Next sitemaps and hosts that block bots stay a hand-off.
 <!-- engineering-memory:change-description:end -->
