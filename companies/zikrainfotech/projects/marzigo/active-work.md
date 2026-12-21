@@ -10,7 +10,27 @@
 - Worktree: `/home/hems/Projects/marzigo/.worktrees/thecmo-296-plunk-templates`
 - Change request: github #818 (draft): https://github.com/marzigo/marzigo/pull/818
 - Fixes recorded: 0
-- Updated: 2026-12-21T11:11:26Z
+- Updated: 2026-12-21T11:24:37Z
+
+## THECMO-291-V1-HOST: THECMO-291 (E): remove the Zernio v1 host
+
+- Status: In Progress
+- Related tasks: None
+- Branch: `feat/zernio-v1-host-removal`
+- Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/zernio-v1-host`
+- Change request: Not opened
+- Fixes recorded: 0
+- Updated: 2026-12-21T16:24:13.0989147+05:00
+
+## THECMO-291-V1-WEBHOOK: THECMO-291 (D): remove the Zernio v1 webhook
+
+- Status: In Progress
+- Related tasks: None
+- Branch: `feat/zernio-v1-webhook-removal`
+- Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/zernio-v1-webhook`
+- Change request: Not opened
+- Fixes recorded: 0
+- Updated: 2026-12-21T16:17:52.0407146+05:00
 
 ## MARZIGO-CI-RUNNERS: Move Marzigo CI from Blacksmith to AWS runners
 

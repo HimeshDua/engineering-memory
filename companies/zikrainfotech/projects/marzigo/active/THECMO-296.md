@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-296-plunk-templates",
   "claimId": "64f451f1-d264-4ee7-b750-c86f2848dc17",
   "startedAt": "2026-12-21T15:30:22.0859907+05:00",
-  "updatedAt": "2026-12-21T11:11:26Z",
+  "updatedAt": "2026-12-21T11:24:37Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": true,
     "sourceBranch": "feat/thecmo-296-plunk-templates",
     "title": "THECMO-296: Automation emails become Plunk templates",
-    "updatedAt": "2026-12-21T11:11:26Z",
+    "updatedAt": "2026-12-21T11:24:37Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -77,6 +77,7 @@ No fixes recorded yet.
 - 2026-12-21T16:00:24.2559496+05:00 — test
 - 2026-12-21T16:00:40.4071139+05:00 — Two reviews (Opus high on money and consent, repo reviewer) found: Plunk sent feed never pages for email.sent, a deleted workflow blocked charging, re-pause after a top-up, a global LIMIT, orphan templates, a swapped template; all fixed in 1f1cc9f9c with tests,Checks: app email and schedule tests 213 passed, db 140, core 51, catalog 1914; typechecks and biome clean; jobs cron test timeouts also fail with the new step turned off
 - 2026-12-21T16:07:16.9263655+05:00 — code-review high: 5 nits, 3 fixed (10932bda5), 2 accepted as documented limits; branch has 6 local commits, nothing pushed; waiting for Himesh to approve push and draft PR
+- 2026-12-21T16:24:39.4564900+05:00 — Opus high re-review: 1 P1 (pause left started Plunk runs sending) and 7 more; all fixed in 8d03b4d95 with 3 new tests; D1310 split from D1305; pushed to PR 818
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -85,7 +86,8 @@ No fixes recorded yet.
 - Saving an automation turns each email into a MARKETING template on a real Send email step in the business's Plunk project. Plunk sends it, adds its own unsubscribe footer and skips unsubscribed contacts (D150). Marzigo adds no second link (D1309).
 - A 5-minute watch in the jobs Worker:
   - charges managed projects from Plunk's sent-email feed, one `email.business` event per Plunk email id, so each email is charged once even when two runs overlap (D1305). Direct projects are never charged.
-  - turns an automation off when the wallet cannot pay or has only the sign-up credit (D546), or when a template is switched to transactional, a step gets a custom recipient, or a template or workflow is gone (D1306).
+  - turns an automation off when the wallet cannot pay or has only the sign-up credit (D546), or when a template is switched to transactional, a step gets a custom recipient, or a template or workflow is gone (D1306). Turning it off also cancels the workflow's started runs in Plunk, since Plunk lets those keep sending from a workflow that is off.
+  - runs the wallet check even when the feed read fails, pages the feed itself and takes turns between pages of 100 and 77 so an email sent out of order at a page edge is still read (D1310), and watches at most 25 businesses per run within 20 seconds.
   - flags a template edited or swapped in Plunk and keeps sending it (D1306).
 - `email_plunk_call` refuses changes to an automation's templates; reads and copies stay allowed.
 - Template automations drop the once-a-day limit; the old webhook path keeps it (D1307).
@@ -94,13 +96,13 @@ No fixes recorded yet.
 - Migration 0101 is expand-only: one new table (`plunk_automation_step`) and five new columns.
 
 ## How to test
-- `cd apps/app && npx vitest run test/email/sending.test.ts test/email/schedules.test.ts` (213 tests).
+- `cd apps/app && npx vitest run test/email/sending.test.ts test/email/schedules.test.ts` (216 tests).
 - `cd packages/db && npx vitest run` (140 tests).
 
 ## Follow-ups
 - Move the old webhook automations to templates and remove the webhook route.
 - Show "edited in Plunk" in Activity.
-- An email Plunk sends long after newer emails were created (a retry) can fall between two feed pages and go uncharged.
+- An email Plunk sends long after newer emails were created (a retry), or more than an hour after creating it (a send queue backlog), can go uncharged (D1310).
 - A project sending more than about 24,000 emails an hour falls behind on feed reads.
 - Disconnecting a project can leave up to 5 minutes of sends uncharged.
 - `email_plunk_call` does not guard `POST /workflows/bulk-update` for Marzigo's own workflows (older than this change).
@@ -111,11 +113,4 @@ No fixes recorded yet.
 
 No release note change beyond `changes/feat-thecmo-296-plunk-templates.md`.
 
-<!-- codesmith:footer -->
----
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1800443485&installation_model_id=444514&pr_number=818&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F818&variant=prove_it_works&signature=21e59a82e8a5df29b104fca9b1dd280e731cc9da8200b85252704942d2ae7674"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-light.svg"><img alt="Prove it works" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark-3x.png" width="129" height="28"></picture></a>
-<sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/818?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
-
-<!-- codesmith:autofix:disabled -->
-<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->
