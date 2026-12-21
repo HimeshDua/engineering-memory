@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "MARZIGO-LEAD-EMAIL-DETAILS",
   "title": "Lead details in lead alert emails, per-business off switch",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "feat/lead-email-details",
   "worktree": "/home/hems/Projects/marzigo/.worktrees/lead-email-details",
   "claimId": "6a12aa67-1b94-4f80-a3c7-e5a21cbea6df",
   "startedAt": "2026-12-21T16:28:12.7557833+05:00",
-  "updatedAt": "2026-12-21T18:06:32.4800194+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-21T13:06:42Z",
+  "completedAt": "2026-12-21T13:06:42Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "No open PR or branch changes forms/alerts.ts; 817 is Meta pixel and 818/THECMO-296 is Plunk automation templates, not lead alert emails",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "819",
     "url": "https://github.com/marzigo/marzigo/pull/819",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "feat/lead-email-details",
     "title": "Lead alert emails show the lead's details (D1314)",
-    "updatedAt": "2026-12-21T12:43:49Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-21T13:06:44Z",
+    "mergedAt": "2026-12-21T13:06:42Z",
+    "closedAt": "2026-12-21T13:06:42Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -83,6 +83,8 @@ No fixes recorded yet.
 - 2026-12-21T17:25:24.4347179+05:00 — Preview e2e failed: lead-details test key had no role (member) so alerts.set returned 403; ownerOf now takes an optional admin role; pushed.
 - 2026-12-21T17:26:18.9452821+05:00 — Waiting on full CI for b1f3d7ef1; merge with a merge commit when every check is green (Himesh approved).
 - 2026-12-21T17:41:32.8899020+05:00 — Preview failed: shared Preview DB had 0101_lead_email_details applied from the first run, so 0102 hit duplicate column; added guarded tracker rename to scripts/reconcile-preview-core-renames.sql with tests (12 pass); pushed.
+- 2026-12-21T18:06:57.1140786+05:00 — PR 819 merged to main as 500b29234 on 2026-12-21 (merge commit). Not released: needs a v0.2.N tag. Worktree .worktrees/lead-email-details kept.
+- 2026-12-21T13:06:42Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
