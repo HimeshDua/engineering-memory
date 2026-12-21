@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/lead-email-details",
   "claimId": "6a12aa67-1b94-4f80-a3c7-e5a21cbea6df",
   "startedAt": "2026-12-21T16:28:12.7557833+05:00",
-  "updatedAt": "2026-12-21T12:25:23Z",
+  "updatedAt": "2026-12-21T18:06:32.4800194+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -23,8 +23,8 @@
     "state": "open",
     "isDraft": false,
     "sourceBranch": "feat/lead-email-details",
-    "title": "Lead alert emails show the lead's details (D1311)",
-    "updatedAt": "2026-12-21T12:25:23Z",
+    "title": "Lead alert emails show the lead's details (D1314)",
+    "updatedAt": "2026-12-21T12:43:49Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -51,6 +51,7 @@ Not established yet.
 ## Decisions
 <!-- engineering-memory:decisions:start -->
 - D1311 replaces D487: details on by default, per-business off switch in org_data_settings.lead_email_details (new column, not a table or org metadata).,Switch is headless: alerts_set lead_details on its own, like pause_all; Automations page shows a tile only when hidden.,Subject never names the lead; page shown without query; Reply-To only for plain ASCII addresses (SES).
+- Decision id moved from D1311 to D1314: PR 820 (THECMO-291) merged its own D1311 first; all references renamed in this branch only.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -68,6 +69,7 @@ No fixes recorded yet.
 - core lead-alerts, email-layout, ad-lead-email-privacy, forms: 128 pass; forms-files 18 pass,app schedule-alerts 28 pass; web automations 28 pass (agent run); catalog contracts 1691 pass, no drift,db tests 140 pass; tsc core, app, web; biome on changed files,Independent Opus review: 0 P1; fixed page query and non-ASCII Reply-To; declined page-host check; e2e tile test deferred
 - PR 819 draft check job (Typecheck, lint, test and build) green on 5bcb8980b in 9m11s.
 - Preview e2e round 1 (head 5bcb8980b): 151 passed, 1 failed (lead-details test 403, key had member role), 18 skipped as not local.
+- PR 819 head 6d8966a23 all green: check job 12m46s, Preview 1m, MCP Inspector 1m58s, e2e 7m57s (lead-details e2e included).
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -80,13 +82,14 @@ No fixes recorded yet.
 - 2026-12-21T17:23:57.6464285+05:00 — PR 818 merged its own 0101 first; merged main into 819, kept main 0101, regenerated ours as 0102 (same ADD COLUMN, snapshot prevId checked, no drift); db 140 and core 37 tests pass; pushed 60d9f2527.
 - 2026-12-21T17:25:24.4347179+05:00 — Preview e2e failed: lead-details test key had no role (member) so alerts.set returned 403; ownerOf now takes an optional admin role; pushed.
 - 2026-12-21T17:26:18.9452821+05:00 — Waiting on full CI for b1f3d7ef1; merge with a merge commit when every check is green (Himesh approved).
+- 2026-12-21T17:41:32.8899020+05:00 — Preview failed: shared Preview DB had 0101_lead_email_details applied from the first run, so 0102 hit duplicate column; added guarded tracker rename to scripts/reconcile-preview-core-renames.sql with tests (12 pass); pushed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
 ## What changed
 
-Lead alert emails now show who the lead is. Marketers and a client asked to act on a lead straight from the email. This replaces D487, which kept all lead data out of the email (D1311).
+Lead alert emails now show who the lead is. Marketers and a client asked to act on a lead straight from the email. This replaces D487, which kept all lead data out of the email (D1314).
 
 - **Details on (the default):** the email lists the lead's name, email, phone, each answer by its field label, and the page they came from. Reply-To is the lead, so Reply answers them.
 - **Details off:** a business turns them off with `alerts_set lead_details: false`, sent on its own like `pause_all`. The email is then exactly the one from before this PR.
