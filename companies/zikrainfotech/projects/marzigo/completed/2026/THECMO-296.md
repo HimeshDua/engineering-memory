@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-296",
   "title": "Automation emails become Plunk templates",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "feat/thecmo-296-plunk-templates",
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-296-plunk-templates",
   "claimId": "64f451f1-d264-4ee7-b750-c86f2848dc17",
   "startedAt": "2026-12-21T15:30:22.0859907+05:00",
-  "updatedAt": "2026-12-21T12:02:03Z",
-  "completedAt": null,
+  "updatedAt": "2026-12-21T12:21:16Z",
+  "completedAt": "2026-12-21T12:21:16Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "No active task touches Plunk automations; Plunk branches fix/z360-plunk-audit and connections/plunk-name are merged; other hits are generic name matches",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "818",
     "url": "https://github.com/marzigo/marzigo/pull/818",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "feat/thecmo-296-plunk-templates",
     "title": "THECMO-296: Automation emails become Plunk templates",
-    "updatedAt": "2026-12-21T12:02:03Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-21T12:21:18Z",
+    "mergedAt": "2026-12-21T12:21:16Z",
+    "closedAt": "2026-12-21T12:21:17Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -79,6 +79,8 @@ No fixes recorded yet.
 - 2026-12-21T16:07:16.9263655+05:00 — code-review high: 5 nits, 3 fixed (10932bda5), 2 accepted as documented limits; branch has 6 local commits, nothing pushed; waiting for Himesh to approve push and draft PR
 - 2026-12-21T16:24:39.4564900+05:00 — Opus high re-review: 1 P1 (pause left started Plunk runs sending) and 7 more; all fixed in 8d03b4d95 with 3 new tests; D1310 split from D1305; pushed to PR 818
 - 2026-12-21T17:02:11.7588670+05:00 — Second review (2 P1, 4 P2, 6 P3): P1 SEND_EMAIL config.templateId and fair watch turns fixed; P2s fixed (charge before re-save, keep-off repair and guarded pause, subscribe refused and watched, D1312 for spend limits); P3s fixed except template leak on timeout (follow-up); bulk-update already refused by the adapter; pushed 7479d9d51
+- 2026-12-21T17:21:26.4879103+05:00 — PR 818 merged to main as fb5330da1 after every check passed (check, Preview, MCP Inspector, e2e); not released
+- 2026-12-21T12:21:16Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
