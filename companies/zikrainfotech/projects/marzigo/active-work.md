@@ -10,7 +10,7 @@
 - Worktree: `/home/hems/Projects/marzigo/.worktrees/scheduled-site-rebuild`
 - Change request: github #827 (draft): https://github.com/marzigo/marzigo/pull/827
 - Fixes recorded: 1
-- Updated: 2026-12-21T21:10:50.1632020+05:00
+- Updated: 2026-12-21T21:18:33.2794549+05:00
 
 ## PR817-REVIEW-FIXES: Fix PR 817 review findings (Meta pixel and CAPI)
 
