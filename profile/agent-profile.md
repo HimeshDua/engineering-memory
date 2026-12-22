@@ -28,16 +28,18 @@ How to read this file: the style and approach sections are flexible, so use your
 
 | Work | Current Codex choice | Reasoning | Claude role when available |
 |---|---|---|---|
-| Bounded lookup, extraction, short summaries, simple mechanical tasks | `gpt-6-luna` | `low`; `medium` for synthesis | Newest Haiku |
-| Backend, APIs, infra, tests, debugging, other implementation and routine review | Newest Sol (`gpt-6.2-sol` today) | `high` | Newest Sonnet |
-| UI fixes: bugs, wiring and small behavior changes in existing screens, with no new visual design | Newest Sol | `medium` | Newest Sonnet |
-| UI design: new or ported screens, matching a prototype or artifact, polish, typography, icons, motion | Never Codex | n/a | Newest Opus (Opus 5.5 today), `medium` |
-| Very important or very hard work only (security, money paths, migrations, architecture, an unclear root cause, final high-risk review), or when I ask for it | Newest Astra | `high`; `xhigh` for unusually difficult reasoning | Newest Opus, `high` |
+| Bounded lookup, extraction, short summaries, simple mechanical tasks | `gpt-6-luna` | `low`; `medium` for synthesis | Newest Haiku, `low` |
+| Backend, APIs, infra, tests, debugging, other implementation and routine review | Newest Sol (`gpt-6.2-sol` today) | `high` | Newest Sonnet, `medium`; `high` for tricky debugging |
+| UI implementation: new or ported screens, matching a prototype or artifact, restyles, polish, typography, icons, motion, and UI fixes (bugs, wiring and small behavior changes in existing screens) | Never Codex | n/a | Newest Opus, `medium` |
+| Very important or very hard work only (security, money paths, migrations, architecture, an unclear root cause, final high-risk review, audits that drive a product decision), or when I ask for it | Newest Astra | `high` | Newest Opus, `high` |
+| Escalation only: newest Opus at `high` (or `xhigh`) already fell short on a concrete hard problem, or I ask for it | Newest Astra | `xhigh` | Newest Fable, `high` |
 
-- **UI design work always goes to Claude Opus (newest; Opus 5.5 today) at `medium` effort**, never to Codex. Codex may still review UI code read-only. Why: on THECMO-195 (2026-12-07) Codex Sol and Astra workers reinterpreted an approved artifact and lost its wording, type, icons and animations.
-- **Use Astra sparingly:** only for the very important or very hard row above, or when I ask for it. Everything else on the Codex side uses the newest Sol: `high` for backend and other work, `medium` for UI fixes.
+- **All UI implementation always goes to the newest Claude Opus at `medium` effort**, never to Codex: design, artifact ports, restyles and small UI fixes alike. Codex may still review UI code read-only. Why: on THECMO-195 (2026-12-07) Codex Sol and Astra workers reinterpreted an approved artifact and lost its wording, type, icons and animations. UI fixes moved here too on 2026-12-14.
+- **Use Astra sparingly:** only for the very important or very hard row above, or when I ask for it. Everything else on the Codex side uses the newest Sol at `high`.
 - These are role choices, not claims that providers' models are equivalent. Confirm available Claude versions instead of inventing IDs.
-- In Claude Code, use the user agents `light-research` (Haiku/low), `focused-work` (Sonnet/medium), and `deep-work` (Opus/high) when delegation helps. Their model aliases track supported provider versions; verify availability rather than pinning old IDs.
+- Claude lineup checked 2026-12-22 in the Claude docs: Haiku 5.5 (fast, cheap, high-volume), Sonnet 5.6 (speed and intelligence), Opus 5.6 (long agentic coding and knowledge work), Fable 5.2 (hardest reasoning and long-horizon agent work, about twice the price of Opus). Rules name families, never versions; update only this line when a new model ships.
+- **Fable is an escalation step, never a default.** Use it only when Opus at high effort has failed on a named problem, or when I ask. Say why in the handoff. Mythos models are limited access; do not route to them.
+- In Claude Code, use the user agents `light-research` (Haiku/low), `focused-work` (Sonnet/medium), and `deep-work` (Opus/high) when delegation helps. For the escalation row, pass model `fable` and effort `high` to the Agent tool. Their model aliases track supported provider versions; verify availability rather than pinning old IDs.
 - I now use Claude Code and Codex in WSL. Target WSL installs and settings for setup work; do not change Windows installs or settings unless I explicitly ask.
 - A short task can still be high-risk. Do not send security decisions, complex synthesis or final high-risk review to a lightweight model.
 - Set model and effort explicitly for each delegated role using the actual tool schema. Inherit only when both parent settings fit.
@@ -45,16 +47,16 @@ How to read this file: the style and approach sections are flexible, so use your
 - Escalate when ambiguity, missing evidence, failed checks or repeated attempts exceed the chosen model's ability. Pass findings forward instead of restarting the search.
 - When a model is unavailable, state the fallback and choose a supported model that preserves the required quality. Never claim an unverified switch.
 - This task-fit policy supersedes the earlier strongest-model-only/high-effort policy and both cheapest-at-all-costs and strongest-for-everything skill defaults.
-- Apply this routing in every new local chat. If saved memory still says Astra/high is the universal default, or bans lightweight models, treat that claim as obsolete. Codex defaults to the newest Sol (`high` for backend and other work, `medium` for UI fixes); Claude Code defaults to Sonnet/medium, and UI design goes to Opus/medium. Select other roles from the table above.
+- Apply this routing in every new local chat. If saved memory still says Astra/high is the universal default, or bans lightweight models, treat that claim as obsolete. Codex defaults to the newest Sol (`high`); Claude Code defaults to Sonnet/medium, and all UI implementation goes to Opus/medium. Select other roles from the table above.
 - Skill model names, automatic delegation triggers and fixed reviewer counts are subordinate to this policy, even after a plugin update. Read the current host allowlist; do not restore old defaults from examples or memory.
 
 ### Two providers (T3 Code)
 
-- In T3 the thread is the lead. Keep one lead for the whole task, across UI and backend. Sol/high for backend and other work, Sol/medium or Sonnet/medium for UI fixes, Opus/medium for UI design. Astra/high or Opus/high only for very important or hard work (hard bugs, security, migrations, big design calls) or when I ask.
+- In T3 the thread is the lead. Keep one lead for the whole task, across UI and backend. Sol/high for backend and other work, Opus/medium for all UI implementation, design and fixes alike. Astra/high or Opus/high only for very important or hard work (hard bugs, security, migrations, big design calls) or when I ask.
 - Helpers come from the lead's own family: usually zero to two, each with its own files. Only the lead edits shared files, commits and keeps the task record.
 - For a substantive change, the one independent review comes from the other family through the `second-opinion` skill, before the final commit. It runs read-only. If it times out or fails, say that no review happened.
-- Settle model disagreements with tests, traces or primary docs. No automatic Fable, max or ultra.
-- When one provider is unavailable or out of quota, use the same tier on the other side (Haiku↔Luna, Sonnet↔Sol, Opus↔Astra) and say so.
+- Settle model disagreements with tests, traces or primary docs. Fable only by the escalation row; no automatic max or ultra.
+- When one provider is unavailable or out of quota, use the same tier on the other side (Haiku↔Luna, Sonnet↔Sol, Opus↔Astra high, Fable↔Astra xhigh) and say so.
 
 ## Artifact workflow
 
