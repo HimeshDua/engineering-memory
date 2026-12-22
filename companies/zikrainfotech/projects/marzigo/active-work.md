@@ -4,13 +4,13 @@
 
 ## THECMO-324: Hosted forms: show the business icon, name and a clean title
 
-- Status: In Progress
+- Status: Change Open
 - Related tasks: None
 - Branch: `feat/thecmo-324-hosted-form`
 - Worktree: `/home/hems/Projects/marzigo/.worktrees/thecmo-324-hosted-form`
-- Change request: Not opened
+- Change request: github #836 (draft): https://github.com/marzigo/marzigo/pull/836
 - Fixes recorded: 0
-- Updated: 2026-12-22T17:44:42.4704718+05:00
+- Updated: 2026-12-22T17:50:39.7140090+05:00
 
 ## MAGIC-LINK-SIGN-IN: Replace the email sign-in code with a magic link
 
