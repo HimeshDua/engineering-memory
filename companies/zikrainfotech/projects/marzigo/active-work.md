@@ -12,16 +12,6 @@
 - Fixes recorded: 0
 - Updated: 2026-12-22T12:23:47Z
 
-## FORMS-CONSENT-DEFAULT: New forms carry an email consent checkbox by default
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `feat/forms-consent-default`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/forms-consent-default`
-- Change request: github #834 (draft): https://github.com/marzigo/marzigo/pull/834
-- Fixes recorded: 0
-- Updated: 2026-12-22T12:07:38Z
-
 ## THECMO-324: Hosted forms: show the business icon, name and a clean title
 
 - Status: In Progress

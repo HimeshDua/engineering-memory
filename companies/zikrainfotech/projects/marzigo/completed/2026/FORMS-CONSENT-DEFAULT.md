@@ -5,28 +5,28 @@
   "projectId": "marzigo",
   "taskId": "FORMS-CONSENT-DEFAULT",
   "title": "New forms carry an email consent checkbox by default",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "feat/forms-consent-default",
   "worktree": "/home/hems/Projects/marzigo/.worktrees/forms-consent-default",
   "claimId": "e001800c-93d6-4458-8d43-e996139c3202",
   "startedAt": "2026-12-22T16:40:30.8656742+05:00",
-  "updatedAt": "2026-12-22T12:02:49Z",
-  "completedAt": null,
-  "fixCount": 0,
+  "updatedAt": "2026-12-22T12:35:37Z",
+  "completedAt": "2026-12-22T12:35:37Z",
+  "fixCount": 2,
   "relatedTaskIds": [],
   "overlapDecision": "THECMO-324 changes the look, icon and title of the public hosted form page; this task changes which fields forms.create adds, its reply and the skills. No other branch touches forms files.",
   "changeRequest": {
     "provider": "github",
     "id": "834",
     "url": "https://github.com/marzigo/marzigo/pull/834",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "feat/forms-consent-default",
     "title": "FORMS-CONSENT-DEFAULT: Email consent box on new forms by default",
-    "updatedAt": "2026-12-22T12:02:49Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-22T12:35:41Z",
+    "mergedAt": "2026-12-22T12:35:37Z",
+    "closedAt": "2026-12-22T12:35:37Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -40,32 +40,33 @@ New forms ask people if they want marketing emails, so owners can build an email
 
 ## Problem
 <!-- engineering-memory:problem:start -->
-Not recorded yet.
+A form had no email consent box unless someone thought to add one, so owners collected leads they could not send marketing emails to.
 <!-- engineering-memory:problem:end -->
 
 ## Root cause
 <!-- engineering-memory:root-cause:start -->
-Not established yet.
+forms.create never added or mentioned a consent box, and the box reader missed common wordings such as "Unsubscribe any time", which it saved as an opt-out.
 <!-- engineering-memory:root-cause:end -->
 
 ## Decisions
 <!-- engineering-memory:decisions:start -->
-- None recorded.
+- D1334: new forms that save contacts get an optional, unticked email consent box by default; email_consent false leaves it out; existing forms do not change.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
-No fixes recorded yet.
+1. forms.create adds the box and returns consent_note, so the AI tells the owner about it; the marzigo-forms skill (1.5.0) says it before the form is made.
+2. The tick reader counts "Unsubscribe any time" and "no spam" after an ask as a yes, reads emails and newsletters as email words, and answers for both email and text when a box names both.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
 <!-- engineering-memory:affected:start -->
-- None recorded.
+- packages/core/src/forms/consent-box.ts, packages/core/src/contacts/arrivals.ts (existing forms too), forms tools, catalog and contracts, skills/marzigo-forms.
 <!-- engineering-memory:affected:end -->
 
 ## Verification performed
 <!-- engineering-memory:verification:start -->
-- None performed yet.
+- PR 834 at 45ba93778: check job, Preview, MCP Inspector and e2e all green (69 passed, 7 skipped on Previews). Independent Opus review: 9 findings, 8 fixed. Not run: live AI skill eval; the hosted form page was not looked at in a browser.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -73,6 +74,7 @@ No fixes recorded yet.
 - 2026-12-22T16:40:30.8656742+05:00 — Task claimed.
 - 2026-12-22T16:40:33.1321209+05:00 — Unplanned: not tied to a project goal
 - 2026-12-22T16:52:50.8786393+05:00 — Built the default email consent box, the owner note, the skill wording (1.5.0) and the consent wording fixes; committed locally, not pushed,Independent Opus review: 9 findings (1 P1, 5 P2, 3 P3); 8 fixed, email_consent false with an own box in fields kept as documented
+- 2026-12-22T12:35:37Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -130,7 +132,6 @@ None.
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1800532968&installation_model_id=444514&pr_number=834&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F834&variant=prove_it_works&signature=7ec3fae24e5d640dd5f7872bec55172063eb07796b361cd30fa7adf30f8d1144"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-light.svg"><img alt="Prove it works" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark-3x.png" width="129" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/834?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
