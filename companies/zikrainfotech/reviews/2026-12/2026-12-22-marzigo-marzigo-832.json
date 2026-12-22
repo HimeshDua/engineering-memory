@@ -3,7 +3,7 @@
   "repo": "marzigo/marzigo",
   "number": 832,
   "reviewedOn": "2026-12-22",
-  "rounds": 1,
+  "rounds": 2,
   "title": "Log why a GA4 sign-up or purchase was not sent",
   "url": "https://github.com/marzigo/marzigo/pull/832",
   "author": {
@@ -11,6 +11,6 @@
     "name": ""
   },
   "verdict": "approve",
-  "findings": 4,
+  "findings": 1,
   "posted": false
 }
