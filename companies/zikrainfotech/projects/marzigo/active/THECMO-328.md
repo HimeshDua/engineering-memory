@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/thecmo-328",
   "claimId": "bda7cee8-c90f-4f72-9d8d-83dbf76cc2fb",
   "startedAt": "2026-12-22T21:54:04.4058731+05:00",
-  "updatedAt": "2026-12-22T22:38:07.5995449+05:00",
+  "updatedAt": "2026-12-22T22:52:18.8215936+05:00",
   "completedAt": null,
   "fixCount": 6,
   "relatedTaskIds": [],
@@ -53,6 +53,9 @@ Plunk 0.20 added limited API keys and new error codes, and 0.19 started sending 
 - Version verdict: new enough. The public /config has authProviders.authentik (only in v0.20.0 source), the dashboard holds text from 2026-12-11 commits, and /config lacks the mcp field added 2026-12-20. Inferred, since the server prints no version number.,No server upgrade ticket is needed.,Migration order: 1 speak v0.20, 2 remove the old send path, 3 drop its columns and table in a later release, 4 respect a Plunk snooze if the owner agrees.,The consent callback, owner webhook steps, the minute clock for schedules, three text-matched refusals and self-paging of the sent feed look old but stay.
 - D1346: setup asks with an empty POST /v1/send, which Plunk refuses on the key first and the body second, so it can never send.
 - D1346: a limited key is refused and never worked around; a spent email limit is a refusal, so nothing retries it.
+- The work ships as four pull requests: part 1 D1346 (PR 839), part 2 D1348 removes the old webhook send path, part 4 D1349 respects a snooze, part 3 D1350 drops the old columns and table.
+- Part 3 must stay a draft until a release with part 2 is live: the release applies migrations before traffic moves, and the older code still reads those columns.
+- A snooze is a dated pause in its own contacts table, contact_email_pause, and never an opt-out. A row on the suppression list would be copied onto the person for good.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -87,6 +90,7 @@ Plunk 0.20 added limited API keys and new error codes, and 0.19 started sending 
 - 2026-12-22T21:58:29.5101264+05:00 — Version check done and migration plan written in .tmp/plans/2026-12-22-plunk-0-20-migration.md; waiting for the owner's go-ahead on part 1.
 - 2026-12-22T22:00:07.3919833+05:00 — Overview artifact created (private): https://claude.ai/artifact/71RfUWcLnnAeCqVDNAXhWa
 - 2026-12-22T22:38:07.5995449+05:00 — Part 1 pushed as draft PR 839. Waiting for CI. Owner rule: no local tests, CI runs them. Next: part 2 removes the old webhook send path.
+- 2026-12-22T22:52:18.8215936+05:00 — Parts 2, 3 and 4 are built and committed on their own branches: chore/thecmo-328-remove-old-send-path, chore/thecmo-328-drop-old-columns, feat/thecmo-328-plunk-snooze. Typecheck and lint pass. Tests run in CI only.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
