@@ -4,13 +4,23 @@
 
 ## FORMS-CONSENT-DEFAULT: New forms carry an email consent checkbox by default
 
-- Status: In Progress
+- Status: Change Open
 - Related tasks: None
 - Branch: `feat/forms-consent-default`
 - Worktree: `/home/hems/Projects/marzigo/.worktrees/forms-consent-default`
+- Change request: github #834 (draft): https://github.com/marzigo/marzigo/pull/834
+- Fixes recorded: 0
+- Updated: 2026-12-22T12:02:49Z
+
+## MAGIC-LINK-SIGN-IN: Replace the email sign-in code with a magic link
+
+- Status: In Progress
+- Related tasks: None
+- Branch: `feat/magic-link-sign-in`
+- Worktree: `/home/hems/Projects/marzigo/.worktrees/magic-link-sign-in`
 - Change request: Not opened
 - Fixes recorded: 0
-- Updated: 2026-12-22T16:52:57.3006796+05:00
+- Updated: 2026-12-22T16:58:19.5674766+05:00
 
 ## THECMO-324: Hosted forms: show the business icon, name and a clean title
 
@@ -21,16 +31,6 @@
 - Change request: Not opened
 - Fixes recorded: 0
 - Updated: 2026-12-22T16:50:01.7225294+05:00
-
-## MAGIC-LINK-SIGN-IN: Replace the email sign-in code with a magic link
-
-- Status: In Progress
-- Related tasks: None
-- Branch: `feat/magic-link-sign-in`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/magic-link-sign-in`
-- Change request: Not opened
-- Fixes recorded: 0
-- Updated: 2026-12-22T16:29:06.6597948+05:00
 
 ## THECMO-319-SPEND-DECISION: Log D1332: automation emails skip spend limits
 
