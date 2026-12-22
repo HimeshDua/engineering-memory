@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/goal5-ai-visibility-fixes-cc01d0",
   "claimId": "a2bc9cf1-6d42-47c8-a185-d45d47225433",
   "startedAt": "2026-12-21T22:24:27.2086563+05:00",
-  "updatedAt": "2026-12-22T15:03:52.0057293+05:00",
+  "updatedAt": "2026-12-22T10:08:36Z",
   "completedAt": null,
   "fixCount": 4,
   "relatedTaskIds": [],
@@ -23,8 +23,8 @@
     "state": "draft",
     "isDraft": true,
     "sourceBranch": "feat/ai-visibility-agent",
-    "title": "THECMO-301: AI visibility fixes the AI can apply on the website",
-    "updatedAt": "2026-12-22T10:03:35Z",
+    "title": "THECMO-301: AI visibility Agent",
+    "updatedAt": "2026-12-22T10:08:36Z",
     "mergedAt": null,
     "closedAt": null
   }
