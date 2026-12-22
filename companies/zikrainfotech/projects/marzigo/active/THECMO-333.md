@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/thecmo-333",
   "claimId": "868b937f-09e0-42bb-bfa5-593180f7c835",
   "startedAt": "2026-12-22T21:58:35.9343724+05:00",
-  "updatedAt": "2026-12-22T21:59:48.0832965+05:00",
+  "updatedAt": "2026-12-22T22:00:03.2897264+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -34,7 +34,7 @@ Issue 1, reported by Sadia Saleh for sustainmd.net: 8 schema fixes were left und
 
 ## Root cause
 <!-- engineering-memory:root-cause:start -->
-Issue 1a, wrong refusal: the marzigo-website skill and the site.publish description say a change on more than 6 pages is refused. The code (OWNER_PAGES_MAX, D1068) counts only the pages the owner must check in pictures, and one shared layout edit counts as one page.
+Issue 1 has three causes. (1a) Wrong refusal: the marzigo-website skill and the site.publish description say a change on more than 6 pages is refused, but the code (OWNER_PAGES_MAX, D1068) counts only the pages the owner must check in pictures, and one shared layout edit counts as one page. (1b) Wrong picture: a layout edit is shown on the first page file that imports the layout, which is /404 for sustainmd.net, so the owner is asked to approve pictures of the not found page. (1c) Pictures cannot show schema: structured data is invisible, so before and after look the same, and Marzigo does not prove an edit inside an existing block. PR 833 (THECMO-301, on main, not in v0.2.104) proves only new JSON-LD blocks.
 <!-- engineering-memory:root-cause:end -->
 
 ## Decisions
