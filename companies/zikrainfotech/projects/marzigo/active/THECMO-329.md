@@ -11,9 +11,9 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/thecmo-329",
   "claimId": "f8858b9c-b50e-4d0c-9500-376c4ddcb848",
   "startedAt": "2026-12-22T21:30:25.9340447+05:00",
-  "updatedAt": "2026-12-22T22:41:30.8477911+05:00",
+  "updatedAt": "2026-12-22T22:54:06.9072669+05:00",
   "completedAt": null,
-  "fixCount": 0,
+  "fixCount": 6,
   "relatedTaskIds": [],
   "overlapDecision": "Observation and audit only: first-time owner agents walk sign-up and connect. No product code changes; PR 838, PR 599 and earlier onboarding records changed code.",
   "changeRequest": null
@@ -24,7 +24,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Three AI agents acted as first-time owners on Claude, ChatGPT and Gemini and showed where sign-up and connecting an AI app lose people: two of three would have quit before connecting. Fixes for the findings are in progress on this ticket and are not committed yet.
+New owners get clearer setup steps for ChatGPT, Gemini and Claude, an approve page that shows the monthly limit, a choice of four first jobs, and a useful next step when they skip the AI. Based on an audit where three AI agents played first-time owners. Committed locally, not pushed.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -34,7 +34,7 @@ Ads bring in new owners, and nobody on the team can see where a first-time owner
 
 ## Root cause
 <!-- engineering-memory:root-cause:start -->
-Not established yet.
+The setup screens were written by people who already know the product: rules that stop an owner (computer only, account type) came last or were missing, one link had two names, and the approve page warned without saying what to do.
 <!-- engineering-memory:root-cause:end -->
 
 ## Decisions
@@ -44,11 +44,18 @@ Not established yet.
 - Blocks caused by the test copy (no supplier keys, headless clipboard, stand-in app) are listed apart and are not findings.
 - Himesh (2026-12-22): fix every audit finding on this ticket, with no separate tickets. This replaces the earlier note that no product code changes.
 - Himesh (2026-12-22): the three-agent run counts as the ticket test, so real people are no longer a condition for done.
+- D1352 records the choices and revises D1210. It was first numbered D1347, which belongs to the THECMO-333 branch.
+- Kept for Himesh to decide: the default monthly limit of 100 USD, and landing page examples that lean on med spas.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
-No fixes recorded yet.
+1. 1. ChatGPT, Gemini and Claude steps say first on a phone that a computer is needed, with an email-me-the-link button.
+2. 2. Gemini account rules come before step 1; Stuck? opens with plain help and the developer command comes last; ChatGPT and Gemini steps show small drawings.
+3. 3. Approve page shows the monthly limit in dollars and one warning that says when to approve and when to cancel, without repeating the name an app gave itself.
+4. 4. First result offers four jobs with the audit picked; skipping the AI leads to connecting accounts and business details.
+5. 5. Setup pop-up messages have a background again; the welcome picture is labelled as a made-up candle shop; owners read one name, your Marzigo link.
+6. 6. Sign-in page says it is also for sign-up; the guessed business name is split into words and says it is a guess; Context counts the name and website as a start; Google Business Profile is third among accounts.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -57,6 +64,7 @@ No fixes recorded yet.
 - Approve page warning Unverified app name does not say what to check; very likely shown to real Gemini owners because Gemini uses dynamic client registration (auth/consent.tsx), not checked live.
 - Welcome banner shows a spring facial post under the owner handle on wide screens (getting-started/illustrations.tsx); default 100 USD monthly limit is never shown on the approve page (apps/app/wrangler.jsonc DEFAULT_ORG_CAP_MICRO).
 - Getting started pop-up messages have no background: SetupFeedback renders outside .page, where the --gs- tokens are set (getting-started/feedback.tsx, page.module.css).
+- Changed after the audit: getting started screens, connect steps shared with the public guides, approve page and its data, sign-in, Context, Connections order, landing words. No database change and no new library.
 <!-- engineering-memory:affected:end -->
 
 ## Verification performed
@@ -65,6 +73,10 @@ No fixes recorded yet.
 - Copy works when the browser allows the clipboard; the pop-up message background computes to transparent in both cases.
 - At 390 px wide, the Claude and Gemini steps mention a computer and the ChatGPT steps do not.
 - No tests, typecheck or lint were run, because no code changed.
+- Typecheck of web, core, app tests and e2e tests passed on the final code; Biome has no errors on the edited files.
+- About ten unit test files ran locally before the no-local-tests rule was re-read; they passed after one setup fix and one timeout rerun. They were not rerun on the final commit, so CI must confirm.
+- One independent Opus review found 14 items (5 must fix); all 14 are fixed. The fixes themselves had no second review.
+- Not checked: the new screens in a browser (width, dark theme, axe), the e2e tests, and the steps inside the real ChatGPT, Gemini and Claude.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -75,6 +87,7 @@ No fixes recorded yet.
 - 2026-12-22T21:56:25.1751524+05:00 — Audit page created, private to Himesh: https://claude.ai/artifact/3pAyQKE3RBzwDhKpjZnX1i
 - 2026-12-22T21:56:25.8340527+05:00 — Handoff: 16 proposed tickets are on the page and not created, because the ticket board connector was unavailable; duplicates on the board are not checked. Next: create tickets, then test with three real people.
 - 2026-12-22T22:41:30.8477911+05:00 — Fixes started in the worktree (connect steps, approve page, getting started pop-up messages and pictures); nothing committed or pushed yet.
+- 2026-12-22T22:54:06.9072669+05:00 — Fixes committed locally in 69252ff62 and da4670f3e; not pushed, no pull request. Next: push and open a draft pull request when Himesh says so, then check the screens on its Preview.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
