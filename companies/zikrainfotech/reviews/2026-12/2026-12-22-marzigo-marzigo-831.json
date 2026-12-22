@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "repo": "marzigo/marzigo",
+  "number": 831,
+  "reviewedOn": "2026-12-22",
+  "rounds": 1,
+  "title": "Count a sign-up when the account is made, not when the business is named",
+  "url": "https://github.com/marzigo/marzigo/pull/831",
+  "author": {
+    "login": "khaja-samiuddin",
+    "name": ""
+  },
+  "verdict": "comment",
+  "findings": 5,
+  "posted": false
+}
