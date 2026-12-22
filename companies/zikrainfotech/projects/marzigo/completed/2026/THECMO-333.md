@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-333",
   "title": "Team's feedback/Issues 22/Dec/26",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "fix/thecmo-333-team-feedback",
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/thecmo-333",
   "claimId": "868b937f-09e0-42bb-bfa5-593180f7c835",
   "startedAt": "2026-12-22T21:58:35.9343724+05:00",
-  "updatedAt": "2026-12-22T18:41:07Z",
-  "completedAt": null,
+  "updatedAt": "2026-12-22T18:48:48Z",
+  "completedAt": "2026-12-22T18:48:48Z",
   "fixCount": 7,
   "relatedTaskIds": [],
   "overlapDecision": "New ticket for team feedback of 22 Dec 2026. No record covers sitewide schema edits or the 6-page owner check. THECMO-228 built that check and is merged; THECMO-301 adds JSON-LD proof; PR 537 is Khaja's older website edit PR.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "840",
     "url": "https://github.com/marzigo/marzigo/pull/840",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "fix/thecmo-333-team-feedback",
     "title": "THECMO-333: Stop false refusals on sitewide website changes",
-    "updatedAt": "2026-12-22T18:41:07Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-22T18:48:50Z",
+    "mergedAt": "2026-12-22T18:48:48Z",
+    "closedAt": "2026-12-22T18:48:48Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -90,6 +90,7 @@ Issue 1 has three causes. (1a) Wrong refusal: the marzigo-website skill and the 
 - Third review pass found 3 more wrong approvals (a comment that hid a visible change, a true or false switch, an invented phone beside a real one). All fixed with one page reader and replayed by script; 36 new cases match.
 - Fourth review pass found 2 problems in the new page reader (odd markup hid an invented rating, a normal draft was refused). Both fixed. The reader was compared with Python's HTML parser on 160,000 random pages with no missed block and no hidden difference.
 - CI check job green on 4d4db6e7a: typecheck, lint, all tests and build. Pull request marked ready; Preview, MCP Inspector and e2e are running.
+- All CI checks green on 4d4db6e7a: check job, Preview, MCP Inspector and e2e (69 passed). Merged to main with a merge commit. Not released yet.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -99,6 +100,7 @@ Issue 1 has three causes. (1a) Wrong refusal: the marzigo-website skill and the 
 - 2026-12-22T21:59:19.3468875+05:00 — Issue 1 diagnosed. Waiting for Himesh to approve the proposed fix. More feedback of the day can be added as Issue 2 and on.
 - 2026-12-22T22:40:38.1602390+05:00 — Himesh approved the fix; built as commit 8cbee8dc5 on fix/thecmo-333-team-feedback, not pushed, no PR. Before the push, renumber decision D1346: draft PR 839 already uses that id.
 - 2026-12-22T22:45:46.1528476+05:00 — Renumbered on Himesh's request: decision D1346 is now D1348 (commit ce542d43f); D1347 is unchanged. Not pushed.
+- 2026-12-22T18:48:48Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
