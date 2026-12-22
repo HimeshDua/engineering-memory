@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-324-hosted-form",
   "claimId": "54ad5057-219b-4c13-b7ec-ec193368b766",
   "startedAt": "2026-12-22T16:26:01.6067892+05:00",
-  "updatedAt": "2026-12-22T16:50:01.7225294+05:00",
+  "updatedAt": "2026-12-22T17:44:42.4704718+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -62,6 +62,7 @@ No fixes recorded yet.
 - 2026-12-22T16:26:01.6067892+05:00 — Task claimed.
 - 2026-12-22T16:26:02.8105752+05:00 — Unplanned: not tied to a project goal
 - 2026-12-22T16:49:32.9115560+05:00 — Built the approved design on feat/thecmo-324-hosted-form and committed it locally; not pushed, no PR yet,Independent review found 5 P2 and 7 P3 items; all fixed, most important: the form never posts without the spam check and keeps the answers
+- 2026-12-22T17:44:42.4704718+05:00 — Merged main with PR 834 (email consent box, D1334) and fitted the box into the new form; own decision renumbered to D1335; committed locally, not pushed
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
