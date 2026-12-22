@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/thecmo-328",
   "claimId": "bda7cee8-c90f-4f72-9d8d-83dbf76cc2fb",
   "startedAt": "2026-12-22T21:54:04.4058731+05:00",
-  "updatedAt": "2026-12-22T22:56:54.0720143+05:00",
+  "updatedAt": "2026-12-22T23:39:41.3914019+05:00",
   "completedAt": null,
   "fixCount": 6,
   "relatedTaskIds": [],
@@ -82,6 +82,10 @@ Plunk 0.20 added limited API keys and new error codes, and 0.19 started sending 
 - One independent read-only review: four gaps and one wrong comment, all fixed.
 - Not done: no live email, no key tried on a real Plunk server, no e2e.
 - Part 2 review: no bug, two test gaps closed. Part 4 review: one rare missed unsubscribe after a snooze fixed, outreach and CRM covered by tests.
+- PR 839: check job, Preview, MCP Inspector and e2e (6 tests) all green on 80a086bcc before the merge.
+- PR 841 (part 2): check job, Preview, MCP Inspector and e2e (99 passed, 9 skipped) all green on 38740f734 before the merge.
+- PR 843 (part 3): draft check job green on b9348d40c. Held until a release with part 2 is live.
+- PR 842 (part 4): check job (one rerun after an unrelated website audit test timed out on a slow runner), Preview, MCP Inspector and e2e (106 passed, 9 skipped) all green on 1879ff043 before the merge.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -95,6 +99,9 @@ Plunk 0.20 added limited API keys and new error codes, and 0.19 started sending 
 - 2026-12-22T22:56:47.8068825+05:00 — The snooze decision is D1353, not D1349: another branch had D1349 first.
 - 2026-12-22T22:56:50.1689506+05:00 — Part 2 is draft PR 841 and part 4 is draft PR 842. Part 3 (chore/thecmo-328-drop-old-columns) is built and in review; it opens as a draft and waits for a release with part 2.
 - 2026-12-22T22:56:52.0943744+05:00 — Owner said on 2026-12-22 to merge each part when all its checks are green. Part 3 still needs his yes for a release first.
+- 2026-12-22T23:01:38.0272813+05:00 — Part 1 (PR 839) merged on 2026-12-22 as 928002d1e. Part 3 is draft PR 843 and stays a draft until a release with part 2 is live.
+- 2026-12-22T23:01:40.2979428+05:00 — Part 3 review: a save during its rollout could leave a live automation off in Plunk and on in Marzigo. Fixed in part 2 (PR 841): saving an existing automation names no column part 3 drops.
+- 2026-12-22T23:39:41.3914019+05:00 — Parts 2 (PR 841, 8a94902e0) and 4 (PR 842, 3f5d97daa) merged on 2026-12-22. Next: a release after v0.2.104 with them, on the owner's yes. Then part 3 (PR 843): merge main in, give the migration a new number if 0104 is taken, mark ready, merge when green.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

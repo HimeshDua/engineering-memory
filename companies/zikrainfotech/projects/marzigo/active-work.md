@@ -10,7 +10,27 @@
 - Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/thecmo-328`
 - Change request: github #839 (open): https://github.com/marzigo/marzigo/pull/839
 - Fixes recorded: 6
-- Updated: 2026-12-22T22:56:54.0720143+05:00
+- Updated: 2026-12-22T23:39:41.3914019+05:00
+
+## THECMO-320: Several accounts per connector: keep, name, switch, turn off
+
+- Status: Change Open
+- Related tasks: None
+- Branch: `feat/thecmo-320-several-accounts`
+- Worktree: `/home/hems/Projects/marzigo/.worktrees/thecmo-320`
+- Change request: github #844 (draft): https://github.com/marzigo/marzigo/pull/844
+- Fixes recorded: 0
+- Updated: 2026-12-22T23:35:36.1070173+05:00
+
+## THECMO-333: Team's feedback/Issues 22/Dec/26
+
+- Status: Change Open
+- Related tasks: None
+- Branch: `fix/thecmo-333-team-feedback`
+- Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/thecmo-333`
+- Change request: github #840 (draft): https://github.com/marzigo/marzigo/pull/840
+- Fixes recorded: 6
+- Updated: 2026-12-22T23:24:23.6320568+05:00
 
 ## THECMO-329: Watch three new owners sign up, on Claude, ChatGPT and Gemini
 
@@ -22,16 +42,6 @@
 - Fixes recorded: 6
 - Updated: 2026-12-22T22:54:06.9072669+05:00
 
-## THECMO-333: Team's feedback/Issues 22/Dec/26
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `fix/thecmo-333-team-feedback`
-- Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/thecmo-333`
-- Change request: github #840 (draft): https://github.com/marzigo/marzigo/pull/840
-- Fixes recorded: 6
-- Updated: 2026-12-22T17:52:27Z
-
 ## THECMO-319-SPEND-DECISION: Log D1332: automation emails skip spend limits
 
 - Status: In Progress
@@ -41,16 +51,6 @@
 - Change request: Not opened
 - Fixes recorded: 0
 - Updated: 2026-12-22T22:45:56.6180772+05:00
-
-## THECMO-320: Several accounts per connector: keep, name, switch, turn off
-
-- Status: In Progress
-- Related tasks: None
-- Branch: `feat/thecmo-320-several-accounts`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/thecmo-320`
-- Change request: Not opened
-- Fixes recorded: 0
-- Updated: 2026-12-22T22:45:07.7072371+05:00
 
 ## MARZIGO-CI-RUNNERS: Move Marzigo CI from Blacksmith to AWS runners
 
