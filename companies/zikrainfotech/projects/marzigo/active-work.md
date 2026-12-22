@@ -10,7 +10,17 @@
 - Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/thecmo-329`
 - Change request: Not opened
 - Fixes recorded: 0
-- Updated: 2026-12-22T21:35:32.8674686+05:00
+- Updated: 2026-12-22T21:56:25.8340527+05:00
+
+## THECMO-328: Check which version our Plunk email server runs
+
+- Status: In Progress
+- Related tasks: None
+- Branch: `chore/thecmo-328-plunk-version`
+- Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/thecmo-328`
+- Change request: Not opened
+- Fixes recorded: 0
+- Updated: 2026-12-22T21:54:05.2563773+05:00
 
 ## THECMO-319-SPEND-DECISION: Log D1332: automation emails skip spend limits
 
