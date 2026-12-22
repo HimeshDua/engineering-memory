@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/thecmo-329",
   "claimId": "f8858b9c-b50e-4d0c-9500-376c4ddcb848",
   "startedAt": "2026-12-22T21:30:25.9340447+05:00",
-  "updatedAt": "2026-12-22T21:56:25.8340527+05:00",
+  "updatedAt": "2026-12-22T22:41:30.8477911+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Three AI agents acted as first-time owners on Claude, ChatGPT and Gemini and showed where sign-up and connecting an AI app lose people: two of three would have quit before connecting. No product code changed. Real people still need to try it.
+Three AI agents acted as first-time owners on Claude, ChatGPT and Gemini and showed where sign-up and connecting an AI app lose people: two of three would have quit before connecting. Fixes for the findings are in progress on this ticket and are not committed yet.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -42,6 +42,8 @@ Not established yet.
 - Himesh asked for simulated owners (three Opus 5.6 agents, high effort) with no real AI app connected; a local stand-in finished the approve step.
 - The ticket stays open: its done-when asks for one real person per app, a time for each, and the ChatGPT plan that works.
 - Blocks caused by the test copy (no supplier keys, headless clipboard, stand-in app) are listed apart and are not findings.
+- Himesh (2026-12-22): fix every audit finding on this ticket, with no separate tickets. This replaces the earlier note that no product code changes.
+- Himesh (2026-12-22): the three-agent run counts as the ticket test, so real people are no longer a condition for done.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -72,6 +74,7 @@ No fixes recorded yet.
 - 2026-12-22T21:35:32.8674686+05:00 — Claimed; test copy of main d2d5f3dfd runs locally with throwaway settings and no supplier keys,Three owner agents briefed (Claude, ChatGPT, Gemini); no real AI app is connected, a local stand-in finishes the approve step
 - 2026-12-22T21:56:25.1751524+05:00 — Audit page created, private to Himesh: https://claude.ai/artifact/3pAyQKE3RBzwDhKpjZnX1i
 - 2026-12-22T21:56:25.8340527+05:00 — Handoff: 16 proposed tickets are on the page and not created, because the ticket board connector was unavailable; duplicates on the board are not checked. Next: create tickets, then test with three real people.
+- 2026-12-22T22:41:30.8477911+05:00 — Fixes started in the worktree (connect steps, approve page, getting started pop-up messages and pictures); nothing committed or pushed yet.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
