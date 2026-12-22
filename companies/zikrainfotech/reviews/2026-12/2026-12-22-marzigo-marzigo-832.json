@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "repo": "marzigo/marzigo",
+  "number": 832,
+  "reviewedOn": "2026-12-22",
+  "rounds": 1,
+  "title": "Log why a GA4 sign-up or purchase was not sent",
+  "url": "https://github.com/marzigo/marzigo/pull/832",
+  "author": {
+    "login": "khaja-samiuddin",
+    "name": ""
+  },
+  "verdict": "approve",
+  "findings": 4,
+  "posted": false
+}
