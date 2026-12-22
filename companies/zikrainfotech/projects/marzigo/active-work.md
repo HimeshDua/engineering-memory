@@ -4,13 +4,13 @@
 
 ## THECMO-301: AI visibility Agent
 
-- Status: In Progress
+- Status: Change Open
 - Related tasks: None
 - Branch: `feat/ai-visibility-agent`
 - Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/goal5-ai-visibility-fixes-cc01d0`
-- Change request: Not opened
+- Change request: github #833 (draft): https://github.com/marzigo/marzigo/pull/833
 - Fixes recorded: 3
-- Updated: 2026-12-21T23:09:52.3095865+05:00
+- Updated: 2026-12-22T14:26:03.3225538+05:00
 
 ## MARZIGO-CI-RUNNERS: Move Marzigo CI from Blacksmith to AWS runners
 

@@ -5,18 +5,29 @@
   "projectId": "marzigo",
   "taskId": "THECMO-301",
   "title": "AI visibility Agent",
-  "status": "in_progress",
+  "status": "change_open",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "feat/ai-visibility-agent",
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/goal5-ai-visibility-fixes-cc01d0",
   "claimId": "a2bc9cf1-6d42-47c8-a185-d45d47225433",
   "startedAt": "2026-12-21T22:24:27.2086563+05:00",
-  "updatedAt": "2026-12-21T23:09:52.3095865+05:00",
+  "updatedAt": "2026-12-22T14:26:03.3225538+05:00",
   "completedAt": null,
   "fixCount": 3,
   "relatedTaskIds": [],
   "overlapDecision": "Goal 5: AI visibility check fixes applied through site tools (new proof for robots.txt and JSON-LD, fix links, saved facts, IndexNow key). SITE-GITHUB-BUDGET-PICTURES works on GitHub rate limits and pictures in the same module; different behaviour, new code kept in its own file. Historical matches are merged work.",
-  "changeRequest": null
+  "changeRequest": {
+    "provider": "github",
+    "id": "833",
+    "url": "https://github.com/marzigo/marzigo/pull/833",
+    "state": "draft",
+    "isDraft": true,
+    "sourceBranch": "feat/ai-visibility-agent",
+    "title": "THECMO-301: AI visibility fixes the AI can apply on the website",
+    "updatedAt": "2026-12-22T09:25:46Z",
+    "mergedAt": null,
+    "closedAt": null
+  }
 }
 engineering-memory:metadata:end -->
 
@@ -70,9 +81,67 @@ Machine-read parts (robots.txt, JSON-LD) look the same in before and after pictu
 - 2026-12-21T22:24:58.3831764+05:00 — Unplanned: not tied to a project goal
 - 2026-12-21T22:25:03.1925436+05:00 — Goal correction: G5 was passed by mistake; this task is weekly goal 5 on the December goals artifact (AI visibility fixes), which maps to no goals.json goal, so unplanned.
 - 2026-12-21T23:09:04.8193202+05:00 — Built and reviewed locally on feat/ai-visibility-agent, 7 commits, not pushed; waiting for Himesh to approve the rebase on main, push and draft PR
+- 2026-12-22T14:26:03.3225538+05:00 — Rebased on main (conflicts with D1323 to D1325 site work resolved, both kept); decisions moved to D1329 to D1331; draft PR 833 opened; after-rebase checks: core 380, app 101 tests pass, contracts no drift, skills 168 of 168
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
-Planned draft PR, title THECMO-301 AI visibility agent fixes the website itself. seo.ai_site_check returns a fix route per failed check and a check_run_id; site.write takes ai_fix to link a draft to failed checks of the same site; robots.txt, sitemap, llms.txt, IndexNow key and JSON-LD edits are proven at their address or by their block, with training and facts guards; an unproven ai_fix draft is refused at publish; the next live check marks each check fixed or not fixed; seo.ai_files merges robots.txt, uses saved facts and the stored IndexNow key; skill 1.10.0 adds the fix-the-website step. Decisions Himesh can change (D1328): owner calls Q1 to Q5; Astro or Next sitemaps and hosts that block bots stay a hand-off.
+## What changed
+
+The AI visibility check used to stop at a to-do list for the owner's web person. Now the AI fixes the website itself: it drafts the fix, gets the owner's one yes, publishes it, and checks the live site again before it reports anything as fixed. A site Marzigo cannot edit keeps the old hand-off.
+
+- **Fix routes.** `seo.ai_site_check` gives each failed check a fix route (Marzigo, another skill, or the web person). It also returns `check_run_id`, `indexnow_fix` and `website_fixes`.
+- **Linked drafts.** `site.write` takes `ai_fix`, which names a check run of this same website and the checks that failed in it. Marzigo refuses a check that passed, a missing run, or a check of another website.
+- **Proof of hidden files.** Marzigo proves edits to robots.txt, the sitemap, llms.txt and the IndexNow key file at their own address. It proves JSON-LD by the block the edit adds.
+  - For every draft, a robots.txt proof needs the training rules and the `*` rules unchanged.
+  - For every draft, a JSON-LD proof needs every name, phone, street address and email it states to show on the page, and no rating or review.
+  - When one of these guards says no, the page checks cannot prove the edit instead.
+- **No unproven fix goes live.** Marzigo refuses to publish an `ai_fix` draft it could not prove, even after the owner's yes. Before and after pictures cannot show these parts.
+- **"Fixed" only after a live check.** The next `seo.ai_site_check` of the same site marks each linked check fixed or not fixed on the change. A check marked fixed stays fixed.
+- **`seo.ai_files`:**
+  - keeps a live robots.txt whole and adds groups only for blocked search bots;
+  - uses the saved business name, phone, address and hours;
+  - writes the business's stored IndexNow key.
+- **Skill.** marzigo-ai-visibility 1.10.0 adds a "Fix the website itself" step and `references/fixes.md`, with new eval cases.
+
+No migration: the link is stored in the change's meta.
+
+## Decisions
+
+- D1329: how AI fixes are proven, refused and marked fixed.
+- D1330: the `seo.ai_files` robots merge, saved facts and stored IndexNow key.
+- D1331: **owner calls Himesh can change.** Each was taken as recommended:
+  1. Unblock only search bots and the fetchers a person's AI app uses. Never unblock training bots.
+  2. JSON-LD goes on the home page only.
+  3. One draft and one yes cover all fixes.
+  4. A sitemap or robots file made by an Astro or Next.js setup stays with the web person, because Marzigo never changes setup files.
+  5. A host or firewall that blocks bots stays with the web person, because a host setting needs its own approval.
+
+## How to test
+
+- `packages/core`: `vitest run test/site test/visibility-files.test.ts test/visibility-site.test.ts test/webmaster.test.ts test/visibility.test.ts` (380 passed)
+- `apps/app`: `vitest run test/github/site-tools.test.ts test/tools/ai-visibility.test.ts test/tools/first-report.test.ts` (101 passed)
+- `pnpm contracts`: no drift, 273 tools. Compatibility against v0.2.104: 0 breaking changes.
+- `node skills/build/eval.ts "seo and ai search"`: 168 of 168 cases, routing 67 of 67.
+- Typecheck is clean for core, catalog, app and app tests.
+
+There are no screen changes.
+
+## Follow-ups
+
+- The JSON-LD facts guard does not check `openingHours`, `postalCode`, `addressLocality` or `geo` yet.
+- Cloudflare's own robots.txt adds training rules on production. Marzigo then refuses the fix, which is the safe result, and the owner sees the hand-off.
+- A sitemap or llms file built by code (for example `app/sitemap.ts`) is never proven, so it goes to the owner.
+
+## Spec questions
+
+None.
+
+<!-- codesmith:footer -->
+---
+<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1800523545&installation_model_id=444514&pr_number=833&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F833&variant=show_it_working&signature=1cb3e2db15055ca7dc73cd34113c657914e334265e7f79c011e28736fe8dda67"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-light.svg"><img alt="Show it working" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark-3x.png" width="140" height="28"></picture></a>
+<sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/833?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
+
+<!-- codesmith:autofix:disabled -->
+<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->
