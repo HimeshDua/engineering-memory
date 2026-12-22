@@ -11,20 +11,20 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/thecmo-333",
   "claimId": "868b937f-09e0-42bb-bfa5-593180f7c835",
   "startedAt": "2026-12-22T21:58:35.9343724+05:00",
-  "updatedAt": "2026-12-22T17:51:07Z",
+  "updatedAt": "2026-12-22T18:41:07Z",
   "completedAt": null,
-  "fixCount": 6,
+  "fixCount": 7,
   "relatedTaskIds": [],
   "overlapDecision": "New ticket for team feedback of 22 Dec 2026. No record covers sitewide schema edits or the 6-page owner check. THECMO-228 built that check and is merged; THECMO-301 adds JSON-LD proof; PR 537 is Khaja's older website edit PR.",
   "changeRequest": {
     "provider": "github",
     "id": "840",
     "url": "https://github.com/marzigo/marzigo/pull/840",
-    "state": "draft",
-    "isDraft": true,
+    "state": "open",
+    "isDraft": false,
     "sourceBranch": "fix/thecmo-333-team-feedback",
     "title": "THECMO-333: Stop false refusals on sitewide website changes",
-    "updatedAt": "2026-12-22T17:51:07Z",
+    "updatedAt": "2026-12-22T18:41:07Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -53,6 +53,8 @@ Issue 1 has three causes. (1a) Wrong refusal: the marzigo-website skill and the 
 - Checks and pictures use a real page that shows the change; the 6-page limit counts only pages the owner must look at, and a shared part counts as one.,Edits inside existing structured data are proven by comparing values on the live page and the preview, with one plain line per detail for the owner.
 - D1348: real page for shared parts, and the 6-page limit said as what it is. The limit itself and the owner's yes stay.
 - D1347: structured data is proven by its values only when the page is the same outside its JSON-LD on every recorded page, no block broke, and every difference comes from the draft.
+- The page decision is now D1351 (it was D1346, then D1348): THECMO-328 holds D1346, D1348, D1349 and D1350.
+- Final rule for D1347: only layouts, components and pages can skip the picture check. Data files, posts, new numbers, true or false switches, and a phone beside another phone on the page always go to the owner.,The facts guard reads each page two ways, and a new block found by either must hold, so odd markup never hides an invented rating or phone.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -63,6 +65,7 @@ Issue 1 has three causes. (1a) Wrong refusal: the marzigo-website skill and the 
 4. Blog posts and the template they share are checked on a real post, so they no longer use up the owner's 6 pages.
 5. Structured data edits are proven by old and new values, with one plain line per detail for the owner.
 6. Similar false refusals corrected: reading existing markup, adding a picture, a failed live build, a GitHub hiccup, putting old wording back, a search that skipped files.
+7. One reader splits a page into text, comments, scripts and structured data from start to end. It replaced three patterns that disagreed and let a comment hide a visible change.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -83,6 +86,10 @@ Issue 1 has three causes. (1a) Wrong refusal: the marzigo-website skill and the 
 - Production, read-only, 16:58 UTC: draft 43 is ready with one page to check, named the 404 page, and both pictures taken. So the page limit does not block it and it now waits for the owner confirm link.
 - Independent review of the first version found 6 wrong approvals; all were closed and replayed by script. Typecheck, lint, contract drift and skill build check are clean on the final code. Tests run in CI only.
 - The new comparison was tried on the saved HTML of the real page: the reported change is proven with one plain line.
+- Second independent review on the pull request: 7 blocking findings (4 tests, 3 wrong approvals), all fixed and replayed by script. Data files, posts, new numbers and part matches now go to the owner.
+- Third review pass found 3 more wrong approvals (a comment that hid a visible change, a true or false switch, an invented phone beside a real one). All fixed with one page reader and replayed by script; 36 new cases match.
+- Fourth review pass found 2 problems in the new page reader (odd markup hid an invented rating, a normal draft was refused). Both fixed. The reader was compared with Python's HTML parser on 160,000 random pages with no missed block and no hidden difference.
+- CI check job green on 4d4db6e7a: typecheck, lint, all tests and build. Pull request marked ready; Preview, MCP Inspector and e2e are running.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -119,18 +126,22 @@ The owner's yes and the 6-picture limit stay as they were.
 
 ## Safety rule for reviewers
 
-An edit inside structured data is proven without pictures only when all of this holds, on every page recorded for the edit:
+An edit inside structured data skips the picture check only when all of this holds:
 
-- The live page and the preview are the same outside their JSON-LD: words, title, attributes, styles and scripts.
-- No JSON-LD block is lost or broken.
+- It is in a layout, a component or a page. Data files and posts always go to the owner, because other pages can show their values.
+- On every page recorded for it, the live page and the preview are the same outside their JSON-LD.
+- No JSON-LD block is lost or broken, and no `@id` changes.
 - Every difference in the data comes from this draft.
-- Every new value is a type, a schema.org name, or something the page shows.
+- Every new value is a type, a specialty named by schema.org, the only phone the page shows, or whole words or a whole link the page shows. New numbers and true or false never count as shown.
 
-Anything else goes to the owner, as before. New ratings are still refused, and a phone number or a rating cannot move to another location or business. See D1347 and D1348.
+Anything else goes to the owner, as before. New ratings are still refused, and a phone number or a rating cannot move to another location or business. See D1347 and D1351.
 
-A first version counted how often a value shows on the page. An independent review found 6 ways a visible change passed that check, so this version compares the whole page. Each of those cases is now a test or was replayed by script.
+Four rounds of independent review tried to get a wrong change through. Every case they found is now a test or was replayed by script. The page reader was also compared with Python's HTML parser on 160,000 random pages: no missed block and no hidden difference.
 
-Known limit: a layout value that visitors see only on a page the scan did not keep (it keeps 3).
+Known limits:
+
+- A layout value that visitors see only on a page the scan did not keep (it keeps 3).
+- Sites whose pages differ on every build, such as most Next.js sites, are never proven this way. Their owner checks the pictures, as today.
 
 ## How to test
 
@@ -145,17 +156,11 @@ Checks run locally on the final code: typecheck and lint on the edited packages,
 
 - Tracking tags on a linked website: the skills still send the owner to a developer. This needs an owner call, because a tag is invisible and touches consent.
 - Some skills say texts, AI calls and newsletter drafts are "not ready yet". Each needs a check against production first.
+- When a value in a data file changes on two pages, the owner sees a picture of the first page only. This was so before.
 - Pull request 537 also edits `packages/core/src/site/service.ts` and will need a rebase.
 
 ## Spec questions
 
 None.
 
-<!-- codesmith:footer -->
----
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1800553864&installation_model_id=444514&pr_number=840&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F840&variant=prove_it_works&signature=bf30f00b3d8d31560551dbc6b5e5ac3a5060e2dd2af8703980e228e90458ba96"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-light.svg"><img alt="Prove it works" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark-3x.png" width="129" height="28"></picture></a>
-<sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/840?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
-
-<!-- codesmith:autofix:disabled -->
-<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->
