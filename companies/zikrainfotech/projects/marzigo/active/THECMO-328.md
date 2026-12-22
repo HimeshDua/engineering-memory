@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/thecmo-328",
   "claimId": "bda7cee8-c90f-4f72-9d8d-83dbf76cc2fb",
   "startedAt": "2026-12-22T21:54:04.4058731+05:00",
-  "updatedAt": "2026-12-22T22:52:18.8215936+05:00",
+  "updatedAt": "2026-12-22T22:56:54.0720143+05:00",
   "completedAt": null,
   "fixCount": 6,
   "relatedTaskIds": [],
@@ -20,11 +20,11 @@
     "provider": "github",
     "id": "839",
     "url": "https://github.com/marzigo/marzigo/pull/839",
-    "state": "draft",
-    "isDraft": true,
+    "state": "open",
+    "isDraft": false,
     "sourceBranch": "chore/thecmo-328-plunk-version",
     "title": "THECMO-328: Move the Plunk code to v0.20",
-    "updatedAt": "2026-12-22T17:36:26Z",
+    "updatedAt": "2026-12-22T17:53:40Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -81,6 +81,7 @@ Plunk 0.20 added limited API keys and new error codes, and 0.19 started sending 
 - Typecheck passed for adapters, testing, core, web and app; the app was not typechecked again after the review fixes. Lint has no errors.
 - One independent read-only review: four gaps and one wrong comment, all fixed.
 - Not done: no live email, no key tried on a real Plunk server, no e2e.
+- Part 2 review: no bug, two test gaps closed. Part 4 review: one rare missed unsubscribe after a snooze fixed, outreach and CRM covered by tests.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -91,6 +92,9 @@ Plunk 0.20 added limited API keys and new error codes, and 0.19 started sending 
 - 2026-12-22T22:00:07.3919833+05:00 — Overview artifact created (private): https://claude.ai/artifact/71RfUWcLnnAeCqVDNAXhWa
 - 2026-12-22T22:38:07.5995449+05:00 — Part 1 pushed as draft PR 839. Waiting for CI. Owner rule: no local tests, CI runs them. Next: part 2 removes the old webhook send path.
 - 2026-12-22T22:52:18.8215936+05:00 — Parts 2, 3 and 4 are built and committed on their own branches: chore/thecmo-328-remove-old-send-path, chore/thecmo-328-drop-old-columns, feat/thecmo-328-plunk-snooze. Typecheck and lint pass. Tests run in CI only.
+- 2026-12-22T22:56:47.8068825+05:00 — The snooze decision is D1353, not D1349: another branch had D1349 first.
+- 2026-12-22T22:56:50.1689506+05:00 — Part 2 is draft PR 841 and part 4 is draft PR 842. Part 3 (chore/thecmo-328-drop-old-columns) is built and in review; it opens as a draft and waits for a release with part 2.
+- 2026-12-22T22:56:52.0943744+05:00 — Owner said on 2026-12-22 to merge each part when all its checks are green. Part 3 still needs his yes for a release first.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
