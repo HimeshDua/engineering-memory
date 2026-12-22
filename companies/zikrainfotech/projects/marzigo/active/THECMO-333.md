@@ -11,9 +11,9 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/thecmo-333",
   "claimId": "868b937f-09e0-42bb-bfa5-593180f7c835",
   "startedAt": "2026-12-22T21:58:35.9343724+05:00",
-  "updatedAt": "2026-12-22T22:00:03.2897264+05:00",
+  "updatedAt": "2026-12-22T22:40:38.1602390+05:00",
   "completedAt": null,
-  "fixCount": 0,
+  "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "New ticket for team feedback of 22 Dec 2026. No record covers sitewide schema edits or the 6-page owner check. THECMO-228 built that check and is merged; THECMO-301 adds JSON-LD proof; PR 537 is Khaja's older website edit PR.",
   "changeRequest": null
@@ -24,7 +24,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Team feedback of 22 Dec 2026, one numbered issue per report. Issue 1: Marzigo told a marketer that sitewide website fixes are blocked, although the tools allow them. Diagnosis only, nothing has changed for users yet.
+Marzigo will stop turning down sitewide website fixes it can make, check shared parts on a real page, and show owners the old and new value of structured data. Built and committed locally; not pushed or released.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -39,12 +39,12 @@ Issue 1 has three causes. (1a) Wrong refusal: the marzigo-website skill and the 
 
 ## Decisions
 <!-- engineering-memory:decisions:start -->
-- None recorded.
+- Checks and pictures use a real page that shows the change; the 6-page limit counts only pages the owner must look at, and a shared part counts as one.,Edits inside existing structured data are proven by comparing values on the live page and the preview, with one plain line per detail for the owner.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
-No fixes recorded yet.
+1. Skill and tool texts no longer say a sitewide change is refused; the AI makes the draft before it says no.,Shared parts are pictured on the home page first, never on the not found page while another page shows them; blog posts and page templates are checked on a real address.,Structured data edits on an existing block are proven by their old and new values.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -70,6 +70,7 @@ No fixes recorded yet.
 - 2026-12-22T21:58:35.9343724+05:00 — Task claimed.
 - 2026-12-22T21:58:36.9158073+05:00 — Unplanned: not tied to a project goal
 - 2026-12-22T21:59:19.3468875+05:00 — Issue 1 diagnosed. Waiting for Himesh to approve the proposed fix. More feedback of the day can be added as Issue 2 and on.
+- 2026-12-22T22:40:38.1602390+05:00 — Himesh approved the fix; built as commit 8cbee8dc5 on fix/thecmo-333-team-feedback, not pushed, no PR. Before the push, renumber decision D1346: draft PR 839 already uses that id.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
