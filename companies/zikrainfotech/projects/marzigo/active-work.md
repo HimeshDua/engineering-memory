@@ -4,13 +4,23 @@
 
 ## THECMO-328: Check which version our Plunk email server runs
 
-- Status: In Progress
+- Status: Change Open
 - Related tasks: None
 - Branch: `chore/thecmo-328-plunk-version`
 - Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/thecmo-328`
+- Change request: github #839 (draft): https://github.com/marzigo/marzigo/pull/839
+- Fixes recorded: 6
+- Updated: 2026-12-22T22:38:07.5995449+05:00
+
+## THECMO-329: Watch three new owners sign up, on Claude, ChatGPT and Gemini
+
+- Status: In Progress
+- Related tasks: None
+- Branch: `docs/thecmo-329-new-owner-audit`
+- Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/thecmo-329`
 - Change request: Not opened
 - Fixes recorded: 0
-- Updated: 2026-12-22T22:00:07.3919833+05:00
+- Updated: 2026-12-22T22:33:55.6826155+05:00
 
 ## THECMO-333: Team's feedback/Issues 22/Dec/26
 
@@ -21,16 +31,6 @@
 - Change request: Not opened
 - Fixes recorded: 0
 - Updated: 2026-12-22T22:00:03.2897264+05:00
-
-## THECMO-329: Watch three new owners sign up, on Claude, ChatGPT and Gemini
-
-- Status: In Progress
-- Related tasks: None
-- Branch: `docs/thecmo-329-new-owner-audit`
-- Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/thecmo-329`
-- Change request: Not opened
-- Fixes recorded: 0
-- Updated: 2026-12-22T21:56:25.8340527+05:00
 
 ## THECMO-319-SPEND-DECISION: Log D1332: automation emails skip spend limits
 
