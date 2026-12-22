@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/thecmo-333",
   "claimId": "868b937f-09e0-42bb-bfa5-593180f7c835",
   "startedAt": "2026-12-22T21:58:35.9343724+05:00",
-  "updatedAt": "2026-12-22T22:40:38.1602390+05:00",
+  "updatedAt": "2026-12-22T22:45:46.1528476+05:00",
   "completedAt": null,
   "fixCount": 1,
   "relatedTaskIds": [],
@@ -71,6 +71,7 @@ Issue 1 has three causes. (1a) Wrong refusal: the marzigo-website skill and the 
 - 2026-12-22T21:58:36.9158073+05:00 — Unplanned: not tied to a project goal
 - 2026-12-22T21:59:19.3468875+05:00 — Issue 1 diagnosed. Waiting for Himesh to approve the proposed fix. More feedback of the day can be added as Issue 2 and on.
 - 2026-12-22T22:40:38.1602390+05:00 — Himesh approved the fix; built as commit 8cbee8dc5 on fix/thecmo-333-team-feedback, not pushed, no PR. Before the push, renumber decision D1346: draft PR 839 already uses that id.
+- 2026-12-22T22:45:46.1528476+05:00 — Renumbered on Himesh's request: decision D1346 is now D1348 (commit ce542d43f); D1347 is unchanged. Not pushed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
