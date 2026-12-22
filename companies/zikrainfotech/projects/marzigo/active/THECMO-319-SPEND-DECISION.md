@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo-d1332",
   "claimId": "1d141e92-48f2-4d83-8d0e-493ecd16fc43",
   "startedAt": "2026-12-22T15:22:03.7538008+05:00",
-  "updatedAt": "2026-12-22T22:39:23.2868241+05:00",
+  "updatedAt": "2026-12-22T22:45:56.6180772+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -50,6 +50,7 @@ No fixes recorded yet.
 ## Affected behavior and files
 <!-- engineering-memory:affected:start -->
 - docs/decisions/D1332.md on docs/d1332-automation-spend (commit bf80ab077), one new file, no code
+- The decision file is now docs/decisions/D1349.md (commit 0a7006465), renumbered from D1332
 <!-- engineering-memory:affected:end -->
 
 ## Verification performed
@@ -63,6 +64,7 @@ No fixes recorded yet.
 - 2026-12-22T15:22:04.6439839+05:00 — Unplanned: not tied to a project goal
 - 2026-12-22T15:22:30.8920097+05:00 — Task rebound: Hook blocks writes under .claude/worktrees; worktree moved beside the repo
 - 2026-12-22T22:39:23.2868241+05:00 — Handoff: not pushed, no PR. The id D1332 was since taken on main by the magic link sign-in decision (PR 835), so this file needs a new id before it is pushed.
+- 2026-12-22T22:45:56.6180772+05:00 — Renumbered on Himesh's request: this decision is D1349, not D1332 as the task title says. Not pushed, no PR.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
