@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "MAGIC-LINK-SIGN-IN",
   "title": "Replace the email sign-in code with a magic link",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "feat/magic-link-sign-in",
   "worktree": "/home/hems/Projects/marzigo/.worktrees/magic-link-sign-in",
   "claimId": "f9f37e0c-5eed-4d03-a72a-f18deea950ea",
   "startedAt": "2026-12-22T16:29:05.6168959+05:00",
-  "updatedAt": "2026-12-22T12:23:47Z",
-  "completedAt": null,
+  "updatedAt": "2026-12-22T13:06:40Z",
+  "completedAt": "2026-12-22T13:06:40Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Checked open PRs and recent branches: 537 changes only auth/org-scope.ts, 599 only connect links; none changes the email code flow. Historical records are merged work.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "835",
     "url": "https://github.com/marzigo/marzigo/pull/835",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "feat/magic-link-sign-in",
     "title": "Sign in with an emailed link in place of a 6 digit code",
-    "updatedAt": "2026-12-22T12:23:47Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-22T13:06:43Z",
+    "mergedAt": "2026-12-22T13:06:40Z",
+    "closedAt": "2026-12-22T13:06:40Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -74,6 +74,8 @@ No fixes recorded yet.
 - 2026-12-22T16:29:06.6597948+05:00 — Unplanned: not tied to a project goal
 - 2026-12-22T16:58:19.5674766+05:00 — Built and committed locally: emailed sign-in link replaces the 6 digit code (D1332).,Independent review found no way to sign in as another person; all six findings fixed with tests.,Checks: sign-in e2e 15 pass, sign-in server tests 100 pass, web sign-in tests 73 pass, typecheck and Biome clean.
 - 2026-12-22T17:24:00.7655493+05:00 — Full app, core and web unit suites pass; sign-in e2e files pass locally; draft PR 835 opened.,Before release: check Amazon SES click tracking is off, open a staging link from Gmail and Outlook, get the owner OK on phone sign-in.
+- 2026-12-22T18:07:00.7162646+05:00 — Second review: fixes sound; two ad attribution gaps fixed with tests. PR 835 check, Preview, e2e and MCP Inspector green; the owner merged it.
+- 2026-12-22T13:06:40Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -116,11 +118,11 @@ Decision: D1332. No migration.
 
 ## Checks
 
-- Full unit tests pass for `apps/app` (5,015, 22 skipped), `packages/core` (4,164) and `apps/web` (904).
+- Full unit tests pass for `apps/app` (5,015, 22 skipped), `packages/core` (4,164) and `apps/web` (906).
 - Browser tests pass locally: `sign-in-link`, `auth`, `invited-signup`, `mail-rejection`, `logo`, `meta-ad-source` and `file-view`.
 - Typecheck passes for `packages/core`, `apps/app`, `apps/web` and `tests`. Biome reports no errors.
 - The new screens fit 375 px in light and dark with no serious axe issue.
-- A separate security review found no way to sign in as another person. Its six findings are fixed, with tests for the code changes.
+- A separate security review found no way to sign in as another person. A second review of those fixes found two small ad attribution gaps. All findings are fixed, with tests for the code changes.
 
 ## Before the release
 
@@ -131,11 +133,4 @@ Decision: D1332. No migration.
 
 A link opened on a phone signs in the phone, never the computer that asked. The old code could be read on one device and typed on another. Is it fine to start with the link only?
 
-<!-- codesmith:footer -->
----
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1800534227&installation_model_id=444514&pr_number=835&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F835&variant=show_it_working&signature=dec1ab0c5de708633340a58ded6091f090bfa602781aaa356cb8f11acd8deefe"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-light.svg"><img alt="Show it working" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark-3x.png" width="140" height="28"></picture></a>
-<sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/835?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
-
-<!-- codesmith:autofix:disabled -->
-<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->

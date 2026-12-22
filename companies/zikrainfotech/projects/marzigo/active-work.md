@@ -12,16 +12,6 @@
 - Fixes recorded: 1
 - Updated: 2026-12-22T18:05:35.4839497+05:00
 
-## MAGIC-LINK-SIGN-IN: Replace the email sign-in code with a magic link
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `feat/magic-link-sign-in`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/magic-link-sign-in`
-- Change request: github #835 (draft): https://github.com/marzigo/marzigo/pull/835
-- Fixes recorded: 0
-- Updated: 2026-12-22T12:23:47Z
-
 ## THECMO-319-SPEND-DECISION: Log D1332: automation emails skip spend limits
 
 - Status: In Progress
