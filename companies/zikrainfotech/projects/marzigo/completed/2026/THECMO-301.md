@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-301",
   "title": "AI visibility Agent",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "feat/ai-visibility-agent",
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/goal5-ai-visibility-fixes-cc01d0",
   "claimId": "a2bc9cf1-6d42-47c8-a185-d45d47225433",
   "startedAt": "2026-12-21T22:24:27.2086563+05:00",
-  "updatedAt": "2026-12-22T10:08:36Z",
-  "completedAt": null,
+  "updatedAt": "2026-12-22T10:50:23Z",
+  "completedAt": "2026-12-22T10:50:23Z",
   "fixCount": 4,
   "relatedTaskIds": [],
   "overlapDecision": "Goal 5: AI visibility check fixes applied through site tools (new proof for robots.txt and JSON-LD, fix links, saved facts, IndexNow key). SITE-GITHUB-BUDGET-PICTURES works on GitHub rate limits and pictures in the same module; different behaviour, new code kept in its own file. Historical matches are merged work.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "833",
     "url": "https://github.com/marzigo/marzigo/pull/833",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "feat/ai-visibility-agent",
     "title": "THECMO-301: AI visibility Agent",
-    "updatedAt": "2026-12-22T10:08:36Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-22T10:50:26Z",
+    "mergedAt": "2026-12-22T10:50:23Z",
+    "closedAt": "2026-12-22T10:50:23Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -84,6 +84,7 @@ Machine-read parts (robots.txt, JSON-LD) look the same in before and after pictu
 - 2026-12-21T22:25:03.1925436+05:00 — Goal correction: G5 was passed by mistake; this task is weekly goal 5 on the December goals artifact (AI visibility fixes), which maps to no goals.json goal, so unplanned.
 - 2026-12-21T23:09:04.8193202+05:00 — Built and reviewed locally on feat/ai-visibility-agent, 7 commits, not pushed; waiting for Himesh to approve the rebase on main, push and draft PR
 - 2026-12-22T14:26:03.3225538+05:00 — Rebased on main (conflicts with D1323 to D1325 site work resolved, both kept); decisions moved to D1329 to D1331; draft PR 833 opened; after-rebase checks: core 380, app 101 tests pass, contracts no drift, skills 168 of 168
+- 2026-12-22T10:50:23Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -174,7 +175,6 @@ None.
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1800523545&installation_model_id=444514&pr_number=833&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F833&variant=show_it_working&signature=1cb3e2db15055ca7dc73cd34113c657914e334265e7f79c011e28736fe8dda67"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-light.svg"><img alt="Show it working" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark-3x.png" width="140" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/833?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
