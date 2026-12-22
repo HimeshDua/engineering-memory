@@ -9,8 +9,8 @@
 - Branch: `feat/thecmo-324-hosted-form`
 - Worktree: `/home/hems/Projects/marzigo/.worktrees/thecmo-324-hosted-form`
 - Change request: github #836 (draft): https://github.com/marzigo/marzigo/pull/836
-- Fixes recorded: 0
-- Updated: 2026-12-22T17:50:39.7140090+05:00
+- Fixes recorded: 1
+- Updated: 2026-12-22T18:05:35.4839497+05:00
 
 ## MAGIC-LINK-SIGN-IN: Replace the email sign-in code with a magic link
 

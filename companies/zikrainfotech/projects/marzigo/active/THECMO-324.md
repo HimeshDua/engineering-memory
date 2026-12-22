@@ -11,9 +11,9 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-324-hosted-form",
   "claimId": "54ad5057-219b-4c13-b7ec-ec193368b766",
   "startedAt": "2026-12-22T16:26:01.6067892+05:00",
-  "updatedAt": "2026-12-22T17:50:39.7140090+05:00",
+  "updatedAt": "2026-12-22T18:05:35.4839497+05:00",
   "completedAt": null,
-  "fixCount": 0,
+  "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "Open PRs 537 (website edits) and 599 (connect links) do not touch hosted forms; the other matches are finished tasks. This task changes the look, icon and title of the public hosted form page.",
   "changeRequest": {
@@ -24,7 +24,7 @@
     "isDraft": true,
     "sourceBranch": "feat/thecmo-324-hosted-form",
     "title": "THECMO-324: Hosted forms show the business icon, name and a clean title",
-    "updatedAt": "2026-12-22T12:50:02Z",
+    "updatedAt": "2026-12-22T13:05:06Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -55,7 +55,7 @@ Not established yet.
 
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
-No fixes recorded yet.
+1. Send button recovers when the page stays open after a post,A blocked spam check script loads again on the next try,Going back from a refused post keeps the answers; file size and count are checked before sending,Long unbroken words wrap instead of being cut off on phones,Sign-up placeholder business names are never shown to visitors; a paused embed shows only its notice
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -66,6 +66,7 @@ No fixes recorded yet.
 ## Verification performed
 <!-- engineering-memory:verification:start -->
 - Targeted unit tests, typecheck, lint, contracts, skills and docs checks pass; 44 rendered states pass axe with no side scroll; e2e tests updated but not run locally
+- After review fixes: core forms and skills, public, app and web forms tests pass; 44 states axe clean; lost-lead paths tested in Chromium over HTTPS
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -89,13 +90,14 @@ Hosted forms now show whose form it is. Before this, the tab had no icon, the he
 - **Mistakes:** a new `/form.js` shows a short message under each wrong answer.
 - **Spam check:** Turnstile stays hidden until it needs the visitor. The form never posts without its token, and says so and keeps the answers when the check cannot load.
 - **Email consent box (D1334, #834):** shows unticked, in its saved words, right above the button. The owner's preview draws it as a tick box.
-- `marzigo-forms` skill 1.5.1 covers the new words.
+- **A send never gets stuck:** the button recovers when the page stays open after a post (a download link, or the visitor pressed Stop). "Go back to the form" keeps the answers. Files over the limits are caught before sending.
+- `marzigo-forms` skill 1.5.1 covers the new words, and offers a title for older forms. The two setup questionnaires (`marzigo-setup` 2.6.8, `marzigo-business-context` 1.2.11) set their title.
 
 Decision: D1335.
 
 ### Please look closely at
 
-- Every existing form changes look on release, and says "Get in touch" until someone asks their AI to set a title.
+- Every existing form changes look on release, and says "Get in touch" until someone asks their AI to set a title. The release note says so.
 - The page's content security policy allows the brand kit asset origin for images only when the page uses a kit icon or logo.
 
 ## How to test
@@ -109,10 +111,11 @@ Decision: D1335.
 
 ## Checks run locally
 
-- Vitest: forms tests in `packages/core` and `apps/public` on the last commit. Forms tests in `apps/app` and `apps/web`, and all of `packages/catalog`, before the last one-line markup change.
+- Vitest: forms and skills tests in `packages/core`, and forms tests in `apps/public`, `apps/app` and `apps/web`. All of `packages/catalog` before the review fixes, which do not touch it.
 - Typecheck for `packages/core`, `apps/public`, `apps/app` and `apps/web`. Biome on the changed files.
 - Contracts, skill build and docs entries show no drift.
-- 44 rendered page states (phone and desktop, light and dark) pass axe with no side scroll. An empty and a filled send work in headless Chromium.
+- 44 rendered page states (phone and desktop, light and dark) pass axe with no side scroll. In headless Chromium over HTTPS: an empty and a filled send, going back after a refusal, a redirect to a download, a spam check blocked once, oversized and too many files, and long links at 375 px.
+- Two independent reviews (server and browser). Every finding is fixed.
 - Not run: the full `pnpm check`, the e2e tests (updated here), and the real Cloudflare Turnstile. A stand-in was used for it.
 
 ## Screenshots
@@ -127,11 +130,4 @@ None.
 
 None.
 
-<!-- codesmith:footer -->
----
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1800535801&installation_model_id=444514&pr_number=836&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F836&variant=prove_it_works&signature=c5e1bce812e3972f3133403e28675c6fee31d25c6754dfb915020006ae8d3035"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-light.svg"><img alt="Prove it works" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark-3x.png" width="129" height="28"></picture></a>
-<sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/836?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
-
-<!-- codesmith:autofix:disabled -->
-<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->
