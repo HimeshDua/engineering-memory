@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-324",
   "title": "Hosted forms: show the business icon, name and a clean title",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "feat/thecmo-324-hosted-form",
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-324-hosted-form",
   "claimId": "54ad5057-219b-4c13-b7ec-ec193368b766",
   "startedAt": "2026-12-22T16:26:01.6067892+05:00",
-  "updatedAt": "2026-12-22T19:15:30.3973967+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-22T14:41:44Z",
+  "completedAt": "2026-12-22T14:41:44Z",
   "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "Open PRs 537 (website edits) and 599 (connect links) do not touch hosted forms; the other matches are finished tasks. This task changes the look, icon and title of the public hosted form page.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "836",
     "url": "https://github.com/marzigo/marzigo/pull/836",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "feat/thecmo-324-hosted-form",
     "title": "THECMO-324: Hosted forms show the business icon, name and a clean title",
-    "updatedAt": "2026-12-22T13:05:06Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-22T14:41:47Z",
+    "mergedAt": "2026-12-22T14:41:44Z",
+    "closedAt": "2026-12-22T14:41:44Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -67,6 +67,7 @@ Not established yet.
 <!-- engineering-memory:verification:start -->
 - Targeted unit tests, typecheck, lint, contracts, skills and docs checks pass; 44 rendered states pass axe with no side scroll; e2e tests updated but not run locally
 - After review fixes: core forms and skills, public, app and web forms tests pass; 44 states axe clean; lost-lead paths tested in Chromium over HTTPS
+- CI on ca12b1ec2: main check, Preview, MCP Inspector and e2e all green (81 passed, 9 skipped)
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -77,6 +78,8 @@ Not established yet.
 - 2026-12-22T17:44:42.4704718+05:00 — Merged main with PR 834 (email consent box, D1334) and fitted the box into the new form; own decision renumbered to D1335; committed locally, not pushed
 - 2026-12-22T17:50:39.7140090+05:00 — Dropped the optional mark from tick boxes; pushed and opened draft PR 836; two independent reviewers started
 - 2026-12-22T19:15:30.3973967+05:00 — Merged main with PR 835; both independent reviews and the recheck are closed; waiting for the draft check, then ready, e2e and merge
+- 2026-12-22T19:41:32.4706772+05:00 — All checks green; merging PR 836 with a merge commit. Not released yet; after screenshot still wanted for the weekly demo
+- 2026-12-22T14:41:44Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -117,11 +120,12 @@ Decision: D1335.
 - Contracts, skill build and docs entries show no drift.
 - 44 rendered page states (phone and desktop, light and dark) pass axe with no side scroll. In headless Chromium over HTTPS: an empty and a filled send, going back after a refusal, a redirect to a download, a spam check blocked once, oversized and too many files, and long links at 375 px.
 - Two independent reviews (server and browser). Every finding is fixed.
-- Not run: the full `pnpm check`, the e2e tests (updated here), and the real Cloudflare Turnstile. A stand-in was used for it.
+- CI on the final commit: main check, Preview, MCP Inspector and e2e pass (81 passed, 9 skipped).
+- Not run locally: the full `pnpm check` and e2e.
 
 ## Screenshots
 
-To be added from the Preview.
+None attached.
 
 ## Follow-ups
 
