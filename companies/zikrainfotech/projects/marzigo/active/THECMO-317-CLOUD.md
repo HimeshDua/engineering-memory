@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/thecmo-317",
   "claimId": "20dc10a0-cc3b-4122-a452-198aaa3c6289",
   "startedAt": "2026-12-23T20:37:25.3602068+05:00",
-  "updatedAt": "2026-12-23T21:27:27.4220764+05:00",
+  "updatedAt": "2026-12-23T21:57:49.7444904+05:00",
   "completedAt": null,
   "fixCount": 3,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": true,
     "sourceBranch": "feat/thecmo-317-marzigo-cloud",
     "title": "THECMO-317: Join video clips on Marzigo Cloud, switched off (part 2)",
-    "updatedAt": "2026-12-23T16:27:03Z",
+    "updatedAt": "2026-12-23T16:32:49Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -72,6 +72,8 @@ Chat apps cannot run programs on the owner computer, so the free join skill cann
 - Docker: 7 hard clips joined, 750 of 750 frames, picture and sound both 25.000 s, clean decode.
 - Typecheck, Biome, contract drift (274 tools), skill build and docs check pass. Vitest was not run locally.
 - Independent review of tool and charging: no P1, 2 P2 and 5 P3; the server alarm already covered one, the rest are fixed.
+- CI on PR 859: 39 whole-job tests, 61 media charging tests and 39 render server tests passed; the app tool tests were corrected after the third run.
+- Never tried before the merge: a real Cloudflare container, the deploy token permission, a real phone clip, Claude.ai or ChatGPT.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -80,6 +82,7 @@ Chat apps cannot run programs on the owner computer, so the free join skill cann
 - 2026-12-23T20:37:27.1183416+05:00 — Unplanned: not tied to a project goal
 - 2026-12-23T20:37:30.4254763+05:00 — Task rebound: Same worktree as part 1; the planned path was never created
 - 2026-12-23T21:27:27.4220764+05:00 — Draft PR 859 open after two independent reviews; next: green checks, then the token permission, then a second PR with the RENDER link.
+- 2026-12-23T21:57:49.7444904+05:00 — Owner approved merging PR 859 once every check is green. After the merge: check the cmo-render deploy step on staging, then a small second PR adds the RENDER link to cmo-jobs, then the release flag and about ten real joins set the price.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
