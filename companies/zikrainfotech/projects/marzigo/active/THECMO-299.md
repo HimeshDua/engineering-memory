@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/thecmo-299",
   "claimId": "5bec88c5-6497-4ff8-abc8-83cbc5bce737",
   "startedAt": "2026-12-23T15:44:12.0186003+05:00",
-  "updatedAt": "2026-12-23T21:58:51.9012978+05:00",
+  "updatedAt": "2026-12-23T22:11:49.5488879+05:00",
   "completedAt": null,
   "fixCount": 5,
   "relatedTaskIds": [],
@@ -106,6 +106,7 @@ BLOG_ID in packages/core/src/store/blog.ts allows letters, digits, _ and - only,
 - Part 2: an independent recheck found 11 more faults, all fixed in 574e3d815. Types, lint, skills, docs and contracts pass for parts 2 and 5. No tests run yet, CI runs them after a push
 - Part 2: a third narrow review found 2 more faults, both fixed in b886e7edf (an article the site altered could not be undone, and a wrong cannot-undo line). Types, lint, skills and contracts pass for parts 2 and 5. No tests run yet, and nothing tried on a real site
 - Before the push: all three branches merge cleanly with main at a08496f85, and main changed no file that they change. CI runs the tests now, no result yet
+- PR 860: types with the test files, lint, skills, docs and contracts pass. A script ran the real picture code: a 200 KB address takes 36 ms, and an ordinary 40 page site gives about 19,000 characters. CI runs the tests
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -133,6 +134,8 @@ BLOG_ID in packages/core/src/store/blog.ts allows letters, digits, _ and - only,
 - 2026-12-23T21:46:42.3199847+05:00 — Part 2 is ready at b886e7edf, part 5 at 9559245b8, part 3 at 64af39b75. All merge cleanly with main at ed8a0e5ce. The push of the three waits for a yes from Himesh
 - 2026-12-23T21:58:46.2282020+05:00 — Himesh said "Push all three". Draft PRs opened: 860 (part 3, D1386, merges at any time), 861 (part 2, D1384 and D1385, after 856), 862 (part 5, D1388, after 861). No merge is approved
 - 2026-12-23T21:58:48.8084230+05:00 — Decision numbers and their sentences are in each PR text and were sent to the session that keeps the shared list. No other open PR uses them
+- 2026-12-23T22:11:42.7688853+05:00 — PR 860: the review findings (one P1, six P2 and the small ones) are fixed in cc6363351 and pushed. A long picture address could freeze the crawl
+- 2026-12-23T22:11:46.2459053+05:00 — PRs 861 and 862: CI failed on one type error in a test file, fixed in d4aa25319 and 9e39ea0cf. Their reviews are still running
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
