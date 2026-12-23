@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/thecmo-317",
   "claimId": "20dc10a0-cc3b-4122-a452-198aaa3c6289",
   "startedAt": "2026-12-23T20:37:25.3602068+05:00",
-  "updatedAt": "2026-12-23T21:57:49.7444904+05:00",
+  "updatedAt": "2026-12-23T22:05:45.2662521+05:00",
   "completedAt": null,
   "fixCount": 3,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": true,
     "sourceBranch": "feat/thecmo-317-marzigo-cloud",
     "title": "THECMO-317: Join video clips on Marzigo Cloud, switched off (part 2)",
-    "updatedAt": "2026-12-23T16:32:49Z",
+    "updatedAt": "2026-12-23T16:55:45Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -74,6 +74,7 @@ Chat apps cannot run programs on the owner computer, so the free join skill cann
 - Independent review of tool and charging: no P1, 2 P2 and 5 P3; the server alarm already covered one, the rest are fixed.
 - CI on PR 859: 39 whole-job tests, 61 media charging tests and 39 render server tests passed; the app tool tests were corrected after the third run.
 - Never tried before the merge: a real Cloudflare container, the deploy token permission, a real phone clip, Claude.ai or ChatGPT.
+- Part 1 on staging: a fresh Claude Code run joined three made-up Library clips (4K, wide without sound, phone size) in 91 seconds; the saved video has 420 of 420 frames, 14.0 seconds, clean playback, and the originals are byte for byte unchanged.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -89,7 +90,7 @@ Chat apps cannot run programs on the owner computer, so the free join skill cann
 <!-- engineering-memory:change-description:start -->
 ## What changed for users
 
-Marzigo Cloud is switched off, and the skill never names it to an owner while it is off. One fix reaches owners now: in the free join, a cut that starts on a still picture (a slide or a quiet screen recording) keeps that picture.
+Marzigo Cloud is switched off, and the skill never names it to an owner while it is off. In the web app's Catalog, the new tool shows as "Coming soon" beside the two other unreleased video tools. One fix reaches owners now: in the free join, a cut that starts on a still picture (a slide or a quiet screen recording) keeps that picture.
 
 Once it is on, an owner in Claude.ai or ChatGPT can say "join these three clips into one video" and get one MP4 in the Library:
 
@@ -158,11 +159,4 @@ CI runs the new tests. On staging, after the four steps above: from Claude.ai, a
 
 - The plan named signed storage links for the container. The gateway needs none, so the container never holds a link either. Is that change fine?
 
-<!-- codesmith:footer -->
----
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1800635222&installation_model_id=444514&pr_number=859&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F859&variant=show_it_working&signature=791b44fb5da903a87d2e5707ed0b66bb097758b7fb9f85d251203509751f8372"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-light.svg"><img alt="Show it working" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark-3x.png" width="140" height="28"></picture></a>
-<sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/859?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
-
-<!-- codesmith:autofix:disabled -->
-<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->
