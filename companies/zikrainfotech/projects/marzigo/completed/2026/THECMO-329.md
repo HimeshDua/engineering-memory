@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-329",
   "title": "Watch three new owners sign up, on Claude, ChatGPT and Gemini",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "docs/thecmo-329-new-owner-audit",
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/thecmo-329",
   "claimId": "f8858b9c-b50e-4d0c-9500-376c4ddcb848",
   "startedAt": "2026-12-22T21:30:25.9340447+05:00",
-  "updatedAt": "2026-12-23T18:26:18.2910030+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-23T15:02:08Z",
+  "completedAt": "2026-12-23T15:02:08Z",
   "fixCount": 6,
   "relatedTaskIds": [],
   "overlapDecision": "Observation and audit only: first-time owner agents walk sign-up and connect. No product code changes; PR 838, PR 599 and earlier onboarding records changed code.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "852",
     "url": "https://github.com/marzigo/marzigo/pull/852",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "docs/thecmo-329-new-owner-audit",
     "title": "THECMO-329: Fix where new owners got stuck in setup",
-    "updatedAt": "2026-12-23T13:21:17Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-23T15:02:11Z",
+    "mergedAt": "2026-12-23T15:02:08Z",
+    "closedAt": "2026-12-23T15:02:08Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -112,6 +112,7 @@ The setup screens were written by people who already know the product: rules tha
 - 2026-12-23T18:08:43.8798699+05:00 — Reworked the ChatGPT and Gemini connect steps: one action with a small reason, borderless drawings on one edge, questions above answers under Stuck. Lint, web typecheck and accessibility scan passed; unit and e2e tests not run.
 - 2026-12-23T18:16:10.0142322+05:00 — Connect steps for ChatGPT and Gemini are a short list; the side panel draws the picked step in the app look, from official labels only (no public screenshot found). Lint, web typecheck and accessibility scan passed; unit and e2e tests not run.
 - 2026-12-23T18:26:18.2910030+05:00 — Independent review of the newest commits: no blocker, three important, five minor. Fixed: long app names and addresses can no longer hide where access goes, neutral icon beside the address, outlined Cancel with the warning, truthful access lines, side drawing starts at 1024 px, two outdated unit tests. Lint, web typecheck and accessibility scan passed; unit and e2e tests left to CI.
+- 2026-12-23T15:02:08Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -144,15 +145,16 @@ Three AI agents played first-time owners (ChatGPT, Gemini and Claude). These are
 ## Checks
 
 - Typecheck and lint passed after merging `main`.
+- Independent review done. Its findings are fixed, except the order of Approve and Cancel, which is an owner call: Approve now comes first, as on the sign-in and invite cards. On `main`, Cancel comes first.
 - Unit and e2e tests run in CI. They were not run locally.
 
 ## Screenshots
 
-To come from the Preview: light and dark, phone and computer.
+The front page and the ChatGPT guide were checked on this pull request's Preview: light and dark, phone and computer. The signed-in screens (approve page, connect steps, first job) were checked with the same page code and made-up businesses. Nobody opened them by hand on the Preview; the e2e tests run there.
 
 ## Good to know
 
-- The step pictures are drawings, and a line under each says so. No public page shows the real screens.
+- The step pictures are drawings, and a line under each says so. The button names come from OpenAI's and Google's help pages. The layout is a best guess, because no public page shows the real screens.
 - Nobody has walked these words in the real ChatGPT or Gemini yet.
 - The approve page has the short version. An accordion version exists only in the design preview.
 
@@ -167,9 +169,10 @@ None.
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1800623941&installation_model_id=444514&pr_number=852&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F852&variant=prove_it_works&signature=3a4ed9b37ad2d6b55016548b40dede160039439ef1e2fbd594a45df4037165c6"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-light.svg"><img alt="Prove it works" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark-3x.png" width="129" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/852?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
 <!-- /codesmith:footer -->
+
+
 <!-- engineering-memory:change-description:end -->
