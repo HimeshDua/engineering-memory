@@ -3,14 +3,14 @@
   "repo": "marzigo/marzigo",
   "number": 845,
   "reviewedOn": "2026-12-23",
-  "rounds": 1,
+  "rounds": 2,
   "title": "Roadmap item 11: welcome DM for people who comment",
   "url": "https://github.com/marzigo/marzigo/pull/845",
   "author": {
     "login": "Maryam14-git",
     "name": ""
   },
-  "verdict": "changes",
-  "findings": 5,
+  "verdict": "approve",
+  "findings": 1,
   "posted": false
 }
