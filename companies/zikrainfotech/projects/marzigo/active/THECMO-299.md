@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/thecmo-299",
   "claimId": "5bec88c5-6497-4ff8-abc8-83cbc5bce737",
   "startedAt": "2026-12-23T15:44:12.0186003+05:00",
-  "updatedAt": "2026-12-23T22:11:49.5488879+05:00",
+  "updatedAt": "2026-12-23T22:36:14.1600887+05:00",
   "completedAt": null,
   "fixCount": 5,
   "relatedTaskIds": [],
@@ -107,6 +107,7 @@ BLOG_ID in packages/core/src/store/blog.ts allows letters, digits, _ and - only,
 - Part 2: a third narrow review found 2 more faults, both fixed in b886e7edf (an article the site altered could not be undone, and a wrong cannot-undo line). Types, lint, skills and contracts pass for parts 2 and 5. No tests run yet, and nothing tried on a real site
 - Before the push: all three branches merge cleanly with main at a08496f85, and main changed no file that they change. CI runs the tests now, no result yet
 - PR 860: types with the test files, lint, skills, docs and contracts pass. A script ran the real picture code: a 200 KB address takes 36 ms, and an ordinary 40 page site gives about 19,000 characters. CI runs the tests
+- PRs 861 and 862: types with the test files, lint, skills, docs and contracts pass, with 0 breaking changes. The page text rule and all 1,141 skill check cases pass as local scripts. CI on the new heads is not finished. Nothing was tried on a real site
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -136,6 +137,9 @@ BLOG_ID in packages/core/src/store/blog.ts allows letters, digits, _ and - only,
 - 2026-12-23T21:58:48.8084230+05:00 — Decision numbers and their sentences are in each PR text and were sent to the session that keeps the shared list. No other open PR uses them
 - 2026-12-23T22:11:42.7688853+05:00 — PR 860: the review findings (one P1, six P2 and the small ones) are fixed in cc6363351 and pushed. A long picture address could freeze the crawl
 - 2026-12-23T22:11:46.2459053+05:00 — PRs 861 and 862: CI failed on one type error in a test file, fixed in d4aa25319 and 9e39ea0cf. Their reviews are still running
+- 2026-12-23T22:36:02.8145205+05:00 — PR 861: the review findings are fixed and pushed (83d8a48fd). zernio.run can no longer overwrite page text, an undo shows what comes back, and the word match reads whole words
+- 2026-12-23T22:36:07.5389787+05:00 — PR 862: the review findings are fixed and pushed (dbcddd1ca). The account is called Wix Blog everywhere, and the Popular view, a search inside the Wix app and apps.connect lead to it. A timed edit keeps its warnings whole
+- 2026-12-23T22:36:11.2787834+05:00 — CI failed on PR 861 for two causes: the words for now in a tool description, and a website skill check that still looked for old sentences. Both fixed on 861 and 862
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
