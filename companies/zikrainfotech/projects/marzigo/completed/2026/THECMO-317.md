@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-317",
   "title": "Join several video clips into one finished video",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "feat/thecmo-317-video-join",
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/thecmo-317",
   "claimId": "d0715705-9963-4364-a573-aea7b5c2014b",
   "startedAt": "2026-12-23T18:01:42.9103748+05:00",
-  "updatedAt": "2026-12-23T19:56:44.2176090+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-23T15:25:18Z",
+  "completedAt": "2026-12-23T15:25:18Z",
   "fixCount": 3,
   "relatedTaskIds": [],
   "overlapDecision": "Only general words match (video, skill, library). THECMO-299 is WordPress meta tags and THECMO-329 is the new owner audit. No branch, PR or record covers joining clips.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "853",
     "url": "https://github.com/marzigo/marzigo/pull/853",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "feat/thecmo-317-video-join",
     "title": "THECMO-317: Add a skill that joins video clips on the owner's computer",
-    "updatedAt": "2026-12-23T14:55:56Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-23T15:25:23Z",
+    "mergedAt": "2026-12-23T15:25:18Z",
+    "closedAt": "2026-12-23T15:25:19Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -81,6 +81,7 @@ Not established yet.
 - 2026-12-23T18:01:44.6861493+05:00 — Unplanned: not tied to a project goal
 - 2026-12-23T18:22:08.5990567+05:00 — Part 1 committed as 40c825070 on feat/thecmo-317-video-join; push and draft PR wait for the owners yes
 - 2026-12-23T19:56:44.2176090+05:00 — Draft PR 853 opened from commit 40c825070 by the coordinating session, which reports the owner's yes in its chat; first check pending; not merged
+- 2026-12-23T15:25:18Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -140,7 +141,6 @@ No skill was made for joining. "Join these clips into one video" reached the ski
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1800629755&installation_model_id=444514&pr_number=853&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F853&variant=show_it_working&signature=a0cd0fef3425486d5cc68dd0dd071186631a6b6d8af24990552d3c3826037aba"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-light.svg"><img alt="Show it working" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark-3x.png" width="140" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/853?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->

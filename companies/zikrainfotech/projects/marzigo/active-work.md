@@ -8,9 +8,9 @@
 - Related tasks: None
 - Branch: `docs/thecmo-314-website-agent-decision`
 - Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/thecmo-314`
-- Change request: github #855 (draft): https://github.com/marzigo/marzigo/pull/855
+- Change request: github #855 (open): https://github.com/marzigo/marzigo/pull/855
 - Fixes recorded: 0
-- Updated: 2026-12-23T20:24:54.3468261+05:00
+- Updated: 2026-12-23T15:25:08Z
 
 ## THECMO-299: WordPress like CMSs capabilities with Zernio
 
@@ -31,16 +31,6 @@
 - Change request: github #854 (draft): https://github.com/marzigo/marzigo/pull/854
 - Fixes recorded: 0
 - Updated: 2026-12-23T15:17:32Z
-
-## THECMO-317: Join several video clips into one finished video
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `feat/thecmo-317-video-join`
-- Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/thecmo-317`
-- Change request: github #853 (open): https://github.com/marzigo/marzigo/pull/853
-- Fixes recorded: 3
-- Updated: 2026-12-23T15:14:47Z
 
 ## THECMO-336: Show the real brand logo on every Catalog and Connections card
 
