@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/thecmo-299",
   "claimId": "5bec88c5-6497-4ff8-abc8-83cbc5bce737",
   "startedAt": "2026-12-23T15:44:12.0186003+05:00",
-  "updatedAt": "2026-12-23T20:47:05.1415259+05:00",
+  "updatedAt": "2026-12-23T21:15:25.9241605+05:00",
   "completedAt": null,
   "fixCount": 5,
   "relatedTaskIds": [],
@@ -95,6 +95,8 @@ BLOG_ID in packages/core/src/store/blog.ts allows letters, digits, _ and - only,
 - Part 1: typecheck clean in core, catalog, adapters, testing and app (source and tests), Biome clean on edited files, skills index and docs checks pass, 0 breaking contract changes. No tests were run locally and nothing was tried on a real site
 - Independent Opus review of part 1: one test that would fail in CI, two holes in the second copy guard (an older article with the same title, two calls at the same moment) and nine small ones. All fixed. No tenancy leak, approval binding break or scope creep found
 - Second look by the same reviewer: the race is closed. One more test seed was wrong and a few edge cases remained, all fixed after it. Those last small fixes were checked by types and lint only. The branch merges cleanly with origin/main on 2026-12-23
+- PR 856 (part 1): every check passed on its first full run, e2e, Preview and MCP Inspector included
+- Part 2: types, lint, contracts, docs and skills checks pass on this machine. No tests run yet, CI runs them after a push. Two independent reviews are running
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -111,6 +113,9 @@ BLOG_ID in packages/core/src/store/blog.ts allows letters, digits, _ and - only,
 - 2026-12-23T20:26:43.7355719+05:00 — Part 1 committed locally as a37da0b59 on feat/thecmo-299-cms-capabilities, not pushed, no PR. Waiting for the yes from Himesh to push and open a draft PR, then CI runs the tests for the first time
 - 2026-12-23T20:26:47.3098539+05:00 — Follow-ups: store_blogs does not list Shopify drafts held outside the store, the second copy check does not cover a Shopify store connected as an app, the marzigo-website skill still says the blog tools do not reach Wix and Webflow, try one Shopify title change and one schedule on a real store
 - 2026-12-23T20:47:05.1415259+05:00 — Part 1 pushed as draft PR 856 after a merge of main. CI watched. Parts 2 to 5 start now
+- 2026-12-23T21:15:22.3075641+05:00 — Part 2 committed locally as a48ae23f0 on feat/thecmo-299-safe-edits, not pushed: store.pages and store.content_edit make up to 10 exact changes on one yes, with an undo, and store.blog_post takes a Library cover
+- 2026-12-23T21:15:24.3623053+05:00 — Part 3 committed locally as 8fc9cabb1 and 25a47711a on feat/thecmo-299-audit-fixes, not pushed: the site audit names the pages that hold each broken link and the pictures with no alt text
+- 2026-12-23T21:15:25.9241605+05:00 — Part 5 started on feat/thecmo-299-wix-blogs, cut from part 2. Part 4 stays on hold by Himesh, with a design note only
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
