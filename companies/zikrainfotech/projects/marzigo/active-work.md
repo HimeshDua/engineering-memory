@@ -10,7 +10,7 @@
 - Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/thecmo-329`
 - Change request: Not opened
 - Fixes recorded: 6
-- Updated: 2026-12-23T18:03:59.0417343+05:00
+- Updated: 2026-12-23T18:08:43.8798699+05:00
 
 ## THECMO-336: Show the real brand logo on every Catalog and Connections card
 
@@ -19,8 +19,8 @@
 - Branch: `fix/thecmo-336-brand-logos`
 - Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/thecmo-336`
 - Change request: Not opened
-- Fixes recorded: 0
-- Updated: 2026-12-23T18:02:21.6075010+05:00
+- Fixes recorded: 3
+- Updated: 2026-12-23T18:08:33.2603714+05:00
 
 ## THECMO-317: Join several video clips into one finished video
 
