@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/thecmo-329",
   "claimId": "f8858b9c-b50e-4d0c-9500-376c4ddcb848",
   "startedAt": "2026-12-22T21:30:25.9340447+05:00",
-  "updatedAt": "2026-12-23T15:33:52.8531612+05:00",
+  "updatedAt": "2026-12-23T15:40:27.7594125+05:00",
   "completedAt": null,
   "fixCount": 6,
   "relatedTaskIds": [],
@@ -78,6 +78,7 @@ The setup screens were written by people who already know the product: rules tha
 - One independent Opus review found 14 items (5 must fix); all 14 are fixed. The fixes themselves had no second review.
 - Not checked: the new screens in a browser (width, dark theme, axe), the e2e tests, and the steps inside the real ChatGPT, Gemini and Claude.
 - Redesign: web and e2e type checks, lint on changed files, accessibility scan in light and dark at 1340 and 375 px, and button presses in the preview passed. Unit and e2e tests not run; CI runs them after a push.
+- Approve page redesign: web and e2e typechecks and lint passed; accessibility scan clean for one, several and known-app states in light and dark at 1340 and 375 px; unit and e2e tests not run.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -91,6 +92,7 @@ The setup screens were written by people who already know the product: rules tha
 - 2026-12-22T22:54:06.9072669+05:00 — Fixes committed locally in 69252ff62 and da4670f3e; not pushed, no pull request. Next: push and open a draft pull request when Himesh says so, then check the screens on its Preview.
 - 2026-12-23T14:51:09.7059370+05:00 — Built a private before and after preview of every setup fix on the real screens (artifact 6xFQVV3GVp7nuEPSmfmFuu); branch still local, waiting for the owner's look
 - 2026-12-23T15:33:49.5503650+05:00 — Redesigned the approve page and both first result screens after owner feedback on the preview; commit 6eb9ccaa4 is local, not pushed.,Preview artifact now shows the front page, the guides page, the monthly limit and the front page examples as live screens instead of text.
+- 2026-12-23T15:40:22.7575687+05:00 — Approve page rebuilt in the sign-in and invite card look with far less text: one business row, three lines, one warning, two buttons. Owner preference: an animated accordion is the fallback.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
