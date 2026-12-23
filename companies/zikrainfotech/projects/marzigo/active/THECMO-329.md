@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/thecmo-329",
   "claimId": "f8858b9c-b50e-4d0c-9500-376c4ddcb848",
   "startedAt": "2026-12-22T21:30:25.9340447+05:00",
-  "updatedAt": "2026-12-23T16:54:28.4060712+05:00",
+  "updatedAt": "2026-12-23T17:28:15.5862065+05:00",
   "completedAt": null,
   "fixCount": 6,
   "relatedTaskIds": [],
@@ -95,6 +95,7 @@ The setup screens were written by people who already know the product: rules tha
 - 2026-12-23T15:40:22.7575687+05:00 — Approve page rebuilt in the sign-in and invite card look with far less text: one business row, three lines, one warning, two buttons. Owner preference: an animated accordion is the fallback.
 - 2026-12-23T16:51:10.2792328+05:00 — Built an accordion version of the approve page as a preview-only trial next to the short version; product code unchanged until the owner picks one.
 - 2026-12-23T16:54:28.4060712+05:00 — Parked by the owner: polish the first job card (four job tiles plus the copy message card) further; better now but could be nicer. Start only when the owner says so.
+- 2026-12-23T17:28:15.5862065+05:00 — Accordion trial (preview only): known AI app addresses get a calm row, unknown ones a short warning. Real build needs the exact redirect address of each AI app confirmed first.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
