@@ -4,13 +4,13 @@
 
 ## THECMO-314: Decide if we should build an AI agent that lives on a business's website
 
-- Status: Change Open
+- Status: Closed Unmerged
 - Related tasks: None
 - Branch: `docs/thecmo-314-website-agent-decision`
 - Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/thecmo-314`
-- Change request: github #855 (open): https://github.com/marzigo/marzigo/pull/855
+- Change request: github #855 (closed): https://github.com/marzigo/marzigo/pull/855
 - Fixes recorded: 0
-- Updated: 2026-12-23T20:56:26.9780151+05:00
+- Updated: 2026-12-23T15:59:01Z
 
 ## THECMO-299: WordPress like CMSs capabilities with Zernio
 

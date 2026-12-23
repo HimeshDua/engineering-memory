@@ -5,13 +5,13 @@
   "projectId": "marzigo",
   "taskId": "THECMO-314",
   "title": "Decide if we should build an AI agent that lives on a business's website",
-  "status": "change_open",
+  "status": "closed_unmerged",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "docs/thecmo-314-website-agent-decision",
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/thecmo-314",
   "claimId": "9877152f-4acb-408f-ac26-825499224d22",
   "startedAt": "2026-12-23T18:11:50.9586269+05:00",
-  "updatedAt": "2026-12-23T20:56:26.9780151+05:00",
+  "updatedAt": "2026-12-23T15:59:01Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "855",
     "url": "https://github.com/marzigo/marzigo/pull/855",
-    "state": "open",
+    "state": "closed",
     "isDraft": false,
     "sourceBranch": "docs/thecmo-314-website-agent-decision",
     "title": "THECMO-314: Decide not to build a website AI agent now",
-    "updatedAt": "2026-12-23T15:25:08Z",
+    "updatedAt": "2026-12-23T15:59:03Z",
     "mergedAt": null,
-    "closedAt": null
+    "closedAt": "2026-12-23T15:59:01Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Decided not to build an AI agent for customer websites now; it removes the risk of spending weeks on a feature with no proof that it raises AI mentions.
+Decided not to put an AI agent on Marzigo's own landing page for now; it avoids building something with no proof that it gets Marzigo named more often in AI answers.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -78,6 +78,7 @@ No fixes recorded yet.
 - 2026-12-23T19:57:02.8678174+05:00 — Commit fa58ebf4f is on the local branch only, not pushed and no PR: Himesh has not been asked about that. Record stays open until the decision file is on main.
 - 2026-12-23T20:24:54.3468261+05:00 — Draft PR 855 opened on Himesh's word (share the PR, do not merge). Himesh shared the study page by link, and the link is in the PR body.
 - 2026-12-23T20:34:37.3514864+05:00 — Proposal page for the team made as a private Claude artifact: https://claude.ai/artifact/4ALNdTqesJEdBhZQvA3FkL (source in .tmp/explainers/thecmo-314-proposal).
+- 2026-12-23T15:59:01Z — Change request closed without merge.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -109,7 +110,6 @@ None.
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1800631475&installation_model_id=444514&pr_number=855&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F855&variant=show_it_working&signature=11b59b1f4fe4fd445d86cf6bd82c7fb78d07e2a0eed618fe855e35397318226d"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-light.svg"><img alt="Show it working" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark-3x.png" width="140" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/855?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
