@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/thecmo-299",
   "claimId": "5bec88c5-6497-4ff8-abc8-83cbc5bce737",
   "startedAt": "2026-12-23T15:44:12.0186003+05:00",
-  "updatedAt": "2026-12-23T22:36:14.1600887+05:00",
+  "updatedAt": "2026-12-23T22:45:30.6655189+05:00",
   "completedAt": null,
   "fixCount": 5,
   "relatedTaskIds": [],
@@ -108,6 +108,7 @@ BLOG_ID in packages/core/src/store/blog.ts allows letters, digits, _ and - only,
 - Before the push: all three branches merge cleanly with main at a08496f85, and main changed no file that they change. CI runs the tests now, no result yet
 - PR 860: types with the test files, lint, skills, docs and contracts pass. A script ran the real picture code: a 200 KB address takes 36 ms, and an ordinary 40 page site gives about 19,000 characters. CI runs the tests
 - PRs 861 and 862: types with the test files, lint, skills, docs and contracts pass, with 0 breaking changes. The page text rule and all 1,141 skill check cases pass as local scripts. CI on the new heads is not finished. Nothing was tried on a real site
+- PR 861 at d8496a3e1: 28 sample edits in a script on the real code came out right and undo to the same characters. Types, lint, docs, skills and contracts pass. Nothing was tried on a real WordPress, Shopify or Wix site
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -140,6 +141,10 @@ BLOG_ID in packages/core/src/store/blog.ts allows letters, digits, _ and - only,
 - 2026-12-23T22:36:02.8145205+05:00 — PR 861: the review findings are fixed and pushed (83d8a48fd). zernio.run can no longer overwrite page text, an undo shows what comes back, and the word match reads whole words
 - 2026-12-23T22:36:07.5389787+05:00 — PR 862: the review findings are fixed and pushed (dbcddd1ca). The account is called Wix Blog everywhere, and the Popular view, a search inside the Wix app and apps.connect lead to it. A timed edit keeps its warnings whole
 - 2026-12-23T22:36:11.2787834+05:00 — CI failed on PR 861 for two causes: the words for now in a tool description, and a website skill check that still looked for old sentences. Both fixed on 861 and 862
+- 2026-12-23T22:45:22.1206877+05:00 — Part 3 (PR 860, D1386) is merged into main as 478ef3c29. Not released
+- 2026-12-23T22:45:24.6174016+05:00 — Part 2 (PR 861, D1384 and D1385) passed its review on d8496a3e1. It refuses a word or a price that a tag splits in two. It is a draft until its CI check is green, and merges after PR 856
+- 2026-12-23T22:45:26.7919436+05:00 — Part 5 (PR 862, D1388) passed its review on 2170558bf. It takes PR 861 in once that is green, merges after it, and stays a draft until the owner answers on bringing Wix Blog back
+- 2026-12-23T22:45:28.7942573+05:00 — Part 4 (direct WordPress connection) is on hold by the owner. This record is linked to PR 856 and closes when that merges, so the state of the other parts is written here before it
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
