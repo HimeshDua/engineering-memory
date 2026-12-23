@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/thecmo-334",
   "claimId": "531f929d-dedc-4212-8a86-d7f12bce3cbf",
   "startedAt": "2026-12-23T16:14:03.8446261+05:00",
-  "updatedAt": "2026-12-23T16:24:19.4597310+05:00",
+  "updatedAt": "2026-12-23T16:50:55.5277689+05:00",
   "completedAt": null,
   "fixCount": 3,
   "relatedTaskIds": [],
@@ -52,6 +52,7 @@ pauseHeld trusted the write reply, which Zernio v2 answers from its stored copy.
 <!-- engineering-memory:decisions:start -->
 - D1373: a reply that says paused is believed; any other reply costs one live-status read, which decides paused, running or not confirmed (status_unknown).
 - An unconfirmed pause stays vendor_error, never status_unknown: status_unknown would delay the alert of a timed pause by a day and refuse a harmless repeat. This replaces the status_unknown wording in the first decision entry.
+- Tickets (owner, 2026-12-23): the ad pause work and its Part 2 (launch and budget replies) run under THECMO-335, Ad pauses show a false still running error after the campaign is already paused. THECMO-334, the team feedback ticket, is the parent link only. This record keeps the id THECMO-334 because PR 848 was claimed under it.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -74,6 +75,8 @@ pauseHeld trusted the write reply, which Zernio v2 answers from its stored copy.
 - Typecheck passed: adapters, testing, app and app tests
 - Biome passed on changed files
 - Tests not run locally; CI runs them
+- PR 848 draft check passed on b4cec8a35 (first real run of the new tests)
+- PR 848 full run on b4cec8a35: check job and Preview passed; e2e and MCP Inspector still running when this was written
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
