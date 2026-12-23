@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/thecmo-314",
   "claimId": "9877152f-4acb-408f-ac26-825499224d22",
   "startedAt": "2026-12-23T18:11:50.9586269+05:00",
-  "updatedAt": "2026-12-23T21:06:36.9234024+05:00",
+  "updatedAt": "2026-12-23T21:14:08.8944688+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -81,6 +81,7 @@ No fixes recorded yet.
 - 2026-12-23T20:34:37.3514864+05:00 — Proposal page for the team made as a private Claude artifact: https://claude.ai/artifact/4ALNdTqesJEdBhZQvA3FkL (source in .tmp/explainers/thecmo-314-proposal).
 - 2026-12-23T15:59:01Z — Change request closed without merge.
 - 2026-12-23T21:06:36.9234024+05:00 — Audited 24 famous home pages (20 could be checked): 4 show a chat or ask box, 3 load a chat tool with nothing visible, 13 have none, and 9 point visitors to their own AI app. The one software homepage test found had 1.9 percent of visitors reach the chat and fewer demo requests. The decision stays not now.
+- 2026-12-23T21:14:08.8944688+05:00 — Corrected the home page audit after a recheck: 2 of 20 show a chat (HubSpot, Intercom), 4 have chat code that was not shown, 14 have none (Ahrefs is a help link), and 10 tell visitors to use their own AI app. The public proposal page now shows these counts.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
