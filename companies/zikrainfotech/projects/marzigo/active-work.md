@@ -10,7 +10,7 @@
 - Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/thecmo-329`
 - Change request: Not opened
 - Fixes recorded: 6
-- Updated: 2026-12-23T17:28:15.5862065+05:00
+- Updated: 2026-12-23T17:43:33.6809000+05:00
 
 ## THECMO-335: Ad launch and budget: never report a wrong result from the ads service's old copy
 
