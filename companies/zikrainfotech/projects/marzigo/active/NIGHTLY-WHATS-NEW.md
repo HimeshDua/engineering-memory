@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/nightly-whats-new",
   "claimId": "db57c7f0-731c-49d4-99b0-ae5361f2703e",
   "startedAt": "2026-12-23T14:47:37.9021111+05:00",
-  "updatedAt": "2026-12-23T09:55:17Z",
+  "updatedAt": "2026-12-23T15:26:37.2667697+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -73,6 +73,7 @@ No fixes recorded yet.
 - 2026-12-23T14:47:37.9021111+05:00 — Task claimed.
 - 2026-12-23T14:47:38.8608321+05:00 — Unplanned: not tied to a project goal
 - 2026-12-23T14:50:27.9595821+05:00 — Root cause: v0.2.104 commit had zero new notes, so staging hid the What's new row and the test treated that as an error. Fix committed locally, not pushed. Checks: tests and web typecheck, Biome, docs check; no e2e run yet. Next: push, draft PR, run nightly by hand on the branch.
+- 2026-12-23T15:26:37.2667697+05:00 — Nightly run 51303142514 on cbc0d666b: attempt 1 failed 3 unrelated tests because PR 846 deployed to staging mid-run (18 asset 404s, 10:04:46 to 10:05:17 UTC); attempt 2 green, 439 passed. PR 847 is a draft, check job green. Zero-notes skip not exercised yet.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
