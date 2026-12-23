@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/thecmo-299",
   "claimId": "5bec88c5-6497-4ff8-abc8-83cbc5bce737",
   "startedAt": "2026-12-23T15:44:12.0186003+05:00",
-  "updatedAt": "2026-12-23T22:45:30.6655189+05:00",
+  "updatedAt": "2026-12-23T22:56:35.0414099+05:00",
   "completedAt": null,
   "fixCount": 5,
   "relatedTaskIds": [],
@@ -145,6 +145,8 @@ BLOG_ID in packages/core/src/store/blog.ts allows letters, digits, _ and - only,
 - 2026-12-23T22:45:24.6174016+05:00 — Part 2 (PR 861, D1384 and D1385) passed its review on d8496a3e1. It refuses a word or a price that a tag splits in two. It is a draft until its CI check is green, and merges after PR 856
 - 2026-12-23T22:45:26.7919436+05:00 — Part 5 (PR 862, D1388) passed its review on 2170558bf. It takes PR 861 in once that is green, merges after it, and stays a draft until the owner answers on bringing Wix Blog back
 - 2026-12-23T22:45:28.7942573+05:00 — Part 4 (direct WordPress connection) is on hold by the owner. This record is linked to PR 856 and closes when that merges, so the state of the other parts is written here before it
+- 2026-12-23T22:56:32.4260101+05:00 — Part 1 (PR 856) is merged into main as 57adcb952. Not released
+- 2026-12-23T22:56:35.0414099+05:00 — The owner approved D1388 on 2026-12-23: Wix Blog comes back, at about $2 a month for each connected Wix site. The owner also asked to merge PRs 861 and 862 once every check on them is green
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
