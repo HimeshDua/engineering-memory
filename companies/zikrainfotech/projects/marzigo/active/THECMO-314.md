@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/thecmo-314",
   "claimId": "9877152f-4acb-408f-ac26-825499224d22",
   "startedAt": "2026-12-23T18:11:50.9586269+05:00",
-  "updatedAt": "2026-12-23T20:24:54.3468261+05:00",
+  "updatedAt": "2026-12-23T20:34:37.3514864+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -20,11 +20,11 @@
     "provider": "github",
     "id": "855",
     "url": "https://github.com/marzigo/marzigo/pull/855",
-    "state": "draft",
-    "isDraft": true,
+    "state": "open",
+    "isDraft": false,
     "sourceBranch": "docs/thecmo-314-website-agent-decision",
     "title": "THECMO-314: Decide not to build a website AI agent now",
-    "updatedAt": "2026-12-23T15:24:35Z",
+    "updatedAt": "2026-12-23T15:25:08Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -75,6 +75,7 @@ No fixes recorded yet.
 - 2026-12-23T18:24:32.1899067+05:00 — Recommendation: do not build the agent now; build one owner-approved public facts page, and count Muse requests for /.well-known/poppy.json on 10 sites. Rough agent cost: 0.63 USD per 1,000 questions per site on Haiku 5.5 (estimate).,Look again at a median of 50 Muse requests a month per site for two months, or when OpenAI or Anthropic documents Poppy support. Steering a visitor's AI is prompt injection and is out of scope.,Page: .tmp/explainers/thecmo-314-website-agent.html, uploaded to the Z360 Library folder Reports. D1379 is reserved; write it only after Himesh decides.
 - 2026-12-23T19:57:02.8678174+05:00 — Commit fa58ebf4f is on the local branch only, not pushed and no PR: Himesh has not been asked about that. Record stays open until the decision file is on main.
 - 2026-12-23T20:24:54.3468261+05:00 — Draft PR 855 opened on Himesh's word (share the PR, do not merge). Himesh shared the study page by link, and the link is in the PR body.
+- 2026-12-23T20:34:37.3514864+05:00 — Proposal page for the team made as a private Claude artifact: https://claude.ai/artifact/4ALNdTqesJEdBhZQvA3FkL (source in .tmp/explainers/thecmo-314-proposal).
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
