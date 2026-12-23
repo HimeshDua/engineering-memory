@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-329-ACCORDION",
   "title": "Approve page as an accordion with the AI app's own icon",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "feat/thecmo-329-approve-accordion",
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/thecmo-329-accordion",
   "claimId": "4bfeb988-069d-4040-858d-8d9fe34200e3",
   "startedAt": "2026-12-23T20:03:27.3182487+05:00",
-  "updatedAt": "2026-12-23T20:32:14.5659462+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-23T15:38:24Z",
+  "completedAt": "2026-12-23T15:38:24Z",
   "fixCount": 4,
   "relatedTaskIds": [],
   "overlapDecision": "Follow-up to THECMO-329 after PR 852 merged: Himesh chose the accordion approve page for a new PR; the other hits are finished tasks",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "854",
     "url": "https://github.com/marzigo/marzigo/pull/854",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "feat/thecmo-329-approve-accordion",
     "title": "THECMO-329: Approve page as short rows, with the AI app's own icon",
-    "updatedAt": "2026-12-23T15:31:19Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-23T15:38:29Z",
+    "mergedAt": "2026-12-23T15:38:24Z",
+    "closedAt": "2026-12-23T15:38:24Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -81,6 +81,7 @@ The page treated every app without a published domain as unchecked, because noth
 - One independent Opus security review found no way for an attacker's own address to look trusted. It raised 8 findings; all were fixed, except that an app on the owner's own computer still gets a drawing by its name, beside a warning. The fixes had no second review.
 - First CI run on d077d7329: 3 of 942 web tests failed on one wrong test expectation (the hidden Cancelling label). Fixed in eb262133f, and the draft check then passed.
 - Not checked: a real connection from Claude, ChatGPT or Gemini. The e2e tests run once the PR is ready.
+- On eb262133f every CI check passed: typecheck, lint, unit tests, build, Preview, MCP Inspector and e2e (41 passed, 1 skipped).
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -89,6 +90,7 @@ The page treated every app without a published domain as unchecked, because noth
 - 2026-12-23T20:03:28.4165824+05:00 — Unplanned: not tied to a project goal
 - 2026-12-23T20:15:13.0203985+05:00 — Approve page is short rows that open for detail. The server names Claude, ChatGPT and Gemini by the full address that gets access; any other address gets a warning. Independent security review done and its findings fixed. Lint, typecheck and accessibility scan passed; unit and e2e tests left to CI; no real AI app tried yet.
 - 2026-12-23T20:30:57.9004420+05:00 — eb262133f pushed; the draft check is running on it. Next: mark ready, wait for every check, merge with a merge commit, then try a real AI app on staging.
+- 2026-12-23T15:38:24Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -147,7 +149,6 @@ None.
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1800630892&installation_model_id=444514&pr_number=854&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F854&variant=prove_it_works&signature=834c0dc721bdbf72124d7781f18b9541f685d267a702247827c0328da1759104"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-light.svg"><img alt="Prove it works" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark-3x.png" width="129" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/854?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
