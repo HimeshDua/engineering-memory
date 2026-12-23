@@ -12,16 +12,6 @@
 - Fixes recorded: 6
 - Updated: 2026-12-23T15:33:52.8531612+05:00
 
-## NIGHTLY-WHATS-NEW: Nightly e2e: What's new test fails when staging has no unreleased notes
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `fix/nightly-whats-new`
-- Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/nightly-whats-new`
-- Change request: github #847 (open): https://github.com/marzigo/marzigo/pull/847
-- Fixes recorded: 0
-- Updated: 2026-12-23T10:29:37Z
-
 ## THECMO-319-SPEND-DECISION: Log D1332: automation emails skip spend limits
 
 - Status: In Progress
