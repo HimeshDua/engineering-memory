@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/thecmo-329",
   "claimId": "f8858b9c-b50e-4d0c-9500-376c4ddcb848",
   "startedAt": "2026-12-22T21:30:25.9340447+05:00",
-  "updatedAt": "2026-12-22T22:54:06.9072669+05:00",
+  "updatedAt": "2026-12-23T14:51:09.7059370+05:00",
   "completedAt": null,
   "fixCount": 6,
   "relatedTaskIds": [],
@@ -88,6 +88,7 @@ The setup screens were written by people who already know the product: rules tha
 - 2026-12-22T21:56:25.8340527+05:00 — Handoff: 16 proposed tickets are on the page and not created, because the ticket board connector was unavailable; duplicates on the board are not checked. Next: create tickets, then test with three real people.
 - 2026-12-22T22:41:30.8477911+05:00 — Fixes started in the worktree (connect steps, approve page, getting started pop-up messages and pictures); nothing committed or pushed yet.
 - 2026-12-22T22:54:06.9072669+05:00 — Fixes committed locally in 69252ff62 and da4670f3e; not pushed, no pull request. Next: push and open a draft pull request when Himesh says so, then check the screens on its Preview.
+- 2026-12-23T14:51:09.7059370+05:00 — Built a private before and after preview of every setup fix on the real screens (artifact 6xFQVV3GVp7nuEPSmfmFuu); branch still local, waiting for the owner's look
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
