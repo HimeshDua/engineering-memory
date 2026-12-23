@@ -14,13 +14,13 @@
 
 ## THECMO-329: Watch three new owners sign up, on Claude, ChatGPT and Gemini
 
-- Status: In Progress
+- Status: Change Open
 - Related tasks: None
 - Branch: `docs/thecmo-329-new-owner-audit`
 - Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/thecmo-329`
-- Change request: Not opened
+- Change request: github #852 (draft): https://github.com/marzigo/marzigo/pull/852
 - Fixes recorded: 6
-- Updated: 2026-12-23T18:16:10.0142322+05:00
+- Updated: 2026-12-23T13:19:01Z
 
 ## THECMO-317: Join several video clips into one finished video
 

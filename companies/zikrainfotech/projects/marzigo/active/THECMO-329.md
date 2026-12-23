@@ -5,18 +5,29 @@
   "projectId": "marzigo",
   "taskId": "THECMO-329",
   "title": "Watch three new owners sign up, on Claude, ChatGPT and Gemini",
-  "status": "in_progress",
+  "status": "change_open",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "docs/thecmo-329-new-owner-audit",
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/thecmo-329",
   "claimId": "f8858b9c-b50e-4d0c-9500-376c4ddcb848",
   "startedAt": "2026-12-22T21:30:25.9340447+05:00",
-  "updatedAt": "2026-12-23T18:16:10.0142322+05:00",
+  "updatedAt": "2026-12-23T13:19:01Z",
   "completedAt": null,
   "fixCount": 6,
   "relatedTaskIds": [],
   "overlapDecision": "Observation and audit only: first-time owner agents walk sign-up and connect. No product code changes; PR 838, PR 599 and earlier onboarding records changed code.",
-  "changeRequest": null
+  "changeRequest": {
+    "provider": "github",
+    "id": "852",
+    "url": "https://github.com/marzigo/marzigo/pull/852",
+    "state": "draft",
+    "isDraft": true,
+    "sourceBranch": "docs/thecmo-329-new-owner-audit",
+    "title": "THECMO-329: Fix where new owners got stuck in setup",
+    "updatedAt": "2026-12-23T13:19:01Z",
+    "mergedAt": null,
+    "closedAt": null
+  }
 }
 engineering-memory:metadata:end -->
 
@@ -104,5 +115,60 @@ The setup screens were written by people who already know the product: rules tha
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
-Not created yet.
+## What changed for users
+
+Setting up Marzigo is easier for a first-time owner.
+
+- **On a phone:** ChatGPT, Gemini and Claude take a new link only on a computer. The step now says so first and offers "Email me the link".
+- **Connect steps:** a short list with one step open, and a drawing of that step's screen beside it. "Stuck?" starts with plain help.
+- **One name:** "your Marzigo link" everywhere. "Connector link" is gone.
+- **First result:** four jobs to pick from, with the site audit picked.
+- **Skipping the AI step:** one "Connect your AI" card leads the page.
+- **Approve page:** short and calm, with one clear warning for an app Marzigo could not check. It shows the monthly limit in dollars.
+- **Front page:** the intro is two lines on a computer.
+
+## Why
+
+Three AI agents played first-time owners (ChatGPT, Gemini and Claude). These are the places where they got stuck. No real people were watched. Decision: D1352, which revises D1210 and D1295.
+
+## How to test
+
+1. Sign up with a new account on the Preview and pick ChatGPT, Gemini and Claude in turn.
+2. Open the same step at 375 px. The computer line comes first.
+3. Pick each of the four first jobs and copy the message.
+4. Skip the AI step and check the page that follows.
+5. Open the approve page from an app and check the warning and the monthly limit.
+6. Repeat in dark mode.
+
+## Checks
+
+- Typecheck and lint passed after merging `main`.
+- Unit and e2e tests run in CI. They were not run locally.
+
+## Screenshots
+
+To come from the Preview: light and dark, phone and computer.
+
+## Good to know
+
+- The step pictures are drawings, and a line under each says so. No public page shows the real screens.
+- Nobody has walked these words in the real ChatGPT or Gemini yet.
+- The approve page has the short version. An accordion version exists only in the design preview.
+
+## Follow-ups
+
+- The $100.00 default monthly limit is an owner call.
+- Landing examples lean on med spas.
+
+## Spec questions
+
+None.
+
+<!-- codesmith:footer -->
+---
+<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1800623941&installation_model_id=444514&pr_number=852&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F852&variant=prove_it_works&signature=3a4ed9b37ad2d6b55016548b40dede160039439ef1e2fbd594a45df4037165c6"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-light.svg"><img alt="Prove it works" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark-3x.png" width="129" height="28"></picture></a>
+<sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/852?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
+
+<!-- codesmith:autofix:disabled -->
+<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->
