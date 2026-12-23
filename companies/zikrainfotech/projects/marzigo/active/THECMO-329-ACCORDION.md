@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/thecmo-329-accordion",
   "claimId": "4bfeb988-069d-4040-858d-8d9fe34200e3",
   "startedAt": "2026-12-23T20:03:27.3182487+05:00",
-  "updatedAt": "2026-12-23T20:15:13.0203985+05:00",
+  "updatedAt": "2026-12-23T15:31:19Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -20,11 +20,11 @@
     "provider": "github",
     "id": "854",
     "url": "https://github.com/marzigo/marzigo/pull/854",
-    "state": "draft",
-    "isDraft": true,
+    "state": "open",
+    "isDraft": false,
     "sourceBranch": "feat/thecmo-329-approve-accordion",
     "title": "THECMO-329: Approve page as short rows, with the AI app's own icon",
-    "updatedAt": "2026-12-23T15:14:52Z",
+    "updatedAt": "2026-12-23T15:31:19Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -35,22 +35,27 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Not recorded yet.
+Owners approve an AI app on a shorter page: rows open for detail, the last row shows the app's own icon and address, and unknown addresses get a warning that never folds.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
 <!-- engineering-memory:problem:start -->
-Not recorded yet.
+The approve page showed too much text at once, and its warning made well-known apps look unsafe to new owners.
 <!-- engineering-memory:problem:end -->
 
 ## Root cause
 <!-- engineering-memory:root-cause:start -->
-Not established yet.
+The page treated every app without a published domain as unchecked, because nothing on the server knew the real addresses of Claude, ChatGPT and Gemini.
 <!-- engineering-memory:root-cause:end -->
 
 ## Decisions
 <!-- engineering-memory:decisions:start -->
-- None recorded.
+- Himesh picked the accordion over the short version from PR 852 and asked for the AI apps' own icons, in a new PR.
+- D1382 (revises D1352 point 7): an app earns its icon by the full address that receives access, never by its name or published domain.
+- Gemini Enterprise customers share one address, so it counts only for Marzigo's own registered client.
+- Copilot, Cursor and Perplexity keep the warning until their maker's page gives an address that is theirs alone.
+- The line 'Approve only if you started this.' stays in view for known apps, because an address says which app gets access and not whose account.
+- Himesh (2026-12-23): mark PR 854 ready when its check passes, and merge it when every check is green.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -60,12 +65,19 @@ No fixes recorded yet.
 
 ## Affected behavior and files
 <!-- engineering-memory:affected:start -->
-- None recorded.
+- Approve page: apps/web/src/pages/auth/consent.tsx, consent.module.css and auth.module.css.
+- Known app addresses: apps/app/src/connector/known-apps.ts, passed to the page as client.app by consent.ts.
+- Tests: consent.test.tsx, known-apps.test.ts, and e2e in tests/connector and tests/auth. Manual guides in tests/clients updated.
+- No database change, no new library, no new logo files.
 <!-- engineering-memory:affected:end -->
 
 ## Verification performed
 <!-- engineering-memory:verification:start -->
-- None performed yet.
+- Lint and typecheck passed for web and app.
+- Accessibility scan passed in six approve page states, light and dark, phone and computer, with sample data.
+- One independent Opus security review found no way for an attacker's own address to look trusted. It raised 8 findings; all were fixed, except that an app on the owner's own computer still gets a drawing by its name, beside a warning. The fixes had no second review.
+- First CI run on d077d7329: 3 of 942 web tests failed on one wrong test expectation (the hidden Cancelling label). Fixed in eb262133f, and the draft check then passed.
+- Not checked: a real connection from Claude, ChatGPT or Gemini. The e2e tests run once the PR is ready.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -73,6 +85,7 @@ No fixes recorded yet.
 - 2026-12-23T20:03:27.3182487+05:00 — Task claimed.
 - 2026-12-23T20:03:28.4165824+05:00 — Unplanned: not tied to a project goal
 - 2026-12-23T20:15:13.0203985+05:00 — Approve page is short rows that open for detail. The server names Claude, ChatGPT and Gemini by the full address that gets access; any other address gets a warning. Independent security review done and its findings fixed. Lint, typecheck and accessibility scan passed; unit and e2e tests left to CI; no real AI app tried yet.
+- 2026-12-23T20:30:57.9004420+05:00 — eb262133f pushed; the draft check is running on it. Next: mark ready, wait for every check, merge with a merge commit, then try a real AI app on staging.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
