@@ -5,18 +5,29 @@
   "projectId": "marzigo",
   "taskId": "THECMO-314",
   "title": "Decide if we should build an AI agent that lives on a business's website",
-  "status": "in_progress",
+  "status": "change_open",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "docs/thecmo-314-website-agent-decision",
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/thecmo-314",
   "claimId": "9877152f-4acb-408f-ac26-825499224d22",
   "startedAt": "2026-12-23T18:11:50.9586269+05:00",
-  "updatedAt": "2026-12-23T19:57:02.8678174+05:00",
+  "updatedAt": "2026-12-23T20:24:54.3468261+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Research and one decision file only, no product code. PR 537 is website edits, THECMO-319 is a spend decision, THECMO-329 is a new-owner audit, PR 850 is ads status: none decides on an AI agent for a business website. THECMO-301 (merged) is the AI visibility check this builds on.",
-  "changeRequest": null
+  "changeRequest": {
+    "provider": "github",
+    "id": "855",
+    "url": "https://github.com/marzigo/marzigo/pull/855",
+    "state": "draft",
+    "isDraft": true,
+    "sourceBranch": "docs/thecmo-314-website-agent-decision",
+    "title": "THECMO-314: Decide not to build a website AI agent now",
+    "updatedAt": "2026-12-23T15:24:35Z",
+    "mergedAt": null,
+    "closedAt": null
+  }
 }
 engineering-memory:metadata:end -->
 
@@ -63,9 +74,41 @@ No fixes recorded yet.
 - 2026-12-23T18:11:54.5838374+05:00 — Unplanned: not tied to a project goal
 - 2026-12-23T18:24:32.1899067+05:00 — Recommendation: do not build the agent now; build one owner-approved public facts page, and count Muse requests for /.well-known/poppy.json on 10 sites. Rough agent cost: 0.63 USD per 1,000 questions per site on Haiku 5.5 (estimate).,Look again at a median of 50 Muse requests a month per site for two months, or when OpenAI or Anthropic documents Poppy support. Steering a visitor's AI is prompt injection and is out of scope.,Page: .tmp/explainers/thecmo-314-website-agent.html, uploaded to the Z360 Library folder Reports. D1379 is reserved; write it only after Himesh decides.
 - 2026-12-23T19:57:02.8678174+05:00 — Commit fa58ebf4f is on the local branch only, not pushed and no PR: Himesh has not been asked about that. Record stays open until the decision file is on main.
+- 2026-12-23T20:24:54.3468261+05:00 — Draft PR 855 opened on Himesh's word (share the PR, do not merge). Himesh shared the study page by link, and the link is in the PR body.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
-Not created yet.
+Logs the answer to THECMO-314: Marzigo does not build an AI agent for customer websites now.
+
+**Study page:** https://marzigo.com/s/fwrmfutmuftpzacjvroojkkc74
+
+## What changed
+- `docs/decisions/D1379.md`: the decision, why, the estimated cost, and when to look again.
+- `docs/progress/2026-12-23-docs-thecmo-314-website-agent-decision.md`: the progress note.
+
+No product code changed.
+
+## Why
+- AI apps find a business through web search. We found no proof that an agent on a business's site gets it named more often.
+- The estimated running cost is low: about $0.63 a month per website at 1,000 questions. Building it and keeping it working is the bigger cost.
+- Text that steers a visitor's AI is prompt injection, so the idea was judged on giving correct facts only.
+
+## How to test
+Read the two files. `pnpm docs:check` passes. A pull request that changes only `docs/` starts no CI.
+
+## Follow-ups (not started)
+- A simple public page of owner-approved facts for each business. It needs the owner's yes and its own ticket.
+- Count requests from Meta's Muse for `/.well-known/poppy.json` on about 10 sites whose logs we can read.
+
+## Spec questions
+None.
+
+<!-- codesmith:footer -->
+---
+<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1800631475&installation_model_id=444514&pr_number=855&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F855&variant=show_it_working&signature=11b59b1f4fe4fd445d86cf6bd82c7fb78d07e2a0eed618fe855e35397318226d"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-light.svg"><img alt="Show it working" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark-3x.png" width="140" height="28"></picture></a>
+<sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/855?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
+
+<!-- codesmith:autofix:disabled -->
+<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->
