@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/thecmo-334",
   "claimId": "531f929d-dedc-4212-8a86-d7f12bce3cbf",
   "startedAt": "2026-12-23T16:14:03.8446261+05:00",
-  "updatedAt": "2026-12-23T16:50:55.5277689+05:00",
+  "updatedAt": "2026-12-23T16:52:36.6085445+05:00",
   "completedAt": null,
   "fixCount": 3,
   "relatedTaskIds": [],
@@ -77,6 +77,7 @@ pauseHeld trusted the write reply, which Zernio v2 answers from its stored copy.
 - Tests not run locally; CI runs them
 - PR 848 draft check passed on b4cec8a35 (first real run of the new tests)
 - PR 848 full run on b4cec8a35: check job and Preview passed; e2e and MCP Inspector still running when this was written
+- PR 848 full run on b4cec8a35: check job, Preview, MCP Inspector and e2e (54 of 54) all passed
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -84,6 +85,7 @@ pauseHeld trusted the write reply, which Zernio v2 answers from its stored copy.
 - 2026-12-23T16:14:03.8446261+05:00 — Task claimed.
 - 2026-12-23T16:14:04.9651223+05:00 — Unplanned: not tied to a project goal
 - 2026-12-23T16:24:19.4597310+05:00 — Draft PR 848 (THECMO-335) opened; independent review found five gaps, all fixed; CI runs the tests. Next: Part 2 (launch and budget replies, repeated failure alert) and one real test pause after the release.
+- 2026-12-23T16:52:36.6085445+05:00 — Owner asked to merge PR 848 once CI is green; every check passed, so it merges to main with a merge commit. Not released. Left: pause one real test campaign after the release; Part 2 (launch and budget replies) runs in its own session and PR under THECMO-335.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
