@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/thecmo-329-accordion",
   "claimId": "eff676bc-26c8-4315-b0d2-fd5f7ac45426",
   "startedAt": "2026-12-23T21:05:52.2140918+05:00",
-  "updatedAt": "2026-12-23T21:15:01.8730890+05:00",
+  "updatedAt": "2026-12-23T16:39:06Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -20,11 +20,11 @@
     "provider": "github",
     "id": "857",
     "url": "https://github.com/marzigo/marzigo/pull/857",
-    "state": "draft",
-    "isDraft": true,
+    "state": "open",
+    "isDraft": false,
     "sourceBranch": "feat/thecmo-329-check-email",
     "title": "SIGNIN-CHECK-EMAIL: Open the inbox from the Check your email step",
-    "updatedAt": "2026-12-23T16:14:30Z",
+    "updatedAt": "2026-12-23T16:39:06Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -70,6 +70,7 @@ No fixes recorded yet.
 - Lint and typecheck passed; accessibility scan passed in light and dark, phone and computer, with sample data.
 - One independent review: three findings, all fixed.
 - Unit and e2e tests left to CI.
+- On 944afcbbd every CI check that ran passed: typecheck, lint, unit tests, build, Preview, MCP Inspector and e2e (27 passed, 1 skipped). Ready for Himesh to merge.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
