@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/thecmo-314",
   "claimId": "9877152f-4acb-408f-ac26-825499224d22",
   "startedAt": "2026-12-23T18:11:50.9586269+05:00",
-  "updatedAt": "2026-12-23T15:59:01Z",
+  "updatedAt": "2026-12-23T21:06:36.9234024+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -53,6 +53,7 @@ Not established yet.
 - D1379 (2026-12-23, decided by Himesh): do not build the website AI agent now. The direction in its place is one public page of owner-approved facts; that build is not approved yet.
 - 2026-12-23, Himesh clarified: no AI agent on customers' websites; the agent is for Marzigo's own landing page (goal G5, not built, no plan yet). D1379 stays true and unchanged. The proposal page says both.
 - 2026-12-23, Himesh corrected the scope: the question is whether Marzigo needs an AI agent on its own landing page, never customers' websites. The earlier note that he wants one on Marzigo's landing page was a misreading. Recommendation: not now. He has not decided yet. D1379 and PR 855 still answer the customer-website question and need new wording after he decides.
+- 2026-12-23, Himesh decided: no AI agent on the Marzigo landing page for now. He closed PR 855 himself, not merged. Its D1379 text is about customer websites and is out of date.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -79,6 +80,7 @@ No fixes recorded yet.
 - 2026-12-23T20:24:54.3468261+05:00 — Draft PR 855 opened on Himesh's word (share the PR, do not merge). Himesh shared the study page by link, and the link is in the PR body.
 - 2026-12-23T20:34:37.3514864+05:00 — Proposal page for the team made as a private Claude artifact: https://claude.ai/artifact/4ALNdTqesJEdBhZQvA3FkL (source in .tmp/explainers/thecmo-314-proposal).
 - 2026-12-23T15:59:01Z — Change request closed without merge.
+- 2026-12-23T21:06:36.9234024+05:00 — Audited 24 famous home pages (20 could be checked): 4 show a chat or ask box, 3 load a chat tool with nothing visible, 13 have none, and 9 point visitors to their own AI app. The one software homepage test found had 1.9 percent of visitors reach the chat and fewer demo requests. The decision stays not now.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

@@ -10,7 +10,37 @@
 - Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/thecmo-314`
 - Change request: github #855 (closed): https://github.com/marzigo/marzigo/pull/855
 - Fixes recorded: 0
-- Updated: 2026-12-23T15:59:01Z
+- Updated: 2026-12-23T21:06:36.9234024+05:00
+
+## THECMO-336-CATALOG: Fix the wrong Google card and the bare audit card on the Catalog
+
+- Status: In Progress
+- Related tasks: None
+- Branch: `fix/thecmo-336-catalog-logos`
+- Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/thecmo-336`
+- Change request: Not opened
+- Fixes recorded: 0
+- Updated: 2026-12-23T21:06:13.1215992+05:00
+
+## SIGNIN-CHECK-EMAIL: Clearer Check your email page
+
+- Status: In Progress
+- Related tasks: None
+- Branch: `feat/signin-check-email`
+- Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/signin-check-email`
+- Change request: Not opened
+- Fixes recorded: 0
+- Updated: 2026-12-23T21:05:53.8702150+05:00
+
+## THECMO-317-CLOUD: Marzigo Cloud joins video clips for chat apps (THECMO-317 part 2)
+
+- Status: In Progress
+- Related tasks: None
+- Branch: `feat/thecmo-317-marzigo-cloud`
+- Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/thecmo-317`
+- Change request: Not opened
+- Fixes recorded: 0
+- Updated: 2026-12-23T21:01:17.5295552+05:00
 
 ## THECMO-299: WordPress like CMSs capabilities with Zernio
 
@@ -21,16 +51,6 @@
 - Change request: github #856 (draft): https://github.com/marzigo/marzigo/pull/856
 - Fixes recorded: 5
 - Updated: 2026-12-23T20:47:05.1415259+05:00
-
-## THECMO-317-CLOUD: Marzigo Cloud joins video clips for chat apps (THECMO-317 part 2)
-
-- Status: In Progress
-- Related tasks: None
-- Branch: `feat/thecmo-317-marzigo-cloud`
-- Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/thecmo-317`
-- Change request: Not opened
-- Fixes recorded: 0
-- Updated: 2026-12-23T20:37:30.4254763+05:00
 
 ## THECMO-335: Ad launch and budget: never report a wrong result from the ads service's old copy
 
