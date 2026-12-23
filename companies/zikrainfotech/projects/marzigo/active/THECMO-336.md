@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/thecmo-336",
   "claimId": "6b6c836a-c917-47fd-88d4-28bfa8ff4cf0",
   "startedAt": "2026-12-23T18:00:00.3710080+05:00",
-  "updatedAt": "2026-12-23T18:19:23.5794891+05:00",
+  "updatedAt": "2026-12-23T18:51:32.0007483+05:00",
   "completedAt": null,
   "fixCount": 3,
   "relatedTaskIds": [],
@@ -20,11 +20,11 @@
     "provider": "github",
     "id": "851",
     "url": "https://github.com/marzigo/marzigo/pull/851",
-    "state": "draft",
-    "isDraft": true,
+    "state": "open",
+    "isDraft": false,
     "sourceBranch": "fix/thecmo-336-brand-logos",
     "title": "THECMO-336: Show each brand's own logo on Catalog and Connections",
-    "updatedAt": "2026-12-23T13:17:46Z",
+    "updatedAt": "2026-12-23T13:31:30Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -78,6 +78,7 @@ PlatformLogo draws from a fixed brand list, and these brands joined the director
 - Independent Opus review: three findings, all fixed (an e2e step that tapped a hidden button, small tiles that cut square logos into circles, a size test that missed the new files).
 - Independent Opus review: three findings, all fixed. An e2e step tapped a button a picked area hides, small tiles cut square logos into circles, and the size test missed the new files.
 - Typecheck and Biome ran again on the edited files after the fixes, with no errors.
+- PR 851 at 1c74c4ac4: check job, Preview, MCP Inspector and e2e all green (457 passed, 15 skipped, none about logos). GitHub says mergeable. No one has looked at the pages in a browser yet.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
