@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/adoring-antonelli-cbf19b",
   "claimId": "f6989fac-fc77-4fb4-959b-361a4ad21d44",
   "startedAt": "2026-12-23T00:31:16.7606832+05:00",
-  "updatedAt": "2026-12-23T09:42:48Z",
+  "updatedAt": "2026-12-23T14:56:19.3225818+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -20,11 +20,11 @@
     "provider": "github",
     "id": "846",
     "url": "https://github.com/marzigo/marzigo/pull/846",
-    "state": "draft",
-    "isDraft": true,
+    "state": "open",
+    "isDraft": false,
     "sourceBranch": "fix/thecmo-333-ready-lines",
     "title": "THECMO-333: Correct three skill lines that called a working feature not ready",
-    "updatedAt": "2026-12-23T09:42:48Z",
+    "updatedAt": "2026-12-23T09:56:09Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -70,6 +70,7 @@ No fixes recorded yet.
 - Skills build and its drift check pass locally
 - Independent read-only review found no problems
 - No tests run locally by request; CI runs them
+- CI typecheck, lint, test and build passed on the draft; pull request 846 marked ready, Preview and e2e results pending
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
