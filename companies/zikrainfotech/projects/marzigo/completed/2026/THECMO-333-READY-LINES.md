@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-333-READY-LINES",
   "title": "Correct false 'not ready yet' lines in skills and catalog",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "fix/thecmo-333-ready-lines",
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/adoring-antonelli-cbf19b",
   "claimId": "f6989fac-fc77-4fb4-959b-361a4ad21d44",
   "startedAt": "2026-12-23T00:31:16.7606832+05:00",
-  "updatedAt": "2026-12-23T09:59:03Z",
-  "completedAt": null,
+  "updatedAt": "2026-12-23T10:03:03Z",
+  "completedAt": "2026-12-23T10:03:03Z",
   "fixCount": 3,
   "relatedTaskIds": [],
   "overlapDecision": "THECMO-333 (PR 840) is merged and left these lines alone on purpose; PR 537 only touches core site code. This task corrects readiness wording in skills and catalog text.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "846",
     "url": "https://github.com/marzigo/marzigo/pull/846",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "fix/thecmo-333-ready-lines",
     "title": "THECMO-333: Correct three skill lines that called a working feature not ready",
-    "updatedAt": "2026-12-23T09:59:03Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-23T10:03:05Z",
+    "mergedAt": "2026-12-23T10:03:03Z",
+    "closedAt": "2026-12-23T10:03:03Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -82,6 +82,7 @@ The skills build checks that an unreleased tool is called not ready, but nothing
 - 2026-12-23T00:31:17.5329867+05:00 — Unplanned: not tied to a project goal
 - 2026-12-23T14:38:54.1073227+05:00 — Task rebound: Desktop sessions edit only their own worktree; the planned path was never created
 - 2026-12-23T15:02:24.4042153+05:00 — Open after the merge: owner calls on texts and AI calls, Reddit ads, and tracking tags (questions 1 to 3 in pull request 846). Not released.
+- 2026-12-23T10:03:03Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -142,7 +143,6 @@ No screenshots: no screen changed.
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1800610968&installation_model_id=444514&pr_number=846&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F846&variant=prove_it_works&signature=9678a2bb9fb345d33c3d4462f385e318069b497bb174f111cdd050c5bbadb43d"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-light.svg"><img alt="Prove it works" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark-3x.png" width="129" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/846?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
