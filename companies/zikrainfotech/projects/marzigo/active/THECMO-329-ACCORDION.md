@@ -11,9 +11,9 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/thecmo-329-accordion",
   "claimId": "4bfeb988-069d-4040-858d-8d9fe34200e3",
   "startedAt": "2026-12-23T20:03:27.3182487+05:00",
-  "updatedAt": "2026-12-23T15:31:19Z",
+  "updatedAt": "2026-12-23T20:32:14.5659462+05:00",
   "completedAt": null,
-  "fixCount": 0,
+  "fixCount": 4,
   "relatedTaskIds": [],
   "overlapDecision": "Follow-up to THECMO-329 after PR 852 merged: Himesh chose the accordion approve page for a new PR; the other hits are finished tasks",
   "changeRequest": {
@@ -60,7 +60,10 @@ The page treated every app without a published domain as unchecked, because noth
 
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
-No fixes recorded yet.
+1. The approve page shows short rows that open one at a time; the business, the limit and the address always stay in view.
+2. Claude, ChatGPT and Gemini show their own icon and no warning, decided on the server by the full address.
+3. Any other address, and any app on the owner's computer, shows one warning that never folds.
+4. Wrong text corrected: disconnect is in Getting started, and admins can change the limit too.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
