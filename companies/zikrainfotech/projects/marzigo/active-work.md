@@ -10,7 +10,17 @@
 - Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/thecmo-299`
 - Change request: Not opened
 - Fixes recorded: 0
-- Updated: 2026-12-23T18:35:04.7015567+05:00
+- Updated: 2026-12-23T18:38:16.8994686+05:00
+
+## THECMO-335: Ad launch and budget: never report a wrong result from the ads service's old copy
+
+- Status: Change Open
+- Related tasks: None
+- Branch: `fix/thecmo-335-ads-launch-live-status`
+- Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/dazzling-vaughan-aba863`
+- Change request: github #850 (open): https://github.com/marzigo/marzigo/pull/850
+- Fixes recorded: 1
+- Updated: 2026-12-23T13:35:41Z
 
 ## THECMO-336: Show the real brand logo on every Catalog and Connections card
 
@@ -51,16 +61,6 @@
 - Change request: Not opened
 - Fixes recorded: 3
 - Updated: 2026-12-23T18:22:10.8444123+05:00
-
-## THECMO-335: Ad launch and budget: never report a wrong result from the ads service's old copy
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `fix/thecmo-335-ads-launch-live-status`
-- Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/dazzling-vaughan-aba863`
-- Change request: github #850 (draft): https://github.com/marzigo/marzigo/pull/850
-- Fixes recorded: 1
-- Updated: 2026-12-23T13:21:06Z
 
 ## THECMO-319-SPEND-DECISION: Log D1332: automation emails skip spend limits
 
