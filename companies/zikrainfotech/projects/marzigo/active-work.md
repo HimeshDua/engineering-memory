@@ -10,7 +10,27 @@
 - Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/thecmo-329`
 - Change request: Not opened
 - Fixes recorded: 6
-- Updated: 2026-12-23T17:43:33.6809000+05:00
+- Updated: 2026-12-23T18:03:59.0417343+05:00
+
+## THECMO-336: Show the real brand logo on every Catalog and Connections card
+
+- Status: In Progress
+- Related tasks: None
+- Branch: `fix/thecmo-336-brand-logos`
+- Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/thecmo-336`
+- Change request: Not opened
+- Fixes recorded: 0
+- Updated: 2026-12-23T18:02:21.6075010+05:00
+
+## THECMO-317: Join several video clips into one finished video
+
+- Status: In Progress
+- Related tasks: None
+- Branch: `feat/thecmo-317-video-join`
+- Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/thecmo-317`
+- Change request: Not opened
+- Fixes recorded: 0
+- Updated: 2026-12-23T18:01:44.6861493+05:00
 
 ## THECMO-335: Ad launch and budget: never report a wrong result from the ads service's old copy
 
