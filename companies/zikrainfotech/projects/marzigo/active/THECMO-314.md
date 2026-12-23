@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/thecmo-314",
   "claimId": "9877152f-4acb-408f-ac26-825499224d22",
   "startedAt": "2026-12-23T18:11:50.9586269+05:00",
-  "updatedAt": "2026-12-23T20:38:53.6225592+05:00",
+  "updatedAt": "2026-12-23T20:56:26.9780151+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -52,6 +52,7 @@ Not established yet.
 <!-- engineering-memory:decisions:start -->
 - D1379 (2026-12-23, decided by Himesh): do not build the website AI agent now. The direction in its place is one public page of owner-approved facts; that build is not approved yet.
 - 2026-12-23, Himesh clarified: no AI agent on customers' websites; the agent is for Marzigo's own landing page (goal G5, not built, no plan yet). D1379 stays true and unchanged. The proposal page says both.
+- 2026-12-23, Himesh corrected the scope: the question is whether Marzigo needs an AI agent on its own landing page, never customers' websites. The earlier note that he wants one on Marzigo's landing page was a misreading. Recommendation: not now. He has not decided yet. D1379 and PR 855 still answer the customer-website question and need new wording after he decides.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
