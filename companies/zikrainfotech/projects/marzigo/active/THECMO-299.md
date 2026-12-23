@@ -5,18 +5,29 @@
   "projectId": "marzigo",
   "taskId": "THECMO-299",
   "title": "WordPress like CMSs capabilities with Zernio",
-  "status": "in_progress",
+  "status": "change_open",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "feat/thecmo-299-cms-capabilities",
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/thecmo-299",
   "claimId": "5bec88c5-6497-4ff8-abc8-83cbc5bce737",
   "startedAt": "2026-12-23T15:44:12.0186003+05:00",
-  "updatedAt": "2026-12-23T20:26:50.9072847+05:00",
+  "updatedAt": "2026-12-23T20:47:05.1415259+05:00",
   "completedAt": null,
   "fixCount": 5,
   "relatedTaskIds": [],
   "overlapDecision": "No live work covers CMS gaps on Zernio: PR 537 is GitHub site edits from November, PR 845 is the welcome DM, and the historical records are finished connect, blog and store work this task builds on.",
-  "changeRequest": null
+  "changeRequest": {
+    "provider": "github",
+    "id": "856",
+    "url": "https://github.com/marzigo/marzigo/pull/856",
+    "state": "draft",
+    "isDraft": true,
+    "sourceBranch": "feat/thecmo-299-cms-capabilities",
+    "title": "THECMO-299: Repair the blog tools (part 1)",
+    "updatedAt": "2026-12-23T15:46:23Z",
+    "mergedAt": null,
+    "closedAt": null
+  }
 }
 engineering-memory:metadata:end -->
 
@@ -55,6 +66,7 @@ BLOG_ID in packages/core/src/store/blog.ts allows letters, digits, _ and - only,
 - Himesh approved part 1 only on 2026-12-23 in the PR guidance chat (his words: Yes, all three). Push, PR and merge are not approved
 - D1380: real two part blog ids, drafts on the site itself for WordPress, Wix and Webflow, a future time goes alone, a past time needs is_published true, a change sends only its own fields, store and blog deletes need the confirm link
 - D1381: a new article with the same title on the same blog is refused while the first one waits or went live in the last 3 days. One Shopify schedule is never cancelled alone, a new time is offered
+- Himesh on 2026-12-23: push part 1, open the draft PR, then work on the other parts. No merge approved, and no push approved for parts 2 to 5
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -98,9 +110,55 @@ BLOG_ID in packages/core/src/store/blog.ts allows letters, digits, _ and - only,
 - 2026-12-23T20:22:18.6036836+05:00 — Review findings fixed: the guard now runs after the article has its own row in the change log. The same reviewer is rechecking the reworked guard and its tests
 - 2026-12-23T20:26:43.7355719+05:00 — Part 1 committed locally as a37da0b59 on feat/thecmo-299-cms-capabilities, not pushed, no PR. Waiting for the yes from Himesh to push and open a draft PR, then CI runs the tests for the first time
 - 2026-12-23T20:26:47.3098539+05:00 — Follow-ups: store_blogs does not list Shopify drafts held outside the store, the second copy check does not cover a Shopify store connected as an app, the marzigo-website skill still says the blog tools do not reach Wix and Webflow, try one Shopify title change and one schedule on a real store
+- 2026-12-23T20:47:05.1415259+05:00 — Part 1 pushed as draft PR 856 after a merge of main. CI watched. Parts 2 to 5 start now
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
-Planned: THECMO-299: Repair the blog tools (part 1). Real blog ids work, drafts and times follow each site, a failed or unconfirmed article is read first and never sent twice, one Shopify schedule gets a new time in place of a false draft reply, and store or blog deletes need the owner tap. Test: CI, then one post, schedule and move on a real WordPress and Shopify blog.
+Marzigo refused every real blog id, so posting, scheduling and reading articles failed on every connected blog. This repairs the blog tools. It is part 1 of 5 for THECMO-299.
+
+## What changed
+
+| Before | Now |
+|---|---|
+| A blog id with a dot in it was refused, and every real one has a dot | Real ids work. The test fake refuses any other shape, because made-up ids hid this |
+| A new draft on WordPress, Wix or Webflow stayed outside the site | The draft is on the site itself |
+| Moving an article's time meant sending the whole article again | A change sends only the fields it names |
+| An article reported as failed could be posted a second time | Marzigo reads the first one and refuses a second copy, also when two calls run at the same moment |
+| Saving one scheduled Shopify article as a draft answered "saved as a draft" while the schedule stayed on | It says the article is still scheduled and offers a new time |
+| `zernio.run` could delete a store page on a typed yes | A delete on a store or a blog needs the owner's tap on the confirm link |
+
+Reasons are in D1380 (ids, drafts, times, deletes) and D1381 (second copies).
+
+## How to test
+
+1. CI: the new cases are in `store-blogs.test.ts`, `store-blog.test.ts`, `pass-through.test.ts` and `zernio-run.test.ts`.
+2. On a real WordPress or Shopify blog: post an article, schedule one, then move its time with `article_id` and `publish_at` only.
+3. On Shopify: ask to turn one scheduled article into a draft. The answer offers a new time and changes nothing.
+
+## Checked so far
+
+- Typecheck and Biome on the edited packages, the skills index, the docs entries, and 0 breaking contract changes.
+- One independent review and a recheck of the second-copy guard. Its findings are fixed.
+- No tests ran before this push, and nothing was tried on a real site.
+
+No screenshots: no screen changed.
+
+## Follow-ups
+
+- `store.blogs` does not list Shopify drafts that are held outside the store.
+- The second-copy check does not cover a Shopify store connected as an app.
+- The `marzigo-website` skill still says the blog tools do not reach Wix and Webflow.
+
+## Spec questions
+
+- The posting service's docs do not say what Shopify does with a change that names no state. Marzigo sends the state the article has. One title change on a real scheduled Shopify article would settle it.
+
+<!-- codesmith:footer -->
+---
+<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1800632782&installation_model_id=444514&pr_number=856&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F856&variant=prove_it_works&signature=d7f6116a1382591c1c6caed366ffe278cacf3c61c6fa1ecb10a2ec6517db42bf"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-light.svg"><img alt="Prove it works" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark-3x.png" width="129" height="28"></picture></a>
+<sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/856?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
+
+<!-- codesmith:autofix:disabled -->
+<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->
