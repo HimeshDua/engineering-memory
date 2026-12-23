@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-299",
   "title": "WordPress like CMSs capabilities with Zernio",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "feat/thecmo-299-cms-capabilities",
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/thecmo-299",
   "claimId": "5bec88c5-6497-4ff8-abc8-83cbc5bce737",
   "startedAt": "2026-12-23T15:44:12.0186003+05:00",
-  "updatedAt": "2026-12-23T22:56:35.0414099+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-23T17:49:37Z",
+  "completedAt": "2026-12-23T17:49:37Z",
   "fixCount": 5,
   "relatedTaskIds": [],
   "overlapDecision": "No live work covers CMS gaps on Zernio: PR 537 is GitHub site edits from November, PR 845 is the welcome DM, and the historical records are finished connect, blog and store work this task builds on.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "856",
     "url": "https://github.com/marzigo/marzigo/pull/856",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "feat/thecmo-299-cms-capabilities",
     "title": "THECMO-299: Repair the blog tools (part 1)",
-    "updatedAt": "2026-12-23T16:12:04Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-23T17:49:39Z",
+    "mergedAt": "2026-12-23T17:49:37Z",
+    "closedAt": "2026-12-23T17:49:37Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -147,6 +147,7 @@ BLOG_ID in packages/core/src/store/blog.ts allows letters, digits, _ and - only,
 - 2026-12-23T22:45:28.7942573+05:00 — Part 4 (direct WordPress connection) is on hold by the owner. This record is linked to PR 856 and closes when that merges, so the state of the other parts is written here before it
 - 2026-12-23T22:56:32.4260101+05:00 — Part 1 (PR 856) is merged into main as 57adcb952. Not released
 - 2026-12-23T22:56:35.0414099+05:00 — The owner approved D1388 on 2026-12-23: Wix Blog comes back, at about $2 a month for each connected Wix site. The owner also asked to merge PRs 861 and 862 once every check on them is green
+- 2026-12-23T17:49:37Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -192,7 +193,6 @@ No screenshots: no screen changed.
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1800632782&installation_model_id=444514&pr_number=856&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F856&variant=prove_it_works&signature=d7f6116a1382591c1c6caed366ffe278cacf3c61c6fa1ecb10a2ec6517db42bf"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-light.svg"><img alt="Prove it works" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark-3x.png" width="129" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/856?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
