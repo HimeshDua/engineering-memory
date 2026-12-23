@@ -5,18 +5,29 @@
   "projectId": "marzigo",
   "taskId": "NIGHTLY-WHATS-NEW",
   "title": "Nightly e2e: What's new test fails when staging has no unreleased notes",
-  "status": "in_progress",
+  "status": "change_open",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "fix/nightly-whats-new",
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/nightly-whats-new",
   "claimId": "db57c7f0-731c-49d4-99b0-ae5361f2703e",
   "startedAt": "2026-12-23T14:47:37.9021111+05:00",
-  "updatedAt": "2026-12-23T14:50:27.9595821+05:00",
+  "updatedAt": "2026-12-23T09:55:17Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "No open PR or active task edits whats-new.e2e.ts, audit-step.e2e.ts or apps/web/vite.config.ts; earlier nightly tasks fixed other tests.",
-  "changeRequest": null
+  "changeRequest": {
+    "provider": "github",
+    "id": "847",
+    "url": "https://github.com/marzigo/marzigo/pull/847",
+    "state": "draft",
+    "isDraft": true,
+    "sourceBranch": "fix/nightly-whats-new",
+    "title": "Nightly e2e: What's new tests skip when the build has no notes",
+    "updatedAt": "2026-12-23T09:55:17Z",
+    "mergedAt": null,
+    "closedAt": null
+  }
 }
 engineering-memory:metadata:end -->
 
@@ -66,5 +77,37 @@ No fixes recorded yet.
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
-Not created yet.
+## What changed
+
+- **What's new tests:** the nightly run failed because staging ran the v0.2.104 commit, which added no release notes, so the What's new row was correctly hidden. The Pages nav now carries the build's note count (`data-release-notes`). The tests skip, with a reason, only when it is zero. A row that is missing while there are notes still fails.
+- **Web build:** in CI, the build fails when it cannot read the release notes. Before, it went out with none.
+- **Audit step test (flaky):** the Copy button fades from "Copied" back to "Copy" after 1.6 s, and axe sometimes scanned during the fade. The test now waits for the change first.
+
+No release note: nothing visible changed. Decision: D1372.
+
+## How to test
+
+- Run "Nightly e2e on staging" from the Actions tab on this branch.
+- Checked locally: typecheck for `tests` and `apps/web`, Biome on the changed files, `docs:check`, and the web build config with readable and unreadable notes. The full `pnpm check` and the browser tests were not run locally.
+- The zero-notes skip runs only after this is merged and staging has no unreleased notes.
+
+## Screenshots
+
+Not needed: nothing visible changed.
+
+## Follow-ups
+
+None.
+
+## Spec questions
+
+None.
+
+<!-- codesmith:footer -->
+---
+<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1800611717&installation_model_id=444514&pr_number=847&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F847&variant=show_it_working&signature=435cce695fc2cb9f99064896e5b70ccea633e9b4166db6433f05fa7adb5f965f"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-light.svg"><img alt="Show it working" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark-3x.png" width="140" height="28"></picture></a>
+<sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/847?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
+
+<!-- codesmith:autofix:disabled -->
+<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->
