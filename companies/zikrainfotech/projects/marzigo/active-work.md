@@ -12,16 +12,6 @@
 - Fixes recorded: 5
 - Updated: 2026-12-23T22:11:49.5488879+05:00
 
-## THECMO-317-CLOUD: Marzigo Cloud joins video clips for chat apps (THECMO-317 part 2)
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `feat/thecmo-317-marzigo-cloud`
-- Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/thecmo-317`
-- Change request: github #859 (draft): https://github.com/marzigo/marzigo/pull/859
-- Fixes recorded: 3
-- Updated: 2026-12-23T22:05:45.2662521+05:00
-
 ## THECMO-314: Decide if we should build an AI agent that lives on a business's website
 
 - Status: Closed Unmerged

@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-317-CLOUD",
   "title": "Marzigo Cloud joins video clips for chat apps (THECMO-317 part 2)",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "feat/thecmo-317-marzigo-cloud",
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/thecmo-317",
   "claimId": "20dc10a0-cc3b-4122-a452-198aaa3c6289",
   "startedAt": "2026-12-23T20:37:25.3602068+05:00",
-  "updatedAt": "2026-12-23T22:05:45.2662521+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-23T17:20:41Z",
+  "completedAt": "2026-12-23T17:20:41Z",
   "fixCount": 3,
   "relatedTaskIds": [],
   "overlapDecision": "Part 2 of THECMO-317, asked for by the owner. Matches are general words only: 299 is store blogs, 329 is the approve page, 335 is ads. No branch builds a server join.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "859",
     "url": "https://github.com/marzigo/marzigo/pull/859",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "feat/thecmo-317-marzigo-cloud",
     "title": "THECMO-317: Join video clips on Marzigo Cloud, switched off (part 2)",
-    "updatedAt": "2026-12-23T16:55:45Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-23T17:20:44Z",
+    "mergedAt": "2026-12-23T17:20:41Z",
+    "closedAt": "2026-12-23T17:20:41Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -84,6 +84,7 @@ Chat apps cannot run programs on the owner computer, so the free join skill cann
 - 2026-12-23T20:37:30.4254763+05:00 — Task rebound: Same worktree as part 1; the planned path was never created
 - 2026-12-23T21:27:27.4220764+05:00 — Draft PR 859 open after two independent reviews; next: green checks, then the token permission, then a second PR with the RENDER link.
 - 2026-12-23T21:57:49.7444904+05:00 — Owner approved merging PR 859 once every check is green. After the merge: check the cmo-render deploy step on staging, then a small second PR adds the RENDER link to cmo-jobs, then the release flag and about ten real joins set the price.
+- 2026-12-23T17:20:41Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
