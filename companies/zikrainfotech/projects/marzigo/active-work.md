@@ -4,13 +4,13 @@
 
 ## THECMO-333-READY-LINES: Correct false 'not ready yet' lines in skills and catalog
 
-- Status: In Progress
+- Status: Change Open
 - Related tasks: None
 - Branch: `fix/thecmo-333-ready-lines`
-- Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/thecmo-333-ready-lines`
-- Change request: Not opened
+- Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/adoring-antonelli-cbf19b`
+- Change request: github #846 (draft): https://github.com/marzigo/marzigo/pull/846
 - Fixes recorded: 0
-- Updated: 2026-12-23T00:31:17.5329867+05:00
+- Updated: 2026-12-23T09:42:48Z
 
 ## THECMO-329: Watch three new owners sign up, on Claude, ChatGPT and Gemini
 
