@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/thecmo-299",
   "claimId": "5bec88c5-6497-4ff8-abc8-83cbc5bce737",
   "startedAt": "2026-12-23T15:44:12.0186003+05:00",
-  "updatedAt": "2026-12-23T16:12:04Z",
+  "updatedAt": "2026-12-23T21:41:22.4929873+05:00",
   "completedAt": null,
   "fixCount": 5,
   "relatedTaskIds": [],
@@ -68,6 +68,8 @@ BLOG_ID in packages/core/src/store/blog.ts allows letters, digits, _ and - only,
 - D1381: a new article with the same title on the same blog is refused while the first one waits or went live in the last 3 days. One Shopify schedule is never cancelled alone, a new time is offered
 - Himesh on 2026-12-23: push part 1, open the draft PR, then work on the other parts. No merge approved, and no push approved for parts 2 to 5
 - The text of WordPress pages stays off in every environment (release_flag store.wordpress_text) until the edits pass on a real WordPress site. Titles on WordPress and all edits on Shopify are open
+- A page edit cannot run as a timed job, because the yes for a timed job may cut a long preview short
+- On WordPress an address with a page above it is answered with the match and its id, because the site does not say which page sits under which
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -101,6 +103,7 @@ BLOG_ID in packages/core/src/store/blog.ts allows letters, digits, _ and - only,
 - Parts 2, 3 and 5: types, lint, contracts, docs and skills checks pass on this machine. No tests run yet, CI runs them after a push
 - Part 2: a safety review found ten faults, all fixed in 4c7f1817b. An independent recheck of the fixes is running
 - Part 3 and part 5: one independent review each, findings fixed
+- Part 2: an independent recheck found 11 more faults, all fixed in 574e3d815. Types, lint, skills, docs and contracts pass for parts 2 and 5. No tests run yet, CI runs them after a push
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -123,6 +126,8 @@ BLOG_ID in packages/core/src/store/blog.ts allows letters, digits, _ and - only,
 - 2026-12-23T21:30:56.5324419+05:00 — Part 2 fixes committed locally as 4c7f1817b, not pushed: the approval shows every old and new value, each page is read again right before its write, one change at a time per site, and the undo survives a site that alters what it saves
 - 2026-12-23T21:30:57.7752175+05:00 — Part 3 fixes committed locally as 64af39b75, not pushed
 - 2026-12-23T21:30:58.7960456+05:00 — Part 5 committed locally as 044d5d662 with part 2 merged in, not pushed: a Wix blog connects again as Wix Blog, about 2 dollars a month per site, which changes D846 for Wix blogs only
+- 2026-12-23T21:41:20.8253859+05:00 — Part 2 fixes committed locally as 574e3d815 and merged into part 5 as b95eea114, not pushed. The push of parts 2, 3 and 5 waits for a yes from Himesh
+- 2026-12-23T21:41:22.4929873+05:00 — Part 2 and PR 859 both change the row count in the catalog validator test: whichever merges second sets 276 and rebuilds the generated files
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
