@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/thecmo-329",
   "claimId": "f8858b9c-b50e-4d0c-9500-376c4ddcb848",
   "startedAt": "2026-12-22T21:30:25.9340447+05:00",
-  "updatedAt": "2026-12-23T13:19:01Z",
+  "updatedAt": "2026-12-23T18:26:18.2910030+05:00",
   "completedAt": null,
   "fixCount": 6,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": true,
     "sourceBranch": "docs/thecmo-329-new-owner-audit",
     "title": "THECMO-329: Fix where new owners got stuck in setup",
-    "updatedAt": "2026-12-23T13:19:01Z",
+    "updatedAt": "2026-12-23T13:21:17Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -111,6 +111,7 @@ The setup screens were written by people who already know the product: rules tha
 - 2026-12-23T18:03:59.0417343+05:00 — Shortened the front page intro to one sentence that sits on two even lines from 768 px up and three on a phone. Lint passed and line counts checked at six widths; e2e not run.
 - 2026-12-23T18:08:43.8798699+05:00 — Reworked the ChatGPT and Gemini connect steps: one action with a small reason, borderless drawings on one edge, questions above answers under Stuck. Lint, web typecheck and accessibility scan passed; unit and e2e tests not run.
 - 2026-12-23T18:16:10.0142322+05:00 — Connect steps for ChatGPT and Gemini are a short list; the side panel draws the picked step in the app look, from official labels only (no public screenshot found). Lint, web typecheck and accessibility scan passed; unit and e2e tests not run.
+- 2026-12-23T18:26:18.2910030+05:00 — Independent review of the newest commits: no blocker, three important, five minor. Fixed: long app names and addresses can no longer hide where access goes, neutral icon beside the address, outlined Cancel with the warning, truthful access lines, side drawing starts at 1024 px, two outdated unit tests. Lint, web typecheck and accessibility scan passed; unit and e2e tests left to CI.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
