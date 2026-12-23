@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/thecmo-299",
   "claimId": "5bec88c5-6497-4ff8-abc8-83cbc5bce737",
   "startedAt": "2026-12-23T15:44:12.0186003+05:00",
-  "updatedAt": "2026-12-23T15:54:54.2313605+05:00",
+  "updatedAt": "2026-12-23T16:45:48.4270882+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -42,6 +42,7 @@ BLOG_ID in packages/core/src/store/blog.ts allows letters, digits, _ and - only,
 - Proposed, waiting for Himesh: reopen Wix and Webflow on Zernio for blogs beside Composio, because Composio has no Wix blog action
 - Proposed, waiting for Himesh: deletes need the signed confirm link, take down is the default
 - Proposed, waiting for Himesh: WooCommerce price changes stay blocked like Shopify, webhook blog waits for a customer ask
+- Parked by Himesh on 2026-12-23, remind at the end of the five parts: a small Marzigo WordPress plugin, because Zernio refuses the Google title and meta description on WordPress and cannot change media library alt text, menus or redirects there
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
