@@ -4,13 +4,13 @@
 
 ## THECMO-335: Ad launch and budget: never report a wrong result from the ads service's old copy
 
-- Status: In Progress
+- Status: Change Open
 - Related tasks: None
 - Branch: `fix/thecmo-335-ads-launch-live-status`
 - Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/dazzling-vaughan-aba863`
-- Change request: Not opened
+- Change request: github #850 (draft): https://github.com/marzigo/marzigo/pull/850
 - Fixes recorded: 0
-- Updated: 2026-12-23T17:03:23.0332116+05:00
+- Updated: 2026-12-23T12:10:04Z
 
 ## THECMO-329: Watch three new owners sign up, on Claude, ChatGPT and Gemini
 
