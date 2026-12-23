@@ -9,8 +9,8 @@
 - Branch: `fix/thecmo-333-ready-lines`
 - Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/adoring-antonelli-cbf19b`
 - Change request: github #846 (open): https://github.com/marzigo/marzigo/pull/846
-- Fixes recorded: 0
-- Updated: 2026-12-23T14:56:19.3225818+05:00
+- Fixes recorded: 1
+- Updated: 2026-12-23T15:02:06.1226209+05:00
 
 ## NIGHTLY-WHATS-NEW: Nightly e2e: What's new test fails when staging has no unreleased notes
 

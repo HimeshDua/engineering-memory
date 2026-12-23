@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-328",
   "title": "Check which version our Plunk email server runs",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "chore/thecmo-328-plunk-version",
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/thecmo-328",
   "claimId": "bda7cee8-c90f-4f72-9d8d-83dbf76cc2fb",
   "startedAt": "2026-12-22T21:54:04.4058731+05:00",
-  "updatedAt": "2026-12-22T23:39:41.3914019+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-22T17:58:46Z",
+  "completedAt": "2026-12-22T17:58:46Z",
   "fixCount": 6,
   "relatedTaskIds": [],
   "overlapDecision": "Read-only version check and migration plan. No active task or open PR touches Plunk: PRs 537 and 599 are site edits and connect links, and THECMO-296 (Plunk templates) is merged and completed.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "839",
     "url": "https://github.com/marzigo/marzigo/pull/839",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "chore/thecmo-328-plunk-version",
     "title": "THECMO-328: Move the Plunk code to v0.20",
-    "updatedAt": "2026-12-22T17:53:40Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-22T17:58:50Z",
+    "mergedAt": "2026-12-22T17:58:46Z",
+    "closedAt": "2026-12-22T17:58:46Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -102,6 +102,7 @@ Plunk 0.20 added limited API keys and new error codes, and 0.19 started sending 
 - 2026-12-22T23:01:38.0272813+05:00 — Part 1 (PR 839) merged on 2026-12-22 as 928002d1e. Part 3 is draft PR 843 and stays a draft until a release with part 2 is live.
 - 2026-12-22T23:01:40.2979428+05:00 — Part 3 review: a save during its rollout could leave a live automation off in Plunk and on in Marzigo. Fixed in part 2 (PR 841): saving an existing automation names no column part 3 drops.
 - 2026-12-22T23:39:41.3914019+05:00 — Parts 2 (PR 841, 8a94902e0) and 4 (PR 842, 3f5d97daa) merged on 2026-12-22. Next: a release after v0.2.104 with them, on the owner's yes. Then part 3 (PR 843): merge main in, give the migration a new number if 0104 is taken, mark ready, merge when green.
+- 2026-12-22T17:58:46Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -157,7 +158,6 @@ None.
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1800552986&installation_model_id=444514&pr_number=839&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F839&variant=show_it_working&signature=bac8cf563656f6282dc99fda635e3ecf5f26d442966e6bc01d9641546b5038fd"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-light.svg"><img alt="Show it working" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark-3x.png" width="140" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/839?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
