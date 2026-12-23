@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/thecmo-299",
   "claimId": "5bec88c5-6497-4ff8-abc8-83cbc5bce737",
   "startedAt": "2026-12-23T15:44:12.0186003+05:00",
-  "updatedAt": "2026-12-23T21:41:22.4929873+05:00",
+  "updatedAt": "2026-12-23T21:46:42.3199847+05:00",
   "completedAt": null,
   "fixCount": 5,
   "relatedTaskIds": [],
@@ -104,6 +104,7 @@ BLOG_ID in packages/core/src/store/blog.ts allows letters, digits, _ and - only,
 - Part 2: a safety review found ten faults, all fixed in 4c7f1817b. An independent recheck of the fixes is running
 - Part 3 and part 5: one independent review each, findings fixed
 - Part 2: an independent recheck found 11 more faults, all fixed in 574e3d815. Types, lint, skills, docs and contracts pass for parts 2 and 5. No tests run yet, CI runs them after a push
+- Part 2: a third narrow review found 2 more faults, both fixed in b886e7edf (an article the site altered could not be undone, and a wrong cannot-undo line). Types, lint, skills and contracts pass for parts 2 and 5. No tests run yet, and nothing tried on a real site
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -128,6 +129,7 @@ BLOG_ID in packages/core/src/store/blog.ts allows letters, digits, _ and - only,
 - 2026-12-23T21:30:58.7960456+05:00 — Part 5 committed locally as 044d5d662 with part 2 merged in, not pushed: a Wix blog connects again as Wix Blog, about 2 dollars a month per site, which changes D846 for Wix blogs only
 - 2026-12-23T21:41:20.8253859+05:00 — Part 2 fixes committed locally as 574e3d815 and merged into part 5 as b95eea114, not pushed. The push of parts 2, 3 and 5 waits for a yes from Himesh
 - 2026-12-23T21:41:22.4929873+05:00 — Part 2 and PR 859 both change the row count in the catalog validator test: whichever merges second sets 276 and rebuilds the generated files
+- 2026-12-23T21:46:42.3199847+05:00 — Part 2 is ready at b886e7edf, part 5 at 9559245b8, part 3 at 64af39b75. All merge cleanly with main at ed8a0e5ce. The push of the three waits for a yes from Himesh
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

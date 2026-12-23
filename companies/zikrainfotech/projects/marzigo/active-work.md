@@ -10,17 +10,7 @@
 - Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/thecmo-299`
 - Change request: github #856 (open): https://github.com/marzigo/marzigo/pull/856
 - Fixes recorded: 5
-- Updated: 2026-12-23T21:41:22.4929873+05:00
-
-## SIGNIN-CHECK-EMAIL: Clearer Check your email page
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `feat/thecmo-329-check-email`
-- Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/thecmo-329-accordion`
-- Change request: github #857 (open): https://github.com/marzigo/marzigo/pull/857
-- Fixes recorded: 0
-- Updated: 2026-12-23T16:39:06Z
+- Updated: 2026-12-23T21:46:42.3199847+05:00
 
 ## THECMO-317-CLOUD: Marzigo Cloud joins video clips for chat apps (THECMO-317 part 2)
 
@@ -30,7 +20,7 @@
 - Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/thecmo-317`
 - Change request: github #859 (draft): https://github.com/marzigo/marzigo/pull/859
 - Fixes recorded: 3
-- Updated: 2026-12-23T16:30:03Z
+- Updated: 2026-12-23T16:32:49Z
 
 ## THECMO-336-CATALOG: Fix the wrong Google card and the bare audit card on the Catalog
 
