@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-334",
   "title": "Ad pauses show a false still running error after the campaign is already paused",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "fix/thecmo-334-ads-pause-live-status",
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/thecmo-334",
   "claimId": "531f929d-dedc-4212-8a86-d7f12bce3cbf",
   "startedAt": "2026-12-23T16:14:03.8446261+05:00",
-  "updatedAt": "2026-12-23T16:52:36.6085445+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-23T11:52:51Z",
+  "completedAt": "2026-12-23T11:52:51Z",
   "fixCount": 3,
   "relatedTaskIds": [],
   "overlapDecision": "No open PR touches ads-manage.ts, tools/ads.ts, the Zernio fake or error-text.ts; this only changes how a pause is confirmed",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "848",
     "url": "https://github.com/marzigo/marzigo/pull/848",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "fix/thecmo-334-ads-pause-live-status",
     "title": "THECMO-335: Check the network's live status before saying an ad pause failed",
-    "updatedAt": "2026-12-23T11:23:59Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-23T11:52:54Z",
+    "mergedAt": "2026-12-23T11:52:51Z",
+    "closedAt": "2026-12-23T11:52:51Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -86,11 +86,13 @@ pauseHeld trusted the write reply, which Zernio v2 answers from its stored copy.
 - 2026-12-23T16:14:04.9651223+05:00 — Unplanned: not tied to a project goal
 - 2026-12-23T16:24:19.4597310+05:00 — Draft PR 848 (THECMO-335) opened; independent review found five gaps, all fixed; CI runs the tests. Next: Part 2 (launch and budget replies, repeated failure alert) and one real test pause after the release.
 - 2026-12-23T16:52:36.6085445+05:00 — Owner asked to merge PR 848 once CI is green; every check passed, so it merges to main with a merge commit. Not released. Left: pause one real test campaign after the release; Part 2 (launch and budget replies) runs in its own session and PR under THECMO-335.
+- 2026-12-23T11:52:51Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
-Ticket: THECMO-335 (part of THECMO-334)
+Ticket: THECMO-335 (Ad pauses show a false "still running" error after the campaign is already paused)
+Part of: THECMO-334 (Work on Team's Feedback and Fails Activites of Marzigo 23/Dec/2026)
 
 ## What changed for users
 Pausing an ad now shows what really happened.
@@ -132,9 +134,9 @@ After a pause, the ads service answers with the campaign as it has it stored, an
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1800617039&installation_model_id=444514&pr_number=848&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F848&variant=prove_it_works&signature=35b2dcb2404c232acb1b722029980b40ef66d046f156a09586609e579f91147a"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-light.svg"><img alt="Prove it works" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark-3x.png" width="129" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/848?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
 <!-- /codesmith:footer -->
+
 <!-- engineering-memory:change-description:end -->
