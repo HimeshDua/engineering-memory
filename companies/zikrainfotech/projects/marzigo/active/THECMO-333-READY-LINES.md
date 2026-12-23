@@ -11,9 +11,9 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/adoring-antonelli-cbf19b",
   "claimId": "f6989fac-fc77-4fb4-959b-361a4ad21d44",
   "startedAt": "2026-12-23T00:31:16.7606832+05:00",
-  "updatedAt": "2026-12-23T14:56:19.3225818+05:00",
+  "updatedAt": "2026-12-23T09:59:03Z",
   "completedAt": null,
-  "fixCount": 0,
+  "fixCount": 3,
   "relatedTaskIds": [],
   "overlapDecision": "THECMO-333 (PR 840) is merged and left these lines alone on purpose; PR 537 only touches core site code. This task corrects readiness wording in skills and catalog text.",
   "changeRequest": {
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "fix/thecmo-333-ready-lines",
     "title": "THECMO-333: Correct three skill lines that called a working feature not ready",
-    "updatedAt": "2026-12-23T09:56:09Z",
+    "updatedAt": "2026-12-23T09:59:03Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -57,12 +57,14 @@ The skills build checks that an unreleased tool is called not ready, but nothing
 
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
-No fixes recorded yet.
+1. Repurpose skill: saves the email with email.campaign_draft instead of giving the owner text to paste.
+2. Social profiles skill: offers the pro level of media.vector when the owner asks for it, and says it costs more.
+3. Store digest skill: says a report can set order_by.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
 <!-- engineering-memory:affected:start -->
-- None recorded.
+- skills/marzigo-repurpose, skills/marzigo-social-profiles and skills/marzigo-store-digest, with the generated skill index
 <!-- engineering-memory:affected:end -->
 
 ## Verification performed
@@ -71,6 +73,7 @@ No fixes recorded yet.
 - Independent read-only review found no problems
 - No tests run locally by request; CI runs them
 - CI typecheck, lint, test and build passed on the draft; pull request 846 marked ready, Preview and e2e results pending
+- All CI checks green on e1cf1fd19: check job, Preview, MCP Inspector and e2e. Himesh asked for the merge on 2026-12-23.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -78,6 +81,7 @@ No fixes recorded yet.
 - 2026-12-23T00:31:16.7606832+05:00 — Task claimed.
 - 2026-12-23T00:31:17.5329867+05:00 — Unplanned: not tied to a project goal
 - 2026-12-23T14:38:54.1073227+05:00 — Task rebound: Desktop sessions edit only their own worktree; the planned path was never created
+- 2026-12-23T15:02:24.4042153+05:00 — Open after the merge: owner calls on texts and AI calls, Reddit ads, and tracking tags (questions 1 to 3 in pull request 846). Not released.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
