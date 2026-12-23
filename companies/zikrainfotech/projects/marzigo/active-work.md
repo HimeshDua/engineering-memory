@@ -32,16 +32,6 @@
 - Fixes recorded: 0
 - Updated: 2026-12-23T20:37:30.4254763+05:00
 
-## THECMO-336: Show the real brand logo on every Catalog and Connections card
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `fix/thecmo-336-brand-logos`
-- Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/thecmo-336`
-- Change request: github #851 (open): https://github.com/marzigo/marzigo/pull/851
-- Fixes recorded: 3
-- Updated: 2026-12-23T13:51:41Z
-
 ## THECMO-335: Ad launch and budget: never report a wrong result from the ads service's old copy
 
 - Status: Change Open

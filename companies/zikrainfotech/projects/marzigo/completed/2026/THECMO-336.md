@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-336",
   "title": "Show the real brand logo on every Catalog and Connections card",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "fix/thecmo-336-brand-logos",
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/thecmo-336",
   "claimId": "6b6c836a-c917-47fd-88d4-28bfa8ff4cf0",
   "startedAt": "2026-12-23T18:00:00.3710080+05:00",
-  "updatedAt": "2026-12-23T18:51:32.0007483+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-23T15:51:22Z",
+  "completedAt": "2026-12-23T15:51:22Z",
   "fixCount": 3,
   "relatedTaskIds": [],
   "overlapDecision": "Only the shared brand logo list and its callers change. PRs 599, 850, 537 and 843 and THECMO-329 touch none of those files; the historical matches share only the words catalog and connections.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "851",
     "url": "https://github.com/marzigo/marzigo/pull/851",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "fix/thecmo-336-brand-logos",
     "title": "THECMO-336: Show each brand's own logo on Catalog and Connections",
-    "updatedAt": "2026-12-23T13:31:30Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-23T15:51:25Z",
+    "mergedAt": "2026-12-23T15:51:22Z",
+    "closedAt": "2026-12-23T15:51:22Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -89,6 +89,8 @@ PlatformLogo draws from a fixed brand list, and these brands joined the director
 - 2026-12-23T18:05:18.1007576+05:00 — Committed locally on fix/thecmo-336-brand-logos (9d33e1ee0), not pushed. Independent review running. Outbrain still needs a logo file.
 - 2026-12-23T18:08:58.6887344+05:00 — Ready to push as one draft PR: two local commits, head 1c74c4ac4. Waiting for the owner's yes to push. Outbrain still needs a logo file; then take it out of WAITING in platform-logos.test.ts. An after screenshot comes from the PR Preview.
 - 2026-12-23T18:19:23.5794891+05:00 — PR 851 is open as a draft with both commits (head 1c74c4ac4), pushed by the coordinating session. The check job is running. CI keeps e2e screenshots only when a run fails, so the after screenshots need a signed-in Preview.
+- 2026-12-23T20:51:30.4257547+05:00 — Himesh merges PR 851 himself. Nobody has looked at the logos in a browser yet: Previews have no mail keys and no Google sign-in, so a person cannot sign in there. Check Catalog, Connections and search results on staging after the merge, then take the after screenshot. Outbrain still needs its logo file.
+- 2026-12-23T15:51:22Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -125,7 +127,7 @@ Every brand on the Catalog, Connections and Your accounts shows its own logo. Be
 
 ## Screenshots
 
-To come from the Preview: light and dark, phone and computer.
+None yet. Nobody has looked at these pages in a browser. They need a sign-in on the Preview: light and dark, phone and computer.
 
 ## Follow-ups
 
@@ -137,9 +139,9 @@ None.
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1800623865&installation_model_id=444514&pr_number=851&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F851&variant=show_it_working&signature=413c843c61c7f68dc2cd16fc0db8cbe9c7dd027ea551451ce37f604fdf221925"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-light.svg"><img alt="Show it working" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark-3x.png" width="140" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/851?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
 <!-- /codesmith:footer -->
+
 <!-- engineering-memory:change-description:end -->
