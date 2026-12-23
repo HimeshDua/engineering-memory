@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/thecmo-299",
   "claimId": "5bec88c5-6497-4ff8-abc8-83cbc5bce737",
   "startedAt": "2026-12-23T15:44:12.0186003+05:00",
-  "updatedAt": "2026-12-23T21:15:25.9241605+05:00",
+  "updatedAt": "2026-12-23T16:12:04Z",
   "completedAt": null,
   "fixCount": 5,
   "relatedTaskIds": [],
@@ -20,11 +20,11 @@
     "provider": "github",
     "id": "856",
     "url": "https://github.com/marzigo/marzigo/pull/856",
-    "state": "draft",
-    "isDraft": true,
+    "state": "open",
+    "isDraft": false,
     "sourceBranch": "feat/thecmo-299-cms-capabilities",
     "title": "THECMO-299: Repair the blog tools (part 1)",
-    "updatedAt": "2026-12-23T15:46:23Z",
+    "updatedAt": "2026-12-23T16:12:04Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -67,6 +67,7 @@ BLOG_ID in packages/core/src/store/blog.ts allows letters, digits, _ and - only,
 - D1380: real two part blog ids, drafts on the site itself for WordPress, Wix and Webflow, a future time goes alone, a past time needs is_published true, a change sends only its own fields, store and blog deletes need the confirm link
 - D1381: a new article with the same title on the same blog is refused while the first one waits or went live in the last 3 days. One Shopify schedule is never cancelled alone, a new time is offered
 - Himesh on 2026-12-23: push part 1, open the draft PR, then work on the other parts. No merge approved, and no push approved for parts 2 to 5
+- The text of WordPress pages stays off in every environment (release_flag store.wordpress_text) until the edits pass on a real WordPress site. Titles on WordPress and all edits on Shopify are open
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -97,6 +98,9 @@ BLOG_ID in packages/core/src/store/blog.ts allows letters, digits, _ and - only,
 - Second look by the same reviewer: the race is closed. One more test seed was wrong and a few edge cases remained, all fixed after it. Those last small fixes were checked by types and lint only. The branch merges cleanly with origin/main on 2026-12-23
 - PR 856 (part 1): every check passed on its first full run, e2e, Preview and MCP Inspector included
 - Part 2: types, lint, contracts, docs and skills checks pass on this machine. No tests run yet, CI runs them after a push. Two independent reviews are running
+- Parts 2, 3 and 5: types, lint, contracts, docs and skills checks pass on this machine. No tests run yet, CI runs them after a push
+- Part 2: a safety review found ten faults, all fixed in 4c7f1817b. An independent recheck of the fixes is running
+- Part 3 and part 5: one independent review each, findings fixed
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -116,6 +120,9 @@ BLOG_ID in packages/core/src/store/blog.ts allows letters, digits, _ and - only,
 - 2026-12-23T21:15:22.3075641+05:00 — Part 2 committed locally as a48ae23f0 on feat/thecmo-299-safe-edits, not pushed: store.pages and store.content_edit make up to 10 exact changes on one yes, with an undo, and store.blog_post takes a Library cover
 - 2026-12-23T21:15:24.3623053+05:00 — Part 3 committed locally as 8fc9cabb1 and 25a47711a on feat/thecmo-299-audit-fixes, not pushed: the site audit names the pages that hold each broken link and the pictures with no alt text
 - 2026-12-23T21:15:25.9241605+05:00 — Part 5 started on feat/thecmo-299-wix-blogs, cut from part 2. Part 4 stays on hold by Himesh, with a design note only
+- 2026-12-23T21:30:56.5324419+05:00 — Part 2 fixes committed locally as 4c7f1817b, not pushed: the approval shows every old and new value, each page is read again right before its write, one change at a time per site, and the undo survives a site that alters what it saves
+- 2026-12-23T21:30:57.7752175+05:00 — Part 3 fixes committed locally as 64af39b75, not pushed
+- 2026-12-23T21:30:58.7960456+05:00 — Part 5 committed locally as 044d5d662 with part 2 merged in, not pushed: a Wix blog connects again as Wix Blog, about 2 dollars a month per site, which changes D846 for Wix blogs only
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

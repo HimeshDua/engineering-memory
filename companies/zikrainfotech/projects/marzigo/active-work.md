@@ -10,7 +10,7 @@
 - Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/thecmo-317`
 - Change request: github #859 (draft): https://github.com/marzigo/marzigo/pull/859
 - Fixes recorded: 3
-- Updated: 2026-12-23T21:27:27.4220764+05:00
+- Updated: 2026-12-23T16:30:03Z
 
 ## THECMO-336-CATALOG: Fix the wrong Google card and the bare audit card on the Catalog
 
@@ -21,16 +21,6 @@
 - Change request: github #858 (open): https://github.com/marzigo/marzigo/pull/858
 - Fixes recorded: 1
 - Updated: 2026-12-23T21:25:02.2091629+05:00
-
-## THECMO-299: WordPress like CMSs capabilities with Zernio
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `feat/thecmo-299-cms-capabilities`
-- Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/thecmo-299`
-- Change request: github #856 (draft): https://github.com/marzigo/marzigo/pull/856
-- Fixes recorded: 5
-- Updated: 2026-12-23T21:15:25.9241605+05:00
 
 ## SIGNIN-CHECK-EMAIL: Clearer Check your email page
 
@@ -51,6 +41,16 @@
 - Change request: github #855 (closed): https://github.com/marzigo/marzigo/pull/855
 - Fixes recorded: 0
 - Updated: 2026-12-23T21:14:08.8944688+05:00
+
+## THECMO-299: WordPress like CMSs capabilities with Zernio
+
+- Status: Change Open
+- Related tasks: None
+- Branch: `feat/thecmo-299-cms-capabilities`
+- Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/thecmo-299`
+- Change request: github #856 (open): https://github.com/marzigo/marzigo/pull/856
+- Fixes recorded: 5
+- Updated: 2026-12-23T16:12:04Z
 
 ## THECMO-335: Ad launch and budget: never report a wrong result from the ads service's old copy
 
