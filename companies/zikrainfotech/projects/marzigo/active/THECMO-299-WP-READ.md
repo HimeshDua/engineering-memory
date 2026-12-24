@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/thecmo-299-read",
   "claimId": "7e4396a0-bd6e-4f67-a270-5499a42296e5",
   "startedAt": "2026-12-24T18:52:09.9502758+05:00",
-  "updatedAt": "2026-12-24T19:09:36.8478488+05:00",
+  "updatedAt": "2026-12-24T19:10:17.6937638+05:00",
   "completedAt": null,
   "fixCount": 5,
   "relatedTaskIds": [],
@@ -40,7 +40,7 @@ Marzigo can read WordPress pages and change their titles on sites whose store lo
 
 ## Problem
 <!-- engineering-memory:problem:start -->
-On 2026-12-24 the first test on a real WordPress site (production, v0.2.105) failed: listing pages answered a bare status 400, and reading the homepage by its address answered "no page with that id".
+Found by Imran Khan and Aqsa Zaresh on 2026-12-24, in the first test on a real WordPress site (production, v0.2.105). Listing pages answered a bare status 400. Reading the homepage by its address, and later opening and editing a listed page by its id, answered "no page with that id".
 <!-- engineering-memory:problem:end -->
 
 ## Root cause
