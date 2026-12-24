@@ -11,9 +11,9 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/thecmo-329",
   "claimId": "a6a447ce-efc7-4043-9bf4-e95224d01073",
   "startedAt": "2026-12-24T15:50:19.0810308+05:00",
-  "updatedAt": "2026-12-24T11:06:28Z",
+  "updatedAt": "2026-12-24T16:18:49.7434307+05:00",
   "completedAt": null,
-  "fixCount": 6,
+  "fixCount": 7,
   "relatedTaskIds": [],
   "overlapDecision": "New page and sidebar row for after setup; the earlier setup and connect tasks are merged and none adds this page",
   "changeRequest": {
@@ -65,6 +65,7 @@ D1210 hides Getting started from the sidebar, the command menu and the home addr
 4. Texts that named Getting started as the place for the link now name Connect your AI, the installed skill file included
 5. After review: the asked app survives the redirect, because the address is cleared only once the router has arrived (useDropSearch)
 6. After review: the page code loads with its route, a failed checklist read settles the decision, and the phone row keeps Disconnect in place when an app is connected twice
+7. The Automations unit test now expects the empty page to link to Connect your AI
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -80,6 +81,7 @@ D1210 hides Getting started from the sidebar, the command menu and the home addr
 - Biome passed on the changed files with only warnings that were there before
 - Unit and e2e tests not run locally by the owner rule; CI runs them
 - One independent read-only review by a Claude Opus reviewer: five findings, all fixed; typecheck and lint pass after the fixes
+- First CI run failed on one out-of-date Automations test only; fixed in cd587b09b
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -88,6 +90,7 @@ D1210 hides Getting started from the sidebar, the command menu and the home addr
 - 2026-12-24T15:50:20.4402999+05:00 — Serves goal G3: Improve the first business setup flow
 - 2026-12-24T15:50:36.5945287+05:00 — Task rebound: Desktop session works in its own worktree; the planned path was never created
 - 2026-12-24T16:06:46.4079969+05:00 — Draft PR 864 opened; waiting for its check job, then the owner decides when to mark it ready
+- 2026-12-24T16:18:49.7434307+05:00 — The owner asked to mark PR 864 ready and merge it once every check is green; the after screenshot for the weekly demo is still to come
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
