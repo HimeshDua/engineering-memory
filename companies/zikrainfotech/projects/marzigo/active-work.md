@@ -12,16 +12,6 @@
 - Fixes recorded: 6
 - Updated: 2026-12-24T13:17:49Z
 
-## ACTIVITY-SOURCES-SCROLL: Activity: scroll the AI app list, drop the Connected accounts border
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `fix/activity-sources-scroll`
-- Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/activity-sources-scroll`
-- Change request: github #872 (open): https://github.com/marzigo/marzigo/pull/872
-- Fixes recorded: 0
-- Updated: 2026-12-24T13:04:33Z
-
 ## THECMO-319-SPEND-DECISION: Log D1332: automation emails skip spend limits
 
 - Status: In Progress
