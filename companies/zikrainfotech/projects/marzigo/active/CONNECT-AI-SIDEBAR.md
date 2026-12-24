@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/thecmo-329",
   "claimId": "a6a447ce-efc7-4043-9bf4-e95224d01073",
   "startedAt": "2026-12-24T15:50:19.0810308+05:00",
-  "updatedAt": "2026-12-24T16:18:49.7434307+05:00",
+  "updatedAt": "2026-12-24T16:38:36.1768717+05:00",
   "completedAt": null,
   "fixCount": 7,
   "relatedTaskIds": [],
@@ -20,11 +20,11 @@
     "provider": "github",
     "id": "864",
     "url": "https://github.com/marzigo/marzigo/pull/864",
-    "state": "draft",
-    "isDraft": true,
+    "state": "open",
+    "isDraft": false,
     "sourceBranch": "feat/connect-your-ai-page",
     "title": "Show Connect your AI in the sidebar after setup",
-    "updatedAt": "2026-12-24T11:06:28Z",
+    "updatedAt": "2026-12-24T11:26:41Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -82,6 +82,7 @@ D1210 hides Getting started from the sidebar, the command menu and the home addr
 - Unit and e2e tests not run locally by the owner rule; CI runs them
 - One independent read-only review by a Claude Opus reviewer: five findings, all fixed; typecheck and lint pass after the fixes
 - First CI run failed on one out-of-date Automations test only; fixed in cd587b09b
+- First full e2e run: 160 passed, 15 skipped, 1 failed. The audit step axe scan met the copy toast while it faded; the toast code is not changed here, and the test now waits for the fade to end
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
