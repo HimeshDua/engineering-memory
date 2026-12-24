@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "repo": "marzigo/marzigo",
+  "number": 875,
+  "reviewedOn": "2026-12-24",
+  "rounds": 1,
+  "title": "THECMO 309 (2 of 3): Midjourney rate card, model and media job",
+  "url": "https://github.com/marzigo/marzigo/pull/875",
+  "author": {
+    "login": "Maryam14-git",
+    "name": ""
+  },
+  "verdict": "changes",
+  "findings": 5,
+  "posted": true
+}
