@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-220",
   "title": "Send one welcome reply when someone messages a business for the first time",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "feat/thecmo-220-first-message-welcome",
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/thecmo-220",
   "claimId": "940b7761-9e34-4fa8-b9ef-8472db46c63c",
   "startedAt": "2026-12-24T14:59:19.7436853+05:00",
-  "updatedAt": "2026-12-24T11:33:47Z",
-  "completedAt": null,
+  "updatedAt": "2026-12-24T11:35:00Z",
+  "completedAt": "2026-12-24T11:35:00Z",
   "fixCount": 2,
   "relatedTaskIds": [],
   "overlapDecision": "Only common words match. PR 845 (merged) welcomes people who comment; this welcomes people who send a direct message. PR 537 is website edits and THECMO-314 is a landing page agent.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "863",
     "url": "https://github.com/marzigo/marzigo/pull/863",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "feat/thecmo-220-first-message-welcome",
     "title": "THECMO-220: Welcome a person's first private message once",
-    "updatedAt": "2026-12-24T11:33:47Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-24T11:35:02Z",
+    "mergedAt": "2026-12-24T11:35:00Z",
+    "closedAt": "2026-12-24T11:35:00Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -79,6 +79,7 @@ Not established yet.
 - 2026-12-24T15:26:07.8974589+05:00 — Three commits on feat/thecmo-220-first-message-welcome (964e74ddf, abdbabf18, 8bbcbbae3). Not pushed; waiting for Himesh's yes to push and open a draft PR.
 - 2026-12-24T16:01:07.4521814+05:00 — Draft PR 863 opened 2026-12-24 after Himesh's yes. He asked for a second independent review and a merge once every check is green.
 - 2026-12-24T16:34:35.1429170+05:00 — Himesh approved the merge of PR 863 once every check is green. Not released. Next: a live test after a release on our own Instagram and Facebook accounts, connected for more than 24 hours; draft PR 843 must renumber its migration 0106.
+- 2026-12-24T11:35:00Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
