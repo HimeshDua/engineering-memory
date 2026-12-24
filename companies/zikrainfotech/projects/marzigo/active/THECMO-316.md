@@ -5,18 +5,29 @@
   "projectId": "marzigo",
   "taskId": "THECMO-316",
   "title": "Clone a person's voice with their consent",
-  "status": "in_progress",
+  "status": "change_open",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "feat/thecmo-316-voice-consent",
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/thecmo-316",
   "claimId": "5277d8fc-3354-40c9-ae35-a404067e052a",
   "startedAt": "2026-12-24T16:28:50.9959021+05:00",
-  "updatedAt": "2026-12-24T17:18:03.5351644+05:00",
+  "updatedAt": "2026-12-24T18:04:40.6364299+05:00",
   "completedAt": null,
-  "fixCount": 4,
+  "fixCount": 5,
   "relatedTaskIds": [],
   "overlapDecision": "Open PRs 863 and 864 change the DM welcome and the connect page. No branch on origin adds voice cloning, a saved voice table or a recording page.",
-  "changeRequest": null
+  "changeRequest": {
+    "provider": "github",
+    "id": "866",
+    "url": "https://github.com/marzigo/marzigo/pull/866",
+    "state": "draft",
+    "isDraft": true,
+    "sourceBranch": "feat/thecmo-316-voice-consent",
+    "title": "THECMO-316: Let a person agree to an AI copy of their voice (1 of 3)",
+    "updatedAt": "2026-12-24T13:02:36Z",
+    "mergedAt": null,
+    "closedAt": null
+  }
 }
 engineering-memory:metadata:end -->
 
@@ -43,6 +54,7 @@ Not established yet.
 - D1397: the sample lives in a private store and is removed at once with the voice; the consent record stays.
 - D1398: media.voice_speak is its own hidden tool on Fish Audio S3 Pro through OpenRouter; the hold counts UTF-8 bytes and the charge is the real bill.
 - D1399: a separate skill, marzigo-voice-clone; every script needs a yes.
+- Renumbered because other pull requests took the numbers: the consent decision D1396 is now D1401, and the stored recording decision D1397 is now D1404.,The spoken consent stays: the owner asked if one click could replace it, heard why not, and kept it.,The price is $0.0159 for 1,000 characters: the cost $0.015825 rounded up to four decimals, as D851 asks.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -51,6 +63,7 @@ Not established yet.
 2. Speaking in a saved voice, with consent checked three times and no second paid call after a database error, on feat/thecmo-316-saved-voice-speech.
 3. Voice cloning skill and routing on feat/thecmo-316-voice-skill.
 4. Recording page redesigned with less text, one recorder and a wide card on a computer.
+5. The listen step of the recording page is a real player: the person can drag through the sound, and every part glides one way between recording and listening.,Sixteen problems from three critics fixed on the recording page: warnings show on phones while recording, a silent or lost microphone says so, and a failed second try keeps the good recording.,Migration renumbered to 0108_cloned_voice after pull request 843 took 0107.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -66,6 +79,7 @@ Not established yet.
 - Offline skill checks: 119 skills, 1157 of 1157 cases, 514 of 514 routes.
 - Recording page: axe-core found no violations at 375, 768 and 1440 px in light and dark, with a fake microphone and a fake server.
 - Not run: Vitest, e2e, a real microphone, iPhone Safari, a real voice clone. CI runs the tests after a push.
+- Recording page after the redesign: axe-core clean in 30 of 30 states and sizes in both themes, 17 behavior checks pass, and a frame by frame motion log at three sizes shows no jump.,Typecheck, Biome, contracts and skill checks are clean on all three branches after the merge with main.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -74,9 +88,59 @@ Not established yet.
 - 2026-12-24T16:28:51.8649898+05:00 — Unplanned: not tied to a project goal
 - 2026-12-24T17:18:02.0568668+05:00 — Three stacked local branches are committed and merge cleanly with origin/main; nothing is pushed.
 - 2026-12-24T17:18:03.5351644+05:00 — Before release: a consent review by someone other than the author, a legal read of the consent text, a real staging clone, the supplier pin check and the bill of a Japanese script.
+- 2026-12-24T18:04:40.6364299+05:00 — Pushed three stacked draft pull requests: 866 to main, 867 on 866, 868 on 867. All merge cleanly with main. The owner merges them.,Next: each draft check must be green, then the pull requests are marked ready for the Preview, MCP Inspector and e2e runs.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
-Not created yet.
+A business can ask a person for an AI copy of their voice. The person agrees by reading a short text aloud on their own private link. Without that recording there is no voice.
+
+Part 1 of 3. Part 2 lets a saved voice speak, part 3 adds the skill. Every tool here is `coming_soon`: no AI app can call one, so nobody can get a recording link. The signed-in Tools page lists the four names as "Coming soon", like every other unreleased tool. The public price list shows none of them.
+
+## What changed
+
+- Four free tools: `media.voice_invite`, `media.voices`, `media.voice_rename` and `media.voice_delete`.
+- A recording page at `/u/voice/<link>`. The person reads the text, listens back on a player they can move through, and sends it. It works on a phone and a computer, and with a keyboard.
+- One recording is both the consent and the voice sample. The text names the person and the business and ends in three random words, so an old clip does not pass.
+- The check refuses a spoken "no", a withdrawal, extra speech, and a reading that leaves out the AI copy or its use.
+- A voice belongs to one business. The database refuses a ready voice with no consent.
+- A delete stops the voice at once and removes the recording in the same call. An hourly job removes any file that a failed delete left.
+
+## Migration
+
+`0108_cloned_voice.sql` adds one new core table, `cloned_voice`. Nothing that exists changes. Most of the added lines are its generated snapshot. It comes after the 0107 of https://github.com/marzigo/marzigo/pull/843, which is on `main`. It runs on staging before the next deploy.
+
+## How to test
+
+- The unit and route tests cover the refusals above, the limits of a link, tenancy and deletes. `tests/voices/voices.e2e.ts` covers the page.
+- On the Preview, open a recording link in Chrome and on an iPhone, and record with a real microphone.
+
+## Known limits
+
+- The check proves that somebody read this text now. It does not prove who they are.
+- The consent text is in English only.
+- It has not been tried with a real microphone or on iPhone Safari.
+
+## Before release
+
+- Someone other than the author reviews the consent step.
+- Someone reads the consent text for legal sense.
+
+## Plan updates
+
+`packages/catalog/rate-card.csv` has four new free rows, one for each tool.
+
+## Decisions
+
+- **D1401:** Consent is the person's own recording, on their own link. This changes D67.
+- **D1404:** The recording is kept in a private store and removed with the voice. The consent record stays.
+
+<!-- codesmith:footer -->
+---
+<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1800707425&installation_model_id=444514&pr_number=866&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F866&variant=prove_it_works&signature=9458d474fa1be9a6cc6322d6a0e6433491ac11ea8da0018104c620e141390df8"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-light.svg"><img alt="Prove it works" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark-3x.png" width="129" height="28"></picture></a>
+<sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/866?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
+
+<!-- codesmith:autofix:disabled -->
+<!-- /codesmith:footer -->
+
 <!-- engineering-memory:change-description:end -->
