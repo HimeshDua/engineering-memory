@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "MODEL-ID-CHECK",
   "title": "Warn when a supplier drops a fixed model id",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "feat/model-id-check",
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/laughing-bohr-a8037b",
   "claimId": "4d29ddfd-feec-4e05-977c-1ca97f3ba291",
   "startedAt": "2026-12-24T19:49:11.5538449+05:00",
-  "updatedAt": "2026-12-24T20:28:04.9829631+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-24T15:28:25Z",
+  "completedAt": "2026-12-24T15:28:25Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "New nightly check of fixed model ids. MEDIA-WATCH-MODEL (PR 880) moves one id and adds no check; open PRs 599 865 874 do not add one.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "881",
     "url": "https://github.com/marzigo/marzigo/pull/881",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "feat/model-id-check",
     "title": "Warn the team when a supplier drops an AI model Marzigo uses",
-    "updatedAt": "2026-12-24T15:08:02Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-24T15:28:28Z",
+    "mergedAt": "2026-12-24T15:28:25Z",
+    "closedAt": "2026-12-24T15:28:25Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -80,6 +80,7 @@ No fixes recorded yet.
 - 2026-12-24T20:09:19.7654631+05:00 — Draft PR 881 opened at ab3c4382d by the supervising chat; watching its draft check.
 - 2026-12-24T20:23:05.9465349+05:00 — Himesh asked to merge PR 881 once every check is green; marked ready after the draft check passed on ab3c4382d.
 - 2026-12-24T20:28:04.9829631+05:00 — Merged PR 881 at Himesh's request.
+- 2026-12-24T15:28:25Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -119,7 +120,6 @@ None: no screen changed.
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1800716882&installation_model_id=444514&pr_number=881&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F881&variant=show_it_working&signature=19c6ea487355b02fe0a28d497f461f1d937c81f926a0f7e10d9d14c9ed71bdeb"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-light.svg"><img alt="Show it working" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark-3x.png" width="140" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/881?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
