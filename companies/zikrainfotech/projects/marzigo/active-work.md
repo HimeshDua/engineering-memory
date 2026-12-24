@@ -9,18 +9,8 @@
 - Branch: `feat/thecmo-316-voice-consent`
 - Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/thecmo-316`
 - Change request: github #866 (draft): https://github.com/marzigo/marzigo/pull/866
-- Fixes recorded: 5
-- Updated: 2026-12-24T13:15:57Z
-
-## LIBRARY-FILE-ACTIVITY: Library file sheet: Activity tab for the Marzigo team
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `feat/library-file-activity`
-- Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/library-file-activity`
-- Change request: github #869 (open): https://github.com/marzigo/marzigo/pull/869
-- Fixes recorded: 1
-- Updated: 2026-12-24T13:14:30Z
+- Fixes recorded: 6
+- Updated: 2026-12-24T13:17:49Z
 
 ## ACTIVITY-SOURCES-SCROLL: Activity: scroll the AI app list, drop the Connected accounts border
 

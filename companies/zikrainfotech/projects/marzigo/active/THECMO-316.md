@@ -11,9 +11,9 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/thecmo-316",
   "claimId": "5277d8fc-3354-40c9-ae35-a404067e052a",
   "startedAt": "2026-12-24T16:28:50.9959021+05:00",
-  "updatedAt": "2026-12-24T18:04:40.6364299+05:00",
+  "updatedAt": "2026-12-24T13:17:49Z",
   "completedAt": null,
-  "fixCount": 5,
+  "fixCount": 6,
   "relatedTaskIds": [],
   "overlapDecision": "Open PRs 863 and 864 change the DM welcome and the connect page. No branch on origin adds voice cloning, a saved voice table or a recording page.",
   "changeRequest": {
@@ -24,7 +24,7 @@
     "isDraft": true,
     "sourceBranch": "feat/thecmo-316-voice-consent",
     "title": "THECMO-316: Let a person agree to an AI copy of their voice (1 of 3)",
-    "updatedAt": "2026-12-24T13:02:36Z",
+    "updatedAt": "2026-12-24T13:17:49Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -64,6 +64,7 @@ Not established yet.
 3. Voice cloning skill and routing on feat/thecmo-316-voice-skill.
 4. Recording page redesigned with less text, one recorder and a wide card on a computer.
 5. The listen step of the recording page is a real player: the person can drag through the sound, and every part glides one way between recording and listening.,Sixteen problems from three critics fixed on the recording page: warnings show on phones while recording, a silent or lost microphone says so, and a failed second try keeps the good recording.,Migration renumbered to 0108_cloned_voice after pull request 843 took 0107.
+6. The hidden-tools test now tries every voice tool on every route an AI app has: the tool list, search, a direct call, both catalog tools and /v1.,The saved voice test in apps/jobs no longer reads a column that library_item does not have.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -89,6 +90,7 @@ Not established yet.
 - 2026-12-24T17:18:02.0568668+05:00 — Three stacked local branches are committed and merge cleanly with origin/main; nothing is pushed.
 - 2026-12-24T17:18:03.5351644+05:00 — Before release: a consent review by someone other than the author, a legal read of the consent text, a real staging clone, the supplier pin check and the bill of a Japanese script.
 - 2026-12-24T18:04:40.6364299+05:00 — Pushed three stacked draft pull requests: 866 to main, 867 on 866, 868 on 867. All merge cleanly with main. The owner merges them.,Next: each draft check must be green, then the pull requests are marked ready for the Preview, MCP Inspector and e2e runs.
+- 2026-12-24T18:18:09.2321920+05:00 — Main with pull request 871 is merged into all three branches and pushed in one round. The draft check of 866 passed on its earlier commit; the new round is running.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -112,7 +114,7 @@ Part 1 of 3. Part 2 lets a saved voice speak, part 3 adds the skill. Every tool 
 
 ## How to test
 
-- The unit and route tests cover the refusals above, the limits of a link, tenancy and deletes. `tests/voices/voices.e2e.ts` covers the page.
+- The unit and route tests cover the refusals above, the limits of a link, tenancy and deletes. One test proves that no AI app can list, find or call the tools while they are switched off: on the connector, through the catalog tools and over `/v1`. `tests/voices/voices.e2e.ts` covers the page.
 - On the Preview, open a recording link in Chrome and on an iPhone, and record with a real microphone.
 
 ## Known limits
@@ -121,10 +123,11 @@ Part 1 of 3. Part 2 lets a saved voice speak, part 3 adds the skill. Every tool 
 - The consent text is in English only.
 - It has not been tried with a real microphone or on iPhone Safari.
 
-## Before release
+## What needs Himesh before customers can use it
 
-- Someone other than the author reviews the consent step.
-- Someone reads the consent text for legal sense.
+- Name a person, not the author, to review the consent step. This is needed before the merge.
+- Have the consent text read for legal sense.
+- Say yes to the switch-on. It is its own release pull request, listed in https://github.com/marzigo/marzigo/pull/868.
 
 ## Plan updates
 
