@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/audit-bot-check",
   "claimId": "b0414098-3f0b-4443-8ac2-74dd0a274801",
   "startedAt": "2026-12-24T18:52:04.8822851+05:00",
-  "updatedAt": "2026-12-24T19:10:15.0359516+05:00",
+  "updatedAt": "2026-12-24T19:16:43.5728543+05:00",
   "completedAt": null,
   "fixCount": 1,
   "relatedTaskIds": [],
@@ -67,5 +67,5 @@ crawlChunk replaced the good plain HTML with whatever the browser returned. The 
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
-Not created yet.
+Planned draft PR: a JavaScript audit keeps the plain HTML when the host shows the browser a bot check, page and brand reads stop with reason bot_check, and audits read in different ways are not compared. Full text in .tmp/pr-body.md of the worktree.
 <!-- engineering-memory:change-description:end -->
