@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "repo": "marzigo/marzigo",
+  "number": 870,
+  "reviewedOn": "2026-12-24",
+  "rounds": 1,
+  "title": "Roadmap 13: daily summary of failed calls",
+  "url": "https://github.com/marzigo/marzigo/pull/870",
+  "author": {
+    "login": "Maryam14-git",
+    "name": ""
+  },
+  "verdict": "changes",
+  "findings": 5,
+  "posted": true
+}
