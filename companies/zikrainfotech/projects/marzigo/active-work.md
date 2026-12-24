@@ -10,7 +10,17 @@
 - Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/thecmo-314`
 - Change request: github #855 (closed): https://github.com/marzigo/marzigo/pull/855
 - Fixes recorded: 0
-- Updated: 2026-12-23T21:47:22.5799689+05:00
+- Updated: 2026-12-24T15:02:28.7499402+05:00
+
+## THECMO-220: Send one welcome reply when someone messages a business for the first time
+
+- Status: In Progress
+- Related tasks: None
+- Branch: `feat/thecmo-220-first-message-welcome`
+- Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/thecmo-220`
+- Change request: Not opened
+- Fixes recorded: 0
+- Updated: 2026-12-24T14:59:20.5213823+05:00
 
 ## THECMO-319-SPEND-DECISION: Log D1332: automation emails skip spend limits
 

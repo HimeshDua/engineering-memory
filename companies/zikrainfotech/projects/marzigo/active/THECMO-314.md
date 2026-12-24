@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/thecmo-314",
   "claimId": "9877152f-4acb-408f-ac26-825499224d22",
   "startedAt": "2026-12-23T18:11:50.9586269+05:00",
-  "updatedAt": "2026-12-23T21:47:22.5799689+05:00",
+  "updatedAt": "2026-12-24T15:02:28.7499402+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -54,6 +54,7 @@ Not established yet.
 - 2026-12-23, Himesh clarified: no AI agent on customers' websites; the agent is for Marzigo's own landing page (goal G5, not built, no plan yet). D1379 stays true and unchanged. The proposal page says both.
 - 2026-12-23, Himesh corrected the scope: the question is whether Marzigo needs an AI agent on its own landing page, never customers' websites. The earlier note that he wants one on Marzigo's landing page was a misreading. Recommendation: not now. He has not decided yet. D1379 and PR 855 still answer the customer-website question and need new wording after he decides.
 - 2026-12-23, Himesh decided: no AI agent on the Marzigo landing page for now. He closed PR 855 himself, not merged. Its D1379 text is about customer websites and is out of date.
+- 2026-12-24, scope corrected from the original chat of 2026-12-11: Ansar asked for a Marzigo feature that answers AI agents visiting a customer's website and helps them recommend that business, like AgentDesk by Unusual. The landing page reading of 2026-12-23 was wrong, so the not now decision needs a new look. Himesh has not confirmed the new reading yet.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
