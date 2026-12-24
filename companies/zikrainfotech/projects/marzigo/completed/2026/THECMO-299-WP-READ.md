@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-299-WP-READ",
   "title": "WordPress pages: clear errors when a site cannot be read",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "fix/thecmo-299-wordpress-page-read",
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/thecmo-299-read",
   "claimId": "7e4396a0-bd6e-4f67-a270-5499a42296e5",
   "startedAt": "2026-12-24T18:52:09.9502758+05:00",
-  "updatedAt": "2026-12-24T19:25:09.8699778+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-24T14:47:48Z",
+  "completedAt": "2026-12-24T14:47:48Z",
   "fixCount": 6,
   "relatedTaskIds": [],
   "overlapDecision": "Follow-up to merged THECMO-299 parts 1 to 5: first real WordPress site failed to list pages on 2026-12-24. No open PR touches packages/core/src/store/content.ts.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "877",
     "url": "https://github.com/marzigo/marzigo/pull/877",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "fix/thecmo-299-wordpress-page-read",
     "title": "THECMO-345: Read WordPress pages when the store lookup fails",
-    "updatedAt": "2026-12-24T14:24:35Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-24T14:47:50Z",
+    "mergedAt": "2026-12-24T14:47:48Z",
+    "closedAt": "2026-12-24T14:47:48Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -90,6 +90,7 @@ The site address came only from the store lookup, which answered 404 for that Wo
 - 2026-12-24T19:08:32.9083662+05:00 — Draft PR 877 opened; CI check job running. Open: owner confirms the WordPress role on the failed site; after screenshot of the connect wording; merge and release need Himesh.
 - 2026-12-24T19:09:36.8478488+05:00 — Imran Khan retried after logging in to WordPress: opening the page by id and by address was refused three more times with the same words. The WordPress login does not affect the Marzigo connection. The heading to change is inside Elementor, which Marzigo does not edit.
 - 2026-12-24T19:25:09.8699778+05:00 — Himesh asked for PR 877 to be merged when every check is green. After the merge: goes out with the next production release; then Imran Khan or Aqsa Zaresh changes one page title on the real site. Still unknown: what changed before the page list worked (role or reconnect).
+- 2026-12-24T14:47:48Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
