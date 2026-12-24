@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/laughing-bohr-a8037b",
   "claimId": "4d29ddfd-feec-4e05-977c-1ca97f3ba291",
   "startedAt": "2026-12-24T19:49:11.5538449+05:00",
-  "updatedAt": "2026-12-24T20:23:05.9465349+05:00",
+  "updatedAt": "2026-12-24T20:28:04.9829631+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -67,6 +67,7 @@ No fixes recorded yet.
 <!-- engineering-memory:verification:start -->
 - Typecheck (adapters, adapters tests, jobs, jobs tests, app) and Biome on edited files passed; tests not run locally; no live cron run.
 - After merging main c2b518ddc: typecheck and Biome passed; a live run of the check found no gone or ending id; added the saved voice model; tests not run.
+- PR 881 on ab3c4382d: check, Preview, MCP Inspector and e2e passed; main CI and staging deploy for 868 passed before the merge. The nightly step has not run on staging or production yet.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -78,6 +79,7 @@ No fixes recorded yet.
 - 2026-12-24T19:55:08.9823106+05:00 — Independent review found no bug; its one test gap is fixed. Committed locally, not pushed; push and draft PR wait for Himesh.
 - 2026-12-24T20:09:19.7654631+05:00 — Draft PR 881 opened at ab3c4382d by the supervising chat; watching its draft check.
 - 2026-12-24T20:23:05.9465349+05:00 — Himesh asked to merge PR 881 once every check is green; marked ready after the draft check passed on ab3c4382d.
+- 2026-12-24T20:28:04.9829631+05:00 — Merged PR 881 at Himesh's request.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
