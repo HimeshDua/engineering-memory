@@ -5,28 +5,28 @@
   "projectId": "marzigo",
   "taskId": "LIBRARY-FILE-ACTIVITY",
   "title": "Library file sheet: Activity tab for the Marzigo team",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "feat/library-file-activity",
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/library-file-activity",
   "claimId": "153121e7-daa7-4cc5-b7f8-0cdc35e188cb",
   "startedAt": "2026-12-24T17:10:18.8222481+05:00",
-  "updatedAt": "2026-12-24T13:14:30Z",
-  "completedAt": null,
-  "fixCount": 1,
+  "updatedAt": "2026-12-24T13:16:34Z",
+  "completedAt": "2026-12-24T13:16:34Z",
+  "fixCount": 2,
   "relatedTaskIds": [],
   "overlapDecision": "All overlaps are finished historical tasks that share Library or Activity keywords. None adds an Activity tab to the Library file sheet or links posts to Library files.",
   "changeRequest": {
     "provider": "github",
     "id": "869",
     "url": "https://github.com/marzigo/marzigo/pull/869",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "feat/library-file-activity",
     "title": "Library: an Activity tab on each file for the Marzigo team",
-    "updatedAt": "2026-12-24T13:14:30Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-24T13:16:36Z",
+    "mergedAt": "2026-12-24T13:16:34Z",
+    "closedAt": "2026-12-24T13:16:34Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -56,6 +56,7 @@ Not established yet.
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
 1. A route missing from the route list test; a slow lookup for a busy business; a page error when the tab opened just after a deploy.,A large file saved by an AI app, a brand kit change, a cloud copy check, a replayed request, a site audit report and a step waiting for a yes now link and read correctly.,A long name or email no longer widens the sheet at 375 px.
+2. A video joined from several clips now shows its time to make.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -78,6 +79,8 @@ Not established yet.
 - 2026-12-24T17:37:16.6175147+05:00 — Draft PR 869 opened. Next: CI green, an after screenshot, then the owner decides on ready and merge.
 - 2026-12-24T18:05:49.7236563+05:00 — PR 869 marked ready after the draft check passed. Preview, MCP Inspector and e2e are running. Merge is the owner's.
 - 2026-12-24T18:15:23.3372885+05:00 — All CI checks green, no conflicts with main. Waiting for the owner to merge. An after screenshot of the staff view is still owed.
+- 2026-12-24T18:17:22.8774073+05:00 — Owner said PR 869 is merged. Not checked yet: the staff tab in a real browser, since CI skips that test. Owed: one after screenshot of the sheet in a staff view.
+- 2026-12-24T13:16:34Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
