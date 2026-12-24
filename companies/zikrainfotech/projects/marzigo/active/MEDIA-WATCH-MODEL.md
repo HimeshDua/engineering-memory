@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/laughing-bohr-a8037b",
   "claimId": "db07d63a-3d1e-48bc-b24b-c731c46f792f",
   "startedAt": "2026-12-24T19:22:49.1855469+05:00",
-  "updatedAt": "2026-12-24T14:51:45Z",
+  "updatedAt": "2026-12-24T15:03:19Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "fix/media-watch-model",
     "title": "Watch a video works again: move media.watch off a retired model",
-    "updatedAt": "2026-12-24T14:51:45Z",
+    "updatedAt": "2026-12-24T15:03:19Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -66,6 +66,7 @@ No fixes recorded yet.
 ## Verification performed
 <!-- engineering-memory:verification:start -->
 - Typecheck, Biome, contract drift and skills build check passed after merging main; tests not run locally (CI runs them); one independent Opus review, its one comment fix applied.
+- PR 880 on 1d319c80f: check, Preview, MCP Inspector and e2e passed; e2e rerun once after a Lighthouse NO_NAVSTART crash.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
