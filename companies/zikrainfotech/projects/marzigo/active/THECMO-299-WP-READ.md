@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/thecmo-299-read",
   "claimId": "7e4396a0-bd6e-4f67-a270-5499a42296e5",
   "startedAt": "2026-12-24T18:52:09.9502758+05:00",
-  "updatedAt": "2026-12-24T14:07:01Z",
+  "updatedAt": "2026-12-24T19:09:36.8478488+05:00",
   "completedAt": null,
   "fixCount": 5,
   "relatedTaskIds": [],
@@ -86,6 +86,7 @@ The site address came only from the store lookup, which answered 404 for that Wo
 - 2026-12-24T18:52:09.9502758+05:00 — Task claimed.
 - 2026-12-24T18:52:10.9746585+05:00 — Unplanned: not tied to a project goal
 - 2026-12-24T19:08:32.9083662+05:00 — Draft PR 877 opened; CI check job running. Open: owner confirms the WordPress role on the failed site; after screenshot of the connect wording; merge and release need Himesh.
+- 2026-12-24T19:09:36.8478488+05:00 — Imran Khan retried after logging in to WordPress: opening the page by id and by address was refused three more times with the same words. The WordPress login does not affect the Marzigo connection. The heading to change is inside Elementor, which Marzigo does not edit.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

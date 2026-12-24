@@ -10,7 +10,7 @@
 - Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/thecmo-299-read`
 - Change request: github #877 (draft): https://github.com/marzigo/marzigo/pull/877
 - Fixes recorded: 5
-- Updated: 2026-12-24T14:07:01Z
+- Updated: 2026-12-24T19:09:36.8478488+05:00
 
 ## THECMO-316: Clone a person's voice with their consent
 
@@ -20,7 +20,7 @@
 - Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/thecmo-316`
 - Change request: github #866 (open): https://github.com/marzigo/marzigo/pull/866
 - Fixes recorded: 6
-- Updated: 2026-12-24T14:06:59Z
+- Updated: 2026-12-24T19:09:34.8281415+05:00
 
 ## AUDIT-BOT-CHECK: Site audit and page reader: never take a host's bot check for the page
 
