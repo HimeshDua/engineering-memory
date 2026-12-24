@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "repo": "marzigo/marzigo",
+  "number": 876,
+  "reviewedOn": "2026-12-24",
+  "rounds": 1,
+  "title": "THECMO 309 (3 of 3): Midjourney image studio skill and release note",
+  "url": "https://github.com/marzigo/marzigo/pull/876",
+  "author": {
+    "login": "Maryam14-git",
+    "name": ""
+  },
+  "verdict": "changes",
+  "findings": 2,
+  "posted": true
+}
