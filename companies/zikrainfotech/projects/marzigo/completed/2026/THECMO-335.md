@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-335",
   "title": "Ad launch and budget: never report a wrong result from the ads service's old copy",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "fix/thecmo-335-ads-launch-live-status",
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/dazzling-vaughan-aba863",
   "claimId": "5c6d9811-1948-4ea6-b999-24ea3c38ae6b",
   "startedAt": "2026-12-23T16:55:53.1187706+05:00",
-  "updatedAt": "2026-12-23T13:41:18Z",
-  "completedAt": null,
+  "updatedAt": "2026-12-24T09:31:42Z",
+  "completedAt": "2026-12-24T09:31:42Z",
   "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "THECMO-334 (PR 848, merged) fixed ad pauses only. This covers what ads.launch and ads.budget report when the write reply or stored budget is old.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "850",
     "url": "https://github.com/marzigo/marzigo/pull/850",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "fix/thecmo-335-ads-launch-live-status",
     "title": "THECMO-335: Check the ad network before saying what a launch or budget change did",
-    "updatedAt": "2026-12-23T13:41:18Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-24T09:31:45Z",
+    "mergedAt": "2026-12-24T09:31:42Z",
+    "closedAt": "2026-12-24T09:31:42Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -80,6 +80,7 @@ The ads service answers a launch with its stored copy of the campaign. An old co
 - 2026-12-23T17:10:21.5053442+05:00 — Draft PR 850 opened, not merged. Open: owner answer on the budget case where the stored amount equals the request, and approval of the repeated tool failure alert proposal.
 - 2026-12-23T18:21:33.1250294+05:00 — Budget fix pushed to draft PR 850 at f09eb0679 with main merged in; waiting for the check job, then mark ready. Owner merges.
 - 2026-12-23T18:41:58.6223556+05:00 — PR 850 is ready and green. The owner merges it. After the release, timed budget changes on the seven networks with no proven read must be scheduled again.
+- 2026-12-24T09:31:42Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
