@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "CONNECT-AI-SIDEBAR",
   "title": "Connect your AI stays in the sidebar after setup",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "feat/connect-your-ai-page",
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/thecmo-329",
   "claimId": "a6a447ce-efc7-4043-9bf4-e95224d01073",
   "startedAt": "2026-12-24T15:50:19.0810308+05:00",
-  "updatedAt": "2026-12-24T16:38:36.1768717+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-24T12:01:17Z",
+  "completedAt": "2026-12-24T12:01:17Z",
   "fixCount": 7,
   "relatedTaskIds": [],
   "overlapDecision": "New page and sidebar row for after setup; the earlier setup and connect tasks are merged and none adds this page",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "864",
     "url": "https://github.com/marzigo/marzigo/pull/864",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "feat/connect-your-ai-page",
     "title": "Show Connect your AI in the sidebar after setup",
-    "updatedAt": "2026-12-24T11:26:41Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-24T12:01:19Z",
+    "mergedAt": "2026-12-24T12:01:17Z",
+    "closedAt": "2026-12-24T12:01:17Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -92,6 +92,7 @@ D1210 hides Getting started from the sidebar, the command menu and the home addr
 - 2026-12-24T15:50:36.5945287+05:00 — Task rebound: Desktop session works in its own worktree; the planned path was never created
 - 2026-12-24T16:06:46.4079969+05:00 — Draft PR 864 opened; waiting for its check job, then the owner decides when to mark it ready
 - 2026-12-24T16:18:49.7434307+05:00 — The owner asked to mark PR 864 ready and merge it once every check is green; the after screenshot for the weekly demo is still to come
+- 2026-12-24T12:01:17Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -133,7 +134,6 @@ No price change, no migration.
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1800702388&installation_model_id=444514&pr_number=864&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F864&variant=prove_it_works&signature=f9e46d7131fe4a7a9767b3f14c9df452c85d51803f4ebfff88a8977ce53322fe"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-light.svg"><img alt="Prove it works" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark-3x.png" width="129" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/864?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
