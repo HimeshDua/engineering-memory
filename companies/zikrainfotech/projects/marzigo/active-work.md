@@ -4,13 +4,23 @@
 
 ## MODEL-ID-CHECK: Warn when a supplier drops a fixed model id
 
-- Status: In Progress
+- Status: Change Open
 - Related tasks: None
 - Branch: `feat/model-id-check`
 - Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/laughing-bohr-a8037b`
-- Change request: Not opened
+- Change request: github #881 (draft): https://github.com/marzigo/marzigo/pull/881
 - Fixes recorded: 0
-- Updated: 2026-12-24T20:06:25.8599910+05:00
+- Updated: 2026-12-24T20:09:19.7654631+05:00
+
+## THECMO-316-PARTS: Voice cloning parts 2 and 3
+
+- Status: In Progress
+- Related tasks: None
+- Branch: `record/thecmo-316-parts`
+- Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/thecmo-316-parts-record`
+- Change request: Not opened
+- Fixes recorded: 1
+- Updated: 2026-12-24T20:07:21.3889541+05:00
 
 ## THECMO-319-SPEND-DECISION: Log D1332: automation emails skip spend limits
 
