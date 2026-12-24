@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "ACTIVITY-SOURCES-SCROLL",
   "title": "Activity: scroll the AI app list, drop the Connected accounts border",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "fix/activity-sources-scroll",
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/activity-sources-scroll",
   "claimId": "a8dee5ad-a2c4-4b79-9382-bc77277b84bf",
   "startedAt": "2026-12-24T17:57:35.4947738+05:00",
-  "updatedAt": "2026-12-24T13:00:42Z",
-  "completedAt": null,
+  "updatedAt": "2026-12-24T13:19:29Z",
+  "completedAt": "2026-12-24T13:19:29Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "872",
     "url": "https://github.com/marzigo/marzigo/pull/872",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "fix/activity-sources-scroll",
     "title": "Activity: scroll a long list of AI apps, drop the box around Connected accounts",
-    "updatedAt": "2026-12-24T13:00:42Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-24T13:19:31Z",
+    "mergedAt": "2026-12-24T13:19:29Z",
+    "closedAt": "2026-12-24T13:19:29Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -72,6 +72,7 @@ No fixes recorded yet.
 <!-- engineering-memory:progress:start -->
 - 2026-12-24T17:57:35.4947738+05:00 — Task claimed.
 - 2026-12-24T17:57:37.9262899+05:00 — Unplanned: not tied to a project goal
+- 2026-12-24T13:19:29Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -99,7 +100,6 @@ None.
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1800709146&installation_model_id=444514&pr_number=872&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F872&variant=prove_it_works&signature=a29ee29218bc050048cd6a8f7b89b1bc27d3f9f0b0bfb7ee3c4fca265a129fdf"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-light.svg"><img alt="Prove it works" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark-3x.png" width="129" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/872?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
