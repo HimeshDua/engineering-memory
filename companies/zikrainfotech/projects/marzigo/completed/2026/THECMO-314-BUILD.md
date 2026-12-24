@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-314-BUILD",
   "title": "Build answer pages on customers' websites for visiting AI agents",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "feat/thecmo-314-answer-pages",
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/thecmo-314",
   "claimId": "7699d47d-8c22-473f-8b72-27872bbd731a",
   "startedAt": "2026-12-24T17:21:17.4988641+05:00",
-  "updatedAt": "2026-12-24T13:06:57Z",
-  "completedAt": null,
+  "updatedAt": "2026-12-24T13:15:28Z",
+  "completedAt": "2026-12-24T13:15:28Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Same ticket as THECMO-314, whose record closed with PR 855 and stays bound to this worktree; this record is the build PR on a new branch",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "871",
     "url": "https://github.com/marzigo/marzigo/pull/871",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "feat/thecmo-314-answer-pages",
     "title": "THECMO-314: Answer pages on customers' websites for AI agents and buyers",
-    "updatedAt": "2026-12-24T13:06:57Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-24T13:15:30Z",
+    "mergedAt": "2026-12-24T13:15:28Z",
+    "closedAt": "2026-12-24T13:15:28Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -78,6 +78,7 @@ No fixes recorded yet.
 - 2026-12-24T17:21:18.6322261+05:00 — Unplanned: not tied to a project goal
 - 2026-12-24T17:21:29.5410609+05:00 — Task rebound: Work happens in the session worktree on feat/thecmo-314-answer-pages; the planned path was never created
 - 2026-12-24T18:08:25.9383346+05:00 — PR 871 is green and ready for review; Himesh merges. It will be in the release after v0.2.105. After a release, a person runs it on a real website linked through GitHub.
+- 2026-12-24T13:15:28Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
