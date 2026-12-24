@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/library-file-activity",
   "claimId": "153121e7-daa7-4cc5-b7f8-0cdc35e188cb",
   "startedAt": "2026-12-24T17:10:18.8222481+05:00",
-  "updatedAt": "2026-12-24T13:05:06Z",
+  "updatedAt": "2026-12-24T13:14:30Z",
   "completedAt": null,
   "fixCount": 1,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/library-file-activity",
     "title": "Library: an Activity tab on each file for the Marzigo team",
-    "updatedAt": "2026-12-24T13:05:06Z",
+    "updatedAt": "2026-12-24T13:14:30Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -68,6 +68,7 @@ Not established yet.
 - Typecheck of core, db, app, web and e2e tests, and Biome on changed files: clean. No tests run locally, CI runs them.
 - Three independent read-only reviews; the lookup SQL run on an in-memory SQLite database. Typecheck and Biome clean. CI of PR 869 not finished yet.
 - CI check job passed on 43af6e372 (typecheck, lint, tests, build). A customer-view browser test in tests/files/files.e2e.ts runs on the Preview.
+- PR 869 on 43af6e372: check, Preview, MCP Inspector and e2e all passed (142 passed, 85 skipped). The customer-view test ran on the Preview. The staff-side browser test is local only and has not run.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -76,6 +77,7 @@ Not established yet.
 - 2026-12-24T17:10:19.6895707+05:00 — Unplanned: not tied to a project goal
 - 2026-12-24T17:37:16.6175147+05:00 — Draft PR 869 opened. Next: CI green, an after screenshot, then the owner decides on ready and merge.
 - 2026-12-24T18:05:49.7236563+05:00 — PR 869 marked ready after the draft check passed. Preview, MCP Inspector and e2e are running. Merge is the owner's.
+- 2026-12-24T18:15:23.3372885+05:00 — All CI checks green, no conflicts with main. Waiting for the owner to merge. An after screenshot of the staff view is still owed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
