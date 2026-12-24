@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/thecmo-314",
   "claimId": "9877152f-4acb-408f-ac26-825499224d22",
   "startedAt": "2026-12-23T18:11:50.9586269+05:00",
-  "updatedAt": "2026-12-24T16:22:03.2623620+05:00",
+  "updatedAt": "2026-12-24T17:13:49.5554040+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -87,6 +87,7 @@ No fixes recorded yet.
 - 2026-12-23T21:47:22.5799689+05:00 — Himesh pointed out that Marzigo is a Z360 product. Z360 already sells a website chat and runs it on z360.biz, so the proposal page now says do not build one, ask for the z360.biz chat numbers first, then decide on a trial. A second recheck of the famous home pages gives 3 shown, 4 in code only and 13 none.
 - 2026-12-24T16:00:29.2619902+05:00 — Tested the AgentDesk idea with real ChatGPT answers: live questions 0 of 4, ready-made pages opened 2 of 2, Vooks answer pages cited 2 of 2. Gemini live questions 0 of 2. Proposal page republished at the same link as the new plan.
 - 2026-12-24T16:22:03.2623620+05:00 — Made a clickable mock-up of the finished feature: before and after, the owner chat, the answers page, ChatGPT, and the four week report. Source is .tmp/explainers/thecmo-314-look. No product code.
+- 2026-12-24T17:13:49.5554040+05:00 — Checked how answer pages reach a website: normal HTML pages plus a footer link, not a .md file alone. GitHub sites have the draft, preview and publish path in code (not run); Shopify and WordPress page creation is untested; Wix, Webflow and closed builders need new work or the owner.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
