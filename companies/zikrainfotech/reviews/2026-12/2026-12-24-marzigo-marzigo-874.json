@@ -3,14 +3,14 @@
   "repo": "marzigo/marzigo",
   "number": 874,
   "reviewedOn": "2026-12-24",
-  "rounds": 1,
+  "rounds": 2,
   "title": "THECMO 309 (1 of 3): Midjourney image adapter and fake on reAPI",
   "url": "https://github.com/marzigo/marzigo/pull/874",
   "author": {
     "login": "Maryam14-git",
     "name": ""
   },
-  "verdict": "changes",
-  "findings": 5,
+  "verdict": "approve",
+  "findings": 1,
   "posted": true
 }
