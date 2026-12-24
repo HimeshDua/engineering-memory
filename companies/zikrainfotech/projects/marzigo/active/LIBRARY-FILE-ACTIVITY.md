@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/library-file-activity",
   "claimId": "153121e7-daa7-4cc5-b7f8-0cdc35e188cb",
   "startedAt": "2026-12-24T17:10:18.8222481+05:00",
-  "updatedAt": "2026-12-24T17:37:16.6175147+05:00",
+  "updatedAt": "2026-12-24T13:05:06Z",
   "completedAt": null,
   "fixCount": 1,
   "relatedTaskIds": [],
@@ -20,11 +20,11 @@
     "provider": "github",
     "id": "869",
     "url": "https://github.com/marzigo/marzigo/pull/869",
-    "state": "draft",
-    "isDraft": true,
+    "state": "open",
+    "isDraft": false,
     "sourceBranch": "feat/library-file-activity",
     "title": "Library: an Activity tab on each file for the Marzigo team",
-    "updatedAt": "2026-12-24T12:36:48Z",
+    "updatedAt": "2026-12-24T13:05:06Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -67,6 +67,7 @@ Not established yet.
 <!-- engineering-memory:verification:start -->
 - Typecheck of core, db, app, web and e2e tests, and Biome on changed files: clean. No tests run locally, CI runs them.
 - Three independent read-only reviews; the lookup SQL run on an in-memory SQLite database. Typecheck and Biome clean. CI of PR 869 not finished yet.
+- CI check job passed on 43af6e372 (typecheck, lint, tests, build). A customer-view browser test in tests/files/files.e2e.ts runs on the Preview.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -74,6 +75,7 @@ Not established yet.
 - 2026-12-24T17:10:18.8222481+05:00 — Task claimed.
 - 2026-12-24T17:10:19.6895707+05:00 — Unplanned: not tied to a project goal
 - 2026-12-24T17:37:16.6175147+05:00 — Draft PR 869 opened. Next: CI green, an after screenshot, then the owner decides on ready and merge.
+- 2026-12-24T18:05:49.7236563+05:00 — PR 869 marked ready after the draft check passed. Preview, MCP Inspector and e2e are running. Merge is the owner's.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -103,7 +105,11 @@ The Marzigo team can now see who made a Library file and every step that made or
 3. Choose a step: its "What happened" sheet opens.
 4. End the view and open the same file as the owner: there is no Activity tab.
 
-New tests cover the links in `callTool`, the lookup, the image set, the route (staff allowed, customers and other businesses refused), the tab and the migration. `tests/files/file-activity.e2e.ts` covers both sides, on a local run only, because it needs a local database.
+New tests cover the links in `callTool`, the lookup, the image set, the route (staff allowed, customers and other businesses refused), the tab and the migration.
+
+**Customers see no change:** `tests/files/files.e2e.ts` opens a saved file as its owner, on every Preview. It checks that the sheet has Details and Versions only, that the browser neither asks for the activity nor downloads the tab's code, and that the server answers 403.
+
+`tests/files/file-activity.e2e.ts` covers the staff side. It needs a local database, so it is skipped on a Preview.
 
 Checked on this machine: typecheck and lint of the changed packages. No tests ran locally, CI runs them.
 
@@ -127,11 +133,4 @@ None.
 
 No release note: nothing visible changed for customers.
 
-<!-- codesmith:footer -->
----
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1800707807&installation_model_id=444514&pr_number=869&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F869&variant=show_it_working&signature=3e088e43c23f4c5f705ec98de3a3f55f37bea4c0aa100252d373173195af977e"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-light.svg"><img alt="Show it working" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark-3x.png" width="140" height="28"></picture></a>
-<sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/869?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
-
-<!-- codesmith:autofix:disabled -->
-<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->
