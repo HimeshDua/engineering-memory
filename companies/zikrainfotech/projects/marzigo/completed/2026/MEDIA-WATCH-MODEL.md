@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "MEDIA-WATCH-MODEL",
   "title": "media.watch uses a supported video model",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "fix/media-watch-model",
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/laughing-bohr-a8037b",
   "claimId": "db07d63a-3d1e-48bc-b24b-c731c46f792f",
   "startedAt": "2026-12-24T19:22:49.1855469+05:00",
-  "updatedAt": "2026-12-24T15:03:19Z",
-  "completedAt": null,
+  "updatedAt": "2026-12-24T15:04:34Z",
+  "completedAt": "2026-12-24T15:04:34Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "No open PR changes the watch model or watch.ts. Open PRs touch shared files for voice and Midjourney only.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "880",
     "url": "https://github.com/marzigo/marzigo/pull/880",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "fix/media-watch-model",
     "title": "Watch a video works again: move media.watch off a retired model",
-    "updatedAt": "2026-12-24T15:03:19Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-24T15:04:37Z",
+    "mergedAt": "2026-12-24T15:04:34Z",
+    "closedAt": "2026-12-24T15:04:34Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -76,6 +76,8 @@ No fixes recorded yet.
 - 2026-12-24T19:25:01.3859823+05:00 — Task rebound: Desktop session may edit only its own worktree
 - 2026-12-24T19:35:59.8487561+05:00 — Committed at 1d319c80f on fix/media-watch-model, not pushed; PR text in .tmp/pr/media-watch.md; after merge run one media_watch on staging as Juniper Street Bakery.
 - 2026-12-24T19:52:24.9134264+05:00 — PR 880 draft check passed on 1d319c80f; marked ready by the supervising chat; e2e run in progress.
+- 2026-12-24T20:06:30.0118530+05:00 — PR 880 merged as c2b518ddc; staging watch waits for the deploy.
+- 2026-12-24T15:04:34Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -129,7 +131,6 @@ None. The only screen change is one line of price list text for watching a video
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1800715042&installation_model_id=444514&pr_number=880&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F880&variant=prove_it_works&signature=9e6f003a1fc18c348d15592cdf56e199a3fef5113c25ea52d8e833cf7e35683c"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-light.svg"><img alt="Prove it works" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark-3x.png" width="129" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/880?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
