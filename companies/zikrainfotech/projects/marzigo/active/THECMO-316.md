@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/thecmo-316",
   "claimId": "5277d8fc-3354-40c9-ae35-a404067e052a",
   "startedAt": "2026-12-24T16:28:50.9959021+05:00",
-  "updatedAt": "2026-12-24T13:17:49Z",
+  "updatedAt": "2026-12-24T14:08:50Z",
   "completedAt": null,
   "fixCount": 6,
   "relatedTaskIds": [],
@@ -20,11 +20,11 @@
     "provider": "github",
     "id": "866",
     "url": "https://github.com/marzigo/marzigo/pull/866",
-    "state": "draft",
-    "isDraft": true,
+    "state": "open",
+    "isDraft": false,
     "sourceBranch": "feat/thecmo-316-voice-consent",
     "title": "THECMO-316: Let a person agree to an AI copy of their voice (1 of 3)",
-    "updatedAt": "2026-12-24T13:17:49Z",
+    "updatedAt": "2026-12-24T14:08:50Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -91,6 +91,12 @@ Not established yet.
 - 2026-12-24T17:18:03.5351644+05:00 — Before release: a consent review by someone other than the author, a legal read of the consent text, a real staging clone, the supplier pin check and the bill of a Japanese script.
 - 2026-12-24T18:04:40.6364299+05:00 — Pushed three stacked draft pull requests: 866 to main, 867 on 866, 868 on 867. All merge cleanly with main. The owner merges them.,Next: each draft check must be green, then the pull requests are marked ready for the Preview, MCP Inspector and e2e runs.
 - 2026-12-24T18:18:09.2321920+05:00 — Main with pull request 871 is merged into all three branches and pushed in one round. The draft check of 866 passed on its earlier commit; the new round is running.
+- 2026-12-24T19:09:14.0257645+05:00 — Part 1 (PR 866): Himesh chose a sub-agent review of the consent step in place of a second person and said to merge it when every check is green.
+- 2026-12-24T19:09:30.5013053+05:00 — The review found 24 problems in two rounds, none a blocker. All are fixed with tests in commits 4e7c343be and 5a61d3657.
+- 2026-12-24T19:09:34.8281415+05:00 — The consent check now reads each part in its own place: a name in both places, no refusal or condition outside a name, the three words after the consent, and only a goodbye after them.
+- 2026-12-24T19:09:39.0528787+05:00 — Also fixed: a second send of a saved recording, a link with no tries left, 100 checks a day for one business, no timed job for an ask, the page text on what is stored, and four clean-up races.
+- 2026-12-24T19:09:40.3449964+05:00 — Checked: typecheck of core, app and jobs, Biome, contracts without drift, and throwaway scripts with about 200 readings and 22 race and limit cases on SQLite. Vitest and e2e run in CI only.
+- 2026-12-24T19:09:41.5194013+05:00 — Still needed before customers use it: a legal read of the consent text, one real recording and voiceover on staging with a consenting person, and Himesh switching it on in its own release PR.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -104,7 +110,8 @@ Part 1 of 3. Part 2 lets a saved voice speak, part 3 adds the skill. Every tool 
 - Four free tools: `media.voice_invite`, `media.voices`, `media.voice_rename` and `media.voice_delete`.
 - A recording page at `/u/voice/<link>`. The person reads the text, listens back on a player they can move through, and sends it. It works on a phone and a computer, and with a keyboard.
 - One recording is both the consent and the voice sample. The text names the person and the business and ends in three random words, so an old clip does not pass.
-- The check refuses a spoken "no", a withdrawal, extra speech, and a reading that leaves out the AI copy or its use.
+- The check refuses a spoken "no", a condition such as "only if they pay me", a withdrawal at the end, extra speech, and a reading that leaves out a name, the AI copy, its use or the right to a delete.
+- A link takes 10 recordings. A business gets 100 recordings checked a day, since each check costs Marzigo.
 - A voice belongs to one business. The database refuses a ready voice with no consent.
 - A delete stops the voice at once and removes the recording in the same call. An hourly job removes any file that a failed delete left.
 
@@ -122,10 +129,10 @@ Part 1 of 3. Part 2 lets a saved voice speak, part 3 adds the skill. Every tool 
 - The check proves that somebody read this text now. It does not prove who they are.
 - The consent text is in English only.
 - It has not been tried with a real microphone or on iPhone Safari.
+- No second person has reviewed the consent step. Himesh chose a sub-agent review in its place on 2026-12-24. It found 24 problems, none a blocker, and all are fixed here with tests.
 
 ## What needs Himesh before customers can use it
 
-- Name a person, not the author, to review the consent step. This is needed before the merge.
 - Have the consent text read for legal sense.
 - Say yes to the switch-on. It is its own release pull request, listed in https://github.com/marzigo/marzigo/pull/868.
 
