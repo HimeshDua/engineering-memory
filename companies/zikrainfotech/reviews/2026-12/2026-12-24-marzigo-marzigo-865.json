@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "repo": "marzigo/marzigo",
+  "number": 865,
+  "reviewedOn": "2026-12-24",
+  "rounds": 1,
+  "title": "THECMO 339: Share links: copy a new link automatically and make links in shared pages work",
+  "url": "https://github.com/marzigo/marzigo/pull/865",
+  "author": {
+    "login": "Maryam14-git",
+    "name": ""
+  },
+  "verdict": "comment",
+  "findings": 5,
+  "posted": false,
+  "note": "No blockers. Share links: site-relative and self links open the wrong tab, download links still blocked, link rules untested, stale comments"
+}
