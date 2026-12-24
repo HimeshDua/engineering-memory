@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-314",
   "title": "Decide if we should build an AI agent that lives on a business's website",
-  "status": "closed_unmerged",
+  "status": "superseded",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "docs/thecmo-314-website-agent-decision",
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/thecmo-314",
   "claimId": "9877152f-4acb-408f-ac26-825499224d22",
   "startedAt": "2026-12-23T18:11:50.9586269+05:00",
-  "updatedAt": "2026-12-24T17:13:49.5554040+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-24T18:17:04.6070695+05:00",
+  "completedAt": "2026-12-24T18:17:04.6070695+05:00",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Research and one decision file only, no product code. PR 537 is website edits, THECMO-319 is a spend decision, THECMO-329 is a new-owner audit, PR 850 is ads status: none decides on an AI agent for a business website. THECMO-301 (merged) is the AI visibility check this builds on.",
@@ -56,6 +56,7 @@ Not established yet.
 - 2026-12-23, Himesh decided: no AI agent on the Marzigo landing page for now. He closed PR 855 himself, not merged. Its D1379 text is about customer websites and is out of date.
 - 2026-12-24, scope corrected from the original chat of 2026-12-11: Ansar asked for a Marzigo feature that answers AI agents visiting a customer's website and helps them recommend that business, like AgentDesk by Unusual. The landing page reading of 2026-12-23 was wrong, so the not now decision needs a new look. Himesh has not confirmed the new reading yet.
 - Proposed on 2026-12-24, waiting for the team: build the feature for customer websites, starting with about ten ready-made answer pages that the owner approves. A live question address comes later, when ChatGPT can open one.
+- 2026-12-24: Himesh confirmed the feature is for customers' websites and asked for the build. The not now decision no longer stands. Built as answer pages in THECMO-314-BUILD, PR 871, merged 2026-12-24 (merge commit dfba4dd01), not released yet.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -88,6 +89,7 @@ No fixes recorded yet.
 - 2026-12-24T16:00:29.2619902+05:00 — Tested the AgentDesk idea with real ChatGPT answers: live questions 0 of 4, ready-made pages opened 2 of 2, Vooks answer pages cited 2 of 2. Gemini live questions 0 of 2. Proposal page republished at the same link as the new plan.
 - 2026-12-24T16:22:03.2623620+05:00 — Made a clickable mock-up of the finished feature: before and after, the owner chat, the answers page, ChatGPT, and the four week report. Source is .tmp/explainers/thecmo-314-look. No product code.
 - 2026-12-24T17:13:49.5554040+05:00 — Checked how answer pages reach a website: normal HTML pages plus a footer link, not a .md file alone. GitHub sites have the draft, preview and publish path in code (not run); Shopify and WordPress page creation is untested; Wix, Webflow and closed builders need new work or the owner.
+- 2026-12-24T18:17:04.6070695+05:00 — Task closed as superseded: Replaced by THECMO-314-BUILD: answer pages on customers' websites, merged in PR 871
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

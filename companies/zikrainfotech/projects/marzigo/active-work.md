@@ -32,16 +32,6 @@
 - Fixes recorded: 0
 - Updated: 2026-12-24T13:04:33Z
 
-## THECMO-314: Decide if we should build an AI agent that lives on a business's website
-
-- Status: Closed Unmerged
-- Related tasks: None
-- Branch: `docs/thecmo-314-website-agent-decision`
-- Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/thecmo-314`
-- Change request: github #855 (closed): https://github.com/marzigo/marzigo/pull/855
-- Fixes recorded: 0
-- Updated: 2026-12-24T17:13:49.5554040+05:00
-
 ## THECMO-319-SPEND-DECISION: Log D1332: automation emails skip spend limits
 
 - Status: In Progress
