@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/thecmo-314",
   "claimId": "9877152f-4acb-408f-ac26-825499224d22",
   "startedAt": "2026-12-23T18:11:50.9586269+05:00",
-  "updatedAt": "2026-12-24T15:02:28.7499402+05:00",
+  "updatedAt": "2026-12-24T16:00:29.2619902+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -55,6 +55,7 @@ Not established yet.
 - 2026-12-23, Himesh corrected the scope: the question is whether Marzigo needs an AI agent on its own landing page, never customers' websites. The earlier note that he wants one on Marzigo's landing page was a misreading. Recommendation: not now. He has not decided yet. D1379 and PR 855 still answer the customer-website question and need new wording after he decides.
 - 2026-12-23, Himesh decided: no AI agent on the Marzigo landing page for now. He closed PR 855 himself, not merged. Its D1379 text is about customer websites and is out of date.
 - 2026-12-24, scope corrected from the original chat of 2026-12-11: Ansar asked for a Marzigo feature that answers AI agents visiting a customer's website and helps them recommend that business, like AgentDesk by Unusual. The landing page reading of 2026-12-23 was wrong, so the not now decision needs a new look. Himesh has not confirmed the new reading yet.
+- Proposed on 2026-12-24, waiting for the team: build the feature for customer websites, starting with about ten ready-made answer pages that the owner approves. A live question address comes later, when ChatGPT can open one.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -84,6 +85,7 @@ No fixes recorded yet.
 - 2026-12-23T21:06:36.9234024+05:00 — Audited 24 famous home pages (20 could be checked): 4 show a chat or ask box, 3 load a chat tool with nothing visible, 13 have none, and 9 point visitors to their own AI app. The one software homepage test found had 1.9 percent of visitors reach the chat and fewer demo requests. The decision stays not now.
 - 2026-12-23T21:14:08.8944688+05:00 — Corrected the home page audit after a recheck: 2 of 20 show a chat (HubSpot, Intercom), 4 have chat code that was not shown, 14 have none (Ahrefs is a help link), and 10 tell visitors to use their own AI app. The public proposal page now shows these counts.
 - 2026-12-23T21:47:22.5799689+05:00 — Himesh pointed out that Marzigo is a Z360 product. Z360 already sells a website chat and runs it on z360.biz, so the proposal page now says do not build one, ask for the z360.biz chat numbers first, then decide on a trial. A second recheck of the famous home pages gives 3 shown, 4 in code only and 13 none.
+- 2026-12-24T16:00:29.2619902+05:00 — Tested the AgentDesk idea with real ChatGPT answers: live questions 0 of 4, ready-made pages opened 2 of 2, Vooks answer pages cited 2 of 2. Gemini live questions 0 of 2. Proposal page republished at the same link as the new plan.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
