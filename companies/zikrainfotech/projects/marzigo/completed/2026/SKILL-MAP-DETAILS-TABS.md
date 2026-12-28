@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.worktrees/skill-map-details-tabs",
   "claimId": "73cc09f0-c58c-4565-b11b-591a8db2d894",
   "startedAt": "2026-12-07T18:06:27.7228664+05:00",
-  "updatedAt": "2026-12-07T18:52:45.0003333+05:00",
+  "updatedAt": "2026-12-28T23:19:37.4420449+05:00",
   "completedAt": "2026-12-07T18:52:45.0003333+05:00",
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "637",
     "url": "https://github.com/marzigo/marzigo/pull/637",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "web/skill-map-details-tabs",
     "title": "THECMO-200 follow-up: Overview and Skill file tabs in the skill details sheet",
-    "updatedAt": "2026-12-07T13:18:21Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-07T13:55:13Z",
+    "mergedAt": "2026-12-07T13:55:08Z",
+    "closedAt": "2026-12-07T13:55:08Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -76,6 +76,7 @@ No fixes recorded yet.
 - 2026-12-07T18:28:31.0371769+05:00 — PR 630 merged; PR 637 retargeted to main, mergeable, only its own 5 files
 - 2026-12-07T18:50:53.2950231+05:00 — PR 637 marked ready; watcher merges it with a merge commit when CI is green
 - 2026-12-07T18:52:45.0003333+05:00 — Task closed as completed: Tabs done and reviewed; PR 637 open, merges when CI is green
+- 2026-12-28T23:19:37.4420449+05:00 — Change request state refreshed: draft to merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
