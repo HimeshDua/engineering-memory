@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/zernio-v2",
   "claimId": "8b79c93e-5b97-49da-8920-4594743018d5",
   "startedAt": "2026-12-15T14:57:36.5083714+05:00",
-  "updatedAt": "2026-12-15T22:42:53.1071124+05:00",
+  "updatedAt": "2026-12-28T23:19:18.9025382+05:00",
   "completedAt": "2026-12-15T22:42:53.1071124+05:00",
   "fixCount": 4,
   "relatedTaskIds": [],
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "764",
     "url": "https://github.com/marzigo/marzigo/pull/764",
-    "state": "open",
+    "state": "closed",
     "isDraft": false,
     "sourceBranch": "feat/zernio-v2",
-    "title": "THECMO-215: Zernio v2, first group (client, posts, inbox, webhooks)",
-    "updatedAt": "2026-12-15T17:40:14Z",
+    "title": "THECMO-215: Zernio v2, first group (client, posts, inbox, webhooks) (Umbrella)",
+    "updatedAt": "2026-12-16T10:33:02Z",
     "mergedAt": null,
-    "closedAt": null
+    "closedAt": "2026-12-16T10:32:53Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -99,6 +99,7 @@ No bug: Zernio deprecates API v1 on 2027-03-07, and every Marzigo Zernio call st
 - 2026-12-15T22:30:32.8155065+05:00 — Built the four split branches from the umbrella with .tmp/plans/zernio-v2/split/split.py (file owners plus hunk rules); union of the four equals origin/main plus the umbrella; typecheck (6 packages) and Biome pass on each; PR 3 contracts no drift and contract-compat 0 breaks.
 - 2026-12-15T22:42:11.3475581+05:00 — Handoff: umbrella PR 764 open and ready for review; split branches feat/zernio-v2-1-client, -2-webhooks, -3-inbox, -4-posts built locally, not pushed; de43b0c72 (progress lines split per PR) not pushed; live Zernio checks listed in PR 764 wait for a person; ads, connect and zernio.run group due 2027-01-31
 - 2026-12-15T22:42:53.1071124+05:00 — Task closed as completed: Owner marked complete on 2026-12-15: first group (client, posts, inbox, webhooks) built, reviewed and in PR 764; split branches ready; live checks and the January ads group continue under new tasks
+- 2026-12-28T23:19:18.9025382+05:00 — Change request state refreshed: open to closed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
