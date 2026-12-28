@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.worktrees/skills-local-persist",
   "claimId": "602b4b27-01de-45db-b11c-7ab2f11328d1",
   "startedAt": "2026-12-07T17:43:41.3281106+05:00",
-  "updatedAt": "2026-12-07T18:52:16.9169237+05:00",
+  "updatedAt": "2026-12-28T23:19:41.8579594+05:00",
   "completedAt": "2026-12-07T18:52:16.9169237+05:00",
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "638",
     "url": "https://github.com/marzigo/marzigo/pull/638",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "fix/skills-local-persist",
     "title": "Publish local skills to the shared Wrangler state folder",
-    "updatedAt": "2026-12-07T13:25:57Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-07T14:09:38Z",
+    "mergedAt": "2026-12-07T13:57:19Z",
+    "closedAt": "2026-12-07T13:57:19Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -76,6 +76,7 @@ No fixes recorded yet.
 - 2026-12-07T18:28:26.2775833+05:00 — PR 638 marked ready; merged origin/main (progress.md append conflict) and pushed b6e94641f; waiting on CI to merge
 - 2026-12-07T18:51:35.3173325+05:00 — PR 638 ready; watcher merges it with a merge commit when CI is green
 - 2026-12-07T18:52:16.9169237+05:00 — Task closed as completed: Fix done and verified; PR 638 open, merges when CI is green
+- 2026-12-28T23:19:41.8579594+05:00 — Change request state refreshed: draft to merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
