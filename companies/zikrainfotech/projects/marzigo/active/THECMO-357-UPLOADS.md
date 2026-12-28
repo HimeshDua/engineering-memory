@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-357-uploads",
   "claimId": "a75108be-dd11-43d6-8391-f2ad9fbccf83",
   "startedAt": "2026-12-28T21:45:24.3313329+05:00",
-  "updatedAt": "2026-12-28T23:50:14.8394484+05:00",
+  "updatedAt": "2026-12-28T23:57:37.2040819+05:00",
   "completedAt": null,
   "fixCount": 8,
   "relatedTaskIds": [],
@@ -87,6 +87,7 @@ Not established yet.
 - Two independent Opus high reviews by reading; every finding fixed or written down, the last fix not reviewed again
 - No tests have run: they run in CI after the push. The last fix also has no typecheck yet
 - A third, fresh Opus high review said ready: no P1 or P2. The first CI run failed on two test mistakes (a missing env value, shared picture bytes); the second passed typecheck, lint, unit tests and build at 4f6084310.
+- Pull request 896 at 4f6084310: typecheck, lint, unit tests, build, Preview, MCP Inspector and 214 end-to-end tests passed in CI, with no retries. The API key post with a file has unit tests only: Previews cannot run that browser test.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
