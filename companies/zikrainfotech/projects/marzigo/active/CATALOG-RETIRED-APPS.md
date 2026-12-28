@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/funny-northcutt-070173",
   "claimId": "1732afdf-d99f-47b2-a8f6-b2b7bd7dd370",
   "startedAt": "2026-12-28T18:58:40.6111849+05:00",
-  "updatedAt": "2026-12-28T14:31:50Z",
+  "updatedAt": "2026-12-28T14:45:20Z",
   "completedAt": null,
   "fixCount": 6,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "fix/catalog-retired-apps",
     "title": "Catalog: stop offering apps that can't be connected",
-    "updatedAt": "2026-12-28T14:31:50Z",
+    "updatedAt": "2026-12-28T14:45:20Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -77,6 +77,7 @@ The Catalog built its cards from the platform ids in tool-platforms.ts, which ke
 - One independent read-only review; four findings fixed. No tests and no browser check run locally: CI runs them.
 - Second review round: five points fixed. Typecheck (apps/web, tests), Biome and docs-entries passed again. The redirect loop was reproduced and the fix confirmed in a small local probe page with the same router version.
 - First e2e run failed on the redirect test (1 of 141); the fix and new e2e cases are in commit 744a7a837.
+- CI on 744a7a837: check job, Preview, MCP Inspector and e2e all pass (224 passed, 9 skipped), the redirect, missing setup and failed accounts read tests included.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -86,6 +87,7 @@ The Catalog built its cards from the platform ids in tool-platforms.ts, which ke
 - 2026-12-28T19:00:00.4934049+05:00 — Task rebound: The session worktree is the working copy; the planned path was never created.
 - 2026-12-28T19:13:52.9592645+05:00 — PR 888 opened as a draft. Next: check job green, mark ready, every check green. Merge waits for Himesh. Before and after screenshots owed.
 - 2026-12-28T19:32:21.4709729+05:00 — Pushed 744a7a837 with origin/main merged in. Next: every check green, then the parent session merges. Before and after screenshots owed.
+- 2026-12-28T19:46:15.8538846+05:00 — Every check is green on 744a7a837. Next: the parent session reviews the new commits and merges. Before and after screenshots owed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
