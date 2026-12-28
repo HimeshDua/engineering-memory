@@ -4,13 +4,13 @@
 
 ## APPROVAL-PREVIEW-PEOPLE: Remove people from old approved previews after 30 days
 
-- Status: In Progress
+- Status: Change Open
 - Related tasks: None
 - Branch: `fix/approval-preview-people`
 - Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/adoring-liskov-f66ab8`
-- Change request: Not opened
+- Change request: github #897 (draft): https://github.com/marzigo/marzigo/pull/897
 - Fixes recorded: 0
-- Updated: 2026-12-29T00:08:34.7498067+05:00
+- Updated: 2026-12-28T19:08:21Z
 
 ## THECMO-363: Warn about patient privacy in replies, and never block the owner
 

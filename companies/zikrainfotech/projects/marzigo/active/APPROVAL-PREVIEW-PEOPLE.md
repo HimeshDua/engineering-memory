@@ -5,18 +5,29 @@
   "projectId": "marzigo",
   "taskId": "APPROVAL-PREVIEW-PEOPLE",
   "title": "Remove people from old approved previews after 30 days",
-  "status": "in_progress",
+  "status": "change_open",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "fix/approval-preview-people",
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/adoring-liskov-f66ab8",
   "claimId": "95ae0eeb-b2b3-4788-a09b-0d1fc75f4317",
   "startedAt": "2026-12-28T23:43:25.8334713+05:00",
-  "updatedAt": "2026-12-29T00:08:34.7498067+05:00",
+  "updatedAt": "2026-12-28T19:08:21Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Follow-up to CONTACT-DELETE-OUTREACH in another database: it cleans the stored preview of used approvals in cmo-core. No active task touches approvals/store.ts.",
-  "changeRequest": null
+  "changeRequest": {
+    "provider": "github",
+    "id": "897",
+    "url": "https://github.com/marzigo/marzigo/pull/897",
+    "state": "draft",
+    "isDraft": true,
+    "sourceBranch": "fix/approval-preview-people",
+    "title": "Old approvals no longer keep people's names, addresses and messages",
+    "updatedAt": "2026-12-28T19:08:21Z",
+    "mergedAt": null,
+    "closedAt": null
+  }
 }
 engineering-memory:metadata:end -->
 
@@ -70,5 +81,53 @@ No fixes recorded yet.
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
-Not created yet.
+## What changed
+
+A used approval is kept for good, with the preview the person saw. So a deleted contact's name, address and message text stayed readable in it.
+
+Now the daily cleanup removes them 30 days after the ask (D1422).
+
+- **Covered:** approvals of `outreach.*` and `contacts.*` tools, and of `schedule.create` and `schedule.watch` around one of them.
+- **What stays:** who said yes and when, the tool, the price and the number of people. The words the person typed with the yes also stay, as the record of consent.
+- **Other approvals:** their previews do not change.
+- **How:** the cleanup keeps a fixed list of fields (`packages/core/src/approvals/people.ts`). A field a tool adds later is removed until someone lists it.
+- **Timed jobs:** a job set for later than 30 days still runs. Its check reads the approval's hash, price and yes, and never the preview.
+- **Contact delete:** the list shown before the yes now says the preview loses these details after 30 days.
+
+No migration.
+
+## Before the release
+
+The first daily run in production cleans every used outreach and contact approval older than 30 days. It cannot be undone.
+
+## How to test
+
+CI runs the new tests:
+
+- `packages/core/test/approvals/people.test.ts`: which fields go and stay per tool, newer approvals and other tools unchanged, more rows than one round holds.
+- `packages/core/test/schedule.test.ts`: a timed send still passes its approval check after the cleanup.
+- The outreach and contacts tests in `apps/app/test/tools/`: the real previews of an email, a timed email, a direct message, a text, a call, a delete and a merge hold nobody after 30 days.
+
+## Screenshots
+
+None: no screen changed.
+
+## Follow-ups
+
+- A timed job keeps its own copy of the message text (`scheduled_job.args_json`) after it has run.
+- Used approvals of `email.send` and `social.reply` keep the address or text.
+
+Both are older than this change and have their own task.
+
+## Spec questions
+
+None.
+
+<!-- codesmith:footer -->
+---
+<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1801076900&installation_model_id=444514&pr_number=897&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F897&variant=show_it_working&signature=d2527b36ef6e01b30d6e918cd34ac9bef35bc420b2a0f4622ce61c71aee99b0b"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-light.svg"><img alt="Show it working" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark-3x.png" width="140" height="28"></picture></a>
+<sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/897?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
+
+<!-- codesmith:autofix:disabled -->
+<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->
