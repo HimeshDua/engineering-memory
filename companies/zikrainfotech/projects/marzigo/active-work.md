@@ -9,8 +9,8 @@
 - Branch: `feat/thecmo-363-privacy-warning`
 - Worktree: `/home/hems/Projects/marzigo/.worktrees/thecmo-363`
 - Change request: Not opened
-- Fixes recorded: 0
-- Updated: 2026-12-28T23:18:07.5144478+05:00
+- Fixes recorded: 6
+- Updated: 2026-12-28T23:26:10.6383458+05:00
 
 ## THECMO-357-STORAGE: Charge storage from the first GB
 
