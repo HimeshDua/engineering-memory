@@ -22,16 +22,6 @@
 - Fixes recorded: 0
 - Updated: 2026-12-28T22:10:45.8237128+05:00
 
-## RECONNECT-DEAD-ENDS: Every reconnect link reaches the account that needs it
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `fix/reconnect-dead-ends`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/reconnect-dead-ends`
-- Change request: github #890 (open): https://github.com/marzigo/marzigo/pull/890
-- Fixes recorded: 5
-- Updated: 2026-12-28T22:08:51.5551426+05:00
-
 ## THECMO-357-STORAGE: Charge storage from the first GB
 
 - Status: In Progress
