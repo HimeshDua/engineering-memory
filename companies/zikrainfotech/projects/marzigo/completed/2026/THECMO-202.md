@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.worktrees/thecmo-202-base-ui",
   "claimId": "00be6be8-6ddb-4151-9c20-87b1d990c7b6",
   "startedAt": "2026-12-07T19:53:43.4232919+05:00",
-  "updatedAt": "2026-12-07T21:54:07.2129753+05:00",
+  "updatedAt": "2026-12-28T23:19:30.5037062+05:00",
   "completedAt": "2026-12-07T21:54:07.2129753+05:00",
   "fixCount": 2,
   "relatedTaskIds": [],
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "642",
     "url": "https://github.com/marzigo/marzigo/pull/642",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "web/thecmo-202-base-ui-migration",
     "title": "THECMO-202: Migrate Frontend Components with Base UI",
-    "updatedAt": "2026-12-07T16:39:20Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-07T17:56:48Z",
+    "mergedAt": "2026-12-07T17:08:54Z",
+    "closedAt": "2026-12-07T17:08:54Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -77,6 +77,7 @@ Not established yet.
 - 2026-12-07T20:11:20.5660125+05:00 — packages/ui primitives moved to @base-ui/react 1.9.0 by four Codex workers; class token audit shows only state selector renames.,App call sites (60 files) moved to render, onClick and Base UI attributes by three Codex workers; radix-ui removed (cmdk keeps its own Radix dialog).,Logged D977 (Base UI migration) and D978 (agent skills). Added oklch-skill and stageshow skills at pinned commits.
 - 2026-12-07T21:53:48.9104534+05:00 — Work done; PR 642 open, ready, full-e2e, mergeable; owner merges when CI is green
 - 2026-12-07T21:54:07.2129753+05:00 — Task closed as completed: Owner marked done; PR 642 is ready and mergeable, owner merges when CI is green
+- 2026-12-28T23:19:30.5037062+05:00 — Change request state refreshed: open to merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
