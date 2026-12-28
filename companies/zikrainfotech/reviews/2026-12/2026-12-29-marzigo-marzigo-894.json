@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "repo": "marzigo/marzigo",
+  "number": 894,
+  "reviewedOn": "2026-12-29",
+  "rounds": 1,
+  "title": "Website: pages for every AI app, account, job and kind of business",
+  "url": "https://github.com/marzigo/marzigo/pull/894",
+  "author": {
+    "login": "khaja-samiuddin",
+    "name": ""
+  },
+  "verdict": "approve",
+  "findings": 3,
+  "posted": false
+}
