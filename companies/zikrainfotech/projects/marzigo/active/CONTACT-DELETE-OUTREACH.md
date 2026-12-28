@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/adoring-liskov-f66ab8",
   "claimId": "0c06669a-8eb3-4e28-9506-ebefb282372c",
   "startedAt": "2026-12-28T21:51:23.7850927+05:00",
-  "updatedAt": "2026-12-28T22:50:03.7768664+05:00",
+  "updatedAt": "2026-12-28T23:47:46.4533010+05:00",
   "completedAt": null,
   "fixCount": 6,
   "relatedTaskIds": [],
@@ -20,11 +20,11 @@
     "provider": "github",
     "id": "892",
     "url": "https://github.com/marzigo/marzigo/pull/892",
-    "state": "draft",
-    "isDraft": true,
+    "state": "open",
+    "isDraft": false,
     "sourceBranch": "fix/contact-delete-outreach",
     "title": "Deleting a contact also empties their outreach messages",
-    "updatedAt": "2026-12-28T17:48:41Z",
+    "updatedAt": "2026-12-28T18:38:42Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -77,6 +77,7 @@ contacts.delete removed the contact, identities, tags and timeline only. Outreac
 <!-- engineering-memory:verification:start -->
 - Typecheck and lint passed locally on the first version only. Review fixes were checked by reading. No tests ran locally: CI runs them on PR 892.
 - One independent read-only review by an Opus reviewer: seven findings, all fixed except the approved send preview kept in cmo-core, which is a follow-up.
+- CI check job (typecheck, lint, all tests, build) passed on PR 892 at 6b5601a22. The first CI run failed on one new test that never reached the changed code; it was replaced by a direct test of placeCall.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -85,6 +86,7 @@ contacts.delete removed the contact, identities, tags and timeline only. Outreac
 - 2026-12-28T21:51:24.7287271+05:00 — Unplanned: not tied to a project goal
 - 2026-12-28T21:52:56.0890079+05:00 — Task rebound: The desktop session may edit only its own worktree
 - 2026-12-28T22:50:03.7768664+05:00 — Draft PR 892 opened on the owner's yes. CI is running. Open: how long a used approval keeps its preview, and the Privacy policy wording in PR 883.
+- 2026-12-28T23:47:46.4533010+05:00 — PR 892 marked ready on the owner's yes. The owner approved the merge once every check is green. The approved previews follow in task APPROVAL-PREVIEW-PEOPLE.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -111,24 +113,17 @@ Deleting a contact now also removes that person's outreach messages (D1420), so 
 
 New tests cover a sent message, a waiting message, a watched reply, the merge and purge path, a delete during a send, the hourly job and the search index.
 
-Typecheck and lint passed on the first version of this branch. The review fixes after it were not checked locally, and no tests were run locally: CI runs them. One independent review was done, and its findings are fixed here except the approved preview below.
+No tests were run locally: CI runs them, and the check job passed on this branch. One independent review was done, and its findings are fixed here except the approved preview below.
 
 ## Known limits
 - An email already handed to the mailbox when the delete lands still goes out.
 - A "stop" sent by email after the delete is no longer read, because Marzigo stops reading that thread. A text STOP is still recorded by phone number.
 
 ## Follow-ups
-- A used approval keeps its preview for good. For a send, that shows up to three people with name, address and text. It is in the core database, outside this change.
+- A used approval keeps its preview for good, with names, addresses and message text. It is in the core database, outside this change. A separate pull request removes those details after 30 days.
 - The Privacy policy text can name what stays (pull request 883 owns that text).
 
 ## Spec questions
-- How long should the preview of a used approval be kept?
+None. The owner chose 30 days for the preview of a used approval, which the next pull request builds.
 
-<!-- codesmith:footer -->
----
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1801072121&installation_model_id=444514&pr_number=892&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F892&variant=prove_it_works&signature=a7db0c27a5ef3edb6b38a108bc7ffed15329383abadfc1a6edc3af6f5ef9a519"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-light.svg"><img alt="Prove it works" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark-3x.png" width="129" height="28"></picture></a>
-<sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/892?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
-
-<!-- codesmith:autofix:disabled -->
-<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->
