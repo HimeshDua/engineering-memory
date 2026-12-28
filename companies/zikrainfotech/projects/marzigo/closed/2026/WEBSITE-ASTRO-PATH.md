@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.worktrees/astro-site-path",
   "claimId": "7f2880ad-c8f0-4e55-8fef-7a97212f98a0",
   "startedAt": "2026-12-08T17:41:00.7207581+05:00",
-  "updatedAt": "2026-12-08T18:45:08.0284133+05:00",
+  "updatedAt": "2026-12-28T23:19:24.8334850+05:00",
   "completedAt": "2026-12-08T18:45:08.0284133+05:00",
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "649",
     "url": "https://github.com/marzigo/marzigo/pull/649",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "web/astro-site-path",
     "title": "Website build path: recommend Astro by default, build it from a coding app (D991)",
-    "updatedAt": "2026-12-08T13:09:58Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-08T18:17:01Z",
+    "mergedAt": "2026-12-08T18:13:08Z",
+    "closedAt": "2026-12-08T18:13:08Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -75,6 +75,7 @@ No fixes recorded yet.
 - 2026-12-08T17:41:00.7207581+05:00 — Task claimed.
 - 2026-12-08T17:50:50.3649035+05:00 — Committed c5232927e on web/astro-site-path (not pushed, no PR). Follow-up chips filed: site tool descriptions, setup map handoffs, form embed lead message. Next: chat-app path (site.setup base files, site.add_image, launch-grade site.check, site.write cap).
 - 2026-12-08T18:45:08.0284133+05:00 — Task closed as superseded: Moved into ticket THECMO-207 (Astro Build), which adopts PR 649 and links the child PRs.
+- 2026-12-28T23:19:24.8334850+05:00 — Change request state refreshed: draft to merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
