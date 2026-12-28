@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "EXACT-CONNECT-LINKS",
   "title": "Connect and reconnect links open the exact app, account and business",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "fix/exact-connect-links",
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/elastic-zhukovsky-bb1419",
   "claimId": "98d5bb48-bff7-4734-8704-f901ed20ca52",
   "startedAt": "2026-12-28T18:56:10.4241262+05:00",
-  "updatedAt": "2026-12-28T15:22:51Z",
-  "completedAt": null,
+  "updatedAt": "2026-12-28T15:24:24Z",
+  "completedAt": "2026-12-28T15:24:24Z",
   "fixCount": 2,
   "relatedTaskIds": [],
   "overlapDecision": "PRs 870 and 884 and the past records touch connect screens; none changes the addresses that emails and AI replies hand out",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "889",
     "url": "https://github.com/marzigo/marzigo/pull/889",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "fix/reconnect-links",
     "title": "Connect links open the right app, account and business",
-    "updatedAt": "2026-12-28T15:22:51Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-28T15:24:26Z",
+    "mergedAt": "2026-12-28T15:24:24Z",
+    "closedAt": "2026-12-28T15:24:24Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -86,6 +86,7 @@ Each place wrote its own address by hand and dropped the network, account or bus
 - 2026-12-28T19:24:43.0705444+05:00 — Change-request branch mismatch accepted: Local branch renamed before the first push so the pull request links to its session
 - 2026-12-28T19:52:58.5704592+05:00 — Handoff: PR 889 is at eb377e476 with main merged in, and the parent session reviewed it clean. Left: green checks, then the parent session merges. After screenshots are owed.
 - 2026-12-28T20:23:49.4440904+05:00 — The final review of the merge with PR 886 was clean. Not released. After screenshots are owed.
+- 2026-12-28T15:24:24Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
