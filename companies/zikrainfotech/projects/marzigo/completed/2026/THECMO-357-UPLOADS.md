@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-357-UPLOADS",
   "title": "File uploads in forms: file rules, API files, alert links, settings card",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "feat/thecmo-357-form-uploads",
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-357-uploads",
   "claimId": "a75108be-dd11-43d6-8391-f2ad9fbccf83",
   "startedAt": "2026-12-28T21:45:24.3313329+05:00",
-  "updatedAt": "2026-12-28T23:57:37.2040819+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-28T18:57:48Z",
+  "completedAt": "2026-12-28T18:57:48Z",
   "fixCount": 8,
   "relatedTaskIds": [],
   "overlapDecision": "Only finished historical records match by keyword. Checked by hand on 2026-12-28: no active record and no open pull request changes forms intake, storage billing or the rate card.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "896",
     "url": "https://github.com/marzigo/marzigo/pull/896",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "feat/thecmo-357-form-uploads",
     "title": "THECMO-357: File uploads in forms",
-    "updatedAt": "2026-12-28T18:43:27Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-28T18:57:50Z",
+    "mergedAt": "2026-12-28T18:57:48Z",
+    "closedAt": "2026-12-28T18:57:48Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -98,6 +98,7 @@ Not established yet.
 - 2026-12-28T22:58:41.9584142+05:00 — Rebased on main, 14 commits, not pushed. Pull request text is drafted. Waits for Himesh to approve the push. Before and after screenshots of the form page and pricing page are still owed.
 - 2026-12-28T23:11:28.4667093+05:00 — Himesh approved the draft: pushed, draft pull request 896 opened. A fresh review of the whole change is running.
 - 2026-12-28T23:50:14.8394484+05:00 — Himesh approved the merge when green. Before the next release a person tries several 30 MB leads at once on staging. Screenshots are still owed.
+- 2026-12-28T18:57:48Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
