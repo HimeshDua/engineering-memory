@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "reviewedOn": "2026-12-11",
+  "reviewedOn": "2026-12-28",
   "goals": [
     {
       "id": "G1",
@@ -18,9 +18,9 @@
     },
     {
       "id": "G3",
-      "outcome": "Improve the first business setup flow",
+      "outcome": "Improve the first business setup flow: a new owner's first chat finishes one real job",
       "why": "Setup is where a new business decides if Marzigo works for them",
-      "by": "2026-12-31", "rough": true, "window": "December",
+      "by": "2027-01-01", "rough": false,
       "status": "active"
     },
     {
@@ -28,7 +28,7 @@
       "outcome": "Move every Zernio call from API v1 to v2",
       "why": "v2 unlocks parking unused accounts for billing and is better overall; v1 ends 2027-03-07",
       "by": "2026-12-31", "rough": true, "window": "December",
-      "status": "active"
+      "status": "done"
     },
     {
       "id": "G5",
