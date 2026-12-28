@@ -3,7 +3,7 @@
   "repo": "marzigo/marzigo",
   "number": 883,
   "reviewedOn": "2026-12-28",
-  "rounds": 1,
+  "rounds": 2,
   "title": "Terms and Privacy drafts take the agreed review wording",
   "url": "https://github.com/marzigo/marzigo/pull/883",
   "author": {
@@ -11,6 +11,6 @@
     "name": ""
   },
   "verdict": "changes",
-  "findings": 14,
+  "findings": 2,
   "posted": false
 }
