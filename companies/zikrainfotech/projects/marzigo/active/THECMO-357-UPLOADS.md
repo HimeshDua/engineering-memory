@@ -11,9 +11,9 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-357-uploads",
   "claimId": "a75108be-dd11-43d6-8391-f2ad9fbccf83",
   "startedAt": "2026-12-28T21:45:24.3313329+05:00",
-  "updatedAt": "2026-12-28T22:39:01.6988619+05:00",
+  "updatedAt": "2026-12-28T22:58:41.9584142+05:00",
   "completedAt": null,
-  "fixCount": 4,
+  "fixCount": 7,
   "relatedTaskIds": [],
   "overlapDecision": "Only finished historical records match by keyword. Checked by hand on 2026-12-28: no active record and no open pull request changes forms intake, storage billing or the rate card.",
   "changeRequest": null
@@ -52,6 +52,9 @@ Not established yet.
 2. API posts can carry files under the same checks
 3. Lead emails link to the files, and forms.search returns them
 4. forms.create and forms.update take file_rules, and GET and PUT /api/forms/:id/files serve the settings card
+5. A lead is never lost to an empty file part, a removed file field or files switched off while a page was open; the visitor is told a file was not kept
+6. A lead sent again after its files were not saved gets a real second try
+7. Turning files off and on brings back the form own file questions
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -60,6 +63,8 @@ Not established yet.
 - packages/db core migration 0109_form_file_rules, to renumber at the rebase if main takes 0109 first
 - apps/public forms route and the RL_FORM_KEY rate limit; apps/app forms routes and tools
 - packages/catalog and packages/contracts forms contracts; skills/marzigo-forms 1.6.0
+- apps/web/src/pages/form-files-card.tsx: the File uploads card on the form page
+- Core migration is now 0110_form_file_rules, regenerated after main took 0109; same SQL
 <!-- engineering-memory:affected:end -->
 
 ## Verification performed
@@ -67,6 +72,8 @@ Not established yet.
 - Typecheck passed for core, db, catalog, app, public, jobs, web and the end-to-end tests, as reported by the build agent
 - Biome on the changed files: one warning, on an unchanged line; docs, skills build and contract compatibility checks passed, as reported by the build agent
 - No tests were run locally, by the owner rule; CI runs them after the push
+- Two independent Opus high reviews by reading; every finding fixed or written down, the last fix not reviewed again
+- No tests have run: they run in CI after the push. The last fix also has no typecheck yet
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -74,6 +81,7 @@ Not established yet.
 - 2026-12-28T21:45:24.3313329+05:00 — Task claimed.
 - 2026-12-28T21:45:25.2593688+05:00 — Unplanned: not tied to a project goal
 - 2026-12-28T22:39:01.6988619+05:00 — Server part committed locally in 8 commits, last 4b93a7bb0, not pushed. An independent review of it is running, and the File uploads settings card is being built.
+- 2026-12-28T22:58:41.9584142+05:00 — Rebased on main, 14 commits, not pushed. Pull request text is drafted. Waits for Himesh to approve the push. Before and after screenshots of the form page and pricing page are still owed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
