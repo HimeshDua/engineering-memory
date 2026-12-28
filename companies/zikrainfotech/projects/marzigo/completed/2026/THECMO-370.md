@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-370",
   "title": "Tag Manager connect button opens the Google Analytics page",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "fix/thecmo-370-tag-manager-connect",
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-370",
   "claimId": "99347b89-d135-4520-9520-5ed134bbdcef",
   "startedAt": "2026-12-28T18:41:05.3876367+05:00",
-  "updatedAt": "2026-12-28T19:25:24.2689314+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-28T14:25:48Z",
+  "completedAt": "2026-12-28T14:25:48Z",
   "fixCount": 3,
   "relatedTaskIds": [],
   "overlapDecision": "Different work: 356 is sign-in email sync, 870 is the failed-calls digest, 352 is the first chat; this task only changes where the Tag Manager tile connects",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "887",
     "url": "https://github.com/marzigo/marzigo/pull/887",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "fix/thecmo-370-tag-manager-connect",
     "title": "THECMO-370: Give Tag Manager its own connect screen",
-    "updatedAt": "2026-12-28T14:24:43Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-28T14:25:51Z",
+    "mergedAt": "2026-12-28T14:25:48Z",
+    "closedAt": "2026-12-28T14:25:48Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -76,6 +76,7 @@ The Tag Manager directory entry pointed at a section of the Google Analytics scr
 - 2026-12-28T18:41:05.3876367+05:00 — Task claimed.
 - 2026-12-28T18:41:06.4421272+05:00 — Unplanned: not tied to a project goal
 - 2026-12-28T18:49:53.6782396+05:00 — Committed locally as f88f281d1 on fix/thecmo-370-tag-manager-connect; not pushed, waits for Himesh's yes. Before and after screenshots owed.
+- 2026-12-28T14:25:48Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -108,7 +109,6 @@ Follow-ups: a "Check access" step for Tag Manager. The Catalog cards for retired
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1801058132&installation_model_id=444514&pr_number=887&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F887&variant=show_it_working&signature=f12df1ff2395c45efa5b37a674e671b8260e429077452055ed0a094e2614bb41"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-light.svg"><img alt="Show it working" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark-3x.png" width="140" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/887?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
