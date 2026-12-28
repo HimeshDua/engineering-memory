@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-357-storage",
   "claimId": "f8d6bbeb-2f60-4451-96f0-5c2e104e5e9a",
   "startedAt": "2026-12-28T21:45:06.8738499+05:00",
-  "updatedAt": "2026-12-28T23:11:30.5544698+05:00",
+  "updatedAt": "2026-12-28T23:48:19.8175782+05:00",
   "completedAt": null,
   "fixCount": 3,
   "relatedTaskIds": [],
@@ -20,11 +20,11 @@
     "provider": "github",
     "id": "895",
     "url": "https://github.com/marzigo/marzigo/pull/895",
-    "state": "draft",
-    "isDraft": true,
+    "state": "open",
+    "isDraft": false,
     "sourceBranch": "feat/thecmo-357-storage-pricing",
     "title": "THECMO-357: Charge storage from the first byte",
-    "updatedAt": "2026-12-28T17:54:43Z",
+    "updatedAt": "2026-12-28T18:38:51Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -78,6 +78,7 @@ One constant, BUSINESS_USAGE_ALLOWANCES library.storage, held two facts: where c
 - Independent review by a second model found no blocking problem; four wording points fixed
 - No tests were run locally, by the owner rule; CI runs them after the push
 - Pull request 895: typecheck, lint, tests and build passed in CI on the first run. Preview and end-to-end tests run only when it is marked ready.
+- Pull request 895 at 743eb8e78: typecheck, lint, unit tests, build, Preview, MCP Inspector and end-to-end tests all passed in CI on 2026-12-28.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -87,6 +88,7 @@ One constant, BUSINESS_USAGE_ALLOWANCES library.storage, held two facts: where c
 - 2026-12-28T22:01:06.0417162+05:00 — Committed on the branch, not pushed. Waits for the owner to approve the push and a draft pull request.
 - 2026-12-28T22:01:06.7718305+05:00 — Before release: customer email about the price, and a decision on library.import_gb, which pays one month up front.
 - 2026-12-28T22:55:22.3867649+05:00 — Himesh approved the draft: rebased on main, pushed, draft pull request 895 opened. CI runs the tests for the first time.
+- 2026-12-28T23:48:19.8175782+05:00 — Himesh approved the merge when green. Before the next release: email customers that storage is no longer free, and get the answer from Sami on the up-front month for cloud copies over 100 MB. Before and after screenshots are still owed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
