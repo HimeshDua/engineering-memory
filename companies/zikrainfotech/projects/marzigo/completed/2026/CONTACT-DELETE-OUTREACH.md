@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "CONTACT-DELETE-OUTREACH",
   "title": "Contact delete also removes the person's outreach messages",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "fix/contact-delete-outreach",
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/adoring-liskov-f66ab8",
   "claimId": "0c06669a-8eb3-4e28-9506-ebefb282372c",
   "startedAt": "2026-12-28T21:51:23.7850927+05:00",
-  "updatedAt": "2026-12-28T23:47:46.4533010+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-28T18:48:40Z",
+  "completedAt": "2026-12-28T18:48:40Z",
   "fixCount": 6,
   "relatedTaskIds": [],
   "overlapDecision": "PR 883 is legal text only, PR 599 is connect links, PR 891 is OpenAI ad events; none changes contact delete, merge or outreach storage",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "892",
     "url": "https://github.com/marzigo/marzigo/pull/892",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "fix/contact-delete-outreach",
     "title": "Deleting a contact also empties their outreach messages",
-    "updatedAt": "2026-12-28T18:38:42Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-28T18:48:41Z",
+    "mergedAt": "2026-12-28T18:48:40Z",
+    "closedAt": "2026-12-28T18:48:40Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -87,6 +87,7 @@ contacts.delete removed the contact, identities, tags and timeline only. Outreac
 - 2026-12-28T21:52:56.0890079+05:00 — Task rebound: The desktop session may edit only its own worktree
 - 2026-12-28T22:50:03.7768664+05:00 — Draft PR 892 opened on the owner's yes. CI is running. Open: how long a used approval keeps its preview, and the Privacy policy wording in PR 883.
 - 2026-12-28T23:47:46.4533010+05:00 — PR 892 marked ready on the owner's yes. The owner approved the merge once every check is green. The approved previews follow in task APPROVAL-PREVIEW-PEOPLE.
+- 2026-12-28T18:48:40Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
