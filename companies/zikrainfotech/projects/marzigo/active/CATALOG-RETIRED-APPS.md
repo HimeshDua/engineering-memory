@@ -11,20 +11,20 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/funny-northcutt-070173",
   "claimId": "1732afdf-d99f-47b2-a8f6-b2b7bd7dd370",
   "startedAt": "2026-12-28T18:58:40.6111849+05:00",
-  "updatedAt": "2026-12-28T19:13:52.9592645+05:00",
+  "updatedAt": "2026-12-28T14:31:50Z",
   "completedAt": null,
-  "fixCount": 3,
+  "fixCount": 6,
   "relatedTaskIds": [],
   "overlapDecision": "THECMO-370 gives Tag Manager its own screen; this fixes Catalog cards of retired apps.",
   "changeRequest": {
     "provider": "github",
     "id": "888",
     "url": "https://github.com/marzigo/marzigo/pull/888",
-    "state": "draft",
-    "isDraft": true,
+    "state": "open",
+    "isDraft": false,
     "sourceBranch": "fix/catalog-retired-apps",
     "title": "Catalog: stop offering apps that can't be connected",
-    "updatedAt": "2026-12-28T14:13:08Z",
+    "updatedAt": "2026-12-28T14:31:50Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -52,6 +52,7 @@ The Catalog built its cards from the platform ids in tool-platforms.ts, which ke
 <!-- engineering-memory:decisions:start -->
 - D1414: fold retired apps into their replacement's card in the web app; ids stay in tool-platforms.ts.
 - D1414: a business that still holds an account on a retired app keeps that card and its Connected or Reconnect state; Google Analytics and Search Console stay one card each.
+- Merge: the parent session merges PR 888 after its second review and a fully green run, on the owner's words in that chat.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -59,6 +60,9 @@ The Catalog built its cards from the platform ids in tool-platforms.ts, which ke
 1. Catalog cards: a retired app folds into its replacement's card; Google Docs, Sheets and Slides say "Not available right now" with no Connect.
 2. A retired app's own page links to its replacement, in place of Reconnect when that sign-in has ended.
 3. A retired app's card address waits for the accounts read, then redirects; a failed read shows Try again.
+4. An app whose Marzigo setup is missing (Tag Manager without its Google key) says "Not available right now" on its card and in tool details; the Catalog and the app page share one rule, setupMissing in app-targets.ts.
+5. An old card address redirects once, from an effect. The Navigate component went again on every render, so /app/catalog/gmail never settled (found by the first e2e run).
+6. A tool on an ended Google Docs, Sheets or Slides account offers no Reconnect; the Google Analytics and Search Console cards name the older sign-in while it works, as the tools do.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -71,6 +75,8 @@ The Catalog built its cards from the platform ids in tool-platforms.ts, which ke
 <!-- engineering-memory:verification:start -->
 - Typecheck passed for apps/web and tests; Biome passed on the 8 changed files; docs-entries check passed.
 - One independent read-only review; four findings fixed. No tests and no browser check run locally: CI runs them.
+- Second review round: five points fixed. Typecheck (apps/web, tests), Biome and docs-entries passed again. The redirect loop was reproduced and the fix confirmed in a small local probe page with the same router version.
+- First e2e run failed on the redirect test (1 of 141); the fix and new e2e cases are in commit 744a7a837.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -79,6 +85,7 @@ The Catalog built its cards from the platform ids in tool-platforms.ts, which ke
 - 2026-12-28T18:58:41.7072275+05:00 — Unplanned: not tied to a project goal
 - 2026-12-28T19:00:00.4934049+05:00 — Task rebound: The session worktree is the working copy; the planned path was never created.
 - 2026-12-28T19:13:52.9592645+05:00 — PR 888 opened as a draft. Next: check job green, mark ready, every check green. Merge waits for Himesh. Before and after screenshots owed.
+- 2026-12-28T19:32:21.4709729+05:00 — Pushed 744a7a837 with origin/main merged in. Next: every check green, then the parent session merges. Before and after screenshots owed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -95,13 +102,14 @@ The Catalog built its cards from the app ids in `tool-platforms.ts`. That file k
 - **Google Docs, Sheets and Slides have no replacement.** Their cards and tool details say "Not available right now" and offer no Connect.
 - **A retired app's own page** links to its replacement ("Go to Google account"). When the sign-in there has ended, that link takes the place of Reconnect, because the server refuses to connect a retired app again (D847).
 - **Accounts still held keep working.** A business with Gmail connected keeps the Gmail card and its Connected or Reconnect state. Google Analytics and Search Console have two sign-ins and one card each; it shows the account the tools use.
+- **An app whose Marzigo setup is missing** also says "Not available right now", on its card and in its tools' details. The Catalog and the app's Connections page now ask the same rule (`setupMissing`). This covers Tag Manager while its Google key is missing (#887).
 - No id left `tool-platforms.ts`, and nothing changed on the server.
 
 ## How to test
-- CI runs the unit tests (`catalog-view`, `skills-view`) and `tests/catalog`. They cover a replaced app, an app with no replacement, an ordinary app, and accounts still held.
+- CI runs the unit tests (`catalog-view`, `skills-view`) and `tests/catalog`. They cover a replaced app, an app with no replacement, an ordinary app, accounts still held, an app whose setup is missing, and an accounts read that fails.
 - By hand: open `/app/catalog/gmail`. It opens the Google account card. Open `/app/catalog/google-docs`. It says "Not available right now" and has no Connect button.
 
-One independent read-only review ran before the commit. Its four findings are fixed.
+Two independent reviews ran. Their findings are fixed. The first e2e run also found a real bug: an old card address such as `/app/catalog/gmail` redirected again on every render, so the page never settled. It now redirects once.
 
 Checked locally: typecheck for the web app and the e2e tests, Biome on the changed files, and the docs check. No tests and no browser check were run locally.
 
@@ -109,16 +117,9 @@ Screenshots: owed.
 
 Follow-ups:
 - The Reddit card says "Coming soon", while Connections says it is not available right now.
-- The Catalog still shows Connect for an app whose Marzigo setup is missing, such as Tag Manager without its key. PR 887 covers Tag Manager's own page.
+- Where Slack's own key is missing, Slack's Connections page still offers Connect, so its Catalog card does too.
 - On the Connections home and an account's own page, an ended Gmail, Outlook, Google Calendar or Google Drive account still shows Reconnect, and the server refuses it.
 
 Spec questions: none.
 
-<!-- codesmith:footer -->
----
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1801059188&installation_model_id=444514&pr_number=888&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F888&variant=prove_it_works&signature=a1d3f73c5555dae8e7f1bdace3872618f53a6434626ef0e8d442bc8e8f4f283d"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-light.svg"><img alt="Prove it works" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark-3x.png" width="129" height="28"></picture></a>
-<sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/888?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
-
-<!-- codesmith:autofix:disabled -->
-<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->

@@ -9,8 +9,8 @@
 - Branch: `fix/catalog-retired-apps`
 - Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/funny-northcutt-070173`
 - Change request: github #888 (open): https://github.com/marzigo/marzigo/pull/888
-- Fixes recorded: 3
-- Updated: 2026-12-28T14:25:07Z
+- Fixes recorded: 6
+- Updated: 2026-12-28T14:31:50Z
 
 ## EXACT-CONNECT-LINKS: Connect and reconnect links open the exact app, account and business
 
