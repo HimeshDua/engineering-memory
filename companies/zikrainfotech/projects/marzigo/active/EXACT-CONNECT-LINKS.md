@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/elastic-zhukovsky-bb1419",
   "claimId": "98d5bb48-bff7-4734-8704-f901ed20ca52",
   "startedAt": "2026-12-28T18:56:10.4241262+05:00",
-  "updatedAt": "2026-12-28T14:50:34Z",
+  "updatedAt": "2026-12-28T19:52:58.5704592+05:00",
   "completedAt": null,
   "fixCount": 2,
   "relatedTaskIds": [],
@@ -40,12 +40,12 @@ Connect links in emails and AI replies now open the exact app, account and busin
 
 ## Problem
 <!-- engineering-memory:problem:start -->
-Not recorded yet.
+Connect and reconnect links in emails and AI replies opened a page with every network, sometimes in the wrong business of an owner who has two. Some pointed at retired Gmail and Google Calendar screens, and a link with only the network connected a second account and left the ended one as it was.
 <!-- engineering-memory:problem:end -->
 
 ## Root cause
 <!-- engineering-memory:root-cause:start -->
-Not established yet.
+Each place wrote its own address by hand and dropped the network, account or business it already knew. The connect screen also treated a named account that the business does not hold as a request for a new sign-in.
 <!-- engineering-memory:root-cause:end -->
 
 ## Decisions
@@ -61,7 +61,11 @@ Not established yet.
 
 ## Affected behavior and files
 <!-- engineering-memory:affected:start -->
-- None recorded.
+- Link builders: packages/core/src/connections/reconnect.ts, packages/core/src/tools/connections.ts, apps/app/src/apps/connect-path.ts
+- Emails: packages/core/src/alerts/connections.ts and packages/core/src/notify/notifier.ts
+- AI replies: social, inbox, listing, store, ads, calendar, drive, mail and app tools in apps/app/src and packages/core/src
+- Web app: the social connect screen, the account page and the older Google address in apps/web/src
+- Decision D1415 in docs/decisions/D1415.md, which changes two links of D1412
 <!-- engineering-memory:affected:end -->
 
 ## Verification performed
@@ -79,6 +83,7 @@ Not established yet.
 - 2026-12-28T19:17:18.0311695+05:00 — Emails, AI replies and the failed app sign-in return now open the exact app, account and business; three local commits, not pushed.,Checks run: typecheck of core, adapters, app and web with tests, Biome on changed files, docs entries check. No tests run locally, CI runs them.
 - 2026-12-28T19:19:12.6900608+05:00 — Decision id moved to D1415 (D1414 went to the Catalog fix) and the local branch renamed to fix/reconnect-links before the first push.,PR 599 checked: its shell fix is already in main, so nothing repeats or conflicts.
 - 2026-12-28T19:24:43.0705444+05:00 — Change-request branch mismatch accepted: Local branch renamed before the first push so the pull request links to its session
+- 2026-12-28T19:52:58.5704592+05:00 — Handoff: PR 889 is at eb377e476 with main merged in, and the parent session reviewed it clean. Left: green checks, then the parent session merges. After screenshots are owed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
