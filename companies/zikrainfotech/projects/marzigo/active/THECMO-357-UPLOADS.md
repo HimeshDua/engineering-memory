@@ -5,18 +5,29 @@
   "projectId": "marzigo",
   "taskId": "THECMO-357-UPLOADS",
   "title": "File uploads in forms: file rules, API files, alert links, settings card",
-  "status": "in_progress",
+  "status": "change_open",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "feat/thecmo-357-form-uploads",
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-357-uploads",
   "claimId": "a75108be-dd11-43d6-8391-f2ad9fbccf83",
   "startedAt": "2026-12-28T21:45:24.3313329+05:00",
-  "updatedAt": "2026-12-28T22:58:41.9584142+05:00",
+  "updatedAt": "2026-12-28T23:11:28.4667093+05:00",
   "completedAt": null,
   "fixCount": 7,
   "relatedTaskIds": [],
   "overlapDecision": "Only finished historical records match by keyword. Checked by hand on 2026-12-28: no active record and no open pull request changes forms intake, storage billing or the rate card.",
-  "changeRequest": null
+  "changeRequest": {
+    "provider": "github",
+    "id": "896",
+    "url": "https://github.com/marzigo/marzigo/pull/896",
+    "state": "draft",
+    "isDraft": true,
+    "sourceBranch": "feat/thecmo-357-form-uploads",
+    "title": "THECMO-357: File uploads in forms",
+    "updatedAt": "2026-12-28T18:11:09Z",
+    "mergedAt": null,
+    "closedAt": null
+  }
 }
 engineering-memory:metadata:end -->
 
@@ -82,9 +93,48 @@ Not established yet.
 - 2026-12-28T21:45:25.2593688+05:00 — Unplanned: not tied to a project goal
 - 2026-12-28T22:39:01.6988619+05:00 — Server part committed locally in 8 commits, last 4b93a7bb0, not pushed. An independent review of it is running, and the File uploads settings card is being built.
 - 2026-12-28T22:58:41.9584142+05:00 — Rebased on main, 14 commits, not pushed. Pull request text is drafted. Waits for Himesh to approve the push. Before and after screenshots of the form page and pricing page are still owed.
+- 2026-12-28T23:11:28.4667093+05:00 — Himesh approved the draft: pushed, draft pull request 896 opened. A fresh review of the whole change is running.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
-Not created yet.
+## What changed
+
+A form can take photos, PDF, drawings (DWG, DXF) and ZIP files, with more than one file per lead (D1419, asked by Sami).
+
+- **Every way in:** the hosted form, the embedded form, and a business's own website that posts to Marzigo with its API key.
+- **Settings per form:** the AI picks the kinds and sizes when it makes a form. The owner can change them on the form's page, in the new File uploads card.
+- **Sizes:** 10 MB a file and 30 MB a lead by default. Each size can be 1 to 30 MB, with 10 files a lead at most.
+- **Private:** files are stored in the Library, show with the lead, and the lead email links to each one. The link asks for a sign-in.
+- **Clear errors:** the page checks kind, size and count before it sends, names the file, and keeps the answers.
+- **No lead is lost to a limit:** a visitor has 100 MB a day and a business 2 GB a day. Past that, or with full storage, the lead is saved without its files, and the visitor and the owner are told.
+- **AI and owner at the same time:** a save on the card is refused when the AI changed the form after the card was opened. The picks stay on screen.
+
+Files count towards the business's storage.
+
+Migration `0110_form_file_rules`: one new table and one new column on `form`. Nothing is removed.
+
+## How to test
+
+1. Open a form in Forms. Turn on File uploads, pick Drawings, press Save.
+2. Open the form's link and send a DWG file with a photo. Both show with the lead and in the lead email.
+3. Send a file of the wrong kind. The page names it and keeps the answers.
+4. Post a form with a file from a script, with an API key. The reply says if a file was not saved.
+
+## Before the release
+
+- **A person tries large posts on staging:** several 30 MB leads at once. A Worker has 128 MB of memory, and one lead uses about 60 MB at worst.
+
+## Follow-ups
+
+- A sweep for files left behind when a Worker stops in the middle of a save.
+- 2 GB a day of files can fill 5 GB in three days. The limit is one constant, `FORM_FILE_LIMITS`.
+
+<!-- codesmith:footer -->
+---
+<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1801073468&installation_model_id=444514&pr_number=896&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F896&variant=prove_it_works&signature=056bc2688acc69b8a98e4cd08927497bf766325008a758da83d0205cadaf576c"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-light.svg"><img alt="Prove it works" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark-3x.png" width="129" height="28"></picture></a>
+<sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/896?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
+
+<!-- codesmith:autofix:disabled -->
+<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->
