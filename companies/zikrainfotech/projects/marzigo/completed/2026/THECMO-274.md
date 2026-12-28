@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/landing-medspa",
   "claimId": "201a9b56-8f61-45be-b252-3cd52e478271",
   "startedAt": "2026-12-16T16:10:46.2310115+05:00",
-  "updatedAt": "2026-12-16T17:40:19.5647997+05:00",
+  "updatedAt": "2026-12-28T23:19:10.2051443+05:00",
   "completedAt": "2026-12-16T17:40:19.5647997+05:00",
   "fixCount": 6,
   "relatedTaskIds": [],
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "773",
     "url": "https://github.com/marzigo/marzigo/pull/773",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "feat/landing-medspa-examples",
     "title": "THECMO-274: Landing page shows a med spa example instead of the bakery",
-    "updatedAt": "2026-12-16T12:35:12Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-16T12:35:53Z",
+    "mergedAt": "2026-12-16T12:35:51Z",
+    "closedAt": "2026-12-16T12:35:51Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -108,6 +108,7 @@ Examples were added section by section using the four repo fixture businesses, w
 - 2026-12-16T17:39:51.8587230+05:00 — Handoff: Himesh asked to close the task as completed. PR 773 open, all checks green, merge state clean, not merged (Himesh merges). Open: film line Four owners ask in plain words waits on what the film shows. Local leftovers: backup/landing-medspa-trailers branch and the www dev server on 4374.
 - 2026-12-16T17:40:08.6973644+05:00 — Correction: PR 773 was merged by Himesh at 2026-12-16 12:35 UTC (merge commit 631c64a3d), all checks green. The previous entry saying not merged is wrong.
 - 2026-12-16T17:40:19.5647997+05:00 — Task closed as completed: PR 773 merged with all checks green; public site follows Larkspur Med Spa.
+- 2026-12-28T23:19:10.2051443+05:00 — Change request state refreshed: open to merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
