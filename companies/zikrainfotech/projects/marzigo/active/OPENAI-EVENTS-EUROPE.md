@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/stoic-jennings-758b2d",
   "claimId": "73a52c87-9844-4c83-b822-e27002aff40b",
   "startedAt": "2026-12-28T21:32:17.9129121+05:00",
-  "updatedAt": "2026-12-28T22:19:24.6349072+05:00",
+  "updatedAt": "2026-12-28T22:39:36.7537010+05:00",
   "completedAt": null,
   "fixCount": 3,
   "relatedTaskIds": [],
@@ -20,11 +20,11 @@
     "provider": "github",
     "id": "891",
     "url": "https://github.com/marzigo/marzigo/pull/891",
-    "state": "draft",
-    "isDraft": true,
+    "state": "open",
+    "isDraft": false,
     "sourceBranch": "fix/openai-events-europe",
     "title": "OpenAI gets no ad event for a sign-up from Europe or by staff (D1417)",
-    "updatedAt": "2026-12-28T16:48:56Z",
+    "updatedAt": "2026-12-28T17:34:52Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -86,6 +86,8 @@ D1304 added the Europe and staff rule for Meta only and left OpenAI's events unc
 - 2026-12-28T21:36:28.3033930+05:00 — Built on fix/openai-events-europe, not pushed; independent Opus review running. Finding for later: the landing page still loads OpenAI's script in European time zones with consent off
 - 2026-12-28T21:39:13.8878561+05:00 — Handoff: committed locally as 6bb171b7f on fix/openai-events-europe; not pushed, no PR; Himesh must approve the push and draft PR, then CI runs the tests
 - 2026-12-28T21:49:14.8438822+05:00 — Himesh approved the push and draft PR; PR 891 open as a draft at 6bb171b7f, check job running; not approved for ready or merge
+- 2026-12-28T22:26:18.9505795+05:00 — Himesh approved ready; PR 891 marked ready at 6bb171b7f, full CI run 52347257050 in progress; not approved for merge
+- 2026-12-28T22:39:36.7537010+05:00 — Himesh approved the merge of PR 891 when every check is green; full CI run 52347257050 not finished when this was written
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
