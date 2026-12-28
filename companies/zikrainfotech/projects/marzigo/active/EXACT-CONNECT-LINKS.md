@@ -11,9 +11,9 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/elastic-zhukovsky-bb1419",
   "claimId": "98d5bb48-bff7-4734-8704-f901ed20ca52",
   "startedAt": "2026-12-28T18:56:10.4241262+05:00",
-  "updatedAt": "2026-12-28T19:24:51.4080696+05:00",
+  "updatedAt": "2026-12-28T14:38:57Z",
   "completedAt": null,
-  "fixCount": 1,
+  "fixCount": 2,
   "relatedTaskIds": [],
   "overlapDecision": "PRs 870 and 884 and the past records touch connect screens; none changes the addresses that emails and AI replies hand out",
   "changeRequest": {
@@ -24,7 +24,7 @@
     "isDraft": true,
     "sourceBranch": "fix/reconnect-links",
     "title": "Connect links open the right app, account and business",
-    "updatedAt": "2026-12-28T14:24:23Z",
+    "updatedAt": "2026-12-28T14:38:57Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -56,6 +56,7 @@ Not established yet.
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
 1. Emails open the account to connect again in the business that holds it, and the GitHub email names the business.,AI replies and the check before each tool name the network, and the account when one needs a new sign-in.,A failed app sign-in with an unreadable state opens the neutral result screen, and the ad accounts link scrolls to its card.
+2. A link to an account the business does not hold says so and shows a Connect button; before, the page showed an endless spinner.,Wix and Klaviyo links open their own app pages; before, they opened Wix Blog and Klaviyo events, whose tiles use the same network names.,A catalog whose saved Meta account is gone starts a new Meta ads sign-in only when no Meta account is held.,An older email link to an app that was connected again points to the connected accounts, and the older Google address keeps the business.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -66,6 +67,7 @@ Not established yet.
 ## Verification performed
 <!-- engineering-memory:verification:start -->
 - Typecheck passed for core, adapters, app, web and the e2e tests; Biome has no errors on the changed files. No tests run locally.,One independent read-only review: six findings, four fixed (a stale test, a link to an account the business does not hold, the trending sounds link, retired app links), one listed as a follow-up in PR 889, one left as old low-impact behavior.
+- Second review by the parent session, two parts, nine points: eight fixed, one kept as a follow-up in PR 889. Typecheck and Biome pass on the changed files; CI runs the tests.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -86,8 +88,10 @@ Connect and reconnect links now open the exact place that needs the owner (D1415
 - **Emails:** the "connect again" email and the GitHub "Pick repositories" email open the account's own page, in the business that holds it. Nothing points at the retired Gmail, Calendar, Drive or Outlook screens.
 - **AI replies:** a refusal names the network, and the account when one needs a new sign-in. This covers social, inbox, listings, store, ads, calendar, drive, mail and app tools, and the check that runs before any tool.
 - **Failed app sign-in:** a return whose state cannot be read opens the neutral result screen, never the old Gmail page.
-- **Account not in this business:** a link to an account that was disconnected, or that another business holds, starts nothing and shows the Connect button. Before, it started a sign-in for a new account.
-- **Ad accounts link:** `#ad-accounts` scrolls to its card once the accounts have loaded.
+- **Account not in this business:** a link to an account that was disconnected, or that another business holds, starts nothing. The page says the account is not connected to this business and shows the Connect button. Before, it started a sign-in for a new account.
+- **App connected again:** an app signed in again gets a new account page, so an older email link opens a page that says so and points to the connected accounts.
+- **Ad accounts link:** `#ad-accounts` scrolls to its card once the accounts have loaded, below the phone's header.
+- **Older Google address:** `/connections/google` keeps the business the link names.
 
 A link stays general where the code does not know the network, such as "Connect an Instagram or TikTok account".
 
@@ -96,6 +100,7 @@ A link stays general where the code does not know the network, such as "Connect 
 2. Ask your AI for local results on a Google Business Profile account that needs a new sign-in. The link signs in to that account again and adds no second one.
 3. Open `/connect/composio/return?status=success`. It says "The app is not connected", with a button back to Connections.
 4. Open `/app/connections/social#ad-accounts`. The page opens at the Ad accounts card.
+5. Open `/app/connections/social?network=instagram&account=conn_gone`. The page says the account is not connected, and nothing starts until you click Connect Instagram.
 
 Tests: reconnect addresses for a social account, an app and an owner with two businesses, the GitHub email address, the unreadable sign-in return, the check before each tool, and the ad accounts scroll.
 
@@ -104,15 +109,11 @@ Checked locally: typecheck of the four packages and the e2e tests, and Biome on 
 ## Follow-ups
 - When a network itself refuses a stored sign-in, the reply still opens the social accounts page with no network or account (`packages/adapters/zernio/client.ts`).
 - Refusals on `/v1`, in timed job emails and from tools outside the posting supplier do not name the business yet.
+- The Shopify links in `packages/core/src/store/grants.ts` do not name the store.
+- `marzigo_start` can list an account that was already disconnected for unpaid days. This is older behavior, and the link opens a page that says the account is not connected.
+- Screenshots of the changed pages: owed.
 
 ## Spec questions
 None.
 
-<!-- codesmith:footer -->
----
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1801059863&installation_model_id=444514&pr_number=889&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F889&variant=show_it_working&signature=1a268c97cd82f43eab390668e783d64970fc238ea1b4adf2f19d84e70c0e5ba3"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-light.svg"><img alt="Show it working" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark-3x.png" width="140" height="28"></picture></a>
-<sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/889?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
-
-<!-- codesmith:autofix:disabled -->
-<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->
