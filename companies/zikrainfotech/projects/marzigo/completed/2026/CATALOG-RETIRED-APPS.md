@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "CATALOG-RETIRED-APPS",
   "title": "Catalog cards of retired apps offer no dead Connect button",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "fix/catalog-retired-apps",
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/funny-northcutt-070173",
   "claimId": "1732afdf-d99f-47b2-a8f6-b2b7bd7dd370",
   "startedAt": "2026-12-28T18:58:40.6111849+05:00",
-  "updatedAt": "2026-12-28T14:45:20Z",
-  "completedAt": null,
+  "updatedAt": "2026-12-28T14:46:26Z",
+  "completedAt": "2026-12-28T14:46:26Z",
   "fixCount": 6,
   "relatedTaskIds": [],
   "overlapDecision": "THECMO-370 gives Tag Manager its own screen; this fixes Catalog cards of retired apps.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "888",
     "url": "https://github.com/marzigo/marzigo/pull/888",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "fix/catalog-retired-apps",
     "title": "Catalog: stop offering apps that can't be connected",
-    "updatedAt": "2026-12-28T14:45:20Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-28T14:46:29Z",
+    "mergedAt": "2026-12-28T14:46:26Z",
+    "closedAt": "2026-12-28T14:46:26Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -78,6 +78,7 @@ The Catalog built its cards from the platform ids in tool-platforms.ts, which ke
 - Second review round: five points fixed. Typecheck (apps/web, tests), Biome and docs-entries passed again. The redirect loop was reproduced and the fix confirmed in a small local probe page with the same router version.
 - First e2e run failed on the redirect test (1 of 141); the fix and new e2e cases are in commit 744a7a837.
 - CI on 744a7a837: check job, Preview, MCP Inspector and e2e all pass (224 passed, 9 skipped), the redirect, missing setup and failed accounts read tests included.
+- Trace of the failed run 52312964106: the address stayed on /app/catalog/gmail for the full 15 seconds, on both attempts. It does not record what was on screen, so it does not settle the cause alone. The cause (a redirect on every render) comes from the local probe; the passing e2e test that reads the real accounts makes a held Gmail account very unlikely.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -88,6 +89,8 @@ The Catalog built its cards from the platform ids in tool-platforms.ts, which ke
 - 2026-12-28T19:13:52.9592645+05:00 — PR 888 opened as a draft. Next: check job green, mark ready, every check green. Merge waits for Himesh. Before and after screenshots owed.
 - 2026-12-28T19:32:21.4709729+05:00 — Pushed 744a7a837 with origin/main merged in. Next: every check green, then the parent session merges. Before and after screenshots owed.
 - 2026-12-28T19:46:15.8538846+05:00 — Every check is green on 744a7a837. Next: the parent session reviews the new commits and merges. Before and after screenshots owed.
+- 2026-12-28T19:50:03.4450646+05:00 — PR 888 merged to main as 49fc4e29a on 2026-12-28 14:46 UTC by the parent session, with every check green on 744a7a837. Not released. Before and after screenshots owed.
+- 2026-12-28T14:46:26Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
