@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-356",
   "title": "Keep a person's Marzigo email up to date when their Google address changes",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "fix/thecmo-356-google-email-change",
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-356",
   "claimId": "44ee3252-4d22-4a81-9be2-058281e4ab30",
   "startedAt": "2026-12-28T17:37:48.1934054+05:00",
-  "updatedAt": "2026-12-28T18:43:46.5715288+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-28T13:48:21Z",
+  "completedAt": "2026-12-28T13:48:21Z",
   "fixCount": 3,
   "relatedTaskIds": [],
   "overlapDecision": "All matches are finished tasks that share keywords only; none changes the stored email of an existing person at Google sign-in (MARZIGO-STAGING-SIGNUP-SUMMIT only added a sign-up domain)",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "885",
     "url": "https://github.com/marzigo/marzigo/pull/885",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "fix/thecmo-356-google-email-change",
     "title": "THECMO-356: Keep a person's email in step with their Google address",
-    "updatedAt": "2026-12-28T13:27:12Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-28T13:48:23Z",
+    "mergedAt": "2026-12-28T13:48:21Z",
+    "closedAt": "2026-12-28T13:48:21Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -78,6 +78,7 @@ Google keeps one id per account when its address changes; Better Auth finds the 
 - 2026-12-28T17:37:49.2191741+05:00 — Unplanned: not tied to a project goal
 - 2026-12-28T18:05:17.2071575+05:00 — Handoff: committed on fix/thecmo-356-google-email-change, not pushed; waiting for the owner's yes to push and open a draft PR.
 - 2026-12-28T18:13:21.9322556+05:00 — Ticket THECMO-356 (bug, high, assigned to Himesh): https://projects.z360.cloud/zikra-infotech/projects/9ed2d056-0047-47ab-8a68-5bacdf98389d/issues/1b31daff-6c0e-4ab5-bb92-34af3edccdab,Pushed and opened as draft PR 885; the owner asked to review it with a sub-agent, fix findings and merge when every check is green
+- 2026-12-28T13:48:21Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -110,7 +111,6 @@ No screens changed. Follow-ups: the email on the Stripe customer record keeps th
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1801055561&installation_model_id=444514&pr_number=885&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F885&variant=show_it_working&signature=639a7c9e3c07ff8d1b4e54571e0765f589511a0c2ea7bd6de46a6e2bb75a0c3b"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-light.svg"><img alt="Show it working" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark-3x.png" width="140" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/885?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
