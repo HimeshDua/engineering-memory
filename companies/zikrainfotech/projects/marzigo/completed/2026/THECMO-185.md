@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/cloudflare-connect",
   "claimId": "9891f9e3-1bf4-40b3-b152-0756b8e0fdb1",
   "startedAt": "2026-12-03T15:23:16.9591335+05:00",
-  "updatedAt": "2026-12-04T23:06:12.5371570+05:00",
+  "updatedAt": "2026-12-28T23:19:44.2625280+05:00",
   "completedAt": "2026-12-04T23:06:12.5371570+05:00",
   "fixCount": 1,
   "relatedTaskIds": [],
@@ -20,7 +20,7 @@
     "provider": "github",
     "id": "574",
     "url": "https://github.com/marzigo/marzigo/pull/574",
-    "state": "draft",
+    "state": "closed",
     "isDraft": true,
     "sourceBranch": "cloudflare/connect",
     "title": "(Umbrella) Cloudflare: own connection by sign-in or API token, cloudflare.accounts and cloudflare.run (D919, THECMO-185) (Umbrella)",
@@ -95,6 +95,7 @@ Not established yet.
 - 2026-12-04T17:07:28.8023027+05:00 — Handoff: code complete and merged (585, 586, 587, 604, 615, 618); umbrella PR 574 and origin/cloudflare/connect stay open. Local Cloudflare worktrees and branches removed (all were pushed). Next: the next production release turns on sign-in at marzigo.com, then sign in once there. Open owner decisions: per-site allowlist and read-only by default.
 - 2026-12-04T22:53:36.7814961+05:00 — Released v0.2.77 to production (release run 47379254672, 100 percent at 17:08 UTC) with release notes on the tag and a GitHub release; it carries the production Cloudflare client id plus PRs 616, 617, 619, 620 and 621.,Owner connected Cloudflare on production for Summit EHR through the sign-in (all 11 scopes); it reaches the whole Z360 Cloudflare account, 33 zones, so the per-site allowlist decision stays open.
 - 2026-12-04T23:06:12.5371570+05:00 — Task closed as completed: Split PRs 585, 586, 587 merged plus client id PRs 615, 618; released to production in v0.2.77 on 2026-12-04.
+- 2026-12-28T23:19:44.2625280+05:00 — Change request state refreshed: draft to closed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
