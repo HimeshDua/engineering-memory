@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-356",
   "claimId": "44ee3252-4d22-4a81-9be2-058281e4ab30",
   "startedAt": "2026-12-28T17:37:48.1934054+05:00",
-  "updatedAt": "2026-12-28T18:13:26.3442261+05:00",
+  "updatedAt": "2026-12-28T18:13:55.8026317+05:00",
   "completedAt": null,
   "fixCount": 2,
   "relatedTaskIds": [],
@@ -62,7 +62,7 @@ Google keeps one id per account when its address changes; Better Auth finds the 
 
 ## Affected behavior and files
 <!-- engineering-memory:affected:start -->
-- None recorded.
+- Behavior: Google sign-in for a known account, accepting an invite (web and /api/my-invitations/accept), alert recipient lists, invites waiting at the old address. Files: packages/core/src/auth/store.ts, packages/core/src/auth/auth.ts, apps/app/test/auth/google-sign-in.test.ts, docs/decisions/D1411.md, the progress line and the release note.
 <!-- engineering-memory:affected:end -->
 
 ## Verification performed
