@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/first-report-card",
   "claimId": "6d66f988-c3b0-45b4-9cb6-b11a4ac5d95e",
   "startedAt": "2026-12-02T19:42:47.6305564+05:00",
-  "updatedAt": "2026-12-02T20:25:56.0856954+05:00",
+  "updatedAt": "2026-12-28T23:19:52.5242967+05:00",
   "completedAt": "2026-12-02T20:25:56.0856954+05:00",
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "556",
     "url": "https://github.com/marzigo/marzigo/pull/556",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "home/first-report-card",
     "title": "Home: hide the first report card once the Library has newer items",
-    "updatedAt": "2026-12-02T15:17:14Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-03T11:57:01Z",
+    "mergedAt": "2026-12-03T11:41:33Z",
+    "closedAt": "2026-12-03T11:41:34Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -75,6 +75,7 @@ No fixes recorded yet.
 - 2026-12-02T19:58:22.1633461+05:00 — Reviewer agent found no correctness gaps.,Before and after shots taken locally with seeded test data on Juniper Street Bakery; seeds removed, main checkout restored.,After screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-30\MARZIGO-FIRST-REPORT-CARD-after.png,Draft PR 556 opened.
 - 2026-12-02T20:17:34.6826393+05:00 — Codex gpt-6.2-astra xhigh review pass 1 found 3 real P3 issues (stale run hiding its own card, two-read race, weak e2e step); fixed with one SQL statement for done or failed rows and an API check in e2e.,Codex gpt-6.2-astra xhigh review pass 2 found 1 real P2 (unlinked item of a run the sweep closed as failed); fixed by counting only items made after finished_at, mutation-checked.,Checks: core first-report tests 76 pass, app route tests 17 pass, core and app typecheck, Biome, local e2e tests/home/first-report.e2e.ts 3 pass.,Screenshots added to the PR body from branch pr-assets/556; PR 556 pushed at 334dccd3 and ready for review.
 - 2026-12-02T20:25:56.0856954+05:00 — Task closed as superseded: Renamed to THECMO-188 (the real ticket)
+- 2026-12-28T23:19:52.5242967+05:00 — Change request state refreshed: open to merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
