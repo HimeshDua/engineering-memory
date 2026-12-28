@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/perf-speed-sprint",
   "claimId": "45a83eb4-1920-4faf-8cd4-42a9f8f0bc68",
   "startedAt": "2026-12-03T14:51:40.1687112+05:00",
-  "updatedAt": "2026-12-04T23:06:06.2496946+05:00",
+  "updatedAt": "2026-12-28T23:19:47.0302511+05:00",
   "completedAt": "2026-12-04T23:06:06.2496946+05:00",
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -20,7 +20,7 @@
     "provider": "github",
     "id": "576",
     "url": "https://github.com/marzigo/marzigo/pull/576",
-    "state": "draft",
+    "state": "closed",
     "isDraft": true,
     "sourceBranch": "perf/speed-sprint",
     "title": "THECMO-190: Improve the Performance of Marzigo and MCP calls (umbrella, review only)",
@@ -91,6 +91,7 @@ No fixes recorded yet.
 - 2026-12-04T00:49:54.6843601+05:00 — Stack cascade done and pushed for all nine branches; the umbrella tree equals part 8's; descriptions updated; local D1 tracker renamed and video migration applied.
 - 2026-12-04T02:11:17.8144988+05:00 — PR 608 review (2 Astra xhigh passes, verified): routing, headers and CSP clean. P2: browsers that cached the HTML shell under a hashed JS URL with the year-long immutable rule stay blank because 608 keeps the same file names; 607 commit b73fe37f renames them. P3: index.ts comment says _redirects cannot do this, cause unproven. PRs 607 and 608 fix the same incident and both claim D932; merge one.
 - 2026-12-04T23:06:06.2496946+05:00 — Task closed as completed: All split PRs 577-584 and 608 merged on 2026-12-04; staging renders and staging e2e passed.
+- 2026-12-28T23:19:47.0302511+05:00 — Change request state refreshed: draft to closed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
