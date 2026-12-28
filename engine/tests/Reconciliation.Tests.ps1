@@ -177,6 +177,14 @@ function Invoke-ReconciliationCapturingError {
     }
 }
 
+function New-ReconciliationFinishedTask {
+    param([pscustomobject] $Project, [string] $Id, [string] $State = 'open', [string] $Outcome = 'completed')
+
+    $change = ConvertTo-ReconciliationAdoptedChange -RawChange (New-ReconciliationProviderChange -Id $Id -Branch "fix/work-$Id" -State $State -Body 'body at finish')
+    New-EngineeringTaskClaim -Project $Project -TaskId "WORK-$Id" -Title "Task $Id" -Branch "fix/work-$Id" -Worktree "C:\Worktrees\work-$Id" -AdoptedChangeRequest $change | Out-Null
+    return Close-EngineeringTask -Project $Project -TaskId "WORK-$Id" -Outcome $Outcome -Reason 'Finished before the change request did'
+}
+
 Describe 'Engineering change-request reconciliation' {
     BeforeAll {
         Import-Module $modulePath -Force
@@ -537,5 +545,128 @@ Describe 'Engineering change-request reconciliation' {
         $calls.Count | Should Be 0
         (Get-ReconciliationRecordSnapshot -Project $local) | Should Be $localBefore
         (Get-ReconciliationRecordSnapshot -Project $script:project) | Should Be $githubBefore
+    }
+
+    It 'refreshes the change state of finished records and nothing else' {
+        $merged = New-ReconciliationFinishedTask -Project $script:project -Id '911'
+        $closed = New-ReconciliationFinishedTask -Project $script:project -Id '912' -State draft -Outcome superseded
+        $closedRaw = New-ReconciliationProviderChange -Id '912' -Branch 'fix/work-912' -State closed -Body 'edited later'
+        $closedRaw.isDraft = $true
+        $invoker = New-ReconciliationCommandInvoker -Changes @{
+            '911' = (New-ReconciliationProviderChange -Id '911' -Branch 'fix/work-911' -State merged -Body 'edited later')
+            '912' = $closedRaw
+        }
+
+        $first = Update-EngineeringFinishedChangeRequest -Project $script:project -RepositoryPath 'C:\Clones\Product' -CommandInvoker $invoker
+        $afterFirst = Get-ReconciliationRecordSnapshot -Project $script:project
+        $second = Update-EngineeringFinishedChangeRequest -Project $script:project -RepositoryPath 'C:\Clones\Product' -CommandInvoker $invoker
+
+        (@($first.Refreshed | Sort-Object TaskId | ForEach-Object { "$($_.TaskId) $($_.From) $($_.To)" }) -join ', ') | Should Be 'WORK-911 open merged, WORK-912 draft closed'
+        @($first.Failed).Count | Should Be 0
+        @($second.Refreshed).Count | Should Be 0
+        (Get-ReconciliationRecordSnapshot -Project $script:project) | Should Be $afterFirst
+        $updated = @(Get-EngineeringTasks -Project $script:project -Location completed)[0]
+        $updated.Path | Should Be $merged.Path
+        $updated.Metadata.status | Should Be 'completed'
+        $updated.Metadata.completedAt | Should Be $merged.Metadata.completedAt
+        $updated.Metadata.changeRequest.state | Should Be 'merged'
+        $updated.Metadata.changeRequest.mergedAt | Should Be '2026-08-15T11:30:00.7654321+05:00'
+        (Get-ReconciliationExactChangeBody -Record $updated) | Should Be 'body at finish'
+        @((Get-ReconciliationSection -Record $updated -Section progress) -split "`r`n" | Where-Object { $_ -match 'Change request state refreshed: open to merged\.' }).Count | Should Be 1
+        $superseded = @(Get-EngineeringTasks -Project $script:project -Location closed)[0]
+        $superseded.Path | Should Be $closed.Path
+        $superseded.Metadata.status | Should Be 'superseded'
+        $superseded.Metadata.changeRequest.state | Should Be 'closed'
+    }
+
+    It 'leaves active and already final records alone without asking the provider about them' {
+        $activeChange = ConvertTo-ReconciliationAdoptedChange -RawChange (New-ReconciliationProviderChange -Id '921' -Branch 'fix/work-921')
+        New-EngineeringTaskClaim -Project $script:project -TaskId 'WORK-921' -Title 'Active task' -Branch 'fix/work-921' -Worktree 'C:\Worktrees\work-921' -AdoptedChangeRequest $activeChange | Out-Null
+        New-ReconciliationFinishedTask -Project $script:project -Id '922' | Out-Null
+        $invoker = New-ReconciliationCommandInvoker -Changes @{ '922' = (New-ReconciliationProviderChange -Id '922' -Branch 'fix/work-922' -State merged) }
+        Update-EngineeringFinishedChangeRequest -Project $script:project -RepositoryPath 'C:\Clones\Product' -CommandInvoker $invoker | Out-Null
+        $before = Get-ReconciliationRecordSnapshot -Project $script:project
+        $calls = New-Object System.Collections.ArrayList
+        $counting = New-ReconciliationCommandInvoker -Calls $calls
+
+        $result = Update-EngineeringFinishedChangeRequest -Project $script:project -RepositoryPath 'C:\Clones\Product' -CommandInvoker $counting
+
+        @($result.Refreshed).Count | Should Be 0
+        @($calls | Where-Object { $_.File -eq 'gh' -and $_.Arguments[0] -eq 'pr' }).Count | Should Be 0
+        (Get-ReconciliationRecordSnapshot -Project $script:project) | Should Be $before
+    }
+
+    It 'saves the finished records it could verify and names the ones it could not' {
+        foreach ($id in @('931', '932')) { New-ReconciliationFinishedTask -Project $script:project -Id $id | Out-Null }
+        $invoker = New-ReconciliationCommandInvoker -Changes @{ '931' = '__NONZERO__'; '932' = (New-ReconciliationProviderChange -Id '932' -Branch 'fix/work-932' -State merged) }
+
+        $result = Update-EngineeringFinishedChangeRequest -Project $script:project -RepositoryPath 'C:\Clones\Product' -CommandInvoker $invoker
+
+        (@($result.Refreshed | ForEach-Object { $_.TaskId }) -join ',') | Should Be 'WORK-932'
+        (@($result.Failed | ForEach-Object { $_.TaskId }) -join ',') | Should Be 'WORK-931'
+        $states = @(Get-EngineeringTasks -Project $script:project -Location completed | Sort-Object { $_.Metadata.taskId } | ForEach-Object { $_.Metadata.changeRequest.state })
+        ($states -join ',') | Should Be 'open,merged'
+    }
+
+    It 'refreshes one named finished record, even a closed one, and refuses other task IDs' {
+        New-ReconciliationFinishedTask -Project $script:project -Id '942' | Out-Null
+        $closing = New-ReconciliationCommandInvoker -Changes @{ '942' = (New-ReconciliationProviderChange -Id '942' -Branch 'fix/work-942' -State closed) }
+        Update-EngineeringFinishedChangeRequest -Project $script:project -RepositoryPath 'C:\Clones\Product' -CommandInvoker $closing | Out-Null
+        New-ReconciliationFinishedTask -Project $script:project -Id '941' | Out-Null
+        New-EngineeringTaskClaim -Project $script:project -TaskId 'WORK-943' -Title 'Active task' -Branch 'fix/work-943' -Worktree 'C:\Worktrees\work-943' | Out-Null
+        New-EngineeringTaskClaim -Project $script:project -TaskId 'WORK-944' -Title 'No change request' -Branch 'fix/work-944' -Worktree 'C:\Worktrees\work-944' | Out-Null
+        Close-EngineeringTask -Project $script:project -TaskId 'WORK-944' -Outcome completed -Reason 'Done without a change request' | Out-Null
+        $invoker = New-ReconciliationCommandInvoker -Changes @{
+            '941' = (New-ReconciliationProviderChange -Id '941' -Branch 'fix/work-941' -State merged)
+            '942' = (New-ReconciliationProviderChange -Id '942' -Branch 'fix/work-942' -State merged)
+        }
+
+        $result = Update-EngineeringFinishedChangeRequest -Project $script:project -TaskId 'work-942' -RepositoryPath 'C:\Clones\Product' -CommandInvoker $invoker
+
+        (@($result.Refreshed | ForEach-Object { "$($_.TaskId) $($_.From) $($_.To)" }) -join ',') | Should Be 'WORK-942 closed merged'
+        $before = Get-ReconciliationRecordSnapshot -Project $script:project
+        foreach ($case in @(@('WORK-943', 'still active'), @('WORK-944', 'has no change request'), @('WORK-999', 'was not found'))) {
+            $error = Invoke-ReconciliationCapturingError { Update-EngineeringFinishedChangeRequest -Project $script:project -TaskId $case[0] -RepositoryPath 'C:\Clones\Product' -CommandInvoker $invoker }
+            $error.Message | Should Match $case[1]
+        }
+        (Get-ReconciliationRecordSnapshot -Project $script:project) | Should Be $before
+    }
+
+    It 'still names the saved finished records when a later one cannot be written' {
+        $changes = @{}
+        foreach ($id in @('951', '952')) {
+            New-ReconciliationFinishedTask -Project $script:project -Id $id | Out-Null
+            $changes[$id] = New-ReconciliationProviderChange -Id $id -Branch "fix/work-$id" -State merged
+        }
+        & (Get-Module EngineeringMemory) {
+            $script:refreshWriteCount = 0
+            $script:EngineeringReconciliationWriteFailureInjector = {
+                $script:refreshWriteCount++
+                if ($script:refreshWriteCount -eq 2) { throw 'simulated refresh write failure' }
+            }
+        }
+
+        $result = Update-EngineeringFinishedChangeRequest -Project $script:project -RepositoryPath 'C:\Clones\Product' -CommandInvoker (New-ReconciliationCommandInvoker -Changes $changes)
+
+        @($result.Refreshed).Count | Should Be 1
+        @($result.Failed).Count | Should Be 1
+        $result.Failed[0].Reason | Should Match 'simulated refresh write failure'
+        $saved = @(Get-EngineeringTasks -Project $script:project -Location completed | Where-Object { $_.Metadata.changeRequest.state -eq 'merged' })
+        $saved.Count | Should Be 1
+        $saved[0].Metadata.taskId | Should Be $result.Refreshed[0].TaskId
+    }
+
+    It 'never puts a merged finished record back to an older state read before the merge' {
+        New-ReconciliationFinishedTask -Project $script:project -Id '961' -State draft | Out-Null
+        $target = $script:project
+        $mergedInvoker = New-ReconciliationCommandInvoker -Changes @{ '961' = (New-ReconciliationProviderChange -Id '961' -Branch 'fix/work-961' -State merged) }
+        $otherSession = { Update-EngineeringFinishedChangeRequest -Project $target -RepositoryPath 'C:\Clones\Product' -CommandInvoker $mergedInvoker | Out-Null }.GetNewClosure()
+        $staleInvoker = New-ReconciliationCommandInvoker -Changes @{ '961' = (New-ReconciliationProviderChange -Id '961' -Branch 'fix/work-961' -State open) } -OnFirstChangeLookup $otherSession
+
+        $result = Update-EngineeringFinishedChangeRequest -Project $script:project -RepositoryPath 'C:\Clones\Product' -CommandInvoker $staleInvoker
+
+        @($result.Refreshed).Count | Should Be 0
+        @($result.Failed).Count | Should Be 0
+        @(Get-EngineeringTasks -Project $script:project -Location completed)[0].Metadata.changeRequest.state | Should Be 'merged'
     }
 }

@@ -44,6 +44,7 @@ Once per task, not before every edit:
 - `progress` entries get their date from the engine. Do not add your own.
 - Never store commands, whole conversations, full diffs, credentials, or unrelated data.
 - Before a PR exists, record its planned description with `set`. Right after you create or update the PR, run `set-change` so the record holds the live PR details and description.
+- `reconcile` updates active records only. When a PR merges or closes after its record is finished, run `refresh-change` (`-TaskId <id>` for one record), then `commit -TaskId <id>` for each record it names. It changes only the PR state.
 - Always pass `-RepositoryPath`, and never run the CLI from inside the store (that fails with `memory-root-inside-repository`).
 - If a command is blocked and the reason is unclear, rerun it with `ENGINEERING_MEMORY_DEBUG=1` to see the real error.
 - Never edit a generated `active-work.md`, and never copy records into a worktree.

@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory = $true)]
-    [ValidateSet('init','register-company','register-project','resolve-project','ignore-repository','doctor','inventory','check','claim','start','goals','goals-review','resume','set','append','set-change','reconcile','close','commit','list','rebuild-index','propose-learning','approve-learning','archive-project','offboard-company','migrate','install-instructions','artifact-init','artifact-import','artifact-list','artifact-link','artifact-classify','artifact-verify','artifact-review-downloads','artifact-rebuild','artifact-preview','artifact-approve','artifact-export')]
+    [ValidateSet('init','register-company','register-project','resolve-project','ignore-repository','doctor','inventory','check','claim','start','goals','goals-review','resume','set','append','set-change','reconcile','refresh-change','close','commit','list','rebuild-index','propose-learning','approve-learning','archive-project','offboard-company','migrate','install-instructions','artifact-init','artifact-import','artifact-list','artifact-link','artifact-classify','artifact-verify','artifact-review-downloads','artifact-rebuild','artifact-preview','artifact-approve','artifact-export')]
     [string] $Command,
     [string] $MemoryRoot,
     [string] $RepositoryPath = (Get-Location).Path,
@@ -868,6 +868,17 @@ try {
             $result = Invoke-EngineeringCliOperation -Action { Invoke-EngineeringReconciliation -Project $project -RepositoryPath $RepositoryPath -SkipProvider ([bool]$SkipProvider) -CommandInvoker $script:CliCommandInvoker }
             Add-EngineeringCliWarning -Warning ([string]$result.Warning)
             Write-Output ("Reconciliation applied {0} transition(s)." -f [int]$result.TransitionCount)
+        }
+        'refresh-change' {
+            $project = Resolve-EngineeringCliProject -Root $root
+            $result = Invoke-EngineeringCliOperation -Action { Update-EngineeringFinishedChangeRequest -Project $project -TaskId $TaskId -RepositoryPath $RepositoryPath -CommandInvoker $script:CliCommandInvoker }
+            Add-EngineeringCliWarning -Warning ([string]$result.Warning)
+            foreach ($item in @($result.Refreshed)) { Write-Output ("{0}: {1} to {2}" -f $item.TaskId, $item.From, $item.To) }
+            Write-Output ("Refreshed {0} finished record(s)." -f @($result.Refreshed).Count)
+            if (@($result.Failed).Count -gt 0) {
+                Write-Output ("Could not refresh: {0}. Run refresh-change again. If one keeps failing, set ENGINEERING_MEMORY_DEBUG=1 to see why." -f (@($result.Failed | ForEach-Object { $_.TaskId }) -join ', '))
+                throw (New-EngineeringCliException -Message (@($result.Failed | ForEach-Object { "$($_.TaskId): $($_.Reason)" }) -join ' ') -Category 4 -Reason 'refresh-incomplete')
+            }
         }
         'close' {
             $project = Resolve-EngineeringCliProject -Root $root

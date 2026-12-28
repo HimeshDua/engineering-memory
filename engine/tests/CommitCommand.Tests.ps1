@@ -1,7 +1,7 @@
 Set-StrictMode -Version 2.0
 $ErrorActionPreference = 'Stop'
 
-# Tests for the `commit` command. They run the real CLI and real git against a disposable store with a
+# Tests for the `commit` and `refresh-change` commands. They run the real CLI and real git against a disposable store with a
 # local bare remote, so they run on Linux and on Windows (pwsh or Windows PowerShell with git on PATH).
 
 $script:CliPath = Join-Path (Split-Path -Parent $PSScriptRoot) 'engineering-memory.ps1'
@@ -58,14 +58,14 @@ function Get-StatusPaths {
 # A registered project with two claimed tasks (CLI-12 and CLI-13), committed and, unless -NoRemote,
 # pushed to a local bare remote that tracks main.
 function New-CommitFixture {
-    param([switch] $NoRemote)
+    param([switch] $NoRemote, [string] $Provider = 'local')
 
     $fixture = [pscustomobject]@{ Root = (New-TempDirectoryPath); Repository = (New-TempDirectoryPath); Remote = (New-TempDirectoryPath) }
     Invoke-Git ([IO.Path]::GetTempPath()) init '-q' '-b' main $fixture.Repository | Out-Null
     Invoke-Git $fixture.Repository remote add origin 'https://github.com/example/portable-fixture.git' | Out-Null
     Assert-CliSucceeded (Invoke-CommitCli $fixture @('-Command', 'init'))
     Assert-CliSucceeded (Invoke-CommitCli $fixture @('-Command', 'register-company', '-CompanyId', 'acme', '-DisplayName', 'Acme'))
-    Assert-CliSucceeded (Invoke-CommitCli $fixture @('-Command', 'register-project', '-RepositoryPath', $fixture.Repository, '-CompanyId', 'acme', '-ProjectId', 'portable', '-DisplayName', 'Portable', '-Provider', 'local'))
+    Assert-CliSucceeded (Invoke-CommitCli $fixture @('-Command', 'register-project', '-RepositoryPath', $fixture.Repository, '-CompanyId', 'acme', '-ProjectId', 'portable', '-DisplayName', 'Portable', '-Provider', $Provider))
     foreach ($task in @(@('CLI-12', 'Stable gateway', 'gateway'), @('CLI-13', 'Other cleanup', 'cleanup'))) {
         $worktree = New-TempDirectoryPath
         Assert-CliSucceeded (Invoke-CommitCli $fixture @('-Command', 'start', '-RepositoryPath', $fixture.Repository, '-TaskId', $task[0], '-Title', $task[1], '-Keywords', $task[2], '-Branch', ('feature/' + $task[0].ToLowerInvariant()), '-Worktree', $worktree, '-SkipProvider'))
@@ -97,6 +97,40 @@ function Push-FromOtherClone {
     Invoke-Git $clone commit '-q' '-m' 'other session' | Out-Null
     Invoke-Git $clone push '-q' | Out-Null
     return @(Invoke-Git $clone rev-parse HEAD)[0]
+}
+
+# A fake gh that answers `auth` and `pr view <id>` from <folder>/<id>.json, and fails when that file is missing.
+function New-FakeGh {
+    $folder = New-TempDirectoryPath
+    [void][IO.Directory]::CreateDirectory($folder)
+    $encoding = New-Object Text.UTF8Encoding($false)
+    $script = Join-Path $folder 'fake-gh.ps1'
+    [IO.File]::WriteAllText($script, @'
+if ($args[0] -eq 'auth') { exit 0 }
+$answer = Join-Path $PSScriptRoot ([string]$args[2] + '.json')
+if ($args[0] -eq 'pr' -and (Test-Path -LiteralPath $answer)) { [Console]::Out.Write([IO.File]::ReadAllText($answer)); exit 0 }
+[Console]::Error.Write('private provider detail')
+exit 1
+'@, $encoding)
+    if ([IO.Path]::DirectorySeparatorChar -eq '/') {
+        $wrapper = Join-Path $folder 'gh'
+        [IO.File]::WriteAllText($wrapper, "#!/bin/sh`nexec '$script:HostPath' -NoProfile -File '$script' `"`$@`"`n", $encoding)
+        & chmod '+x' $wrapper
+    } else {
+        [IO.File]::WriteAllText((Join-Path $folder 'gh.cmd'), "@echo off`r`n`"$script:HostPath`" -NoProfile -ExecutionPolicy Bypass -File `"$script`" %*`r`n", $encoding)
+    }
+    return $folder
+}
+
+function Set-FakeChange {
+    param([string] $Folder, [string] $Id, [ValidateSet('OPEN', 'MERGED', 'CLOSED')][string] $State)
+    $ended = if ($State -eq 'OPEN') { $null } else { '2026-08-17T12:00:00Z' }
+    $change = [ordered]@{
+        number = [int]$Id; url = "https://github.com/example/portable-fixture/pull/$Id"; state = $State; isDraft = $false
+        headRefName = "feature/cli-$Id"; title = "Change $Id"; body = 'Body'; updatedAt = '2026-08-17T12:00:00Z'
+        mergedAt = $(if ($State -eq 'MERGED') { $ended } else { $null }); closedAt = $ended
+    }
+    [IO.File]::WriteAllText((Join-Path $Folder ($Id + '.json')), ($change | ConvertTo-Json -Compress), (New-Object Text.UTF8Encoding($false)))
 }
 
 Describe 'engineering-memory commit command' {
@@ -252,5 +286,36 @@ Describe 'engineering-memory commit command' {
         @(Invoke-Git $fixture.Remote rev-parse main)[0] | Should Be $otherCommit
         @(Invoke-Git $fixture.Root stash list).Count | Should BeGreaterThan 0
         (Get-Content -Raw -LiteralPath (Join-Path $fixture.Root "$script:Vault/active/CLI-13.md")) | Should Match 'Local uncommitted line'
+    }
+
+    It 'refresh-change names each finished record it saved, so commit can push it, and exits 4 when one is left' {
+        $fixture = New-CommitFixture -Provider 'github'
+        $gh = New-FakeGh
+        $savedPath = $env:PATH
+        $env:PATH = $gh + [IO.Path]::PathSeparator + $env:PATH
+        try {
+            foreach ($id in @('12', '13')) {
+                Set-FakeChange $gh $id 'OPEN'
+                Assert-CliSucceeded (Invoke-CommitCli $fixture @('-Command', 'set-change', '-RepositoryPath', $fixture.Repository, '-TaskId', "CLI-$id", '-ChangeId', $id))
+                Assert-CliSucceeded (Invoke-CommitCli $fixture @('-Command', 'close', '-RepositoryPath', $fixture.Repository, '-TaskId', "CLI-$id", '-Outcome', 'completed', '-Reason', 'Finished early'))
+            }
+            Set-FakeChange $gh '12' 'MERGED'
+            [IO.File]::Delete((Join-Path $gh '13.json'))
+
+            $partial = Invoke-CommitCli $fixture @('-Command', 'refresh-change', '-RepositoryPath', $fixture.Repository)
+            $commit = Invoke-CommitCli $fixture @('-Command', 'commit', '-RepositoryPath', $fixture.Repository, '-TaskId', 'CLI-12', '-Value', 'refreshed')
+            Set-FakeChange $gh '13' 'CLOSED'
+            $rest = Invoke-CommitCli $fixture @('-Command', 'refresh-change', '-RepositoryPath', $fixture.Repository)
+        } finally { $env:PATH = $savedPath }
+
+        $partial.ExitCode | Should Be 4
+        $partial.Result | Should Match 'reason=refresh-incomplete'
+        $partial.Output | Should Match '(?m)^CLI-12: open to merged$'
+        $partial.Output | Should Match 'Could not refresh: CLI-13\.'
+        $partial.Output | Should Not Match 'private provider detail'
+        $commit.Result | Should Match 'pushed=yes exit=0'
+        @(Get-HeadFiles $fixture | Where-Object { $_ -match '/completed/\d{4}/CLI-12\.md$' }).Count | Should Be 1
+        $rest.ExitCode | Should Be 0
+        $rest.Output | Should Match '(?m)^CLI-13: open to closed$'
     }
 }

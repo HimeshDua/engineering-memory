@@ -374,3 +374,76 @@ function Invoke-EngineeringReconciliation {
         return New-EngineeringReconciliationResult -Skipped $false -Warning $null -TransitionCount $operations.Count -Records @($applied | ForEach-Object { $_.Updated })
     }
 }
+
+function Update-EngineeringFinishedChangeRequest {
+    # Reconciliation reads active records only, so a finished record keeps the change state it had when it closed.
+    # This refreshes that change metadata and logs it. The task status, completedAt and description stay as they were.
+    # Records are independent here: one failure never blocks the others or hides the ones already saved, and a rerun
+    # picks up what is left.
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory = $true)][pscustomobject] $Project,
+        [string] $TaskId = $null,
+        [Parameter(Mandatory = $true)][string] $RepositoryPath,
+        [scriptblock] $CommandInvoker = $null
+    )
+
+    $refreshed = New-Object 'System.Collections.Generic.List[object]'
+    $failed = New-Object 'System.Collections.Generic.List[object]'
+    if ([string]$Project.Project.provider -ieq 'local') {
+        return [pscustomobject][ordered]@{ Warning = 'live-evidence-skipped'; Refreshed = @(); Failed = @() }
+    }
+
+    $finished = @(Get-EngineeringTasks -Project $Project -Location all | Where-Object { @($Project.Settings.terminalStatuses) -contains [string]$_.Metadata.status })
+    if ([string]::IsNullOrWhiteSpace($TaskId)) {
+        $selected = @($finished | Where-Object { $null -ne $_.Metadata.changeRequest -and [string]$_.Metadata.changeRequest.state -in @('draft', 'open') })
+    } else {
+        $canonicalTaskId = ConvertTo-EngineeringTaskId -TaskId $TaskId -Project $Project -Generated
+        $selected = @($finished | Where-Object { [string]$_.Metadata.taskId -ceq $canonicalTaskId })
+        if ($selected.Count -eq 0) {
+            if (Test-Path -LiteralPath (Get-EngineeringTaskPath -Project $Project -Lifecycle active -TaskId $canonicalTaskId) -PathType Leaf) {
+                throw "Task '$canonicalTaskId' is still active. Use reconcile for active tasks."
+            }
+            throw "Finished task '$canonicalTaskId' was not found."
+        }
+        if ($null -eq $selected[0].Metadata.changeRequest) { throw "Finished task '$canonicalTaskId' has no change request." }
+    }
+    if ($selected.Count -eq 0) { return [pscustomobject][ordered]@{ Warning = $null; Refreshed = @(); Failed = @() } }
+
+    [void](Get-EngineeringReconciliationRepositoryContext -Project $Project -RepositoryPath $RepositoryPath -CommandInvoker $CommandInvoker)
+    $adapter = Get-EngineeringAuthenticatedProviderAdapter -Project $Project -CommandInvoker $CommandInvoker
+    $lockPath = Get-EngineeringProjectTaskLockPath -Project $Project
+    foreach ($readRecord in $selected) {
+        $readTaskId = [string]$readRecord.Metadata.taskId
+        try {
+            $change = Get-EngineeringVerifiedProviderChange -Project $Project -Adapter $adapter -ChangeId ([string]$readRecord.Metadata.changeRequest.id)
+            $transition = Invoke-WithEngineeringLock -LockPath $lockPath -TimeoutSeconds ([int]$Project.Settings.lockTimeoutSeconds) -Action {
+                Assert-EngineeringProjectLifecycleWritableUnlocked -Project $Project
+                $record = Read-EngineeringTaskRecord -Path ([string]$readRecord.Path) -Project $Project
+                $stored = $record.Metadata.changeRequest
+                # A merge is final. Another session may have saved it after this session read the change as open.
+                if ($null -ne $stored -and [string]$stored.state -ceq 'merged') { return $null }
+                if ($null -eq $stored -or [string]$stored.id -cne [string]$change.Metadata.id) { throw "Task '$readTaskId' changed while live state was being read." }
+                $unchanged = @('state', 'mergedAt', 'closedAt' | Where-Object { [string]$stored.$_ -cne [string]$change.Metadata.$_ }).Count -eq 0
+                if ($unchanged) { return $null }
+
+                $timestamp = Get-EngineeringTimestamp
+                $metadata = Copy-EngineeringTaskMetadata -Metadata $record.Metadata
+                $metadata.changeRequest = $change.Metadata
+                $metadata.updatedAt = $timestamp
+                $candidate = [pscustomobject]@{ Path = $record.Path; Content = (Set-EngineeringRecordMetadataContent -Content ([string]$record.Content) -Metadata $metadata); Metadata = $metadata }
+                $event = "Change request state refreshed: $([string]$stored.state) to $([string]$change.Metadata.state)."
+                if (-not (Test-EngineeringProgressEvent -Record $candidate -Value $event)) {
+                    $candidate = Add-EngineeringTaskItemToRecord -Record $candidate -Section progress -Value $event -Timestamp $timestamp
+                }
+                if ($null -ne $script:EngineeringReconciliationWriteFailureInjector) { & $script:EngineeringReconciliationWriteFailureInjector }
+                [void](Write-EngineeringTaskRecordUnlocked -Record $candidate -Project $Project)
+                return [pscustomobject][ordered]@{ TaskId = $readTaskId; From = [string]$stored.state; To = [string]$change.Metadata.state }
+            }
+            if ($null -ne $transition) { $refreshed.Add($transition) }
+        } catch {
+            $failed.Add([pscustomobject][ordered]@{ TaskId = $readTaskId; Reason = $_.Exception.Message })
+        }
+    }
+    return [pscustomobject][ordered]@{ Warning = $null; Refreshed = $refreshed.ToArray(); Failed = $failed.ToArray() }
+}
