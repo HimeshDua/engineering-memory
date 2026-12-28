@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-352",
   "title": "Make a new owner's first chat finish one real job",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "feat/thecmo-352-first-job",
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-352",
   "claimId": "be468632-fce5-4bca-a12d-36e94b53cc1c",
   "startedAt": "2026-12-28T18:11:03.2197423+05:00",
-  "updatedAt": "2026-12-28T14:14:59Z",
-  "completedAt": null,
+  "updatedAt": "2026-12-28T14:41:31Z",
+  "completedAt": "2026-12-28T14:41:31Z",
   "fixCount": 5,
   "relatedTaskIds": [],
   "overlapDecision": "Word matches only: PR 599 changes the web app shell, PR 883 changes legal text, skills/first-chat-intake is already in main. None edits the setup guide, audit guide or connection gate.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "886",
     "url": "https://github.com/marzigo/marzigo/pull/886",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "feat/thecmo-352-first-job",
     "title": "THECMO-352: Make a new owner's first chat finish one real job",
-    "updatedAt": "2026-12-28T14:14:59Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-28T14:41:34Z",
+    "mergedAt": "2026-12-28T14:41:31Z",
+    "closedAt": "2026-12-28T14:41:31Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -82,6 +82,7 @@ The setup and audit guides ended at the report and named no next job. The start 
 - Full run on e67034287 passed: types, lint, unit tests, build, Preview, MCP Inspector and e2e.
 - Third read-only review (Claude Opus) on e67034287 found nothing that must be fixed; seven small gaps were fixed in 4df7e3829. One is left for THECMO-350: whether the nightly review archives a waiting job note.
 - Local on 4df7e3829: typecheck for core, app and skills, Biome, 1179 of 1179 guide cases, routing 523 of 523.
+- Full run on 4df7e3829 green: types, lint, unit tests, build, Preview, MCP Inspector and e2e. MCP Inspector failed once at its sign-in step and passed on a rerun with no code change; e2e signed in on the same Preview.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -93,6 +94,7 @@ The setup and audit guides ended at the report and named no next job. The start 
 - 2026-12-28T18:56:53.9598054+05:00 — The owner approved the push, the draft PR, a sub-agent review and the merge when every check is green.
 - 2026-12-28T18:56:55.4179793+05:00 — First draft check failed on one test in skills/test/live.test.ts (an old rule that prompts never name Marzigo); fixed in e67034287.
 - 2026-12-28T19:15:24.6325556+05:00 — The owner asked for a second review and approved the merge once the fixes are in and every check is green. Merge follows the full run on 4df7e3829.
+- 2026-12-28T14:41:31Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

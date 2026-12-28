@@ -12,16 +12,6 @@
 - Fixes recorded: 2
 - Updated: 2026-12-28T14:38:57Z
 
-## THECMO-352: Make a new owner's first chat finish one real job
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `feat/thecmo-352-first-job`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/thecmo-352`
-- Change request: github #886 (open): https://github.com/marzigo/marzigo/pull/886
-- Fixes recorded: 5
-- Updated: 2026-12-28T14:37:34Z
-
 ## CATALOG-RETIRED-APPS: Catalog cards of retired apps offer no dead Connect button
 
 - Status: Change Open
