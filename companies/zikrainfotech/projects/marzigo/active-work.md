@@ -4,13 +4,13 @@
 
 ## EXACT-CONNECT-LINKS: Connect and reconnect links open the exact app, account and business
 
-- Status: In Progress
+- Status: Change Open
 - Related tasks: None
 - Branch: `fix/exact-connect-links`
 - Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/elastic-zhukovsky-bb1419`
-- Change request: Not opened
-- Fixes recorded: 0
-- Updated: 2026-12-28T19:17:22.5383406+05:00
+- Change request: github #889 (draft): https://github.com/marzigo/marzigo/pull/889
+- Fixes recorded: 1
+- Updated: 2026-12-28T19:24:51.4080696+05:00
 
 ## CATALOG-RETIRED-APPS: Catalog cards of retired apps offer no dead Connect button
 
@@ -20,7 +20,17 @@
 - Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/funny-northcutt-070173`
 - Change request: github #888 (open): https://github.com/marzigo/marzigo/pull/888
 - Fixes recorded: 3
-- Updated: 2026-12-28T14:15:07Z
+- Updated: 2026-12-28T14:24:44Z
+
+## THECMO-370: Tag Manager connect button opens the Google Analytics page
+
+- Status: Change Open
+- Related tasks: None
+- Branch: `fix/thecmo-370-tag-manager-connect`
+- Worktree: `/home/hems/Projects/marzigo/.worktrees/thecmo-370`
+- Change request: github #887 (open): https://github.com/marzigo/marzigo/pull/887
+- Fixes recorded: 3
+- Updated: 2026-12-28T14:24:43Z
 
 ## THECMO-352: Make a new owner's first chat finish one real job
 
@@ -31,16 +41,6 @@
 - Change request: github #886 (open): https://github.com/marzigo/marzigo/pull/886
 - Fixes recorded: 5
 - Updated: 2026-12-28T14:14:59Z
-
-## THECMO-370: Tag Manager connect button opens the Google Analytics page
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `fix/thecmo-370-tag-manager-connect`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/thecmo-370`
-- Change request: github #887 (open): https://github.com/marzigo/marzigo/pull/887
-- Fixes recorded: 3
-- Updated: 2026-12-28T14:11:34Z
 
 ## THECMO-319-SPEND-DECISION: Log D1332: automation emails skip spend limits
 
