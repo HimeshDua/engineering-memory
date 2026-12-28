@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/adoring-liskov-f66ab8",
   "claimId": "95ae0eeb-b2b3-4788-a09b-0d1fc75f4317",
   "startedAt": "2026-12-28T23:43:25.8334713+05:00",
-  "updatedAt": "2026-12-28T23:52:27.1509152+05:00",
+  "updatedAt": "2026-12-29T00:08:34.7498067+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -65,6 +65,7 @@ No fixes recorded yet.
 - 2026-12-28T23:43:51.7117169+05:00 — Task rebound: The desktop session may edit only its own worktree
 - 2026-12-28T23:48:00.5626741+05:00 — Committed locally as b9ebf867f on fix/approval-preview-people, on top of PR 892. Independent review running. Not pushed: waits for the owner's yes.
 - 2026-12-28T23:52:27.1509152+05:00 — PR 892 merged. Latest main merged into fix/approval-preview-people (cf71149c5). Ready to push; waits for the owner's yes to open a draft PR.
+- 2026-12-29T00:08:34.7498067+05:00 — Draft PR 897 opened on the owner's yes, head 78c3e3564. CI check job running. Marking it ready and merging are not approved yet.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
