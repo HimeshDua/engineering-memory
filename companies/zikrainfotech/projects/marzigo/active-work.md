@@ -4,13 +4,23 @@
 
 ## THECMO-356: Keep a person's Marzigo email up to date when their Google address changes
 
-- Status: In Progress
+- Status: Change Open
 - Related tasks: None
 - Branch: `fix/thecmo-356-google-email-change`
 - Worktree: `/home/hems/Projects/marzigo/.worktrees/thecmo-356`
-- Change request: Not opened
+- Change request: github #885 (draft): https://github.com/marzigo/marzigo/pull/885
 - Fixes recorded: 2
-- Updated: 2026-12-28T18:05:17.2071575+05:00
+- Updated: 2026-12-28T18:13:26.3442261+05:00
+
+## THECMO-352: Make a new owner's first chat finish one real job
+
+- Status: In Progress
+- Related tasks: None
+- Branch: `feat/thecmo-352-first-job`
+- Worktree: `/home/hems/Projects/marzigo/.worktrees/thecmo-352`
+- Change request: Not opened
+- Fixes recorded: 0
+- Updated: 2026-12-28T18:11:04.2356881+05:00
 
 ## THECMO-319-SPEND-DECISION: Log D1332: automation emails skip spend limits
 
