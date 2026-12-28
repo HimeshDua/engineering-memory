@@ -11,9 +11,9 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-356",
   "claimId": "44ee3252-4d22-4a81-9be2-058281e4ab30",
   "startedAt": "2026-12-28T17:37:48.1934054+05:00",
-  "updatedAt": "2026-12-28T18:13:55.8026317+05:00",
+  "updatedAt": "2026-12-28T18:43:46.5715288+05:00",
   "completedAt": null,
-  "fixCount": 2,
+  "fixCount": 3,
   "relatedTaskIds": [],
   "overlapDecision": "All matches are finished tasks that share keywords only; none changes the stored email of an existing person at Google sign-in (MARZIGO-STAGING-SIGNUP-SUMMIT only added a sign-up domain)",
   "changeRequest": {
@@ -24,7 +24,7 @@
     "isDraft": true,
     "sourceBranch": "fix/thecmo-356-google-email-change",
     "title": "THECMO-356: Keep a person's email in step with their Google address",
-    "updatedAt": "2026-12-28T13:12:41Z",
+    "updatedAt": "2026-12-28T13:27:12Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -58,6 +58,7 @@ Google keeps one id per account when its address changes; Better Auth finds the 
 <!-- engineering-memory:fixes:start -->
 1. followGoogleEmail in packages/core/src/auth/store.ts, called from the validateUserInfo hook in auth.ts; five new tests in apps/app/test/auth/google-sign-in.test.ts.
 2. Review findings fixed: accepting an invite to a business the person is already in is refused with ALREADY_MEMBER,Review findings fixed: invites waiting at the old address move with the person; the user update is guarded against a race; a google_email_followed log line
+3. Second review findings fixed (b37f368b1): only live invites move to the new address, and not when that business also invited the new address or the person is already in it. Before, the older of two invites won, and businesses with expired invites could see the new address.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -68,6 +69,7 @@ Google keeps one id per account when its address changes; Better Auth finds the 
 ## Verification performed
 <!-- engineering-memory:verification:start -->
 - End-to-end script with real createAuth, real core migrations and a fake Google: the invite got 403 before the fix and 200 after; 11 of 11 checks pass,With the membership guard off, the owner became owner,member and lost the wallet owner row; with it on, both hold,Typecheck of core, app and app tests, Biome and docs check pass; the Vitest suite was not run locally (owner rule: CI runs it),One independent read-only review (Opus high): two real findings, both fixed
+- CI on b37f368b1: typecheck, lint, build and all tests passed, including nine new ones; Preview passed. The end-to-end script passes 13 of 13 checks; both new checks failed before the fix. Second independent read-only review (Opus high): two findings to fix before merge, both fixed.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -89,21 +91,22 @@ Google keeps one id per account when its address changes. Better Auth finds the 
 
 ## What changed
 - **Google sign-in:** saves the account's new address when Google has verified it and nobody else in Marzigo has it. The person's name and picture stay. A failed save is logged and never blocks the sign-in.
-- **Alert lists and waiting invites:** move to the new address in the same database batch. Alert lists name people by email, so changing the email alone would have stopped that person's alerts.
+- **Alert lists and waiting invites:** move to the new address in the same database batch. Alert lists name people by email, so changing the email alone would have stopped that person's alerts. An invite stays at the old address when it has expired, when the person is already in that business, or when that business also invited the new address.
 - **Accepting an invite:** refused with `ALREADY_MEMBER` when the person is already in the business. Better Auth checks this only when the invite is sent. Without it, an owner whose address changed could get a second membership and lose billing access.
 
 ## How to test
-- CI runs seven new tests in `apps/app/test/auth/google-sign-in.test.ts`. They cover the new address, waiting invites, a business the person is already in, alert lists, an unverified address, an address someone else has, and a failed save.
+- CI runs nine new tests in `apps/app/test/auth/google-sign-in.test.ts`. They cover the new address, waiting and expired invites, a business that invited both addresses, a business the person is already in, alert lists, an unverified address, an address someone else has, and a failed save.
 - After the release, a person whose Google address changed signs in with Google again and opens an invite to the new address.
 
 Checked locally: typecheck for core, app and the app tests; Biome on the changed files; a script that runs the real `createAuth` on the real core migrations with a fake Google (the invite returned 403 before the change and 200 after). No test suite was run locally.
 
 ## Good to know
-- An email link or a new invite to the old address no longer reaches this person's account.
+- An email link to the old address opens a new, empty account. A new invite to the old address no longer reaches this person.
+- A business whose invite is still open sees the new address on its Team page, because the invite moves with the person.
 - When another account already has the new address, both accounts stay as they are.
 - A later "Change email" button must account for this: the next Google sign-in puts the Google address back.
 
-No screens changed. Follow-ups: the email on the Stripe customer record keeps the old address. Spec questions: none.
+No screens changed. Follow-ups: the email on the Stripe customer record keeps the old address; an invite to a business the person is already in stays in the switcher until they decline it or it expires; when joining as an owner fails halfway, a retry is refused before it can add the billing access. Spec questions: none.
 
 <!-- codesmith:footer -->
 ---
@@ -112,4 +115,5 @@ No screens changed. Follow-ups: the email on the Stripe customer record keeps th
 
 <!-- codesmith:autofix:disabled -->
 <!-- /codesmith:footer -->
+
 <!-- engineering-memory:change-description:end -->
