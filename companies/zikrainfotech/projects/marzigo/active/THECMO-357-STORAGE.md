@@ -5,18 +5,29 @@
   "projectId": "marzigo",
   "taskId": "THECMO-357-STORAGE",
   "title": "Charge storage from the first GB",
-  "status": "in_progress",
+  "status": "change_open",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "feat/thecmo-357-storage-pricing",
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-357-storage",
   "claimId": "f8d6bbeb-2f60-4451-96f0-5c2e104e5e9a",
   "startedAt": "2026-12-28T21:45:06.8738499+05:00",
-  "updatedAt": "2026-12-28T22:01:07.6466392+05:00",
+  "updatedAt": "2026-12-28T22:55:22.3867649+05:00",
   "completedAt": null,
   "fixCount": 3,
   "relatedTaskIds": [],
   "overlapDecision": "Only finished historical records match by keyword. Checked by hand on 2026-12-28: no active record and no open pull request changes forms intake, storage billing or the rate card.",
-  "changeRequest": null
+  "changeRequest": {
+    "provider": "github",
+    "id": "895",
+    "url": "https://github.com/marzigo/marzigo/pull/895",
+    "state": "draft",
+    "isDraft": true,
+    "sourceBranch": "feat/thecmo-357-storage-pricing",
+    "title": "THECMO-357: Charge storage from the first byte",
+    "updatedAt": "2026-12-28T17:54:43Z",
+    "mergedAt": null,
+    "closedAt": null
+  }
 }
 engineering-memory:metadata:end -->
 
@@ -74,6 +85,7 @@ One constant, BUSINESS_USAGE_ALLOWANCES library.storage, held two facts: where c
 - 2026-12-28T21:45:07.7101431+05:00 — Unplanned: not tied to a project goal
 - 2026-12-28T22:01:06.0417162+05:00 — Committed on the branch, not pushed. Waits for the owner to approve the push and a draft pull request.
 - 2026-12-28T22:01:06.7718305+05:00 — Before release: customer email about the price, and a decision on library.import_gb, which pays one month up front.
+- 2026-12-28T22:55:22.3867649+05:00 — Himesh approved the draft: rebased on main, pushed, draft pull request 895 opened. CI runs the tests for the first time.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -113,4 +125,11 @@ Tests cover the daily price at 0 bytes, 1 byte, 100 MB, 1 GB and 5 GB, two racin
 - `plan/architecture/billing.md`: the wallet check starts at 5 GB, charging starts at the first byte.
 - `plan/architecture/tool-contracts/library.json` and `plan/design/prototype/catalog.js`: remove "5 GB free".
 
+<!-- codesmith:footer -->
+---
+<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1801072483&installation_model_id=444514&pr_number=895&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F895&variant=show_it_working&signature=618d66477ba451de44df0d82a7bcfe5e0dc251764fede230ac99d108ca75aebc"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-light.svg"><img alt="Show it working" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark-3x.png" width="140" height="28"></picture></a>
+<sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/895?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
+
+<!-- codesmith:autofix:disabled -->
+<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->
