@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/elastic-zhukovsky-bb1419",
   "claimId": "98d5bb48-bff7-4734-8704-f901ed20ca52",
   "startedAt": "2026-12-28T18:56:10.4241262+05:00",
-  "updatedAt": "2026-12-28T14:38:57Z",
+  "updatedAt": "2026-12-28T14:50:34Z",
   "completedAt": null,
   "fixCount": 2,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": true,
     "sourceBranch": "fix/reconnect-links",
     "title": "Connect links open the right app, account and business",
-    "updatedAt": "2026-12-28T14:38:57Z",
+    "updatedAt": "2026-12-28T14:50:34Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -50,7 +50,7 @@ Not established yet.
 
 ## Decisions
 <!-- engineering-memory:decisions:start -->
-- None recorded.
+- Merged main with PR 886 (D1412). One function, zernioConnectUrl, builds the links that name a network and the business; it also takes the account to connect again. D1415 changes two D1412 links: ad tools open the Ad accounts card, store tools open Shopify.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -68,6 +68,7 @@ Not established yet.
 <!-- engineering-memory:verification:start -->
 - Typecheck passed for core, adapters, app, web and the e2e tests; Biome has no errors on the changed files. No tests run locally.,One independent read-only review: six findings, four fixed (a stale test, a link to an account the business does not hold, the trending sounds link, retired app links), one listed as a follow-up in PR 889, one left as old low-impact behavior.
 - Second review by the parent session, two parts, nine points: eight fixed, one kept as a follow-up in PR 889. Typecheck and Biome pass on the changed files; CI runs the tests.
+- Merge commit eb377e476: typecheck passes for core, app, web, adapters and tests; Biome shows no errors. No tests run locally; CI runs them.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -86,7 +87,7 @@ Not established yet.
 Connect and reconnect links now open the exact place that needs the owner (D1415). Before, many opened a page with every network, sometimes in the owner's other business. A link that named only the network connected a second account and left the ended one as it was.
 
 - **Emails:** the "connect again" email and the GitHub "Pick repositories" email open the account's own page, in the business that holds it. Nothing points at the retired Gmail, Calendar, Drive or Outlook screens.
-- **AI replies:** a refusal names the network, and the account when one needs a new sign-in. This covers social, inbox, listings, store, ads, calendar, drive, mail and app tools, and the check that runs before any tool.
+- **AI replies:** a refusal names the network, and the account when one needs a new sign-in. This covers social, inbox, listings, store, ads, calendar, drive, mail and app tools, and the check that runs before any tool. It works together with the connect links of D1412: one function, `zernioConnectUrl`, builds the links that name a network and the business.
 - **Failed app sign-in:** a return whose state cannot be read opens the neutral result screen, never the old Gmail page.
 - **Account not in this business:** a link to an account that was disconnected, or that another business holds, starts nothing. The page says the account is not connected to this business and shows the Connect button. Before, it started a sign-in for a new account.
 - **App connected again:** an app signed in again gets a new account page, so an older email link opens a page that says so and points to the connected accounts.
@@ -108,7 +109,8 @@ Checked locally: typecheck of the four packages and the e2e tests, and Biome on 
 
 ## Follow-ups
 - When a network itself refuses a stored sign-in, the reply still opens the social accounts page with no network or account (`packages/adapters/zernio/client.ts`).
-- Refusals on `/v1`, in timed job emails and from tools outside the posting supplier do not name the business yet.
+- On `/v1`, in timed job emails and from tools outside the posting supplier, only the listing, review and post links and the check before a tool name the business. The other links do not yet.
+- A post to an account that needs a new sign-in says so, but carries no link.
 - The Shopify links in `packages/core/src/store/grants.ts` do not name the store.
 - `marzigo_start` can list an account that was already disconnected for unpaid days. This is older behavior, and the link opens a page that says the account is not connected.
 - Screenshots of the changed pages: owed.
