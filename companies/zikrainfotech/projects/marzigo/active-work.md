@@ -12,16 +12,6 @@
 - Fixes recorded: 0
 - Updated: 2026-12-28T23:48:00.5626741+05:00
 
-## THECMO-357-STORAGE: Charge storage from the first GB
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `feat/thecmo-357-storage-pricing`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/thecmo-357-storage`
-- Change request: github #895 (open): https://github.com/marzigo/marzigo/pull/895
-- Fixes recorded: 3
-- Updated: 2026-12-28T18:46:40Z
-
 ## THECMO-357-UPLOADS: File uploads in forms: file rules, API files, alert links, settings card
 
 - Status: Change Open
