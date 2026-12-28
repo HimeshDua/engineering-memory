@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "OPENAI-EVENTS-EUROPE",
   "title": "OpenAI ad events send nothing for European sign-ups",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "fix/openai-events-europe",
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/stoic-jennings-758b2d",
   "claimId": "73a52c87-9844-4c83-b822-e27002aff40b",
   "startedAt": "2026-12-28T21:32:17.9129121+05:00",
-  "updatedAt": "2026-12-28T22:39:36.7537010+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-28T17:48:18Z",
+  "completedAt": "2026-12-28T17:48:18Z",
   "fixCount": 3,
   "relatedTaskIds": [],
   "overlapDecision": "PR 883 owns only the legal text; PRs 890 and 599 touch other files; the historical tasks built the OpenAI events that this fix limits for Europe",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "891",
     "url": "https://github.com/marzigo/marzigo/pull/891",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "fix/openai-events-europe",
     "title": "OpenAI gets no ad event for a sign-up from Europe or by staff (D1417)",
-    "updatedAt": "2026-12-28T17:34:52Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-28T17:48:21Z",
+    "mergedAt": "2026-12-28T17:48:18Z",
+    "closedAt": "2026-12-28T17:48:18Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -88,6 +88,8 @@ D1304 added the Europe and staff rule for Meta only and left OpenAI's events unc
 - 2026-12-28T21:49:14.8438822+05:00 — Himesh approved the push and draft PR; PR 891 open as a draft at 6bb171b7f, check job running; not approved for ready or merge
 - 2026-12-28T22:26:18.9505795+05:00 — Himesh approved ready; PR 891 marked ready at 6bb171b7f, full CI run 52347257050 in progress; not approved for merge
 - 2026-12-28T22:39:36.7537010+05:00 — Himesh approved the merge of PR 891 when every check is green; full CI run 52347257050 not finished when this was written
+- 2026-12-28T22:48:07.7845543+05:00 — CI run 52347257050 on 6bb171b7f all green: check job (reused the fresh draft run), Preview, MCP Inspector, e2e 136 passed and 28 skipped,CI tested with main 35d542ea3, before PR 890; no shared files, functions or migrations with PR 890, so the main run after the merge is the first combined test,Merging PR 891 with a merge commit on Himesh's yes; not released; PR 883 privacy text waits for the release; landing page OpenAI script in Europe is a separate proposed task
+- 2026-12-28T17:48:18Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -130,7 +132,6 @@ None.
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1801068536&installation_model_id=444514&pr_number=891&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F891&variant=show_it_working&signature=5b97a60a8d9ca21e3453295e3b454e1b3430b5c96b01bc923abc0e32f1c49e2c"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-light.svg"><img alt="Show it working" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark-3x.png" width="140" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/891?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
