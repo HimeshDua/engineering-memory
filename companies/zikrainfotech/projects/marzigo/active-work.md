@@ -8,9 +8,9 @@
 - Related tasks: None
 - Branch: `fix/exact-connect-links`
 - Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/elastic-zhukovsky-bb1419`
-- Change request: github #889 (draft): https://github.com/marzigo/marzigo/pull/889
+- Change request: github #889 (open): https://github.com/marzigo/marzigo/pull/889
 - Fixes recorded: 2
-- Updated: 2026-12-28T19:52:58.5704592+05:00
+- Updated: 2026-12-28T15:22:51Z
 
 ## THECMO-319-SPEND-DECISION: Log D1332: automation emails skip spend limits
 

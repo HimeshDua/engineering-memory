@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/elastic-zhukovsky-bb1419",
   "claimId": "98d5bb48-bff7-4734-8704-f901ed20ca52",
   "startedAt": "2026-12-28T18:56:10.4241262+05:00",
-  "updatedAt": "2026-12-28T19:52:58.5704592+05:00",
+  "updatedAt": "2026-12-28T15:22:51Z",
   "completedAt": null,
   "fixCount": 2,
   "relatedTaskIds": [],
@@ -20,11 +20,11 @@
     "provider": "github",
     "id": "889",
     "url": "https://github.com/marzigo/marzigo/pull/889",
-    "state": "draft",
-    "isDraft": true,
+    "state": "open",
+    "isDraft": false,
     "sourceBranch": "fix/reconnect-links",
     "title": "Connect links open the right app, account and business",
-    "updatedAt": "2026-12-28T14:50:34Z",
+    "updatedAt": "2026-12-28T15:22:51Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -73,6 +73,7 @@ Each place wrote its own address by hand and dropped the network, account or bus
 - Typecheck passed for core, adapters, app, web and the e2e tests; Biome has no errors on the changed files. No tests run locally.,One independent read-only review: six findings, four fixed (a stale test, a link to an account the business does not hold, the trending sounds link, retired app links), one listed as a follow-up in PR 889, one left as old low-impact behavior.
 - Second review by the parent session, two parts, nine points: eight fixed, one kept as a follow-up in PR 889. Typecheck and Biome pass on the changed files; CI runs the tests.
 - Merge commit eb377e476: typecheck passes for core, app, web, adapters and tests; Biome shows no errors. No tests run locally; CI runs them.
+- CI on eb377e476: check job passed, Preview passed, MCP Inspector passed, e2e passed with 386 tests passed, 14 skipped and none failed (68 files). The changed e2e files (business-profile, social-steps, item-links) ran with no skipped test.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -84,6 +85,7 @@ Each place wrote its own address by hand and dropped the network, account or bus
 - 2026-12-28T19:19:12.6900608+05:00 — Decision id moved to D1415 (D1414 went to the Catalog fix) and the local branch renamed to fix/reconnect-links before the first push.,PR 599 checked: its shell fix is already in main, so nothing repeats or conflicts.
 - 2026-12-28T19:24:43.0705444+05:00 — Change-request branch mismatch accepted: Local branch renamed before the first push so the pull request links to its session
 - 2026-12-28T19:52:58.5704592+05:00 — Handoff: PR 889 is at eb377e476 with main merged in, and the parent session reviewed it clean. Left: green checks, then the parent session merges. After screenshots are owed.
+- 2026-12-28T20:23:49.4440904+05:00 — The final review of the merge with PR 886 was clean. Not released. After screenshots are owed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
