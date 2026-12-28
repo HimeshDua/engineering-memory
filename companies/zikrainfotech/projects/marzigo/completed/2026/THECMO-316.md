@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-316",
   "title": "Clone a person's voice with their consent",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "feat/thecmo-316-voice-consent",
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/thecmo-316",
   "claimId": "5277d8fc-3354-40c9-ae35-a404067e052a",
   "startedAt": "2026-12-24T16:28:50.9959021+05:00",
-  "updatedAt": "2026-12-24T14:08:50Z",
-  "completedAt": null,
+  "updatedAt": "2026-12-24T14:29:03Z",
+  "completedAt": "2026-12-24T14:29:03Z",
   "fixCount": 6,
   "relatedTaskIds": [],
   "overlapDecision": "Open PRs 863 and 864 change the DM welcome and the connect page. No branch on origin adds voice cloning, a saved voice table or a recording page.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "866",
     "url": "https://github.com/marzigo/marzigo/pull/866",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "feat/thecmo-316-voice-consent",
     "title": "THECMO-316: Let a person agree to an AI copy of their voice (1 of 3)",
-    "updatedAt": "2026-12-24T14:08:50Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-24T14:29:06Z",
+    "mergedAt": "2026-12-24T14:29:03Z",
+    "closedAt": "2026-12-24T14:29:03Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -97,6 +97,7 @@ Not established yet.
 - 2026-12-24T19:09:39.0528787+05:00 — Also fixed: a second send of a saved recording, a link with no tries left, 100 checks a day for one business, no timed job for an ask, the page text on what is stored, and four clean-up races.
 - 2026-12-24T19:09:40.3449964+05:00 — Checked: typecheck of core, app and jobs, Biome, contracts without drift, and throwaway scripts with about 200 readings and 22 race and limit cases on SQLite. Vitest and e2e run in CI only.
 - 2026-12-24T19:09:41.5194013+05:00 — Still needed before customers use it: a legal read of the consent text, one real recording and voiceover on staging with a consenting person, and Himesh switching it on in its own release PR.
+- 2026-12-24T14:29:03Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -147,7 +148,6 @@ Part 1 of 3. Part 2 lets a saved voice speak, part 3 adds the skill. Every tool 
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1800707425&installation_model_id=444514&pr_number=866&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F866&variant=prove_it_works&signature=9458d474fa1be9a6cc6322d6a0e6433491ac11ea8da0018104c620e141390df8"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-light.svg"><img alt="Prove it works" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark-3x.png" width="129" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/866?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
