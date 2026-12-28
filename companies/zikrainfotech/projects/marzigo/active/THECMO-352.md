@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-352",
   "claimId": "be468632-fce5-4bca-a12d-36e94b53cc1c",
   "startedAt": "2026-12-28T18:11:03.2197423+05:00",
-  "updatedAt": "2026-12-28T18:57:15.8036484+05:00",
+  "updatedAt": "2026-12-28T14:14:59Z",
   "completedAt": null,
   "fixCount": 5,
   "relatedTaskIds": [],
@@ -20,11 +20,11 @@
     "provider": "github",
     "id": "886",
     "url": "https://github.com/marzigo/marzigo/pull/886",
-    "state": "draft",
-    "isDraft": true,
+    "state": "open",
+    "isDraft": false,
     "sourceBranch": "feat/thecmo-352-first-job",
     "title": "THECMO-352: Make a new owner's first chat finish one real job",
-    "updatedAt": "2026-12-28T13:48:34Z",
+    "updatedAt": "2026-12-28T14:14:59Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -79,6 +79,9 @@ The setup and audit guides ended at the report and named no next job. The start 
 - Local, on e67034287: typecheck for core, app and skills, Biome on the changed files, guide build check, 1179 of 1179 guide cases, routing 523 of 523. No unit tests run locally.
 - Two independent read-only reviews by Claude Opus: eight findings before the push, then two must-fix and five smaller ones on the PR. All eight and both must-fix are fixed, plus four of the smaller ones.
 - Not done: a real first chat on staging with a new account (THECMO-350), and the live model suite, where first-chat-empty-clinic may need a check.
+- Full run on e67034287 passed: types, lint, unit tests, build, Preview, MCP Inspector and e2e.
+- Third read-only review (Claude Opus) on e67034287 found nothing that must be fixed; seven small gaps were fixed in 4df7e3829. One is left for THECMO-350: whether the nightly review archives a waiting job note.
+- Local on 4df7e3829: typecheck for core, app and skills, Biome, 1179 of 1179 guide cases, routing 523 of 523.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -89,6 +92,7 @@ The setup and audit guides ended at the report and named no next job. The start 
 - 2026-12-28T18:26:56.0189481+05:00 — Independent review (one Claude Opus reviewer, read only) found eight gaps; all eight verified and fixed in the second local commit,Types, lint, guide build check, 1179 guide cases and routing 523 of 523 pass after the fixes; unit tests left to CI,Handoff: two local commits on feat/thecmo-352-first-job, not pushed; next is the owner yes to push and open a draft PR; text in .tmp/plans/thecmo-352/pr.md
 - 2026-12-28T18:56:53.9598054+05:00 — The owner approved the push, the draft PR, a sub-agent review and the merge when every check is green.
 - 2026-12-28T18:56:55.4179793+05:00 — First draft check failed on one test in skills/test/live.test.ts (an old rule that prompts never name Marzigo); fixed in e67034287.
+- 2026-12-28T19:15:24.6325556+05:00 — The owner asked for a second review and approved the merge once the fixes are in and every check is green. Merge follows the full run on 4df7e3829.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -100,7 +104,7 @@ A new owner types "Run my Marzigo marketing audit." and gets a report. The chat 
 
 ## What changed
 - **The first chat goes on after the audit.** It says one checked finding, asks for one account, shows the exact change, asks once, makes it, and says "Done" only after it reads the change back. The steps are in a new guide file, `skills/marzigo-setup/references/first-job.md`.
-- **"Help me set up Marzigo" opens the same chat** for a business with no setup plan. A clear ask for the full setup works as before. The start reply and the `onboard` prompt now name the audit and one fix for a new business; they used to ask for a plan first. An ask that only says to start ("Help me set up Marzigo", "get started") now always leads to the setup guide, so a waiting job is not lost once one fact is saved.
+- **"Help me set up Marzigo" opens the same chat** for a business with no setup plan. A clear ask for the full setup works as before. The start reply and the `onboard` prompt now name the audit and one fix for a new business; they used to ask for a plan first. An ask that only says to start ("Help me set up Marzigo", "I'd like to get started") now leads to the setup guide, so a waiting job is not lost once one fact is saved. The `onboard` prompt gives that ask as its goal.
 - **It carries on next time.** The chat saves a note ("First job waiting", then "First job done" or "First job declined"), so a second chat does not run a second audit.
 - **Short messages.** 300 characters at most, one question at a time after the audit. Links and text to approve or copy do not count.
 - **Connect links open one sign-in.** The Google listing tools, a review tool with a `platform`, and a post to one network link straight to that network. A post to a network with no account now carries that link too. These links name the business, so a link in a timed job's email never starts a sign-in for another one.
