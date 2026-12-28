@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/files-sheet-v2",
   "claimId": "46dd034e-f446-444d-99e9-19ba81925816",
   "startedAt": "2026-12-03T14:59:05.9981953+05:00",
-  "updatedAt": "2026-12-03T16:17:44.5827534+05:00",
+  "updatedAt": "2026-12-28T23:19:49.7276176+05:00",
   "completedAt": "2026-12-03T16:17:44.5827534+05:00",
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "570",
     "url": "https://github.com/marzigo/marzigo/pull/570",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "files/sheet-v2",
-    "title": "Files: share panel under the preview, tabs and clearer words (D873)",
-    "updatedAt": "2026-12-03T11:16:44Z",
-    "mergedAt": null,
-    "closedAt": null
+    "title": "Files: share link under the preview, so clients get a link that works (THECMO-19, D873)",
+    "updatedAt": "2026-12-03T12:27:28Z",
+    "mergedAt": "2026-12-03T12:25:36Z",
+    "closedAt": "2026-12-03T12:25:36Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -77,6 +77,7 @@ No fixes recorded yet.
 - 2026-12-03T15:45:33.3092243+05:00 — Codex gpt-6.2-sol medium review: five real findings (stale link after a revoke with a failed refresh, Details tab unmount dropping the move guard, no who-can-view line before Make link, focus loss after turning a link off, 410 copy overstating who can open a preview). All fixed in 037490c4; the same focus fix also covers Make link,Checks: Biome and apps/web tsc clean; Vitest apps/web 9 passed, apps/public share.test.ts 21 passed; local browser check of the tab hiding, the new copy and focus after turning a link off,PR 570 marked ready for review; Preview and e2e now run in CI
 - 2026-12-03T16:13:21.5394321+05:00 — Prototype and an 18 s stageshow film published to the PR artifact; PR description links them.,CI e2e failed on axe contrast while the tab highlight was still sliding; the test now waits for it (f5454e71). files.e2e.ts passed locally.
 - 2026-12-03T16:17:44.5827534+05:00 — Task closed as superseded: Moved to ticket THECMO-19 (Marzigo link performance issue); same PR 570.
+- 2026-12-28T23:19:49.7276176+05:00 — Change request state refreshed: open to merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
