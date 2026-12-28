@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-357-storage",
   "claimId": "f8d6bbeb-2f60-4451-96f0-5c2e104e5e9a",
   "startedAt": "2026-12-28T21:45:06.8738499+05:00",
-  "updatedAt": "2026-12-28T22:55:22.3867649+05:00",
+  "updatedAt": "2026-12-28T23:11:30.5544698+05:00",
   "completedAt": null,
   "fixCount": 3,
   "relatedTaskIds": [],
@@ -77,6 +77,7 @@ One constant, BUSINESS_USAGE_ALLOWANCES library.storage, held two facts: where c
 - Biome and the docs check passed
 - Independent review by a second model found no blocking problem; four wording points fixed
 - No tests were run locally, by the owner rule; CI runs them after the push
+- Pull request 895: typecheck, lint, tests and build passed in CI on the first run. Preview and end-to-end tests run only when it is marked ready.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
