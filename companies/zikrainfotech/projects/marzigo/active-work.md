@@ -9,8 +9,18 @@
 - Branch: `fix/ad-alerts-shared-login`
 - Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/jolly-shtern-d17e9e`
 - Change request: Not opened
+- Fixes recorded: 2
+- Updated: 2026-12-29T15:55:01.3665675+05:00
+
+## THECMO-373-DATES-BULK: Ad tools PR 3: change end dates and edit several ads with one yes
+
+- Status: Change Open
+- Related tasks: None
+- Branch: `feat/thecmo-373-dates-bulk`
+- Worktree: `/home/hems/Projects/marzigo/.worktrees/thecmo-373-dates-bulk`
+- Change request: github #903 (draft): https://github.com/marzigo/marzigo/pull/903
 - Fixes recorded: 0
-- Updated: 2026-12-29T15:45:44.0912695+05:00
+- Updated: 2026-12-29T10:54:26Z
 
 ## THECMO-373: Ad tools: fix launch, edit checks, Meta holds, end dates and bulk link edits
 
@@ -20,7 +30,7 @@
 - Worktree: `/home/hems/Projects/marzigo/.worktrees/thecmo-373`
 - Change request: github #900 (draft): https://github.com/marzigo/marzigo/pull/900
 - Fixes recorded: 2
-- Updated: 2026-12-29T10:43:37Z
+- Updated: 2026-12-29T10:53:44Z
 
 ## THECMO-374-RULE-ALERTS: Send ad rule alerts to the business that picked the ad account
 
@@ -61,16 +71,6 @@
 - Change request: github #898 (draft): https://github.com/marzigo/marzigo/pull/898
 - Fixes recorded: 0
 - Updated: 2026-12-29T15:07:58.0718141+05:00
-
-## THECMO-373-DATES-BULK: Ad tools PR 3: change end dates and edit several ads with one yes
-
-- Status: In Progress
-- Related tasks: None
-- Branch: `feat/thecmo-373-dates-bulk`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/thecmo-373-dates-bulk`
-- Change request: Not opened
-- Fixes recorded: 0
-- Updated: 2026-12-29T14:56:44.8905658+05:00
 
 ## THECMO-363: Warn about patient privacy in replies, and never block the owner
 
