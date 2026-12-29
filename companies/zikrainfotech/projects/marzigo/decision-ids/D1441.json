@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "D1441",
+  "title": "A key that cannot be checked gets 503 with Retry-After, never 401, and a failed bookkeeping write never refuses a proven key",
+  "task": "API-KEY-LOOKUP-ERRORS",
+  "branch": "fix/api-key-lookup-errors",
+  "pr": null,
+  "status": "reserved",
+  "claimedAt": "2026-12-29T18:31:49+05:00",
+  "updatedAt": "2026-12-29T18:31:49+05:00"
+}
