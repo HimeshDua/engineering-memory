@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-354",
   "claimId": "b246d2bc-5e6f-45aa-8214-0975e50c9ad0",
   "startedAt": "2026-12-29T22:11:18.7295593+05:00",
-  "updatedAt": "2026-12-29T22:57:08.1847366+05:00",
+  "updatedAt": "2026-12-29T23:07:19.1981939+05:00",
   "completedAt": null,
   "fixCount": 1,
   "relatedTaskIds": [],
@@ -20,11 +20,11 @@
     "provider": "github",
     "id": "921",
     "url": "https://github.com/marzigo/marzigo/pull/921",
-    "state": "draft",
-    "isDraft": true,
+    "state": "open",
+    "isDraft": false,
     "sourceBranch": "feat/thecmo-354-med-spa-ads",
     "title": "THECMO-354: match the med spa page to the new ads",
-    "updatedAt": "2026-12-29T17:48:32Z",
+    "updatedAt": "2026-12-29T18:06:52Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -71,6 +71,7 @@ The page was written before the ads. Adding Marzigo to an AI app needs a compute
 <!-- engineering-memory:verification:start -->
 - Site build passed its page rules; looked at 320, 375 and 1440 px, light and dark: no side scroll, no serious axe issue,Independent review done, its three code findings fixed; tests, typecheck and lint not run, they run in CI after the push
 - Draft check on PR 921 was green on af1188642 (typecheck, lint, tests, build), as reported by the building session. It runs again on f7b99a473 after main was merged in.
+- Phone speed on the PR 921 Preview, median of 3 Lighthouse runs: performance 98, accessibility 100,On the Preview the sign-up button and the emailed link carry the ad tags with no click id; a full sign-up with its saved source still needs a person on staging
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -83,6 +84,7 @@ The page was written before the ads. Adding Marzigo to an AI app needs a compute
 - 2026-12-29T22:56:54.7827817+05:00 — PR 919 merged first and is now in this branch (f7b99a473). The page keeps its new report wording.
 - 2026-12-29T22:57:01.4921804+05:00 — Himesh allowed the merge once every check is green on the exact head. A merge reaches staging only. A release needs a new yes.
 - 2026-12-29T22:57:08.1847366+05:00 — Needed before a release too: one person signs up on staging from a tagged ad link and sees the source on the Team dashboard.
+- 2026-12-29T23:07:19.1981939+05:00 — PR 921 is ready, merges on Himesh yes once e2e is green. Merge reaches staging only; the release conditions are in the PR.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -112,7 +114,8 @@ The new parts are opt-in. The home page and the other pages under `/for` do not 
 - The site builds, and the page passes its build rules.
 - Looked at 320, 375 and 1440 px, light and dark: no sideways scroll, no serious axe issue.
 - Tests, typecheck and lint were not run locally. CI runs them.
-- Still to do on the Preview: phone speed (CI measures only the home page) and a test sign-up from a tagged ad link.
+- Phone speed on this page's Preview, median of 3 Lighthouse runs: performance 98, accessibility 100.
+- On the Preview, the sign-up button and the emailed link both carry the ad's tags, with no click id.
 - Not tried yet: the email link inside the Facebook or Instagram app on a real phone.
 
 ## Needed before a release
@@ -128,7 +131,7 @@ A merge reaches staging only. Before this goes to production:
 
 - The booking page address, who takes the call, and the question "What does the free call cover?" (Sami).
 - A yes on the headline, "entire" included (Ansar and Sami). If it changes, draw the sharing picture again with `node scripts/share-pictures.mjs /for/med-spas` in `apps/www`.
-- The "free first report" lines stay as they are here. THECMO-366 changes them in PR 919, and the two branches merge cleanly.
+- The wording about the first report comes from PR 919 (THECMO-366), merged into this branch.
 
 <!-- codesmith:footer -->
 ---
@@ -137,6 +140,7 @@ A merge reaches staging only. Before this goes to production:
 
 <!-- codesmith:autofix:disabled -->
 <!-- /codesmith:footer -->
+
 
 
 <!-- engineering-memory:change-description:end -->
