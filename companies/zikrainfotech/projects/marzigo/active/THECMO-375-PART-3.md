@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-375",
   "claimId": "424b0cef-c632-433a-901e-e6ef96f47937",
   "startedAt": "2026-12-29T18:07:29.5035077+05:00",
-  "updatedAt": "2026-12-29T18:08:08.3534196+05:00",
+  "updatedAt": "2026-12-29T18:40:54.6551564+05:00",
   "completedAt": null,
   "fixCount": 4,
   "relatedTaskIds": [],
@@ -20,11 +20,11 @@
     "provider": "github",
     "id": "910",
     "url": "https://github.com/marzigo/marzigo/pull/910",
-    "state": "draft",
-    "isDraft": true,
+    "state": "open",
+    "isDraft": false,
     "sourceBranch": "feat/thecmo-375-undo",
     "title": "THECMO-375: Undo a published website change",
-    "updatedAt": "2026-12-29T13:07:13Z",
+    "updatedAt": "2026-12-29T13:25:25Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -69,7 +69,9 @@ A published change kept its edits but nothing could turn them round, and the own
 
 ## Verification performed
 <!-- engineering-memory:verification:start -->
-- None performed yet.
+- GitHub CI on c20b5d099 (runs 52527426180 and 52530281114): the check job (typecheck, lint, tests, build), Preview, MCP Inspector and e2e all passed.
+- Independent review (Claude Opus, high) with two rechecks: every finding closed. The branch name fix and two test corrections after it were checked by CI only. No tests ran on the laptop.
+- Not checked: an undo on a real website, and the approval for build files with the switch on. A person tries both on staging.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -78,6 +80,7 @@ A published change kept its edits but nothing could turn them round, and the own
 - 2026-12-29T18:07:30.8835969+05:00 — Unplanned: not tied to a project goal
 - 2026-12-29T18:07:32.5428887+05:00 — Task rebound: The work is on feat/thecmo-375-undo in the existing worktree.
 - 2026-12-29T18:08:08.3534196+05:00 — Draft pull request 910 has all review fixes and main merged in (f06142d07). Waiting for CI.
+- 2026-12-29T18:40:54.6551564+05:00 — Pull request 910 is green and is being merged into main. It is on staging after that and is not released. The switch site.build_files stays off.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
