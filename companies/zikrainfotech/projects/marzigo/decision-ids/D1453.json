@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "D1453",
+  "title": "Last used date per AI app connection, and one email after 60 days without use and one 14 days before the end",
+  "task": "THECMO-364-PART-2",
+  "branch": "feat/thecmo-364-last-used",
+  "pr": null,
+  "status": "reserved",
+  "claimedAt": "2026-12-29T23:16:45+05:00",
+  "updatedAt": "2026-12-29T23:16:45+05:00"
+}
