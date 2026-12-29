@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-375",
   "title": "Let Marzigo add page redirects (301) to a website",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "feat/thecmo-375-site-redirects",
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-375",
   "claimId": "873dd6cf-6197-4cc1-9a47-74531e2a1fe5",
   "startedAt": "2026-12-29T15:27:52.2553960+05:00",
-  "updatedAt": "2026-12-29T16:57:01.6452542+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-29T11:57:22Z",
+  "completedAt": "2026-12-29T11:57:22Z",
   "fixCount": 6,
   "relatedTaskIds": [],
   "overlapDecision": "Different work: the only records that mention _redirects (MARZIGO-APP-SHELL-ROUTING, MARZIGO-PERF-EDGE-PAGE, THECMO-190) are about Marzigo own site routing. This task lets site.write add redirects to a customer website.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "904",
     "url": "https://github.com/marzigo/marzigo/pull/904",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "feat/thecmo-375-site-redirects",
     "title": "THECMO-375: Website refusals give a next step, and the team sees blocked work",
-    "updatedAt": "2026-12-29T11:54:12Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-29T11:57:25Z",
+    "mergedAt": "2026-12-29T11:57:22Z",
+    "closedAt": "2026-12-29T11:57:22Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -99,6 +99,7 @@ Missing feature, not a crash. PROTECTED in packages/core/src/site/text.ts puts r
 - 2026-12-29T16:56:58.9829572+05:00 — Himesh said on 2026-12-29 to work through all parts, review the pull requests and merge each one when it is ready and fixed. Pull request 904 marked ready, all checks green, merging with a merge commit.
 - 2026-12-29T16:57:00.4581765+05:00 — Part 2 is split in two pull requests: redirects with the safety check (branch feat/thecmo-375-redirects), then the undo with the switched-off owner approval for risky files.
 - 2026-12-29T16:57:01.6452542+05:00 — Owed: one after screenshot of the staff Feedback page with Blocked work picked.
+- 2026-12-29T11:57:22Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -142,7 +143,6 @@ None.
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1801135762&installation_model_id=444514&pr_number=904&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F904&variant=prove_it_works&signature=e67ce2112a392d7088a4645a3d6a04aaef5af4d4d9d9db99f703cd55ad162879"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-light.svg"><img alt="Prove it works" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark-3x.png" width="129" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/904?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
