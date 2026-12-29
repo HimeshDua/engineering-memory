@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-374-ad-rule-alerts",
   "claimId": "19deb9d2-05c9-4a14-b7fc-44d7e9a631c1",
   "startedAt": "2026-12-29T15:18:57.6963263+05:00",
-  "updatedAt": "2026-12-29T15:37:03.5202512+05:00",
+  "updatedAt": "2026-12-29T15:57:30.5227987+05:00",
   "completedAt": null,
   "fixCount": 3,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": true,
     "sourceBranch": "fix/thecmo-374-ad-rule-alerts",
     "title": "THECMO-374: Send ad rule alerts to the business that picked the ad account",
-    "updatedAt": "2026-12-29T10:36:51Z",
+    "updatedAt": "2026-12-29T10:39:44Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -74,6 +74,7 @@ The v2 webhook picked the business from the connection the rule was made on, and
 - One independent review of the diff by a Claude Opus subagent, by reading only: no routing leak and no blocker; three findings fixed (counts of a large alert, a mixed run, wording), one recorded in D1432, one left as a follow-up.
 - No tests, typecheck or lint ran on the laptop, and CI has not run yet.
 - git merge-tree showed no conflict with PRs 899, 900 and 901, checked before the review fixes.
+- CI check job on PR 902: first run failed at lint (one test title over the line limit), fixed in df5b5487f; the second run passed on df5b5487f.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -83,6 +84,7 @@ The v2 webhook picked the business from the connection the rule was made on, and
 - 2026-12-29T15:34:29.8808726+05:00 — Committed locally on fix/thecmo-374-ad-rule-alerts. Not pushed, no PR: waits for the owner's yes.
 - 2026-12-29T15:34:31.0819241+05:00 — Follow-ups: other ad events that name a connection may have the same shared login problem; a large alert may count ads still in the rule's cooldown.
 - 2026-12-29T15:37:03.5202512+05:00 — Pushed and opened draft PR 902 with the owner's yes. First CI run started; not marked ready, not merged.
+- 2026-12-29T15:57:30.5227987+05:00 — PR 902 is still a draft and not merged. The Preview, MCP Inspector and e2e run only after it is marked ready. Clean up wrong ad account picks before release.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -115,9 +117,12 @@ Automated:
 - `packages/adapters/test/zernio-webhook-v2.test.ts` and `packages/adapters/test/zernio-ad-events.test.ts`: reading the event, and large alerts.
 - `packages/core/test/ad-event-alerts.test.ts` and `packages/core/test/email-layout.test.ts`: the emails and the setting.
 
-These were not run locally. CI on this pull request is their first run.
-
 **Not proven yet:** a real alert. After a release, check in production that the next ad rule alert is stored as processed for the business that picked the ad account. Staging gets no events from the ads supplier.
+
+## Before release
+
+- **Clean up wrong picks first.** An alert now goes to every business that picked the ad account. A business that has other clients' ad accounts picked would get emails about those clients' ads. Fix those picks before this reaches production.
+- **CI is the only check.** No tests, typecheck or lint ran on the laptop.
 
 ## Screenshots
 
@@ -139,4 +144,5 @@ None.
 
 <!-- codesmith:autofix:disabled -->
 <!-- /codesmith:footer -->
+
 <!-- engineering-memory:change-description:end -->
