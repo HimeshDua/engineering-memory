@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-364",
   "title": "Keep AI apps connected while people use them",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "feat/thecmo-364-keep-connected",
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-364",
   "claimId": "2f76c94b-5cfb-4801-b135-64a475276f08",
   "startedAt": "2026-12-29T22:19:13.7803847+05:00",
-  "updatedAt": "2026-12-29T23:11:20.6983263+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-29T18:11:51Z",
+  "completedAt": "2026-12-29T18:11:51Z",
   "fixCount": 5,
   "relatedTaskIds": [],
   "overlapDecision": "No branch, PR or record covers THECMO-364. The possible matches are other tickets: PR 537 site edits, PR 870 failed calls summary, PR 883 terms and privacy, THECMO-354 med spa page.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "922",
     "url": "https://github.com/marzigo/marzigo/pull/922",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "feat/thecmo-364-keep-connected",
     "title": "THECMO-364: keep AI apps connected while people use them",
-    "updatedAt": "2026-12-29T18:09:11Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-29T18:11:54Z",
+    "mergedAt": "2026-12-29T18:11:51Z",
+    "closedAt": "2026-12-29T18:11:51Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -89,6 +89,7 @@ The OAuth provider got one fixed 30 day refresh token life and no idle life, so 
 - 2026-12-29T22:57:48.1106581+05:00 — Part 1 helps customers only once it is released. Until then a connection still ends 30 days after it was made.
 - 2026-12-29T22:57:54.7005676+05:00 — Handoff: part 2 (last used date, emails about unused apps) starts after part 1 merges. This record locks at that merge, so part 2 needs its own record. THECMO-369 reuses the last used date.
 - 2026-12-29T23:11:20.6983263+05:00 — Part 1 done in PR 922, merge follows. Next: part 2, the last used date on the AI apps page and the emails about unused AI apps, on its own branch.
+- 2026-12-29T18:11:51Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -133,7 +134,6 @@ An independent security review ran on this change and its fixes. Tests, types an
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1801157950&installation_model_id=444514&pr_number=922&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F922&variant=prove_it_works&signature=66a1f5f4327b579d60289b2c5ec6ad0a74b271a3b38a2cd2c870222e2378ce19"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-light.svg"><img alt="Prove it works" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark-3x.png" width="129" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/922?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
