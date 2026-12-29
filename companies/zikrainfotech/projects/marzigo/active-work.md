@@ -4,13 +4,23 @@
 
 ## THECMO-374-RULE-ALERTS: Send ad rule alerts to the business that picked the ad account
 
-- Status: In Progress
+- Status: Change Open
 - Related tasks: None
 - Branch: `fix/thecmo-374-ad-rule-alerts`
 - Worktree: `/home/hems/Projects/marzigo/.worktrees/thecmo-374-ad-rule-alerts`
-- Change request: Not opened
+- Change request: github #902 (draft): https://github.com/marzigo/marzigo/pull/902
 - Fixes recorded: 3
-- Updated: 2026-12-29T15:34:32.3816116+05:00
+- Updated: 2026-12-29T15:37:03.5202512+05:00
+
+## THECMO-373-LAUNCH-EDIT: Ad tools PR 2: launch outside campaigns, check edit fields before the yes, clearer limits
+
+- Status: Change Open
+- Related tasks: None
+- Branch: `fix/thecmo-373-launch-edit`
+- Worktree: `/home/hems/Projects/marzigo/.worktrees/thecmo-373-launch-edit`
+- Change request: github #901 (draft): https://github.com/marzigo/marzigo/pull/901
+- Fixes recorded: 2
+- Updated: 2026-12-29T15:34:44.0212749+05:00
 
 ## THECMO-375: Let Marzigo add page redirects (301) to a website
 
@@ -41,16 +51,6 @@
 - Change request: github #899 (draft): https://github.com/marzigo/marzigo/pull/899
 - Fixes recorded: 1
 - Updated: 2026-12-29T15:26:11.2853758+05:00
-
-## THECMO-373-LAUNCH-EDIT: Ad tools PR 2: launch outside campaigns, check edit fields before the yes, clearer limits
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `fix/thecmo-373-launch-edit`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/thecmo-373-launch-edit`
-- Change request: github #901 (draft): https://github.com/marzigo/marzigo/pull/901
-- Fixes recorded: 1
-- Updated: 2026-12-29T15:25:10.2024200+05:00
 
 ## ENDED-JOB-ARGUMENTS: Ended timed jobs and single sends lose the person's details after 30 days
 
