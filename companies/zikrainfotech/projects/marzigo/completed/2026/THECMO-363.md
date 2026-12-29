@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-363",
   "title": "Warn about patient privacy in replies, and never block the owner",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "feat/thecmo-363-privacy-warning",
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-363",
   "claimId": "65a9008e-bac3-42d5-ab34-b8656d1676ba",
   "startedAt": "2026-12-28T23:00:35.1238377+05:00",
-  "updatedAt": "2026-12-29T18:34:19.9368616+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-29T16:13:14Z",
+  "completedAt": "2026-12-29T16:13:14Z",
   "fixCount": 6,
   "relatedTaskIds": [],
   "overlapDecision": "New ticket from the 28 December product fixes list. Open PRs 884, 883, 870, 599 and 537 were checked by hand with gh and none touch these files; the other matches are finished work.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "909",
     "url": "https://github.com/marzigo/marzigo/pull/909",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "feat/thecmo-363-privacy-warning",
     "title": "THECMO-363: Warn about patient privacy in replies, and never block the owner",
-    "updatedAt": "2026-12-29T13:33:30Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-29T16:13:17Z",
+    "mergedAt": "2026-12-29T16:13:14Z",
+    "closedAt": "2026-12-29T16:13:14Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -94,6 +94,7 @@ Card 34 put the clinic check in validateReply, which refuses before the approval
 - 2026-12-28T23:26:10.6383458+05:00 — Built, reviewed and committed locally in two commits. Next: Himesh says yes to the push and the draft PR, then CI runs the checks.
 - 2026-12-29T16:54:27.7659804+05:00 — Decision renumbered to D1437 and its text corrected, in a third local commit. Still not pushed. Before the push: merge main and solve one conflict in apps/app/src/tools/schedule.ts (D1428 changed the same lines).
 - 2026-12-29T17:31:57.9282342+05:00 — Himesh said to share the PR. Main merged in, the schedule.ts conflict fixed by keeping both changes, branch pushed, draft PR 909 open. PR 898 (D1424) is merged, so the words leave a social reply approval after 30 days. CI is the first run of tests, typecheck and lint.
+- 2026-12-29T16:13:14Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -140,7 +141,6 @@ None: no screen changed. The warning shows in the AI chat.
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?claim=Prove+that+a+long+reply+keeps+its+privacy+warning+whole&expires=1801139499&installation_model_id=444514&pr_number=909&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F909&variant=claim&signature=f3e25b358da116c181e774a3a40c502d89269dd19bc3a7691e11657f6ec23d31"><picture><source media="(prefers-color-scheme: dark)" srcset="https://backend.blacksmith.sh/api/proof-footer-claim/WyJQcm92ZSB0aGF0IGEgbG9uZyByZXBseSBrZWVwcyBpdHMgcHJpdmFjeSB3YXJuaW5nIHdob2xlIiwia2VlcHMgaXRzIHByaXZhY3kgd2FybmluZyB3aG9sZSJd.fab6513ebef9f412eabaffb2aff476b8/dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://backend.blacksmith.sh/api/proof-footer-claim/WyJQcm92ZSB0aGF0IGEgbG9uZyByZXBseSBrZWVwcyBpdHMgcHJpdmFjeSB3YXJuaW5nIHdob2xlIiwia2VlcHMgaXRzIHByaXZhY3kgd2FybmluZyB3aG9sZSJd.fab6513ebef9f412eabaffb2aff476b8/light.svg"><img alt="Prove that a long reply keeps its privacy warning whole" src="https://backend.blacksmith.sh/api/proof-footer-claim/WyJQcm92ZSB0aGF0IGEgbG9uZyByZXBseSBrZWVwcyBpdHMgcHJpdmFjeSB3YXJuaW5nIHdob2xlIiwia2VlcHMgaXRzIHByaXZhY3kgd2FybmluZyB3aG9sZSJd.fab6513ebef9f412eabaffb2aff476b8/dark.svg" width="391" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/909?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
