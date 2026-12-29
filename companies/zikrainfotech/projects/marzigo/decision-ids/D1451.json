@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "D1451",
+  "title": "The limit of 5 connections per AI app ends the ones renewed longest ago, not the oldest consents",
+  "task": "THECMO-364",
+  "branch": "feat/thecmo-364-keep-connected",
+  "pr": null,
+  "status": "reserved",
+  "claimedAt": "2026-12-29T22:33:52+05:00",
+  "updatedAt": "2026-12-29T22:33:52+05:00"
+}
