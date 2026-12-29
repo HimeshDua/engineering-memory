@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/cool-fermat-4e6c80",
   "claimId": "39abaf0f-6533-42d4-b94d-073eefc97f12",
   "startedAt": "2026-12-29T19:59:15.7472126+05:00",
-  "updatedAt": "2026-12-29T20:38:53.4186071+05:00",
+  "updatedAt": "2026-12-29T16:17:20Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -20,11 +20,11 @@
     "provider": "github",
     "id": "916",
     "url": "https://github.com/marzigo/marzigo/pull/916",
-    "state": "draft",
-    "isDraft": true,
+    "state": "open",
+    "isDraft": false,
     "sourceBranch": "feat/ad-tags-other-browser",
     "title": "Keep an owner's ad tags when the sign-in email opens in another browser",
-    "updatedAt": "2026-12-29T15:22:44Z",
+    "updatedAt": "2026-12-29T16:17:20Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -67,6 +67,7 @@ No fixes recorded yet.
 <!-- engineering-memory:verification:start -->
 - Independent read-only review (Opus, high): no bug in the shipped code; three test findings fixed. No tests, typecheck or lint ran on the laptop; CI on PR 916 is the first run.
 - CI check job on draft PR 916: first run failed on one lint error in a new web test, fixed in c04f373ad; the next run passed. The Preview and the end-to-end tests have not run, they start when the PR is marked ready.
+- PR 916 marked ready 2026-12-29: check, Preview, MCP Inspector and e2e all passed on c04f373ad. e2e 112 passed, 76 skipped; all 5 sign-in link tests ran, the new other-browser test included. The Team dashboard e2e skips on a Preview, so the dashboard result is proven by the worker test team.test.ts.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
