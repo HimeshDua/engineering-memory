@@ -9,8 +9,28 @@
 - Branch: `fix/web-read-missing-page`
 - Worktree: `/home/hems/Projects/marzigo/.worktrees/web-read-missing-page`
 - Change request: github #920 (draft): https://github.com/marzigo/marzigo/pull/920
+- Fixes recorded: 2
+- Updated: 2026-12-29T22:30:01.3132792+05:00
+
+## THECMO-366: Remove the automatic first report
+
+- Status: Change Open
+- Related tasks: None
+- Branch: `fix/thecmo-366-first-report-off`
+- Worktree: `/home/hems/Projects/marzigo/.worktrees/thecmo-366`
+- Change request: github #919 (draft): https://github.com/marzigo/marzigo/pull/919
 - Fixes recorded: 0
-- Updated: 2026-12-29T22:29:46.1171013+05:00
+- Updated: 2026-12-29T22:29:55.9936860+05:00
+
+## TICKET-MAP-2026-12-29: Which record, pull request and release each Marzigo ticket belongs to
+
+- Status: In Progress
+- Related tasks: None
+- Branch: `record/ticket-map-2026-12-29`
+- Worktree: `/home/hems/Projects/marzigo/.worktrees/record-ticket-map-2026-12-29`
+- Change request: Not opened
+- Fixes recorded: 0
+- Updated: 2026-12-29T22:29:51.5517255+05:00
 
 ## THECMO-354: Update the med spa page so it matches the new ads
 
@@ -21,16 +41,6 @@
 - Change request: github #921 (draft): https://github.com/marzigo/marzigo/pull/921
 - Fixes recorded: 1
 - Updated: 2026-12-29T22:29:41.0710603+05:00
-
-## THECMO-366: Remove the automatic first report
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `fix/thecmo-366-first-report-off`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/thecmo-366`
-- Change request: github #919 (draft): https://github.com/marzigo/marzigo/pull/919
-- Fixes recorded: 0
-- Updated: 2026-12-29T17:24:00Z
 
 ## THECMO-364: Keep AI apps connected while people use them
 
