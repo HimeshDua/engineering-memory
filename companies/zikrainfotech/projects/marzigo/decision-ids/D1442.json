@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "D1442",
+  "title": "Team dashboard counts sign-ups per ad from the saved link tags: one row per source, campaign and ad, never guessed",
+  "task": "THECMO-353",
+  "branch": "feat/thecmo-353-ad-source",
+  "pr": null,
+  "status": "reserved",
+  "claimedAt": "2026-12-29T18:43:26+05:00",
+  "updatedAt": "2026-12-29T18:43:26+05:00"
+}
