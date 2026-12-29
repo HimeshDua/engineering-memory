@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/setup-done-second-business",
   "claimId": "32050cd9-f8c5-455b-8c54-0740046d7568",
   "startedAt": "2026-12-29T16:09:41.8159420+05:00",
-  "updatedAt": "2026-12-29T16:16:53Z",
+  "updatedAt": "2026-12-29T16:20:23Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "fix/setup-done-second-business",
     "title": "Getting started leaves the sidebar in a business added after the AI was connected",
-    "updatedAt": "2026-12-29T16:16:53Z",
+    "updatedAt": "2026-12-29T16:20:23Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -66,6 +66,7 @@ No fixes recorded yet.
 ## Verification performed
 <!-- engineering-memory:verification:start -->
 - PR 911 draft check job passed on 370762272 (typecheck, lint, tests, build): the app package ran 240 test files with 5516 passed and 22 skipped, both new D1434 tests included. Preview, MCP Inspector and e2e have not run: they start when the PR is marked ready.
+- PR 911 full run passed on 370762272: check job, Preview and MCP Inspector green, e2e 6 passed and 4 skipped. The 4 skipped home tests write to a local database, so they never run on a Preview. No browser test covers the second-business case; the unit test does.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
