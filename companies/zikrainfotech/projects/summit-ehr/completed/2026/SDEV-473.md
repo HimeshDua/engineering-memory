@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-473-summi-motion",
   "claimId": "993f8ab0-2f25-4501-af50-4d964c4cdcc0",
   "startedAt": "2026-10-30T14:33:54.8731485+05:00",
-  "updatedAt": "2026-10-30T19:48:06.2485064+05:00",
+  "updatedAt": "2026-12-29T22:26:30.7078905+05:00",
   "completedAt": "2026-10-30T19:48:06.2485064+05:00",
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "523",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/523",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "feat/sdev-473-summi-motion",
     "title": "SDEV-473: Summi walks in, sits down, then only its eyes move",
-    "updatedAt": "2026-10-30T13:08:33Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-10-30T14:17:02Z",
+    "mergedAt": "2026-10-30T14:16:59Z",
+    "closedAt": "2026-10-30T14:16:59Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -106,6 +106,7 @@ No fixes recorded yet.
 - 2026-10-30T18:09:12.9143399+05:00 — Perf check (headless, software GL, dev build): square fields cost about 9% main-thread at idle (0% without them); everything paused 0% idle; first-visit sign-in images about 730 KB.
 - 2026-10-30T18:21:06.1663844+05:00 — Square fields now draw about 15 times a second: idle main-thread time on sign-in fell from about 9% to about 2% (headless, software GL). biome, tsc and 21 auth tests passed.
 - 2026-10-30T19:48:06.2485064+05:00 — Task closed as completed: PR 523 merged into dev on 2026-10-30 (head d406d6728 matches the last local commit)
+- 2026-12-29T22:26:30.7078905+05:00 — Change request state refreshed: open to merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
