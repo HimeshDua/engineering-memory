@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/priceless-lalande-90d67a",
   "claimId": "8d5c1cea-9a60-4878-86db-a9b84de0464a",
   "startedAt": "2026-12-29T14:40:44.0183446+05:00",
-  "updatedAt": "2026-12-29T15:07:58.0718141+05:00",
+  "updatedAt": "2026-12-29T11:53:11Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -20,11 +20,11 @@
     "provider": "github",
     "id": "898",
     "url": "https://github.com/marzigo/marzigo/pull/898",
-    "state": "draft",
-    "isDraft": true,
+    "state": "open",
+    "isDraft": false,
     "sourceBranch": "fix/ended-job-arguments",
     "title": "Finished timed sends and single replies no longer keep people's details",
-    "updatedAt": "2026-12-29T09:50:54Z",
+    "updatedAt": "2026-12-29T11:53:11Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -51,6 +51,7 @@ scheduled_job.args_json had no cleanup after a job ended, and the D1422 rule cov
 ## Decisions
 <!-- engineering-memory:decisions:start -->
 - D1424: 30 days (the owner's choice), counted from the end of the job; arguments and signature go in one write; one tool list shared with approvals.
+- Himesh, 2026-12-29: the words quoted by the THECMO-363 privacy warning leave a social reply's approval after 30 days with the rest of the text; PR 898 may be marked ready, not merged
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -116,13 +117,6 @@ None: no screen changed.
 
 ## Spec questions
 
-THECMO-363 (not merged) plans to keep the exact words of a clinic's privacy warning on the approval for good. On a social reply this change removes them after 30 days with the rest of the text. Is that right?
+None open. Decided on 2026-12-29: THECMO-363 (not merged) shows a clinic a privacy warning that quotes words of the reply. On a social reply those words leave the approval after 30 days with the rest of the text, as this change already does. The usage log still shows that the warning was accepted. THECMO-363 needs to say this in its decision file, and take a new decision number, because `main` already has D1421.
 
-<!-- codesmith:footer -->
----
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1801129853&installation_model_id=444514&pr_number=898&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F898&variant=prove_it_works&signature=ac1ba36ebc6af9ffb56012ae75c627add143ee91cc596f151fcac407f2277d13"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-light.svg"><img alt="Prove it works" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark-3x.png" width="129" height="28"></picture></a>
-<sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/898?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
-
-<!-- codesmith:autofix:disabled -->
-<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->
