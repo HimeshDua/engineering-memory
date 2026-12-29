@@ -5,18 +5,29 @@
   "projectId": "marzigo",
   "taskId": "THECMO-374-AD-ALERTS",
   "title": "Ad review, delivery, budget and status alerts reach the business that picked the ad account",
-  "status": "in_progress",
+  "status": "change_open",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "fix/ad-alerts-shared-login",
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/jolly-shtern-d17e9e",
   "claimId": "28691e50-8fc1-44d9-b749-ddeaced75ba5",
   "startedAt": "2026-12-29T15:45:28.5163677+05:00",
-  "updatedAt": "2026-12-29T15:55:01.3665675+05:00",
+  "updatedAt": "2026-12-29T11:47:24Z",
   "completedAt": null,
   "fixCount": 2,
   "relatedTaskIds": [],
   "overlapDecision": "Follow-up of THECMO-374-RULE-ALERTS (PR 902), which covers ad rules only; this covers the other five ad events and stacks on that branch. PRs 900 and 901 edit other functions of the same files.",
-  "changeRequest": null
+  "changeRequest": {
+    "provider": "github",
+    "id": "906",
+    "url": "https://github.com/marzigo/marzigo/pull/906",
+    "state": "draft",
+    "isDraft": true,
+    "sourceBranch": "fix/ad-alerts-shared-login",
+    "title": "THECMO-374: Send ad problem alerts to every business that picked the ad account",
+    "updatedAt": "2026-12-29T11:47:24Z",
+    "mergedAt": null,
+    "closedAt": null
+  }
 }
 engineering-memory:metadata:end -->
 
@@ -76,5 +87,65 @@ The v2 webhook matched the five ad events by the connection they name. In produc
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
-Not created yet.
+Stacked on #902. Review and merge #902 first.
+
+## What changed
+
+Alerts about a rejected ad, an approved ad, a delivery problem or a spent budget now reach every business that picked the ad account. Before this, a business could hear nothing when several businesses share one ads login.
+
+**Why it happened:** the ads supplier keeps each ad under one connection and sends one event for it. Marzigo chose the business from that connection, which can belong to another business.
+
+**What production showed (read only):**
+
+- 22 Google Ads review events (21 November to 27 December 2026) were about an ad account that a business on another connection had also picked. None came again on that business's own connection.
+- 11 rejections and 6 approvals were told to no one. 5 approvals reached one of two businesses.
+
+**What happens now:**
+
+- **Who hears:** each business that picked the ad account, and never one that only owns the connection. The webhook runs one copy for each connection, each with its own event id, as ad rules (D1432) and ad account statuses (D1283) already do. Meta status changes go the same way.
+- **No repeats:** a resent event sends nothing new. A business with two connections to the ad account hears one result once.
+- **The person who launched the ad** is found on any connection of the business, so they still get their email.
+- **Nobody picked the ad account:** nothing is told and nothing is stored, so staff replay cannot reopen that event.
+
+Decision: D1433. It extends D1432 and D1283.
+
+## How to test
+
+Automated:
+
+- `apps/app/test/social/zernio-webhook-v2.test.ts`: all five events with a shared login, two businesses that both picked the ad account, an ad account nobody picked, two connections of one business, a resent event, and a refused queue.
+- `packages/adapters/test/zernio-webhook-v2.test.ts`: how the event is routed, and when the connection it names is read.
+- `packages/core/test/ad-events.test.ts`: one result told once, and the person who launched the ad.
+- `apps/app/test/social/zernio-ad-events.test.ts`: updated to the new event ids.
+
+**Not proven yet:**
+
+- Meta and TikTok: no ad account there was shared in production, so check the first one.
+- A spent budget event: none has ever arrived.
+
+## Before merging
+
+- **CI is the only check.** No tests, typecheck or lint ran on the laptop.
+- **Clean up wrong picks before release**, as #902 says. The same applies here: a business that picked another client's ad account would get emails about that client's ads.
+- **#900 and #901:** Git shows no text conflict, but two tests in "the error codes of a delivery problem (D1427)" will fail once both sides are in. They expect one event where there is now one for each connection. Whichever lands second changes them to read the event with `normalize()`.
+
+## Screenshots
+
+None. No screen changes.
+
+## Follow-ups
+
+- Alerts missed before this change are not sent again.
+
+## Spec questions
+
+None.
+
+<!-- codesmith:footer -->
+---
+<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1801136843&installation_model_id=444514&pr_number=906&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F906&variant=prove_it_works&signature=ba35aac89ec360c242df90904e4cda037b64838b77f871300fc03ec8ae4c30c9"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-light.svg"><img alt="Prove it works" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark-3x.png" width="129" height="28"></picture></a>
+<sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/906?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
+
+<!-- codesmith:autofix:disabled -->
+<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->
