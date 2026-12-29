@@ -4,8 +4,8 @@
   "title": "The med spa page repeats the ads' promise, compares ChatGPT alone, and lets a phone visitor email themselves the tagged link",
   "task": "THECMO-354",
   "branch": "feat/thecmo-354-med-spa-ads",
-  "pr": null,
+  "pr": 921,
   "status": "reserved",
   "claimedAt": "2026-12-29T22:20:04+05:00",
-  "updatedAt": "2026-12-29T22:20:04+05:00"
+  "updatedAt": "2026-12-29T22:29:20+05:00"
 }
