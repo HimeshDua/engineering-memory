@@ -4,8 +4,8 @@
   "title": "A clinic's public reply that may confirm a patient gets a warning, never a refusal",
   "task": "THECMO-363",
   "branch": "feat/thecmo-363-privacy-warning",
-  "pr": null,
+  "pr": 909,
   "status": "reserved",
   "claimedAt": "2026-12-29T16:53:44+05:00",
-  "updatedAt": "2026-12-29T16:53:44+05:00"
+  "updatedAt": "2026-12-29T17:31:42+05:00"
 }
