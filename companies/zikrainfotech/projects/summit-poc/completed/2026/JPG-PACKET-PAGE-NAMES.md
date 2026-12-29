@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-poc/.worktrees/jpg-packet-page-names",
   "claimId": "d08fbb3f-d4b1-4c92-8eaf-a89065d9d70b",
   "startedAt": "2026-10-06T19:43:50.2480088+05:00",
-  "updatedAt": "2026-10-07T16:27:08.4121263+05:00",
+  "updatedAt": "2026-12-29T22:26:59.5435539+05:00",
   "completedAt": "2026-10-07T16:27:08.4121263+05:00",
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "114",
     "url": "https://github.com/Summit-EHR/summit-poc/pull/114",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "fix/jpg-packet-page-names",
     "title": "fix(packet): name JPG consent pages from the packet, not first-line guesses",
-    "updatedAt": "2026-10-07T10:16:46Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-10-07T11:08:57Z",
+    "mergedAt": "2026-10-07T11:08:52Z",
+    "closedAt": "2026-10-07T11:08:53Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -75,6 +75,7 @@ No fixes recorded yet.
 - 2026-10-07T15:17:15.3458558+05:00 — PR description notes branch lacks last #113 commit (internal retry access); needs a merge-forward.
 - 2026-10-07T16:27:05.3663551+05:00 — Handed off for lead review: AnsarUllahAnasZ360 reviewed PR 114.
 - 2026-10-07T16:27:08.4121263+05:00 — Task closed as completed: PR 114 merged after PR 113 on 2026-10-07 after lead review; verified live on GitHub.
+- 2026-12-29T22:26:59.5435539+05:00 — Change request state refreshed: open to merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
