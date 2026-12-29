@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "D1449",
+  "title": "AI app connections last one year from the last renewal, app registrations two years, and Disconnect checks again",
+  "task": "THECMO-364",
+  "branch": "feat/thecmo-364-keep-connected",
+  "pr": null,
+  "status": "reserved",
+  "claimedAt": "2026-12-29T22:23:58+05:00",
+  "updatedAt": "2026-12-29T22:23:58+05:00"
+}
