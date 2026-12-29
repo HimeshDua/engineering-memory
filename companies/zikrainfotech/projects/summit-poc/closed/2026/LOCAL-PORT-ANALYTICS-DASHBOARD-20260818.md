@@ -11,7 +11,7 @@
   "worktree": "C:\\Users\\User\\Programming\\zikrainfotech\\summit-poc\\.worktrees\\feat\\analytics-dashboard-redesign",
   "claimId": "4e8c6970-fd15-445c-ac82-d22dee3ffd8e",
   "startedAt": "2026-08-18T17:29:01.8847603+05:00",
-  "updatedAt": "2026-08-21T23:18:28.2475397+05:00",
+  "updatedAt": "2026-12-29T22:27:08.1619225+05:00",
   "completedAt": "2026-08-21T23:18:28.2475397+05:00",
   "fixCount": 57,
   "relatedTaskIds": [],
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "6",
     "url": "https://github.com/Summit-EHR/summit-poc/pull/6",
-    "state": "open",
+    "state": "closed",
     "isDraft": false,
     "sourceBranch": "feat/analytics-dashboard-redesign",
     "title": "insights: redesign Analytics and Reputation dashboards",
-    "updatedAt": "2026-08-21T14:25:27Z",
+    "updatedAt": "2026-08-27T10:27:04Z",
     "mergedAt": null,
-    "closedAt": null
+    "closedAt": "2026-08-27T10:27:04Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -258,6 +258,7 @@ The framed Providers panel uses overflow-hidden for rounded corners, but the con
 - 2026-08-21T23:07:26.2870883+05:00 — Committed and pushed reputation PR20 fixes as 1033f445208bc2180bec4e8d7ccd9da3e8aef53b on feat/reputation-dashboard-redesign. Verified origin branch SHA matches local. Unrelated convex/_generated/api.d.ts remains unstaged and uncommitted.
 - 2026-08-21T23:18:12.2441814+05:00 — 2026-08-21 branch strategy finalized: PR #6 remains open on GitHub but is intentionally abandoned and must not be used. Replacement delivery paths are PR #21 / feat/analytics-dashboard-redesign-only / .worktrees/feat/analytics-dashboard-redesign-only and PR #20 / feat/reputation-dashboard-redesign / .worktrees/feat/reputation-dashboard-redesign.
 - 2026-08-21T23:18:28.2475397+05:00 — Task closed as superseded: Combined PR #6 was too large for reliable review and will not be used; work continues only through focused PR #21 and PR #20.
+- 2026-12-29T22:27:08.1619225+05:00 — Change request state refreshed: open to closed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
