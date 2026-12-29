@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/appointment-card-b",
   "claimId": "7e44a35f-ac49-4fa3-81b8-7abf45b047c5",
   "startedAt": "2026-11-26T19:47:37.5930198+05:00",
-  "updatedAt": "2026-11-26T21:56:18.4660085+05:00",
+  "updatedAt": "2026-12-29T22:26:15.5193597+05:00",
   "completedAt": "2026-11-26T21:56:18.4660085+05:00",
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "1081",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/1081",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "feat/appointment-card-b",
     "title": "feat(schedule): calmer visit card, with problems only and messages one line away",
-    "updatedAt": "2026-11-26T16:26:54Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-11-26T17:23:45Z",
+    "mergedAt": "2026-11-26T17:23:42Z",
+    "closedAt": "2026-11-26T17:23:42Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -76,6 +76,7 @@ No fixes recorded yet.
 - 2026-11-26T19:59:03.9997201+05:00 — PR 1081 opened against dev; no browser check, no containers touched.
 - 2026-11-26T21:26:57.9484166+05:00 — Dedupe pass pushed to PR 1081: shared checkedWords/insuranceHref and ProblemTile; dead CoverageLines photos link and its test removed.
 - 2026-11-26T21:56:18.4660085+05:00 — Task closed as superseded: Moved to ticket SDEV-640
+- 2026-12-29T22:26:15.5193597+05:00 — Change request state refreshed: open to merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
