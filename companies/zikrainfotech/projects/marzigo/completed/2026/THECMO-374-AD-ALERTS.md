@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-374-AD-ALERTS",
   "title": "Ad review, delivery, budget and status alerts reach the business that picked the ad account",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "fix/ad-alerts-shared-login",
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/jolly-shtern-d17e9e",
   "claimId": "28691e50-8fc1-44d9-b749-ddeaced75ba5",
   "startedAt": "2026-12-29T15:45:28.5163677+05:00",
-  "updatedAt": "2026-12-29T11:47:24Z",
-  "completedAt": null,
+  "updatedAt": "2026-12-29T12:39:08Z",
+  "completedAt": "2026-12-29T12:39:08Z",
   "fixCount": 2,
   "relatedTaskIds": [],
   "overlapDecision": "Follow-up of THECMO-374-RULE-ALERTS (PR 902), which covers ad rules only; this covers the other five ad events and stacks on that branch. PRs 900 and 901 edit other functions of the same files.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "906",
     "url": "https://github.com/marzigo/marzigo/pull/906",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "fix/ad-alerts-shared-login",
     "title": "THECMO-374: Send ad problem alerts to every business that picked the ad account",
-    "updatedAt": "2026-12-29T11:47:24Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-29T12:39:11Z",
+    "mergedAt": "2026-12-29T12:39:08Z",
+    "closedAt": "2026-12-29T12:39:08Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -74,6 +74,8 @@ The v2 webhook matched the five ad events by the connection they name. In produc
 - Production check with read-only queries and stored bodies.
 - One independent Opus review by reading: one real finding, fixed; two low ones left because the vendor spec requires the fields.
 - Tests, typecheck and lint not run: CI runs them after a push.
+- CI check job (typecheck, lint, tests, build) passed on the first version, commit 8212c49cc.
+- All CI checks passed on e82f7dad4 with PR 902 included: check job, Preview, MCP Inspector and e2e (44 passed, 5 local-only skipped). Not proven yet with a real event in production.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -83,11 +85,14 @@ The v2 webhook matched the five ad events by the connection they name. In produc
 - 2026-12-29T15:45:44.0912695+05:00 — Task rebound: Desktop session works in its own worktree; the planned path was never created
 - 2026-12-29T15:55:00.5172850+05:00 — Committed locally on fix/ad-alerts-shared-login, stacked on PR 902. Not pushed; waits for the owner's yes.
 - 2026-12-29T15:55:01.3665675+05:00 — Two adapter tests in PRs 900 and 901 must read the event with normalize() once both sides are merged.
+- 2026-12-29T17:15:28.9807916+05:00 — PRs 900 to 904 and PR 902 merged first; main is merged into the branch and the two D1427 tests read the event with normalize().
+- 2026-12-29T17:15:32.5876722+05:00 — The owner said to merge PR 906 when every check is green, after PR 902.
+- 2026-12-29T12:39:08Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
-Stacked on #902. Review and merge #902 first.
+Builds on #902, which is merged.
 
 ## What changed
 
@@ -123,11 +128,14 @@ Automated:
 - Meta and TikTok: no ad account there was shared in production, so check the first one.
 - A spent budget event: none has ever arrived.
 
+## Before release
+
+- **Clean up wrong picks first.** An alert goes to every business that picked the ad account. A business that has another client's ad account picked would get emails about that client's ads. Those picks must be fixed before this reaches production.
+
 ## Before merging
 
 - **CI is the only check.** No tests, typecheck or lint ran on the laptop.
-- **Clean up wrong picks before release**, as #902 says. The same applies here: a business that picked another client's ad account would get emails about that client's ads.
-- **#900 and #901:** Git shows no text conflict, but two tests in "the error codes of a delivery problem (D1427)" will fail once both sides are in. They expect one event where there is now one for each connection. Whichever lands second changes them to read the event with `normalize()`.
+- **#900 and #901 are merged into this branch.** Two of their tests now read the event as one copy for each connection.
 
 ## Screenshots
 
@@ -141,11 +149,4 @@ None. No screen changes.
 
 None.
 
-<!-- codesmith:footer -->
----
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1801136843&installation_model_id=444514&pr_number=906&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F906&variant=prove_it_works&signature=ba35aac89ec360c242df90904e4cda037b64838b77f871300fc03ec8ae4c30c9"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-light.svg"><img alt="Prove it works" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark-3x.png" width="129" height="28"></picture></a>
-<sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/906?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
-
-<!-- codesmith:autofix:disabled -->
-<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->
