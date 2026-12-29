@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/feat-sdev-413-today",
   "claimId": "f02534aa-0f66-47a2-8f64-557afdf76337",
   "startedAt": "2026-10-22T16:33:23.9758642+05:00",
-  "updatedAt": "2026-10-27T15:57:23.0122871+05:00",
+  "updatedAt": "2026-12-29T22:26:35.3543347+05:00",
   "completedAt": "2026-10-27T15:57:23.0122871+05:00",
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "441",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/441",
-    "state": "open",
+    "state": "closed",
     "isDraft": false,
     "sourceBranch": "feat/sdev-413-today",
     "title": "SDEV-413: Today replaces Schedule and Encounters (umbrella, not for merge)",
-    "updatedAt": "2026-10-26T18:37:03Z",
+    "updatedAt": "2026-11-18T14:33:29Z",
     "mergedAt": null,
-    "closedAt": null
+    "closedAt": "2026-11-18T14:33:29Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -126,6 +126,7 @@ No fixes recorded yet.
 - 2026-10-26T23:24:25.5664903+05:00 — Resolved 4 review threads: the join-link delivery read now reports a send still on its way (server-side queued, replacing the client-only flag); dev merged through the stack with the begin-visit test reply fixed; delivery history counts failed sends, not channels; session skeleton uses Skeleton and PlaceholderText. Pushed all 12 layers and synced umbrella 441.
 - 2026-10-27T15:57:20.5400417+05:00 — PR 455 (local Today demo seeder) set to draft at the user request; it is optional and merges after 444-454. All 12 split PRs green and CLEAN with no open review threads; umbrella 441 synced. Task marked complete by the user.
 - 2026-10-27T15:57:23.0122871+05:00 — Task closed as completed: Work done: 12 split PRs green with all review feedback resolved; 455 held as draft
+- 2026-12-29T22:26:35.3543347+05:00 — Change request state refreshed: open to closed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
