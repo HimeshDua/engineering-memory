@@ -12,15 +12,15 @@
 - Fixes recorded: 1
 - Updated: 2026-12-29T23:09:41.1001352+05:00
 
-## THECMO-354: Update the med spa page so it matches the new ads
+## THECMO-364: Keep AI apps connected while people use them
 
 - Status: Change Open
 - Related tasks: None
-- Branch: `feat/thecmo-354-med-spa-ads`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/thecmo-354`
-- Change request: github #921 (open): https://github.com/marzigo/marzigo/pull/921
-- Fixes recorded: 1
-- Updated: 2026-12-29T23:07:19.1981939+05:00
+- Branch: `feat/thecmo-364-keep-connected`
+- Worktree: `/home/hems/Projects/marzigo/.worktrees/thecmo-364`
+- Change request: github #922 (open): https://github.com/marzigo/marzigo/pull/922
+- Fixes recorded: 5
+- Updated: 2026-12-29T18:09:11Z
 
 ## THECMO-383: Sticker character skill (suggested by Sami)
 
@@ -31,16 +31,6 @@
 - Change request: Not opened
 - Fixes recorded: 0
 - Updated: 2026-12-29T23:00:06.2311734+05:00
-
-## THECMO-364: Keep AI apps connected while people use them
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `feat/thecmo-364-keep-connected`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/thecmo-364`
-- Change request: github #922 (open): https://github.com/marzigo/marzigo/pull/922
-- Fixes recorded: 5
-- Updated: 2026-12-29T17:58:13Z
 
 ## THECMO-319-SPEND-DECISION: Log D1332: automation emails skip spend limits
 

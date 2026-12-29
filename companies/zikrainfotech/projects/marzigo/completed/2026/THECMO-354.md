@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-354",
   "title": "Update the med spa page so it matches the new ads",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "feat/thecmo-354-med-spa-ads",
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-354",
   "claimId": "b246d2bc-5e6f-45aa-8214-0975e50c9ad0",
   "startedAt": "2026-12-29T22:11:18.7295593+05:00",
-  "updatedAt": "2026-12-29T23:07:19.1981939+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-29T18:10:19Z",
+  "completedAt": "2026-12-29T18:10:19Z",
   "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "No exact match. PR 883 changes only legal pages, PRs 870 and 918 touch no public site file, and no open branch edits the med spa page.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "921",
     "url": "https://github.com/marzigo/marzigo/pull/921",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "feat/thecmo-354-med-spa-ads",
     "title": "THECMO-354: match the med spa page to the new ads",
-    "updatedAt": "2026-12-29T18:06:52Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-29T18:10:22Z",
+    "mergedAt": "2026-12-29T18:10:19Z",
+    "closedAt": "2026-12-29T18:10:19Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -85,6 +85,7 @@ The page was written before the ads. Adding Marzigo to an AI app needs a compute
 - 2026-12-29T22:57:01.4921804+05:00 — Himesh allowed the merge once every check is green on the exact head. A merge reaches staging only. A release needs a new yes.
 - 2026-12-29T22:57:08.1847366+05:00 — Needed before a release too: one person signs up on staging from a tagged ad link and sees the source on the Team dashboard.
 - 2026-12-29T23:07:19.1981939+05:00 — PR 921 is ready, merges on Himesh yes once e2e is green. Merge reaches staging only; the release conditions are in the PR.
+- 2026-12-29T18:10:19Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -135,7 +136,6 @@ A merge reaches staging only. Before this goes to production:
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1801157353&installation_model_id=444514&pr_number=921&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F921&variant=show_it_working&signature=1794541841e079d5c689086246d72f6836565286e573dafc93d3ba2ae9d6e80d"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-light.svg"><img alt="Show it working" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark-3x.png" width="140" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/921?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
