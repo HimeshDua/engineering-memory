@@ -356,6 +356,23 @@ Describe 'Engineering change-request reconciliation' {
         $record.Metadata.changeRequest.closedAt | Should Not BeNullOrEmpty
     }
 
+    It 'archives a change that was merged while it was still a draft' {
+        $draft = ConvertTo-ReconciliationAdoptedChange -RawChange (New-ReconciliationProviderChange -Id '404' -Branch 'fix/work-404' -State draft)
+        New-EngineeringTaskClaim -Project $script:project -TaskId 'WORK-404' -Title 'Merged draft lifecycle' -Branch 'fix/work-404' -Worktree 'C:\Worktrees\work-404' -AdoptedChangeRequest $draft | Out-Null
+        $mergedDraftRaw = New-ReconciliationProviderChange -Id '404' -Branch 'fix/work-404' -State merged
+        $mergedDraftRaw.isDraft = $true
+        $invoker = New-ReconciliationCommandInvoker -CurrentBranch 'fix/work-404' -Changes @{ '404' = $mergedDraftRaw }
+
+        $result = Invoke-EngineeringReconciliation -Project $script:project -RepositoryPath 'C:\Clones\Product' -CommandInvoker $invoker
+
+        $result.TransitionCount | Should Be 1
+        $completed = @(Get-EngineeringTasks -Project $script:project -Location completed)
+        $completed.Count | Should Be 1
+        $completed[0].Metadata.status | Should Be 'completed'
+        $completed[0].Metadata.changeRequest.state | Should Be 'merged'
+        $completed[0].Metadata.changeRequest.isDraft | Should Be $true
+    }
+
     It 'fails closed for authentication, lookup, malformed-object, or provider-state failures' {
         $openRaw = New-ReconciliationProviderChange -Id '501' -Branch 'fix/work-501'
         $open = ConvertTo-ReconciliationAdoptedChange -RawChange $openRaw
@@ -577,6 +594,19 @@ Describe 'Engineering change-request reconciliation' {
         $superseded.Path | Should Be $closed.Path
         $superseded.Metadata.status | Should Be 'superseded'
         $superseded.Metadata.changeRequest.state | Should Be 'closed'
+    }
+
+    It 'refreshes a finished record whose change was merged while it was still a draft' {
+        New-ReconciliationFinishedTask -Project $script:project -Id '913' -State draft | Out-Null
+        $mergedDraftRaw = New-ReconciliationProviderChange -Id '913' -Branch 'fix/work-913' -State merged
+        $mergedDraftRaw.isDraft = $true
+        $invoker = New-ReconciliationCommandInvoker -Changes @{ '913' = $mergedDraftRaw }
+
+        $result = Update-EngineeringFinishedChangeRequest -Project $script:project -RepositoryPath 'C:\Clones\Product' -CommandInvoker $invoker
+
+        @($result.Failed).Count | Should Be 0
+        (@($result.Refreshed | ForEach-Object { "$($_.TaskId) $($_.From) $($_.To)" }) -join ',') | Should Be 'WORK-913 draft merged'
+        @(Get-EngineeringTasks -Project $script:project -Location completed)[0].Metadata.changeRequest.state | Should Be 'merged'
     }
 
     It 'leaves active and already final records alone without asking the provider about them' {

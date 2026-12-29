@@ -108,8 +108,8 @@ function ConvertTo-EngineeringStoredChangeRequest {
     }
     if (-not ($ChangeRequest.isDraft -is [bool])) { throw 'Normalized provider change isDraft must be a Boolean.' }
     $isDraft = [bool]$ChangeRequest.isDraft
-    # A closed pull request keeps its draft flag, so isDraft may be true for draft or closed.
-    if (($state -ceq 'draft' -and -not $isDraft) -or ($isDraft -and $state -cnotin @('draft', 'closed'))) { throw 'Normalized provider change draft state and isDraft disagree.' }
+    # A pull request closed or merged as a draft keeps its draft flag, so isDraft only conflicts with open.
+    if (($state -ceq 'draft' -and -not $isDraft) -or ($isDraft -and $state -ceq 'open')) { throw 'Normalized provider change draft state and isDraft disagree.' }
     $sourceBranch = ConvertTo-EngineeringTaskBranch -Branch ([string]$ChangeRequest.sourceBranch)
     $title = [string]$ChangeRequest.title
     if ([string]::IsNullOrWhiteSpace($title)) { throw 'Normalized provider change title is required.' }
