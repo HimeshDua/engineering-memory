@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-poc/.worktrees/consent-signature-page-breaks",
   "claimId": "1235affa-e99d-4e2f-a793-388734835784",
   "startedAt": "2026-10-06T16:43:01.8953145+05:00",
-  "updatedAt": "2026-10-07T16:27:03.1652812+05:00",
+  "updatedAt": "2026-12-29T22:27:01.0313155+05:00",
   "completedAt": "2026-10-07T16:27:03.1652812+05:00",
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "113",
     "url": "https://github.com/Summit-EHR/summit-poc/pull/113",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "fix/consent-signature-page-breaks",
     "title": "[SDEV-366] Consent Form Spacing Feedback from Frisco",
-    "updatedAt": "2026-10-07T10:16:43Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-10-07T11:06:04Z",
+    "mergedAt": "2026-10-07T11:05:47Z",
+    "closedAt": "2026-10-07T11:05:47Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -76,6 +76,7 @@ No fixes recorded yet.
 - 2026-10-07T15:17:06.3645857+05:00 — PR description updated: retry-access fix stated, stale UNAUTHENTICATED claim removed, reviewer note that diff vs dev carries hotfix #110.
 - 2026-10-07T16:26:59.8322738+05:00 — Handed off for lead review: AnsarUllahAnasZ360 reviewed PR 113.
 - 2026-10-07T16:27:03.1652812+05:00 — Task closed as completed: PR 113 merged into dev on 2026-10-07 after lead review; verified live on GitHub.
+- 2026-12-29T22:27:01.0313155+05:00 — Change request state refreshed: open to merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
