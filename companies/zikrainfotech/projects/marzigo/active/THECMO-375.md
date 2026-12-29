@@ -11,20 +11,20 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-375",
   "claimId": "873dd6cf-6197-4cc1-9a47-74531e2a1fe5",
   "startedAt": "2026-12-29T15:27:52.2553960+05:00",
-  "updatedAt": "2026-12-29T16:30:00.6694760+05:00",
+  "updatedAt": "2026-12-29T16:57:01.6452542+05:00",
   "completedAt": null,
-  "fixCount": 5,
+  "fixCount": 6,
   "relatedTaskIds": [],
   "overlapDecision": "Different work: the only records that mention _redirects (MARZIGO-APP-SHELL-ROUTING, MARZIGO-PERF-EDGE-PAGE, THECMO-190) are about Marzigo own site routing. This task lets site.write add redirects to a customer website.",
   "changeRequest": {
     "provider": "github",
     "id": "904",
     "url": "https://github.com/marzigo/marzigo/pull/904",
-    "state": "draft",
-    "isDraft": true,
+    "state": "open",
+    "isDraft": false,
     "sourceBranch": "feat/thecmo-375-site-redirects",
     "title": "THECMO-375: Website refusals give a next step, and the team sees blocked work",
-    "updatedAt": "2026-12-29T11:29:22Z",
+    "updatedAt": "2026-12-29T11:54:12Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Part 1: when Marzigo cannot make a website change, the AI now finishes the rest and hands over the exact change, and the team sees what was blocked on the staff Feedback page. Part 2 (risk levels, one safety check, undo, redirects) is not started.
+Part 1: when Marzigo cannot make a website change, the AI now finishes the rest and hands over the exact change, and the team sees what was blocked on the staff Feedback page. Part 2 (redirects, a safety check, an undo) follows in its own pull requests and its own record.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -69,6 +69,7 @@ Missing feature, not a crash. PROTECTED in packages/core/src/site/text.ts puts r
 3. A failed or thrown away draft no longer tells the AI to keep waiting.
 4. Blog page files with dots in the name, such as [...slug].astro, are no longer refused as locked.
 5. Review fixes: a lone slash as a path is refused, a folder path asks for the file, an API key name is never stored, and a draft with no preview or picture is reported even when the AI never asks to publish.
+6. The first CI run failed at typecheck in blocks.test.ts (previewNeedsOwner returns a boolean); fixed in 6efcb229e.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -83,6 +84,7 @@ Missing feature, not a crash. PROTECTED in packages/core/src/site/text.ts puts r
 - The same rule is in v0.2.108 (production) and on main.
 - Counted the refusals with the TypeScript parser on origin/main: 55 SiteProblem calls, 13 without a next step.
 - One independent read-only review (Claude Opus): no P1, four P2 and four P3 fixed, one older P3 listed as a follow-up. No tests ran on the laptop; GitHub CI runs them.
+- Pull request 904 on 6efcb229e: check job, Preview, MCP Inspector and e2e (101 passed, 56 skipped) all green.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -94,6 +96,9 @@ Missing feature, not a crash. PROTECTED in packages/core/src/site/text.ts puts r
 - 2026-12-29T16:05:18.5834100+05:00 — Ticket THECMO-375 rewritten in Project OS as the wider plan. No code yet.
 - 2026-12-29T16:12:32.7126950+05:00 — Part 1 started on feat/thecmo-375-site-redirects from origin/main e4069b803. Himesh said yes to one push and a draft pull request when it is ready; no merge.
 - 2026-12-29T16:30:00.6694760+05:00 — Draft pull request 904 opened for part 1. Not ready, not merged. After screenshot of the Feedback page is owed.
+- 2026-12-29T16:56:58.9829572+05:00 — Himesh said on 2026-12-29 to work through all parts, review the pull requests and merge each one when it is ready and fixed. Pull request 904 marked ready, all checks green, merging with a merge commit.
+- 2026-12-29T16:57:00.4581765+05:00 — Part 2 is split in two pull requests: redirects with the safety check (branch feat/thecmo-375-redirects), then the undo with the switched-off owner approval for risky files.
+- 2026-12-29T16:57:01.6452542+05:00 — Owed: one after screenshot of the staff Feedback page with Blocked work picked.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
