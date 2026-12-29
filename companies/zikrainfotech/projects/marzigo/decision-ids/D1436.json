@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "D1436",
+  "title": "The Memory page shows everything in one card: filters, plain dates and links, and a banner window that opens the last review",
+  "task": "THECMO-376",
+  "branch": "feat/thecmo-376-memory-page",
+  "pr": null,
+  "status": "reserved",
+  "claimedAt": "2026-12-29T16:35:28+05:00",
+  "updatedAt": "2026-12-29T16:35:28+05:00"
+}
