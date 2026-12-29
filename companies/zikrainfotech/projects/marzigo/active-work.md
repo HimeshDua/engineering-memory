@@ -12,16 +12,6 @@
 - Fixes recorded: 2
 - Updated: 2026-12-29T23:18:01.3149703+05:00
 
-## TICKET-MAP-2026-12-29-LATE: Late 29 December changes to the ticket map
-
-- Status: In Progress
-- Related tasks: None
-- Branch: `record/ticket-map-2026-12-29-late`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/record-ticket-map-2026-12-29-late`
-- Change request: Not opened
-- Fixes recorded: 0
-- Updated: 2026-12-29T23:17:59.9000549+05:00
-
 ## THECMO-383: Sticker character skill (suggested by Sami)
 
 - Status: In Progress
