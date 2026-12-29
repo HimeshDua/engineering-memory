@@ -4,8 +4,8 @@
   "title": "Website redirects: the AI sends two addresses, Marzigo writes the rule, and it goes live only when it works on the preview and the main pages still open",
   "task": "THECMO-375",
   "branch": "feat/thecmo-375-redirects",
-  "pr": null,
+  "pr": 907,
   "status": "reserved",
   "claimedAt": "2026-12-29T17:03:40+05:00",
-  "updatedAt": "2026-12-29T17:03:40+05:00"
+  "updatedAt": "2026-12-29T17:05:32+05:00"
 }
