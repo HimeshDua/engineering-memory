@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-375-PART-2",
   "title": "Website redirects, safety check and undo (THECMO-375 part 2)",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "feat/thecmo-375-redirects",
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-375",
   "claimId": "d1588e4d-3d74-4452-8ed4-d7fed8a33814",
   "startedAt": "2026-12-29T17:04:36.9396935+05:00",
-  "updatedAt": "2026-12-29T18:05:20.7567437+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-29T13:05:40Z",
+  "completedAt": "2026-12-29T13:05:40Z",
   "fixCount": 3,
   "relatedTaskIds": [],
   "overlapDecision": "Second part of THECMO-375: part 1 merged as PR 904, this part adds redirects, the main page check and the undo",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "907",
     "url": "https://github.com/marzigo/marzigo/pull/907",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "feat/thecmo-375-redirects",
     "title": "THECMO-375: Redirects on a website, checked before the yes",
-    "updatedAt": "2026-12-29T12:42:10Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-29T13:05:43Z",
+    "mergedAt": "2026-12-29T13:05:40Z",
+    "closedAt": "2026-12-29T13:05:40Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -81,6 +81,7 @@ One lock covered every setup file, whatever its risk, and no tool took a redirec
 - 2026-12-29T17:04:51.3635567+05:00 — Task rebound: The claim used a planned path; the work is in this worktree
 - 2026-12-29T17:44:05.9769126+05:00 — Draft pull request 907 open, review findings closed, waiting for CI on fab5243df. The undo and the switched-off owner approval are in draft pull request 910 on branch feat/thecmo-375-undo.
 - 2026-12-29T18:05:20.7567437+05:00 — Pull request 907 is green and is being merged into main. It is on staging after that and is not released.
+- 2026-12-29T13:05:40Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -115,7 +116,6 @@ No screen changed. No price changed.
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?claim=Prove+that+a+redirect+hiding+a+live+page+is+refused&expires=1801137929&installation_model_id=444514&pr_number=907&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F907&variant=claim&signature=5fa5dff6b173823cf43913f0cbeae92bc103fc86e69761da6dc7515f096b0a20"><picture><source media="(prefers-color-scheme: dark)" srcset="https://backend.blacksmith.sh/api/proof-footer-claim/WyJQcm92ZSB0aGF0IGEgcmVkaXJlY3QgaGlkaW5nIGEgbGl2ZSBwYWdlIGlzIHJlZnVzZWQiLCJoaWRpbmcgYSBsaXZlIHBhZ2UiXQ.5b478e4cb8900a721721cc332558c4c0/dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://backend.blacksmith.sh/api/proof-footer-claim/WyJQcm92ZSB0aGF0IGEgcmVkaXJlY3QgaGlkaW5nIGEgbGl2ZSBwYWdlIGlzIHJlZnVzZWQiLCJoaWRpbmcgYSBsaXZlIHBhZ2UiXQ.5b478e4cb8900a721721cc332558c4c0/light.svg"><img alt="Prove that a redirect hiding a live page is refused" src="https://backend.blacksmith.sh/api/proof-footer-claim/WyJQcm92ZSB0aGF0IGEgcmVkaXJlY3QgaGlkaW5nIGEgbGl2ZSBwYWdlIGlzIHJlZnVzZWQiLCJoaWRpbmcgYSBsaXZlIHBhZ2UiXQ.5b478e4cb8900a721721cc332558c4c0/dark.svg" width="349" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/907?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
