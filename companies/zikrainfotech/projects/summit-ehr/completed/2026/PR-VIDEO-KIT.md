@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr",
   "claimId": "e5b55e87-404d-454a-bc29-6a11ba39831d",
   "startedAt": "2026-10-16T20:53:04.2591187+05:00",
-  "updatedAt": "2026-10-21T15:31:23.4848438+05:00",
+  "updatedAt": "2026-12-29T22:26:40.5291817+05:00",
   "completedAt": "2026-10-21T15:31:23.4848438+05:00",
   "fixCount": 5,
   "relatedTaskIds": [],
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "349",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/349",
-    "state": "open",
+    "state": "closed",
     "isDraft": false,
     "sourceBranch": "codex/pr-video-tooling",
     "title": "[Umbrella — do not merge] Add one-command local PR video tooling",
-    "updatedAt": "2026-10-20T20:13:46Z",
+    "updatedAt": "2026-11-18T17:33:56Z",
     "mergedAt": null,
-    "closedAt": null
+    "closedAt": "2026-11-18T17:33:56Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -118,6 +118,7 @@ Not established yet.
 - 2026-10-21T01:13:55.4026452+05:00 — Resolved and pushed all six GitHub feedback fixes in owning layers: PR356 077035f2a, PR357 06e447a5a, PR358 9df7713b9, PR359 d08d8e4bd, umbrella349 26c663c73. All80 kit unit tests passed without skips; targeted Biome and shell syntax passed; mocked first-install check proved staging cleanup. Sonnet5.5 medium independently approved lower-layer fixes and final setup scope. No live macOS/Docker Desktop or full build/typecheck run.
 - 2026-10-21T01:15:33.9981878+05:00 — Change-request branch mismatch accepted: Umbrella PR tracks the stack; changes were pushed from its existing worktree.
 - 2026-10-21T15:31:23.4848438+05:00 — Task closed as completed: User confirmed the audit and review-feedback work is done. Fixes were pushed and all six review threads resolved. Closing the memory task does not merge or close the umbrella PR.
+- 2026-12-29T22:26:40.5291817+05:00 — Change request state refreshed: open to closed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
