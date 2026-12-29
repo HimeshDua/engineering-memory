@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/setup-done-second-business",
   "claimId": "32050cd9-f8c5-455b-8c54-0740046d7568",
   "startedAt": "2026-12-29T16:09:41.8159420+05:00",
-  "updatedAt": "2026-12-29T18:48:30.6877124+05:00",
+  "updatedAt": "2026-12-29T16:16:53Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -20,11 +20,11 @@
     "provider": "github",
     "id": "911",
     "url": "https://github.com/marzigo/marzigo/pull/911",
-    "state": "draft",
-    "isDraft": true,
+    "state": "open",
+    "isDraft": false,
     "sourceBranch": "fix/setup-done-second-business",
     "title": "Getting started leaves the sidebar in a business added after the AI was connected",
-    "updatedAt": "2026-12-29T13:32:10Z",
+    "updatedAt": "2026-12-29T16:16:53Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -75,6 +75,7 @@ No fixes recorded yet.
 - 2026-12-29T16:11:49.9851764+05:00 — Before screenshot: /home/hems/Pictures/demo-shots/week-of-2026-12-28/SETUP-DONE-SECOND-BUSINESS-before.png,Fix and two tests written, uncommitted; an independent read-only review is running. No local tests by owner rule; CI runs them after the push.
 - 2026-12-29T16:13:44.2886820+05:00 — Independent read-only review found nothing to fix. Committed locally; tests not run yet. Next: push a draft PR on Himesh's yes, read CI, then ask for the after screenshot once released.
 - 2026-12-29T18:32:39.6025222+05:00 — Rebased on main with no conflicts (new commit 370762272) and opened as draft PR 911. The independent review found nothing to fix.,The two new tests had not run anywhere before the push; the draft check job is their first run.
+- 2026-12-29T21:17:21.2063329+05:00 — PR 911 marked ready for review on the owner request. The full run with Preview, MCP Inspector and e2e started; no result yet.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
