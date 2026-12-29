@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-571",
   "claimId": "ee231255-f294-4093-96a0-a24cf3b0d3d9",
   "startedAt": "2026-11-17T16:51:46.4568398+05:00",
-  "updatedAt": "2026-11-17T22:07:44.4216362+05:00",
+  "updatedAt": "2026-12-29T22:26:21.6724375+05:00",
   "completedAt": "2026-11-17T22:07:44.4216362+05:00",
   "fixCount": 7,
   "relatedTaskIds": [],
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "868",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/868",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "fix/sdev-571-new-clinic-templates",
     "title": "Get started tells a new clinic to add intake paperwork from the Library",
-    "updatedAt": "2026-11-17T13:51:41Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-11-17T17:02:40Z",
+    "mergedAt": "2026-11-17T17:02:35Z",
+    "closedAt": "2026-11-17T17:02:35Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -96,6 +96,7 @@ The setup step works (local clinics got all locked default copies at creation), 
 - 2026-11-17T22:07:16.4132696+05:00 — PR 868 merged into dev on 2026-11-17 with CI green; task complete.
 - 2026-11-17T22:07:19.6705846+05:00 — Follow-up, not in scope: once a clinic has one own packet nothing links to the Primary care set; the Library banner and Starter sets menu entry show only with 2+ sets. Proposed: show the Add the rest banner with one set. Needs a product call.
 - 2026-11-17T22:07:44.4216362+05:00 — Task closed as completed: PR 868 merged into dev
+- 2026-12-29T22:26:21.6724375+05:00 — Change request state refreshed: open to merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
