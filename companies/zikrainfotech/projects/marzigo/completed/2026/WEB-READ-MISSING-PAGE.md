@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "WEB-READ-MISSING-PAGE",
   "title": "Tell the AI plainly when a page does not exist",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "fix/web-read-missing-page",
   "worktree": "/home/hems/Projects/marzigo/.worktrees/web-read-missing-page",
   "claimId": "258bcf3a-7a9a-4484-bed9-f30fde6dbe77",
   "startedAt": "2026-12-29T22:25:39.6139345+05:00",
-  "updatedAt": "2026-12-29T22:30:13.5248698+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-29T17:51:43Z",
+  "completedAt": "2026-12-29T17:51:43Z",
   "fixCount": 2,
   "relatedTaskIds": [],
   "overlapDecision": "Only PR 918 shares a file (browser.ts, private previews); this changes the missing-page error in checkPage. PR 870 is the daily summary and is not edited.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "920",
     "url": "https://github.com/marzigo/marzigo/pull/920",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "fix/web-read-missing-page",
     "title": "web.read says when a page does not exist, so the AI stops guessing addresses",
-    "updatedAt": "2026-12-29T17:28:50Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-29T17:51:46Z",
+    "mergedAt": "2026-12-29T17:51:43Z",
+    "closedAt": "2026-12-29T17:51:43Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -68,6 +68,7 @@ A 404 answered invalid_input with "Check the link and try again". The AI likely 
 <!-- engineering-memory:verification:start -->
 - One independent Claude review by reading: no code defects, one wrong status number in the decision note, fixed.
 - No local tests, typecheck or lint; CI on the draft is the first run.
+- CI on 2b58fc1ea: typecheck, lint, build and tests, Preview, MCP Inspector and e2e (63 of 63) all passed before the merge.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -75,6 +76,8 @@ A 404 answered invalid_input with "Check the link and try again". The AI likely 
 - 2026-12-29T22:25:39.6139345+05:00 — Task claimed.
 - 2026-12-29T22:25:40.5780966+05:00 — Unplanned: not tied to a project goal
 - 2026-12-29T22:30:13.5248698+05:00 — Draft PR 920 opened; waiting for CI. Merge needs a yes from the owner.
+- 2026-12-29T22:52:05.6359713+05:00 — PR 920 merged into main on 2026-12-29 (271b52f63). Not released yet. After the release, compare the share of failed web.read calls with 15 to 29 December.
+- 2026-12-29T17:51:43Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -118,7 +121,6 @@ No local tests, typecheck or lint were run. CI on this draft is the first run.
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1801157329&installation_model_id=444514&pr_number=920&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F920&variant=prove_it_works&signature=0224e47915aad7e2ff7cc1f90b90d5a13b986633240f45b0c37a72bc573337ad"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-light.svg"><img alt="Prove it works" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark-3x.png" width="129" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/920?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
