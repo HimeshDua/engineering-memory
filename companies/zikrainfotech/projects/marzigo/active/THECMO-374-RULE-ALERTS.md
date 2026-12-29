@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-374-ad-rule-alerts",
   "claimId": "19deb9d2-05c9-4a14-b7fc-44d7e9a631c1",
   "startedAt": "2026-12-29T15:18:57.6963263+05:00",
-  "updatedAt": "2026-12-29T15:57:30.5227987+05:00",
+  "updatedAt": "2026-12-29T17:12:50.9481213+05:00",
   "completedAt": null,
   "fixCount": 3,
   "relatedTaskIds": [],
@@ -20,11 +20,11 @@
     "provider": "github",
     "id": "902",
     "url": "https://github.com/marzigo/marzigo/pull/902",
-    "state": "draft",
-    "isDraft": true,
+    "state": "open",
+    "isDraft": false,
     "sourceBranch": "fix/thecmo-374-ad-rule-alerts",
     "title": "THECMO-374: Send ad rule alerts to the business that picked the ad account",
-    "updatedAt": "2026-12-29T10:39:44Z",
+    "updatedAt": "2026-12-29T11:48:40Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -75,6 +75,7 @@ The v2 webhook picked the business from the connection the rule was made on, and
 - No tests, typecheck or lint ran on the laptop, and CI has not run yet.
 - git merge-tree showed no conflict with PRs 899, 900 and 901, checked before the review fixes.
 - CI check job on PR 902: first run failed at lint (one test title over the line limit), fixed in df5b5487f; the second run passed on df5b5487f.
+- PR 902 at db4fc9952 (main merged in, with PRs 899, 900 and 901): check job, Preview, MCP Inspector and e2e all green; e2e 54 passed, 1 skipped. No review comments.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -85,6 +86,7 @@ The v2 webhook picked the business from the connection the rule was made on, and
 - 2026-12-29T15:34:31.0819241+05:00 — Follow-ups: other ad events that name a connection may have the same shared login problem; a large alert may count ads still in the rule's cooldown.
 - 2026-12-29T15:37:03.5202512+05:00 — Pushed and opened draft PR 902 with the owner's yes. First CI run started; not marked ready, not merged.
 - 2026-12-29T15:57:30.5227987+05:00 — PR 902 is still a draft and not merged. The Preview, MCP Inspector and e2e run only after it is marked ready. Clean up wrong ad account picks before release.
+- 2026-12-29T17:12:50.9481213+05:00 — Marked ready and merged with the owner's yes given on 2026-12-29. Before a release: clean up wrong ad account picks. After a release: check one real ad rule alert in production.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
