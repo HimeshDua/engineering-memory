@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "STAGING-CONNECT-LINK-CHECKS",
   "title": "Nightly e2e on staging: connect link checks match the links Marzigo gives",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "fix/staging-connect-link-checks",
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/determined-montalcini-4823aa",
   "claimId": "a79a723b-07b8-476b-9702-7593b7776e33",
   "startedAt": "2026-12-29T21:30:40.2509183+05:00",
-  "updatedAt": "2026-12-29T21:33:36.5248845+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-29T16:51:22Z",
+  "completedAt": "2026-12-29T16:51:22Z",
   "fixCount": 3,
   "relatedTaskIds": [],
   "overlapDecision": "Test-only fix of two outdated connect link checks from the 2026-12-29 nightly run. PR 450 (branch fix/nightly-connect-links) merged 2026-11-18 and shares only a name. THECMO-379 is Vercel and Netlify accounts. PRs 537, 599, 870, 883 and 884 do not touch these two e2e files.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "917",
     "url": "https://github.com/marzigo/marzigo/pull/917",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "fix/staging-connect-link-checks",
     "title": "Nightly e2e: connect link checks expect the network the call names",
-    "updatedAt": "2026-12-29T16:33:02Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-29T16:51:24Z",
+    "mergedAt": "2026-12-29T16:51:22Z",
+    "closedAt": "2026-12-29T16:51:22Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -73,6 +73,8 @@ Both checks were outdated. D1412 opens the sign-in of the one network a call nee
 - decision-ids check on the branch: clean.
 - No local tests, typecheck or lint: they run in GitHub CI.
 - PR 890 Preview e2e (2026-12-28): all 13 zernio-connect tests and both business-profile tests passed on the not-ready path.
+- Nightly e2e on staging, run by hand on the branch (52565099299, commit 437130233): 500 passed, 0 failed; both fixed checks passed with the Zernio key set.
+- PR 917 full run (52567220379): check job, Preview, MCP Inspector and e2e passed.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -81,6 +83,8 @@ Both checks were outdated. D1412 opens the sign-in of the one network a call nee
 - 2026-12-29T21:30:41.2537580+05:00 — Unplanned: not tied to a project goal
 - 2026-12-29T21:31:00.5911796+05:00 — Task rebound: The planned worktree was never created; the work runs in the desktop session's own worktree.
 - 2026-12-29T21:33:36.5248845+05:00 — Handoff: draft PR 917 is open and waits for its check job. Next: mark it ready when that is green, then prove both checks with a Nightly e2e on staging run. Follow-up, not built: the reviews.reply_delete link could open the Google sign-in.
+- 2026-12-29T21:51:09.0253942+05:00 — Himesh asked for the merge once all checks are green; every check is green on 437130233.
+- 2026-12-29T16:51:22Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -118,7 +122,6 @@ None.
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1801153981&installation_model_id=444514&pr_number=917&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F917&variant=show_it_working&signature=1d37cc9839d0ebb4aaf8b05ece247c015acd0bacbd132cf093e33d0b7a826369"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-light.svg"><img alt="Show it working" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark-3x.png" width="140" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/917?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
