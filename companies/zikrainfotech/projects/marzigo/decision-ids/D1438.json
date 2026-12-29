@@ -4,8 +4,8 @@
   "title": "Automations page: list problems with a line to copy, preview the picked item, and fill empty parts with ideas and marked examples (revises D811 and D825 for this page)",
   "task": "THECMO-374-PAGE",
   "branch": "feat/thecmo-374-automations-page",
-  "pr": null,
+  "pr": 908,
   "status": "reserved",
   "claimedAt": "2026-12-29T17:03:11+05:00",
-  "updatedAt": "2026-12-29T17:03:11+05:00"
+  "updatedAt": "2026-12-29T17:12:58+05:00"
 }
