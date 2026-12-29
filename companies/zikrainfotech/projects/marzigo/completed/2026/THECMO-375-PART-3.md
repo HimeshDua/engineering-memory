@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-375-PART-3",
   "title": "Undo a published website change, and a switched-off owner approval for build files",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "feat/thecmo-375-undo",
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-375",
   "claimId": "424b0cef-c632-433a-901e-e6ef96f47937",
   "startedAt": "2026-12-29T18:07:29.5035077+05:00",
-  "updatedAt": "2026-12-29T18:40:54.6551564+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-29T13:41:03Z",
+  "completedAt": "2026-12-29T13:41:03Z",
   "fixCount": 4,
   "relatedTaskIds": [],
   "overlapDecision": "Part 3 of the same ticket. Parts 1 and 2 are merged (pull requests 904 and 907); this record is for pull request 910 only.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "910",
     "url": "https://github.com/marzigo/marzigo/pull/910",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "feat/thecmo-375-undo",
     "title": "THECMO-375: Undo a published website change",
-    "updatedAt": "2026-12-29T13:25:25Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-29T13:41:05Z",
+    "mergedAt": "2026-12-29T13:41:03Z",
+    "closedAt": "2026-12-29T13:41:03Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -81,6 +81,7 @@ A published change kept its edits but nothing could turn them round, and the own
 - 2026-12-29T18:07:32.5428887+05:00 — Task rebound: The work is on feat/thecmo-375-undo in the existing worktree.
 - 2026-12-29T18:08:08.3534196+05:00 — Draft pull request 910 has all review fixes and main merged in (f06142d07). Waiting for CI.
 - 2026-12-29T18:40:54.6551564+05:00 — Pull request 910 is green and is being merged into main. It is on staging after that and is not released. The switch site.build_files stays off.
+- 2026-12-29T13:41:03Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
