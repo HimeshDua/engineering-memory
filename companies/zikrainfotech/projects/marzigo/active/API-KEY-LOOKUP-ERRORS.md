@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/priceless-lalande-90d67a",
   "claimId": "938610ed-a78a-4170-b464-7e17f18fc10b",
   "startedAt": "2026-12-29T18:31:27.3400423+05:00",
-  "updatedAt": "2026-12-29T18:56:39.7491238+05:00",
+  "updatedAt": "2026-12-29T15:22:57Z",
   "completedAt": null,
   "fixCount": 1,
   "relatedTaskIds": [],
@@ -20,11 +20,11 @@
     "provider": "github",
     "id": "912",
     "url": "https://github.com/marzigo/marzigo/pull/912",
-    "state": "draft",
-    "isDraft": true,
+    "state": "open",
+    "isDraft": false,
     "sourceBranch": "fix/api-key-lookup-errors",
     "title": "fix(auth): a short database error no longer makes a good API key look wrong",
-    "updatedAt": "2026-12-29T13:40:26Z",
+    "updatedAt": "2026-12-29T15:22:57Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -67,6 +67,7 @@ resolveExternalToken caught every error from resolveApiKey and returned null, wh
 <!-- engineering-memory:verification:start -->
 - One independent read-only review (Opus, high): approved, no must-fix findings; two wording fixes made in the release note and D1441.,No tests, typecheck or lint were run on the laptop; GitHub CI runs them after the push.
 - PR 912 at 4328a2921: the draft check job (typecheck, lint, test, build) passed, run 52532866869. Preview, MCP Inspector and e2e are skipped on a draft.
+- Full CI run 52550355454 on 4328a2921 after the PR was marked ready: typecheck, lint, test and build, Preview, MCP Inspector and e2e all passed (e2e 48 passed, 1 skipped),MCP Inspector on the Preview: a junk key and a revoked key still get 401
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -75,6 +76,7 @@ resolveExternalToken caught every error from resolveApiKey and returned null, wh
 - 2026-12-29T18:31:28.5583064+05:00 — Unplanned: not tied to a project goal
 - 2026-12-29T18:31:42.6714220+05:00 — Task rebound: This session works in its own worktree
 - 2026-12-29T18:38:08.6131180+05:00 — Built, reviewed and committed locally on fix/api-key-lookup-errors; waits for the yes from Himesh to push and open a draft PR.
+- 2026-12-29T20:23:41.2996050+05:00 — PR 912 marked ready with the owner yes; all checks green; waiting for a separate yes to merge
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
