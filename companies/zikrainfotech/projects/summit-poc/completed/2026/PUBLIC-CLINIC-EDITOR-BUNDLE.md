@@ -11,7 +11,7 @@
   "worktree": "C:\\Users\\User\\Programming\\zikrainfotech\\summit-poc\\.worktrees\\fix\\platjs-editor-bundle",
   "claimId": "3181b614-8d31-4b61-8d94-36bb91103a2f",
   "startedAt": "2026-08-18T18:22:24.7461007+05:00",
-  "updatedAt": "2026-08-22T00:16:24.2744001+05:00",
+  "updatedAt": "2026-12-29T22:27:06.9323103+05:00",
   "completedAt": "2026-08-22T00:16:24.2744001+05:00",
   "fixCount": 15,
   "relatedTaskIds": [],
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "5",
     "url": "https://github.com/Summit-EHR/summit-poc/pull/5",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "fix/platjs-editor-bundle",
     "title": "fix: optimize public clinic editor",
-    "updatedAt": "2026-08-21T19:15:34Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-08-22T10:27:13Z",
+    "mergedAt": "2026-08-22T10:27:13Z",
+    "closedAt": "2026-08-22T10:27:13Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -137,6 +137,7 @@ About was wired through Plate, Markdown serialization, and later a leftover edit
 - 2026-08-21T23:55:17.9423916+05:00 — Renamed the active About field to publicClinicAboutText, updated form and public rendering contracts, migrated dev seed behavior without overwriting legacy custom content, retained legacy fallback coverage, and kept user-facing guidance that Markdown formatting is unsupported.
 - 2026-08-22T00:16:03.6104874+05:00 — Final About helper UI uses mt-2 and text-xs with no info icon. Commit f67f45398ed508f09de971884f16dc3d95f160a3 was pushed to origin/fix/platjs-editor-bundle, and local/remote SHAs matched. The worktree was clean after delivery.
 - 2026-08-22T00:16:24.2744001+05:00 — Task closed as completed: Delivered and pushed the plain-text Public Clinic About contract with safe legacy rich-editor migration, concise plain-text guidance, and redundant compatibility tests and comments removed. Final verification passed and the worktree server was stopped.
+- 2026-12-29T22:27:06.9323103+05:00 — Change request state refreshed: open to merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
