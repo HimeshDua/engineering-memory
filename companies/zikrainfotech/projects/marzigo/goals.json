@@ -42,7 +42,8 @@
     { "item": "AWS CI runners", "note": "owner said not now; do not raise" },
     { "item": "Staff conversations view and daily report" },
     { "item": "Monid as a vendor", "note": "scout only; Google calls go through LiteScrape" },
-    { "item": "Sami's extra MillOS asks", "note": "video and cloned face or voice are Sami's" }
+    { "item": "Sami's extra MillOS asks", "note": "video and cloned face or voice are Sami's" },
+    { "item": "Team Voices (THECMO-380): staff join from one link, and the business posts in their voices", "note": "backlog, build later; plan: https://claude.ai/artifact/P3zFG5NWQCo4j2DP4daKqg; decisions are on the ticket" }
   ],
   "watch": [
     { "item": "Zernio v1 API ends", "by": "2027-03-07", "rough": false },
