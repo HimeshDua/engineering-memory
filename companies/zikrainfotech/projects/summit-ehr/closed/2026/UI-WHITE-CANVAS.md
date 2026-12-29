@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/ui/white-canvas",
   "claimId": "18617b6c-5de0-4e52-b248-854ef014d58d",
   "startedAt": "2026-10-06T17:10:21.4365811+05:00",
-  "updatedAt": "2026-10-06T17:43:55.6174587+05:00",
+  "updatedAt": "2026-12-29T22:26:44.4578028+05:00",
   "completedAt": "2026-10-06T17:43:55.6174587+05:00",
   "fixCount": 1,
   "relatedTaskIds": [],
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "246",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/246",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "ui/white-canvas",
     "title": "Make the light workspace canvas white",
-    "updatedAt": "2026-10-06T12:12:07Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-10-06T14:03:06Z",
+    "mergedAt": "2026-10-06T14:03:03Z",
+    "closedAt": "2026-10-06T14:03:03Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -72,6 +72,7 @@ Not established yet.
 <!-- engineering-memory:progress:start -->
 - 2026-10-06T17:10:21.4365811+05:00 — Task claimed.
 - 2026-10-06T17:43:55.6174587+05:00 — Task closed as superseded: Renamed to the ticket SDEV-363 (The Cleaniness of Frontend), which carries PR 246.
+- 2026-12-29T22:26:44.4578028+05:00 — Change request state refreshed: open to merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
