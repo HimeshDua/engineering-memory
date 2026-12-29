@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-359",
   "title": "Make the failed post email say where the post did go out",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "fix/thecmo-359-failed-post-email",
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/great-bose-2a4643",
   "claimId": "86616e41-e670-4538-b737-6fb2788303b3",
   "startedAt": "2026-12-29T18:43:14.7791069+05:00",
-  "updatedAt": "2026-12-29T14:16:44Z",
-  "completedAt": null,
+  "updatedAt": "2026-12-29T14:55:40Z",
+  "completedAt": "2026-12-29T14:55:40Z",
   "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "Checked the diffs of open PRs 870, 883, 884, 909, 911 and of the 60 newest unmerged branches: none that is live edits the failed post alert or its email.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "913",
     "url": "https://github.com/marzigo/marzigo/pull/913",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "fix/thecmo-359-failed-post-email",
     "title": "THECMO-359: The failed post email says where the post did go out",
-    "updatedAt": "2026-12-29T14:16:44Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-29T14:55:42Z",
+    "mergedAt": "2026-12-29T14:55:40Z",
+    "closedAt": "2026-12-29T14:55:40Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -76,6 +76,8 @@ The webhook handler passed on only the failed networks, so the email could not k
 - 2026-12-29T18:43:44.8392208+05:00 — Task rebound: The desktop session may edit only its own worktree.
 - 2026-12-29T18:46:33.0757143+05:00 — Tests committed first, then the fix, on the local branch. Nothing pushed. Tests, typecheck and lint have not run: they run in GitHub CI on the draft pull request.
 - 2026-12-29T19:18:11.9514138+05:00 — Pull request 913 is ready for review. Not merged: a merge needs a yes from Himesh. The after screenshot of the email is still owed for the weekly demo.
+- 2026-12-29T19:56:03.4183820+05:00 — Himesh approved the merge. Pull request 913 merged into main as b58fc1d64 with a merge commit. Not released to production.
+- 2026-12-29T14:55:40Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
