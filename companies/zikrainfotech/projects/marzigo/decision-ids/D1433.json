@@ -4,8 +4,8 @@
   "title": "Every other ad alert goes to every business that picked the ad account",
   "task": "THECMO-374-AD-ALERTS",
   "branch": "fix/ad-alerts-shared-login",
-  "pr": null,
+  "pr": 906,
   "status": "reserved",
   "claimedAt": "2026-12-29T16:25:48+05:00",
-  "updatedAt": "2026-12-29T16:25:48+05:00"
+  "updatedAt": "2026-12-29T17:39:40+05:00"
 }
