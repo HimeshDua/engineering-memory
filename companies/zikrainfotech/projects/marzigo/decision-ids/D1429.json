@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "D1429",
+  "title": "ads.edit checks every field name before it asks for the yes",
+  "task": "THECMO-373-LAUNCH-EDIT",
+  "branch": "fix/thecmo-373-launch-edit",
+  "pr": 901,
+  "status": "reserved",
+  "claimedAt": "2026-12-29T16:25:31+05:00",
+  "updatedAt": "2026-12-29T16:25:31+05:00"
+}

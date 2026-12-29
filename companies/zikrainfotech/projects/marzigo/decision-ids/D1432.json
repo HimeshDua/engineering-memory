@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "D1432",
+  "title": "An ad rule alert goes to every business that picked the ad account",
+  "task": "THECMO-374-RULE-ALERTS",
+  "branch": "fix/thecmo-374-ad-rule-alerts",
+  "pr": 902,
+  "status": "reserved",
+  "claimedAt": "2026-12-29T16:25:43+05:00",
+  "updatedAt": "2026-12-29T16:25:43+05:00"
+}

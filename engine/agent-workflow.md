@@ -49,6 +49,28 @@ Once per task, not before every edit:
 - If a command is blocked and the reason is unclear, rerun it with `ENGINEERING_MEMORY_DEBUG=1` to see the real error.
 - Never edit a generated `active-work.md`, and never copy records into a worktree.
 
+## Decision IDs: one shared list
+
+Many conversations and pull requests run at once, and each one can add decisions (`docs/decisions/D1434.md`). Take every decision ID from the shared list, so two of them never use one number. This holds in every registered repository that has `docs/decisions/`, also for work with no task record.
+
+The list is `companies/<company>/projects/<project>/decision-ids/`, one small file per ID. It says who holds the ID: task, branch, PR and a one-line title. The decision itself stays in the repository. The PR is a field, never a folder: an ID is needed before its PR exists, and one PR can hold several.
+
+```bash
+python3 ~/.engineering-memory/engine/decision-ids.py claim --task <TASK-ID> --title "<the decision in one line>" [--title "<a second one>"] [--branch <branch>]
+python3 ~/.engineering-memory/engine/decision-ids.py list [--all] [--grep <word>]
+python3 ~/.engineering-memory/engine/decision-ids.py update --id D1434 --pr <number>
+python3 ~/.engineering-memory/engine/decision-ids.py check
+python3 ~/.engineering-memory/engine/decision-ids.py release --id D1434 --reason "<why it is dropped>"
+```
+
+1. **Claim before you write the ID anywhere**: a decision file, plan, brief, comment, test or PR. Never pick a number yourself, and never take it from the repository's own next-ID script, which cannot see unpushed work.
+2. **Several PRs or helpers in one conversation:** the lead claims all the IDs in the plan, each with its PR's `--branch`, and gives each helper its own. Helpers never claim.
+3. **Read each `similar:` line that `claim` prints.** Another conversation may be deciding the same thing. Read its decision, then build on it, name it, or tell the user when the two disagree.
+4. **Run `check` in the branch's worktree** before the first push, after you merge the base branch in, and before you mark the PR ready. On a clash, whoever holds the ID in the list keeps it; the other one claims a new ID and renames its own file and mentions.
+5. **After you open the PR**, run `update --pr`. When a decision is dropped, run `release`. A number is never used again, so gaps are normal.
+
+Never edit another conversation's or teammate's decision file, and never edit the list by hand. Teammates do not use this list: their IDs are seen once they push, so rule 4 still matters. The names of tasks and branches are already checked by `start`.
+
 ## End of a task
 
 At handoff or completion, first ask for the "after" screenshot (see the next section) when the task changed what users see. Then, at handoff, completion, or close, do all three, without asking:

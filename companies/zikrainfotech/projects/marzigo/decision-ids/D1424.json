@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "D1424",
+  "title": "An ended timed job loses its stored details after 30 days",
+  "task": "ENDED-JOB-ARGUMENTS",
+  "branch": "fix/ended-job-arguments",
+  "pr": 898,
+  "status": "reserved",
+  "claimedAt": "2026-12-29T16:25:21+05:00",
+  "updatedAt": "2026-12-29T16:25:21+05:00"
+}

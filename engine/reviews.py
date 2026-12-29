@@ -27,6 +27,7 @@ import json
 import re
 import subprocess
 import sys
+import time
 from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta
 from pathlib import Path
@@ -162,11 +163,18 @@ def log_review(
     return path, entry
 
 
-def commit_and_push(root: Path, path: Path, message: str) -> str:
-    """Commit only this file, then push. Returns 'yes' or 'no' (no upstream). Mirrors the CLI commit verb."""
-    relative = str(path.relative_to(root))
-    for args in (["add", "--", relative], ["commit", "-q", "-m", message, "--", relative]):
+def commit_and_push(root: Path, path: Path | Sequence[Path], message: str) -> str:
+    """Commit only this file (or these files), then push. Returns 'yes' or 'no' (no upstream). Mirrors the CLI commit verb."""
+    paths = [path] if isinstance(path, Path) else path
+    relative = [str(one.relative_to(root)) for one in paths]
+    for args in (["add", "--", *relative], ["commit", "-q", "-m", message, "--", *relative]):
         result = run_git(root, args)
+        for _ in range(10):
+            # Another session is committing its own record. It is done in a moment.
+            if result.returncode == 0 or "index.lock" not in result.stderr:
+                break
+            time.sleep(0.5)
+            result = run_git(root, args)
         if result.returncode != 0:
             raise ReviewError(f"git {args[0]} failed: {(result.stderr + result.stdout).strip()}")
     if run_git(root, ["rev-parse", "--abbrev-ref", "--symbolic-full-name", "@{u}"]).returncode != 0:

@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "D1434",
+  "title": "Setup counts a person's AI as connected in every business they belong to",
+  "task": "SETUP-DONE-SECOND-BUSINESS",
+  "branch": "fix/setup-done-second-business",
+  "pr": null,
+  "status": "reserved",
+  "claimedAt": "2026-12-29T16:25:52+05:00",
+  "updatedAt": "2026-12-29T16:25:52+05:00"
+}

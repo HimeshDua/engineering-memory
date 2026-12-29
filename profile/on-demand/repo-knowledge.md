@@ -14,7 +14,7 @@ Two rules carry the rest:
 | Agent entry | `AGENTS.md` holds the rules; `CLAUDE.md` holds only `@AGENTS.md` | Short. It routes to the rest and holds no long content. Area rules go in nested `AGENTS.md` files or `.claude/rules/`. |
 | What we are building | The spec: `plan/`, `PROJECT_BLUEPRINT.md` or similar | Stable. Changes only by decision. |
 | How it works now | Current-state docs, such as `docs/handbook/` | Agents read these first. Update them in the same PR as the behaviour. |
-| Why we chose X | `docs/decisions/<ID>-<short-slug>.md`, one file per decision | Use the repo's next-ID script when it has one. CI rejects a duplicate ID. The folder listing is the index; no hand-kept index file. |
+| Why we chose X | `docs/decisions/<ID>-<short-slug>.md`, one file per decision | Claim the ID from the shared list first ("Decision IDs" in `~/.engineering-memory/engine/agent-workflow.md`), not from the repo's next-ID script. CI rejects a duplicate ID. The folder listing is the index; no hand-kept index file. |
 | What changed | One fragment per PR, such as `.changeset/` | Combined into the changelog at release. Never edit the changelog by hand. |
 | In-flight work | The engineering-memory task record and the PR | The record holds state and handoff; the PR holds the description. |
 | Team gotchas | The repo: area rules or docs | So teammates' agents learn them too. |
@@ -32,5 +32,5 @@ Two rules carry the rest:
 Do not convert a shared repo on your own. When a repo keeps one big append-only log, propose the change to its team with this table. Until then, cut the pain without changing how people write:
 
 - `merge=union` in `.gitattributes` for each append-only log, so local rebases keep both sides' lines.
-- A next-ID script and a duplicate-ID check.
+- A duplicate-ID check in CI. IDs themselves come from the shared list.
 - Agent instructions that say to read the last lines or search, never the whole log.
