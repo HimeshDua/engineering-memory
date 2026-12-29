@@ -12,16 +12,6 @@
 - Fixes recorded: 0
 - Updated: 2026-12-29T17:26:06.6209756+05:00
 
-## ENDED-JOB-ARGUMENTS: Ended timed jobs and single sends lose the person's details after 30 days
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `fix/ended-job-arguments`
-- Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/priceless-lalande-90d67a`
-- Change request: github #898 (open): https://github.com/marzigo/marzigo/pull/898
-- Fixes recorded: 0
-- Updated: 2026-12-29T12:22:31Z
-
 ## THECMO-374-PAGE: Automations page: spacing, layout fixes, preview, empty state and problem list
 
 - Status: Change Open

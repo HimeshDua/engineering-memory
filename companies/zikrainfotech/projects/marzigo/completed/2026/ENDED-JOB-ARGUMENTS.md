@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "ENDED-JOB-ARGUMENTS",
   "title": "Ended timed jobs and single sends lose the person's details after 30 days",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "fix/ended-job-arguments",
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/priceless-lalande-90d67a",
   "claimId": "8d5c1cea-9a60-4878-86db-a9b84de0464a",
   "startedAt": "2026-12-29T14:40:44.0183446+05:00",
-  "updatedAt": "2026-12-29T17:02:16.6140876+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-29T12:29:58Z",
+  "completedAt": "2026-12-29T12:29:58Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Follow-up of PR 897 (D1422), merged. Open PRs 883, 870, 537, 599 and 884 were checked by file with gh and none touch core schedule, approvals, email or tools/contacts.ts. THECMO-363 adds a warning in approvals/gate.ts and zernio-inbox.ts, files this task does not edit.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "898",
     "url": "https://github.com/marzigo/marzigo/pull/898",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "fix/ended-job-arguments",
     "title": "Finished timed sends and single replies no longer keep people's details",
-    "updatedAt": "2026-12-29T12:01:10Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-29T12:30:01Z",
+    "mergedAt": "2026-12-29T12:29:58Z",
+    "closedAt": "2026-12-29T12:29:58Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -69,6 +69,7 @@ No fixes recorded yet.
 - Independent Opus review: no defect in the cleanup; four text and size findings fixed,Both cleanup SQL statements run on throwaway SQLite data: exactly the expected rows,No local tests, typecheck or lint, by rule; CI runs them on PR 898
 - CI job 'Typecheck, lint, test and build' passed on PR 898 at 236bb3ae1; Preview and e2e did not run because it is a draft
 - PR 898 at 236bb3ae1: check, Preview, MCP Inspector and e2e (117 passed, 10 local-only skipped) all green, tested against main a3f18aa48; five PRs merged to main after that
+- PR 898 at 892c85b70, with main up to PR 904 merged in: check, Preview and e2e green,MCP Inspector failed twice on single calls in attempt 1 and passed in attempt 2; likely an older weakness in the API key lookup, not proven, proposed as its own task
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -76,6 +77,8 @@ No fixes recorded yet.
 - 2026-12-29T14:40:44.0183446+05:00 — Task claimed.
 - 2026-12-29T14:40:45.3782978+05:00 — Unplanned: not tied to a project goal
 - 2026-12-29T14:42:23.1706715+05:00 — Task rebound: Work happens in the session's own worktree
+- 2026-12-29T17:30:24.8579653+05:00 — PR 898 merged to main as ad23f4616; not released; the first production runs after the release cannot be undone and need the owner's own yes
+- 2026-12-29T12:29:58Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
