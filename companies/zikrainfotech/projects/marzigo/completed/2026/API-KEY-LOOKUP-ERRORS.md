@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "API-KEY-LOOKUP-ERRORS",
   "title": "A short database error must not sign an API key out",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "fix/api-key-lookup-errors",
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/priceless-lalande-90d67a",
   "claimId": "938610ed-a78a-4170-b464-7e17f18fc10b",
   "startedAt": "2026-12-29T18:31:27.3400423+05:00",
-  "updatedAt": "2026-12-29T15:22:57Z",
-  "completedAt": null,
+  "updatedAt": "2026-12-29T16:12:56Z",
+  "completedAt": "2026-12-29T16:12:56Z",
   "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "Open PRs 870 and 883 were checked by file and touch none of the key files; no open PR touches external-token.ts, servers.ts, api-keys.ts or v1/routes.ts; the other matches are finished work",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "912",
     "url": "https://github.com/marzigo/marzigo/pull/912",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "fix/api-key-lookup-errors",
     "title": "fix(auth): a short database error no longer makes a good API key look wrong",
-    "updatedAt": "2026-12-29T15:22:57Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-29T16:12:59Z",
+    "mergedAt": "2026-12-29T16:12:56Z",
+    "closedAt": "2026-12-29T16:12:56Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -77,6 +77,8 @@ resolveExternalToken caught every error from resolveApiKey and returned null, wh
 - 2026-12-29T18:31:42.6714220+05:00 — Task rebound: This session works in its own worktree
 - 2026-12-29T18:38:08.6131180+05:00 — Built, reviewed and committed locally on fix/api-key-lookup-errors; waits for the yes from Himesh to push and open a draft PR.
 - 2026-12-29T20:23:41.2996050+05:00 — PR 912 marked ready with the owner yes; all checks green; waiting for a separate yes to merge
+- 2026-12-29T21:12:48.9466459+05:00 — Owner said to merge PR 912; merging with a merge commit, not released
+- 2026-12-29T16:12:56Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -109,7 +111,6 @@ None.
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1801143626&installation_model_id=444514&pr_number=912&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F912&variant=prove_it_works&signature=aecfabc025ceb9579e67b04b5d105b6aee5905dcd291929ca1ac69efac252fb2"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-light.svg"><img alt="Prove it works" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark-3x.png" width="129" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/912?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->

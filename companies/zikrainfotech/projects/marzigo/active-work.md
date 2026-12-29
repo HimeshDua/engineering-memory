@@ -8,19 +8,9 @@
 - Related tasks: None
 - Branch: `feat/ad-tags-other-browser`
 - Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/cool-fermat-4e6c80`
-- Change request: github #916 (draft): https://github.com/marzigo/marzigo/pull/916
+- Change request: github #916 (open): https://github.com/marzigo/marzigo/pull/916
 - Fixes recorded: 0
-- Updated: 2026-12-29T20:38:53.4186071+05:00
-
-## API-KEY-LOOKUP-ERRORS: A short database error must not sign an API key out
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `fix/api-key-lookup-errors`
-- Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/priceless-lalande-90d67a`
-- Change request: github #912 (open): https://github.com/marzigo/marzigo/pull/912
-- Fixes recorded: 1
-- Updated: 2026-12-29T15:22:57Z
+- Updated: 2026-12-29T16:09:19Z
 
 ## SETUP-DONE-SECOND-BUSINESS: Getting started stays at 1/2 for a business added after the AI was connected
 
@@ -31,16 +21,6 @@
 - Change request: github #911 (draft): https://github.com/marzigo/marzigo/pull/911
 - Fixes recorded: 0
 - Updated: 2026-12-29T18:48:30.6877124+05:00
-
-## THECMO-363: Warn about patient privacy in replies, and never block the owner
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `feat/thecmo-363-privacy-warning`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/thecmo-363`
-- Change request: github #909 (open): https://github.com/marzigo/marzigo/pull/909
-- Fixes recorded: 6
-- Updated: 2026-12-29T18:34:19.9368616+05:00
 
 ## THECMO-379: figure out and integrate both Vercel and Netlify into the marzigo
 
