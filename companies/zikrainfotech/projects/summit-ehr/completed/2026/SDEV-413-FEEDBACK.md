@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr",
   "claimId": "241c05aa-2e83-4135-97fb-09a9ee40e948",
   "startedAt": "2026-10-27T17:10:46.7336027+05:00",
-  "updatedAt": "2026-10-29T14:34:20.5244656+05:00",
+  "updatedAt": "2026-12-29T22:26:33.2551404+05:00",
   "completedAt": "2026-10-29T14:34:20.5244656+05:00",
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "489",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/489",
-    "state": "draft",
+    "state": "closed",
     "isDraft": true,
     "sourceBranch": "fix/sdev-413-today-feedback",
     "title": "SDEV-413: Today feedback (review umbrella)",
-    "updatedAt": "2026-10-27T18:27:50Z",
+    "updatedAt": "2026-11-18T14:33:09Z",
     "mergedAt": null,
-    "closedAt": null
+    "closedAt": "2026-11-18T14:33:09Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -131,6 +131,7 @@ No fixes recorded yet.
 - 2026-10-28T18:48:42.7204436+05:00 — PR 499 CI failed on an existing status-clock test because its first render crossed a 40 ms real-time expiry. Froze wall time during render and advanced it only after the pre-expiry assertion, preserving the real timer update check. The targeted test passed 20 consecutive runs and targeted Biome passed; production code unchanged.
 - 2026-10-28T22:04:09.6710375+05:00 — Live GitHub refresh confirms all six feedback split PRs (490-494 and 499) merged on 2026-10-28. Draft umbrella PR489 remains open; original umbrella PR441 also remains open and must be preserved. The clean root checkout and its cached origin branch are both at 4b3ea4bc7, including clearer Unfinished rows, pager spacing and remembered visit-list date ranges. These later umbrella commits are not claimed as merged. No application checks were rerun.
 - 2026-10-29T14:34:20.5244656+05:00 — Task closed as completed: Split PRs 490-494 and 499 merged into dev; umbrella 489 is review-only
+- 2026-12-29T22:26:33.2551404+05:00 — Change request state refreshed: draft to closed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
