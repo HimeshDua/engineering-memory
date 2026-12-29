@@ -12,15 +12,25 @@
 - Fixes recorded: 6
 - Updated: 2026-12-29T16:54:27.7659804+05:00
 
-## THECMO-373-DATES-BULK: Ad tools PR 3: change end dates and edit several ads with one yes
+## THECMO-375: Let Marzigo add page redirects (301) to a website
 
 - Status: Change Open
 - Related tasks: None
-- Branch: `feat/thecmo-373-dates-bulk`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/thecmo-373-dates-bulk`
-- Change request: github #903 (open): https://github.com/marzigo/marzigo/pull/903
-- Fixes recorded: 1
-- Updated: 2026-12-29T16:54:23.5533160+05:00
+- Branch: `feat/thecmo-375-site-redirects`
+- Worktree: `/home/hems/Projects/marzigo/.worktrees/thecmo-375`
+- Change request: github #904 (open): https://github.com/marzigo/marzigo/pull/904
+- Fixes recorded: 5
+- Updated: 2026-12-29T11:54:12Z
+
+## THECMO-376: Memory page: easier to read, all sections in one filter row
+
+- Status: Change Open
+- Related tasks: None
+- Branch: `feat/thecmo-376-memory-page`
+- Worktree: `/home/hems/Projects/marzigo/.worktrees/thecmo-376`
+- Change request: github #905 (draft): https://github.com/marzigo/marzigo/pull/905
+- Fixes recorded: 4
+- Updated: 2026-12-29T11:53:50Z
 
 ## ENDED-JOB-ARGUMENTS: Ended timed jobs and single sends lose the person's details after 30 days
 
@@ -40,7 +50,7 @@
 - Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/jolly-shtern-d17e9e`
 - Change request: github #906 (draft): https://github.com/marzigo/marzigo/pull/906
 - Fixes recorded: 2
-- Updated: 2026-12-29T11:47:24Z
+- Updated: 2026-12-29T11:49:31Z
 
 ## THECMO-374-RULE-ALERTS: Send ad rule alerts to the business that picked the ad account
 
@@ -50,27 +60,7 @@
 - Worktree: `/home/hems/Projects/marzigo/.worktrees/thecmo-374-ad-rule-alerts`
 - Change request: github #902 (open): https://github.com/marzigo/marzigo/pull/902
 - Fixes recorded: 3
-- Updated: 2026-12-29T11:47:06Z
-
-## THECMO-375: Let Marzigo add page redirects (301) to a website
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `feat/thecmo-375-site-redirects`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/thecmo-375`
-- Change request: github #904 (open): https://github.com/marzigo/marzigo/pull/904
-- Fixes recorded: 5
-- Updated: 2026-12-29T11:46:57Z
-
-## THECMO-376: Memory page: easier to read, all sections in one filter row
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `feat/thecmo-376-memory-page`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/thecmo-376`
-- Change request: github #905 (draft): https://github.com/marzigo/marzigo/pull/905
-- Fixes recorded: 4
-- Updated: 2026-12-29T11:45:32Z
+- Updated: 2026-12-29T11:48:40Z
 
 ## SETUP-DONE-SECOND-BUSINESS: Getting started stays at 1/2 for a business added after the AI was connected
 
