@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/priceless-lalande-90d67a",
   "claimId": "8d5c1cea-9a60-4878-86db-a9b84de0464a",
   "startedAt": "2026-12-29T14:40:44.0183446+05:00",
-  "updatedAt": "2026-12-29T11:53:11Z",
+  "updatedAt": "2026-12-29T17:02:16.6140876+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "fix/ended-job-arguments",
     "title": "Finished timed sends and single replies no longer keep people's details",
-    "updatedAt": "2026-12-29T11:53:11Z",
+    "updatedAt": "2026-12-29T12:01:10Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -68,6 +68,7 @@ No fixes recorded yet.
 <!-- engineering-memory:verification:start -->
 - Independent Opus review: no defect in the cleanup; four text and size findings fixed,Both cleanup SQL statements run on throwaway SQLite data: exactly the expected rows,No local tests, typecheck or lint, by rule; CI runs them on PR 898
 - CI job 'Typecheck, lint, test and build' passed on PR 898 at 236bb3ae1; Preview and e2e did not run because it is a draft
+- PR 898 at 236bb3ae1: check, Preview, MCP Inspector and e2e (117 passed, 10 local-only skipped) all green, tested against main a3f18aa48; five PRs merged to main after that
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
