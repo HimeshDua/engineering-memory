@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-374",
   "title": "Why Marzigo isn't showing automations while Zernio is showing some",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "fix/thecmo-374-show-zernio-ad-rules",
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-374",
   "claimId": "390585dc-c2a4-405a-939e-ecd110c1f1ab",
   "startedAt": "2026-12-29T14:45:15.0457916+05:00",
-  "updatedAt": "2026-12-29T15:49:19.8643217+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-29T10:49:48Z",
+  "completedAt": "2026-12-29T10:49:48Z",
   "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "New ticket: a read-only investigation of Zernio ad rules missing from the Automations page. Open PRs 884, 883, 870, 599 and 537 were listed with gh and are about failure summaries, legal wording, connect links and website edits. THECMO-363 is privacy warnings. The ad rule records (THECMO-187, THECMO-215) are finished work this ticket follows.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "899",
     "url": "https://github.com/marzigo/marzigo/pull/899",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "fix/thecmo-374-show-zernio-ad-rules",
     "title": "THECMO-374: Show ad rules on the Automations page",
-    "updatedAt": "2026-12-29T10:48:33Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-29T10:49:51Z",
+    "mergedAt": "2026-12-29T10:49:48Z",
+    "closedAt": "2026-12-29T10:49:48Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -82,6 +82,7 @@ The Automations page has no source for ad rules. automationsView (apps/app/src/s
 - 2026-12-29T14:47:33.8125396+05:00 — For the fix: list rules by picked ad account id (adAccountId), not by connection or profile, or Divot Board Google rules are missed. Divot Board has 8 Google ad accounts picked and 7 are other clients, so clean up the picks first or their rules would show too.
 - 2026-12-29T15:12:49.4358003+05:00 — PR 899 open; Himesh asked to merge it once all checks are green
 - 2026-12-29T15:26:11.2853758+05:00 — Made a private design artifact for a new Automations page: https://claude.ai/artifact/8iJK342SdnaTtNLRaFNajZ, not built in the product
+- 2026-12-29T10:49:48Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
