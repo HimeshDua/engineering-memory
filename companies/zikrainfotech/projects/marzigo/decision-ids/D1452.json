@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "D1452",
+  "title": "A Preview keeps the same secrets for every push of its pull request, so the old version accepts keys the new one made",
+  "task": "PREVIEW-STABLE-SECRETS",
+  "branch": "fix/preview-stable-secrets",
+  "pr": null,
+  "status": "reserved",
+  "claimedAt": "2026-12-29T22:56:39+05:00",
+  "updatedAt": "2026-12-29T22:56:39+05:00"
+}
