@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "D1446",
+  "title": "Vercel connects directly as its own integration; Marzigo keeps only the installation id and opens locked previews with its own bypass key",
+  "task": "THECMO-379",
+  "branch": "feat/thecmo-379-vercel-netlify",
+  "pr": null,
+  "status": "reserved",
+  "claimedAt": "2026-12-29T21:39:13+05:00",
+  "updatedAt": "2026-12-29T21:39:13+05:00"
+}
