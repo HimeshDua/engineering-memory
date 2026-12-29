@@ -10,37 +10,7 @@
 - Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/priceless-lalande-90d67a`
 - Change request: github #898 (draft): https://github.com/marzigo/marzigo/pull/898
 - Fixes recorded: 0
-- Updated: 2026-12-29T14:51:51.7383549+05:00
-
-## THECMO-373-DATES-BULK: Ad tools PR 3: change end dates and edit several ads with one yes
-
-- Status: In Progress
-- Related tasks: None
-- Branch: `feat/thecmo-373-dates-bulk`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/thecmo-373-dates-bulk`
-- Change request: Not opened
-- Fixes recorded: 0
-- Updated: 2026-12-29T14:50:10.4373071+05:00
-
-## THECMO-373-LAUNCH-EDIT: Ad tools PR 2: launch outside campaigns, check edit fields before the yes, clearer limits
-
-- Status: In Progress
-- Related tasks: None
-- Branch: `fix/thecmo-373-launch-edit`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/thecmo-373-launch-edit`
-- Change request: Not opened
-- Fixes recorded: 0
-- Updated: 2026-12-29T14:49:53.7707999+05:00
-
-## THECMO-374: Why Marzigo isn't showing automations while Zernio is showing some
-
-- Status: In Progress
-- Related tasks: None
-- Branch: `fix/thecmo-374-show-zernio-ad-rules`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/thecmo-374`
-- Change request: Not opened
-- Fixes recorded: 0
-- Updated: 2026-12-29T14:47:58.2383280+05:00
+- Updated: 2026-12-29T15:07:58.0718141+05:00
 
 ## THECMO-373: Ad tools: fix launch, edit checks, Meta holds, end dates and bulk link edits
 
@@ -50,7 +20,37 @@
 - Worktree: `/home/hems/Projects/marzigo/.worktrees/thecmo-373`
 - Change request: Not opened
 - Fixes recorded: 0
-- Updated: 2026-12-29T14:39:23.8658238+05:00
+- Updated: 2026-12-29T15:03:37.8256599+05:00
+
+## THECMO-374: Why Marzigo isn't showing automations while Zernio is showing some
+
+- Status: Change Open
+- Related tasks: None
+- Branch: `fix/thecmo-374-show-zernio-ad-rules`
+- Worktree: `/home/hems/Projects/marzigo/.worktrees/thecmo-374`
+- Change request: github #899 (draft): https://github.com/marzigo/marzigo/pull/899
+- Fixes recorded: 0
+- Updated: 2026-12-29T15:00:51.9639381+05:00
+
+## THECMO-373-DATES-BULK: Ad tools PR 3: change end dates and edit several ads with one yes
+
+- Status: In Progress
+- Related tasks: None
+- Branch: `feat/thecmo-373-dates-bulk`
+- Worktree: `/home/hems/Projects/marzigo/.worktrees/thecmo-373-dates-bulk`
+- Change request: Not opened
+- Fixes recorded: 0
+- Updated: 2026-12-29T14:56:44.8905658+05:00
+
+## THECMO-373-LAUNCH-EDIT: Ad tools PR 2: launch outside campaigns, check edit fields before the yes, clearer limits
+
+- Status: In Progress
+- Related tasks: None
+- Branch: `fix/thecmo-373-launch-edit`
+- Worktree: `/home/hems/Projects/marzigo/.worktrees/thecmo-373-launch-edit`
+- Change request: Not opened
+- Fixes recorded: 0
+- Updated: 2026-12-29T14:56:40.6819891+05:00
 
 ## THECMO-363: Warn about patient privacy in replies, and never block the owner
 
