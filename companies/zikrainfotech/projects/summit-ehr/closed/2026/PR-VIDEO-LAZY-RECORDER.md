@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/pr-video-lazy-recorder",
   "claimId": "fa97d4e9-3ecd-486f-a926-720bf44ec9c3",
   "startedAt": "2026-10-30T21:17:39.3143241+05:00",
-  "updatedAt": "2026-10-30T21:58:07.4685213+05:00",
+  "updatedAt": "2026-12-29T22:26:29.5128242+05:00",
   "completedAt": "2026-10-30T21:58:07.4685213+05:00",
   "fixCount": 2,
   "relatedTaskIds": [],
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "547",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/547",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "fix/pr-video-lazy-recorder",
     "title": "fix(pr-video): stop registering the MCP server in setup",
-    "updatedAt": "2026-10-30T16:49:19Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-11-04T12:07:42Z",
+    "mergedAt": "2026-11-04T12:07:39Z",
+    "closedAt": "2026-11-04T12:07:39Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -81,6 +81,7 @@ cli.mjs mcp ran docker run for the e2e MCP server directly with inherited stdio,
 - 2026-10-30T21:17:39.3143241+05:00 — Task claimed.
 - 2026-10-30T21:32:54.2953352+05:00 — PR #547 opened against dev; handoff for review.
 - 2026-10-30T21:58:07.4685213+05:00 — Task closed as superseded: Moved to ticket SDEV-475 (Remove PR Video MCP), which now holds PR #547.
+- 2026-12-29T22:26:29.5128242+05:00 — Change request state refreshed: open to merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
