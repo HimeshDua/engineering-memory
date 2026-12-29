@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-374",
   "claimId": "390585dc-c2a4-405a-939e-ecd110c1f1ab",
   "startedAt": "2026-12-29T14:45:15.0457916+05:00",
-  "updatedAt": "2026-12-29T14:47:33.8125396+05:00",
+  "updatedAt": "2026-12-29T14:47:58.2383280+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -34,7 +34,7 @@ Sami reported (2026-12-29) that Zernio lists 32 automations, with Divot Board ad
 
 ## Root cause
 <!-- engineering-memory:root-cause:start -->
-Not established yet.
+The Automations page has no source for ad rules. automationsView (apps/app/src/schedule/automations-reads.ts, v0.2.108) reads only Marzigo tables and never calls Zernio GET /v2/automations?kind=ad_rule, and no table stores ad rules. The rules were made outside Marzigo: no zernio.run call names a rule or automation in the production or staging usage log, and D1267 closed the Automations group. Zernio does send the fires, but all 21 ad_rule.triggered events since 2026-12-24 are stored as ignored, because planAdRuleEvent tells the owner only when a rule paused something and these rules only notify. The 20 Google events are about Divot Board ad account 8245231589 but are filed under Feel Good Dentistry, because the rules sit on a shared Google manager login connected there and orgForAdSync matches by connection and profile.
 <!-- engineering-memory:root-cause:end -->
 
 ## Decisions
@@ -49,7 +49,8 @@ No fixes recorded yet.
 
 ## Affected behavior and files
 <!-- engineering-memory:affected:start -->
-- None recorded.
+- apps/app/src/schedule/automations-reads.ts, apps/web/src/pages/automations.tsx, packages/core/src/ads/sync.ts (orgForAdSync), packages/core/src/ads/events.ts (planAdRuleEvent), apps/app/src/zernio/alerts.ts (handleAdRuleEvent), packages/core/src/zernio-run/policy.ts
+- Any business whose ad rules are made in Zernio, not only Divot Board.
 <!-- engineering-memory:affected:end -->
 
 ## Verification performed
