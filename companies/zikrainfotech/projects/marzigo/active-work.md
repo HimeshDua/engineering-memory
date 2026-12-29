@@ -9,18 +9,18 @@
 - Branch: `feat/thecmo-374-automations-page`
 - Worktree: `/home/hems/Projects/marzigo/.worktrees/thecmo-374-page`
 - Change request: github #908 (draft): https://github.com/marzigo/marzigo/pull/908
-- Fixes recorded: 3
-- Updated: 2026-12-29T17:13:41.5234693+05:00
+- Fixes recorded: 7
+- Updated: 2026-12-29T12:17:56Z
 
-## THECMO-376: Memory page: easier to read, all sections in one filter row
+## THECMO-374-AD-ALERTS: Ad review, delivery, budget and status alerts reach the business that picked the ad account
 
 - Status: Change Open
 - Related tasks: None
-- Branch: `feat/thecmo-376-memory-page`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/thecmo-376`
-- Change request: github #905 (open): https://github.com/marzigo/marzigo/pull/905
-- Fixes recorded: 4
-- Updated: 2026-12-29T12:11:38Z
+- Branch: `fix/ad-alerts-shared-login`
+- Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/jolly-shtern-d17e9e`
+- Change request: github #906 (draft): https://github.com/marzigo/marzigo/pull/906
+- Fixes recorded: 2
+- Updated: 2026-12-29T17:15:35.7847211+05:00
 
 ## THECMO-375-PART-2: Website redirects, safety check and undo (THECMO-375 part 2)
 
@@ -31,16 +31,6 @@
 - Change request: Not opened
 - Fixes recorded: 0
 - Updated: 2026-12-29T17:04:51.3635567+05:00
-
-## THECMO-374-AD-ALERTS: Ad review, delivery, budget and status alerts reach the business that picked the ad account
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `fix/ad-alerts-shared-login`
-- Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/jolly-shtern-d17e9e`
-- Change request: github #906 (draft): https://github.com/marzigo/marzigo/pull/906
-- Fixes recorded: 2
-- Updated: 2026-12-29T12:03:28Z
 
 ## ENDED-JOB-ARGUMENTS: Ended timed jobs and single sends lose the person's details after 30 days
 
