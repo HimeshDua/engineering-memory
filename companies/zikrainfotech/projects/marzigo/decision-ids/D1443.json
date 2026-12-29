@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "D1443",
+  "title": "The failed post email names where the post went out, and says nothing else was posted only when every network failed",
+  "task": "THECMO-359",
+  "branch": "fix/thecmo-359-failed-post-email",
+  "pr": null,
+  "status": "reserved",
+  "claimedAt": "2026-12-29T18:43:50+05:00",
+  "updatedAt": "2026-12-29T18:43:50+05:00"
+}
