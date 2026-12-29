@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "APPROVAL-PREVIEW-PEOPLE",
   "title": "Remove people from old approved previews after 30 days",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "fix/approval-preview-people",
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/adoring-liskov-f66ab8",
   "claimId": "95ae0eeb-b2b3-4788-a09b-0d1fc75f4317",
   "startedAt": "2026-12-28T23:43:25.8334713+05:00",
-  "updatedAt": "2026-12-29T14:21:17.3043583+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-29T09:31:14Z",
+  "completedAt": "2026-12-29T09:31:14Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Follow-up to CONTACT-DELETE-OUTREACH in another database: it cleans the stored preview of used approvals in cmo-core. No active task touches approvals/store.ts.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "897",
     "url": "https://github.com/marzigo/marzigo/pull/897",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "fix/approval-preview-people",
     "title": "Old approvals no longer keep people's names, addresses and messages",
-    "updatedAt": "2026-12-28T19:08:21Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-29T09:31:16Z",
+    "mergedAt": "2026-12-29T09:31:14Z",
+    "closedAt": "2026-12-29T09:31:14Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -79,6 +79,7 @@ No fixes recorded yet.
 - 2026-12-28T23:52:27.1509152+05:00 — PR 892 merged. Latest main merged into fix/approval-preview-people (cf71149c5). Ready to push; waits for the owner's yes to open a draft PR.
 - 2026-12-29T00:08:34.7498067+05:00 — Draft PR 897 opened on the owner's yes, head 78c3e3564. CI check job running. Marking it ready and merging are not approved yet.
 - 2026-12-29T14:21:17.3043583+05:00 — PR 897 marked ready. The owner approved the merge once every check is green. Before the release: the first daily run cleans every used outreach and contact approval older than 30 days and cannot be undone.
+- 2026-12-29T09:31:14Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -127,7 +128,6 @@ None.
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1801076900&installation_model_id=444514&pr_number=897&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F897&variant=show_it_working&signature=d2527b36ef6e01b30d6e918cd34ac9bef35bc420b2a0f4622ce61c71aee99b0b"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-light.svg"><img alt="Show it working" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark-3x.png" width="140" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/897?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
