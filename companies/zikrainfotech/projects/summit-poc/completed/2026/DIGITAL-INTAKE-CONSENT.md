@@ -11,7 +11,7 @@
   "worktree": "\\\\wsl.localhost\\Ubuntu\\home\\hems\\projects\\summit-poc\\.worktrees\\digital-intake-consents",
   "claimId": "89c090fc-10c2-4d18-a85d-67b53ef997ef",
   "startedAt": "2026-09-22T23:43:00.7085107+05:00",
-  "updatedAt": "2026-10-07T22:27:20.7794219+05:00",
+  "updatedAt": "2026-12-29T22:26:58.1188295+05:00",
   "completedAt": "2026-10-07T22:27:20.7794219+05:00",
   "fixCount": 19,
   "relatedTaskIds": [],
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "90",
     "url": "https://github.com/Summit-EHR/summit-poc/pull/90",
-    "state": "open",
+    "state": "closed",
     "isDraft": false,
     "sourceBranch": "feat/digital-intake-consents",
     "title": "Replace PDF consent templates with digital page signing (ignore)",
-    "updatedAt": "2026-09-25T16:32:33Z",
+    "updatedAt": "2026-10-07T17:34:31Z",
     "mergedAt": null,
-    "closedAt": null
+    "closedAt": "2026-10-07T17:34:31Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -149,6 +149,7 @@ The first digital editor used mutable draft content as the intake-ready source a
 - 2026-09-25T23:13:48.9068354+05:00 — 2026-09-25 correction to earlier handoff: do not close or update PR 90; the user explicitly said to ignore it. GitHub confirms PRs 91-94 merged. PR 94 targeted feat/remove-legacy-pdf-consents, and current stage has different content in all five PR 94 files, so documentation still needs delivery to stage.
 - 2026-10-05T15:05:32.2319043+05:00 — Task rebound: summit-poc moved from the Windows checkout to WSL on 2026-10-05; same branch, worktree recreated at the same commit with its uncommitted changes re-applied
 - 2026-10-07T22:27:20.7794219+05:00 — Task closed as completed: Closed on user request 2026-10-07: PR #90 is titled ignore and is not a delivery PR; no further work planned.
+- 2026-12-29T22:26:58.1188295+05:00 — Change request state refreshed: open to closed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
