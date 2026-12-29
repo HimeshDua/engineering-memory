@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-399-filter-bar",
   "claimId": "108d0ec1-62c2-4d34-a72d-fbdaaaee84d9",
   "startedAt": "2026-10-20T17:58:39.4420102+05:00",
-  "updatedAt": "2026-10-21T22:58:24.7041707+05:00",
+  "updatedAt": "2026-12-29T22:26:39.1964187+05:00",
   "completedAt": "2026-10-21T22:58:24.7041707+05:00",
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "394",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/394",
-    "state": "draft",
+    "state": "closed",
     "isDraft": true,
     "sourceBranch": "feat/sdev-399-filter-bar",
     "title": "[Umbrella] SDEV-399 + SDEV-422: one filter bar for lists, and the Library page redesign",
-    "updatedAt": "2026-10-20T18:05:17Z",
+    "updatedAt": "2026-11-18T14:33:42Z",
     "mergedAt": null,
-    "closedAt": null
+    "closedAt": "2026-11-18T14:33:42Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -98,6 +98,7 @@ No fixes recorded yet.
 - 2026-10-20T23:07:04.8252784+05:00 — Ready for review: PRs 398 and 400 (umbrella 394); prototype link added at the top of each PR description
 - 2026-10-21T22:58:03.3595415+05:00 — Status 2026-10-21: split PRs 398 (filter bar + Intake list) and 400 (Patients Gender filter) merged into dev on 2026-10-20 with 399 and 401 of SDEV-422. Umbrella 394 stays open as a draft for whole-diff review, never merged. Later URL-backed filter state continues under SDEV-425.
 - 2026-10-21T22:58:24.7041707+05:00 — Task closed as completed: Split PRs 398 and 400 merged into dev on 2026-10-20 (with 399 and 401 of SDEV-422); umbrella 394 kept as draft for whole-diff review, never merged
+- 2026-12-29T22:26:39.1964187+05:00 — Change request state refreshed: draft to closed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
