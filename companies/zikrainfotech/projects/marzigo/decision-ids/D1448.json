@@ -4,8 +4,8 @@
   "title": "No automatic first report: the switch is off everywhere and stops new reports only, a running one still finishes",
   "task": "THECMO-366",
   "branch": "fix/thecmo-366-first-report-off",
-  "pr": null,
+  "pr": 919,
   "status": "reserved",
   "claimedAt": "2026-12-29T22:20:17+05:00",
-  "updatedAt": "2026-12-29T22:20:17+05:00"
+  "updatedAt": "2026-12-29T22:24:02+05:00"
 }
