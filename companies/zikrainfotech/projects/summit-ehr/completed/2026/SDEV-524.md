@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-524-online-booking",
   "claimId": "cc1f1a58-c755-4f68-beb3-bf1deb1fe203",
   "startedAt": "2026-11-11T18:55:43.0282743+05:00",
-  "updatedAt": "2026-11-12T20:34:02.3800059+05:00",
+  "updatedAt": "2026-12-29T22:26:28.2924279+05:00",
   "completedAt": "2026-11-12T20:34:02.3800059+05:00",
   "fixCount": 10,
   "relatedTaskIds": [],
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "730",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/730",
-    "state": "draft",
+    "state": "closed",
     "isDraft": true,
     "sourceBranch": "feat/sdev-524-online-booking",
     "title": "SDEV-524: Patient online booking (umbrella, do not merge)",
-    "updatedAt": "2026-11-12T13:29:45Z",
+    "updatedAt": "2026-11-18T17:34:24Z",
     "mergedAt": null,
-    "closedAt": null
+    "closedAt": "2026-11-18T17:34:24Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -125,6 +125,7 @@ Not established yet.
 - 2026-11-12T20:31:05.7758009+05:00 — Handoff: split PRs 733-736 green, all review threads resolved; merge them in order 733, 734, 735, 736; umbrella 730 stays open and never merges
 - 2026-11-12T20:33:54.7618326+05:00 — After screenshot: C:\Users\User\Pictures\demo-shots\week-of-2026-11-09\SDEV-524-after.png
 - 2026-11-12T20:34:02.3800059+05:00 — Task closed as completed: Split PRs 733-736 green and all review threads resolved; they merge in order. Umbrella 730 is review-only and never merges.
+- 2026-12-29T22:26:28.2924279+05:00 — Change request state refreshed: draft to closed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
