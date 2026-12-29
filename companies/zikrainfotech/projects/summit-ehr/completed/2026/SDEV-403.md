@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr",
   "claimId": "a6d134e0-79c6-44a9-9872-1f58be980afd",
   "startedAt": "2026-10-21T01:05:46.3123962+05:00",
-  "updatedAt": "2026-10-29T14:34:15.4203130+05:00",
+  "updatedAt": "2026-12-29T22:38:36.5710621+05:00",
   "completedAt": "2026-10-29T14:34:15.4203130+05:00",
   "fixCount": 6,
   "relatedTaskIds": [],
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "403",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/403",
-    "state": "draft",
+    "state": "merged",
     "isDraft": true,
     "sourceBranch": "feat/sdev-403-fax-inbox",
     "title": "SDEV-403: unified fax and referral Inbox (review umbrella)",
-    "updatedAt": "2026-10-27T16:35:58Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-10-29T11:47:12Z",
+    "mergedAt": "2026-10-29T11:47:10Z",
+    "closedAt": "2026-10-29T11:47:10Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -223,6 +223,7 @@ Separate fax and referral workflows needed the staff Inbox model; Medplum first-
 - 2026-10-28T22:09:40.5232001+05:00 — Final live verification for the PR 481 follow-up: head b96f2066c has both checks passing, zero unresolved review threads and GitHub MERGEABLE. Related PR 501 head 1a9e33e41 also has both checks passing, zero unresolved threads and MERGEABLE. Both PRs remain open; no merge performed. Watches stopped for handoff.
 - 2026-10-28T22:36:36.5504718+05:00 — Live GitHub verification confirms every SDEV-403 split part is merged into dev: parts 1-22 (PR457-469 and PR473-481) plus animation part 23 (PR501). PR481 merged at 2026-10-28T17:34:42Z; PR501 merged at 2026-10-28T17:27:08Z. This supersedes earlier open-stack and pending pill-retarget notes. Draft review umbrella PR403 remains open and must be preserved. The only remaining open authored PRs are review umbrellas 349, 393, 394, 403, 414, 441 and 489; after excluding drafts and umbrellas, none remain. No application checks were run for this memory update.
 - 2026-10-29T14:34:15.4203130+05:00 — Task closed as completed: All 23 split PRs merged into dev (last: 501 on 2026-10-28); umbrella 403 is review-only
+- 2026-12-29T22:38:36.5710621+05:00 — Change request state refreshed: draft to merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
