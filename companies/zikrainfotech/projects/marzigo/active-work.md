@@ -10,17 +10,7 @@
 - Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/cool-fermat-4e6c80`
 - Change request: Not opened
 - Fixes recorded: 0
-- Updated: 2026-12-29T20:00:20.5046082+05:00
-
-## THECMO-358: Say Launched for a LinkedIn ad only when it is really running
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `fix/thecmo-358-linkedin-launch`
-- Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/modest-wescoff-c35155`
-- Change request: github #915 (open): https://github.com/marzigo/marzigo/pull/915
-- Fixes recorded: 1
-- Updated: 2026-12-29T14:59:56Z
+- Updated: 2026-12-29T20:00:25.5535989+05:00
 
 ## API-KEY-LOOKUP-ERRORS: A short database error must not sign an API key out
 

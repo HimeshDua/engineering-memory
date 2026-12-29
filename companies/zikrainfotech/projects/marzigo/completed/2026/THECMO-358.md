@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-358",
   "title": "Say Launched for a LinkedIn ad only when it is really running",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "fix/thecmo-358-linkedin-launch",
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/modest-wescoff-c35155",
   "claimId": "7f8a82b6-b10d-403a-8cee-aac5bc8d1c3b",
   "startedAt": "2026-12-29T18:44:37.1697360+05:00",
-  "updatedAt": "2026-12-29T14:59:56Z",
-  "completedAt": null,
+  "updatedAt": "2026-12-29T15:01:05Z",
+  "completedAt": "2026-12-29T15:01:05Z",
   "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "THECMO-335 and THECMO-373 (merged) confirm the campaign switch only; this turns on and confirms LinkedIn's ad set and ad too",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "915",
     "url": "https://github.com/marzigo/marzigo/pull/915",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "fix/thecmo-358-linkedin-launch",
     "title": "Say Launched for a LinkedIn ad only when it is really running",
-    "updatedAt": "2026-12-29T14:59:56Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-29T15:01:08Z",
+    "mergedAt": "2026-12-29T15:01:05Z",
+    "closedAt": "2026-12-29T15:01:05Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -76,6 +76,7 @@ LinkedIn holds every part of a paused create or boost (campaign PAUSED, ad set a
 - 2026-12-29T18:44:38.1539772+05:00 — Unplanned: not tied to a project goal
 - 2026-12-29T18:44:49.4059759+05:00 — Task rebound: The session works in its own worktree
 - 2026-12-29T19:46:48.4380565+05:00 — PR 915 ready and green, not merged. Owed: one real LinkedIn launch before the release, the owner answer on the error shape (Spec questions), and the read-only production list of launched LinkedIn campaigns (needs a yes from Himesh)
+- 2026-12-29T15:01:05Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -115,7 +116,6 @@ Decision: D1444.
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1801145289&installation_model_id=444514&pr_number=915&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F915&variant=show_it_working&signature=cea70fd1764768e71a0ef18d34b48d38e16c37f53994e7e6f8557f9ec68a2999"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-light.svg"><img alt="Show it working" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark-3x.png" width="140" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/915?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
