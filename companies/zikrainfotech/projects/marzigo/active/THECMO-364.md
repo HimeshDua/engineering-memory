@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-364",
   "claimId": "2f76c94b-5cfb-4801-b135-64a475276f08",
   "startedAt": "2026-12-29T22:19:13.7803847+05:00",
-  "updatedAt": "2026-12-29T22:57:54.7005676+05:00",
+  "updatedAt": "2026-12-29T23:11:20.6983263+05:00",
   "completedAt": null,
   "fixCount": 5,
   "relatedTaskIds": [],
@@ -20,11 +20,11 @@
     "provider": "github",
     "id": "922",
     "url": "https://github.com/marzigo/marzigo/pull/922",
-    "state": "draft",
-    "isDraft": true,
+    "state": "open",
+    "isDraft": false,
     "sourceBranch": "feat/thecmo-364-keep-connected",
     "title": "THECMO-364: keep AI apps connected while people use them",
-    "updatedAt": "2026-12-29T17:40:59Z",
+    "updatedAt": "2026-12-29T18:09:11Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -77,6 +77,7 @@ The OAuth provider got one fixed 30 day refresh token life and no idle life, so 
 <!-- engineering-memory:verification:start -->
 - Independent security review (Opus, high) in three passes: 2 medium and 3 low findings fixed; final verdict: nothing blocks the merge.
 - No tests, typecheck or lint ran locally; they run in GitHub CI on PR 922.
+- CI on 526a87918: typecheck, lint, tests and build, Preview, MCP Inspector and e2e all green.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -87,6 +88,7 @@ The OAuth provider got one fixed 30 day refresh token life and no idle life, so 
 - 2026-12-29T22:57:40.9768597+05:00 — Himesh allowed the merge once every check is green on the exact head. A release and any production change need a new yes.
 - 2026-12-29T22:57:48.1106581+05:00 — Part 1 helps customers only once it is released. Until then a connection still ends 30 days after it was made.
 - 2026-12-29T22:57:54.7005676+05:00 — Handoff: part 2 (last used date, emails about unused apps) starts after part 1 merges. This record locks at that merge, so part 2 needs its own record. THECMO-369 reuses the last used date.
+- 2026-12-29T23:11:20.6983263+05:00 — Part 1 done in PR 922, merge follows. Next: part 2, the last used date on the AI apps page and the emails about unused AI apps, on its own branch.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
