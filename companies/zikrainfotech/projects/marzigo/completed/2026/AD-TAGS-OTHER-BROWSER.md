@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "AD-TAGS-OTHER-BROWSER",
   "title": "Keep an owner's ad tags when the sign-in link opens in another browser",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "feat/ad-tags-other-browser",
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/cool-fermat-4e6c80",
   "claimId": "39abaf0f-6533-42d4-b94d-073eefc97f12",
   "startedAt": "2026-12-29T19:59:15.7472126+05:00",
-  "updatedAt": "2026-12-29T16:17:20Z",
-  "completedAt": null,
+  "updatedAt": "2026-12-29T16:25:32Z",
+  "completedAt": "2026-12-29T16:25:32Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Read the files of open PRs 537, 599, 870, 883, 884, 909, 911, 912, 914, 915: none touches the sign-in link, first visit or sign-up source files. 914 (THECMO-353) shows saved tags; this keeps tags it cannot see. Historical records are merged work.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "916",
     "url": "https://github.com/marzigo/marzigo/pull/916",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "feat/ad-tags-other-browser",
     "title": "Keep an owner's ad tags when the sign-in email opens in another browser",
-    "updatedAt": "2026-12-29T16:17:20Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-29T16:25:35Z",
+    "mergedAt": "2026-12-29T16:25:32Z",
+    "closedAt": "2026-12-29T16:25:32Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -76,6 +76,8 @@ No fixes recorded yet.
 - 2026-12-29T19:59:17.7144406+05:00 — Unplanned: not tied to a project goal
 - 2026-12-29T19:59:44.2937294+05:00 — Task rebound: The session works in its own worktree; the planned path was never created
 - 2026-12-29T20:00:25.5535989+05:00 — Plan written, nothing built: keep the cleaned tags in ad_checkout under the link token's hash for 10 minutes and return them once to a new account. Waits for Himesh's yes.
+- 2026-12-29T21:25:52.7989829+05:00 — Himesh approved the merge of PR 916. Owed before the release: one Privacy page sentence about keeping the ad tags for up to 10 minutes (wording in the PR; PR 883 has the page open). Not checked in a browser: the Team dashboard page itself.
+- 2026-12-29T16:25:32Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -121,7 +123,6 @@ New tests cover the same path up to the dashboard, a sign-up with no tags, an ex
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1801149533&installation_model_id=444514&pr_number=916&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F916&variant=prove_it_works&signature=e9622b12e51346ba80fd4718e1c981e91345b251869e9f87fb34a00ef1fe1186"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-light.svg"><img alt="Prove it works" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark-3x.png" width="129" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/916?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
