@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/adoring-liskov-f66ab8",
   "claimId": "95ae0eeb-b2b3-4788-a09b-0d1fc75f4317",
   "startedAt": "2026-12-28T23:43:25.8334713+05:00",
-  "updatedAt": "2026-12-28T19:08:21Z",
+  "updatedAt": "2026-12-29T14:21:17.3043583+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -67,6 +67,7 @@ No fixes recorded yet.
 ## Verification performed
 <!-- engineering-memory:verification:start -->
 - Independent read-only review: no fault in the cleanup. Two test mistakes found and fixed in 7a9ee7b75. No tests, typecheck or lint have run; CI runs them after the push.
+- CI check job (typecheck, lint, all tests, build) passed on draft PR 897 at 78c3e3564, first run.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -77,6 +78,7 @@ No fixes recorded yet.
 - 2026-12-28T23:48:00.5626741+05:00 — Committed locally as b9ebf867f on fix/approval-preview-people, on top of PR 892. Independent review running. Not pushed: waits for the owner's yes.
 - 2026-12-28T23:52:27.1509152+05:00 — PR 892 merged. Latest main merged into fix/approval-preview-people (cf71149c5). Ready to push; waits for the owner's yes to open a draft PR.
 - 2026-12-29T00:08:34.7498067+05:00 — Draft PR 897 opened on the owner's yes, head 78c3e3564. CI check job running. Marking it ready and merging are not approved yet.
+- 2026-12-29T14:21:17.3043583+05:00 — PR 897 marked ready. The owner approved the merge once every check is green. Before the release: the first daily run cleans every used outreach and contact approval older than 30 days and cannot be undone.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

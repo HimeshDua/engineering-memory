@@ -10,7 +10,7 @@
 - Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/adoring-liskov-f66ab8`
 - Change request: github #897 (draft): https://github.com/marzigo/marzigo/pull/897
 - Fixes recorded: 0
-- Updated: 2026-12-28T19:08:21Z
+- Updated: 2026-12-29T14:21:17.3043583+05:00
 
 ## THECMO-363: Warn about patient privacy in replies, and never block the owner
 
