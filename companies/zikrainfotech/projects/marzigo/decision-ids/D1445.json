@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "D1445",
+  "title": "The server keeps the first visit's tags beside a sign-in link for 10 minutes and gives them back once to a new account in another browser",
+  "task": "AD-TAGS-OTHER-BROWSER",
+  "branch": "feat/ad-tags-other-browser",
+  "pr": null,
+  "status": "reserved",
+  "claimedAt": "2026-12-29T20:09:28+05:00",
+  "updatedAt": "2026-12-29T20:09:28+05:00"
+}
