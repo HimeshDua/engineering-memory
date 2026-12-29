@@ -1,35 +1,33 @@
 <!-- engineering-memory:metadata:start
 {
-    "schemaVersion":  1,
-    "companyId":  "zikrainfotech",
-    "projectId":  "summit-ehr",
-    "taskId":  "SDEV-311",
-    "title":  "Make AI chat functional",
-    "status":  "superseded",
-    "repositoryKey":  "github.com/summit-ehr/summit-ehr",
-    "branch":  "feat/ai-chat-functional",
-    "worktree":  "\\\\wsl$\\Ubuntu\\home\\hems\\projects\\summit-ehr\\.worktrees\\feat\\ai-chat-functional",
-    "claimId":  "d985162e-0103-43d8-a7c2-f217c23e364f",
-    "startedAt":  "2026-09-28T14:09:55.0496388+05:00",
-    "updatedAt":  "2026-09-28T16:13:30.9729956+05:00",
-    "completedAt":  "2026-09-28T16:13:30.9729956+05:00",
-    "fixCount":  3,
-    "relatedTaskIds":  [
-
-                       ],
-    "overlapDecision":  "PR 82 is the retired feat/ai-chat branch superseded by PRs 109-119 on dev; PR 33 is a dependabot harness bump; PR 7 is foundation docs; SDEV-260 and the AI-CHAT records are closed history. None is this work.",
-    "changeRequest":  {
-                          "provider":  "github",
-                          "id":  "152",
-                          "url":  "https://github.com/Summit-EHR/summit-ehr/pull/152",
-                          "state":  "open",
-                          "isDraft":  false,
-                          "sourceBranch":  "feat/ai-chat-functional",
-                          "title":  "feat(harness): reason at medium effort and plan record changes as a checklist",
-                          "updatedAt":  "2026-09-28T11:09:05Z",
-                          "mergedAt":  null,
-                          "closedAt":  null
-                      }
+  "schemaVersion": 1,
+  "companyId": "zikrainfotech",
+  "projectId": "summit-ehr",
+  "taskId": "SDEV-311",
+  "title": "Make AI chat functional",
+  "status": "superseded",
+  "repositoryKey": "github.com/summit-ehr/summit-ehr",
+  "branch": "feat/ai-chat-functional",
+  "worktree": "\\\\wsl$\\Ubuntu\\home\\hems\\projects\\summit-ehr\\.worktrees\\feat\\ai-chat-functional",
+  "claimId": "d985162e-0103-43d8-a7c2-f217c23e364f",
+  "startedAt": "2026-09-28T14:09:55.0496388+05:00",
+  "updatedAt": "2026-12-29T22:26:45.7584792+05:00",
+  "completedAt": "2026-09-28T16:13:30.9729956+05:00",
+  "fixCount": 3,
+  "relatedTaskIds": [],
+  "overlapDecision": "PR 82 is the retired feat/ai-chat branch superseded by PRs 109-119 on dev; PR 33 is a dependabot harness bump; PR 7 is foundation docs; SDEV-260 and the AI-CHAT records are closed history. None is this work.",
+  "changeRequest": {
+    "provider": "github",
+    "id": "152",
+    "url": "https://github.com/Summit-EHR/summit-ehr/pull/152",
+    "state": "merged",
+    "isDraft": false,
+    "sourceBranch": "feat/ai-chat-functional",
+    "title": "feat(harness): reason at medium effort and plan record changes as a checklist",
+    "updatedAt": "2026-09-28T14:34:39Z",
+    "mergedAt": "2026-09-28T14:34:36Z",
+    "closedAt": "2026-09-28T14:34:36Z"
+  }
 }
 engineering-memory:metadata:end -->
 
@@ -97,6 +95,7 @@ get_chat_model sent no reasoning setting. Staging runs openai.gpt-oss-120b-1:0 (
 - 2026-09-28T15:49:18.4536849+05:00 — Committed 2c785edd on feat/ai-chat-functional, not pushed yet; PR 152 description still describes the removed setting and needs updating after the push.
 - 2026-09-28T16:00:32.6509446+05:00 — Pushed 2c785edd; PR 152 now has three commits and its title and description describe the medium-only reasoning. gh pr edit fails on the Projects classic deprecation, so the PR was updated through the REST API.
 - 2026-09-28T16:13:30.9729956+05:00 — Task closed as superseded: Opened under the wrong ticket. The work on feat/ai-chat-functional and PR 152 belongs to SDEV-323, Make AI chat list Todo before action.
+- 2026-12-29T22:26:45.7584792+05:00 — Change request state refreshed: open to merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
