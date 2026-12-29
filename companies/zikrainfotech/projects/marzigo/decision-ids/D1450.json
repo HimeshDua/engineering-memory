@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "D1450",
+  "title": "web.read answers not_found with its own next step when a site says 404 or 410",
+  "task": "WEB-READ-MISSING-PAGE",
+  "branch": "fix/web-read-missing-page",
+  "pr": null,
+  "status": "reserved",
+  "claimedAt": "2026-12-29T22:25:47+05:00",
+  "updatedAt": "2026-12-29T22:25:47+05:00"
+}
