@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-363",
   "claimId": "65a9008e-bac3-42d5-ab34-b8656d1676ba",
   "startedAt": "2026-12-28T23:00:35.1238377+05:00",
-  "updatedAt": "2026-12-28T23:26:10.6383458+05:00",
+  "updatedAt": "2026-12-29T16:54:27.7659804+05:00",
   "completedAt": null,
   "fixCount": 6,
   "relatedTaskIds": [],
@@ -44,6 +44,8 @@ Card 34 put the clinic check in validateReply, which refuses before the approval
 - D1421: private replies, direct messages and the first-message rule show no warning, since they reach one person in private
 - D1421: no new table; the approval row keeps the warning words and the yes, and the usage row says shown or accepted
 - The warning is the first preview field and a timed job lifts it to the top, so no cut of a long preview hides it
+- The decision is now D1437: main took D1421 for another decision (PR 893), so every D1421 line above means D1437
+- The warning words leave a social reply approval 30 days after the ask, by D1424 in PR 898 (not merged on 2026-12-29); nothing removes them yet from a review reply or a comment rule
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -77,9 +79,10 @@ Card 34 put the clinic check in validateReply, which refuses before the approval
 - 2026-12-28T23:00:35.1238377+05:00 — Task claimed.
 - 2026-12-28T23:00:36.3734726+05:00 — Unplanned: not tied to a project goal
 - 2026-12-28T23:26:10.6383458+05:00 — Built, reviewed and committed locally in two commits. Next: Himesh says yes to the push and the draft PR, then CI runs the checks.
+- 2026-12-29T16:54:27.7659804+05:00 — Decision renumbered to D1437 and its text corrected, in a third local commit. Still not pushed. Before the push: merge main and solve one conflict in apps/app/src/tools/schedule.ts (D1428 changed the same lines).
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
-Planned draft PR, THECMO-363: Warn about patient privacy in replies, and never block the owner. A clinic reply that may show a patient gets a warning with the exact words in the approval preview, and a yes posts it as written. Covers review replies, public comment replies and automatic comment rules (D1421).
+Planned draft PR, THECMO-363: Warn about patient privacy in replies, and never block the owner. A clinic reply that may show a patient gets a warning with the exact words in the approval preview, and a yes posts it as written. Covers review replies, public comment replies and automatic comment rules (D1437).
 <!-- engineering-memory:change-description:end -->
