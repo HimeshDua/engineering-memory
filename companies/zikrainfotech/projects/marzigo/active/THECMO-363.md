@@ -5,18 +5,29 @@
   "projectId": "marzigo",
   "taskId": "THECMO-363",
   "title": "Warn about patient privacy in replies, and never block the owner",
-  "status": "in_progress",
+  "status": "change_open",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "feat/thecmo-363-privacy-warning",
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-363",
   "claimId": "65a9008e-bac3-42d5-ab34-b8656d1676ba",
   "startedAt": "2026-12-28T23:00:35.1238377+05:00",
-  "updatedAt": "2026-12-29T16:54:27.7659804+05:00",
+  "updatedAt": "2026-12-29T17:31:57.9282342+05:00",
   "completedAt": null,
   "fixCount": 6,
   "relatedTaskIds": [],
   "overlapDecision": "New ticket from the 28 December product fixes list. Open PRs 884, 883, 870, 599 and 537 were checked by hand with gh and none touch these files; the other matches are finished work.",
-  "changeRequest": null
+  "changeRequest": {
+    "provider": "github",
+    "id": "909",
+    "url": "https://github.com/marzigo/marzigo/pull/909",
+    "state": "draft",
+    "isDraft": true,
+    "sourceBranch": "feat/thecmo-363-privacy-warning",
+    "title": "THECMO-363: Warn about patient privacy in replies, and never block the owner",
+    "updatedAt": "2026-12-29T12:31:39Z",
+    "mergedAt": null,
+    "closedAt": null
+  }
 }
 engineering-memory:metadata:end -->
 
@@ -80,9 +91,56 @@ Card 34 put the clinic check in validateReply, which refuses before the approval
 - 2026-12-28T23:00:36.3734726+05:00 — Unplanned: not tied to a project goal
 - 2026-12-28T23:26:10.6383458+05:00 — Built, reviewed and committed locally in two commits. Next: Himesh says yes to the push and the draft PR, then CI runs the checks.
 - 2026-12-29T16:54:27.7659804+05:00 — Decision renumbered to D1437 and its text corrected, in a third local commit. Still not pushed. Before the push: merge main and solve one conflict in apps/app/src/tools/schedule.ts (D1428 changed the same lines).
+- 2026-12-29T17:31:57.9282342+05:00 — Himesh said to share the PR. Main merged in, the schedule.ts conflict fixed by keeping both changes, branch pushed, draft PR 909 open. PR 898 (D1424) is merged, so the words leave a social reply approval after 30 days. CI is the first run of tests, typecheck and lint.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
-Planned draft PR, THECMO-363: Warn about patient privacy in replies, and never block the owner. A clinic reply that may show a patient gets a warning with the exact words in the approval preview, and a yes posts it as written. Covers review replies, public comment replies and automatic comment rules (D1437).
+## What changed
+
+For a clinic, Marzigo refused a review reply that hinted the person is a patient, and the owner could not go ahead. Now it warns, asks, and does what the owner says. Decided by Sami, point 6 of the 28 December product fixes.
+
+- **A warning in place of the refusal.** The approval preview starts with: "This reply may show that this person is or was a patient. That can break health privacy rules. The words: "...". Post it anyway?" A yes posts the original. Nothing refuses it after the yes, or when a timed job runs.
+- **Public comment replies** show the same warning. They were not checked before.
+- **Automatic comment replies** show it once, when the rule is made or turned back on.
+- **More wording is caught:** "You were never a customer of ours", "You have never been a client here", "Thanks for being a loyal customer", "no record of you" and similar. "Our customer service team" and "we care about our clients" pass.
+- **The line "Checked against the clinic rule"** never shows beside a warning.
+- **A record is kept.** The usage log says the warning was `shown`, then `accepted`. The exact words are in the approval's preview. On a social reply they go after 30 days with the rest of the reply (D1424).
+- **Skills:** healthcare, reviews, social inbox and comment automation tell the AI to show the warning, offer a safer version, and post the original after a yes to it.
+
+No migration and no price change. Decision: D1437.
+
+The memory review uses the same word check to keep patient details out of a clinic's notes. It still skips those notes, now with the wider wording.
+
+## How to test
+
+CI runs the new tests. The main ones:
+
+- `packages/core/test/business-profile.test.ts`: which words are found, quoted as written, and which general replies pass.
+- `apps/app/test/tools/business-profile.test.ts`: a yes posts the original, a safer text needs its own yes, the confirm link, and a timed reply.
+- `apps/app/test/tools/social-inbox.test.ts`: public comment replies and comment rules.
+- `packages/core/test/approvals/approvals.test.ts` and `prompt.test.ts`: the `shown` and `accepted` record, and the warning in the AI app's own prompt.
+
+By hand, with a clinic business: ask the AI to reply "You were never a customer of ours" to a review. The preview shows the warning and the words. Say yes, and that exact reply is posted.
+
+## Screenshots
+
+None: no screen changed. The warning shows in the AI chat.
+
+## Follow-ups
+
+- The check reads English only. The healthcare skill tells the AI to read replies in other languages itself.
+- Nothing removes the quoted words yet from the preview of a review reply or a comment rule.
+
+## Spec questions
+
+- Private replies, direct messages and the first-message rule show no warning, because the ticket names public comment replies and automatic comment replies. Should they?
+
+<!-- codesmith:footer -->
+---
+<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?claim=Prove+that+a+long+reply+keeps+its+privacy+warning+whole&expires=1801139499&installation_model_id=444514&pr_number=909&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F909&variant=claim&signature=f3e25b358da116c181e774a3a40c502d89269dd19bc3a7691e11657f6ec23d31"><picture><source media="(prefers-color-scheme: dark)" srcset="https://backend.blacksmith.sh/api/proof-footer-claim/WyJQcm92ZSB0aGF0IGEgbG9uZyByZXBseSBrZWVwcyBpdHMgcHJpdmFjeSB3YXJuaW5nIHdob2xlIiwia2VlcHMgaXRzIHByaXZhY3kgd2FybmluZyB3aG9sZSJd.fab6513ebef9f412eabaffb2aff476b8/dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://backend.blacksmith.sh/api/proof-footer-claim/WyJQcm92ZSB0aGF0IGEgbG9uZyByZXBseSBrZWVwcyBpdHMgcHJpdmFjeSB3YXJuaW5nIHdob2xlIiwia2VlcHMgaXRzIHByaXZhY3kgd2FybmluZyB3aG9sZSJd.fab6513ebef9f412eabaffb2aff476b8/light.svg"><img alt="Prove that a long reply keeps its privacy warning whole" src="https://backend.blacksmith.sh/api/proof-footer-claim/WyJQcm92ZSB0aGF0IGEgbG9uZyByZXBseSBrZWVwcyBpdHMgcHJpdmFjeSB3YXJuaW5nIHdob2xlIiwia2VlcHMgaXRzIHByaXZhY3kgd2FybmluZyB3aG9sZSJd.fab6513ebef9f412eabaffb2aff476b8/dark.svg" width="391" height="28"></picture></a>
+<sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/909?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
+
+<!-- codesmith:autofix:disabled -->
+<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->
