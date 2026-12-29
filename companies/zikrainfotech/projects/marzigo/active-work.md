@@ -12,16 +12,6 @@
 - Fixes recorded: 3
 - Updated: 2026-12-29T12:42:10Z
 
-## THECMO-374-PAGE: Automations page: spacing, layout fixes, preview, empty state and problem list
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `feat/thecmo-374-automations-page`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/thecmo-374-page`
-- Change request: github #908 (open): https://github.com/marzigo/marzigo/pull/908
-- Fixes recorded: 7
-- Updated: 2026-12-29T12:37:11Z
-
 ## THECMO-363: Warn about patient privacy in replies, and never block the owner
 
 - Status: Change Open
