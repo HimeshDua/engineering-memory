@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-374-RULE-ALERTS",
   "title": "Send ad rule alerts to the business that picked the ad account",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "fix/thecmo-374-ad-rule-alerts",
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-374-ad-rule-alerts",
   "claimId": "19deb9d2-05c9-4a14-b7fc-44d7e9a631c1",
   "startedAt": "2026-12-29T15:18:57.6963263+05:00",
-  "updatedAt": "2026-12-29T17:12:50.9481213+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-29T12:13:16Z",
+  "completedAt": "2026-12-29T12:13:16Z",
   "fixCount": 3,
   "relatedTaskIds": [],
   "overlapDecision": "THECMO-374 (PR 899) lists ad rules on a page; this routes the ad_rule.triggered webhook. THECMO-373 edits the same files for Meta holds on ad.status_changed, a different event; own worktree and branch.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "902",
     "url": "https://github.com/marzigo/marzigo/pull/902",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "fix/thecmo-374-ad-rule-alerts",
     "title": "THECMO-374: Send ad rule alerts to the business that picked the ad account",
-    "updatedAt": "2026-12-29T11:48:40Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-29T12:13:19Z",
+    "mergedAt": "2026-12-29T12:13:16Z",
+    "closedAt": "2026-12-29T12:13:16Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -87,6 +87,7 @@ The v2 webhook picked the business from the connection the rule was made on, and
 - 2026-12-29T15:37:03.5202512+05:00 — Pushed and opened draft PR 902 with the owner's yes. First CI run started; not marked ready, not merged.
 - 2026-12-29T15:57:30.5227987+05:00 — PR 902 is still a draft and not merged. The Preview, MCP Inspector and e2e run only after it is marked ready. Clean up wrong ad account picks before release.
 - 2026-12-29T17:12:50.9481213+05:00 — Marked ready and merged with the owner's yes given on 2026-12-29. Before a release: clean up wrong ad account picks. After a release: check one real ad rule alert in production.
+- 2026-12-29T12:13:16Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -141,7 +142,6 @@ None.
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1801132611&installation_model_id=444514&pr_number=902&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F902&variant=prove_it_works&signature=39f9e3ca6abb498e70ee3765ddd4809ce425046e3ae30ac7063c23309adcf045"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-light.svg"><img alt="Prove it works" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark-3x.png" width="129" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/902?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
