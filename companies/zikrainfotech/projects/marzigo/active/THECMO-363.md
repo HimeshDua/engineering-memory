@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-363",
   "claimId": "65a9008e-bac3-42d5-ab34-b8656d1676ba",
   "startedAt": "2026-12-28T23:00:35.1238377+05:00",
-  "updatedAt": "2026-12-29T18:04:21.1126634+05:00",
+  "updatedAt": "2026-12-29T18:34:19.9368616+05:00",
   "completedAt": null,
   "fixCount": 6,
   "relatedTaskIds": [],
@@ -20,11 +20,11 @@
     "provider": "github",
     "id": "909",
     "url": "https://github.com/marzigo/marzigo/pull/909",
-    "state": "draft",
-    "isDraft": true,
+    "state": "open",
+    "isDraft": false,
     "sourceBranch": "feat/thecmo-363-privacy-warning",
     "title": "THECMO-363: Warn about patient privacy in replies, and never block the owner",
-    "updatedAt": "2026-12-29T12:31:39Z",
+    "updatedAt": "2026-12-29T13:33:30Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -84,6 +84,7 @@ Card 34 put the clinic check in validateReply, which refuses before the approval
 - Skill index rebuilt with node skills/build/cli.ts; edited files formatted with biome
 - Not run: tests, typecheck and lint. They run in GitHub CI after the push
 - GitHub CI on PR 909: the required check job passed on commit 8e6ac19c5. The first run failed on one test, because the new clinic tests reused reviewer names; each now has its own name.
+- GitHub CI on PR 909, ready run on commit 8e6ac19c5: the check job, Preview, MCP Inspector and e2e passed. No person has tried the warning in an AI chat yet.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
