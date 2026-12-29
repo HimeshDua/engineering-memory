@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-375",
   "claimId": "d1588e4d-3d74-4452-8ed4-d7fed8a33814",
   "startedAt": "2026-12-29T17:04:36.9396935+05:00",
-  "updatedAt": "2026-12-29T12:42:10Z",
+  "updatedAt": "2026-12-29T18:05:20.7567437+05:00",
   "completedAt": null,
   "fixCount": 3,
   "relatedTaskIds": [],
@@ -69,7 +69,9 @@ One lock covered every setup file, whatever its risk, and no tool took a redirec
 
 ## Verification performed
 <!-- engineering-memory:verification:start -->
-- None performed yet.
+- GitHub CI on fab5243df (runs 52522931815 and 52525673318): the check job (typecheck, lint, tests, build), Preview, MCP Inspector and e2e all passed.
+- Three independent review rounds (Claude Opus, high) ended with no open finding that blocks. No tests ran on the laptop.
+- Not checked: a real redirect on a real website. A person tries it on staging, and Sadia Saleh tries hers again after the release.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -78,6 +80,7 @@ One lock covered every setup file, whatever its risk, and no tool took a redirec
 - 2026-12-29T17:04:38.2454957+05:00 — Unplanned: not tied to a project goal
 - 2026-12-29T17:04:51.3635567+05:00 — Task rebound: The claim used a planned path; the work is in this worktree
 - 2026-12-29T17:44:05.9769126+05:00 — Draft pull request 907 open, review findings closed, waiting for CI on fab5243df. The undo and the switched-off owner approval are in draft pull request 910 on branch feat/thecmo-375-undo.
+- 2026-12-29T18:05:20.7567437+05:00 — Pull request 907 is green and is being merged into main. It is on staging after that and is not released.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
