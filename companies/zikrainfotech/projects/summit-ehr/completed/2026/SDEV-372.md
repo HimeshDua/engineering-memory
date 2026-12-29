@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-372-clinic-permission",
   "claimId": "28fb200e-6a00-4eb4-9361-496b9bcbe0f2",
   "startedAt": "2026-10-07T22:42:54.5418784+05:00",
-  "updatedAt": "2026-10-07T22:49:54.4592541+05:00",
+  "updatedAt": "2026-12-29T22:26:43.1279714+05:00",
   "completedAt": "2026-10-07T22:49:54.4592541+05:00",
   "fixCount": 1,
   "relatedTaskIds": [],
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "253",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/253",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "fix/sdev-372-clinic-permission",
     "title": "fix(api): platform admins can open an unassigned clinic's organization routes (SDEV-372)",
-    "updatedAt": "2026-10-07T17:45:30Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-10-07T17:50:03Z",
+    "mergedAt": "2026-10-07T17:50:00Z",
+    "closedAt": "2026-10-07T17:50:00Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -73,6 +73,7 @@ Platform admin acting in an unassigned clinic got 403 from /v1/organizations/* (
 - 2026-10-07T22:42:54.5418784+05:00 — Task claimed.
 - 2026-10-07T22:49:50.1300295+05:00 — Marked completed by the user with PR #253 open against dev (not yet merged).
 - 2026-10-07T22:49:54.4592541+05:00 — Task closed as completed: Fix delivered in PR #253; user marked the task complete.
+- 2026-12-29T22:26:43.1279714+05:00 — Change request state refreshed: open to merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
