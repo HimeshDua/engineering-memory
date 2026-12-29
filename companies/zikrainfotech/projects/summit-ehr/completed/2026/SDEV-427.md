@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-427",
   "claimId": "317dfd08-5df6-4451-8bda-3fc89e597276",
   "startedAt": "2026-10-23T18:38:37.1434428+05:00",
-  "updatedAt": "2026-10-23T19:10:59.1040483+05:00",
+  "updatedAt": "2026-12-29T22:26:36.5662950+05:00",
   "completedAt": "2026-10-23T19:10:59.1040483+05:00",
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "440",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/440",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "fix/sdev-427-acting-clinic-persist",
     "title": "SDEV-427: Keep the acting clinic across session expiry",
-    "updatedAt": "2026-10-23T13:58:04Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-10-23T14:09:31Z",
+    "mergedAt": "2026-10-23T14:09:28Z",
+    "closedAt": "2026-10-23T14:09:28Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -73,6 +73,7 @@ No fixes recorded yet.
 - 2026-10-23T18:38:37.1434428+05:00 — Task claimed.
 - 2026-10-23T18:53:32.9032223+05:00 — Review fixes: profile-scoped key, write only on explicit switch, same-member restore keeps tab clinic, blocked storage tolerated; Codex astra/high review found no issues
 - 2026-10-23T19:10:59.1040483+05:00 — Task closed as completed: Fix done in PR 440 against dev; no screenshot needed (no visual change)
+- 2026-12-29T22:26:36.5662950+05:00 — Change request state refreshed: open to merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
