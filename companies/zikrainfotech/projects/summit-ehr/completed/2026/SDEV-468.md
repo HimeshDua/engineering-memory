@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-468-archived-clinic",
   "claimId": "4b4c9240-012e-4f8a-ba90-6ed4f4486e32",
   "startedAt": "2026-10-29T16:45:39.7517333+05:00",
-  "updatedAt": "2026-10-29T19:17:56.3205285+05:00",
+  "updatedAt": "2026-12-29T22:26:31.9531903+05:00",
   "completedAt": "2026-10-29T19:17:56.3205285+05:00",
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "510",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/510",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "fix/sdev-468-archived-clinic-switcher",
     "title": "SDEV-468: archived organizations leave the clinic switcher",
-    "updatedAt": "2026-10-29T12:49:25Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-10-29T14:05:42Z",
+    "mergedAt": "2026-10-29T14:05:40Z",
+    "closedAt": "2026-10-29T14:05:40Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -80,6 +80,7 @@ No fixes recorded yet.
 - 2026-10-29T18:01:57.6844076+05:00 — After screenshots: C:\Users\User\Pictures\demo-shots\week-of-2026-10-26\SDEV-468-after-*.png (5 files; 05 uses a mocked /v1/session 403). Side stack for this branch on :3008 left running.
 - 2026-10-29T19:17:51.9079085+05:00 — Marked complete at the user's request with PR #510 open for review; side stack on :3008 still running for the user's own check.
 - 2026-10-29T19:17:56.3205285+05:00 — Task closed as completed: Archived organizations leave the switcher, non-admins are refused sign-in, platform admins can View archived read-only; PR #510.
+- 2026-12-29T22:26:31.9531903+05:00 — Change request state refreshed: open to merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
