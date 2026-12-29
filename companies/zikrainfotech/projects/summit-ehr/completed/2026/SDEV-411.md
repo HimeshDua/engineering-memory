@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-411-signin",
   "claimId": "3d4cc55e-3b41-4582-8658-8be17b3fe28b",
   "startedAt": "2026-10-20T18:09:37.8421373+05:00",
-  "updatedAt": "2026-10-21T15:29:01.2419059+05:00",
+  "updatedAt": "2026-12-29T22:26:41.9135851+05:00",
   "completedAt": "2026-10-21T15:29:01.2419059+05:00",
   "fixCount": 3,
   "relatedTaskIds": [],
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "393",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/393",
-    "state": "draft",
+    "state": "closed",
     "isDraft": true,
     "sourceBranch": "feat/sdev-411-signin-redesign",
     "title": "[Umbrella — do not merge] SDEV-411: Redesign the staff sign-in pages",
-    "updatedAt": "2026-10-20T17:10:55Z",
+    "updatedAt": "2026-11-18T17:34:04Z",
     "mergedAt": null,
-    "closedAt": null
+    "closedAt": "2026-11-18T17:34:04Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -102,6 +102,7 @@ Not established yet.
 - 2026-10-21T14:54:33.6539207+05:00 — Status: needs review. PRs 395, 396 and 397 are open and wait for review (397 waits for re-review of the a0e8e66 fixes); umbrella 393 stays draft.
 - 2026-10-21T15:28:51.2262231+05:00 — Done: split PRs 395, 396 and 397 merged into dev (397 on 2026-10-21, includes review fix a0e8e66). Umbrella 393 stays open as draft for whole-diff review, never merged.
 - 2026-10-21T15:29:01.2419059+05:00 — Task closed as completed: Split PRs 395-397 merged into dev; umbrella 393 kept as draft review PR
+- 2026-12-29T22:26:41.9135851+05:00 — Change request state refreshed: draft to closed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
