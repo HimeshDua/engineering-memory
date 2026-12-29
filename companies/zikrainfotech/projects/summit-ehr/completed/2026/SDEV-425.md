@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-425-table-url-state",
   "claimId": "c3b87850-a803-4456-af82-737df086c2a4",
   "startedAt": "2026-10-21T19:43:35.6772756+05:00",
-  "updatedAt": "2026-10-22T19:51:12.5507476+05:00",
+  "updatedAt": "2026-12-29T22:26:37.8987198+05:00",
   "completedAt": "2026-10-22T19:51:12.5507476+05:00",
   "fixCount": 6,
   "relatedTaskIds": [],
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "414",
     "url": "https://github.com/Summit-EHR/summit-ehr/pull/414",
-    "state": "draft",
+    "state": "closed",
     "isDraft": true,
     "sourceBranch": "feat/sdev-425-table-url-state",
     "title": "[Umbrella] SDEV-425: URL table state, patient filters and pagination",
-    "updatedAt": "2026-10-22T10:45:06Z",
+    "updatedAt": "2026-11-18T14:33:49Z",
     "mergedAt": null,
-    "closedAt": null
+    "closedAt": "2026-11-18T14:33:49Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -136,6 +136,7 @@ Not established yet.
 - 2026-10-22T19:20:28.9770481+05:00 — User requested conflict prevention for remaining stack: forward-merged resolved PR418/dev through layers419,420,421,422. All4 merges completed cleanly without manual edits or history rewrite. All5 open branch heads contain their current parent and dev75139d37d; ready-made-library resolution is byte-identical throughout. No future conflict guarantee if dev changes again.
 - 2026-10-22T19:48:03.4435120+05:00 — Live recheck confirms all split PRs417-422 merged with passing validate/check results. Final merges421 at2026-10-22T14:45:26Z and422 at14:45:41Z occurred after earlier open-state snapshot. Umbrella414 preserved; no branch deletion or agent-initiated merge. All watchers already stopped.
 - 2026-10-22T19:51:12.5507476+05:00 — Task closed as completed: User marked complete after all split PRs417-422 merged with passing CI and conflict resolution. Umbrella PR414 remains preserved as a review record.
+- 2026-12-29T22:26:37.8987198+05:00 — Change request state refreshed: draft to closed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
