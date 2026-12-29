@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/modest-wescoff-c35155",
   "claimId": "7f8a82b6-b10d-403a-8cee-aac5bc8d1c3b",
   "startedAt": "2026-12-29T18:44:37.1697360+05:00",
-  "updatedAt": "2026-12-29T14:46:10Z",
+  "updatedAt": "2026-12-29T14:59:56Z",
   "completedAt": null,
   "fixCount": 1,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "fix/thecmo-358-linkedin-launch",
     "title": "Say Launched for a LinkedIn ad only when it is really running",
-    "updatedAt": "2026-12-29T14:46:10Z",
+    "updatedAt": "2026-12-29T14:59:56Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -67,6 +67,7 @@ LinkedIn holds every part of a paused create or boost (campaign PAUSED, ad set a
 <!-- engineering-memory:verification:start -->
 - Independent Opus high-risk review before the first push: findings fixed; no local tests, typecheck or lint were run (CI only)
 - CI green on PR 915 (typecheck, lint, tests, build, Preview, MCP Inspector, e2e 57 passed); not proven on a real LinkedIn account
+- Production read (Himesh said yes, 2026-12-29): no LinkedIn campaign made by Marzigo was ever launched, so none is affected
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -102,10 +103,9 @@ The order (ad set, ad, campaign last) is our choice for safety. The ads service'
 
 ## Good to know
 - A LinkedIn launch that was approved for a later time before this change must be approved again.
-- LinkedIn campaigns launched before this change may still have their ad set and ad off. Pause and launch them again, with the owner's yes.
+- No existing campaign is affected: on 2026-12-29 production held no LinkedIn campaign made by Marzigo. Launches of campaigns made in LinkedIn itself are not stored in that table, so they were not checked.
 
 ## Follow-ups
-- List the LinkedIn campaigns already launched in production (read only, needs Himesh's yes).
 - On other networks, a launch of a campaign made outside Marzigo does not check that something inside it is on.
 
 ## Spec questions
@@ -120,4 +120,5 @@ Decision: D1444.
 
 <!-- codesmith:autofix:disabled -->
 <!-- /codesmith:footer -->
+
 <!-- engineering-memory:change-description:end -->
