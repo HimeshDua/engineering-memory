@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-363",
   "claimId": "65a9008e-bac3-42d5-ab34-b8656d1676ba",
   "startedAt": "2026-12-28T23:00:35.1238377+05:00",
-  "updatedAt": "2026-12-29T17:31:57.9282342+05:00",
+  "updatedAt": "2026-12-29T18:04:21.1126634+05:00",
   "completedAt": null,
   "fixCount": 6,
   "relatedTaskIds": [],
@@ -83,6 +83,7 @@ Card 34 put the clinic check in validateReply, which refuses before the approval
 - A small node script compared the 66 wording rows of the unit test with the real check: 0 mismatches
 - Skill index rebuilt with node skills/build/cli.ts; edited files formatted with biome
 - Not run: tests, typecheck and lint. They run in GitHub CI after the push
+- GitHub CI on PR 909: the required check job passed on commit 8e6ac19c5. The first run failed on one test, because the new clinic tests reused reviewer names; each now has its own name.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
