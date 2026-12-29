@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "SETUP-DONE-SECOND-BUSINESS",
   "title": "Getting started stays at 1/2 for a business added after the AI was connected",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "fix/setup-done-second-business",
   "worktree": "/home/hems/Projects/marzigo/.worktrees/setup-done-second-business",
   "claimId": "32050cd9-f8c5-455b-8c54-0740046d7568",
   "startedAt": "2026-12-29T16:09:41.8159420+05:00",
-  "updatedAt": "2026-12-29T16:20:23Z",
-  "completedAt": null,
+  "updatedAt": "2026-12-29T16:23:09Z",
+  "completedAt": "2026-12-29T16:23:09Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Only changes how the setup checklist decides that a person's AI is connected (apps/app/src/home/routes.ts). Earlier tasks built the page and are merged; the open PRs are about ads, timed jobs and failure summaries.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "911",
     "url": "https://github.com/marzigo/marzigo/pull/911",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "fix/setup-done-second-business",
     "title": "Getting started leaves the sidebar in a business added after the AI was connected",
-    "updatedAt": "2026-12-29T16:20:23Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-29T16:23:12Z",
+    "mergedAt": "2026-12-29T16:23:09Z",
+    "closedAt": "2026-12-29T16:23:09Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -77,6 +77,8 @@ No fixes recorded yet.
 - 2026-12-29T16:13:44.2886820+05:00 — Independent read-only review found nothing to fix. Committed locally; tests not run yet. Next: push a draft PR on Himesh's yes, read CI, then ask for the after screenshot once released.
 - 2026-12-29T18:32:39.6025222+05:00 — Rebased on main with no conflicts (new commit 370762272) and opened as draft PR 911. The independent review found nothing to fix.,The two new tests had not run anywhere before the push; the draft check job is their first run.
 - 2026-12-29T21:17:21.2063329+05:00 — PR 911 marked ready for review on the owner request. The full run with Preview, MCP Inspector and e2e started; no result yet.
+- 2026-12-29T21:23:26.6007713+05:00 — The owner merged PR 911 into main (merge commit 2b391f48d). Not released: the latest release is v0.2.108. An after screenshot is owed once it is live.
+- 2026-12-29T16:23:09Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -121,7 +123,6 @@ None.
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1801143130&installation_model_id=444514&pr_number=911&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F911&variant=show_it_working&signature=09f7eca35182780d568a05ef84e1241ad221d700c48998b16f518fd1a43e5278"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-light.svg"><img alt="Show it working" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark-3x.png" width="140" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/911?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
