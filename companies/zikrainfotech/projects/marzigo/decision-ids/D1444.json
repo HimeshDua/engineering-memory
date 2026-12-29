@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "D1444",
+  "title": "A LinkedIn launch turns on the ad set and the ad first and the campaign last, and says Launched only when all three are on",
+  "task": "THECMO-358",
+  "branch": "fix/thecmo-358-linkedin-launch",
+  "pr": null,
+  "status": "reserved",
+  "claimedAt": "2026-12-29T18:44:54+05:00",
+  "updatedAt": "2026-12-29T18:44:54+05:00"
+}
