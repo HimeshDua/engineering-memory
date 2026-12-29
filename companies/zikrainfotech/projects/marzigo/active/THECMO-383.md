@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-383",
   "claimId": "b8debe7f-e22a-4405-8bc2-c6ca364d7519",
   "startedAt": "2026-12-29T22:42:08.8350564+05:00",
-  "updatedAt": "2026-12-29T22:42:37.0429571+05:00",
+  "updatedAt": "2026-12-29T23:00:06.2311734+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -56,7 +56,8 @@ No fixes recorded yet.
 
 ## Verification performed
 <!-- engineering-memory:verification:start -->
-- None performed yet.
+- Prompt test on staging (Juniper Street Bakery, one made-up person, one run each, 8 images, $0.38): the prompt from Sami at quality standard drew a cartoon face, and at quality best kept a real face with a half real body. A new prompt that says photo head and drawn body gave the Dana ad look at standard.
+- Same test: happy, shocked and relaxed were edited from the approved base sticker, and face, glasses, mole and outfit looked the same in all four by eye. Not tested yet: a photo of a real person, a photo with no outfit picture.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -66,6 +67,7 @@ No fixes recorded yet.
 - 2026-12-29T22:42:35.2644309+05:00 — Ticket THECMO-383 created in Project OS for Himesh, in Todo, with Sami named as the person who suggested it. No code yet.
 - 2026-12-29T22:42:36.1298519+05:00 — References from Sami: the video Dana med spa ad v2 (https://marzigo.com/s/yfk4sjs3qglt54pp7xuiou2olq, frames looked at) and the Instagram account hinaoverthinks (not looked at yet).
 - 2026-12-29T22:42:37.0429571+05:00 — Open for Sami: how the Dana ad was animated, and whether Dana is a made-up person.
+- 2026-12-29T23:00:06.2311734+05:00 — Test pictures are in the staging Library folder Sticker test/Made-up baker; the prompts and side by side pictures are in .tmp/diagrams/sticker-test of the main checkout. Next: the same run on a real photo from Himesh.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
