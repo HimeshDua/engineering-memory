@@ -18,7 +18,7 @@ Usage:
     decision-ids.py check                                 the decision files this branch adds; exit 1 on a clash
 
 Add --repo-path <folder> when the current folder is not the repository. `claim`, `update` and `release` commit and
-push only their own files, like the engineering-memory `commit` verb.
+push only this list, like the engineering-memory `commit` verb.
 """
 
 from __future__ import annotations
@@ -39,6 +39,7 @@ from reviews import ReviewError, commit_and_push  # noqa: E402
 
 STORE_ROOT = Path(__file__).resolve().parent.parent
 DECISIONS = "docs/decisions"
+ORIGIN = "refs/remotes/origin/"
 FILE_NAME = re.compile(r"D(\d+)(?:-[\w-]+)?\.md")
 COMMON_WORDS = {"with", "that", "this", "from", "when", "into", "only", "never", "every", "each", "have", "its", "one",
                 "marzigo", "the", "and", "for", "are", "not", "can", "has", "own"}
@@ -192,50 +193,47 @@ def describe(number: int, entry: dict) -> str:
 
 
 def claim(root: Path, repo: Path, task: str, titles: Sequence[str], branch: Optional[str], pr: Optional[int],
-          wanted: Optional[str]) -> tuple[list[Path], list[int]]:
+          wanted: Optional[str]) -> list[int]:
     titles = [one_line(t, "--title") for t in titles]
     task = one_line(task, "--task")
     if wanted and len(titles) != 1:
         raise IdError("--id takes one --title.")
     folder = list_dir(root, repo)
-    fetch(repo)
     main = main_ref(repo)
     if branch is None and current_branch(repo) != main.rsplit("/", 1)[-1]:
         branch = current_branch(repo)
-    with locked(root):
-        entries = read_all(folder)
-        by_ref = ids_by_ref(repo)
-        merged = by_ref.get(main, set())
-        if wanted:
-            first = parse_id(wanted)
-            if first in entries:
-                raise IdError(f"D{first} is taken: {describe(first, entries[first])}")
-        else:
-            first = max({0, *entries, *ids_in_worktrees(repo), *(n for ids in by_ref.values() for n in ids)}) + 1
-        paths, given = [], []
-        for number, title in enumerate(titles, first):
-            for other in similar(title, entries, task, merged):
-                print(f"similar: {describe(other, entries[other])}")
-            entry = {"schemaVersion": 1, "id": f"D{number}", "title": title, "task": task, "branch": branch or None,
-                     "pr": pr, "status": "reserved", "claimedAt": datetime.now().astimezone().isoformat(timespec="seconds")}
-            paths.append(write(folder, number, entry, new=True))
-            given.append(number)
-            print(describe(number, entry))
-    return paths, given
+    entries = read_all(folder)
+    by_ref = ids_by_ref(repo)
+    merged = by_ref.get(main, set())
+    if wanted:
+        first = parse_id(wanted)
+        if first in entries:
+            raise IdError(f"D{first} is taken: {describe(first, entries[first])}")
+    else:
+        first = max({0, *entries, *ids_in_worktrees(repo), *(n for ids in by_ref.values() for n in ids)}) + 1
+    given = []
+    for number, title in enumerate(titles, first):
+        for other in similar(title, entries, task, merged):
+            print(f"similar: {describe(other, entries[other])}")
+        entry = {"schemaVersion": 1, "id": f"D{number}", "title": title, "task": task, "branch": branch or None,
+                 "pr": pr, "status": "reserved", "claimedAt": datetime.now().astimezone().isoformat(timespec="seconds")}
+        write(folder, number, entry, new=True)
+        given.append(number)
+        print(describe(number, entry))
+    return given
 
 
-def change(root: Path, repo: Path, text: str, **fields: object) -> tuple[Path, int]:
+def change(root: Path, repo: Path, text: str, **fields: object) -> int:
     number = parse_id(text)
     folder = list_dir(root, repo)
-    with locked(root):
-        entries = read_all(folder)
-        if number not in entries:
-            raise IdError(f"D{number} is not in the list. Reserve it with: claim --id D{number} --task ... --title ...")
-        entry = entries[number]
-        entry.update({key: value for key, value in fields.items() if value is not None})
-        path = write(folder, number, entry)
+    entries = read_all(folder)
+    if number not in entries:
+        raise IdError(f"D{number} is not in the list. Reserve it with: claim --id D{number} --task ... --title ...")
+    entry = entries[number]
+    entry.update({key: value for key, value in fields.items() if value is not None})
+    write(folder, number, entry)
     print(describe(number, entry) + ("  released" if entry["status"] == "released" else ""))
-    return path, number
+    return number
 
 
 def show(root: Path, repo: Path, everything: bool, grep: Optional[str]) -> None:
@@ -251,17 +249,37 @@ def show(root: Path, repo: Path, everything: bool, grep: Optional[str]) -> None:
     print(f"{count} shown.")
 
 
-def added_here(repo: Path, main: str) -> dict[int, Optional[str]]:
-    """Each decision ID this branch adds to main, with the commit that added its file. None: not committed yet."""
-    base = git(repo, "merge-base", "HEAD", main).strip()
-    names = git(repo, "diff", "--name-only", "--no-renames", "--diff-filter=A", base, "--", DECISIONS).splitlines()
+def identity(text: str) -> str:
+    """What makes two files the same decision: the date, task and branch after the ID, or else the whole first line.
+    The text after it may differ, as on a branch stacked on an older copy."""
+    first = next((line.strip() for line in text.splitlines() if line.strip()), "")
+    head = re.match(r"\*\*D\d+\*\*\s*\(([^)]*)\)", first)
+    return head.group(1) if head else first
+
+
+def identity_on(repo: Path, ref: str, number: int) -> Optional[str]:
+    for path in git(repo, "ls-tree", "--name-only", "--full-tree", ref, f"{DECISIONS}/").splitlines():
+        if numbers([path]) == {number}:
+            return identity(git(repo, "show", f"{ref}:{path}"))
+    return None
+
+
+def deleted_on_origin(repo: Path, refs: Sequence[str]) -> set[str]:
+    """Copies of branches that origin no longer has. They are skipped here, never deleted."""
+    try:
+        live = {line.split("refs/heads/", 1)[1] for line in git(repo, "ls-remote", "--heads", "origin").splitlines()}
+    except (IdError, subprocess.TimeoutExpired):
+        return set()
+    return {ref for ref in refs if ref.startswith(ORIGIN) and ref[len(ORIGIN):] not in live}
+
+
+def decisions_here(repo: Path, main: str) -> dict[int, str]:
+    """The decision files in this worktree that main does not have in the same words, saved in git or not."""
+    top = Path(git(repo, "rev-parse", "--show-toplevel").strip())
+    names = git(repo, "diff", "--name-only", "--no-renames", main, "--", f":/{DECISIONS}").splitlines()
     names += git(repo, "ls-files", "--others", "--exclude-standard", "--full-name", "--", f":/{DECISIONS}").splitlines()
-    added = {}
-    for name in names:
-        for number in numbers([name]):
-            commits = git(repo, "log", "--format=%H", "--no-renames", "--diff-filter=A", f"{base}..HEAD", "--", f":/{name}")
-            added[number] = commits.split()[-1] if commits.split() else None
-    return added
+    return {number: identity((top / name).read_text(encoding="utf-8"))
+            for name in names if (top / name).is_file() for number in numbers([name])}
 
 
 def check(root: Path, repo: Path) -> list[str]:
@@ -269,31 +287,29 @@ def check(root: Path, repo: Path) -> list[str]:
     entries = read_all(list_dir(root, repo))
     fetch(repo)
     main, branch = main_ref(repo), current_branch(repo)
+    base = main.rsplit("/", 1)[-1]
     by_ref = ids_by_ref(repo)
+    for ref in deleted_on_origin(repo, list(by_ref)):
+        del by_ref[ref]
     problems = []
-
-    def holds(ref: str, commit: Optional[str]) -> bool:
-        if commit is None:
-            return False
-        return subprocess.run(["git", "-C", str(repo), "merge-base", "--is-ancestor", commit, ref],
-                              capture_output=True, timeout=60).returncode == 0
-
-    for number, commit in sorted(added_here(repo, main).items()):
-        own = {f"refs/heads/{branch}", f"refs/remotes/origin/{branch}"}
-        others = [ref for ref, ids in by_ref.items() if number in ids and ref not in own and not holds(ref, commit)]
-        if main in others:
-            problems.append(f"D{number} is on {main.rsplit('/', 1)[-1]} already, for another decision. Take a new ID and rename yours.")
-        elif others:
-            names = ", ".join(sorted({re.sub(r"^refs/(heads|remotes/origin)/", "", ref) for ref in others})[:3])
-            problems.append(f"D{number} is also used on {names}. The one that reserved it keeps it.")
-        if number not in entries:
-            problems.append(f"D{number} is not reserved. Run: claim --id D{number} --task ... --title ...")
-        elif entries[number]["status"] == "released":
-            problems.append(f"D{number} was released. Take a new ID.")
-        elif (holder := entries[number].get("branch")) and holder != branch:
-            stacked = any(holds(ref, commit) for ref in (f"refs/heads/{holder}", f"refs/remotes/origin/{holder}"))
-            if not stacked:
-                problems.append(f"D{number} is reserved for {holder}: {describe(number, entries[number])}")
+    for number, mine in sorted(decisions_here(repo, main).items()):
+        if number in by_ref.get(main, set()):
+            if identity_on(repo, main, number) != mine:
+                problems.append(f"D{number} is another decision on {base}, and {base} keeps it. Claim a new ID and rename yours.")
+            continue
+        others = [ref for ref, ids in by_ref.items() if number in ids and ref not in (f"refs/heads/{branch}", ORIGIN + branch)]
+        same = {ref: identity_on(repo, ref, number) == mine for ref in others}
+        clashes = sorted({ref.removeprefix(ORIGIN).removeprefix("refs/heads/") for ref in others if not same[ref]})
+        if clashes:
+            problems.append(f"D{number} is another decision on {', '.join(clashes[:3])}. The one that holds it in the list keeps it.")
+        entry = entries.get(number)
+        if entry is None:
+            problems.append(f"D{number} is not reserved. If it is yours: claim --id D{number} --task ... --title ...")
+        elif entry["status"] == "released":
+            problems.append(f"D{number} was released. Claim a new ID.")
+        elif (holder := entry.get("branch")) and holder != branch:
+            if not any(same.get(ref) for ref in (f"refs/heads/{holder}", ORIGIN + holder)):
+                problems.append(f"D{number} is held by {describe(number, entry)}. If that is this work: update --id D{number} --branch {branch or '...'}")
     return problems
 
 
@@ -333,24 +349,29 @@ def main(argv: Optional[Sequence[str]] = None, root: Path = STORE_ROOT) -> int:
             print("\n".join(problems) if problems else "Every decision ID on this branch is reserved and used once.")
             return 1 if problems else 0
         if args.command == "claim":
-            paths, given = claim(root, args.repo_path, args.task, args.title, args.branch, args.pr, args.id)
-            message = f"Decision IDs: {', '.join(f'D{n}' for n in given)} for {one_line(args.task, '--task')}"
-        elif args.command == "update":
-            title = one_line(args.title, "--title") if args.title is not None else None
-            path, number = change(root, args.repo_path, args.id, task=args.task, title=title, branch=args.branch, pr=args.pr)
-            paths, message = [path], f"Decision IDs: update D{number}"
-        else:
-            path, number = change(root, args.repo_path, args.id, status="released", reason=one_line(args.reason, "--reason"))
-            paths, message = [path], f"Decision IDs: release D{number}"
+            fetch(args.repo_path)
+        # The lock covers the push too: two pushes at one moment would refuse each other.
+        with locked(root):
+            if args.command == "claim":
+                given = claim(root, args.repo_path, args.task, args.title, args.branch, args.pr, args.id)
+                message = f"Decision IDs: {', '.join(f'D{n}' for n in given)} for {one_line(args.task, '--task')}"
+            elif args.command == "update":
+                title = one_line(args.title, "--title") if args.title is not None else None
+                number = change(root, args.repo_path, args.id, task=args.task, title=title, branch=args.branch, pr=args.pr)
+                message = f"Decision IDs: update D{number}"
+            else:
+                number = change(root, args.repo_path, args.id, status="released", reason=one_line(args.reason, "--reason"))
+                message = f"Decision IDs: release D{number}"
+            if not args.no_commit:
+                try:
+                    # The whole folder, so a file that an earlier failed commit left behind is saved too.
+                    print(f"pushed={commit_and_push(root, list_dir(root, args.repo_path), message)}")
+                except ReviewError as error:
+                    # The file is written, so every conversation on this computer sees the ID.
+                    print(f"warning: saved on this computer, not pushed: {error}", file=sys.stderr)
     except IdError as error:
         print(f"error: {error}", file=sys.stderr)
         return 1
-    if not args.no_commit:
-        try:
-            print(f"pushed={commit_and_push(root, paths, message)}")
-        except ReviewError as error:
-            # The file is written, so every conversation on this computer sees the ID.
-            print(f"warning: saved on this computer, not pushed: {error}", file=sys.stderr)
     return 0
 
 

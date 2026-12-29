@@ -163,11 +163,10 @@ def log_review(
     return path, entry
 
 
-def commit_and_push(root: Path, path: Path | Sequence[Path], message: str) -> str:
-    """Commit only this file (or these files), then push. Returns 'yes' or 'no' (no upstream). Mirrors the CLI commit verb."""
-    paths = [path] if isinstance(path, Path) else path
-    relative = [str(one.relative_to(root)) for one in paths]
-    for args in (["add", "--", *relative], ["commit", "-q", "-m", message, "--", *relative]):
+def commit_and_push(root: Path, path: Path, message: str) -> str:
+    """Commit only this file or folder, then push. Returns 'yes' or 'no' (no upstream). Mirrors the CLI commit verb."""
+    relative = str(path.relative_to(root))
+    for args in (["add", "--", relative], ["commit", "-q", "-m", message, "--", relative]):
         result = run_git(root, args)
         for _ in range(10):
             # Another session is committing its own record. It is done in a moment.

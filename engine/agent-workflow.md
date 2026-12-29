@@ -63,10 +63,10 @@ python3 ~/.engineering-memory/engine/decision-ids.py check
 python3 ~/.engineering-memory/engine/decision-ids.py release --id D1434 --reason "<why it is dropped>"
 ```
 
-1. **Claim before you write the ID anywhere**: a decision file, plan, brief, comment, test or PR. Never pick a number yourself, and never take it from the repository's own next-ID script, which cannot see unpushed work.
+1. **Claim before you write the ID anywhere**: a decision file, plan, brief, comment, test or PR. Pass `--branch` unless you run it in that branch's own worktree. Never pick a number yourself, and never take it from the repository's own next-ID script, which cannot see unpushed work.
 2. **Several PRs or helpers in one conversation:** the lead claims all the IDs in the plan, each with its PR's `--branch`, and gives each helper its own. Helpers never claim.
 3. **Read each `similar:` line that `claim` prints.** Another conversation may be deciding the same thing. Read its decision, then build on it, name it, or tell the user when the two disagree.
-4. **Run `check` in the branch's worktree** before the first push, after you merge the base branch in, and before you mark the PR ready. On a clash, whoever holds the ID in the list keeps it; the other one claims a new ID and renames its own file and mentions.
+4. **Run `check` in the branch's worktree** before the first push, after you merge the base branch in, and before you mark the PR ready. On a clash, a decision that is already on the base branch keeps its ID. If neither is, the one that holds the ID in the list keeps it. The other one claims a new ID, renames its own file and every mention, and runs `release` on the old ID if it held it.
 5. **After you open the PR**, run `update --pr`. When a decision is dropped, run `release`. A number is never used again, so gaps are normal.
 
 Never edit another conversation's or teammate's decision file, and never edit the list by hand. Teammates do not use this list: their IDs are seen once they push, so rule 4 still matters. The names of tasks and branches are already checked by `start`.
