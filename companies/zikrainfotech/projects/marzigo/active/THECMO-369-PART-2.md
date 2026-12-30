@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-369",
   "claimId": "cdbaf7aa-9c77-4878-847d-088de44f72fb",
   "startedAt": "2026-12-30T22:19:11.0685277+05:00",
-  "updatedAt": "2026-12-30T22:35:36.8716183+05:00",
+  "updatedAt": "2026-12-30T22:41:39.0955769+05:00",
   "completedAt": null,
   "fixCount": 1,
   "relatedTaskIds": [],
@@ -75,6 +75,7 @@ Not established yet.
 - 2026-12-30T22:19:19.5394178+05:00 — Task rebound: Part 2 reuses the worktree of part 1, which merged
 - 2026-12-30T22:28:58.0003854+05:00 — Built server and page; high-risk review running. Owed: Himesh approves the privacy text and the merge, before and after pictures
 - 2026-12-30T22:35:36.8716183+05:00 — Draft PR 935 opened; waiting for CI. Owed: Himesh approves the privacy text and the merge, before and after pictures
+- 2026-12-30T22:41:39.0955769+05:00 — Himesh approved the privacy text on 2026-12-30; it is in PR 935 word for word. Owed: green CI, the yes on the merge, before and after pictures, and the email to current users before the release
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
