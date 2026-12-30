@@ -10,7 +10,7 @@
 - Worktree: `/home/hems/Projects/marzigo/.worktrees/thecmo-365`
 - Change request: github #925 (draft): https://github.com/marzigo/marzigo/pull/925
 - Fixes recorded: 1
-- Updated: 2026-12-30T17:35:57.9680751+05:00
+- Updated: 2026-12-30T17:36:12.3364704+05:00
 
 ## THECMO-362: Sami asked: ask the owner to keep or remove accounts when a person leaves a business
 
