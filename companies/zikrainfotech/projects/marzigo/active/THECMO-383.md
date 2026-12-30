@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-383",
   "claimId": "b8debe7f-e22a-4405-8bc2-c6ca364d7519",
   "startedAt": "2026-12-29T22:42:08.8350564+05:00",
-  "updatedAt": "2026-12-30T20:59:46.9610563+05:00",
+  "updatedAt": "2026-12-30T21:07:46.0771461+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -79,6 +79,7 @@ No fixes recorded yet.
 - 2026-12-30T20:20:15.1172113+05:00 — Himesh rejected the first five samples because they advertised made-up shops: every video must sell Marzigo itself, cut fast, and use music and voices from Marzigo own tools.,Five new videos about Marzigo made (15 to 18 seconds, vertical, with voice): Zeke does six jobs, the clay neck joke, one day in a coffee shop, a pixel game against the to-do list, and the running boy in four worlds. Music, voices and coffee clips from Marzigo on staging (about 1.2 dollars), effects made in code, pictures from Codex. Checked: length, loudness, no frozen frames, words transcribed. Page saved as private in the Marzigo Library, public only after his yes.
 - 2026-12-30T20:55:06.8993970+05:00 — Round three of the five Marzigo videos, after feedback that Zeke only smiled and the coffee film looked slow and fake: Zeke now has a live face (about a dozen expressions, blinks, eyes that move, a mouth that follows the voice) in videos 1, 3, 4 and 5.,Video 3 is new: a mug, a coffee machine and a jug talk in a coffee shop, no person in it. Pictures from the OpenAI image model inside Marzigo, voices and music from Marzigo on staging; no template feature is built yet.
 - 2026-12-30T20:59:46.9610563+05:00 — Round three is finished and checked: length 15 to 17 seconds, even loudness, no frozen or black parts, spoken words confirmed by transcript. The private Marzigo page has the new version; the public link still shows round two until the owner says yes.
+- 2026-12-30T21:07:46.0771461+05:00 — Version 2 page with the round three videos is public on Marzigo at the request of Himesh; the version 1 page keeps the earlier five videos.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
