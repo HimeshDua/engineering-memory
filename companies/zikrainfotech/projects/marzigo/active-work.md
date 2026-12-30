@@ -4,13 +4,33 @@
 
 ## THECMO-369: Show every place Marzigo is connected
 
-- Status: In Progress
+- Status: Change Open
 - Related tasks: None
 - Branch: `feat/thecmo-369-where-you-use-marzigo`
 - Worktree: `/home/hems/Projects/marzigo/.worktrees/thecmo-369`
+- Change request: github #930 (draft): https://github.com/marzigo/marzigo/pull/930
+- Fixes recorded: 0
+- Updated: 2026-12-30T15:15:22Z
+
+## THECMO-379-NETLIFY: Connect Netlify directly so Marzigo can read private previews
+
+- Status: In Progress
+- Related tasks: None
+- Branch: `feat/thecmo-379-netlify`
+- Worktree: `/home/hems/Projects/marzigo/.worktrees/thecmo-379-netlify`
 - Change request: Not opened
 - Fixes recorded: 0
-- Updated: 2026-12-30T20:12:53.5110062+05:00
+- Updated: 2026-12-30T20:15:06.7456558+05:00
+
+## THECMO-367: Make low balance emails say what will stop, and when
+
+- Status: In Progress
+- Related tasks: None
+- Branch: `feat/thecmo-367-low-balance-emails`
+- Worktree: `/home/hems/Projects/marzigo/.worktrees/thecmo-367`
+- Change request: Not opened
+- Fixes recorded: 0
+- Updated: 2026-12-30T20:14:56.4114114+05:00
 
 ## THECMO-360: Email the owner when their scheduled posts are turned into drafts
 
@@ -31,16 +51,6 @@
 - Change request: github #927 (open): https://github.com/marzigo/marzigo/pull/927
 - Fixes recorded: 11
 - Updated: 2026-12-30T15:00:26Z
-
-## THECMO-379-NETLIFY: Connect Netlify directly so Marzigo can read private previews
-
-- Status: In Progress
-- Related tasks: None
-- Branch: `feat/thecmo-379-netlify`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/thecmo-379-netlify`
-- Change request: Not opened
-- Fixes recorded: 0
-- Updated: 2026-12-30T19:58:24.2176701+05:00
 
 ## THECMO-383: Sticker character skill (suggested by Sami)
 
