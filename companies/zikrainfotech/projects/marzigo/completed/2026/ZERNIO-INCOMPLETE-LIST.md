@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "ZERNIO-INCOMPLETE-LIST",
   "title": "Stop when Zernio's account list is incomplete",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "fix/zernio-incomplete-account-list",
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/agitated-turing-990b9e",
   "claimId": "977b6937-5d50-4429-8daa-8d07f12de500",
   "startedAt": "2026-12-30T20:41:58.0969940+05:00",
-  "updatedAt": "2026-12-30T16:41:44Z",
-  "completedAt": null,
+  "updatedAt": "2026-12-30T16:42:54Z",
+  "completedAt": "2026-12-30T16:42:54Z",
   "fixCount": 5,
   "relatedTaskIds": [],
   "overlapDecision": "Follow-up named in PR 927 (THECMO-361): the account list readers drop the more-pages flag. No earlier or open task changes that; the lead session confirmed that THECMO-360, 367 and 369 do not touch these files.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "933",
     "url": "https://github.com/marzigo/marzigo/pull/933",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "fix/zernio-incomplete-account-list",
     "title": "Keep connected accounts when the supplier sends only part of the list",
-    "updatedAt": "2026-12-30T16:41:44Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-30T16:42:56Z",
+    "mergedAt": "2026-12-30T16:42:54Z",
+    "closedAt": "2026-12-30T16:42:54Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -88,6 +88,7 @@ listAllPages reports more rows left, but the three account readers dropped that 
 - 2026-12-30T20:54:06.1722001+05:00 — Draft PR 933 opened. Waiting for CI. Not merged.
 - 2026-12-30T21:21:54.1871870+05:00 — Himesh approved the merge of PR 933 once every check is green.
 - 2026-12-30T21:42:42.0486025+05:00 — All checks green. Merging PR 933 to main. Not released.
+- 2026-12-30T16:42:54Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
