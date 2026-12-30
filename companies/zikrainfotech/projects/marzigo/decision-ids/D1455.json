@@ -4,8 +4,8 @@
   "title": "Removing a person asks the owner to keep or remove each account they connected; leavers trigger an owner email",
   "task": "THECMO-362",
   "branch": "feat/thecmo-362-leaver-accounts",
-  "pr": null,
+  "pr": 926,
   "status": "reserved",
   "claimedAt": "2026-12-30T17:25:07+05:00",
-  "updatedAt": "2026-12-30T17:25:07+05:00"
+  "updatedAt": "2026-12-30T17:35:56+05:00"
 }
