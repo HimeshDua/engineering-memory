@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-374",
   "claimId": "390585dc-c2a4-405a-939e-ecd110c1f1ab",
   "startedAt": "2026-12-29T14:45:15.0457916+05:00",
-  "updatedAt": "2026-12-29T10:49:48Z",
+  "updatedAt": "2026-12-30T16:24:33.1025237+05:00",
   "completedAt": "2026-12-29T10:49:48Z",
   "fixCount": 1,
   "relatedTaskIds": [],
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Investigation only, no code yet: the Automations page shows nothing for Divot Board because Marzigo never reads ad rules from Zernio, so 23 December rules that watch its ads stay invisible to the owner.
+The Automations page now lists the ad rules on a business's ad accounts, with what each rule does and whether it is on, so a business with running ad rules no longer reads that nothing is set up.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -83,6 +83,7 @@ The Automations page has no source for ad rules. automationsView (apps/app/src/s
 - 2026-12-29T15:12:49.4358003+05:00 — PR 899 open; Himesh asked to merge it once all checks are green
 - 2026-12-29T15:26:11.2853758+05:00 — Made a private design artifact for a new Automations page: https://claude.ai/artifact/8iJK342SdnaTtNLRaFNajZ, not built in the product
 - 2026-12-29T10:49:48Z — Change request merged.
+- 2026-12-30T16:24:33.1025237+05:00 — Summary edited after the task closed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

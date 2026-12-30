@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-373-launch-edit",
   "claimId": "77f087eb-3aea-4a79-bff0-21d37a26ad81",
   "startedAt": "2026-12-29T14:49:52.6308284+05:00",
-  "updatedAt": "2026-12-29T11:40:08Z",
+  "updatedAt": "2026-12-30T16:24:24.2864710+05:00",
   "completedAt": "2026-12-29T11:40:08Z",
   "fixCount": 2,
   "relatedTaskIds": [],
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Not recorded yet.
+Owners can launch a paused campaign that was made in the network's own ads manager, after they see every budget and end date, and a wrong ad edit is refused before the yes and not after it.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -77,6 +77,7 @@ Not established yet.
 - 2026-12-29T14:49:53.7707999+05:00 — Unplanned: not tied to a project goal
 - 2026-12-29T15:25:10.2024200+05:00 — Built and opened as draft PR 901 on top of PR 900; independent review running; CI not reported yet
 - 2026-12-29T11:40:08Z — Change request merged.
+- 2026-12-30T16:24:24.2864710+05:00 — Summary edited after the task closed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
