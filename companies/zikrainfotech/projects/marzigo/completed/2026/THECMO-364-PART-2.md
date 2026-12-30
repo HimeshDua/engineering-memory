@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-364-PART-2",
   "title": "Last used date for AI apps and emails about unused ones",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "feat/thecmo-364-last-used",
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-364-part-2",
   "claimId": "dfad44dd-5b11-4319-af7a-aff14bfc9866",
   "startedAt": "2026-12-29T23:14:42.0909822+05:00",
-  "updatedAt": "2026-12-30T11:28:04Z",
-  "completedAt": null,
+  "updatedAt": "2026-12-30T11:30:45Z",
+  "completedAt": "2026-12-30T11:30:45Z",
   "fixCount": 2,
   "relatedTaskIds": [],
   "overlapDecision": "Part 2 of THECMO-364 after PR 922 merged. PR 870 is the failed calls summary and THECMO-383 is a separate ticket; neither records last use of an AI app connection or emails about it.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "924",
     "url": "https://github.com/marzigo/marzigo/pull/924",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "feat/thecmo-364-last-used",
     "title": "THECMO-364: show when each AI app was last used, and email about unused ones",
-    "updatedAt": "2026-12-30T11:28:04Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-30T11:30:48Z",
+    "mergedAt": "2026-12-30T11:30:45Z",
+    "closedAt": "2026-12-30T11:30:45Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -78,6 +78,7 @@ Marzigo kept no last used date per connection: the usage log names the app but n
 - 2026-12-29T23:14:42.0909822+05:00 — Task claimed.
 - 2026-12-29T23:14:43.4534301+05:00 — Unplanned: not tied to a project goal
 - 2026-12-30T16:30:13.0786977+05:00 — Part 2 done in PR 924, merge follows; not released. Real emails start with the release, which needs a yes from Himesh. Owed: a before and an after screenshot of Connect your AI, and one check on staging that a real call shows Last used.
+- 2026-12-30T11:30:45Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -121,7 +122,6 @@ None.
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1801160787&installation_model_id=444514&pr_number=924&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F924&variant=prove_it_works&signature=2a28348540b393fb14e282f9603e8d95b97c7dac9ef9a2afe984c7867989715c"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-light.svg"><img alt="Prove it works" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark-3x.png" width="129" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/924?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
