@@ -2,15 +2,17 @@
 
 The skills I use most for development work. They are not copied here: each one installs from its own repository with the `skills` CLI, which keeps it up to date.
 
-Install all of them for every agent:
+Install all of them for Claude Code and Codex:
 
 ```bash
-npx skills add obra/superpowers -g --all
-npx skills add jakubkrehel/skills -g --all
-npx skills add jakubkrehel/oklch-skill -g --all
-npx skills add cursor/plugins -g -y -a '*' -s poteto-mode -s poteto-help
-npx skills add benjitaylor/skills -g -y -a '*' -s stageshow
+npx skills add obra/superpowers -g -y -a claude-code -a codex -s '*'
+npx skills add jakubkrehel/skills -g -y -a claude-code -a codex -s '*'
+npx skills add jakubkrehel/oklch-skill -g -y -a claude-code -a codex -s '*'
+npx skills add cursor/plugins -g -y -a codex -s poteto-mode -s poteto-help
+npx skills add benjitaylor/skills -g -y -a claude-code -a codex -s stageshow
 ```
+
+Do not use `--all` or `-a '*'`: they install for every AI tool and add about 20 unused folders to the home folder. Claude Code gets the two `poteto` skills from the `pstack` plugin, so that line is for Codex only.
 
 Update them later with `npx skills update -g -y`.
 
