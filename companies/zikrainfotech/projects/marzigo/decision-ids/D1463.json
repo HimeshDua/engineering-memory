@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "D1463",
+  "title": "A low balance auto top-up starts only when the wallet is still below its line at that moment",
+  "task": "AUTOTOPUP-REPLAY",
+  "branch": "fix/autotopup-check-balance-now",
+  "pr": null,
+  "status": "reserved",
+  "claimedAt": "2026-12-30T21:36:21+05:00",
+  "updatedAt": "2026-12-30T21:36:21+05:00"
+}
