@@ -5,28 +5,28 @@
   "projectId": "marzigo",
   "taskId": "THECMO-361",
   "title": "Stop the daily charge for an account Zernio lists as disconnected",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "feat/thecmo-361-broken-login-charge",
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-361",
   "claimId": "d895dad3-14e7-40a1-870b-eb619ff27278",
   "startedAt": "2026-12-30T18:40:26.2843160+05:00",
-  "updatedAt": "2026-12-30T14:55:57Z",
-  "completedAt": null,
-  "fixCount": 10,
+  "updatedAt": "2026-12-30T15:40:19Z",
+  "completedAt": "2026-12-30T15:40:19Z",
+  "fixCount": 11,
   "relatedTaskIds": [],
   "overlapDecision": "Only finished tasks share the words zernio and billing. THECMO-282 parks accounts a wallet cannot pay for; THECMO-362 asks about a leaver's accounts. This one stops the charge for an account whose login broke while its wallet can pay.",
   "changeRequest": {
     "provider": "github",
     "id": "927",
     "url": "https://github.com/marzigo/marzigo/pull/927",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "feat/thecmo-361-broken-login-charge",
     "title": "THECMO-361: stop the daily charge when an account's login breaks",
-    "updatedAt": "2026-12-30T14:55:57Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-30T15:40:22Z",
+    "mergedAt": "2026-12-30T15:40:19Z",
+    "closedAt": "2026-12-30T15:40:19Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -66,6 +66,7 @@ The daily charge looked only at accounts being removed or unpaid. Nothing kept h
 8. An account is no longer paused as unpaid when its day was paid between the failed debit and the pause (Codex finding).
 9. A Zernio list that does not say how an account is connected keeps the row as it is, so a stopped charge does not start again (Codex finding).
 10. Billing counts only charged accounts at the daily price; the others get their own line (Codex finding).
+11. A removed account that comes back through an unclear Zernio list starts its 14 unpaid days only once it is connected (Codex recheck finding).
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -81,6 +82,8 @@ The daily charge looked only at accounts being removed or unpaid. Nothing kept h
 - Second independent review by Opus 5.6 at extra-high effort of the code combined with PR 926 (842ba3ad3): no wrong charge; one old test and one pop-up text fixed.
 - GitHub check job, Preview and MCP Inspector green on 4a833cae3; the new help text was read on the Preview.
 - Independent Codex review (GPT-6.2-Sol, high) of 4a833cae3 in two scopes: 13 points, 4 real ones fixed in 33445cb16, the rest older than this change, already covered or at most one day of charge.
+- Codex recheck (GPT-6.2-Sol, high) of 33445cb16: one rare case and three weak tests, all fixed in the next commit; the changed SQL rule was run on an in-memory SQLite table, 11 cases as expected.
+- All GitHub checks green on the merged head d1523be2a: check job, Preview, MCP Inspector and e2e (462 passed, 7 passed on a retry, 80 skipped).
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -91,6 +94,8 @@ The daily charge looked only at accounts being removed or unpaid. Nothing kept h
 - 2026-12-30T19:30:09.1067701+05:00 — Open question, no ticket yet: an owner who works alone and quits while timed jobs run keeps paying, and nobody notices. THECMO-368 does not catch it, because it counts timed jobs as use. Suggested: after 60 days with no person using Marzigo, email the owner with one button to pause everything. Sami would decide.
 - 2026-12-30T19:36:24.8924052+05:00 — PR 927 at 4a833cae3 holds all review fixes and the merged PR 926 code. Its GitHub check is still running; the Preview, MCP Inspector and e2e come next. Himesh approved the merge once every check is green. Owed before a release: an answer from Sami on the charge rule.
 - 2026-12-30T19:56:35.5809696+05:00 — Follow-up without a ticket: listAccounts ignores the more-pages flag of Zernio, so a list cut short would read as removed accounts and the clean-up could remove them at Zernio. Older than this change.
+- 2026-12-30T20:39:01.5932445+05:00 — Ready to merge at d1523be2a; Himesh asked for the merge once green. Not released. Owed before a release: the answer of Sami on the ticket. Owed after: one before and one after screenshot of an account page, and a look at the first production run after the release.
+- 2026-12-30T15:40:19Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
