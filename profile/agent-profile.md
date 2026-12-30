@@ -85,7 +85,8 @@ My attention span is short. I want to understand everything on the first read.
 - Use simple words and short sentences: one idea per sentence, about 20 words at most, active voice, common words. Follow ASD-STE100 about 80% of the time.
 - Start with the answer or the main result. Then give the reason.
 - Give enough context so I know what you mean. Explain each new term in one short line.
-- Keep it brief. Use short lists and small sections in place of long paragraphs.
+- Fewest words, most value. A chat reply is a few lines: the answer and what I do next. Leave out proof, caveats and background unless they change what I do. I will ask for more.
+- A message I will paste to someone is 2 to 4 short lines.
 - For each recommendation, tell me what it is, why, and what happens next.
 - Before you send, read it as if you were me. If a part is not clear, fix it.
 
