@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "AUTOTOPUP-REPLAY",
   "title": "Start an auto top-up only when the wallet is still low now",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "fix/autotopup-check-balance-now",
   "worktree": "/home/hems/Projects/marzigo/.worktrees/autotopup-balance-now",
   "claimId": "cadb3363-733b-407a-81b9-e21f6438742b",
   "startedAt": "2026-12-30T21:36:13.1546588+05:00",
-  "updatedAt": "2026-12-30T21:39:20.8887698+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-30T17:03:22Z",
+  "completedAt": "2026-12-30T17:03:22Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Matches are finished records on other topics; LAUNCH-MONEY fixed the monthly count (D1095), this one checks the balance at the time of the try",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "934",
     "url": "https://github.com/marzigo/marzigo/pull/934",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "fix/autotopup-check-balance-now",
     "title": "Auto top-up: check the balance now before charging the saved card",
-    "updatedAt": "2026-12-30T16:39:06Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-30T17:03:26Z",
+    "mergedAt": "2026-12-30T17:03:22Z",
+    "closedAt": "2026-12-30T17:03:22Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -73,6 +73,8 @@ No fixes recorded yet.
 - 2026-12-30T21:36:13.1546588+05:00 — Task claimed.
 - 2026-12-30T21:36:14.1637547+05:00 — Unplanned: not tied to a project goal
 - 2026-12-30T21:39:20.8887698+05:00 — Root cause: an auto top-up trusted the balance written in the balance.low message, so a dead-letter message sent again by hand after the 1 hour cooldown could charge twice. Fix: the INSERT also checks the balance now (D1463). Independent Codex review found no issue. CI is running.
+- 2026-12-30T22:03:11.6272736+05:00 — PR 934: typecheck, lint, build, all unit tests, Preview, MCP Inspector and e2e (13 passed, 19 skipped) green on b94cb9151. Himesh asked to merge once green.
+- 2026-12-30T17:03:22Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -102,7 +104,6 @@ None.
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1801240746&installation_model_id=444514&pr_number=934&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F934&variant=prove_it_works&signature=3cd68cbf4f6af4f0291b9c76b05716496000ea9f51ca2455c4dc455f46a96e1f"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-light.svg"><img alt="Prove it works" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark-3x.png" width="129" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/934?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
