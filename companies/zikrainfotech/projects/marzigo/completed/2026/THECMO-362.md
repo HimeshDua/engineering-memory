@@ -5,28 +5,28 @@
   "projectId": "marzigo",
   "taskId": "THECMO-362",
   "title": "Sami asked: ask the owner to keep or remove accounts when a person leaves a business",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "feat/thecmo-362-leaver-accounts",
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-362",
   "claimId": "43de86e3-4647-47da-9f4b-f99a85c50b94",
   "startedAt": "2026-12-30T17:07:58.7601829+05:00",
-  "updatedAt": "2026-12-30T12:35:56Z",
-  "completedAt": null,
-  "fixCount": 0,
+  "updatedAt": "2026-12-30T14:28:24Z",
+  "completedAt": "2026-12-30T14:28:24Z",
+  "fixCount": 3,
   "relatedTaskIds": [],
   "overlapDecision": "Name matches only: THECMO-383 is a sticker skill, REPLY-DELETE-GOOGLE-LINK changes the review reply link. No record, branch or open PR handles a leaving person's connected accounts.",
   "changeRequest": {
     "provider": "github",
     "id": "926",
     "url": "https://github.com/marzigo/marzigo/pull/926",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "feat/thecmo-362-leaver-accounts",
     "title": "THECMO-362: ask about a person's accounts when they leave a business",
-    "updatedAt": "2026-12-30T12:35:56Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-30T14:28:26Z",
+    "mergedAt": "2026-12-30T14:28:24Z",
+    "closedAt": "2026-12-30T14:28:24Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-When a person leaves a business, the owner will choose which of their connected accounts to keep, so the business stops paying for accounts nobody wants.
+When an owner removes a person from a business, a pop-up lists the accounts that person connected with their monthly cost, and the owner keeps or removes each one, so the business stops paying for accounts nobody chose to keep.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -45,7 +45,7 @@ When a person leaves a business, the accounts they connected stay connected and 
 
 ## Root cause
 <!-- engineering-memory:root-cause:start -->
-Not established yet.
+Removing a person only ended their membership, API keys and AI apps. Nothing looked at the accounts they had connected, so those stayed connected and kept their daily charge.
 <!-- engineering-memory:root-cause:end -->
 
 ## Decisions
@@ -60,17 +60,20 @@ Not established yet.
 
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
-No fixes recorded yet.
+1. Remove on the Team page lists the person's accounts with cost and a keep or remove choice; the server reads the list itself and refuses ids outside it.
+2. Owners get one email with the list when a person leaves by themselves; nothing is disconnected.
+3. A failed supplier removal is sent again with a new key, and a removal still running keeps the account listed, also on the Connections page.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
 <!-- engineering-memory:affected:start -->
-- None recorded.
+- Team settings page, Connections page Disconnect, owner emails, help article on teams; apps/app/src/connections, packages/core/src/connections, packages/adapters/zernio/accounts.ts, apps/web/src/pages/settings/remove-person.tsx.
 <!-- engineering-memory:affected:end -->
 
 ## Verification performed
 <!-- engineering-memory:verification:start -->
-- None performed yet.
+- GitHub CI green on 402a817f3: types, lint, tests, build, Preview, MCP Inspector and e2e (438 passed, 32 skipped), with the three new pop-up tests at 375 px and desktop, light and dark, keyboard and axe.
+- Not verified: a real supplier disconnect, the owner email in a real inbox, and how the supplier answers a second removal while the first still runs.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -81,6 +84,9 @@ No fixes recorded yet.
 - 2026-12-30T17:19:58.0896025+05:00 — Ticket set to In Progress in Project OS. Before and after screenshots of removing a person on the Team page are owed for the weekly demo.
 - 2026-12-30T17:26:08.8872858+05:00 — Himesh approved the plan and mock-up. Built the list and removal routes, the Team page pop-up, the owner email for leavers and their tests (D1455). Committed locally, not pushed. No tests run yet: they run in CI.
 - 2026-12-30T17:32:34.5750941+05:00 — Independent high-risk review found five issues, all fixed in a second local commit: retry replayed the old refusal, a clean-up error dropped the choices, a reconnected account kept its first owner, a closed tab could stop the work, and the help article was out of date. The fixes were not reviewed again. Waiting for Himesh before the first push.
+- 2026-12-30T18:28:59.2717688+05:00 — Second and third reviews done: work continues after the page closes, failed clean-up runs once more, logs strip query values, role read again,CI: draft check, Preview and MCP Inspector passed; first full e2e run failed only on two new tests that lacked the Preview test token, fixed,THECMO-365 (PR 925) merged first; main merged into this branch without conflicts
+- 2026-12-30T19:27:33.6821094+05:00 — Himesh approved the merge once reviewed, fixed and green. Three independent reviews done and all findings fixed; the last small move of a role read into core was not reviewed again. Before and after screenshots still owed.
+- 2026-12-30T14:28:24Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -115,7 +121,7 @@ No migration.
 
 Tests cover keep, remove, a mix, a refusal and a second try, a removal still running, another business's id, an admin, a member, and a person who leaves by themselves. The e2e test `tests/settings/remove-person.e2e.ts` covers 375 px, light and dark, the keyboard and axe.
 
-An independent high-risk review ran on the first commit, and its five findings are fixed. A short review of those fixes is still running. Tests, types and lint run in CI only.
+An independent high-risk review ran on the first commit, and its five findings are fixed. A second short review covered those fixes, and its three small findings are fixed too. A third review covered the last changes and found two low issues, both fixed: the clean-up log no longer holds bound query values, and the second clean-up reads the person's role again. The small move of that role read into core came after the last review. Tests, types and lint run in CI only.
 
 ## Screenshots
 
@@ -131,9 +137,10 @@ None.
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?claim=Prove+that+a+failed+account+removal+can+be+retried&expires=1801226156&installation_model_id=444514&pr_number=926&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F926&variant=claim&signature=61d1541f7710a3fbb3dbea23592b0a182a5158c74c4bae8d3c696517098870e9"><picture><source media="(prefers-color-scheme: dark)" srcset="https://backend.blacksmith.sh/api/proof-footer-claim/WyJQcm92ZSB0aGF0IGEgZmFpbGVkIGFjY291bnQgcmVtb3ZhbCBjYW4gYmUgcmV0cmllZCIsbnVsbF0.0ef5d6b024d78f1b3946675f57c59bd6/dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://backend.blacksmith.sh/api/proof-footer-claim/WyJQcm92ZSB0aGF0IGEgZmFpbGVkIGFjY291bnQgcmVtb3ZhbCBjYW4gYmUgcmV0cmllZCIsbnVsbF0.0ef5d6b024d78f1b3946675f57c59bd6/light.svg"><img alt="Prove that a failed account removal can be retried" src="https://backend.blacksmith.sh/api/proof-footer-claim/WyJQcm92ZSB0aGF0IGEgZmFpbGVkIGFjY291bnQgcmVtb3ZhbCBjYW4gYmUgcmV0cmllZCIsbnVsbF0.0ef5d6b024d78f1b3946675f57c59bd6/dark.svg" width="353" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/926?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
 <!-- /codesmith:footer -->
+
+
 <!-- engineering-memory:change-description:end -->
