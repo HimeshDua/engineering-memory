@@ -1,0 +1,69 @@
+<!-- engineering-memory:metadata:start
+{
+  "schemaVersion": 1,
+  "companyId": "zikrainfotech",
+  "projectId": "marzigo",
+  "taskId": "THECMO-367",
+  "title": "Make low balance emails say what will stop, and when",
+  "status": "in_progress",
+  "repositoryKey": "github.com/marzigo/marzigo",
+  "branch": "feat/thecmo-367-low-balance-emails",
+  "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-367",
+  "claimId": "aeb6f91b-7ee2-4408-b287-75b61755b741",
+  "startedAt": "2026-12-30T20:14:56.4114114+05:00",
+  "updatedAt": "2026-12-30T20:17:27.4551604+05:00",
+  "completedAt": null,
+  "fixCount": 0,
+  "relatedTaskIds": [],
+  "overlapDecision": "Built together with THECMO-360, in one PR from branch feat/thecmo-360-367-credits-emails: both share the email sent when credits run out. The engine allows one record per branch, so this record's own branch and worktree names are only placeholders. Code waits for PR 927 (THECMO-361).",
+  "changeRequest": null
+}
+engineering-memory:metadata:end -->
+
+# THECMO-367: Make low balance emails say what will stop, and when
+
+## Summary
+<!-- engineering-memory:summary:start -->
+Not recorded yet.
+<!-- engineering-memory:summary:end -->
+
+## Problem
+<!-- engineering-memory:problem:start -->
+The low balance email gives one line with the amount left. An owner does not learn which accounts, scheduled posts and paid timed jobs will stop, or when.
+<!-- engineering-memory:problem:end -->
+
+## Root cause
+<!-- engineering-memory:root-cause:start -->
+Not established yet.
+<!-- engineering-memory:root-cause:end -->
+
+## Decisions
+<!-- engineering-memory:decisions:start -->
+- None recorded.
+<!-- engineering-memory:decisions:end -->
+
+## Fixes delivered
+<!-- engineering-memory:fixes:start -->
+No fixes recorded yet.
+<!-- engineering-memory:fixes:end -->
+
+## Affected behavior and files
+<!-- engineering-memory:affected:start -->
+- None recorded.
+<!-- engineering-memory:affected:end -->
+
+## Verification performed
+<!-- engineering-memory:verification:start -->
+- None performed yet.
+<!-- engineering-memory:verification:end -->
+
+## Progress and handoff
+<!-- engineering-memory:progress:start -->
+- 2026-12-30T20:14:56.4114114+05:00 — Task claimed.
+- 2026-12-30T20:17:27.4551604+05:00 — Goal: unplanned. Planning. Built together with THECMO-360, on its branch and in one PR. Code waits for PR 927 (THECMO-361) to merge.
+<!-- engineering-memory:progress:end -->
+
+## Change-request description
+<!-- engineering-memory:change-description:start -->
+Not created yet.
+<!-- engineering-memory:change-description:end -->
