@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "D1349",
+  "title": "Automation emails do not count toward the monthly spend limit or the new-wallet brake",
+  "task": "THECMO-319-SPEND-DECISION",
+  "branch": "docs/d1332-automation-spend",
+  "pr": null,
+  "status": "reserved",
+  "claimedAt": "2026-12-30T22:58:59+05:00",
+  "updatedAt": "2026-12-30T22:58:59+05:00"
+}
