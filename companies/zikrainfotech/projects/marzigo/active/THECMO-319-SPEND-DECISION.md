@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo-d1332",
   "claimId": "1d141e92-48f2-4d83-8d0e-493ecd16fc43",
   "startedAt": "2026-12-22T15:22:03.7538008+05:00",
-  "updatedAt": "2026-12-30T23:01:10.4805198+05:00",
+  "updatedAt": "2026-12-30T23:04:32.8387667+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Nothing changes for users: this writes down why automation emails do not count toward a business's monthly spend limit. The decision file is committed locally and not pushed.
+Nothing changes for users: this writes down why automation emails do not count toward a business's monthly spend limit (D1349).
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -78,6 +78,7 @@ No fixes recorded yet.
 - 2026-12-22T22:45:56.6180772+05:00 — Renumbered on Himesh's request: this decision is D1349, not D1332 as the task title says. Not pushed, no PR.
 - 2026-12-28T22:54:51.7472240+05:00 — Checked on 2026-12-28: still not pushed and no PR. The file exists only on the local branch docs/d1332-automation-spend at 0a7006465; the worktree folder marzigo-d1332 no longer exists. The id D1349 is still free on main. Next: Himesh decides to push it as a small docs PR or drop it.
 - 2026-12-30T23:01:10.4805198+05:00 — Pushed with Himesh's yes, draft PR 937 opened. D1349 is now claimed in the shared list. A docs-only PR starts no CI.
+- 2026-12-30T23:04:32.8387667+05:00 — Himesh said to merge PR 937 now.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
