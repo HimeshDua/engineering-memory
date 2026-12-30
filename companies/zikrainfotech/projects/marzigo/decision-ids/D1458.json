@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "D1458",
+  "title": "Owners see the team's AI apps only from their use in this business, with no way to disconnect them",
+  "task": "THECMO-369",
+  "branch": "feat/thecmo-369-where-you-use-marzigo",
+  "pr": null,
+  "status": "reserved",
+  "claimedAt": "2026-12-30T20:01:51+05:00",
+  "updatedAt": "2026-12-30T20:01:51+05:00"
+}
