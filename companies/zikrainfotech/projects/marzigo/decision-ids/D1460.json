@@ -4,8 +4,8 @@
   "title": "Warn again below $2, but only the first low balance email can start an auto top-up",
   "task": "THECMO-360",
   "branch": "feat/thecmo-360-367-credits-emails",
-  "pr": null,
+  "pr": 932,
   "status": "reserved",
   "claimedAt": "2026-12-30T20:19:08+05:00",
-  "updatedAt": "2026-12-30T20:19:08+05:00"
+  "updatedAt": "2026-12-30T20:42:53+05:00"
 }
