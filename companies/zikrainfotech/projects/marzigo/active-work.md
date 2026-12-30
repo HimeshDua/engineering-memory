@@ -4,13 +4,13 @@
 
 ## THECMO-369-PART-2: AI apps: new list design with device and place
 
-- Status: In Progress
+- Status: Change Open
 - Related tasks: None
 - Branch: `feat/thecmo-369-device-and-place`
 - Worktree: `/home/hems/Projects/marzigo/.worktrees/thecmo-369`
-- Change request: Not opened
-- Fixes recorded: 0
-- Updated: 2026-12-30T22:28:58.0003854+05:00
+- Change request: github #935 (draft): https://github.com/marzigo/marzigo/pull/935
+- Fixes recorded: 1
+- Updated: 2026-12-30T22:35:36.8716183+05:00
 
 ## THECMO-383: Sticker character skill (suggested by Sami)
 
