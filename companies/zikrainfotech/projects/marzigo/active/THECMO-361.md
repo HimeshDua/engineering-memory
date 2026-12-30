@@ -11,20 +11,20 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-361",
   "claimId": "d895dad3-14e7-40a1-870b-eb619ff27278",
   "startedAt": "2026-12-30T18:40:26.2843160+05:00",
-  "updatedAt": "2026-12-30T19:36:24.8924052+05:00",
+  "updatedAt": "2026-12-30T14:55:57Z",
   "completedAt": null,
-  "fixCount": 7,
+  "fixCount": 10,
   "relatedTaskIds": [],
   "overlapDecision": "Only finished tasks share the words zernio and billing. THECMO-282 parks accounts a wallet cannot pay for; THECMO-362 asks about a leaver's accounts. This one stops the charge for an account whose login broke while its wallet can pay.",
   "changeRequest": {
     "provider": "github",
     "id": "927",
     "url": "https://github.com/marzigo/marzigo/pull/927",
-    "state": "draft",
-    "isDraft": true,
+    "state": "open",
+    "isDraft": false,
     "sourceBranch": "feat/thecmo-361-broken-login-charge",
     "title": "THECMO-361: stop the daily charge when an account's login breaks",
-    "updatedAt": "2026-12-30T14:23:55Z",
+    "updatedAt": "2026-12-30T14:55:57Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -63,6 +63,9 @@ The daily charge looked only at accounts being removed or unpaid. Nothing kept h
 5. An account paused as unpaid keeps its unpaid time through a broken login and is paused again once connected, so a parked one is never unparked without a payment (review finding).
 6. The email and account page say the charge goes on until a disconnect, for an account that only needs a new sign-in; a list email says it per account (review finding).
 7. The leaver list of THECMO-362 shows no monthly cost for an account that lost its connection, and its pop-up no longer says the AI can still use a kept account that must be connected again.
+8. An account is no longer paused as unpaid when its day was paid between the failed debit and the pause (Codex finding).
+9. A Zernio list that does not say how an account is connected keeps the row as it is, so a stopped charge does not start again (Codex finding).
+10. Billing counts only charged accounts at the daily price; the others get their own line (Codex finding).
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -76,6 +79,8 @@ The daily charge looked only at accounts being removed or unpaid. Nothing kept h
 - The new SET rule was run on an in-memory SQLite table: ten state changes, all as expected.
 - GitHub check job green on the first commit 6551a8537.
 - Second independent review by Opus 5.6 at extra-high effort of the code combined with PR 926 (842ba3ad3): no wrong charge; one old test and one pop-up text fixed.
+- GitHub check job, Preview and MCP Inspector green on 4a833cae3; the new help text was read on the Preview.
+- Independent Codex review (GPT-6.2-Sol, high) of 4a833cae3 in two scopes: 13 points, 4 real ones fixed in 33445cb16, the rest older than this change, already covered or at most one day of charge.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -85,6 +90,7 @@ The daily charge looked only at accounts being removed or unpaid. Nothing kept h
 - 2026-12-30T19:30:01.0842448+05:00 — PR 926 (THECMO-362) merged first on 2026-12-30, because both change the same account code. PR 927 holds the combined code and merges when every check is green.
 - 2026-12-30T19:30:09.1067701+05:00 — Open question, no ticket yet: an owner who works alone and quits while timed jobs run keeps paying, and nobody notices. THECMO-368 does not catch it, because it counts timed jobs as use. Suggested: after 60 days with no person using Marzigo, email the owner with one button to pause everything. Sami would decide.
 - 2026-12-30T19:36:24.8924052+05:00 — PR 927 at 4a833cae3 holds all review fixes and the merged PR 926 code. Its GitHub check is still running; the Preview, MCP Inspector and e2e come next. Himesh approved the merge once every check is green. Owed before a release: an answer from Sami on the charge rule.
+- 2026-12-30T19:56:35.5809696+05:00 — Follow-up without a ticket: listAccounts ignores the more-pages flag of Zernio, so a list cut short would read as removed accounts and the clean-up could remove them at Zernio. Older than this change.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -106,7 +112,10 @@ There are two kinds of broken login, and the owner is now told which one it is:
 - The hourly charge, the first-day charge and the "unpaid" pause all skip an account that has it. The check sits inside the charge's own batch, so a disconnect during a run is not charged.
 - An account that was paused as unpaid stays owed for: after a reconnect it is paused again with a new 14-day clock, and works only after a real charge.
 - The reconnect email, the account's page, Social accounts, Billing and the help article say if the charge stopped or goes on. The staff console shows "not charged".
-- The list of a leaving person's accounts (THECMO-362) shows no monthly cost for an account that lost its connection.
+- A list that does not say how an account is connected changes nothing: a stopped charge stays stopped.
+- An account is no longer paused when its day was paid between the failed charge and the pause.
+- Billing counts only charged accounts at the daily price. The others get their own line: "1 account is not charged until you reconnect it."
+- The list of a leaving person's accounts (THECMO-362) shows no monthly cost for an account that lost its connection, and says to connect it again before the AI can use it.
 - Decision: D1456.
 
 Himesh asked for this fix. Sami's choice is not written on the ticket yet.
@@ -117,15 +126,18 @@ Himesh asked for this fix. Sami's choice is not written on the ticket yet.
 2. Open that account's page: Charge reads "No daily charge until you reconnect it."
 3. An account that only needs a new sign-in still shows the daily price, with the line that it goes on.
 
-Tests: no charge while disconnected, charge again after a reconnect, a disconnect in the middle of a charge run (wallet full and wallet empty), three runs racing, the unpaid clock, parked accounts, webhook and daily check in both directions, the email texts and the screens.
+Tests: no charge while disconnected, charge again after a reconnect, a disconnect in the middle of a charge run (wallet full and wallet empty), a payment or a disconnect between a failed charge and the pause, three runs racing, ad accounts, the unpaid clock, parked accounts, webhook and daily check in both directions, the email texts and the screens.
 
 ## Known limits
 
 - Not measured: whether the supplier really bills an account that is connected but asks for a new sign-in. No account was in that state.
 - Days charged before this change are not given back (2 accounts at most).
+- A webhook that arrives late or out of order can hold the wrong state until the next daily check or the next visit to Connections, so one day's charge can be wrong. The same can happen once while the new version rolls out.
 
 ## Follow-ups
 
+- `listAccounts` ignores the supplier's "there are more pages" flag. A list cut short would read as removed accounts, and the clean-up could then remove them at the supplier. This is older than this change and needs a fix of its own.
+- The "remove a person" pop-up does not say that a kept account is paused for an unpaid charge (THECMO-362).
 - An account the supplier no longer lists at all is still charged until someone opens Connections.
 - The reconnect email for an account that is still charged can repeat about once a week, because each daily charge moves the row's `updated_at`. This is older than this change.
 
