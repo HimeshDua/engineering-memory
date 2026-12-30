@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-383",
   "claimId": "b8debe7f-e22a-4405-8bc2-c6ca364d7519",
   "startedAt": "2026-12-29T22:42:08.8350564+05:00",
-  "updatedAt": "2026-12-30T17:25:53.7632858+05:00",
+  "updatedAt": "2026-12-30T17:42:39.0421004+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -74,6 +74,7 @@ No fixes recorded yet.
 - 2026-12-30T17:15:46.9056830+05:00 — Himesh found the baker ad well edited but without meaning: a sample has to sell something real. Second sample made: a 25 second vertical Marzigo ad with the made-up plumber (work done, marketing piles up, ask your AI, Marzigo drafts, you approve, done). File: .tmp/demo/marzigo-sticker-ad/out/marzigo-sticker-ad.mp4 in the main checkout. No new cost, no voice.
 - 2026-12-30T17:15:50.6432115+05:00 — The public site refuses bakery examples (apps/www/src/data/topics/rules.ts), so a sticker ad meant for the site needs another business. Plumbers are on the home page.
 - 2026-12-30T17:25:53.7632858+05:00 — Himesh liked the Marzigo ad and asked for a younger person. A third made-up person (about 30) was made on staging with the same general prompts: 5 images, $0.22, same face in all four expressions by eye. The story, words and music did not change, so one ad takes a new person by swapping four pictures and adjusting the layout.
+- 2026-12-30T17:42:39.0421004+05:00 — Himesh: the weekly demo music stays with the weekly demo; an ad gets an existing track in a trending style, not a generated one. The Marzigo ad now uses a funk track from Mixkit whose license allows social posts and online ads (not TV or radio), with every cut moved to its beat. Chart songs on Instagram are licensed for personal use only, so a template must not put one inside a business video; it should offer licensed tracks and a version with no music.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
