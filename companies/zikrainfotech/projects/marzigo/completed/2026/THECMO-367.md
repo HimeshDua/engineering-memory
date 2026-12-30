@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-367",
   "title": "Make low balance emails say what will stop, and when",
-  "status": "in_progress",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "feat/thecmo-367-low-balance-emails",
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-367",
   "claimId": "aeb6f91b-7ee2-4408-b287-75b61755b741",
   "startedAt": "2026-12-30T20:14:56.4114114+05:00",
-  "updatedAt": "2026-12-30T21:13:30.3966841+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-30T21:13:52.8565948+05:00",
+  "completedAt": "2026-12-30T21:13:52.8565948+05:00",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Built together with THECMO-360, in one PR from branch feat/thecmo-360-367-credits-emails: both share the email sent when credits run out. The engine allows one record per branch, so this record's own branch and worktree names are only placeholders. Code waits for PR 927 (THECMO-361).",
@@ -64,6 +64,7 @@ No fixes recorded yet.
 - 2026-12-30T20:19:36.0212413+05:00 — Plan and email words approved. One PR, no migration. Still waiting for PR 927 to merge before any code.
 - 2026-12-30T20:34:06.9627264+05:00 — Built with THECMO-360 on branch feat/thecmo-360-367-credits-emails: the low balance email says days left and what stops, with a second warning below 2 dollars that never starts a top-up (D1460). Tests written, none run.
 - 2026-12-30T21:12:40.5184526+05:00 — Shipped in PR 932 together with THECMO-360; all checks green on dab62b837.
+- 2026-12-30T21:13:52.8565948+05:00 — Task closed as completed: Shipped with THECMO-360 in PR 932, merged 2026-12-30
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
