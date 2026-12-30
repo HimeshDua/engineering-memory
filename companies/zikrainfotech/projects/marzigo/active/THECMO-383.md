@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-383",
   "claimId": "b8debe7f-e22a-4405-8bc2-c6ca364d7519",
   "startedAt": "2026-12-29T22:42:08.8350564+05:00",
-  "updatedAt": "2026-12-30T20:20:15.1172113+05:00",
+  "updatedAt": "2026-12-30T20:59:46.9610563+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -77,6 +77,8 @@ No fixes recorded yet.
 - 2026-12-30T17:42:39.0421004+05:00 — Himesh: the weekly demo music stays with the weekly demo; an ad gets an existing track in a trending style, not a generated one. The Marzigo ad now uses a funk track from Mixkit whose license allows social posts and online ads (not TV or radio), with every cut moved to its beat. Chart songs on Instagram are licensed for personal use only, so a template must not put one inside a business video; it should offer licensed tracks and a version with no music.
 - 2026-12-30T19:28:58.2440379+05:00 — Himesh asked for five video styles that could become templates for Marzigo users. Made as samples, each with its own look, person, colors and sound: clay (Larkspur Wellness Clinic), comic book (Copperline Plumbing), dark film (made-up barber), pixel game (Copperline hiring), and one that joins all four in 23 seconds (made-up gift shop). Files: .tmp/demo/video-templates/final in the main checkout. Cost: two short real clips on staging, $0.38.,Finding for the template plan: Marzigo has no sound effects tool today, so a template with effects needs a provider for them. Not decided yet which one.
 - 2026-12-30T20:20:15.1172113+05:00 — Himesh rejected the first five samples because they advertised made-up shops: every video must sell Marzigo itself, cut fast, and use music and voices from Marzigo own tools.,Five new videos about Marzigo made (15 to 18 seconds, vertical, with voice): Zeke does six jobs, the clay neck joke, one day in a coffee shop, a pixel game against the to-do list, and the running boy in four worlds. Music, voices and coffee clips from Marzigo on staging (about 1.2 dollars), effects made in code, pictures from Codex. Checked: length, loudness, no frozen frames, words transcribed. Page saved as private in the Marzigo Library, public only after his yes.
+- 2026-12-30T20:55:06.8993970+05:00 — Round three of the five Marzigo videos, after feedback that Zeke only smiled and the coffee film looked slow and fake: Zeke now has a live face (about a dozen expressions, blinks, eyes that move, a mouth that follows the voice) in videos 1, 3, 4 and 5.,Video 3 is new: a mug, a coffee machine and a jug talk in a coffee shop, no person in it. Pictures from the OpenAI image model inside Marzigo, voices and music from Marzigo on staging; no template feature is built yet.
+- 2026-12-30T20:59:46.9610563+05:00 — Round three is finished and checked: length 15 to 17 seconds, even loudness, no frozen or black parts, spoken words confirmed by transcript. The private Marzigo page has the new version; the public link still shows round two until the owner says yes.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
