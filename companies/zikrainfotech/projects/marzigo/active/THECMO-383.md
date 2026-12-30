@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-383",
   "claimId": "b8debe7f-e22a-4405-8bc2-c6ca364d7519",
   "startedAt": "2026-12-29T22:42:08.8350564+05:00",
-  "updatedAt": "2026-12-29T23:16:21.1256972+05:00",
+  "updatedAt": "2026-12-30T16:09:36.1678155+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -70,6 +70,7 @@ No fixes recorded yet.
 - 2026-12-29T22:42:37.0429571+05:00 — Open for Sami: how the Dana ad was animated, and whether Dana is a made-up person.
 - 2026-12-29T23:00:06.2311734+05:00 — Test pictures are in the staging Library folder Sticker test/Made-up baker; the prompts and side by side pictures are in .tmp/diagrams/sticker-test of the main checkout. Next: the same run on a real photo from Himesh.
 - 2026-12-29T23:16:21.1256972+05:00 — Himesh does not want his own photo used, so the real photo run is dropped for now. The ticket check with a real person still needs someone who agrees to it. General prompts are saved in .tmp/diagrams/sticker-test/prompts.md of the main checkout.
+- 2026-12-30T16:09:36.1678155+05:00 — Example ad made from the four baker stickers: 15 seconds, vertical, made-up person and business. File: .tmp/demo/sticker-baker/out/sticker-baker-example-ad.mp4 in the main checkout. Cost nothing new: owned music, CC0 paper sounds, local render. It can be shown in the weekly demo as the idea Sami suggested.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
