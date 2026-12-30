@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-365",
   "title": "Sign out all other devices button",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "feat/thecmo-365-sign-out-others",
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-365",
   "claimId": "e85884a0-5e2b-4f1f-a908-c231cc3dbdd3",
   "startedAt": "2026-12-30T17:14:30.7910723+05:00",
-  "updatedAt": "2026-12-30T12:53:09Z",
-  "completedAt": null,
+  "updatedAt": "2026-12-30T13:26:30Z",
+  "completedAt": "2026-12-30T13:26:30Z",
   "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "Only finished records that share broad words. THECMO-364 is AI app connections; this is website browser sessions.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "925",
     "url": "https://github.com/marzigo/marzigo/pull/925",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "feat/thecmo-365-sign-out-others",
     "title": "THECMO-365: sign out all other devices from Your profile",
-    "updatedAt": "2026-12-30T12:53:09Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-30T13:26:32Z",
+    "mergedAt": "2026-12-30T13:26:30Z",
+    "closedAt": "2026-12-30T13:26:30Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -77,6 +77,7 @@ Not established yet.
 - 2026-12-30T17:18:47.5053962+05:00 — Code, tests, decision, progress entry and release note committed locally. An independent security review is running. Not pushed: Himesh gives the go-ahead first. Before and after screenshots are owed.
 - 2026-12-30T17:36:12.3364704+05:00 — PR 925 is open as a draft. Himesh asked, through the parent session, to make it merge ready. It merges before THECMO-362. Nobody has said yes to the merge yet.,Owed: the before screenshot and one after screenshot of Settings, Your profile.
 - 2026-12-30T17:54:03.1295293+05:00 — PR 925 is merge ready at 0203ea8d4. It waits for the merge yes from Himesh, and merges before THECMO-362.
+- 2026-12-30T13:26:30Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -118,7 +119,6 @@ None.
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1801225432&installation_model_id=444514&pr_number=925&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F925&variant=show_it_working&signature=c00d94912cc3818467872df3e5fd05b717a66f176349b7ffa8406c777151a0a1"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-light.svg"><img alt="Show it working" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark-3x.png" width="140" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/925?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
