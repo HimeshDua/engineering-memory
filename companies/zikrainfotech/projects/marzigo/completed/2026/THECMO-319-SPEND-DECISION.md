@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-319-SPEND-DECISION",
   "title": "Log D1332: automation emails skip spend limits",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "docs/d1332-automation-spend",
   "worktree": "/home/hems/Projects/marzigo-d1332",
   "claimId": "1d141e92-48f2-4d83-8d0e-493ecd16fc43",
   "startedAt": "2026-12-22T15:22:03.7538008+05:00",
-  "updatedAt": "2026-12-30T23:04:32.8387667+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-30T18:05:43Z",
+  "completedAt": "2026-12-30T18:05:43Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Historical tasks only; THECMO-296 is merged and left its spend choice without a decision file. This only adds that file.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "937",
     "url": "https://github.com/marzigo/marzigo/pull/937",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "docs/d1332-automation-spend",
     "title": "Record why automation emails skip the spend limits (D1349)",
-    "updatedAt": "2026-12-30T17:59:40Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-30T18:05:46Z",
+    "mergedAt": "2026-12-30T18:05:43Z",
+    "closedAt": "2026-12-30T18:05:43Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -79,6 +79,7 @@ No fixes recorded yet.
 - 2026-12-28T22:54:51.7472240+05:00 — Checked on 2026-12-28: still not pushed and no PR. The file exists only on the local branch docs/d1332-automation-spend at 0a7006465; the worktree folder marzigo-d1332 no longer exists. The id D1349 is still free on main. Next: Himesh decides to push it as a small docs PR or drop it.
 - 2026-12-30T23:01:10.4805198+05:00 — Pushed with Himesh's yes, draft PR 937 opened. D1349 is now claimed in the shared list. A docs-only PR starts no CI.
 - 2026-12-30T23:04:32.8387667+05:00 — Himesh said to merge PR 937 now.
+- 2026-12-30T18:05:43Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -101,7 +102,6 @@ None.
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1801245580&installation_model_id=444514&pr_number=937&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F937&variant=show_it_working&signature=015f51890fdacbe7279abedc2f5451b2dc6ed9d2363a8f628015a308a20945af"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-light.svg"><img alt="Show it working" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark-3x.png" width="140" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/937?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
