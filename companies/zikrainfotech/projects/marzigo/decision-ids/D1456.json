@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "D1456",
+  "title": "An account Zernio lists as disconnected is not charged until it is connected again",
+  "task": "THECMO-361",
+  "branch": "feat/thecmo-361-broken-login-charge",
+  "pr": null,
+  "status": "reserved",
+  "claimedAt": "2026-12-30T18:44:53+05:00",
+  "updatedAt": "2026-12-30T18:44:53+05:00"
+}
