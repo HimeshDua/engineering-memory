@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "D1454",
+  "title": "Sign out all other devices uses one Marzigo delete, not Better Auth's call, whose list stops at 100 rows",
+  "task": "THECMO-365",
+  "branch": "feat/thecmo-365-sign-out-others",
+  "pr": null,
+  "status": "reserved",
+  "claimedAt": "2026-12-30T17:14:47+05:00",
+  "updatedAt": "2026-12-30T17:14:47+05:00"
+}
