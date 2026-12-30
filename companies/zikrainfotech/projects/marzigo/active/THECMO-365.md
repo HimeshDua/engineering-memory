@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-365",
   "claimId": "e85884a0-5e2b-4f1f-a908-c231cc3dbdd3",
   "startedAt": "2026-12-30T17:14:30.7910723+05:00",
-  "updatedAt": "2026-12-30T17:36:12.3364704+05:00",
+  "updatedAt": "2026-12-30T12:53:09Z",
   "completedAt": null,
   "fixCount": 1,
   "relatedTaskIds": [],
@@ -20,11 +20,11 @@
     "provider": "github",
     "id": "925",
     "url": "https://github.com/marzigo/marzigo/pull/925",
-    "state": "draft",
-    "isDraft": true,
+    "state": "open",
+    "isDraft": false,
     "sourceBranch": "feat/thecmo-365-sign-out-others",
     "title": "THECMO-365: sign out all other devices from Your profile",
-    "updatedAt": "2026-12-30T12:29:51Z",
+    "updatedAt": "2026-12-30T12:53:09Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -67,6 +67,7 @@ Not established yet.
 <!-- engineering-memory:verification:start -->
 - One independent read-only security review on 30 December 2026: nobody else can be signed out and an ended session cannot come back. Its three findings (a false all-clear when two browsers click at once, an e2e race with the spinner, one wording slip) are fixed, with a race test.,No tests, typecheck or lint have run yet: they run in GitHub CI after the first push.
 - Second independent review (Opus, extra high) on 30 December 2026: no fault in the feature. It found that the new route was missing from the API route list test; fixed.
+- Every check passed on commit 0203ea8d4 on 30 December 2026: typecheck, lint, tests and build, Preview, MCP Inspector, and e2e (140 passed, 12 skipped; the new sign-out test ran and passed on the Preview). This replaces the earlier note that nothing had run.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -75,6 +76,7 @@ Not established yet.
 - 2026-12-30T17:14:34.3077332+05:00 — Unplanned: not tied to a project goal
 - 2026-12-30T17:18:47.5053962+05:00 — Code, tests, decision, progress entry and release note committed locally. An independent security review is running. Not pushed: Himesh gives the go-ahead first. Before and after screenshots are owed.
 - 2026-12-30T17:36:12.3364704+05:00 — PR 925 is open as a draft. Himesh asked, through the parent session, to make it merge ready. It merges before THECMO-362. Nobody has said yes to the merge yet.,Owed: the before screenshot and one after screenshot of Settings, Your profile.
+- 2026-12-30T17:54:03.1295293+05:00 — PR 925 is merge ready at 0203ea8d4. It waits for the merge yes from Himesh, and merges before THECMO-362.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
