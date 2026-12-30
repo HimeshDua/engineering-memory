@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-361",
   "claimId": "d895dad3-14e7-40a1-870b-eb619ff27278",
   "startedAt": "2026-12-30T18:40:26.2843160+05:00",
-  "updatedAt": "2026-12-30T19:30:09.1067701+05:00",
+  "updatedAt": "2026-12-30T19:36:24.8924052+05:00",
   "completedAt": null,
   "fixCount": 7,
   "relatedTaskIds": [],
@@ -84,6 +84,7 @@ The daily charge looked only at accounts being removed or unpaid. Nothing kept h
 - 2026-12-30T18:40:28.0715186+05:00 — Unplanned: not tied to a project goal
 - 2026-12-30T19:30:01.0842448+05:00 — PR 926 (THECMO-362) merged first on 2026-12-30, because both change the same account code. PR 927 holds the combined code and merges when every check is green.
 - 2026-12-30T19:30:09.1067701+05:00 — Open question, no ticket yet: an owner who works alone and quits while timed jobs run keeps paying, and nobody notices. THECMO-368 does not catch it, because it counts timed jobs as use. Suggested: after 60 days with no person using Marzigo, email the owner with one button to pause everything. Sami would decide.
+- 2026-12-30T19:36:24.8924052+05:00 — PR 927 at 4a833cae3 holds all review fixes and the merged PR 926 code. Its GitHub check is still running; the Preview, MCP Inspector and e2e come next. Himesh approved the merge once every check is green. Owed before a release: an answer from Sami on the charge rule.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
