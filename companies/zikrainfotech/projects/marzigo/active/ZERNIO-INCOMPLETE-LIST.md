@@ -11,20 +11,20 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/agitated-turing-990b9e",
   "claimId": "977b6937-5d50-4429-8daa-8d07f12de500",
   "startedAt": "2026-12-30T20:41:58.0969940+05:00",
-  "updatedAt": "2026-12-30T15:52:28Z",
+  "updatedAt": "2026-12-30T16:41:44Z",
   "completedAt": null,
-  "fixCount": 4,
+  "fixCount": 5,
   "relatedTaskIds": [],
   "overlapDecision": "Follow-up named in PR 927 (THECMO-361): the account list readers drop the more-pages flag. No earlier or open task changes that; the lead session confirmed that THECMO-360, 367 and 369 do not touch these files.",
   "changeRequest": {
     "provider": "github",
     "id": "933",
     "url": "https://github.com/marzigo/marzigo/pull/933",
-    "state": "draft",
-    "isDraft": true,
+    "state": "open",
+    "isDraft": false,
     "sourceBranch": "fix/zernio-incomplete-account-list",
     "title": "Keep connected accounts when the supplier sends only part of the list",
-    "updatedAt": "2026-12-30T15:52:28Z",
+    "updatedAt": "2026-12-30T16:41:44Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -52,6 +52,7 @@ listAllPages reports more rows left, but the three account readers dropped that 
 <!-- engineering-memory:decisions:start -->
 - D1461: an account list not read to its end, or a reply with no list, is an error and never a shorter list.
 - A failed list read (timeout or HTTP error) keeps the D1456 fallback to the health check in the daily job.
+- Known limit, left as is: two sign-ins of one account at once, a sync between their writes and a Zernio list that drops the account could still mark it removed. MAX(updated_at, now) in both mailbox writes would close it.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -60,6 +61,7 @@ listAllPages reports more rows left, but the three account readers dropped that 
 2. A sync reads all its lists before it stores anything, and keeps accounts filed after its read began.
 3. The daily check ends for that business on a cut list, so no charge changes.
 4. An ads return reads the posting list before it files and charges, and stamps the account at the time of the write.
+5. The member and areas writes after a Google or Microsoft connect keep the newer time, so a running sync does not remove the account.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -74,6 +76,8 @@ listAllPages reports more rows left, but the three account readers dropped that 
 <!-- engineering-memory:verification:start -->
 - Two read-only Codex reviews found real gaps. Most were fixed; the rest are listed as known limits in PR 933.
 - No tests, typecheck or lint ran locally. They run in GitHub CI on PR 933.
+- GitHub CI green on 382394da6: typecheck, lint, tests, build, Preview, MCP Inspector and e2e.
+- Not tested against the live Zernio service or in production.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -82,6 +86,8 @@ listAllPages reports more rows left, but the three account readers dropped that 
 - 2026-12-30T20:42:00.6632524+05:00 — Unplanned: not tied to a project goal
 - 2026-12-30T20:42:20.7665343+05:00 — Task rebound: Work happens in the desktop session's own worktree
 - 2026-12-30T20:54:06.1722001+05:00 — Draft PR 933 opened. Waiting for CI. Not merged.
+- 2026-12-30T21:21:54.1871870+05:00 — Himesh approved the merge of PR 933 once every check is green.
+- 2026-12-30T21:42:42.0486025+05:00 — All checks green. Merging PR 933 to main. Not released.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
