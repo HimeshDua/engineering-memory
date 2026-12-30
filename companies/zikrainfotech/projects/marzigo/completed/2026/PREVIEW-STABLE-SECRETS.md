@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "PREVIEW-STABLE-SECRETS",
   "title": "Keep a Preview's secrets the same across pushes",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "fix/preview-stable-secrets",
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/objective-proskuriakova-08ddf8",
   "claimId": "9d732ed4-a641-48cc-8d47-89522cbd7a5e",
   "startedAt": "2026-12-29T22:55:50.1053865+05:00",
-  "updatedAt": "2026-12-30T09:46:38Z",
-  "completedAt": null,
+  "updatedAt": "2026-12-30T09:59:07Z",
+  "completedAt": "2026-12-30T09:59:07Z",
   "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "Changes only the Preview secrets step in ci.yml, one new script with its test and three comments. PRs 537, 599, 921 and 922 touch none of these files; the two historical tasks are finished and about other features.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "923",
     "url": "https://github.com/marzigo/marzigo/pull/923",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "fix/preview-stable-secrets",
     "title": "fix(ci): a Preview keeps the same secrets on every push, so good API keys stop getting a 401",
-    "updatedAt": "2026-12-30T09:46:38Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-30T09:59:10Z",
+    "mergedAt": "2026-12-30T09:59:07Z",
+    "closedAt": "2026-12-30T09:59:07Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -77,6 +77,7 @@ Each push gave the Preview new random secrets, API_KEY_PEPPER included. The old 
 - 2026-12-29T23:01:34.0994961+05:00 — Committed locally. Next: Himesh sets the PREVIEW_SECRET_SEED repository secret, then push and draft PR on Himesh's yes, then watch the Inspector job on a second push.
 - 2026-12-29T23:09:41.1001352+05:00 — Draft PR 923 opened. Not ready until Himesh sets the PREVIEW_SECRET_SEED repository secret.
 - 2026-12-30T14:47:21.5561187+05:00 — PR 923 ready, all checks green on both full runs, e2e included. Waiting for Himesh's yes to merge. After the merge: watch redeployed Previews for a 401.
+- 2026-12-30T09:59:07Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -122,7 +123,6 @@ None.
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1801159764&installation_model_id=444514&pr_number=923&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F923&variant=show_it_working&signature=01b586d6ca7c6b732eda649fe8d2727111cce422776dfa5ad2fcc52aa259be8f"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-light.svg"><img alt="Show it working" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark-3x.png" width="140" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/923?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
