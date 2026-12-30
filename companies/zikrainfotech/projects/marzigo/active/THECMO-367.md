@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-367",
   "claimId": "aeb6f91b-7ee2-4408-b287-75b61755b741",
   "startedAt": "2026-12-30T20:14:56.4114114+05:00",
-  "updatedAt": "2026-12-30T21:12:40.5184526+05:00",
+  "updatedAt": "2026-12-30T21:13:30.3966841+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Not recorded yet.
+Low balance emails now say how many days the credits last and what stops then, with a second warning below 2 dollars.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
