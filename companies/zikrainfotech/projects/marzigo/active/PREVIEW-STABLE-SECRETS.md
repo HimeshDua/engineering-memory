@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/objective-proskuriakova-08ddf8",
   "claimId": "9d732ed4-a641-48cc-8d47-89522cbd7a5e",
   "startedAt": "2026-12-29T22:55:50.1053865+05:00",
-  "updatedAt": "2026-12-29T23:09:41.1001352+05:00",
+  "updatedAt": "2026-12-30T09:46:38Z",
   "completedAt": null,
   "fixCount": 1,
   "relatedTaskIds": [],
@@ -20,11 +20,11 @@
     "provider": "github",
     "id": "923",
     "url": "https://github.com/marzigo/marzigo/pull/923",
-    "state": "draft",
-    "isDraft": true,
+    "state": "open",
+    "isDraft": false,
     "sourceBranch": "fix/preview-stable-secrets",
     "title": "fix(ci): a Preview keeps the same secrets on every push, so good API keys stop getting a 401",
-    "updatedAt": "2026-12-29T18:09:24Z",
+    "updatedAt": "2026-12-30T09:46:38Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -66,6 +66,7 @@ Each push gave the Preview new random secrets, API_KEY_PEPPER included. The old 
 ## Verification performed
 <!-- engineering-memory:verification:start -->
 - Dry run of the script with a made-up seed: same PR gives the same file, another PR another file, a missing seed exits 1. One independent read-only review: no blocking bug, three low findings fixed. Tests, typecheck and lint not run; they run in GitHub CI.
+- CI check job green on both pushes (typecheck, lint, tests).,MCP Inspector passed 70 of 70 checks on a new Preview (run 52585385258) and on a redeployed one (run 52721091830). The redeploy run showed no overlap of old and new versions after the key was made, so it does not prove the fix by itself.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -75,6 +76,7 @@ Each push gave the Preview new random secrets, API_KEY_PEPPER included. The old 
 - 2026-12-29T22:56:17.3393145+05:00 — Task rebound: Work happens in the desktop session's own worktree; the planned path was never created.
 - 2026-12-29T23:01:34.0994961+05:00 — Committed locally. Next: Himesh sets the PREVIEW_SECRET_SEED repository secret, then push and draft PR on Himesh's yes, then watch the Inspector job on a second push.
 - 2026-12-29T23:09:41.1001352+05:00 — Draft PR 923 opened. Not ready until Himesh sets the PREVIEW_SECRET_SEED repository secret.
+- 2026-12-30T14:47:21.5561187+05:00 — PR 923 ready, all checks green on both full runs, e2e included. Waiting for Himesh's yes to merge. After the merge: watch redeployed Previews for a 401.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -83,12 +85,8 @@ A good API key now and then got a 401 in the MCP Inspector job, just after a pus
 
 Customers were not affected by this cause: staging and production keep their key secret across releases.
 
-## Before this is marked ready
-Set the repository Actions secret `PREVIEW_SECRET_SEED`. It was not set when this pull request was opened. Without it, the Preview job stops with a clear error, here and, after the merge, on every ready pull request. This makes a random value and saves it without showing it:
-
-```bash
-openssl rand -base64 32 | gh secret set PREVIEW_SECRET_SEED --repo marzigo/marzigo
-```
+## Setup
+The repository Actions secret `PREVIEW_SECRET_SEED` is set (29 December). Without it, the Preview job stops with a clear error. A new value ends the sign-ins and test keys of each Preview at its next push (`docs/runbooks/rotate-secrets.md`, section 4).
 
 ## What changed
 - **`scripts/preview-secrets.ts`** works out each Preview secret from the pull request number and the seed. Two pull requests never share a secret.
@@ -105,9 +103,11 @@ The decision is D1452. It corrects D1441, which named a database error as the li
 
 ## How to test
 - `packages/testing/test/preview-secrets.test.ts`: one pull request always gets the same secrets, another gets different ones, a missing seed stops the job, and `ci.yml` passes the pull request number and the seed.
-- After this is marked ready, push once more. The MCP Inspector job on that second push is the real check.
+- Two full runs on this pull request: a new Preview (run 52585385258) and a redeployed one (run 52721091830). The MCP Inspector job passed all 70 checks on both.
 
-Not run on a laptop: the check job here is the first run of the tests, typecheck and lint. The script itself was run by hand with a made-up seed.
+What those runs do not show: on the redeploy, the Inspector made its key 46 seconds after the deploy, and a check from one laptop saw no old version answering by then. So the old and new versions did not visibly overlap in that run. That both hold the same secrets follows from the script, its test and the unchanged seed. The lasting proof is no more 401s on redeployed Previews, where 4 of 90 failed before.
+
+Tests, typecheck and lint ran in CI only.
 
 ## Screenshots
 None: no screen changed. No release note: nothing visible changed.
@@ -127,4 +127,5 @@ None.
 
 <!-- codesmith:autofix:disabled -->
 <!-- /codesmith:footer -->
+
 <!-- engineering-memory:change-description:end -->
