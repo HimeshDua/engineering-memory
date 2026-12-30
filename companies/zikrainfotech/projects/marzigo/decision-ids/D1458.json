@@ -4,8 +4,8 @@
   "title": "Owners see the team's AI apps only from their use in this business, with no way to disconnect them",
   "task": "THECMO-369",
   "branch": "feat/thecmo-369-where-you-use-marzigo",
-  "pr": null,
+  "pr": 930,
   "status": "reserved",
   "claimedAt": "2026-12-30T20:01:51+05:00",
-  "updatedAt": "2026-12-30T20:01:51+05:00"
+  "updatedAt": "2026-12-30T20:15:37+05:00"
 }
