@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-369",
   "claimId": "cb519120-cbdb-4ce1-a7cc-3e68f85f7d8b",
   "startedAt": "2026-12-30T19:58:32.4859300+05:00",
-  "updatedAt": "2026-12-30T19:59:19.9073005+05:00",
+  "updatedAt": "2026-12-30T20:12:53.5110062+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Not recorded yet.
+Owners see on Connections which AI apps and API keys use Marzigo, who on the team uses them and when each was last used in this business.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -62,6 +62,7 @@ No fixes recorded yet.
 - 2026-12-30T19:58:32.4859300+05:00 — Task claimed.
 - 2026-12-30T19:58:35.0996497+05:00 — Unplanned: not tied to a project goal
 - 2026-12-30T19:59:19.9073005+05:00 — Planning, no code yet. Asked by Sami (point 12 of the product fixes, 28 December 2026). The plan is with Himesh for a yes.
+- 2026-12-30T20:12:08.7639476+05:00 — Built locally: Where you use Marzigo card, team list route limited to one business, shared AI app list, tests and notes (D1458). Not pushed.,Independent Codex review (deep, read-only) found five real issues: a type error, cached team rows after a role change, a row limit before the live check, stale reads after removing a person, release note wording. All fixed.,No tests, typecheck or lint have run; they run in GitHub CI after the push.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
