@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-369",
   "claimId": "cdbaf7aa-9c77-4878-847d-088de44f72fb",
   "startedAt": "2026-12-30T22:19:11.0685277+05:00",
-  "updatedAt": "2026-12-30T22:41:39.0955769+05:00",
+  "updatedAt": "2026-12-30T17:41:28Z",
   "completedAt": null,
   "fixCount": 1,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": true,
     "sourceBranch": "feat/thecmo-369-device-and-place",
     "title": "THECMO-369: Show the device and place of each AI app",
-    "updatedAt": "2026-12-30T17:34:57Z",
+    "updatedAt": "2026-12-30T17:41:28Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -96,8 +96,11 @@ AI apps now shows where each AI app was connected, and each teammate's latest ci
 The daily job now also deletes ended connections that a renewal wrote back, and the connections of people with no account or no business left. An AI app that ends its own connection is now recorded too, so a renewal cannot bring it back.
 
 ## Before the merge
-- [ ] Himesh approves the privacy policy text. It is **not** in this pull request yet, and this must not merge without it.
+- [x] Himesh approved the privacy policy text on 2026-12-30. It is in "Information we collect", word for word.
 - [ ] Himesh approves the merge.
+
+## Before the release
+- [ ] The email to current users about the new Terms and Privacy also covers this change. The policy promises an email before such a change takes effect.
 
 ## How to test
 1. Connect an AI app, then open AI apps: the row shows your browser, device and city.
@@ -111,11 +114,4 @@ Migration: `0114_person_place` adds one table.
 - Before and after pictures of the page.
 - Edge and Samsung Internet show a plain screen, because there is no logo for them yet.
 
-<!-- codesmith:footer -->
----
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1801244097&installation_model_id=444514&pr_number=935&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F935&variant=show_it_working&signature=2a92c130ed0323085c6eb26c5bcfef64ec8ce9494e6a0a88ae72799ffe56d17b"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-light.svg"><img alt="Show it working" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark-3x.png" width="140" height="28"></picture></a>
-<sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/935?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
-
-<!-- codesmith:autofix:disabled -->
-<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->
