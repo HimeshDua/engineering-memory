@@ -9,8 +9,18 @@
 - Branch: `fix/zernio-incomplete-account-list`
 - Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/agitated-turing-990b9e`
 - Change request: github #933 (open): https://github.com/marzigo/marzigo/pull/933
-- Fixes recorded: 4
-- Updated: 2026-12-30T16:09:00Z
+- Fixes recorded: 5
+- Updated: 2026-12-30T16:20:40Z
+
+## THECMO-369: Show every place Marzigo is connected
+
+- Status: Change Open
+- Related tasks: None
+- Branch: `feat/thecmo-369-where-you-use-marzigo`
+- Worktree: `/home/hems/Projects/marzigo/.worktrees/thecmo-369`
+- Change request: github #930 (open): https://github.com/marzigo/marzigo/pull/930
+- Fixes recorded: 3
+- Updated: 2026-12-30T16:18:22Z
 
 ## THECMO-383: Sticker character skill (suggested by Sami)
 
@@ -21,26 +31,6 @@
 - Change request: Not opened
 - Fixes recorded: 0
 - Updated: 2026-12-30T21:07:46.0771461+05:00
-
-## THECMO-379-NETLIFY: Connect Netlify directly so Marzigo can read private previews
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `feat/thecmo-379-netlify`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/thecmo-379-netlify`
-- Change request: github #931 (open): https://github.com/marzigo/marzigo/pull/931
-- Fixes recorded: 0
-- Updated: 2026-12-30T16:04:18Z
-
-## THECMO-369: Show every place Marzigo is connected
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `feat/thecmo-369-where-you-use-marzigo`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/thecmo-369`
-- Change request: github #930 (open): https://github.com/marzigo/marzigo/pull/930
-- Fixes recorded: 3
-- Updated: 2026-12-30T15:43:21Z
 
 ## REPLY-DELETE-GOOGLE-LINK: Removing a review reply opens the Google sign-in
 
