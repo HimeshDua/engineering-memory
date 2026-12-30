@@ -11,20 +11,20 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-369",
   "claimId": "cb519120-cbdb-4ce1-a7cc-3e68f85f7d8b",
   "startedAt": "2026-12-30T19:58:32.4859300+05:00",
-  "updatedAt": "2026-12-30T15:15:22Z",
+  "updatedAt": "2026-12-30T17:15:22Z",
   "completedAt": null,
-  "fixCount": 0,
+  "fixCount": 4,
   "relatedTaskIds": [],
   "overlapDecision": "Keyword matches only. THECMO-364 stored the last used date and this reuses it; PR 927 (THECMO-361) changes connection billing and account pages, whose files this task avoids. No other task builds the AI app list on the Connections page.",
   "changeRequest": {
     "provider": "github",
     "id": "930",
     "url": "https://github.com/marzigo/marzigo/pull/930",
-    "state": "draft",
-    "isDraft": true,
+    "state": "open",
+    "isDraft": false,
     "sourceBranch": "feat/thecmo-369-where-you-use-marzigo",
-    "title": "THECMO-369: Show every place Marzigo is used on Connections",
-    "updatedAt": "2026-12-30T15:15:22Z",
+    "title": "THECMO-369: Show every place Marzigo is used on the AI apps page",
+    "updatedAt": "2026-12-30T17:15:22Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -35,37 +35,43 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Owners see on Connections which AI apps and API keys use Marzigo, who on the team uses them and when each was last used in this business.
+The AI apps page (before: Connect your AI) shows which AI apps and API keys use Marzigo, and tells owners and admins who on the team uses them and when each was last used in this business.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
 <!-- engineering-memory:problem:start -->
-Not recorded yet.
+The Connections page did not say which AI apps use Marzigo, so an owner could not see who on the team uses it or when. Asked by Sami, point 12 of the product fixes, 28 December 2026.
 <!-- engineering-memory:problem:end -->
 
 ## Root cause
 <!-- engineering-memory:root-cause:start -->
-Not established yet.
+Not a bug. The list of AI apps lived only on Connect your AI and showed one person their own; nothing read the last use dates by business.
 <!-- engineering-memory:root-cause:end -->
 
 ## Decisions
 <!-- engineering-memory:decisions:start -->
-- None recorded.
+- D1458: owners and admins see person, app and last use in this business only, with no Disconnect; an app never used here is not listed, because a connection works in every business of its person.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
-No fixes recorded yet.
+1. Connections shows Where you use Marzigo: own AI apps, the team list for owners and admins, API keys in use, and a button to add an AI app.
+2. GET /api/ai-apps/team reads one business, checks the role, and drops people who left and connections that ended.
+3. A refused team read replaces saved rows, so a former admin does not keep them; removing a person refreshes the team list and the keys.
+4. The card is on the AI apps page (/connect), in place of its list of connected AIs, and Connections is unchanged. The page was renamed from Connect your AI; the setup step keeps that name.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
 <!-- engineering-memory:affected:start -->
-- None recorded.
+- packages/core/src/auth/ai-app-use.ts, apps/app/src/account/routes.ts, apps/app/src/connector/grants.ts, apps/app/src/auth/view-policy.ts
+- apps/web/src/pages/where-you-use.tsx, ai-app-list.tsx (shared with Connect your AI), connections.tsx, connections-home.tsx, lib/queries/reads.ts, settings/remove-person.tsx
 <!-- engineering-memory:affected:end -->
 
 ## Verification performed
 <!-- engineering-memory:verification:start -->
-- None performed yet.
+- Two independent Codex reads (deep, read-only): five findings, then one gap in a fix; all fixed. The last fix and the phone spacing were not read again.
+- GitHub check job (typecheck, lint, tests, build) green on 9c4ed17f0. Card looked at on the Preview build with made-up data, 375 px and computer, light and dark.
+- GitHub check job, Preview, MCP Inspector and e2e all green on ba5f8ba2d. No tests were run on the laptop. A third Codex read (focused) covered the move to AI apps.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -74,18 +80,23 @@ No fixes recorded yet.
 - 2026-12-30T19:58:35.0996497+05:00 — Unplanned: not tied to a project goal
 - 2026-12-30T19:59:19.9073005+05:00 — Planning, no code yet. Asked by Sami (point 12 of the product fixes, 28 December 2026). The plan is with Himesh for a yes.
 - 2026-12-30T20:12:08.7639476+05:00 — Built locally: Where you use Marzigo card, team list route limited to one business, shared AI app list, tests and notes (D1458). Not pushed.,Independent Codex review (deep, read-only) found five real issues: a type error, cached team rows after a role change, a row limit before the live check, stale reads after removing a person, release note wording. All fixed.,No tests, typecheck or lint have run; they run in GitHub CI after the push.
+- 2026-12-30T20:45:50.4528532+05:00 — Himesh asked for the merge once every check is green. Owed: before and after pictures of Connections. Not released.
+- 2026-12-30T21:18:22.3095961+05:00 — The first full browser run failed on the new member test only (281 passed). The stand-in AI app list of the owner test also answered the member, because the test tool re-applies it after clearState. The app was right: the list is kept in memory per person and the server refused the member the team list with 403. The test now removes its stand-ins.
+- 2026-12-30T21:43:53.9806692+05:00 — The owner reviewed the design: the card moved from Connections to the Connect your AI page, which is now called AI apps. A third independent review of the move found one formatting problem, fixed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
 ## What changed
 
-Connections has a new card above the apps, "Where you use Marzigo" (point 12 of Sami's product fixes, D1458):
+The page "Connect your AI" is now called **AI apps** (same address, `/app/connect`). Its list of connected AIs is replaced by a card, "Where you use Marzigo" (point 12 of Sami's product fixes, D1458):
 
-- **Your AI apps:** the same list as Connect your AI, with last used and Disconnect. Both pages now share one component.
+- **Your AI apps:** each app, last used, and Disconnect.
 - **Your team's AI apps**, for owners and admins: person, app and last used in this business. No Disconnect, because a connection works in every business its person belongs to. A line links to Team, where a person can be removed.
 - **API keys:** how many are in use and the latest use, with a link to their page.
-- **Add an AI app** opens Connect your AI.
+- **Add an AI app** goes to the setup card on the same page.
+
+Connections is as it was. "Connect your AI" stays the name of the setup step and of its buttons. The help articles use the new page name.
 
 New route: `GET /api/ai-apps/team`.
 
@@ -98,33 +109,26 @@ It uses the last used dates from THECMO-364. No migration.
 
 ## How to test
 
-1. As an owner with a teammate who used Marzigo from an AI app in this business, open Connections. The teammate, app and date show under "Your team's AI apps".
-2. As a member, open Connections. Only your own apps show.
+1. As an owner with a teammate who used Marzigo from an AI app in this business, open AI apps. The teammate, app and date show under "Your team's AI apps".
+2. As a member, open AI apps. Only your own apps show.
 3. Remove the teammate in Team. Their row goes.
 
-Tests: `apps/app/test/auth/ai-app-grants.test.ts`, `apps/web/src/pages/where-you-use.test.tsx`, `tests/connections/where-you-use.e2e.ts` (375 and 1440 px, light and dark, keyboard, axe).
+Tests: `apps/app/test/auth/ai-app-grants.test.ts`, `apps/web/src/pages/where-you-use.test.tsx`, `apps/web/src/pages/connect-ai.test.tsx`, `tests/connector/where-you-use.e2e.ts` (375 and 1440 px, light and dark, keyboard, axe), `tests/home/home.e2e.ts`.
 
 ## Checks so far
 
-One independent read-only review found five issues, all fixed. No tests, typecheck or lint ran on the laptop; this pull request's checks are the first run.
+Three independent read-only reviews: two of the card and its route, one of the move to this page. What they found is fixed, except one label the last one preferred the old way.
 
 ## Screenshots
 
-To follow from the Preview.
+Owed: one before and one after picture of the AI apps page.
 
 ## Follow-ups
 
-None.
+Part 2 of THECMO-369: the new list design, with the device and place an app was connected from.
 
 ## Spec questions
 
 None.
 
-<!-- codesmith:footer -->
----
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1801235721&installation_model_id=444514&pr_number=930&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F930&variant=prove_it_works&signature=56a93922fa34c61721d5470b2674f647403cf69005eaedf9283c2addd1678a61"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-light.svg"><img alt="Prove it works" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark-3x.png" width="129" height="28"></picture></a>
-<sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/930?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
-
-<!-- codesmith:autofix:disabled -->
-<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->
