@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "D1461",
+  "title": "An account list from Zernio that was not read to its end is an error, never a shorter list",
+  "task": "ZERNIO-INCOMPLETE-LIST",
+  "branch": "fix/zernio-incomplete-account-list",
+  "pr": null,
+  "status": "reserved",
+  "claimedAt": "2026-12-30T20:42:29+05:00",
+  "updatedAt": "2026-12-30T20:42:29+05:00"
+}
