@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-369",
   "title": "Show every place Marzigo is connected",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "feat/thecmo-369-where-you-use-marzigo",
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-369",
   "claimId": "cb519120-cbdb-4ce1-a7cc-3e68f85f7d8b",
   "startedAt": "2026-12-30T19:58:32.4859300+05:00",
-  "updatedAt": "2026-12-30T17:15:22Z",
-  "completedAt": null,
+  "updatedAt": "2026-12-30T17:16:58Z",
+  "completedAt": "2026-12-30T17:16:58Z",
   "fixCount": 4,
   "relatedTaskIds": [],
   "overlapDecision": "Keyword matches only. THECMO-364 stored the last used date and this reuses it; PR 927 (THECMO-361) changes connection billing and account pages, whose files this task avoids. No other task builds the AI app list on the Connections page.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "930",
     "url": "https://github.com/marzigo/marzigo/pull/930",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "feat/thecmo-369-where-you-use-marzigo",
     "title": "THECMO-369: Show every place Marzigo is used on the AI apps page",
-    "updatedAt": "2026-12-30T17:15:22Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-30T17:17:01Z",
+    "mergedAt": "2026-12-30T17:16:58Z",
+    "closedAt": "2026-12-30T17:16:58Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -83,6 +83,7 @@ Not a bug. The list of AI apps lived only on Connect your AI and showed one pers
 - 2026-12-30T20:45:50.4528532+05:00 — Himesh asked for the merge once every check is green. Owed: before and after pictures of Connections. Not released.
 - 2026-12-30T21:18:22.3095961+05:00 — The first full browser run failed on the new member test only (281 passed). The stand-in AI app list of the owner test also answered the member, because the test tool re-applies it after clearState. The app was right: the list is kept in memory per person and the server refused the member the team list with 403. The test now removes its stand-ins.
 - 2026-12-30T21:43:53.9806692+05:00 — The owner reviewed the design: the card moved from Connections to the Connect your AI page, which is now called AI apps. A third independent review of the move found one formatting problem, fixed.
+- 2026-12-30T17:16:58Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
