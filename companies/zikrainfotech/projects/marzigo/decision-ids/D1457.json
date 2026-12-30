@@ -4,8 +4,8 @@
   "title": "A built file of the same commit proves a change on a private Netlify preview, read through the owner's own Netlify sign-in",
   "task": "THECMO-379-NETLIFY",
   "branch": "feat/thecmo-379-netlify",
-  "pr": null,
+  "pr": 931,
   "status": "reserved",
   "claimedAt": "2026-12-30T19:47:54+05:00",
-  "updatedAt": "2026-12-30T19:47:54+05:00"
+  "updatedAt": "2026-12-30T20:26:54+05:00"
 }
