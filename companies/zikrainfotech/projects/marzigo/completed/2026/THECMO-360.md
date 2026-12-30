@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-360-367",
   "claimId": "2e65873a-2d57-48a3-8170-c52ba69ee6f1",
   "startedAt": "2026-12-30T20:04:08.0054102+05:00",
-  "updatedAt": "2026-12-30T16:12:45Z",
+  "updatedAt": "2026-12-30T21:13:25.5537296+05:00",
   "completedAt": "2026-12-30T16:12:45Z",
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Not recorded yet.
+When credits run out, each owner and manager gets one email with the paused accounts and the scheduled posts that will not go out, and the Automations page lists those posts.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -78,6 +78,7 @@ No fixes recorded yet.
 - 2026-12-30T20:43:52.1900865+05:00 — Draft PR 932 opened after PR 927 merged. Independent review found real issues, all confirmed ones fixed: missing import, people missed after a mail failure, accounts still paid for named as paused. CI is running.
 - 2026-12-30T21:12:36.7074863+05:00 — PR 932: typecheck, lint, build, all unit tests, Preview, MCP Inspector and e2e (200 passed, 24 skipped) green on dab62b837. Himesh asked to merge once green. Open: Sami decides on automatic rescheduling; after screenshot of Needs a look owed.
 - 2026-12-30T16:12:45Z — Change request merged.
+- 2026-12-30T21:13:25.5537296+05:00 — Summary edited after the task closed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
