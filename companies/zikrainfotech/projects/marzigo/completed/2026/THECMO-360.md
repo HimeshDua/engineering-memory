@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-360",
   "title": "Email the owner when their scheduled posts are turned into drafts",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "feat/thecmo-360-367-credits-emails",
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-360-367",
   "claimId": "2e65873a-2d57-48a3-8170-c52ba69ee6f1",
   "startedAt": "2026-12-30T20:04:08.0054102+05:00",
-  "updatedAt": "2026-12-30T20:43:52.1900865+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-30T16:12:45Z",
+  "completedAt": "2026-12-30T16:12:45Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "New owner emails for low credits and moved posts. PR 927 (THECMO-361) changes the charge in the same files, so code waits for its merge. THECMO-369 is on other pages. PR 929 is the home page video.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "932",
     "url": "https://github.com/marzigo/marzigo/pull/932",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "feat/thecmo-360-367-credits-emails",
     "title": "THECMO-360, THECMO-367: say what stops before and after credits run out",
-    "updatedAt": "2026-12-30T15:42:50Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-30T16:12:49Z",
+    "mergedAt": "2026-12-30T16:12:45Z",
+    "closedAt": "2026-12-30T16:12:45Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -76,6 +76,8 @@ No fixes recorded yet.
 - 2026-12-30T20:19:16.7173415+05:00 — Plan and email words approved. One PR, no migration. Still waiting for PR 927 to merge before any code.
 - 2026-12-30T20:34:03.2235598+05:00 — Built and committed locally as 3d814287c with THECMO-367: one email per person for a stopped wallet (D1459), a later email only for newly moved posts, moved posts in Needs a look. Tests written, none run: CI runs them. PR waits for PR 927.
 - 2026-12-30T20:43:52.1900865+05:00 — Draft PR 932 opened after PR 927 merged. Independent review found real issues, all confirmed ones fixed: missing import, people missed after a mail failure, accounts still paid for named as paused. CI is running.
+- 2026-12-30T21:12:36.7074863+05:00 — PR 932: typecheck, lint, build, all unit tests, Preview, MCP Inspector and e2e (200 passed, 24 skipped) green on dab62b837. Himesh asked to merge once green. Open: Sami decides on automatic rescheduling; after screenshot of Needs a look owed.
+- 2026-12-30T16:12:45Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -124,7 +126,6 @@ Both were there before this pull request:
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1801237370&installation_model_id=444514&pr_number=932&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F932&variant=prove_it_works&signature=b9a6e11e51d671dc93b757bbfa00396c75b05782c8c582527f84634b190c762b"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-light.svg"><img alt="Prove it works" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark-3x.png" width="129" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/932?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
