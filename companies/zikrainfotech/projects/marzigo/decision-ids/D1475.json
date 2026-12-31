@@ -4,8 +4,8 @@
   "title": "With a saved rule a paid call tops up only when one top-up makes the call possible or the balance is below the line",
   "task": "AUTO-TOPUP-OWNER-RULE",
   "branch": "feat/auto-topup-owner-rule",
-  "pr": null,
+  "pr": 940,
   "status": "reserved",
   "claimedAt": "2026-12-31T16:23:41+05:00",
-  "updatedAt": "2026-12-31T16:23:41+05:00"
+  "updatedAt": "2026-12-31T17:03:15+05:00"
 }
