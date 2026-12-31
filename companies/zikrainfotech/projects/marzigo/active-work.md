@@ -10,7 +10,37 @@
 - Worktree: `/home/hems/Projects/marzigo/.worktrees/thecmo-383`
 - Change request: Not opened
 - Fixes recorded: 0
-- Updated: 2026-12-31T15:30:38.8972449+05:00
+- Updated: 2026-12-31T16:06:42.1906471+05:00
+
+## AUTO-TOPUP-OWNER-RULE: Auto top-up part 2: the owner sets the rule (asked by Ansar)
+
+- Status: In Progress
+- Related tasks: None
+- Branch: `feat/auto-topup-owner-rule`
+- Worktree: `/home/hems/Projects/marzigo/.worktrees/auto-topup-owner-rule`
+- Change request: Not opened
+- Fixes recorded: 0
+- Updated: 2026-12-31T16:02:06.1335069+05:00
+
+## AUTO-TOPUP-SAFE-CHARGING: Auto top-up part 1: safe charging (asked by Ansar)
+
+- Status: In Progress
+- Related tasks: None
+- Branch: `feat/auto-topup-safe-charging`
+- Worktree: `/home/hems/Projects/marzigo/.worktrees/auto-topup-safe-charging`
+- Change request: Not opened
+- Fixes recorded: 0
+- Updated: 2026-12-31T16:01:50.6532685+05:00
+
+## ZERNIO-AD-ACCOUNTS: Marzigo opens the ad account (Google, Microsoft, LinkedIn, TikTok)
+
+- Status: In Progress
+- Related tasks: None
+- Branch: `feat/zernio-ad-accounts`
+- Worktree: `/home/hems/Projects/marzigo/.worktrees/zernio-ad-accounts`
+- Change request: Not opened
+- Fixes recorded: 0
+- Updated: 2026-12-31T15:36:49.8475910+05:00
 
 ## MARZIGO-CI-RUNNERS: Move Marzigo CI from Blacksmith to AWS runners
 
