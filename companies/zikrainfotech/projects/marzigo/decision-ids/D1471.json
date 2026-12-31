@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "D1471",
+  "title": "The auto top-up monthly most counts money credited in the month plus the open try",
+  "task": "AUTO-TOPUP-SAFE-CHARGING",
+  "branch": "feat/auto-topup-safe-charging",
+  "pr": null,
+  "status": "reserved",
+  "claimedAt": "2026-12-31T16:04:11+05:00",
+  "updatedAt": "2026-12-31T16:04:11+05:00"
+}
