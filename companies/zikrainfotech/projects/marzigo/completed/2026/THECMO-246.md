@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-246",
   "title": "Small edits in big website files",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "fix/thecmo-246-big-file-edits",
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-246",
   "claimId": "da2bf4a3-1b13-4611-8947-a33435f8e31f",
   "startedAt": "2026-12-31T19:47:57.2382897+05:00",
-  "updatedAt": "2026-12-31T15:34:17Z",
-  "completedAt": null,
+  "updatedAt": "2026-12-31T15:36:24Z",
+  "completedAt": "2026-12-31T15:36:24Z",
   "fixCount": 2,
   "relatedTaskIds": [],
   "overlapDecision": "PR 537 is a November branch on the same files and does not change the file size limit, search of big files or the values helper. PRs 599, 928, 929 and 941 touch no website editing code. THECMO-375 and 379 are merged.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "945",
     "url": "https://github.com/marzigo/marzigo/pull/945",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "fix/thecmo-246-big-file-edits",
     "title": "THECMO-246: Edit website files up to 1 MB",
-    "updatedAt": "2026-12-31T15:34:17Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-31T15:36:26Z",
+    "mergedAt": "2026-12-31T15:36:24Z",
+    "closedAt": "2026-12-31T15:36:24Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -78,6 +78,7 @@ FILE_MAX_BYTES in packages/core/src/site/text.ts was 200,000 bytes, set with the
 - 2026-12-31T19:52:39.8252242+05:00 — Himesh Dua took the ticket on 2026-12-31. Plan: one 1 MB limit for edits and search, a refusal above it that names the size, and a faster value helper.,Open point: the size of the reported file is not known. If it is over 1 MB, this fix does not solve the report.
 - 2026-12-31T20:13:35.8838899+05:00 — Draft PR 945 opened. Himesh approved the push, the PR and the merge when green on 2026-12-31. Owed after merge: a person edits a file above 200 KB on staging.
 - 2026-12-31T20:35:36.1396887+05:00 — Ready to merge PR 945 with a merge commit. Not released. Owed: a person edits a website file above 200 KB on staging.
+- 2026-12-31T15:36:24Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
