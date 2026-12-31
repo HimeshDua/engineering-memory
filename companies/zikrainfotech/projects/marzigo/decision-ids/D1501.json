@@ -4,8 +4,8 @@
   "title": "Templates for customers never show Zeke or Marzigo, and their example words are a made-up business",
   "task": "THECMO-383",
   "branch": "feat/thecmo-383-video-templates",
-  "pr": null,
+  "pr": 946,
   "status": "reserved",
   "claimedAt": "2026-12-31T19:51:43+05:00",
-  "updatedAt": "2026-12-31T19:51:43+05:00"
+  "updatedAt": "2026-12-31T20:26:25+05:00"
 }
