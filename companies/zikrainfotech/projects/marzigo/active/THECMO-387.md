@@ -1,0 +1,70 @@
+<!-- engineering-memory:metadata:start
+{
+  "schemaVersion": 1,
+  "companyId": "zikrainfotech",
+  "projectId": "marzigo",
+  "taskId": "THECMO-387",
+  "title": "Designed emails for every business, without Plunk",
+  "status": "in_progress",
+  "repositoryKey": "github.com/marzigo/marzigo",
+  "branch": "feat/thecmo-387-designed-emails",
+  "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-387",
+  "claimId": "eb3bf5c5-f54f-4210-b86f-068b11894b1b",
+  "startedAt": "2026-12-31T20:10:15.3399766+05:00",
+  "updatedAt": "2026-12-31T20:11:33.4330506+05:00",
+  "completedAt": null,
+  "fixCount": 0,
+  "relatedTaskIds": [],
+  "overlapDecision": "The earlier confirmation and branded email branches are merged and are the base for this work. PRs 537 and 599 and THECMO-246 are about website editing and connect links, not emails.",
+  "changeRequest": null
+}
+engineering-memory:metadata:end -->
+
+# THECMO-387: Designed emails for every business, without Plunk
+
+## Summary
+<!-- engineering-memory:summary:start -->
+Planned, not built: any business can send a designed email after a form is filled in (photo, heading, button, cards) without a Plunk account. Reported by Talha Zubair Ansari, passed on by Khaja Samiuddin (Sami).
+<!-- engineering-memory:summary:end -->
+
+## Problem
+<!-- engineering-memory:problem:start -->
+Reported by Talha Zubair Ansari for a clinic client, passed on by Khaja Samiuddin (Sami) in Google Chat on 2026-12-31. He designed six quiz result emails and Marzigo could not send them, so the client uses plain text ones.
+<!-- engineering-memory:problem:end -->
+
+## Root cause
+<!-- engineering-memory:root-cause:start -->
+Not established yet.
+<!-- engineering-memory:root-cause:end -->
+
+## Decisions
+<!-- engineering-memory:decisions:start -->
+- None recorded.
+<!-- engineering-memory:decisions:end -->
+
+## Fixes delivered
+<!-- engineering-memory:fixes:start -->
+No fixes recorded yet.
+<!-- engineering-memory:fixes:end -->
+
+## Affected behavior and files
+<!-- engineering-memory:affected:start -->
+- None recorded.
+<!-- engineering-memory:affected:end -->
+
+## Verification performed
+<!-- engineering-memory:verification:start -->
+- None performed yet.
+<!-- engineering-memory:verification:end -->
+
+## Progress and handoff
+<!-- engineering-memory:progress:start -->
+- 2026-12-31T20:10:15.3399766+05:00 — Task claimed.
+- 2026-12-31T20:10:18.9088919+05:00 — Unplanned: not tied to a project goal
+- 2026-12-31T20:11:33.4330506+05:00 — Reported by: Talha Zubair Ansari, passed on by Khaja Samiuddin (Sami), Google Chat, 2026-12-31.,Ticket created with a proposed design: five fixed blocks drawn by Marzigo, never free HTML from the AI. No code yet; branch and worktree are only planned names.,Found while reading the code: test entries send no confirmation, and plus-addresses of one mailbox share one confirmation a day, so several designs cannot be tested on one mailbox in a day.
+<!-- engineering-memory:progress:end -->
+
+## Change-request description
+<!-- engineering-memory:change-description:start -->
+Not created yet.
+<!-- engineering-memory:change-description:end -->
