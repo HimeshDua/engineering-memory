@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/ads-budget-race",
   "claimId": "58e7cc74-2c56-40f2-bb6a-170d37602586",
   "startedAt": "2026-12-31T21:23:03.9460048+05:00",
-  "updatedAt": "2026-12-31T22:48:01.9715737+05:00",
+  "updatedAt": "2026-12-31T17:58:30Z",
   "completedAt": null,
   "fixCount": 2,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": true,
     "sourceBranch": "fix/ads-budget-race",
     "title": "Stop two ad budget changes at once from ending in an unapproved raise",
-    "updatedAt": "2026-12-31T17:33:33Z",
+    "updatedAt": "2026-12-31T17:58:30Z",
     "mergedAt": null,
     "closedAt": null
   }
