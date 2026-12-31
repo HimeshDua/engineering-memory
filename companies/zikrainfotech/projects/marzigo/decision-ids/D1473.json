@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "D1473",
+  "title": "The wallet's owner sets the auto top-up line, amount and most to add in a month, and every save is kept with who and when",
+  "task": "AUTO-TOPUP-OWNER-RULE",
+  "branch": "feat/auto-topup-owner-rule",
+  "pr": null,
+  "status": "reserved",
+  "claimedAt": "2026-12-31T16:23:41+05:00",
+  "updatedAt": "2026-12-31T16:23:41+05:00"
+}

@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "D1476",
+  "title": "Auto top-up charges say they are unscheduled saved-card charges, with the Stripe package 23.4.0",
+  "task": "AUTO-TOPUP-OWNER-RULE",
+  "branch": "feat/auto-topup-owner-rule",
+  "pr": null,
+  "status": "reserved",
+  "claimedAt": "2026-12-31T16:23:41+05:00",
+  "updatedAt": "2026-12-31T16:23:41+05:00"
+}
