@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "D1489",
+  "title": "Zernio rules with a DM stay locked in code until Zernio can skip people the owner blocked",
+  "task": "MESSAGES-BASE",
+  "branch": "feat/zernio-rules-engine",
+  "pr": null,
+  "status": "reserved",
+  "claimedAt": "2026-12-31T18:50:50+05:00",
+  "updatedAt": "2026-12-31T18:50:50+05:00"
+}
