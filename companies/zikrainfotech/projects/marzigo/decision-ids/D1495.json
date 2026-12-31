@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "D1495",
+  "title": "The AI picks from answers the owner approved, and a draft is bound to the message it answers",
+  "task": "MESSAGES-BASE",
+  "branch": "feat/answer-drafts",
+  "pr": null,
+  "status": "reserved",
+  "claimedAt": "2026-12-31T18:51:41+05:00",
+  "updatedAt": "2026-12-31T18:51:41+05:00"
+}
