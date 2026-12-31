@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "D1497",
+  "title": "A saved weekly plan makes a draft each week, and nothing posts without that week's yes",
+  "task": "MESSAGES-BASE",
+  "branch": "feat/weekly-post-plan",
+  "pr": null,
+  "status": "reserved",
+  "claimedAt": "2026-12-31T18:51:58+05:00",
+  "updatedAt": "2026-12-31T18:51:58+05:00"
+}
