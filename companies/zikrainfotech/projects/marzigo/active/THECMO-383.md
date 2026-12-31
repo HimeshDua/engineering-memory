@@ -5,18 +5,29 @@
   "projectId": "marzigo",
   "taskId": "THECMO-383",
   "title": "Sticker character skill (suggested by Sami)",
-  "status": "in_progress",
+  "status": "change_open",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "main",
   "worktree": "/home/hems/Projects/marzigo",
   "claimId": "b8debe7f-e22a-4405-8bc2-c6ca364d7519",
   "startedAt": "2026-12-29T22:42:08.8350564+05:00",
-  "updatedAt": "2026-12-31T20:51:20.1684504+05:00",
+  "updatedAt": "2026-12-31T21:28:28.2788736+05:00",
   "completedAt": null,
   "fixCount": 3,
   "relatedTaskIds": [],
   "overlapDecision": "Matches are general words only (image, skill, character). No record, branch, worktree or open PR is about sticker characters: PR 919 is the first report, 921 the med spa page, 922 AI app sign-ins.",
-  "changeRequest": null
+  "changeRequest": {
+    "provider": "github",
+    "id": "947",
+    "url": "https://github.com/marzigo/marzigo/pull/947",
+    "state": "open",
+    "isDraft": false,
+    "sourceBranch": "feat/thecmo-383-template-pages",
+    "title": "THECMO-383: Templates pages on the website and in the app",
+    "updatedAt": "2026-12-31T16:27:09Z",
+    "mergedAt": null,
+    "closedAt": null
+  }
 }
 engineering-memory:metadata:end -->
 
@@ -67,6 +78,8 @@ Not established yet.
 - PR 944: all GitHub checks green (required check, Preview, MCP Inspector, e2e) and one Codex review at extra-high effort before the merge.
 - PR 946: two Codex reviews at extra-high effort found real problems (voices that overlap, late words that hide each other, a stamp before its ticket); all fixed except two written down as choices in D1479 and D1501. Videos looked at second by second with the default and the longest words. Sound not checked by ear.
 - PR 947: first extra-high review gave 12 points, 7 fixed and 5 left with a reason; a second review of the fixes is running. Not checked on a Preview yet.
+- PR 946: a third extra-high review found one mistake made by an earlier fix (the Sticker reel ticket lost its price while the next sheet slid in); fixed and seen in stills before and after. All GitHub checks were green on the merged version, end-to-end tests included.
+- PR 947: the second extra-high review found no must-fix problem; its 7 points about the pages are fixed. On its Preview, by eye: the list on phone and laptop in light and dark and on a wide screen, one template page, all eight videos and pictures, the captions, odd address spellings redirect to the normal one. The seven template end-to-end tests passed there. The page in the app was not looked at by eye.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -106,9 +119,59 @@ Not established yet.
 - 2026-12-31T20:12:06.8007990+05:00 — Sami shared a Sticker reel style file; Himesh asked on 2026-12-31 to turn all eight finished videos into templates, with a public page, a page in the app, reviews at extra-high effort and merges when green,PR 944 (draft): the video skill knows the eight templates by name and can break down an example video
 - 2026-12-31T20:51:09.5851565+05:00 — PR 944 merged at 20:37 PKT after all checks were green. It is not in a release yet.
 - 2026-12-31T20:51:20.1684504+05:00 — PR 946 (eight templates) and PR 947 (pages) are open drafts, both waiting for CI. Himesh said yes on 2026-12-31 to merging them one at a time once every check is green and the reviews are done. Production keeps the pages hidden until customers can make a template, which needs an owner yes on D865.
+- 2026-12-31T21:27:51.4939251+05:00 — PR 946 merged at 21:18. PR 947 now sits on main and waits for its last checks; Himesh asked to merge both when they are green.
+- 2026-12-31T21:27:53.6854218+05:00 — Next, not started: customers make a template on the server (needs a yes from Sami on D865 and Chromium in the server image), then open the pages in production. Sami has not given a verdict on the Sticker reel yet. Sound was not checked by ear.
+- 2026-12-31T21:28:28.2788736+05:00 — Change-request branch mismatch accepted: The record was claimed on main before the work had a branch; PRs 944 and 946 are merged and 947 is the last one.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
-Not created yet.
+## What changed
+
+People can look at the eight video templates and take one, on the website and in the app. THECMO-383, an idea from Khaja Samiuddin. **Production shows none of it yet:** a customer cannot make a template with Marzigo today, so `TEMPLATES_OPEN` in `packages/video-templates/src/gallery.ts` stays false. Local runs, Previews and staging show the pages (D1502).
+
+- **Website:** `/templates` lists all eight, and each one has its own page with the video, what to have ready and what can change.
+- **Signed out:** "Use this template" leads to sign-in and comes back to the same template. **Signed in:** the button is "Copy prompt" at once.
+- **The prompt is one line** and only names the template: `With Marzigo, make a video for my business from the "Arcade run" template.`
+- **App:** a new Templates page (`/app/templates`) with the picked template on top.
+- **Search:** title, description, canonical address, breadcrumb, FAQ and VideoObject data, a video sitemap, llms.txt lines and a sharing picture for each page. Search engines see them the day the templates open.
+- **Videos in Safari:** the Worker answers byte ranges for them.
+- **Captions** for every video, made from the template's own words and times when the site is built.
+- **A browser that refuses to copy** gives the line in a field, already selected.
+- **Clips on a phone** stop by themselves after 4.5 seconds.
+
+One list feeds the website, the app and the Worker, and a test compares it with the templates themselves: names, number and real lengths.
+
+Built on #946, which is merged.
+
+Two extra-high reviews looked at this: one at the whole change, one at the fixes. Five points stay as they are. Two are for the day the templates open (the upload date and some page text). The other three:
+
+- The app's own page file still loads in production, then sends people home.
+- The address in another spelling (`/%74emplates`) redirects to the normal one, where production answers 404. Checked on the Preview.
+- A video of at most 4.2 MB is read in full before a part of it is sent.
+
+## How to test
+
+On the Preview:
+1. Open `/templates`, pick a template, choose "Use this template" and sign in. You land on `/app/templates` with that template on top.
+2. Open `/templates` again while signed in: every button says "Copy prompt".
+
+`tests/templates/` covers both, with axe in light and dark at 375 and 1280 px.
+
+## Screenshots
+
+See the live pages on the Preview: https://pr-947.staging.marzigo.com/templates
+
+Looked at there by eye: the list at 375 and 1280 px in light and dark, and at 2340 px in dark; one template at 375 px in dark and at 1280 px in light and dark. The page in the app is covered by the end-to-end tests; nobody looked at it by eye on the Preview.
+
+## Follow-ups
+
+- When a customer can make a template: set `TEMPLATES_OPEN` to true, set the upload date in `apps/www/src/data/templates.ts`, and add the release note.
+
+No release note: nothing visible changed in production.
+
+## Spec questions
+
+None.
+
 <!-- engineering-memory:change-description:end -->
