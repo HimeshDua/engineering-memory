@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo",
   "claimId": "b8debe7f-e22a-4405-8bc2-c6ca364d7519",
   "startedAt": "2026-12-29T22:42:08.8350564+05:00",
-  "updatedAt": "2026-12-31T18:06:41.5267688+05:00",
+  "updatedAt": "2026-12-31T19:13:09.1517461+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -96,6 +96,7 @@ No fixes recorded yet.
 - 2026-12-31T17:05:57.7829753+05:00 — marzigo-video 1.5.0 has references/starting-points.md; Codex review found 8 issues and all were fixed; skill build check passes and 522 of 524 routing cases stay first, as before,Both public design pages updated with the login or one-line flow and with everything changeable
 - 2026-12-31T17:07:52.2286767+05:00 — Skill work is commit 5c1a56b98 on branch feat/thecmo-383-video-starting-points in worktree .worktrees/thecmo-383, not pushed; this record stays bound to the main folder because that folder is still active
 - 2026-12-31T18:06:37.4195130+05:00 — Opus and Fable reviewed the build plan again and both said build with changes. Part 1 is built and committed on feat/thecmo-383-video-templates in .worktrees/thecmo-383-build, not pushed: packages/video-templates makes a finished video from "94 days ago" and a business own words.,Checked by drawing on the laptop: 14.13 s video in about 26 to 35 s, -14.1 LUFS, sound within 0.3 dB of our finished ad, two drawings identical, longest and widest words stay on screen, failed runs leave no browser, folder or broken video. Two Codex reviews found real issues, all fixed or answered. Tests, typecheck and lint have not run: they wait for CI.
+- 2026-12-31T19:13:09.1517461+05:00 — Made one sample reel with the Sticker reel style file that Khaja Samiuddin shared (made-up dog groomer, 23 seconds) and published it on its own public Marzigo page at Himesh's request.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
