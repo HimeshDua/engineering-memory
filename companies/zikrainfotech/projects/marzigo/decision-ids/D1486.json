@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "D1486",
+  "title": "The weekly report sends itself on Monday, once per person",
+  "task": "MESSAGES-BASE",
+  "branch": "feat/weekly-report",
+  "pr": null,
+  "status": "reserved",
+  "claimedAt": "2026-12-31T18:50:33+05:00",
+  "updatedAt": "2026-12-31T18:50:33+05:00"
+}
