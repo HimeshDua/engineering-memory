@@ -6,21 +6,21 @@
 
 - Status: In Progress
 - Related tasks: None
-- Branch: `feat/thecmo-383-sticker-character`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/thecmo-383`
+- Branch: `main`
+- Worktree: `/home/hems/Projects/marzigo`
 - Change request: Not opened
 - Fixes recorded: 0
-- Updated: 2026-12-31T16:57:25.7624146+05:00
+- Updated: 2026-12-31T17:06:35.3283996+05:00
 
-## PAGE-VIDEO-SAVE-PATHS: Library videos play in pages saved by any route
+## AUTO-TOPUP-OWNER-RULE: Auto top-up part 2: the owner sets the rule (asked by Ansar)
 
 - Status: Change Open
 - Related tasks: None
-- Branch: `fix/page-video-every-save-path`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/page-video-save-paths`
-- Change request: github #939 (draft): https://github.com/marzigo/marzigo/pull/939
-- Fixes recorded: 4
-- Updated: 2026-12-31T16:48:09.9485743+05:00
+- Branch: `feat/auto-topup-owner-rule`
+- Worktree: `/home/hems/Projects/marzigo/.worktrees/auto-topup-owner-rule`
+- Change request: github #940 (draft): https://github.com/marzigo/marzigo/pull/940
+- Fixes recorded: 0
+- Updated: 2026-12-31T12:06:24Z
 
 ## AUTO-TOPUP-SAFE-CHARGING: Auto top-up part 1: safe charging (asked by Ansar)
 
@@ -30,7 +30,17 @@
 - Worktree: `/home/hems/Projects/marzigo/.worktrees/auto-topup-safe-charging`
 - Change request: github #938 (draft): https://github.com/marzigo/marzigo/pull/938
 - Fixes recorded: 0
-- Updated: 2026-12-31T11:36:00Z
+- Updated: 2026-12-31T12:06:24Z
+
+## PAGE-VIDEO-SAVE-PATHS: Library videos play in pages saved by any route
+
+- Status: Change Open
+- Related tasks: None
+- Branch: `fix/page-video-every-save-path`
+- Worktree: `/home/hems/Projects/marzigo/.worktrees/page-video-save-paths`
+- Change request: github #939 (draft): https://github.com/marzigo/marzigo/pull/939
+- Fixes recorded: 4
+- Updated: 2026-12-31T12:03:30Z
 
 ## ZERNIO-AD-ACCOUNTS: Marzigo opens the ad account (Google, Microsoft, LinkedIn, TikTok)
 
@@ -41,16 +51,6 @@
 - Change request: Not opened
 - Fixes recorded: 0
 - Updated: 2026-12-31T16:33:14.8453744+05:00
-
-## AUTO-TOPUP-OWNER-RULE: Auto top-up part 2: the owner sets the rule (asked by Ansar)
-
-- Status: In Progress
-- Related tasks: None
-- Branch: `feat/auto-topup-owner-rule`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/auto-topup-owner-rule`
-- Change request: Not opened
-- Fixes recorded: 0
-- Updated: 2026-12-31T16:02:06.1335069+05:00
 
 ## MARZIGO-CI-RUNNERS: Move Marzigo CI from Blacksmith to AWS runners
 

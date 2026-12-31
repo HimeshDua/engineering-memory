@@ -7,11 +7,11 @@
   "title": "Sticker character skill (suggested by Sami)",
   "status": "in_progress",
   "repositoryKey": "github.com/marzigo/marzigo",
-  "branch": "feat/thecmo-383-sticker-character",
-  "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-383",
+  "branch": "main",
+  "worktree": "/home/hems/Projects/marzigo",
   "claimId": "b8debe7f-e22a-4405-8bc2-c6ca364d7519",
   "startedAt": "2026-12-29T22:42:08.8350564+05:00",
-  "updatedAt": "2026-12-31T16:57:25.7624146+05:00",
+  "updatedAt": "2026-12-31T17:06:35.3283996+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Planned, not built: suggested by Khaja Samiuddin (Sami). An owner sends one photo and one outfit picture and gets a sticker character (real face, small cartoon body, white border) with several expressions for posts and videos.
+In progress, idea by Khaja Samiuddin (Sami): owners start a video from a named style or an example they like, and may change every part of it. The skill part is on its own branch, not pushed; the public templates page and plan are design previews, nothing is built in the product yet.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -42,6 +42,7 @@ Not established yet.
 - Proposed, not confirmed: name it Sticker character (marzigo-sticker-character). It has no name in Marzigo and a web search found no set name for the style.
 - Proposed, not confirmed: make one approved base sticker first, then every other expression and pose from that sticker, never from the photo again.
 - Proposed, not confirmed: the character comes first; a sticker story video style like the Dana ad is a later ticket.
+- D1477: a template, saved style or example video is a starting point; the owner may change every part at any time and the AI never argues (asked by Himesh, template idea by Sami),The templates page shows no recipe: sign in first, then one line with only the template name plus the form details (asked by Himesh)
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -90,6 +91,8 @@ No fixes recorded yet.
 - 2026-12-31T16:41:58.9342874+05:00 — Himesh wants videos edited on our server. The plan now covers template changes first, then editing any video on the same server with the edit plan format we already have. The owner has to replace D865 first.
 - 2026-12-31T16:54:20.0252552+05:00 — Himesh suggested reusing music, artwork and other parts across customers. The plan now has one shared shelf and shared voice lines, which brings 94 days ago to about 0.09 dollars a video.
 - 2026-12-31T16:57:25.7624146+05:00 — Himesh asked to lock the models, voices and settings of each template so it works with other names. The settings of all seven videos are saved as recipes, and the plan has a 20 business test before a template goes live.
+- 2026-12-31T16:59:31.7678491+05:00 — Task rebound: The ticket grew from the sticker skill to video templates; the old branch was never created
+- 2026-12-31T17:05:57.7829753+05:00 — marzigo-video 1.5.0 has references/starting-points.md; Codex review found 8 issues and all were fixed; skill build check passes and 522 of 524 routing cases stay first, as before,Both public design pages updated with the login or one-line flow and with everything changeable
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
