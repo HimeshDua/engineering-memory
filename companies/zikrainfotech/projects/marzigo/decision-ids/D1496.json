@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "D1496",
+  "title": "At night the AI may send one approved answer word for word, under a standing yes",
+  "task": "MESSAGES-BASE",
+  "branch": "feat/night-answers",
+  "pr": null,
+  "status": "reserved",
+  "claimedAt": "2026-12-31T18:51:50+05:00",
+  "updatedAt": "2026-12-31T18:51:50+05:00"
+}
