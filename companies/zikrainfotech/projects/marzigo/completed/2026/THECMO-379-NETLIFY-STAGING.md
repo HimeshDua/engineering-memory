@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-379-netlify-staging",
   "claimId": "f8e315af-f1ac-4156-b4c6-8cbe2683c9bd",
   "startedAt": "2026-12-31T19:59:21.7072223+05:00",
-  "updatedAt": "2026-12-31T15:19:52Z",
+  "updatedAt": "2026-12-31T20:49:35.7235861+05:00",
   "completedAt": "2026-12-31T15:19:52Z",
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Staging has the public client id of Marzigo's Netlify app, so an owner there can connect their own Netlify account.
+Connect Netlify is switched on in staging since 2026-12-31, so an owner there can connect their own Netlify account. No person has tested the sign-in yet, and production is still off.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -75,6 +75,7 @@ No fixes recorded yet.
 - 2026-12-31T20:00:42.7975386+05:00 — Himesh registered the staging Netlify app; Netlify accepts its client id and refuses a changed one,Draft PR 943 opened; production and Previews keep an empty client id,Owed: merge PR 943, then the staging check in docs/runbooks/netlify.md, then the production app
 - 2026-12-31T20:19:35.4217102+05:00 — Full CI green on 5dd238804: check, Preview, MCP Inspector and e2e; Himesh said to merge when green
 - 2026-12-31T15:19:52Z — Change request merged.
+- 2026-12-31T20:49:35.7235861+05:00 — Summary edited after the task closed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
