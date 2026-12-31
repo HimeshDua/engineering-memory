@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "D1491",
+  "title": "A Zernio DM rule and Marzigo's own automatic DMs never share an account",
+  "task": "MESSAGES-BASE",
+  "branch": "feat/zernio-rules-dms",
+  "pr": null,
+  "status": "reserved",
+  "claimedAt": "2026-12-31T18:51:07+05:00",
+  "updatedAt": "2026-12-31T18:51:07+05:00"
+}
