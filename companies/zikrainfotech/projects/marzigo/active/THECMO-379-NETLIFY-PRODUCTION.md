@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-379-netlify-production",
   "claimId": "b0bb13c1-bf3e-44c0-b75b-b42413658dc7",
   "startedAt": "2026-12-31T22:49:36.5405619+05:00",
-  "updatedAt": "2026-12-31T22:59:51.8637564+05:00",
+  "updatedAt": "2026-12-31T17:59:52Z",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": true,
     "sourceBranch": "chore/thecmo-379-netlify-production",
     "title": "THECMO-379: Turn on Connect Netlify in production",
-    "updatedAt": "2026-12-31T17:50:24Z",
+    "updatedAt": "2026-12-31T17:59:52Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -86,7 +86,7 @@ With its secret in the vault, an owner can connect their Netlify account in prod
 
 ## Before this merges
 
-1. The staging check passes: "Check it on staging first" in `docs/runbooks/netlify.md`. No person has connected Netlify on staging yet.
+1. Done: Himesh connected Netlify on staging on 2026-12-31 (step 1 of "Check it on staging first" in `docs/runbooks/netlify.md`).
 2. `NETLIFY_OAUTH_CLIENT_SECRET` is in the vault's `production` environment, the same way as staging: the value at `/`, and a reference in `/workers/app`. The vault sync removes a Worker secret that the vault does not hold.
 
 ## How to test
@@ -102,6 +102,7 @@ No tests were run locally; CI runs them.
 
 ## Follow-ups
 
+- Before the release: steps 2 to 6 of the staging check, on a test website with a private preview. Not done yet.
 - Connect one real Netlify account in production after the release.
 - Vercel is still not set up in any environment (`docs/runbooks/vercel.md`).
 
@@ -112,4 +113,5 @@ No tests were run locally; CI runs them.
 
 <!-- codesmith:autofix:disabled -->
 <!-- /codesmith:footer -->
+
 <!-- engineering-memory:change-description:end -->
