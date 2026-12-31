@@ -10,17 +10,17 @@
 - Worktree: `/home/hems/Projects/marzigo/.worktrees/thecmo-383`
 - Change request: Not opened
 - Fixes recorded: 0
-- Updated: 2026-12-31T16:41:58.9342874+05:00
+- Updated: 2026-12-31T16:54:20.0252552+05:00
 
 ## PAGE-VIDEO-SAVE-PATHS: Library videos play in pages saved by any route
 
-- Status: In Progress
+- Status: Change Open
 - Related tasks: None
 - Branch: `fix/page-video-every-save-path`
 - Worktree: `/home/hems/Projects/marzigo/.worktrees/page-video-save-paths`
-- Change request: Not opened
+- Change request: github #939 (draft): https://github.com/marzigo/marzigo/pull/939
 - Fixes recorded: 4
-- Updated: 2026-12-31T16:36:42.7320192+05:00
+- Updated: 2026-12-31T16:48:09.9485743+05:00
 
 ## AUTO-TOPUP-SAFE-CHARGING: Auto top-up part 1: safe charging (asked by Ansar)
 
