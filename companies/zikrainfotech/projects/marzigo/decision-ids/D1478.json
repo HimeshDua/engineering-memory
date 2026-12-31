@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "D1478",
+  "title": "Video templates draw with our own canvas pages and one timeline for picture and sound, without HyperFrames",
+  "task": "THECMO-383",
+  "branch": "feat/thecmo-383-video-templates",
+  "pr": null,
+  "status": "reserved",
+  "claimedAt": "2026-12-31T17:37:37+05:00",
+  "updatedAt": "2026-12-31T17:37:37+05:00"
+}

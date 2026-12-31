@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "D1479",
+  "title": "A template line grows its scene by set steps, and words that cannot fit are refused before anything is bought",
+  "task": "THECMO-383",
+  "branch": "feat/thecmo-383-video-templates",
+  "pr": null,
+  "status": "reserved",
+  "claimedAt": "2026-12-31T17:37:37+05:00",
+  "updatedAt": "2026-12-31T17:37:37+05:00"
+}
