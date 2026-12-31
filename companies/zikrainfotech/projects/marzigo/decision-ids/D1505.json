@@ -4,8 +4,8 @@
   "title": "An answer counts as sent only with a message id, and a busy network is tried again",
   "task": "ANSWER-BUGS",
   "branch": "fix/answer-bugs",
-  "pr": null,
+  "pr": 948,
   "status": "reserved",
   "claimedAt": "2026-12-31T20:51:27+05:00",
-  "updatedAt": "2026-12-31T20:51:27+05:00"
+  "updatedAt": "2026-12-31T21:36:36+05:00"
 }
