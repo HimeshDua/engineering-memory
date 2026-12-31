@@ -11,9 +11,9 @@
   "worktree": "/home/hems/Projects/marzigo",
   "claimId": "b8debe7f-e22a-4405-8bc2-c6ca364d7519",
   "startedAt": "2026-12-29T22:42:08.8350564+05:00",
-  "updatedAt": "2026-12-31T19:13:09.1517461+05:00",
+  "updatedAt": "2026-12-31T20:51:20.1684504+05:00",
   "completedAt": null,
-  "fixCount": 0,
+  "fixCount": 3,
   "relatedTaskIds": [],
   "overlapDecision": "Matches are general words only (image, skill, character). No record, branch, worktree or open PR is about sticker characters: PR 919 is the first report, 921 the med spa page, 922 AI app sign-ins.",
   "changeRequest": null
@@ -24,7 +24,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-In progress, idea by Khaja Samiuddin (Sami): owners start a video from a named style or an example they like, and may change every part of it. The skill part is on its own branch, not pushed; the public templates page and plan are design previews, nothing is built in the product yet.
+In progress, idea by Khaja Samiuddin (Sami): people pick a finished video style by name and their AI fills in their own business. The video skill already knows the eight templates and can start from an example video (PR 944, merged, not released). The templates themselves (PR 946) and the public and in-app Templates pages (PR 947) are open; customers cannot make a template yet, so production will not show the pages.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -44,16 +44,19 @@ Not established yet.
 - Proposed, not confirmed: the character comes first; a sticker story video style like the Dana ad is a later ticket.
 - D1477: a template, saved style or example video is a starting point; the owner may change every part at any time and the AI never argues (asked by Himesh, template idea by Sami),The templates page shows no recipe: sign in first, then one line with only the template name plus the form details (asked by Himesh)
 - D1478: templates draw with our own canvas pages and one timeline for picture and sound, without HyperFrames.,D1479: a scene grows by set steps for a longer line, and words that cannot fit are refused before a voice is bought.
+- D1478 and D1479: templates draw on our own canvas engine with one timeline for picture and sound; a longer line is read up to 15 percent faster, then its scene grows,D1500: a template may use pictures, its own fonts and shared looks (clay, pixel, moved pixels), all kept in the package,D1501: a customer template never shows Marzigo or Zeke; example words are a made-up business,D1502: one gallery list feeds the public Templates pages and the page in the app; signed-in people get the prompt at once; hidden in production until a customer can make a template
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
 <!-- engineering-memory:fixes:start -->
-No fixes recorded yet.
+1. PR 944 (merged 2026-12-31): the video skill starts from a named template or an example video, and the owner may change every part.
+2. PR 946 (open): packages/video-templates draws eight finished vertical videos from the words of a business; words that cannot fit are refused before a voice is bought.
+3. PR 947 (open, stacked on 946): a public Templates page with a page for each template, a Templates page in the app, Copy prompt at once for signed-in people, captions on every video, and data for search engines.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
 <!-- engineering-memory:affected:start -->
-- None recorded.
+- packages/video-templates, skills/marzigo-video, apps/www templates pages, apps/web templates page, apps/app templates route, docs/runbooks/video-templates.md
 <!-- engineering-memory:affected:end -->
 
 ## Verification performed
@@ -61,6 +64,9 @@ No fixes recorded yet.
 - Prompt test on staging (Juniper Street Bakery, one made-up person, one run each, 8 images, $0.38): the prompt from Sami at quality standard drew a cartoon face, and at quality best kept a real face with a half real body. A new prompt that says photo head and drawn body gave the Dana ad look at standard.
 - Same test: happy, shocked and relaxed were edited from the approved base sticker, and face, glasses, mole and outfit looked the same in all four by eye. Not tested yet: a photo of a real person, a photo with no outfit picture.
 - Second staging test (one new made-up person, no outfit picture, one run each, 5 images, $0.21): a general prompt that names no face features gave a photo head on a drawn body, and happy, shocked and relaxed edits kept the same face, earrings and outfit by eye. Flaw: one loose hair strand became a small spike in the border.
+- PR 944: all GitHub checks green (required check, Preview, MCP Inspector, e2e) and one Codex review at extra-high effort before the merge.
+- PR 946: two Codex reviews at extra-high effort found real problems (voices that overlap, late words that hide each other, a stamp before its ticket); all fixed except two written down as choices in D1479 and D1501. Videos looked at second by second with the default and the longest words. Sound not checked by ear.
+- PR 947: first extra-high review gave 12 points, 7 fixed and 5 left with a reason; a second review of the fixes is running. Not checked on a Preview yet.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -97,6 +103,9 @@ No fixes recorded yet.
 - 2026-12-31T17:07:52.2286767+05:00 — Skill work is commit 5c1a56b98 on branch feat/thecmo-383-video-starting-points in worktree .worktrees/thecmo-383, not pushed; this record stays bound to the main folder because that folder is still active
 - 2026-12-31T18:06:37.4195130+05:00 — Opus and Fable reviewed the build plan again and both said build with changes. Part 1 is built and committed on feat/thecmo-383-video-templates in .worktrees/thecmo-383-build, not pushed: packages/video-templates makes a finished video from "94 days ago" and a business own words.,Checked by drawing on the laptop: 14.13 s video in about 26 to 35 s, -14.1 LUFS, sound within 0.3 dB of our finished ad, two drawings identical, longest and widest words stay on screen, failed runs leave no browser, folder or broken video. Two Codex reviews found real issues, all fixed or answered. Tests, typecheck and lint have not run: they wait for CI.
 - 2026-12-31T19:13:09.1517461+05:00 — Made one sample reel with the Sticker reel style file that Khaja Samiuddin shared (made-up dog groomer, 23 seconds) and published it on its own public Marzigo page at Himesh's request.
+- 2026-12-31T20:12:06.8007990+05:00 — Sami shared a Sticker reel style file; Himesh asked on 2026-12-31 to turn all eight finished videos into templates, with a public page, a page in the app, reviews at extra-high effort and merges when green,PR 944 (draft): the video skill knows the eight templates by name and can break down an example video
+- 2026-12-31T20:51:09.5851565+05:00 — PR 944 merged at 20:37 PKT after all checks were green. It is not in a release yet.
+- 2026-12-31T20:51:20.1684504+05:00 — PR 946 (eight templates) and PR 947 (pages) are open drafts, both waiting for CI. Himesh said yes on 2026-12-31 to merging them one at a time once every check is green and the reviews are done. Production keeps the pages hidden until customers can make a template, which needs an owner yes on D865.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
