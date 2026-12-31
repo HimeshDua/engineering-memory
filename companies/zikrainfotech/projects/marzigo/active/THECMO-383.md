@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-383",
   "claimId": "b8debe7f-e22a-4405-8bc2-c6ca364d7519",
   "startedAt": "2026-12-29T22:42:08.8350564+05:00",
-  "updatedAt": "2026-12-31T16:06:42.1906471+05:00",
+  "updatedAt": "2026-12-31T16:41:58.9342874+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -87,6 +87,7 @@ No fixes recorded yet.
 - 2026-12-31T14:57:18.5438253+05:00 — All seven Marzigo videos are on one public page, each with a full-quality download. The older pages are unchanged.
 - 2026-12-31T15:30:38.8972449+05:00 — Made a clickable design of the public video templates page and a build plan, both private artifacts for review: a template is our drawing code with blanks, about 0.09 to 0.32 dollars a video. Drawing on our servers needs an owner yes (D865). Nothing built in the product yet.
 - 2026-12-31T16:06:42.1906471+05:00 — Codex reviewed the template plan twice and found real gaps. The plan now has a foundation for future templates (one engine, each template a folder), says what stays the same as the sample, and lets people change color, font, sounds or music later. Next is a yes for a staging trial with 94 days ago.
+- 2026-12-31T16:41:58.9342874+05:00 — Himesh wants videos edited on our server. The plan now covers template changes first, then editing any video on the same server with the edit plan format we already have. The owner has to replace D865 first.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
