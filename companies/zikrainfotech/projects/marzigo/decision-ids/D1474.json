@@ -4,8 +4,8 @@
   "title": "A wallet with a saved auto top-up rule gets its own signal at its own line, on save and once an hour",
   "task": "AUTO-TOPUP-OWNER-RULE",
   "branch": "feat/auto-topup-owner-rule",
-  "pr": null,
+  "pr": 940,
   "status": "reserved",
   "claimedAt": "2026-12-31T16:23:41+05:00",
-  "updatedAt": "2026-12-31T16:23:41+05:00"
+  "updatedAt": "2026-12-31T17:03:11+05:00"
 }
