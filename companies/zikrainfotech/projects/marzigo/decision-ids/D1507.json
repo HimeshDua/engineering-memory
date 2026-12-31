@@ -4,8 +4,8 @@
   "title": "Template clips play silent until a person turns the sound on, and the website keeps that choice; the menus name Templates only in builds that set PUBLIC_SHOW_TEMPLATES",
   "task": "THECMO-383",
   "branch": "feat/thecmo-383-template-pages",
-  "pr": null,
+  "pr": 947,
   "status": "reserved",
   "claimedAt": "2026-12-31T21:48:57+05:00",
-  "updatedAt": "2026-12-31T21:48:57+05:00"
+  "updatedAt": "2026-12-31T22:39:38+05:00"
 }
