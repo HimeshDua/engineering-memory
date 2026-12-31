@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo",
   "claimId": "b8debe7f-e22a-4405-8bc2-c6ca364d7519",
   "startedAt": "2026-12-29T22:42:08.8350564+05:00",
-  "updatedAt": "2026-12-31T17:07:52.2286767+05:00",
+  "updatedAt": "2026-12-31T18:06:41.5267688+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -43,6 +43,7 @@ Not established yet.
 - Proposed, not confirmed: make one approved base sticker first, then every other expression and pose from that sticker, never from the photo again.
 - Proposed, not confirmed: the character comes first; a sticker story video style like the Dana ad is a later ticket.
 - D1477: a template, saved style or example video is a starting point; the owner may change every part at any time and the AI never argues (asked by Himesh, template idea by Sami),The templates page shows no recipe: sign in first, then one line with only the template name plus the form details (asked by Himesh)
+- D1478: templates draw with our own canvas pages and one timeline for picture and sound, without HyperFrames.,D1479: a scene grows by set steps for a longer line, and words that cannot fit are refused before a voice is bought.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -94,6 +95,7 @@ No fixes recorded yet.
 - 2026-12-31T16:59:31.7678491+05:00 — Task rebound: The ticket grew from the sticker skill to video templates; the old branch was never created
 - 2026-12-31T17:05:57.7829753+05:00 — marzigo-video 1.5.0 has references/starting-points.md; Codex review found 8 issues and all were fixed; skill build check passes and 522 of 524 routing cases stay first, as before,Both public design pages updated with the login or one-line flow and with everything changeable
 - 2026-12-31T17:07:52.2286767+05:00 — Skill work is commit 5c1a56b98 on branch feat/thecmo-383-video-starting-points in worktree .worktrees/thecmo-383, not pushed; this record stays bound to the main folder because that folder is still active
+- 2026-12-31T18:06:37.4195130+05:00 — Opus and Fable reviewed the build plan again and both said build with changes. Part 1 is built and committed on feat/thecmo-383-video-templates in .worktrees/thecmo-383-build, not pushed: packages/video-templates makes a finished video from "94 days ago" and a business own words.,Checked by drawing on the laptop: 14.13 s video in about 26 to 35 s, -14.1 LUFS, sound within 0.3 dB of our finished ad, two drawings identical, longest and widest words stay on screen, failed runs leave no browser, folder or broken video. Two Codex reviews found real issues, all fixed or answered. Tests, typecheck and lint have not run: they wait for CI.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
