@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "D1492",
+  "title": "A keyword DM may answer a person who said stop only when they comment again and the rule was approved for it",
+  "task": "MESSAGES-BASE",
+  "branch": "feat/dm-after-stop",
+  "pr": null,
+  "status": "reserved",
+  "claimedAt": "2026-12-31T18:51:16+05:00",
+  "updatedAt": "2026-12-31T18:51:16+05:00"
+}
