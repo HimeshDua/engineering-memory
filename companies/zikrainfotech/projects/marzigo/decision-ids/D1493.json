@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "D1493",
+  "title": "One follow-up in a quiet chat, once per chat, the same day, and silence when unsure",
+  "task": "MESSAGES-BASE",
+  "branch": "feat/quiet-chat-follow-up",
+  "pr": null,
+  "status": "reserved",
+  "claimedAt": "2026-12-31T18:51:24+05:00",
+  "updatedAt": "2026-12-31T18:51:24+05:00"
+}
