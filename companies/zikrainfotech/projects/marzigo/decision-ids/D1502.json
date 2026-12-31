@@ -4,8 +4,8 @@
   "title": "One gallery list feeds the public Templates pages and the app's Templates page; signed-in people get the prompt at once; hidden in production until a template can be made",
   "task": "THECMO-383",
   "branch": "feat/thecmo-383-template-pages",
-  "pr": null,
+  "pr": 947,
   "status": "reserved",
   "claimedAt": "2026-12-31T19:51:52+05:00",
-  "updatedAt": "2026-12-31T19:51:52+05:00"
+  "updatedAt": "2026-12-31T20:28:05+05:00"
 }
