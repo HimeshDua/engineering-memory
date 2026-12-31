@@ -10,17 +10,7 @@
 - Worktree: `/home/hems/Projects/marzigo/.worktrees/zernio-ad-accounts`
 - Change request: github #941 (draft): https://github.com/marzigo/marzigo/pull/941
 - Fixes recorded: 4
-- Updated: 2026-12-31T17:44:32.8888072+05:00
-
-## UPLOAD-REFUSAL-RACE: Never lose an uploaded page when two passes finish it at once
-
-- Status: In Progress
-- Related tasks: None
-- Branch: `fix/upload-refusal-race`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/page-video-save-paths`
-- Change request: Not opened
-- Fixes recorded: 0
-- Updated: 2026-12-31T17:42:27.8055963+05:00
+- Updated: 2026-12-31T12:50:49Z
 
 ## AUTO-TOPUP-OWNER-RULE: Auto top-up part 2: the owner sets the rule (asked by Ansar)
 
@@ -29,18 +19,18 @@
 - Branch: `feat/auto-topup-owner-rule`
 - Worktree: `/home/hems/Projects/marzigo/.worktrees/auto-topup-owner-rule`
 - Change request: github #940 (draft): https://github.com/marzigo/marzigo/pull/940
-- Fixes recorded: 0
-- Updated: 2026-12-31T12:40:49Z
+- Fixes recorded: 4
+- Updated: 2026-12-31T12:50:35Z
 
-## AUTO-TOPUP-SAFE-CHARGING: Auto top-up part 1: safe charging (asked by Ansar)
+## UPLOAD-REFUSAL-RACE: Never lose an uploaded page when two passes finish it at once
 
 - Status: Change Open
 - Related tasks: None
-- Branch: `feat/auto-topup-safe-charging`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/auto-topup-safe-charging`
-- Change request: github #938 (open): https://github.com/marzigo/marzigo/pull/938
-- Fixes recorded: 0
-- Updated: 2026-12-31T12:39:17Z
+- Branch: `fix/upload-refusal-race`
+- Worktree: `/home/hems/Projects/marzigo/.worktrees/page-video-save-paths`
+- Change request: github #942 (draft): https://github.com/marzigo/marzigo/pull/942
+- Fixes recorded: 2
+- Updated: 2026-12-31T12:49:24Z
 
 ## THECMO-383: Sticker character skill (suggested by Sami)
 
