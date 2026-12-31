@@ -4,8 +4,8 @@
   "title": "Every way of saving a page puts its Library videos and pictures in, and publishing refuses a page that still names one",
   "task": "PAGE-VIDEO-SAVE-PATHS",
   "branch": "fix/page-video-every-save-path",
-  "pr": null,
+  "pr": 939,
   "status": "reserved",
   "claimedAt": "2026-12-31T16:23:18+05:00",
-  "updatedAt": "2026-12-31T16:23:18+05:00"
+  "updatedAt": "2026-12-31T16:43:10+05:00"
 }
