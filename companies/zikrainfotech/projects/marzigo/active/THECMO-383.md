@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-383",
   "claimId": "b8debe7f-e22a-4405-8bc2-c6ca364d7519",
   "startedAt": "2026-12-29T22:42:08.8350564+05:00",
-  "updatedAt": "2026-12-31T14:43:56.3839736+05:00",
+  "updatedAt": "2026-12-31T14:57:18.5438253+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -84,6 +84,7 @@ No fixes recorded yet.
 - 2026-12-31T14:35:16.1382496+05:00 — The moving words video was remade after review because it was too long and its message was weak. The new one is 13 seconds and opens with the question When did you last post. Not published.
 - 2026-12-31T14:39:19.0724295+05:00 — The 94 days video now has two different voices, one for the person who asks and one for the shop owner, after review found both sounded the same. It is 14 seconds. Not published.
 - 2026-12-31T14:43:56.3839736+05:00 — The tiny street video and the 94 days video are public on their own version 3 page, after a yes from Himesh. The version 1 and 2 pages are unchanged.
+- 2026-12-31T14:57:18.5438253+05:00 — All seven Marzigo videos are on one public page, each with a full-quality download. The older pages are unchanged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
