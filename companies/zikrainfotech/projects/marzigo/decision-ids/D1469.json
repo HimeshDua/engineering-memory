@@ -4,8 +4,8 @@
   "title": "Auto top-up looks up late tries at Stripe every five minutes, and staff close only what Stripe cannot show",
   "task": "AUTO-TOPUP-SAFE-CHARGING",
   "branch": "feat/auto-topup-safe-charging",
-  "pr": null,
+  "pr": 938,
   "status": "reserved",
   "claimedAt": "2026-12-31T16:03:54+05:00",
-  "updatedAt": "2026-12-31T16:03:54+05:00"
+  "updatedAt": "2026-12-31T16:36:20+05:00"
 }
