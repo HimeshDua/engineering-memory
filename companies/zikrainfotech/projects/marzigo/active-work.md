@@ -9,8 +9,8 @@
 - Branch: `feat/zernio-ad-accounts`
 - Worktree: `/home/hems/Projects/marzigo/.worktrees/zernio-ad-accounts`
 - Change request: github #941 (draft): https://github.com/marzigo/marzigo/pull/941
-- Fixes recorded: 4
-- Updated: 2026-12-31T13:19:38Z
+- Fixes recorded: 7
+- Updated: 2026-12-31T13:38:28Z
 
 ## THECMO-383: Sticker character skill (suggested by Sami)
 

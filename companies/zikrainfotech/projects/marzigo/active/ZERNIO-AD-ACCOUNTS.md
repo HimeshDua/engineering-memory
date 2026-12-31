@@ -11,9 +11,9 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/zernio-ad-accounts",
   "claimId": "3b2736c4-7e7c-4c43-bf00-379ca4141671",
   "startedAt": "2026-12-31T15:36:48.7386684+05:00",
-  "updatedAt": "2026-12-31T17:44:32.8888072+05:00",
+  "updatedAt": "2026-12-31T13:38:28Z",
   "completedAt": null,
-  "fixCount": 4,
+  "fixCount": 7,
   "relatedTaskIds": [],
   "overlapDecision": "Only keyword matches with finished Zernio, ads and Stripe tasks. None opens ad accounts through Zernio or holds ad money.",
   "changeRequest": {
@@ -24,7 +24,7 @@
     "isDraft": true,
     "sourceBranch": "feat/zernio-ad-accounts",
     "title": "Open an ad account for a business and pay for its ads with ad money",
-    "updatedAt": "2026-12-31T12:43:28Z",
+    "updatedAt": "2026-12-31T13:38:28Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -61,6 +61,9 @@ Not established yet.
 2. Second round, money: refunds look at Stripe before every send, late payment pages keep their place, partly lost disputes count (commit b91879045).
 3. Second round, guard: one sync at a time with its own token, unconfirmed limits do not count, unreachable accounts keep their share, late reports never win.
 4. Second round, access: an account is filed only from the business's own profile, a refused opening's login is protected, every change names its application.
+5. A Stripe 409 (the first request with this key still runs) is never a final refusal, so a refund waits and cannot be paid twice (commit 32b1b4c01).
+6. Papers for the review can be uploaded: Workers refuse redirect "error" in fetch, so the upload uses "manual" (commit eedc764b3).
+7. Ad account emails are on the list of platform emails, so they never use the email allowance or the wallet (commit eedc764b3).
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -70,7 +73,8 @@ Not established yet.
 
 ## Verification performed
 <!-- engineering-memory:verification:start -->
-- None performed yet.
+- PR 941 check job green on 6de86dd03 with main merged in: typecheck, lint, build, all tests, tool contracts and skill evals.
+- Not run yet: the e2e test and the Preview (they need the PR marked ready), a look at the page at 375 px, dark and axe, and a real account.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -79,6 +83,7 @@ Not established yet.
 - 2026-12-31T15:36:49.8475910+05:00 — Unplanned: not tied to a project goal
 - 2026-12-31T17:44:31.7210746+05:00 — Draft PR 941 opened. Both review rounds found real issues; the fixes of the second round were not reviewed again.
 - 2026-12-31T17:44:32.8888072+05:00 — PRs 938 and 940 take migrations 0115 and 0116 and merge first; managed_ads is generated again on top after that.
+- 2026-12-31T18:38:42.4990265+05:00 — PRs 938 and 940 merged into the branch; the migration is now 0117_managed_ads. The first full test run had 16 failures, all fixed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -112,7 +117,10 @@ Asked for by Himesh. Khaja Samiuddin decided on 2026-12-31 that Marzigo adds no 
 
 ## Checks
 - Reviewed twice by a second reviewer. The second round found 27 problems in money, spend limits and access. All are fixed, each with a test. Those last fixes were **not** reviewed again.
-- Tests, typecheck and lint were **not** run on the laptop. This draft's check job is their first run.
+- The check job is green on this branch with main merged in: typecheck, lint, build, every test, the tool contracts and the skill checks. Nothing was run on the laptop.
+- The first full run found 16 failing tests. Two were real mistakes in this change: papers for the review could never be uploaded, and the ad account emails were missing from the list of Marzigo's own free emails. One was a sentence on the page that broke the wording rules. All are fixed.
+- While merging PR 938: a refund that Stripe says is still being worked on (a 409) was read as refused, which could put the money back on the balance and also on the card. It now waits. It has its own test.
+- The e2e test has **not** run yet. It runs when this is marked ready.
 - The page has not been looked at yet at 375 px, in dark mode or with axe.
 - No real account was opened and no money moved.
 
@@ -121,7 +129,7 @@ Asked for by Himesh. Khaja Samiuddin decided on 2026-12-31 that Marzigo adds no 
 2. The e2e test in `tests/ad-accounts` answers the page's calls itself, so it shows the page as it is once the feature is on.
 3. Money, guard and opening: the tests in `packages/core/test/{ad-money,managed-ads}`, `apps/app/test/ads` and `apps/jobs/test/managed-ads.test.ts`, all against fakes.
 
-Migration: `0115_managed_ads` adds tables and one column. [PR 938](https://github.com/marzigo/marzigo/pull/938) also has a migration 0115 and changes the Stripe webhook, so the one that merges second makes its migration again.
+Migration: `0117_managed_ads` adds tables and one column. It was made again after [PR 938](https://github.com/marzigo/marzigo/pull/938) and [PR 940](https://github.com/marzigo/marzigo/pull/940) took 0115 and 0116.
 
 No release note: nobody can see this yet.
 
@@ -136,4 +144,5 @@ No release note: nobody can see this yet.
 
 <!-- codesmith:autofix:disabled -->
 <!-- /codesmith:footer -->
+
 <!-- engineering-memory:change-description:end -->
