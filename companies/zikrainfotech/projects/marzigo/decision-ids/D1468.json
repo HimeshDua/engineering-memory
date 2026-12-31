@@ -4,8 +4,8 @@
   "title": "Auto top-up charges a wallet once at a time: one open try, a second check right before the charge, and an unknown answer never frees it",
   "task": "AUTO-TOPUP-SAFE-CHARGING",
   "branch": "feat/auto-topup-safe-charging",
-  "pr": null,
+  "pr": 938,
   "status": "reserved",
   "claimedAt": "2026-12-31T16:03:46+05:00",
-  "updatedAt": "2026-12-31T16:03:46+05:00"
+  "updatedAt": "2026-12-31T16:36:16+05:00"
 }
