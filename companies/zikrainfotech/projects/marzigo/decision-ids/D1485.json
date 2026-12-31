@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "D1485",
+  "title": "One email tells the owner who waits, with counts only, at most every 4 hours and never at night",
+  "task": "MESSAGES-BASE",
+  "branch": "feat/who-waits-email",
+  "pr": null,
+  "status": "reserved",
+  "claimedAt": "2026-12-31T18:50:24+05:00",
+  "updatedAt": "2026-12-31T18:50:24+05:00"
+}
