@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "D1470",
+  "title": "Auto top-up pauses after card declines, and only a payment by hand ends the pause or replaces the saved card",
+  "task": "AUTO-TOPUP-SAFE-CHARGING",
+  "branch": "feat/auto-topup-safe-charging",
+  "pr": null,
+  "status": "reserved",
+  "claimedAt": "2026-12-31T16:04:02+05:00",
+  "updatedAt": "2026-12-31T16:04:02+05:00"
+}
