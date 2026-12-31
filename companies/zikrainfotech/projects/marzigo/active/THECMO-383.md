@@ -11,20 +11,20 @@
   "worktree": "/home/hems/Projects/marzigo",
   "claimId": "b8debe7f-e22a-4405-8bc2-c6ca364d7519",
   "startedAt": "2026-12-29T22:42:08.8350564+05:00",
-  "updatedAt": "2026-12-31T21:28:28.2788736+05:00",
+  "updatedAt": "2026-12-31T17:57:31Z",
   "completedAt": null,
-  "fixCount": 3,
+  "fixCount": 4,
   "relatedTaskIds": [],
   "overlapDecision": "Matches are general words only (image, skill, character). No record, branch, worktree or open PR is about sticker characters: PR 919 is the first report, 921 the med spa page, 922 AI app sign-ins.",
   "changeRequest": {
     "provider": "github",
-    "id": "947",
-    "url": "https://github.com/marzigo/marzigo/pull/947",
-    "state": "open",
-    "isDraft": false,
-    "sourceBranch": "feat/thecmo-383-template-pages",
-    "title": "THECMO-383: Templates pages on the website and in the app",
-    "updatedAt": "2026-12-31T16:27:09Z",
+    "id": "951",
+    "url": "https://github.com/marzigo/marzigo/pull/951",
+    "state": "draft",
+    "isDraft": true,
+    "sourceBranch": "feat/thecmo-383-video-player",
+    "title": "THECMO-383: One bar for the big template video: pause, slider, sound",
+    "updatedAt": "2026-12-31T17:57:31Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-In progress, idea by Khaja Samiuddin (Sami): people pick a finished video style by name and their AI fills in their own business. The video skill already knows the eight templates and can start from an example video (PR 944, merged, not released). The templates themselves (PR 946) and the public and in-app Templates pages (PR 947) are open; customers cannot make a template yet, so production will not show the pages.
+In progress, idea by Khaja Samiuddin (Sami): people pick a finished video style by name and their AI fills in their own business. Merged, not released: the video skill knows the templates and can start from an example video (PR 944), eight templates (PR 946), and the public and in-app Templates pages with a sound button on every video (PR 947). Open: the big video gets one bar with pause, a slider and the sound (PR 951). Customers cannot make a template yet, so production hides the pages.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -56,6 +56,8 @@ Not established yet.
 - D1477: a template, saved style or example video is a starting point; the owner may change every part at any time and the AI never argues (asked by Himesh, template idea by Sami),The templates page shows no recipe: sign in first, then one line with only the template name plus the form details (asked by Himesh)
 - D1478: templates draw with our own canvas pages and one timeline for picture and sound, without HyperFrames.,D1479: a scene grows by set steps for a longer line, and words that cannot fit are refused before a voice is bought.
 - D1478 and D1479: templates draw on our own canvas engine with one timeline for picture and sound; a longer line is read up to 15 percent faster, then its scene grows,D1500: a template may use pictures, its own fonts and shared looks (clay, pixel, moved pixels), all kept in the package,D1501: a customer template never shows Marzigo or Zeke; example words are a made-up business,D1502: one gallery list feeds the public Templates pages and the page in the app; signed-in people get the prompt at once; hidden in production until a customer can make a template
+- D1507: a speaker button on each template clip turns its sound on, and the choice is kept for the next clip; Templates has its own link in the top menu wherever the pages are shown (both asked by Himesh)
+- D1509: the big video of a template has one bar of our own with pause, a slider and the sound, and nothing else; what a person presses wins over the mouse.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
@@ -63,6 +65,7 @@ Not established yet.
 1. PR 944 (merged 2026-12-31): the video skill starts from a named template or an example video, and the owner may change every part.
 2. PR 946 (open): packages/video-templates draws eight finished vertical videos from the words of a business; words that cannot fit are refused before a voice is bought.
 3. PR 947 (open, stacked on 946): a public Templates page with a page for each template, a Templates page in the app, Copy prompt at once for signed-in people, captions on every video, and data for search engines.
+4. PR 951 (open): the big video of a template plays under the mouse and has one bar in place of the browser controls: pause, a slider and the sound (asked by Himesh). The website and the app share it.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -80,6 +83,9 @@ Not established yet.
 - PR 947: first extra-high review gave 12 points, 7 fixed and 5 left with a reason; a second review of the fixes is running. Not checked on a Preview yet.
 - PR 946: a third extra-high review found one mistake made by an earlier fix (the Sticker reel ticket lost its price while the next sheet slid in); fixed and seen in stills before and after. All GitHub checks were green on the merged version, end-to-end tests included.
 - PR 947: the second extra-high review found no must-fix problem; its 7 points about the pages are fixed. On its Preview, by eye: the list on phone and laptop in light and dark and on a wide screen, one template page, all eight videos and pictures, the captions, odd address spellings redirect to the normal one. The seven template end-to-end tests passed there. The page in the app was not looked at by eye.
+- PR 947, sound button and menu link: four extra-high Codex reviews, all points fixed. 58 cases of the real clip player pass in a headless browser (mouse, keyboard, touch, refused sound, films, screen edges). On the Preview, by eye at 1280, 1024 and 375 px in light: the menu link, the speaker, sound kept on the next clip. Not checked by ear.
+- PR 951: two extra-high Codex reviews were planned; the first found four real points (video menu of the browser, a held slider, the phone menu over a playing video, two type errors in a test), all fixed.
+- PR 951: 100 cases of the real player pass in headless Chromium (mouse, drag, keyboard, touch, less motion, refused sound). No unit, type or lint check ran on the laptop; CI runs them.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -122,56 +128,47 @@ Not established yet.
 - 2026-12-31T21:27:51.4939251+05:00 — PR 946 merged at 21:18. PR 947 now sits on main and waits for its last checks; Himesh asked to merge both when they are green.
 - 2026-12-31T21:27:53.6854218+05:00 — Next, not started: customers make a template on the server (needs a yes from Sami on D865 and Chromium in the server image), then open the pages in production. Sami has not given a verdict on the Sticker reel yet. Sound was not checked by ear.
 - 2026-12-31T21:28:28.2788736+05:00 — Change-request branch mismatch accepted: The record was claimed on main before the work had a branch; PRs 944 and 946 are merged and 947 is the last one.
+- 2026-12-31T22:29:35.0097440+05:00 — Himesh asked to merge PR 947 as soon as it is green, then to improve the video player in a new PR on top of it.
+- 2026-12-31T22:40:04.0773648+05:00 — PR 947 merged at 22:39 with every check green, end-to-end tests included. Not released; production hides the pages.
+- 2026-12-31T22:41:27.9328434+05:00 — Change-request branch mismatch accepted: One task with several pull requests: 944, 946 and 947 are merged, 951 is the video player on its own branch
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
 ## What changed
 
-People can look at the eight video templates and take one, on the website and in the app. THECMO-383, an idea from Khaja Samiuddin. **Production shows none of it yet:** a customer cannot make a template with Marzigo today, so `TEMPLATES_OPEN` in `packages/video-templates/src/gallery.ts` stays false. Local runs, Previews and staging show the pages (D1502).
+The big video on a template's page, and on top of the app's Templates page, no longer shows the browser's own controls.
 
-- **Website:** `/templates` lists all eight, and each one has its own page with the video, what to have ready and what can change.
-- **Signed out:** "Use this template" leads to sign-in and comes back to the same template. **Signed in:** the button is "Copy prompt" at once.
-- **The prompt is one line** and only names the template: `With Marzigo, make a video for my business from the "Arcade run" template.`
-- **App:** a new Templates page (`/app/templates`) with the picked template on top.
-- **Search:** title, description, canonical address, breadcrumb, FAQ and VideoObject data, a video sitemap, llms.txt lines and a sharing picture for each page. Search engines see them the day the templates open.
-- **Videos in Safari:** the Worker answers byte ranges for them.
-- **Captions** for every video, made from the template's own words and times when the site is built.
-- **A browser that refuses to copy** gives the line in a field, already selected.
-- **Clips on a phone** stop by themselves after 4.5 seconds.
+- It plays while the mouse is on it.
+- One slim bar comes up with three things: pause or resume, a slider to move through the video, and the sound.
+- The sound choice is the same one the small videos use, so it is kept everywhere.
+- Paused by hand, it stays paused when the mouse comes back. Started by hand, it plays on when the mouse leaves.
+- On a phone the bar is always there. The video starts silent, and a tap gives sound.
+- With "less motion" on, nothing starts by itself, and the buttons still work.
 
-One list feeds the website, the app and the Worker, and a test compares it with the templates themselves: names, number and real lengths.
+The website and the app share one player and one look (`clip.ts` and `controls.css` in `packages/video-templates`, D1509). Production still shows none of these pages (D1502).
 
-Built on #946, which is merged.
-
-Two extra-high reviews looked at this: one at the whole change, one at the fixes. Five points stay as they are. Two are for the day the templates open (the upload date and some page text). The other three:
-
-- The app's own page file still loads in production, then sends people home.
-- The address in another spelling (`/%74emplates`) redirects to the normal one, where production answers 404. Checked on the Preview.
-- A video of at most 4.2 MB is read in full before a part of it is sent.
+Gone with the browser's controls: full screen and the captions menu. The videos draw the spoken words in the picture, and the captions file stays.
 
 ## How to test
 
-On the Preview:
-1. Open `/templates`, pick a template, choose "Use this template" and sign in. You land on `/app/templates` with that template on top.
-2. Open `/templates` again while signed in: every button says "Copy prompt".
+1. Open `/templates/clay-neck` on the Preview and move the mouse over the big video. It plays, and the bar shows.
+2. Press the speaker, then drag the slider. The picture follows your hand, and the video goes on when you let go.
+3. Press pause, move the mouse away and back. It stays paused.
+4. On a phone, tap pause, play and the speaker.
+5. In the app, open `/app/templates?use=clay-neck` and do the same.
 
-`tests/templates/` covers both, with axe in light and dark at 375 and 1280 px.
+## Checks
 
-## Screenshots
+- `tests/templates/templates.e2e.ts` has a new test for the bar on the website, and the app test uses it too.
+- 115 cases of the real player pass in a headless browser: mouse, drag, keyboard, touch, less motion, refused sound, the browser's own video menu, open menus.
 
-See the live pages on the Preview: https://pr-947.staging.marzigo.com/templates
-
-Looked at there by eye: the list at 375 and 1280 px in light and dark, and at 2340 px in dark; one template at 375 px in dark and at 1280 px in light and dark. The page in the app is covered by the end-to-end tests; nobody looked at it by eye on the Preview.
+- Three extra-high reviews. Every point is fixed but one: a pause from the browser's own menu is forgotten when the mouse leaves within the same few milliseconds.
 
 ## Follow-ups
 
-- When a customer can make a template: set `TEMPLATES_OPEN` to true, set the upload date in `apps/www/src/data/templates.ts`, and add the release note.
-
-No release note: nothing visible changed in production.
-
-## Spec questions
-
 None.
+
+No release note: production does not show these pages yet.
 
 <!-- engineering-memory:change-description:end -->
