@@ -22,16 +22,6 @@
 - Fixes recorded: 4
 - Updated: 2026-12-31T13:05:13Z
 
-## UPLOAD-REFUSAL-RACE: Never lose an uploaded page when two passes finish it at once
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `fix/upload-refusal-race`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/page-video-save-paths`
-- Change request: github #942 (open): https://github.com/marzigo/marzigo/pull/942
-- Fixes recorded: 2
-- Updated: 2026-12-31T13:04:01Z
-
 ## ZERNIO-AD-ACCOUNTS: Marzigo opens the ad account (Google, Microsoft, LinkedIn, TikTok)
 
 - Status: Change Open
