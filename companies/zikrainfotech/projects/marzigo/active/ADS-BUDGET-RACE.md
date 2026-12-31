@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/ads-budget-race",
   "claimId": "58e7cc74-2c56-40f2-bb6a-170d37602586",
   "startedAt": "2026-12-31T21:23:03.9460048+05:00",
-  "updatedAt": "2026-12-31T22:00:38.9290028+05:00",
+  "updatedAt": "2026-12-31T22:48:01.9715737+05:00",
   "completedAt": null,
   "fixCount": 2,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": true,
     "sourceBranch": "fix/ads-budget-race",
     "title": "Stop two ad budget changes at once from ending in an unapproved raise",
-    "updatedAt": "2026-12-31T17:00:15Z",
+    "updatedAt": "2026-12-31T17:33:33Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -74,6 +74,7 @@ ads.budget compared the new amount with the live budget once, when the call's ar
 - Three read-only Codex reviews. The first two found real issues (budget type not pinned, test hangs, wording), fixed. The last found no code bug, only test cleanup and one sentence, fixed after it.
 - No tests, typecheck or lint were run on the laptop. The race tests run for the first time in CI.
 - decision-ids check passed for D1506.
+- CI on 9293669ab: typecheck and lint passed, and all race tests passed on their first run (ads.test.ts, budget-turn.test.ts). One new ChatGPT ads test failed because its faked failure hit the campaign lookup; fixed in f46e23646, CI running.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
