@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/zernio-ad-accounts",
   "claimId": "3b2736c4-7e7c-4c43-bf00-379ca4141671",
   "startedAt": "2026-12-31T15:36:48.7386684+05:00",
-  "updatedAt": "2026-12-31T13:38:28Z",
+  "updatedAt": "2026-12-31T14:47:44Z",
   "completedAt": null,
   "fixCount": 7,
   "relatedTaskIds": [],
@@ -20,11 +20,11 @@
     "provider": "github",
     "id": "941",
     "url": "https://github.com/marzigo/marzigo/pull/941",
-    "state": "draft",
-    "isDraft": true,
+    "state": "open",
+    "isDraft": false,
     "sourceBranch": "feat/zernio-ad-accounts",
     "title": "Open an ad account for a business and pay for its ads with ad money",
-    "updatedAt": "2026-12-31T13:38:28Z",
+    "updatedAt": "2026-12-31T14:47:44Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -75,6 +75,8 @@ Not established yet.
 <!-- engineering-memory:verification:start -->
 - PR 941 check job green on 6de86dd03 with main merged in: typecheck, lint, build, all tests, tool contracts and skill evals.
 - Not run yet: the e2e test and the Preview (they need the PR marked ready), a look at the page at 375 px, dark and axe, and a real account.
+- PR 941 ready run green on 6de86dd03: check, Preview, MCP Inspector and e2e (587 passed, 84 skipped). The four ad accounts page tests pass, with 375 px, light, dark and axe.
+- Still not done: a person looking at the page, a second review of the last fixes, and a real account.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -84,6 +86,7 @@ Not established yet.
 - 2026-12-31T17:44:31.7210746+05:00 — Draft PR 941 opened. Both review rounds found real issues; the fixes of the second round were not reviewed again.
 - 2026-12-31T17:44:32.8888072+05:00 — PRs 938 and 940 take migrations 0115 and 0116 and merge first; managed_ads is generated again on top after that.
 - 2026-12-31T18:38:42.4990265+05:00 — PRs 938 and 940 merged into the branch; the migration is now 0117_managed_ads. The first full test run had 16 failures, all fixed.
+- 2026-12-31T19:47:58.7661811+05:00 — PR 941 marked ready for review on the owner's word. It stays one PR: the owner said no to splitting it.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -120,8 +123,8 @@ Asked for by Himesh. Khaja Samiuddin decided on 2026-12-31 that Marzigo adds no 
 - The check job is green on this branch with main merged in: typecheck, lint, build, every test, the tool contracts and the skill checks. Nothing was run on the laptop.
 - The first full run found 16 failing tests. Two were real mistakes in this change: papers for the review could never be uploaded, and the ad account emails were missing from the list of Marzigo's own free emails. One was a sentence on the page that broke the wording rules. All are fixed.
 - While merging PR 938: a refund that Stripe says is still being worked on (a 409) was read as refused, which could put the money back on the balance and also on the card. It now waits. It has its own test.
-- The e2e test has **not** run yet. It runs when this is marked ready.
-- The page has not been looked at yet at 375 px, in dark mode or with axe.
+- The Preview, the MCP Inspector and e2e are green too. The four tests of this page pass: the feature off, the first visit, a pause and a payment, and the fit at 375 px in light and dark with no serious axe issue.
+- Those e2e tests answer the page's calls themselves. No person has looked at the page yet.
 - No real account was opened and no money moved.
 
 ## How to test
