@@ -11,9 +11,9 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/zernio-ad-accounts",
   "claimId": "3b2736c4-7e7c-4c43-bf00-379ca4141671",
   "startedAt": "2026-12-31T15:36:48.7386684+05:00",
-  "updatedAt": "2026-12-31T14:47:44Z",
+  "updatedAt": "2026-12-31T16:11:10Z",
   "completedAt": null,
-  "fixCount": 7,
+  "fixCount": 12,
   "relatedTaskIds": [],
   "overlapDecision": "Only keyword matches with finished Zernio, ads and Stripe tasks. None opens ad accounts through Zernio or holds ad money.",
   "changeRequest": {
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/zernio-ad-accounts",
     "title": "Open an ad account for a business and pay for its ads with ad money",
-    "updatedAt": "2026-12-31T14:47:44Z",
+    "updatedAt": "2026-12-31T16:11:10Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -64,6 +64,11 @@ Not established yet.
 5. A Stripe 409 (the first request with this key still runs) is never a final refusal, so a refund waits and cannot be paid twice (commit 32b1b4c01).
 6. Papers for the review can be uploaded: Workers refuse redirect "error" in fetch, so the upload uses "manual" (commit eedc764b3).
 7. Ad account emails are on the list of platform emails, so they never use the email allowance or the wallet (commit eedc764b3).
+8. Third review, spend guard: spend a month or a closed account still had on the way stays reserved (new columns counted_at and carried_micro), a held day with no charge yet is put on file, and the team hears when the guard cannot reach every business.
+9. Third review, access: an account moved to another profile or application at the provider is never written to, a yes for one application opens no account under another one, and a raw reply never shows the legal name of an opened account.
+10. Third review, openings: an opening whose answer got lost waits one day before the owner can ask again, and the team hears after 30 minutes.
+11. Third review, refunds: the job looks for the other refunds of the business at Stripe first, so one payment is not paid back twice.
+12. Migration 0118_managed_ads_carried is separate from 0117, because the shared Preview database had already run 0117.
 <!-- engineering-memory:fixes:end -->
 
 ## Affected behavior and files
@@ -77,6 +82,9 @@ Not established yet.
 - Not run yet: the e2e test and the Preview (they need the PR marked ready), a look at the page at 375 px, dark and axe, and a real account.
 - PR 941 ready run green on 6de86dd03: check, Preview, MCP Inspector and e2e (587 passed, 84 skipped). The four ad accounts page tests pass, with 375 px, light, dark and axe.
 - Still not done: a person looking at the page, a second review of the last fixes, and a real account.
+- Third independent review of PR 941 found 24 problems: 7 in money, 17 in the guard and access. 23 are fixed with tests. The last one, two budget cuts at the same moment that end as an unsigned raise, was already on main and gets its own change. The last fixes were not reviewed again.
+- PR 941 run 52991469528 green on 1349b1979 after the third review: typecheck, lint, build, contracts, skill checks and 17,695 tests (22 skipped), then Preview, MCP Inspector and e2e.
+- Not done: a person looking at the page, a real account, a second review of the last fixes.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -87,6 +95,8 @@ Not established yet.
 - 2026-12-31T17:44:32.8888072+05:00 — PRs 938 and 940 take migrations 0115 and 0116 and merge first; managed_ads is generated again on top after that.
 - 2026-12-31T18:38:42.4990265+05:00 — PRs 938 and 940 merged into the branch; the migration is now 0117_managed_ads. The first full test run had 16 failures, all fixed.
 - 2026-12-31T19:47:58.7661811+05:00 — PR 941 marked ready for review on the owner's word. It stays one PR: the owner said no to splitting it.
+- 2026-12-31T21:11:18.2814743+05:00 — The owner asked to run the review, fix what it finds, merge PR 941 when green and update this record.
+- 2026-12-31T21:11:20.3967649+05:00 — Open before it is switched on: the team decides on the shared balance, a lawyer reads the ad money terms, four Stripe events and the new ads events are added to the live webhooks, and one small Google test with our own business.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -110,6 +120,8 @@ Asked for by Himesh. Khaja Samiuddin decided on 2026-12-31 that Marzigo adds no 
 - Marzigo pays the card costs, about $3.20 on a $100 payment.
 - A refund made in Stripe's dashboard in the same second as one from the page can pay the money back twice. The runbook says never to do that.
 - The provider counts a month from the 1st in UTC. Until the guard's next run, 15 minutes at most, last month's limit applies to the new month, and what the old month's last hours cost is not known until the report has it.
+- An opening whose answer got lost blocks a second try on that network for up to one day. The team hears about it after half an hour.
+- Not checked with Stripe: whether it allows a refund of a disputed payment that was partly lost.
 - Production only: staging shares the same provider account, so an account opened there would spend real money.
 
 ## Before it is switched on
@@ -119,8 +131,9 @@ Asked for by Himesh. Khaja Samiuddin decided on 2026-12-31 that Marzigo adds no 
 - [ ] One small Google test with our own business.
 
 ## Checks
-- Reviewed twice by a second reviewer. The second round found 27 problems in money, spend limits and access. All are fixed, each with a test. Those last fixes were **not** reviewed again.
-- The check job is green on this branch with main merged in: typecheck, lint, build, every test, the tool contracts and the skill checks. Nothing was run on the laptop.
+- Reviewed three times by a second reviewer. The second round found 27 problems and the third found 24, in money, spend limits and access. All are fixed but one, which is already on `main` (see Follow-ups). The last fixes were **not** reviewed again.
+- The third round changed the most in these places: what a month or a closed account still had on the way stays reserved, an account that was moved at the provider is never written to, a yes for one application opens nothing under another one, and a refund first looks for the business's other refunds at Stripe.
+- The check job is green on this branch with main merged in: typecheck, lint, build, every test, the tool contracts and the skill checks. No test was run on the laptop.
 - The first full run found 16 failing tests. Two were real mistakes in this change: papers for the review could never be uploaded, and the ad account emails were missing from the list of Marzigo's own free emails. One was a sentence on the page that broke the wording rules. All are fixed.
 - While merging PR 938: a refund that Stripe says is still being worked on (a 409) was read as refused, which could put the money back on the balance and also on the card. It now waits. It has its own test.
 - The Preview, the MCP Inspector and e2e are green too. The four tests of this page pass: the feature off, the first visit, a pause and a payment, and the fit at 375 px in light and dark with no serious axe issue.
@@ -132,11 +145,12 @@ Asked for by Himesh. Khaja Samiuddin decided on 2026-12-31 that Marzigo adds no 
 2. The e2e test in `tests/ad-accounts` answers the page's calls itself, so it shows the page as it is once the feature is on.
 3. Money, guard and opening: the tests in `packages/core/test/{ad-money,managed-ads}`, `apps/app/test/ads` and `apps/jobs/test/managed-ads.test.ts`, all against fakes.
 
-Migration: `0117_managed_ads` adds tables and one column. It was made again after [PR 938](https://github.com/marzigo/marzigo/pull/938) and [PR 940](https://github.com/marzigo/marzigo/pull/940) took 0115 and 0116.
+Migrations: `0117_managed_ads` adds tables and one column. `0118_managed_ads_carried` adds two more columns. It is separate because the shared Preview database had already run 0117.
 
 No release note: nobody can see this yet.
 
 ## Follow-ups
+- Already on `main`: two budget cuts for one campaign at the same moment can end as a raise nobody signed. It gets its own change.
 - Pictures of the page.
 - A link to the page in the sidebar. Today it is reached from Connections.
 
