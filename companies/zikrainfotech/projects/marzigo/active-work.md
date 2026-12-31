@@ -10,7 +10,7 @@
 - Worktree: `/home/hems/Projects/marzigo/.worktrees/thecmo-379-netlify-production`
 - Change request: github #952 (draft): https://github.com/marzigo/marzigo/pull/952
 - Fixes recorded: 0
-- Updated: 2026-12-31T22:59:51.8637564+05:00
+- Updated: 2026-12-31T17:59:52Z
 
 ## ADS-BUDGET-RACE: Two ad budget changes at the same moment never end in an unapproved raise
 
@@ -20,7 +20,7 @@
 - Worktree: `/home/hems/Projects/marzigo/.worktrees/ads-budget-race`
 - Change request: github #949 (draft): https://github.com/marzigo/marzigo/pull/949
 - Fixes recorded: 2
-- Updated: 2026-12-31T17:47:51Z
+- Updated: 2026-12-31T17:58:30Z
 
 ## THECMO-383: Sticker character skill (suggested by Sami)
 
@@ -30,17 +30,7 @@
 - Worktree: `/home/hems/Projects/marzigo`
 - Change request: github #951 (draft): https://github.com/marzigo/marzigo/pull/951
 - Fixes recorded: 4
-- Updated: 2026-12-31T17:44:23Z
-
-## ANSWER-BUGS: Fix six mistakes in automatic comment answers and DMs
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `fix/answer-bugs`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/answer-bugs`
-- Change request: github #948 (draft): https://github.com/marzigo/marzigo/pull/948
-- Fixes recorded: 1
-- Updated: 2026-12-31T22:41:42.0903013+05:00
+- Updated: 2026-12-31T17:57:31Z
 
 ## THECMO-387: Designed emails for every business, without Plunk
 

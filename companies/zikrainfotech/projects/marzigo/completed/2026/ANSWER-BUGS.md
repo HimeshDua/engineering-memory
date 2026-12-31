@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "ANSWER-BUGS",
   "title": "Fix six mistakes in automatic comment answers and DMs",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "fix/answer-bugs",
   "worktree": "/home/hems/Projects/marzigo/.worktrees/answer-bugs",
   "claimId": "2242e0d9-9c05-472c-9b53-34ffa9822444",
   "startedAt": "2026-12-31T20:51:17.0283950+05:00",
-  "updatedAt": "2026-12-31T22:41:42.0903013+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-31T18:04:58Z",
+  "completedAt": "2026-12-31T18:04:58Z",
   "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "PR 941 opens ad accounts; its only shared file is apps/app/src/zernio/deps.ts, which this task does not change. Historical records are finished work.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "948",
     "url": "https://github.com/marzigo/marzigo/pull/948",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "fix/answer-bugs",
     "title": "Fix lost, doubled and unwanted automatic answers to comments and messages",
-    "updatedAt": "2026-12-31T17:26:35Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-31T18:05:00Z",
+    "mergedAt": "2026-12-31T18:04:58Z",
+    "closedAt": "2026-12-31T18:04:58Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -79,6 +79,8 @@ Not established yet.
 - 2026-12-31T22:12:26.1728347+05:00 — Fifth Astra xhigh check found real issues: 5 tiny points, all fixed. CI passed in full on bcbd3caec. The 5 fixes are pushed as 906773c55; its CI run and a closing check are running.
 - 2026-12-31T22:26:43.3822232+05:00 — Sixth Astra xhigh check: no P1, 2 small stop word points and 2 rare cases, all fixed. Seventh check of the last commit 1ae54cd20: Ready. CI passed on 906773c55; the run for 1ae54cd20 is going.
 - 2026-12-31T22:41:42.0903013+05:00 — CI passed on the final commit 1ae54cd20. PR 948 is a green draft; it waits for Himesh to say ready and merge.
+- 2026-12-31T23:04:52.1931388+05:00 — Himesh said merge when green. Main tests, Preview, MCP Inspector and e2e all passed on 1ae54cd20. Merging PR 948 with a merge commit; not released yet.
+- 2026-12-31T18:04:58Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
