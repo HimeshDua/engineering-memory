@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-379-netlify-production",
   "claimId": "b0bb13c1-bf3e-44c0-b75b-b42413658dc7",
   "startedAt": "2026-12-31T22:49:36.5405619+05:00",
-  "updatedAt": "2026-12-31T17:50:24Z",
+  "updatedAt": "2026-12-31T22:59:51.8637564+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -73,6 +73,7 @@ No fixes recorded yet.
 - 2026-12-31T22:49:36.5405619+05:00 — Task claimed.
 - 2026-12-31T22:49:37.4974706+05:00 — Unplanned: not tied to a project goal
 - 2026-12-31T22:50:54.5503002+05:00 — Himesh registered the production Netlify app and sent its public client id,Draft PR 952 opened,Owed before merge: a person passes the staging check in docs/runbooks/netlify.md, and NETLIFY_OAUTH_CLIENT_SECRET is in the vault for production
+- 2026-12-31T22:59:51.8637564+05:00 — Himesh reports that Connect Netlify works on staging (step 1 of the runbook check),Owed before the release: runbook steps 2 to 6 on staging with a private preview
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
