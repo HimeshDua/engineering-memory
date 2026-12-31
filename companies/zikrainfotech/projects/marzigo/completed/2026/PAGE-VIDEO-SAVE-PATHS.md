@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "PAGE-VIDEO-SAVE-PATHS",
   "title": "Library videos play in pages saved by any route",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "fix/page-video-every-save-path",
   "worktree": "/home/hems/Projects/marzigo/.worktrees/page-video-save-paths",
   "claimId": "65a45f4b-499b-4238-b752-c4aad5fe10b6",
   "startedAt": "2026-12-31T16:21:11.7170627+05:00",
-  "updatedAt": "2026-12-31T17:08:11.3122158+05:00",
-  "completedAt": null,
+  "updatedAt": "2026-12-31T12:30:06Z",
+  "completedAt": "2026-12-31T12:30:06Z",
   "fixCount": 4,
   "relatedTaskIds": [],
   "overlapDecision": "Open PRs 929, 928, 599, 537 cover the home page, share picture, connect links and site edits; PAGE-VIDEO-COPY is finished and this extends its save-time swap to the upload, file, link and base64 routes",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "939",
     "url": "https://github.com/marzigo/marzigo/pull/939",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "fix/page-video-every-save-path",
     "title": "Show Library videos on a shared page whichever way it was saved",
-    "updatedAt": "2026-12-31T12:03:30Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-31T12:30:08Z",
+    "mergedAt": "2026-12-31T12:30:06Z",
+    "closedAt": "2026-12-31T12:30:06Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -77,6 +77,7 @@ library.save put Library files (library:<item id>) into an HTML page only when t
 - Second independent review (Codex, read-only) found five points: four real and fixed (an unused video tied to the page, rows left after a stop, saving and publishing reading encoded names differently, a test type error); one is older than this change and is listed as a follow-up in the PR.
 - First CI run on PR 939 failed at typecheck on one line of the new test; fixed in the second push.
 - Third CI run (temporary commit with lint set to report only): typecheck, build and all tests passed, the 25 new page tests included. Its one lint error was formatting in packages/db/test/ids.test.ts, fixed in the next push with the normal lint script back.
+- Final CI on PR 939 with the normal lint: check, Preview, MCP Inspector and e2e all passed (148 browser tests passed, 16 skipped). Both new browser tests ran and passed: a visitor plays the Library video on a shared page, and an upload with a missing video shows the warning.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -87,6 +88,8 @@ library.save put Library files (library:<item id>) into an HTML page only when t
 - 2026-12-31T17:08:04.3369750+05:00 — Ticket THECMO-386 created in Project OS, in progress, assigned to Himesh: https://projects.z360.cloud/zikra-infotech/projects/9ed2d056-0047-47ab-8a68-5bacdf98389d/issues/33a418ae-0769-46fe-b644-7355292896a2
 - 2026-12-31T17:08:07.8229558+05:00 — Reported by: Zain Ul Aabdin, Google Chat, 2026-12-31, for a client report.
 - 2026-12-31T17:08:09.6891465+05:00 — Himesh asked to merge PR 939 once all checks are green. Not merged and not released yet.
+- 2026-12-31T17:30:40.6616141+05:00 — PR 939 merged with a merge commit after every check was green, as Himesh asked. Not released: after the release, tell Zain Ul Aabdin so their AI saves the report again.
+- 2026-12-31T12:30:06Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
