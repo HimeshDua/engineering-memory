@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/zernio-v2-analytics-a11a0e",
   "claimId": "db3c789e-5032-4080-972f-7e00c68f00e5",
   "startedAt": "2026-12-18T00:17:35.6373920+05:00",
-  "updatedAt": "2026-12-18T09:02:21Z",
+  "updatedAt": "2026-12-31T23:31:34.7319491+05:00",
   "completedAt": "2026-12-18T09:02:21Z",
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Not recorded yet.
+Analytics, Google data, Business Profile, CRM, calendar and research reads keep working after Zernio ends its old API on 2027-03-07, with the same answers; Reddit search is gone because Zernio has no call for it.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -76,6 +76,7 @@ No fixes recorded yet.
 - 2026-12-18T13:47:29.0347934+05:00 — Work sits under ProjectOS ticket THECMO-291 Complete Migration of Zernio from v1 to v2 (PR titles keep THECMO-215),Merged main after PR 796 into the branch (head dfd978dec); PR 795 check job passed on b72c4fb96,The parent marks PR 795 ready once its check job passes and merges it when fully green (Himesh approved); PR 799 updates the Business Profile fake after PR 795 merges
 - 2026-12-18T14:02:33.5487276+05:00 — PR 795 merged to main at c1809ee10 with every check green on dfd978dec (check job, Preview, MCP Inspector, e2e)
 - 2026-12-18T09:02:21Z — Change request merged.
+- 2026-12-31T23:31:34.7319491+05:00 — Summary edited after the task closed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

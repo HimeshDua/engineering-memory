@@ -11,7 +11,7 @@
   "worktree": "C:\\Users\\User\\Programming\\zikrainfotech\\summit-poc\\.worktrees\\memory-pr44-contact-backfill",
   "claimId": "57577d4f-94ec-456c-a016-712de2d4c5de",
   "startedAt": "2026-09-04T14:17:26.9497921+05:00",
-  "updatedAt": "2026-09-04T14:21:04.4025220+05:00",
+  "updatedAt": "2026-12-31T23:30:25.0617483+05:00",
   "completedAt": "2026-09-04T14:21:04.4025220+05:00",
   "fixCount": 2,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Not recorded yet.
+A patient who signs in by email and later confirms a phone number, or the other way round, can now choose notifications on both.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -64,6 +64,7 @@ Alternate-channel lookup did not reuse the single active portal account already 
 <!-- engineering-memory:progress:start -->
 - 2026-09-04T14:17:26.9497921+05:00 — Task claimed.
 - 2026-09-04T14:21:04.4025220+05:00 — Task closed as completed: PR 44 feedback resolved and verified locally; no commit or push requested.
+- 2026-12-31T23:30:25.0617483+05:00 — Summary edited after the task closed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/zernio-v2-preview-seed",
   "claimId": "6ea1572e-5114-4d20-995d-d4bb3a1400e8",
   "startedAt": "2026-12-18T16:37:45.1022216+05:00",
-  "updatedAt": "2026-12-18T12:16:55Z",
+  "updatedAt": "2026-12-31T23:31:38.8549544+05:00",
   "completedAt": "2026-12-18T12:16:55Z",
   "fixCount": 2,
   "relatedTaskIds": [],
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Not recorded yet.
+Nothing changes for users: the connector check on pull request Previews no longer fails because of an old list of Zernio operations in the shared database.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -75,6 +75,7 @@ The shared Preview zernio_operation table kept 1222 live v1 rows, so the Preview
 - 2026-12-18T16:37:45.1022216+05:00 — Task claimed.
 - 2026-12-18T16:37:45.7163020+05:00 — Serves goal G4: Move every Zernio call from API v1 to v2
 - 2026-12-18T12:16:55Z — Change request merged.
+- 2026-12-31T23:31:38.8549544+05:00 — Summary edited after the task closed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

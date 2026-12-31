@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/connector-fixes",
   "claimId": "0458d5c2-501a-42d5-870c-86bcfb1ecc74",
   "startedAt": "2026-12-04T17:50:40.8840059+05:00",
-  "updatedAt": "2026-12-04T16:30:43Z",
+  "updatedAt": "2026-12-31T23:31:02.6944865+05:00",
   "completedAt": "2026-12-04T16:30:43Z",
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Not recorded yet.
+Connector tools stopped claiming things that were not true: a failed ad pause now says the ad may be spending, reads say which accounts failed, and a person who opted out no longer gets a DM reply.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -74,6 +74,7 @@ No fixes recorded yet.
 - 2026-12-04T18:01:55.7680350+05:00 — Tier 1 done: social.reply suppression key, ads.create/boost active-state note, store stock pinned in approval
 - 2026-12-04T21:31:05.7679673+05:00 — Two Astra xhigh reviews; review fixes D964 by five Codex workers; PR 620 merged with a merge commit (938c9a94) after the check job passed; Graph timestamp tie at the page cap left open
 - 2026-12-04T16:30:43Z — Change request merged.
+- 2026-12-31T23:31:02.6944865+05:00 — Summary edited after the task closed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

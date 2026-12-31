@@ -11,7 +11,7 @@
   "worktree": "C:\\Users\\User\\Programming\\zikrainfotech\\summit-poc\\.worktrees\\fix\\dev-seeder-hardening",
   "claimId": "b9291cd3-0927-44e2-aabc-5c3c5ac7a997",
   "startedAt": "2026-09-07T22:12:49.0647574+05:00",
-  "updatedAt": "2026-09-07T17:54:24Z",
+  "updatedAt": "2026-12-31T23:29:50.3895745+05:00",
   "completedAt": "2026-09-07T17:54:24Z",
   "fixCount": 2,
   "relatedTaskIds": [],
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Not recorded yet.
+Nothing changes for users: the development data seeder removes old test patients safely, without touching unrelated records or audit history, and refuses to guess when its dates conflict.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -81,6 +81,7 @@ Legacy seeder deletes patient and appointment parents outside canonical purge; s
 - 2026-09-07T22:26:32.2549634+05:00 — Committed and pushed bad47be15945921672ea3dcd7c1d49256ece0c10 using configured Himesh author/committer identity. Watching CI run 34147564154 on PR55. Review conversations remain open; no merge performed.
 - 2026-09-07T22:32:28.1072164+05:00 — After first push all CI checks passed, Greptile posted new valid finding 3951713346: total loss of marked appointments causes today fallback to rewrite surviving dated fixtures. Continuing same authorized task with regression and guard that permits initial date only when no marked appointments or surviving fixture timelines remain.
 - 2026-09-07T17:54:24Z — Change request merged.
+- 2026-12-31T23:29:50.3895745+05:00 — Summary edited after the task closed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

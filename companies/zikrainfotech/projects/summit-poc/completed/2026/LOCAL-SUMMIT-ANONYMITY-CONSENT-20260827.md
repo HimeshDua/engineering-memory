@@ -11,7 +11,7 @@
   "worktree": "C:\\Users\\User\\Programming\\zikrainfotech\\summit-poc\\.worktrees\\feat\\summit-in-app-review-replies",
   "claimId": "4b3bcb27-06fe-42eb-9cf7-2de44572e703",
   "startedAt": "2026-08-27T23:18:17.9219577+05:00",
-  "updatedAt": "2026-08-27T23:45:14.4193159+05:00",
+  "updatedAt": "2026-12-31T23:29:28.3695558+05:00",
   "completedAt": "2026-08-27T23:45:14.4193159+05:00",
   "fixCount": 2,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Not recorded yet.
+Staff see the real reason they cannot reply to a piece of feedback: feedback from a named patient is no longer described as anonymous kiosk feedback.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -65,6 +65,7 @@ Live Robert fixture is isAnonymous=false, source appointment_completed, patient/
 - 2026-08-27T23:18:21.7591683+05:00 — Task rebound: Bind the claimed follow-up to the user-requested feature worktree and branch.
 - 2026-08-27T23:30:42.7483816+05:00 — Task resumed.
 - 2026-08-27T23:45:14.4193159+05:00 — Task closed as completed: Root cause fixed, malformed development fixtures replaced, scoped and broader tests passed, and live development data verified.
+- 2026-12-31T23:29:28.3695558+05:00 — Summary edited after the task closed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

@@ -1,35 +1,33 @@
 <!-- engineering-memory:metadata:start
 {
-    "schemaVersion":  1,
-    "companyId":  "zikrainfotech",
-    "projectId":  "summit-poc",
-    "taskId":  "CONSENT-PDF-LINEBREAKS-20261002",
-    "title":  "Fix overlapping and tilted text in signed consent PDFs",
-    "status":  "completed",
-    "repositoryKey":  "github.com/summit-ehr/summit-poc",
-    "branch":  "fix/consent-pdf-line-breaks",
-    "worktree":  "\\\\wsl.localhost\\Ubuntu\\home\\hems\\projects\\summit-poc\\.worktrees\\consent-pdf-line-breaks",
-    "claimId":  "255da9b6-a2ab-49df-83d7-48cedb9d0f21",
-    "startedAt":  "2026-10-02T23:41:00.5783980+05:00",
-    "updatedAt":  "2026-10-02T19:16:34Z",
-    "completedAt":  "2026-10-02T19:16:34Z",
-    "fixCount":  1,
-    "relatedTaskIds":  [
-
-                       ],
-    "overlapDecision":  "Distinct production bug fix in the signed-consent PDF renderer. The flagged PRs (90, 97, 108, 109, 54, 58) and DIGITAL-INTAKE-CONSENT are unrelated or superseded; user confirmed they are not merging now.",
-    "changeRequest":  {
-                          "provider":  "github",
-                          "id":  "110",
-                          "url":  "https://github.com/Summit-EHR/summit-poc/pull/110",
-                          "state":  "merged",
-                          "isDraft":  false,
-                          "sourceBranch":  "fix/consent-pdf-line-breaks",
-                          "title":  "fix(consents): stop overlapping text in consent PDFs and draw consents natively in intake exports",
-                          "updatedAt":  "2026-10-02T19:16:34Z",
-                          "mergedAt":  "2026-10-02T19:16:34Z",
-                          "closedAt":  "2026-10-02T19:16:34Z"
-                      }
+  "schemaVersion": 1,
+  "companyId": "zikrainfotech",
+  "projectId": "summit-poc",
+  "taskId": "CONSENT-PDF-LINEBREAKS-20261002",
+  "title": "Fix overlapping and tilted text in signed consent PDFs",
+  "status": "completed",
+  "repositoryKey": "github.com/summit-ehr/summit-poc",
+  "branch": "fix/consent-pdf-line-breaks",
+  "worktree": "\\\\wsl.localhost\\Ubuntu\\home\\hems\\projects\\summit-poc\\.worktrees\\consent-pdf-line-breaks",
+  "claimId": "255da9b6-a2ab-49df-83d7-48cedb9d0f21",
+  "startedAt": "2026-10-02T23:41:00.5783980+05:00",
+  "updatedAt": "2026-12-31T23:29:17.6325901+05:00",
+  "completedAt": "2026-10-02T19:16:34Z",
+  "fixCount": 1,
+  "relatedTaskIds": [],
+  "overlapDecision": "Distinct production bug fix in the signed-consent PDF renderer. The flagged PRs (90, 97, 108, 109, 54, 58) and DIGITAL-INTAKE-CONSENT are unrelated or superseded; user confirmed they are not merging now.",
+  "changeRequest": {
+    "provider": "github",
+    "id": "110",
+    "url": "https://github.com/Summit-EHR/summit-poc/pull/110",
+    "state": "merged",
+    "isDraft": false,
+    "sourceBranch": "fix/consent-pdf-line-breaks",
+    "title": "fix(consents): stop overlapping text in consent PDFs and draw consents natively in intake exports",
+    "updatedAt": "2026-10-02T19:16:34Z",
+    "mergedAt": "2026-10-02T19:16:34Z",
+    "closedAt": "2026-10-02T19:16:34Z"
+  }
 }
 engineering-memory:metadata:end -->
 
@@ -37,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Not recorded yet.
+Signed consent PDFs no longer show overlapping lines or tilted text, and consent pages inside the intake export keep their full size with no repeated footer.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -76,6 +74,7 @@ Template wording contained lone CR line breaks; drawConsentWording treated them 
 - 2026-10-03T00:05:30.8777699+05:00 — Handoff: PR 110 open against stage, CI Checks job pending; awaiting review, merge to stage, then stage->main for production.
 - 2026-10-05T15:05:05.1998459+05:00 — Task rebound: summit-poc moved from the Windows checkout to WSL on 2026-10-05; same branch, worktree recreated at the same commit
 - 2026-10-02T19:16:34Z — Change request merged.
+- 2026-12-31T23:29:17.6325901+05:00 — Summary edited after the task closed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

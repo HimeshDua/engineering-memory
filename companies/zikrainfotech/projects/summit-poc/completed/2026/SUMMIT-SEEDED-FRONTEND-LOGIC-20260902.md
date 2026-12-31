@@ -11,7 +11,7 @@
   "worktree": "\\\\wsl.localhost\\Ubuntu\\home\\hems\\projects\\summit-poc\\.worktrees\\seeded-frontend-logic",
   "claimId": "ed3a39c5-fa7d-4279-877d-d605df070446",
   "startedAt": "2026-09-02T19:10:02.6069277+05:00",
-  "updatedAt": "2026-10-07T22:22:48.9551789+05:00",
+  "updatedAt": "2026-12-31T23:30:32.1330996+05:00",
   "completedAt": "2026-10-07T22:22:48.9551789+05:00",
   "fixCount": 7,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Not recorded yet.
+On a clinic without the Encounters feature, staff no longer see a Start Session button that fails; a notice explains why and links super admins to the setting.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -90,6 +90,7 @@ The base dev seeder created encounter and pre-visit workflows without enabling t
 - 2026-10-05T15:05:59.8264465+05:00 — Task rebound: summit-poc moved from the Windows checkout to WSL on 2026-10-05; same branch, worktree recreated at the same commit with its uncommitted changes re-applied
 - 2026-10-07T22:22:39.4416015+05:00 — PR #57 https://github.com/Summit-EHR/summit-poc/pull/57 (fix/seeded-frontend-logic at fa938e24) verified merged into dev on 2026-09-07. The leftover uncommitted intake-link gradient tweak is obsolete: that panel no longer exists on dev.
 - 2026-10-07T22:22:48.9551789+05:00 — Task closed as completed: PR #57 merged into dev on 2026-09-07; verified live on GitHub.
+- 2026-12-31T23:30:32.1330996+05:00 — Summary edited after the task closed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

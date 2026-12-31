@@ -1,24 +1,22 @@
 <!-- engineering-memory:metadata:start
 {
-    "schemaVersion":  1,
-    "companyId":  "zikrainfotech",
-    "projectId":  "summit-poc",
-    "taskId":  "PR75-RETRIEVAL-REVIEW",
-    "title":  "Protect EPD errors and recover outdated intake packets",
-    "status":  "completed",
-    "repositoryKey":  "github.com/summit-ehr/summit-poc",
-    "branch":  "feat/sdev-228-intake-retrieval",
-    "worktree":  "C:\\Users\\User\\Programming\\zikrainfotech\\summit-poc\\.worktrees\\sdev-228-intake-retrieval",
-    "claimId":  "4d3171ef-aecb-47c7-9da0-63319a0ae4b3",
-    "startedAt":  "2026-09-11T21:10:36.4312103+05:00",
-    "updatedAt":  "2026-09-14T21:49:28.6663920+05:00",
-    "completedAt":  "2026-09-14T21:49:28.6663920+05:00",
-    "fixCount":  4,
-    "relatedTaskIds":  [
-
-                       ],
-    "overlapDecision":  "Focused review corrections for PR 75 within the recorded SDEV-223 stack.",
-    "changeRequest":  null
+  "schemaVersion": 1,
+  "companyId": "zikrainfotech",
+  "projectId": "summit-poc",
+  "taskId": "PR75-RETRIEVAL-REVIEW",
+  "title": "Protect EPD errors and recover outdated intake packets",
+  "status": "completed",
+  "repositoryKey": "github.com/summit-ehr/summit-poc",
+  "branch": "feat/sdev-228-intake-retrieval",
+  "worktree": "C:\\Users\\User\\Programming\\zikrainfotech\\summit-poc\\.worktrees\\sdev-228-intake-retrieval",
+  "claimId": "4d3171ef-aecb-47c7-9da0-63319a0ae4b3",
+  "startedAt": "2026-09-11T21:10:36.4312103+05:00",
+  "updatedAt": "2026-12-31T23:29:56.8512119+05:00",
+  "completedAt": "2026-09-14T21:49:28.6663920+05:00",
+  "fixCount": 4,
+  "relatedTaskIds": [],
+  "overlapDecision": "Focused review corrections for PR 75 within the recorded SDEV-223 stack.",
+  "changeRequest": null
 }
 engineering-memory:metadata:end -->
 
@@ -26,7 +24,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Not recorded yet.
+Outdated intake packets are built again when the PDF layout changes, and a rejected EPD reply is stored as a fixed safe message instead of a raw error.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -72,6 +70,7 @@ Not established yet.
 - 2026-09-11T22:21:38.0596774+05:00 — Task resumed.
 - 2026-09-14T17:22:35.7843626+05:00 — Rebased clinician retrieval onto the split patient stack and force-with-lease updated PR 75. Exact original PR 75 tree was preserved.
 - 2026-09-14T21:49:28.6663920+05:00 — Task closed as completed: Merged into dev through PR #75 as part of the completed intake stack.
+- 2026-12-31T23:29:56.8512119+05:00 — Summary edited after the task closed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

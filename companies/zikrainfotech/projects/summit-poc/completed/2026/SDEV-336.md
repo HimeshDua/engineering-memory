@@ -11,7 +11,7 @@
   "worktree": "C:\\Users\\User\\Programming\\zikrainfotech\\summit-poc\\.worktrees\\pdf-stedi-feedback",
   "claimId": "a3c3ffea-74f7-474b-9b66-5ec1b52683c0",
   "startedAt": "2026-09-30T16:56:15.9726917+05:00",
-  "updatedAt": "2026-12-29T22:27:02.3214811+05:00",
+  "updatedAt": "2026-12-31T23:30:09.7857413+05:00",
   "completedAt": "2026-10-01T22:51:03.8732387+05:00",
   "fixCount": 5,
   "relatedTaskIds": [],
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Not recorded yet.
+Clinic feedback on intake PDFs and insurance checks is fixed: signature labels stay in their columns, nine-digit tax IDs are accepted, and a failed check shows plain next steps instead of raw errors.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -114,6 +114,7 @@ Packet: mergePacket (src/lib/pdf/merge.ts) puts every consent page on its own pa
 - 2026-10-01T22:50:56.9149674+05:00 — Work split into PRs on Summit-EHR/summit-poc: #99 eligibility and payer Tax ID (standalone on stage, still open at close), #100 packet PDF consent flow and coverage failure messages, #101 intake phone/language/required fields, #102 acquisition source detail and review edit links, #103 clinic drawing reuse, #104 consent caption wrapping and export refresh, #105 meaningful JPEG download names. #100 to #105 merged into stage on 2026-10-01. Review feedback resolved on #100 (shared page-content decoder, consent-flow-placement helper, smaller tests), #101 (phone required without DOB), #105 (single PDF pass for page text); tests trimmed on #102 to #105.
 - 2026-10-01T22:51:03.8732387+05:00 — Task closed as completed: Completed per Himesh: PRs 100-105 merged to stage on 2026-10-01; PR 99 (eligibility and Tax ID) was still open at close.
 - 2026-12-29T22:27:02.3214811+05:00 — Change request state refreshed: draft to merged.
+- 2026-12-31T23:30:09.7857413+05:00 — Summary edited after the task closed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

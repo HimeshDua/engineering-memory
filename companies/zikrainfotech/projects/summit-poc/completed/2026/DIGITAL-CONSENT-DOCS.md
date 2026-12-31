@@ -1,35 +1,33 @@
 <!-- engineering-memory:metadata:start
 {
-    "schemaVersion":  1,
-    "companyId":  "zikrainfotech",
-    "projectId":  "summit-poc",
-    "taskId":  "DIGITAL-CONSENT-DOCS",
-    "title":  "Document digital consents",
-    "status":  "completed",
-    "repositoryKey":  "github.com/summit-ehr/summit-poc",
-    "branch":  "docs/digital-consents",
-    "worktree":  "C:\\Users\\User\\Programming\\zikrainfotech\\summit-poc\\.worktrees\\digital-consent-docs",
-    "claimId":  "59986b3f-a4d6-45f4-8735-b11424a70e45",
-    "startedAt":  "2026-09-25T22:12:41.1059415+05:00",
-    "updatedAt":  "2026-09-25T17:49:15Z",
-    "completedAt":  "2026-09-25T17:49:15Z",
-    "fixCount":  0,
-    "relatedTaskIds":  [
-
-                       ],
-    "overlapDecision":  "Repo rules forbid docs in feature PRs, so the documentation changes from PRs 92 and 93 move into a docs PR stacked on 93.",
-    "changeRequest":  {
-                          "provider":  "github",
-                          "id":  "94",
-                          "url":  "https://github.com/Summit-EHR/summit-poc/pull/94",
-                          "state":  "merged",
-                          "isDraft":  false,
-                          "sourceBranch":  "docs/digital-consents",
-                          "title":  "docs: document digital consents",
-                          "updatedAt":  "2026-09-25T17:49:15Z",
-                          "mergedAt":  "2026-09-25T17:49:15Z",
-                          "closedAt":  "2026-09-25T17:49:15Z"
-                      }
+  "schemaVersion": 1,
+  "companyId": "zikrainfotech",
+  "projectId": "summit-poc",
+  "taskId": "DIGITAL-CONSENT-DOCS",
+  "title": "Document digital consents",
+  "status": "completed",
+  "repositoryKey": "github.com/summit-ehr/summit-poc",
+  "branch": "docs/digital-consents",
+  "worktree": "C:\\Users\\User\\Programming\\zikrainfotech\\summit-poc\\.worktrees\\digital-consent-docs",
+  "claimId": "59986b3f-a4d6-45f4-8735-b11424a70e45",
+  "startedAt": "2026-09-25T22:12:41.1059415+05:00",
+  "updatedAt": "2026-12-31T23:29:19.7224025+05:00",
+  "completedAt": "2026-09-25T17:49:15Z",
+  "fixCount": 0,
+  "relatedTaskIds": [],
+  "overlapDecision": "Repo rules forbid docs in feature PRs, so the documentation changes from PRs 92 and 93 move into a docs PR stacked on 93.",
+  "changeRequest": {
+    "provider": "github",
+    "id": "94",
+    "url": "https://github.com/Summit-EHR/summit-poc/pull/94",
+    "state": "merged",
+    "isDraft": false,
+    "sourceBranch": "docs/digital-consents",
+    "title": "docs: document digital consents",
+    "updatedAt": "2026-09-25T17:49:15Z",
+    "mergedAt": "2026-09-25T17:49:15Z",
+    "closedAt": "2026-09-25T17:49:15Z"
+  }
 }
 engineering-memory:metadata:end -->
 
@@ -37,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Not recorded yet.
+Nothing changes for users: the docs now explain how to write and publish digital consents, how Accept all works, and what patients see when they sign.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -74,6 +72,7 @@ No fixes recorded yet.
 <!-- engineering-memory:progress:start -->
 - 2026-09-25T22:12:41.1059415+05:00 — Task claimed.
 - 2026-09-25T17:49:15Z — Change request merged.
+- 2026-12-31T23:29:19.7224025+05:00 — Summary edited after the task closed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

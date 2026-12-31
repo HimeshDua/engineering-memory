@@ -1,24 +1,22 @@
 <!-- engineering-memory:metadata:start
 {
-    "schemaVersion":  1,
-    "companyId":  "zikrainfotech",
-    "projectId":  "summit-poc",
-    "taskId":  "PR74-SAFE-WEBSITE",
-    "title":  "Validate patient completion website links",
-    "status":  "completed",
-    "repositoryKey":  "github.com/summit-ehr/summit-poc",
-    "branch":  "feat/sdev-223-patient-experience",
-    "worktree":  "C:\\Users\\User\\Programming\\zikrainfotech\\summit-poc\\.worktrees\\sdev-223-patient-experience",
-    "claimId":  "a0433e0e-b1d5-40a1-bced-54d6cfe07e90",
-    "startedAt":  "2026-09-11T21:01:53.2906722+05:00",
-    "updatedAt":  "2026-09-14T21:49:28.2660044+05:00",
-    "completedAt":  "2026-09-14T21:49:28.2660044+05:00",
-    "fixCount":  4,
-    "relatedTaskIds":  [
-
-                       ],
-    "overlapDecision":  "Focused review correction for PR 74 within the recorded SDEV-223 stack.",
-    "changeRequest":  null
+  "schemaVersion": 1,
+  "companyId": "zikrainfotech",
+  "projectId": "summit-poc",
+  "taskId": "PR74-SAFE-WEBSITE",
+  "title": "Validate patient completion website links",
+  "status": "completed",
+  "repositoryKey": "github.com/summit-ehr/summit-poc",
+  "branch": "feat/sdev-223-patient-experience",
+  "worktree": "C:\\Users\\User\\Programming\\zikrainfotech\\summit-poc\\.worktrees\\sdev-223-patient-experience",
+  "claimId": "a0433e0e-b1d5-40a1-bced-54d6cfe07e90",
+  "startedAt": "2026-09-11T21:01:53.2906722+05:00",
+  "updatedAt": "2026-12-31T23:29:54.6837103+05:00",
+  "completedAt": "2026-09-14T21:49:28.2660044+05:00",
+  "fixCount": 4,
+  "relatedTaskIds": [],
+  "overlapDecision": "Focused review correction for PR 74 within the recorded SDEV-223 stack.",
+  "changeRequest": null
 }
 engineering-memory:metadata:end -->
 
@@ -26,7 +24,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Not recorded yet.
+After intake, a patient only gets a clinic website link that is safe; otherwise they see the clinic's own page or contact details.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -74,6 +72,7 @@ The completion contact resolver returned the organization website directly inste
 - 2026-09-14T14:52:16.5284340+05:00 — Task resumed.
 - 2026-09-14T17:22:14.1772190+05:00 — Split oversized patient-experience review into PR 82 patient shell/navigation, PR 83 documents/review, and PR 74 orchestration. Corrected the welcome-copy test prerequisite in the earliest layer and propagated the stack. Exact original PR 74 tree was preserved.
 - 2026-09-14T21:49:28.2660044+05:00 — Task closed as completed: Merged into dev through PR #74 as part of the completed intake stack.
+- 2026-12-31T23:29:54.6837103+05:00 — Summary edited after the task closed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

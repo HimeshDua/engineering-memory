@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/fix-sdev-392-hide-pending-providers",
   "claimId": "ccd91c90-58e0-4820-a108-36947279a2cb",
   "startedAt": "2026-10-20T15:30:11.5253002+05:00",
-  "updatedAt": "2026-10-20T12:59:01Z",
+  "updatedAt": "2026-12-31T23:30:57.1800699+05:00",
   "completedAt": "2026-10-20T12:59:01Z",
   "fixCount": 3,
   "relatedTaskIds": [],
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Scheduling settings hide pending invitees while accepted providers remain available; commit e07d568d1 is pushed and PR 372 is open against dev for user review.
+Scheduling settings no longer list people who have not accepted their invite yet; providers who accepted stay available.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -102,6 +102,7 @@ The settings UI maps all active provider members, including pending invitees. Ex
 - 2026-10-20T16:30:36.6838351+05:00 — User will review later and requested no interruptions or containers. No containers, servers or browser checks started. No merge or deployment performed. Screenshot follow-up deferred to respect that request.
 - 2026-10-20T16:34:55.1426005+05:00 — Updated PR 372 description at user request with a clearer behavior summary, implementation details and verification limits. Read back the live description and verified it matches the prepared text. No product code changed.
 - 2026-10-20T12:59:01Z — Change request merged.
+- 2026-12-31T23:30:57.1800699+05:00 — Summary edited after the task closed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

@@ -11,7 +11,7 @@
   "worktree": "C:\\Users\\User\\Programming\\zikrainfotech\\summit-poc\\.worktrees\\feat\\summit-in-app-review-replies",
   "claimId": "e4eab47b-8ad1-4706-bcb6-fa326b8f1a04",
   "startedAt": "2026-08-27T23:06:08.0560642+05:00",
-  "updatedAt": "2026-08-27T23:06:57.2757348+05:00",
+  "updatedAt": "2026-12-31T23:29:46.1301068+05:00",
   "completedAt": "2026-08-27T23:06:57.2757348+05:00",
   "fixCount": 1,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Not recorded yet.
+The public review threshold card no longer shows a Google logo, and its header is simpler.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -62,6 +62,7 @@ Not established yet.
 - 2026-08-27T23:06:08.0560642+05:00 — Task claimed.
 - 2026-08-27T23:06:12.6606820+05:00 — Task rebound: Bind the logo-removal coordination record from its placeholder to the requested review-replies worktree.
 - 2026-08-27T23:06:57.2757348+05:00 — Task closed as completed: Removed the requested logo while preserving the refined card hierarchy and behavior.
+- 2026-12-31T23:29:46.1301068+05:00 — Summary edited after the task closed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

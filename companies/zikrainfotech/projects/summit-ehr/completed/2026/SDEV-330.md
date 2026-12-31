@@ -11,7 +11,7 @@
   "worktree": "\\\\wsl.localhost\\Ubuntu\\home\\hems\\projects\\summit-ehr\\.worktrees\\ui\\kiosk-frontend",
   "claimId": "9560f4d9-a548-4fe7-becd-b8a28b40d452",
   "startedAt": "2026-10-02T19:06:40.9311507+05:00",
-  "updatedAt": "2026-10-05T15:54:53Z",
+  "updatedAt": "2026-12-31T23:30:36.7076597+05:00",
   "completedAt": "2026-10-05T15:54:53Z",
   "fixCount": 10,
   "relatedTaskIds": [],
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Not recorded yet.
+Patients can book an appointment at the clinic kiosk, with times in the clinic's own time zone, and the next person never sees the previous patient's session.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -108,6 +108,7 @@ Not established yet.
 - 2026-10-05T18:59:47.6733666+05:00 — Pushed c047da37: removed 17 descriptive comments (kept 3 why-comments) and shared one SwitchRow in kiosk settings; PR 241 now 18 files +1041/-282. Lint, web typecheck, 78 kiosk/scheduling/ui-policy tests pass.
 - 2026-10-05T19:01:25.5163825+05:00 — Handed off for lead review: reviewer is reviewing PR 241 (head c047da37). Status stays change_open until the PR merges.
 - 2026-10-05T15:54:53Z — Change request merged.
+- 2026-12-31T23:30:36.7076597+05:00 — Summary edited after the task closed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

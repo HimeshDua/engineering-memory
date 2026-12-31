@@ -1,35 +1,33 @@
 <!-- engineering-memory:metadata:start
 {
-    "schemaVersion":  1,
-    "companyId":  "zikrainfotech",
-    "projectId":  "summit-poc",
-    "taskId":  "REMOVE-PUBLIC-SURFACE",
-    "title":  "Remove public surfaces sidebar group navigation and tests",
-    "status":  "completed",
-    "repositoryKey":  "github.com/summit-ehr/summit-poc",
-    "branch":  "remove/public-surface",
-    "worktree":  "C:\\Users\\User\\Programming\\zikrainfotech\\summit-poc\\.worktree\\remove\\public-surface",
-    "claimId":  "238ffd7a-d7f4-45f4-ba06-01ef9ee28486",
-    "startedAt":  "2026-08-18T18:09:08.7123155+05:00",
-    "updatedAt":  "2026-08-20T11:02:02Z",
-    "completedAt":  "2026-08-20T11:02:02Z",
-    "fixCount":  3,
-    "relatedTaskIds":  [
-
-                       ],
-    "overlapDecision":  "Distinct from PR #3: that PR changes color tokens on public booking and check-in surfaces; this task only removes the Public Surfaces sidebar group, its navigation entries, and their focused tests.",
-    "changeRequest":  {
-                          "provider":  "github",
-                          "id":  "4",
-                          "url":  "https://github.com/Summit-EHR/summit-poc/pull/4",
-                          "state":  "merged",
-                          "isDraft":  false,
-                          "sourceBranch":  "remove/public-surface",
-                          "title":  "Remove public surfaces from sidebar navigation",
-                          "updatedAt":  "2026-08-20T11:02:02Z",
-                          "mergedAt":  "2026-08-20T11:02:02Z",
-                          "closedAt":  "2026-08-20T11:02:02Z"
-                      }
+  "schemaVersion": 1,
+  "companyId": "zikrainfotech",
+  "projectId": "summit-poc",
+  "taskId": "REMOVE-PUBLIC-SURFACE",
+  "title": "Remove public surfaces sidebar group navigation and tests",
+  "status": "completed",
+  "repositoryKey": "github.com/summit-ehr/summit-poc",
+  "branch": "remove/public-surface",
+  "worktree": "C:\\Users\\User\\Programming\\zikrainfotech\\summit-poc\\.worktree\\remove\\public-surface",
+  "claimId": "238ffd7a-d7f4-45f4-ba06-01ef9ee28486",
+  "startedAt": "2026-08-18T18:09:08.7123155+05:00",
+  "updatedAt": "2026-12-31T23:30:04.0839364+05:00",
+  "completedAt": "2026-08-20T11:02:02Z",
+  "fixCount": 3,
+  "relatedTaskIds": [],
+  "overlapDecision": "Distinct from PR #3: that PR changes color tokens on public booking and check-in surfaces; this task only removes the Public Surfaces sidebar group, its navigation entries, and their focused tests.",
+  "changeRequest": {
+    "provider": "github",
+    "id": "4",
+    "url": "https://github.com/Summit-EHR/summit-poc/pull/4",
+    "state": "merged",
+    "isDraft": false,
+    "sourceBranch": "remove/public-surface",
+    "title": "Remove public surfaces from sidebar navigation",
+    "updatedAt": "2026-08-20T11:02:02Z",
+    "mergedAt": "2026-08-20T11:02:02Z",
+    "closedAt": "2026-08-20T11:02:02Z"
+  }
 }
 engineering-memory:metadata:end -->
 
@@ -37,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Not recorded yet.
+The staff menu no longer shows the Public surfaces group with Patient Portal, Kiosk and Public Clinic links, on desktop or mobile.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -78,6 +76,7 @@ Not established yet.
 - 2026-08-18T18:09:08.7123155+05:00 — Task claimed.
 - 2026-08-18T18:15:02.3177448+05:00 — Implementation complete and left uncommitted on remove/public-surface for local review.
 - 2026-08-20T11:02:02Z — Change request merged.
+- 2026-12-31T23:30:04.0839364+05:00 — Summary edited after the task closed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

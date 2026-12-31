@@ -1,35 +1,33 @@
 <!-- engineering-memory:metadata:start
 {
-    "schemaVersion":  1,
-    "companyId":  "zikrainfotech",
-    "projectId":  "summit-poc",
-    "taskId":  "PR73-LEGACY-ELIGIBILITY",
-    "title":  "Preserve legacy eligibility reports during packet preparation",
-    "status":  "completed",
-    "repositoryKey":  "github.com/summit-ehr/summit-poc",
-    "branch":  "feat/sdev-223-intake-orchestration",
-    "worktree":  "C:\\Users\\User\\Programming\\zikrainfotech\\summit-poc\\.worktrees\\sdev-223-intake-orchestration",
-    "claimId":  "a6d63068-3c99-4aa0-a75a-12c702b9da94",
-    "startedAt":  "2026-09-11T20:20:57.9939530+05:00",
-    "updatedAt":  "2026-09-14T13:53:16Z",
-    "completedAt":  "2026-09-14T13:53:16Z",
-    "fixCount":  5,
-    "relatedTaskIds":  [
-
-                       ],
-    "overlapDecision":  "Focused review correction for PR 73 within the already recorded SDEV-223 stack.",
-    "changeRequest":  {
-                          "provider":  "github",
-                          "id":  "73",
-                          "url":  "https://github.com/Summit-EHR/summit-poc/pull/73",
-                          "state":  "merged",
-                          "isDraft":  false,
-                          "sourceBranch":  "feat/sdev-223-intake-orchestration",
-                          "title":  "feat(intake): orchestrate submission and eligibility",
-                          "updatedAt":  "2026-09-14T13:53:26Z",
-                          "mergedAt":  "2026-09-14T13:53:16Z",
-                          "closedAt":  "2026-09-14T13:53:16Z"
-                      }
+  "schemaVersion": 1,
+  "companyId": "zikrainfotech",
+  "projectId": "summit-poc",
+  "taskId": "PR73-LEGACY-ELIGIBILITY",
+  "title": "Preserve legacy eligibility reports during packet preparation",
+  "status": "completed",
+  "repositoryKey": "github.com/summit-ehr/summit-poc",
+  "branch": "feat/sdev-223-intake-orchestration",
+  "worktree": "C:\\Users\\User\\Programming\\zikrainfotech\\summit-poc\\.worktrees\\sdev-223-intake-orchestration",
+  "claimId": "a6d63068-3c99-4aa0-a75a-12c702b9da94",
+  "startedAt": "2026-09-11T20:20:57.9939530+05:00",
+  "updatedAt": "2026-12-31T23:29:52.5567484+05:00",
+  "completedAt": "2026-09-14T13:53:16Z",
+  "fixCount": 5,
+  "relatedTaskIds": [],
+  "overlapDecision": "Focused review correction for PR 73 within the already recorded SDEV-223 stack.",
+  "changeRequest": {
+    "provider": "github",
+    "id": "73",
+    "url": "https://github.com/Summit-EHR/summit-poc/pull/73",
+    "state": "merged",
+    "isDraft": false,
+    "sourceBranch": "feat/sdev-223-intake-orchestration",
+    "title": "feat(intake): orchestrate submission and eligibility",
+    "updatedAt": "2026-09-14T13:53:26Z",
+    "mergedAt": "2026-09-14T13:53:16Z",
+    "closedAt": "2026-09-14T13:53:16Z"
+  }
 }
 engineering-memory:metadata:end -->
 
@@ -37,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Not recorded yet.
+Downloading an intake PDF works again when one attachment is missing, and older verified insurance reports still show in the export.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -87,6 +85,7 @@ The orchestration branch dropped the live-path filter and the strictResponseUplo
 - 2026-09-11T21:50:16.6655096+05:00 — Committed 2db482eb8 as Himesh and pushed to origin/feat/sdev-223-intake-orchestration.
 - 2026-09-14T16:59:54.1656836+05:00 — Committed and pushed test-only cleanup as 48778c1a0. PR 73 Checks and Greptile Review passed.
 - 2026-09-14T13:53:16Z — Change request merged.
+- 2026-12-31T23:29:52.5567484+05:00 — Summary edited after the task closed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

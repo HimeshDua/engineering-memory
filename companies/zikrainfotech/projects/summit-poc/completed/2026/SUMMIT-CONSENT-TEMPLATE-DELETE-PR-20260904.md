@@ -11,7 +11,7 @@
   "worktree": "C:\\Users\\User\\Programming\\zikrainfotech\\summit-poc\\.worktrees\\fix-consent-template-deletion-references",
   "claimId": "5ed81016-f3b8-458e-86d6-6cb8ff7ea263",
   "startedAt": "2026-09-04T17:29:44.1342382+05:00",
-  "updatedAt": "2026-12-29T22:27:03.5685174+05:00",
+  "updatedAt": "2026-12-31T23:30:20.0157047+05:00",
   "completedAt": "2026-09-04T17:30:53.7260311+05:00",
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Pushed fix/consent-template-deletion-references and opened non-draft PR 59 against dev at commit 1a4bb3d8a82c8def0350c5f1a5bfb9dbde3a0e9b.
+When a consent template cannot be deleted, staff now see which intake packets use it, with a link to each, instead of a raw error; packets keep the name of an archived template.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -75,6 +75,7 @@ No fixes recorded yet.
 - 2026-09-04T17:30:49.5498430+05:00 — PR 59 is open against dev. Local and remote branch tips match and the worktree is clean.
 - 2026-09-04T17:30:53.7260311+05:00 — Task closed as completed: The requested branch was pushed and PR 59 was opened and verified against dev.
 - 2026-12-29T22:27:03.5685174+05:00 — Change request state refreshed: open to merged.
+- 2026-12-31T23:30:20.0157047+05:00 — Summary edited after the task closed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

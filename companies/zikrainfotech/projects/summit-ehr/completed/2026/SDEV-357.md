@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-357-agent-chat-qa",
   "claimId": "5dedfa5d-5b1b-4d2e-bfad-4f1de055f778",
   "startedAt": "2026-10-07T16:12:12.1624108+05:00",
-  "updatedAt": "2026-10-08T11:12:21Z",
+  "updatedAt": "2026-12-31T23:30:43.2154599+05:00",
   "completedAt": "2026-10-08T11:12:21Z",
   "fixCount": 4,
   "relatedTaskIds": [],
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Not recorded yet.
+The staff AI chat no longer shows a false error after a few idle minutes, and Stop now works on the first answer of a new chat.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -103,6 +103,7 @@ Aegra closes an idle thread event stream after 30 s (session.py _IDLE_GRACE_SECO
 - 2026-10-08T15:57:05.1691580+05:00 — Handed off for lead review: PR #250 against dev (head a8d892708), PR #251 stacked on #250 (head 791a47393), PR #252 against dev (head e10bc7782); CI green (check, validate) and merging cleanly on all three. Merge #250 then #251 (regular merge, no squash); #252 independent. Prompt behaviour (#252) still to verify on staging after deploy. Status stays change_open until the PRs merge.
 - 2026-10-08T16:12:29.9038130+05:00 — PR #251 review (abdullahz360) resolved: 401 offers Sign in again, no-answer line hidden while thread busy, one patientIdFromRef, memo(ThreadList) with stable handlers (0e26ac1e1); useStreamReveal moved to _hooks (85fa81eae); replied on all 5 threads, PR body updated. Browser perf recheck not run: local stack now serves sdev-375-toast-feedback.
 - 2026-10-08T11:12:21Z — Change request merged.
+- 2026-12-31T23:30:43.2154599+05:00 — Summary edited after the task closed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

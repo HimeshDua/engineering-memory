@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-365-command-search",
   "claimId": "23620544-c99d-422e-8995-171a72397bae",
   "startedAt": "2026-10-06T17:49:10.5315087+05:00",
-  "updatedAt": "2026-10-06T14:06:14Z",
+  "updatedAt": "2026-12-31T23:30:48.7054057+05:00",
   "completedAt": "2026-10-06T14:06:14Z",
   "fixCount": 1,
   "relatedTaskIds": [],
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Not recorded yet.
+The Ctrl+K menu closes after a choice, Enter, search and arrow keys work again, and recent pages are remembered.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -72,6 +72,7 @@ Ctrl+K command menu: clicking a page navigated but left the menu open; Enter, se
 <!-- engineering-memory:progress:start -->
 - 2026-10-06T17:49:10.5315087+05:00 — Task claimed.
 - 2026-10-06T14:06:14Z — Change request merged.
+- 2026-12-31T23:30:48.7054057+05:00 — Summary edited after the task closed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

@@ -11,7 +11,7 @@
   "worktree": "C:\\Users\\User\\Programming\\zikrainfotech\\summit-poc\\.worktrees\\fix-form-template-references",
   "claimId": "35afca7a-c470-4027-aa7e-899be747792c",
   "startedAt": "2026-09-02T17:03:28.4442528+05:00",
-  "updatedAt": "2026-09-02T17:41:29.2130124+05:00",
+  "updatedAt": "2026-12-31T23:30:34.4765525+05:00",
   "completedAt": "2026-09-02T17:41:29.2130124+05:00",
   "fixCount": 1,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Not recorded yet.
+Archiving a form or consent also removes it from intake packets, so packets no longer show Unknown items, and an active packet cannot lose its last form.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -63,6 +63,7 @@ Template lifecycle mutations changed or deleted source rows without maintaining 
 - 2026-09-02T17:03:28.4442528+05:00 — Task claimed.
 - 2026-09-02T17:23:03.5945320+05:00 — Task resumed.
 - 2026-09-02T17:41:29.2130124+05:00 — Task closed as completed: Implemented and independently verified locally. No commit or push was requested.
+- 2026-12-31T23:30:34.4765525+05:00 — Summary edited after the task closed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

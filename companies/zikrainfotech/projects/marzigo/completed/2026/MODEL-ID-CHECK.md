@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/laughing-bohr-a8037b",
   "claimId": "4d29ddfd-feec-4e05-977c-1ca97f3ba291",
   "startedAt": "2026-12-24T19:49:11.5538449+05:00",
-  "updatedAt": "2026-12-24T15:28:25Z",
+  "updatedAt": "2026-12-31T23:31:06.7153016+05:00",
   "completedAt": "2026-12-24T15:28:25Z",
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-The team now gets a warning when OpenRouter drops or is ending a model Marzigo uses, before customers hit the failure (built, not merged).
+The team now gets a warning when OpenRouter drops or is ending a model Marzigo uses, before customers hit the failure.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -81,6 +81,7 @@ No fixes recorded yet.
 - 2026-12-24T20:23:05.9465349+05:00 — Himesh asked to merge PR 881 once every check is green; marked ready after the draft check passed on ab3c4382d.
 - 2026-12-24T20:28:04.9829631+05:00 — Merged PR 881 at Himesh's request.
 - 2026-12-24T15:28:25Z — Change request merged.
+- 2026-12-31T23:31:06.7153016+05:00 — Summary edited after the task closed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

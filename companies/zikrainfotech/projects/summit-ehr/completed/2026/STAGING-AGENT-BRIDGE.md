@@ -1,24 +1,22 @@
 <!-- engineering-memory:metadata:start
 {
-    "schemaVersion":  1,
-    "companyId":  "zikrainfotech",
-    "projectId":  "summit-ehr",
-    "taskId":  "STAGING-AGENT-BRIDGE",
-    "title":  "Let a localhost feat/ai-chat frontend reach the staging agent",
-    "status":  "completed",
-    "repositoryKey":  "github.com/summit-ehr/summit-ehr",
-    "branch":  "fix/staging-agent-bridge",
-    "worktree":  "\\\\wsl.localhost\\Ubuntu\\home\\hems\\projects\\summit-ehr\\.worktrees\\fix\\staging-agent-bridge",
-    "claimId":  "787d83a4-a8dc-4043-bdc9-db407dfa2ed7",
-    "startedAt":  "2026-09-21T15:04:04.7388836+05:00",
-    "updatedAt":  "2026-09-21T16:38:01.0083694+05:00",
-    "completedAt":  "2026-09-21T16:38:01.0083694+05:00",
-    "fixCount":  6,
-    "relatedTaskIds":  [
-
-                       ],
-    "overlapDecision":  "Distinct from SDEV-260 (chat UI on feat/ai-chat). This task ports only the agent proxy, harness token key and stream infrastructure fixes onto a branch cut from staging so the deployed staging agent accepts the feat/ai-chat frontend from localhost. Branch and worktree are created after this claim. Live provider evidence skipped.",
-    "changeRequest":  null
+  "schemaVersion": 1,
+  "companyId": "zikrainfotech",
+  "projectId": "summit-ehr",
+  "taskId": "STAGING-AGENT-BRIDGE",
+  "title": "Let a localhost feat/ai-chat frontend reach the staging agent",
+  "status": "completed",
+  "repositoryKey": "github.com/summit-ehr/summit-ehr",
+  "branch": "fix/staging-agent-bridge",
+  "worktree": "\\\\wsl.localhost\\Ubuntu\\home\\hems\\projects\\summit-ehr\\.worktrees\\fix\\staging-agent-bridge",
+  "claimId": "787d83a4-a8dc-4043-bdc9-db407dfa2ed7",
+  "startedAt": "2026-09-21T15:04:04.7388836+05:00",
+  "updatedAt": "2026-12-31T23:30:59.9894041+05:00",
+  "completedAt": "2026-09-21T16:38:01.0083694+05:00",
+  "fixCount": 6,
+  "relatedTaskIds": [],
+  "overlapDecision": "Distinct from SDEV-260 (chat UI on feat/ai-chat). This task ports only the agent proxy, harness token key and stream infrastructure fixes onto a branch cut from staging so the deployed staging agent accepts the feat/ai-chat frontend from localhost. Branch and worktree are created after this claim. Live provider evidence skipped.",
+  "changeRequest": null
 }
 engineering-memory:metadata:end -->
 
@@ -26,7 +24,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Not recorded yet.
+Nothing changes for users: a developer can run the new AI chat on their own computer against staging, sign in and get answers.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -82,6 +80,7 @@ Sign-in: Medplum checks the Origin header against the staging browser ClientAppl
 - 2026-09-21T15:26:11.9257312+05:00 — User asked to keep only what staging needs and to land other fixes on feat/ai-chat. The POST state route and CRLF framing now live on feat/ai-chat (1a533155) and are re-ported here byte for byte; the rate limiter (fix 1 partly) is dropped from this branch. Commit amended and force-pushed with lease; PR 94 body updated. API tests 108 pass, typecheck and lint clean.
 - 2026-09-21T15:37:48.6203633+05:00 — Removed the branch-authored comments from the CDK stacks and the auth script at the user request; ported files left identical to feat/ai-chat. Commit amended and force-pushed with lease to PR 94.
 - 2026-09-21T16:38:01.0083694+05:00 — Task closed as completed: Localhost feat/ai-chat frontend signs in against staging and reaches the deployed agent gateway; verified live.
+- 2026-12-31T23:30:59.9894041+05:00 — Summary edited after the task closed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

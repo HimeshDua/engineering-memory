@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-375-toast-feedback",
   "claimId": "7f992c61-a649-4c72-a5b1-6fc2787efd7e",
   "startedAt": "2026-10-08T14:20:33.0120609+05:00",
-  "updatedAt": "2026-10-08T11:01:59Z",
+  "updatedAt": "2026-12-31T23:30:54.3595269+05:00",
   "completedAt": "2026-10-08T11:01:59Z",
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Not recorded yet.
+Results of an action now show as short pop-up messages instead of banners on the Organizations page, the schedule calendar and the templates library.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -77,6 +77,7 @@ No fixes recorded yet.
 - 2026-10-08T14:40:01.6964063+05:00 — Amended to 2a99936ff with template library and calendar title follow-ups; local dev fast-forwarded to origin/dev. Not pushed, no PR.
 - 2026-10-08T14:53:22.7679051+05:00 — Toast layer raised to z-60 above dialogs; commit 9 pushed and PR 257 opened against dev. Browser check of z-60 still owed.
 - 2026-10-08T11:01:59Z — Change request merged.
+- 2026-12-31T23:30:54.3595269+05:00 — Summary edited after the task closed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

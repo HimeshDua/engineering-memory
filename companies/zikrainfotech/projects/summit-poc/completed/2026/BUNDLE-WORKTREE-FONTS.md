@@ -1,35 +1,33 @@
 <!-- engineering-memory:metadata:start
 {
-    "schemaVersion":  1,
-    "companyId":  "zikrainfotech",
-    "projectId":  "summit-poc",
-    "taskId":  "BUNDLE-WORKTREE-FONTS",
-    "title":  "Bundle fonts for worktree development",
-    "status":  "completed",
-    "repositoryKey":  "github.com/summit-ehr/summit-poc",
-    "branch":  "feat/bundle-worktree-fonts",
-    "worktree":  "C:\\Users\\User\\Programming\\zikrainfotech\\summit-poc\\.worktrees\\bundle-worktree-fonts",
-    "claimId":  "5fc5017e-8b34-4545-902f-af17a8f7f428",
-    "startedAt":  "2026-09-25T20:58:31.9979866+05:00",
-    "updatedAt":  "2026-09-25T16:54:45Z",
-    "completedAt":  "2026-09-25T16:54:45Z",
-    "fixCount":  1,
-    "relatedTaskIds":  [
-
-                       ],
-    "overlapDecision":  "Split out of PR 90 (DIGITAL-INTAKE-CONSENT) at user request; carries only existing commit 744be234f font bundling. Other matches are unrelated keyword hits.",
-    "changeRequest":  {
-                          "provider":  "github",
-                          "id":  "91",
-                          "url":  "https://github.com/Summit-EHR/summit-poc/pull/91",
-                          "state":  "merged",
-                          "isDraft":  false,
-                          "sourceBranch":  "feat/bundle-worktree-fonts",
-                          "title":  "Bundle app fonts for worktree and offline builds",
-                          "updatedAt":  "2026-09-25T16:54:45Z",
-                          "mergedAt":  "2026-09-25T16:54:45Z",
-                          "closedAt":  "2026-09-25T16:54:45Z"
-                      }
+  "schemaVersion": 1,
+  "companyId": "zikrainfotech",
+  "projectId": "summit-poc",
+  "taskId": "BUNDLE-WORKTREE-FONTS",
+  "title": "Bundle fonts for worktree development",
+  "status": "completed",
+  "repositoryKey": "github.com/summit-ehr/summit-poc",
+  "branch": "feat/bundle-worktree-fonts",
+  "worktree": "C:\\Users\\User\\Programming\\zikrainfotech\\summit-poc\\.worktrees\\bundle-worktree-fonts",
+  "claimId": "5fc5017e-8b34-4545-902f-af17a8f7f428",
+  "startedAt": "2026-09-25T20:58:31.9979866+05:00",
+  "updatedAt": "2026-12-31T23:29:15.4626804+05:00",
+  "completedAt": "2026-09-25T16:54:45Z",
+  "fixCount": 1,
+  "relatedTaskIds": [],
+  "overlapDecision": "Split out of PR 90 (DIGITAL-INTAKE-CONSENT) at user request; carries only existing commit 744be234f font bundling. Other matches are unrelated keyword hits.",
+  "changeRequest": {
+    "provider": "github",
+    "id": "91",
+    "url": "https://github.com/Summit-EHR/summit-poc/pull/91",
+    "state": "merged",
+    "isDraft": false,
+    "sourceBranch": "feat/bundle-worktree-fonts",
+    "title": "Bundle app fonts for worktree and offline builds",
+    "updatedAt": "2026-09-25T16:54:45Z",
+    "mergedAt": "2026-09-25T16:54:45Z",
+    "closedAt": "2026-09-25T16:54:45Z"
+  }
 }
 engineering-memory:metadata:end -->
 
@@ -37,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Not recorded yet.
+The app's fonts now ship with the app instead of loading from Google during the build, so a fresh worktree or an offline build no longer falls back to system fonts.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -74,6 +72,7 @@ Not established yet.
 <!-- engineering-memory:progress:start -->
 - 2026-09-25T20:58:31.9979866+05:00 — Task claimed.
 - 2026-09-25T16:54:45Z — Change request merged.
+- 2026-12-31T23:29:15.4626804+05:00 — Summary edited after the task closed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

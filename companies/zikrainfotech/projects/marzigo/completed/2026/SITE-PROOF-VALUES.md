@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.worktrees/fix-site-proof-values",
   "claimId": "ae671771-fd3e-44ad-b777-28fef45f9989",
   "startedAt": "2026-12-10T22:05:42.3514247+05:00",
-  "updatedAt": "2026-12-10T22:00:30Z",
+  "updatedAt": "2026-12-31T23:31:25.9342915+05:00",
   "completedAt": "2026-12-10T22:00:30Z",
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Not recorded yet.
+Website changes can be published again: Marzigo proves a preview by the values a visitor sees, and the owner checks pictures of what it cannot prove.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -72,6 +72,7 @@ No fixes recorded yet.
 <!-- engineering-memory:progress:start -->
 - 2026-12-10T22:05:42.3514247+05:00 — Task claimed.
 - 2026-12-10T22:00:30Z — Change request merged.
+- 2026-12-31T23:31:25.9342915+05:00 — Summary edited after the task closed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

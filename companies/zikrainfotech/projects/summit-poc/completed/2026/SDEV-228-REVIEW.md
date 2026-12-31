@@ -1,35 +1,33 @@
 <!-- engineering-memory:metadata:start
 {
-    "schemaVersion":  1,
-    "companyId":  "zikrainfotech",
-    "projectId":  "summit-poc",
-    "taskId":  "SDEV-228-REVIEW",
-    "title":  "Resolve packet preparation review feedback",
-    "status":  "completed",
-    "repositoryKey":  "github.com/summit-ehr/summit-poc",
-    "branch":  "feat/sdev-228-intake-packet-generation",
-    "worktree":  "C:\\Users\\User\\Programming\\zikrainfotech\\summit-poc\\.worktrees\\sdev-228-intake-packet-generation",
-    "claimId":  "736feb05-c6e9-4eda-a4e1-243b6e4a8fa4",
-    "startedAt":  "2026-09-11T19:23:16.4669139+05:00",
-    "updatedAt":  "2026-09-11T15:07:48Z",
-    "completedAt":  "2026-09-11T15:07:48Z",
-    "fixCount":  4,
-    "relatedTaskIds":  [
-
-                       ],
-    "overlapDecision":  "Existing PR 72 is the focused packet-generation split from the active intake stack. This record covers only review feedback on that branch.",
-    "changeRequest":  {
-                          "provider":  "github",
-                          "id":  "72",
-                          "url":  "https://github.com/Summit-EHR/summit-poc/pull/72",
-                          "state":  "merged",
-                          "isDraft":  false,
-                          "sourceBranch":  "feat/sdev-228-intake-packet-generation",
-                          "title":  "feat(intake): add packet generation",
-                          "updatedAt":  "2026-09-11T15:08:09Z",
-                          "mergedAt":  "2026-09-11T15:07:48Z",
-                          "closedAt":  "2026-09-11T15:07:48Z"
-                      }
+  "schemaVersion": 1,
+  "companyId": "zikrainfotech",
+  "projectId": "summit-poc",
+  "taskId": "SDEV-228-REVIEW",
+  "title": "Resolve packet preparation review feedback",
+  "status": "completed",
+  "repositoryKey": "github.com/summit-ehr/summit-poc",
+  "branch": "feat/sdev-228-intake-packet-generation",
+  "worktree": "C:\\Users\\User\\Programming\\zikrainfotech\\summit-poc\\.worktrees\\sdev-228-intake-packet-generation",
+  "claimId": "736feb05-c6e9-4eda-a4e1-243b6e4a8fa4",
+  "startedAt": "2026-09-11T19:23:16.4669139+05:00",
+  "updatedAt": "2026-12-31T23:30:07.3082018+05:00",
+  "completedAt": "2026-09-11T15:07:48Z",
+  "fixCount": 4,
+  "relatedTaskIds": [],
+  "overlapDecision": "Existing PR 72 is the focused packet-generation split from the active intake stack. This record covers only review feedback on that branch.",
+  "changeRequest": {
+    "provider": "github",
+    "id": "72",
+    "url": "https://github.com/Summit-EHR/summit-poc/pull/72",
+    "state": "merged",
+    "isDraft": false,
+    "sourceBranch": "feat/sdev-228-intake-packet-generation",
+    "title": "feat(intake): add packet generation",
+    "updatedAt": "2026-09-11T15:08:09Z",
+    "mergedAt": "2026-09-11T15:07:48Z",
+    "closedAt": "2026-09-11T15:07:48Z"
+  }
 }
 engineering-memory:metadata:end -->
 
@@ -37,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Not recorded yet.
+Intake packets are prepared right after a patient submits, built again when the insurance check finishes, and include only the current insurance cards.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -80,6 +78,7 @@ Completed intake submission did not initialize or schedule packet preparation. E
 - 2026-09-11T19:23:26.6363737+05:00 — Task resumed.
 - 2026-09-11T19:49:59.9812371+05:00 — Committed canonical insurance attachment validation fix as e6e071ba96b1d1f2b0b17d710e3118c526c86db8 and pushed it normally to origin/feat/sdev-228-intake-packet-generation. Local and remote heads match; working tree is clean.
 - 2026-09-11T15:07:48Z — Change request merged.
+- 2026-12-31T23:30:07.3082018+05:00 — Summary edited after the task closed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

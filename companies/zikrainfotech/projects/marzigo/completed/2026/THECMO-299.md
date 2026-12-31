@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/thecmo-299",
   "claimId": "5bec88c5-6497-4ff8-abc8-83cbc5bce737",
   "startedAt": "2026-12-23T15:44:12.0186003+05:00",
-  "updatedAt": "2026-12-23T17:49:37Z",
+  "updatedAt": "2026-12-31T23:31:42.8364680+05:00",
   "completedAt": "2026-12-23T17:49:37Z",
   "fixCount": 5,
   "relatedTaskIds": [],
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Part 1 of 5 is built locally, not pushed: the blog tools post, schedule and move articles with real blog ids, never write a second copy of an article, never say draft while a Shopify schedule stays on, and a store or blog delete needs the owner tap on the confirm link. Parts 2 to 5 wait for approval.
+The blog tools work again on connected blogs: they post, schedule and move articles with real blog ids, never write a second copy, and a delete on a store or blog needs the owner's tap.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -148,6 +148,7 @@ BLOG_ID in packages/core/src/store/blog.ts allows letters, digits, _ and - only,
 - 2026-12-23T22:56:32.4260101+05:00 — Part 1 (PR 856) is merged into main as 57adcb952. Not released
 - 2026-12-23T22:56:35.0414099+05:00 — The owner approved D1388 on 2026-12-23: Wix Blog comes back, at about $2 a month for each connected Wix site. The owner also asked to merge PRs 861 and 862 once every check on them is green
 - 2026-12-23T17:49:37Z — Change request merged.
+- 2026-12-31T23:31:42.8364680+05:00 — Summary edited after the task closed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

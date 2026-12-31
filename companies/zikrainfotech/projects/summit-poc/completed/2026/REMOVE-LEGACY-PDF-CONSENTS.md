@@ -1,35 +1,33 @@
 <!-- engineering-memory:metadata:start
 {
-    "schemaVersion":  1,
-    "companyId":  "zikrainfotech",
-    "projectId":  "summit-poc",
-    "taskId":  "REMOVE-LEGACY-PDF-CONSENTS",
-    "title":  "Remove legacy PDF consent code",
-    "status":  "completed",
-    "repositoryKey":  "github.com/summit-ehr/summit-poc",
-    "branch":  "feat/remove-legacy-pdf-consents",
-    "worktree":  "C:\\Users\\User\\Programming\\zikrainfotech\\summit-poc\\.worktrees\\remove-legacy-pdf-consents",
-    "claimId":  "cc467602-30ed-42d5-af1d-00bc01c2b9bb",
-    "startedAt":  "2026-09-25T20:58:49.4026785+05:00",
-    "updatedAt":  "2026-09-25T17:45:15Z",
-    "completedAt":  "2026-09-25T17:45:15Z",
-    "fixCount":  0,
-    "relatedTaskIds":  [
-
-                       ],
-    "overlapDecision":  "Split out of PR 90 (DIGITAL-INTAKE-CONSENT) at user request; stacked on it and carries only deletion of PDF consent code that PR 90 orphans. Other matches are unrelated keyword hits.",
-    "changeRequest":  {
-                          "provider":  "github",
-                          "id":  "93",
-                          "url":  "https://github.com/Summit-EHR/summit-poc/pull/93",
-                          "state":  "merged",
-                          "isDraft":  false,
-                          "sourceBranch":  "feat/remove-legacy-pdf-consents",
-                          "title":  "Remove legacy PDF consent code",
-                          "updatedAt":  "2026-09-25T17:45:15Z",
-                          "mergedAt":  "2026-09-25T17:45:15Z",
-                          "closedAt":  "2026-09-25T17:45:15Z"
-                      }
+  "schemaVersion": 1,
+  "companyId": "zikrainfotech",
+  "projectId": "summit-poc",
+  "taskId": "REMOVE-LEGACY-PDF-CONSENTS",
+  "title": "Remove legacy PDF consent code",
+  "status": "completed",
+  "repositoryKey": "github.com/summit-ehr/summit-poc",
+  "branch": "feat/remove-legacy-pdf-consents",
+  "worktree": "C:\\Users\\User\\Programming\\zikrainfotech\\summit-poc\\.worktrees\\remove-legacy-pdf-consents",
+  "claimId": "cc467602-30ed-42d5-af1d-00bc01c2b9bb",
+  "startedAt": "2026-09-25T20:58:49.4026785+05:00",
+  "updatedAt": "2026-12-31T23:30:01.5422607+05:00",
+  "completedAt": "2026-09-25T17:45:15Z",
+  "fixCount": 0,
+  "relatedTaskIds": [],
+  "overlapDecision": "Split out of PR 90 (DIGITAL-INTAKE-CONSENT) at user request; stacked on it and carries only deletion of PDF consent code that PR 90 orphans. Other matches are unrelated keyword hits.",
+  "changeRequest": {
+    "provider": "github",
+    "id": "93",
+    "url": "https://github.com/Summit-EHR/summit-poc/pull/93",
+    "state": "merged",
+    "isDraft": false,
+    "sourceBranch": "feat/remove-legacy-pdf-consents",
+    "title": "Remove legacy PDF consent code",
+    "updatedAt": "2026-09-25T17:45:15Z",
+    "mergedAt": "2026-09-25T17:45:15Z",
+    "closedAt": "2026-09-25T17:45:15Z"
+  }
 }
 engineering-memory:metadata:end -->
 
@@ -37,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Not recorded yet.
+Nothing changes for users: the old PDF consent designer, its signing flow and their tests are deleted, because consents are now written and signed digitally.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -74,6 +72,7 @@ No fixes recorded yet.
 <!-- engineering-memory:progress:start -->
 - 2026-09-25T20:58:49.4026785+05:00 — Task claimed.
 - 2026-09-25T17:45:15Z — Change request merged.
+- 2026-12-31T23:30:01.5422607+05:00 — Summary edited after the task closed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

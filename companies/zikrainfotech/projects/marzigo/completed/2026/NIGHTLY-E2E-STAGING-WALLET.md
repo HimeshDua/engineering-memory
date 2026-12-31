@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/nightly-e2e-fix",
   "claimId": "a485cae6-687e-4889-a767-9894d78b6b9a",
   "startedAt": "2026-12-18T22:30:07.2378181+05:00",
-  "updatedAt": "2026-12-18T17:38:45Z",
+  "updatedAt": "2026-12-31T23:31:10.9145069+05:00",
   "completedAt": "2026-12-18T17:38:45Z",
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Not recorded yet.
+Nothing changes for users: the nightly staging test now accepts the sign-up credit, which had made it fail every night since 14 December.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -74,6 +74,7 @@ No fixes recorded yet.
 - 2026-12-18T22:30:07.9324290+05:00 — Unplanned: not tied to a project goal
 - 2026-12-18T22:31:16.3517241+05:00 — Root cause: add-business e2e asserted $0.00 wallet, true on Previews only; staging grants the sign-up credit and all e2e+ addresses share one identity, so the card shows $5.00 granted or on its way,Fix: staging accepts either wallet line; billing balance follows the card; commit a35d7f63e on fix/nightly-add-business-staging,Checks: biome on the test, tsc -p tests (no tests/ errors), docs check; not run against staging (mailbox token is a GitHub secret)
 - 2026-12-18T17:38:45Z — Change request merged.
+- 2026-12-31T23:31:10.9145069+05:00 — Summary edited after the task closed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

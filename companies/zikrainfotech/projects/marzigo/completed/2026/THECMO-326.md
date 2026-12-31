@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/thecmo-326",
   "claimId": "427f1e1f-44f5-4414-8781-987099268702",
   "startedAt": "2026-12-22T20:45:19.0088339+05:00",
-  "updatedAt": "2026-12-22T16:05:27Z",
+  "updatedAt": "2026-12-31T23:31:48.8014471+05:00",
   "completedAt": "2026-12-22T16:05:27Z",
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Not recorded yet.
+Nothing changes for users: the old Zernio v1 webhook secret is gone from the example settings and the runbook, so nobody sets it up again.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -75,6 +75,7 @@ No fixes recorded yet.
 - 2026-12-22T20:48:45.1500024+05:00 — Runbook v1 section corrected on the task branch, commit 5de2b5941, not pushed,Checked: v0.2.103 and v0.2.104 source has no read of the v1 secret or route; production D1 shows events still arriving after the v2-only release (136 up to 2026-12-22 15:34 UTC),Checked: both production Workers still list ZERNIO_WEBHOOK_SECRET; marzigo-app-production also lists the V2 secret,Not checked: unmapped log lines. They are only in Workers Logs; wrangler can only tail live. Owner checks in the dashboard,Waiting on owner: delete the vault secret, then the v1 webhook, and the .dev.vars.example line (agent edits blocked)
 - 2026-12-22T20:55:39.7424841+05:00 — Independent Opus review of PR 837: no blocker; 1 medium and 3 low runbook findings fixed in 141c4772b,Checks run locally: docs-entries check passes; full pnpm check not run (docs and example env only),Merge of PR 837 does not finish the ticket: owner still deletes the Infisical secret, then the Zernio v1 webhook, and checks logs for unmapped
 - 2026-12-22T16:05:27Z — Change request merged.
+- 2026-12-31T23:31:48.8014471+05:00 — Summary edited after the task closed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

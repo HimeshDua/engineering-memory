@@ -11,7 +11,7 @@
   "worktree": "C:\\Users\\User\\Programming\\zikrainfotech\\summit-poc\\.worktrees\\feat\\summit-in-app-review-replies",
   "claimId": "f1f058e6-25ac-4569-8d6b-c1b9161d6acf",
   "startedAt": "2026-08-27T23:00:26.5297687+05:00",
-  "updatedAt": "2026-08-27T23:02:02.1118287+05:00",
+  "updatedAt": "2026-12-31T23:29:43.9638223+05:00",
   "completedAt": "2026-08-27T23:02:02.1118287+05:00",
   "fixCount": 1,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Not recorded yet.
+The review settings card now says plainly that the minimum rating decides both who is invited to Google and what can be shown publicly, and that consent and staff approval are still needed.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -62,6 +62,7 @@ Not established yet.
 - 2026-08-27T23:00:26.5297687+05:00 — Task claimed.
 - 2026-08-27T23:00:30.4949041+05:00 — Task rebound: Bind the coordination record from its placeholder to the requested review-replies worktree.
 - 2026-08-27T23:02:02.1118287+05:00 — Task closed as completed: Corrected the misleading threshold-card copy without changing product behavior.
+- 2026-12-31T23:29:43.9638223+05:00 — Summary edited after the task closed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

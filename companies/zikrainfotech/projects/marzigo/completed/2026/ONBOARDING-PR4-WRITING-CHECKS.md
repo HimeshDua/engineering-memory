@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/writing-checks",
   "claimId": "394e2ecc-d787-4052-883a-87385a9d0594",
   "startedAt": "2026-12-04T21:23:05.2426744+05:00",
-  "updatedAt": "2026-12-04T18:14:54Z",
+  "updatedAt": "2026-12-31T23:31:20.6553188+05:00",
   "completedAt": "2026-12-04T18:14:54Z",
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Not recorded yet.
+Nothing changes for users directly: the skill check refuses 11 stock AI words, and two live first-chat tests each run on a business of their own.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -75,6 +75,7 @@ No fixes recorded yet.
 - 2026-12-04T22:36:25.1075336+05:00 — Two Astra xhigh review passes on PR 623: 4 word-check findings and 7 live-suite findings, all verified real and fixed in 776400c7.,Checks after fixes: cli --check ok, eval --offline 1007/1007, skills vitest 61/61, tsc and biome clean, SIGTERM probe removes the key file.
 - 2026-12-04T23:06:28.2989936+05:00 — Status 2026-12-04 23:05 PKT: PR 623 still a draft; checks green; review findings fixed; next step is to mark it ready.
 - 2026-12-04T18:14:54Z — Change request merged.
+- 2026-12-31T23:31:20.6553188+05:00 — Summary edited after the task closed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

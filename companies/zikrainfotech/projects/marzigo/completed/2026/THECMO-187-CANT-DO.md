@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/cant-do-cases",
   "claimId": "dc21d9c9-6153-4ecf-b913-78a5e82965f6",
   "startedAt": "2026-12-03T18:30:50.4247669+05:00",
-  "updatedAt": "2026-12-17T22:37:09.5770869+05:00",
+  "updatedAt": "2026-12-31T23:31:31.1866774+05:00",
   "completedAt": "2026-12-17T22:37:09.5770869+05:00",
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Not recorded yet.
+Nothing changes for users: live tests showed the AI mostly says honestly when Marzigo cannot do something (Claude 24 of 24 runs, Codex 13 of 17).
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -65,6 +65,7 @@ No fixes recorded yet.
 - 2026-12-03T20:49:07.2891808+05:00 — Zernio audit published privately at https://claude.ai/artifact/VvjwjUdFnZc8FgVLA1mQcd: 30 findings (5 high), top two are zernio.run policy gaps (refunds and order edits; leads, tracking sites and sales forwarding).
 - 2026-12-03T20:49:13.3031271+05:00 — Fixed on test/cant-do-cases: skills:publish -- local now writes to the repo-root state pnpm dev reads. Branch is local only, not pushed.
 - 2026-12-17T22:37:09.5770869+05:00 — Task closed as completed: Live cases ran and passed; the skills publish fix reached main as 201e0102d; branch and worktree no longer exist.
+- 2026-12-31T23:31:31.1866774+05:00 — Summary edited after the task closed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

@@ -1,35 +1,33 @@
 <!-- engineering-memory:metadata:start
 {
-    "schemaVersion":  1,
-    "companyId":  "zikrainfotech",
-    "projectId":  "summit-poc",
-    "taskId":  "DIGITAL-CONSENTS-STACKED",
-    "title":  "Digital consents feature, stacked on font bundling",
-    "status":  "completed",
-    "repositoryKey":  "github.com/summit-ehr/summit-poc",
-    "branch":  "feat/digital-consents",
-    "worktree":  "C:\\Users\\User\\Programming\\zikrainfotech\\summit-poc\\.worktrees\\digital-consents",
-    "claimId":  "50f164cf-fb16-4e2b-8d15-a553a677b713",
-    "startedAt":  "2026-09-25T21:36:07.5208819+05:00",
-    "updatedAt":  "2026-09-25T17:41:54Z",
-    "completedAt":  "2026-09-25T17:41:54Z",
-    "fixCount":  2,
-    "relatedTaskIds":  [
-
-                       ],
-    "overlapDecision":  "Replaces PR 90 (DIGITAL-INTAKE-CONSENT) at user request: same digital consent feature split from font bundling (BUNDLE-WORKTREE-FONTS, PR 91) and legacy PDF removal (REMOVE-LEGACY-PDF-CONSENTS). User chose a new PR stacked on 91 instead of rewriting PR 90.",
-    "changeRequest":  {
-                          "provider":  "github",
-                          "id":  "92",
-                          "url":  "https://github.com/Summit-EHR/summit-poc/pull/92",
-                          "state":  "merged",
-                          "isDraft":  false,
-                          "sourceBranch":  "feat/digital-consents",
-                          "title":  "Replace PDF consent templates with digital consents",
-                          "updatedAt":  "2026-09-25T17:41:54Z",
-                          "mergedAt":  "2026-09-25T17:41:54Z",
-                          "closedAt":  "2026-09-25T17:41:54Z"
-                      }
+  "schemaVersion": 1,
+  "companyId": "zikrainfotech",
+  "projectId": "summit-poc",
+  "taskId": "DIGITAL-CONSENTS-STACKED",
+  "title": "Digital consents feature, stacked on font bundling",
+  "status": "completed",
+  "repositoryKey": "github.com/summit-ehr/summit-poc",
+  "branch": "feat/digital-consents",
+  "worktree": "C:\\Users\\User\\Programming\\zikrainfotech\\summit-poc\\.worktrees\\digital-consents",
+  "claimId": "50f164cf-fb16-4e2b-8d15-a553a677b713",
+  "startedAt": "2026-09-25T21:36:07.5208819+05:00",
+  "updatedAt": "2026-12-31T23:29:21.8261051+05:00",
+  "completedAt": "2026-09-25T17:41:54Z",
+  "fixCount": 2,
+  "relatedTaskIds": [],
+  "overlapDecision": "Replaces PR 90 (DIGITAL-INTAKE-CONSENT) at user request: same digital consent feature split from font bundling (BUNDLE-WORKTREE-FONTS, PR 91) and legacy PDF removal (REMOVE-LEGACY-PDF-CONSENTS). User chose a new PR stacked on 91 instead of rewriting PR 90.",
+  "changeRequest": {
+    "provider": "github",
+    "id": "92",
+    "url": "https://github.com/Summit-EHR/summit-poc/pull/92",
+    "state": "merged",
+    "isDraft": false,
+    "sourceBranch": "feat/digital-consents",
+    "title": "Replace PDF consent templates with digital consents",
+    "updatedAt": "2026-09-25T17:41:54Z",
+    "mergedAt": "2026-09-25T17:41:54Z",
+    "closedAt": "2026-09-25T17:41:54Z"
+  }
 }
 engineering-memory:metadata:end -->
 
@@ -37,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Not recorded yet.
+Clinic admins write consents directly in Summit instead of uploading PDFs, and patients read each section, accept all and draw their signature once during intake.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -76,6 +74,7 @@ Not established yet.
 <!-- engineering-memory:progress:start -->
 - 2026-09-25T21:36:07.5208819+05:00 — Task claimed.
 - 2026-09-25T17:41:54Z — Change request merged.
+- 2026-12-31T23:29:21.8261051+05:00 — Summary edited after the task closed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

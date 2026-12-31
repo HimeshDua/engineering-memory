@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-379-netlify-staging",
   "claimId": "f8e315af-f1ac-4156-b4c6-8cbe2683c9bd",
   "startedAt": "2026-12-31T19:59:21.7072223+05:00",
-  "updatedAt": "2026-12-31T20:49:35.7235861+05:00",
+  "updatedAt": "2026-12-31T23:32:03.0100158+05:00",
   "completedAt": "2026-12-31T15:19:52Z",
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Connect Netlify is switched on in staging since 2026-12-31, so an owner there can connect their own Netlify account. No person has tested the sign-in yet, and production is still off.
+Connect Netlify is on in staging: Himesh connected an account there on 2026-12-31. The rest of the staging check, a private preview, is still owed, and production is off.
 <!-- engineering-memory:summary:end -->
 
 ## Problem

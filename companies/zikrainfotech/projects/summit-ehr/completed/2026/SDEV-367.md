@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-367-quick-menu",
   "claimId": "249ee3e4-b4bf-40a1-8705-e9baa5d54f16",
   "startedAt": "2026-10-07T17:03:37.2462219+05:00",
-  "updatedAt": "2026-10-07T12:40:57Z",
+  "updatedAt": "2026-12-31T23:30:51.6023424+05:00",
   "completedAt": "2026-10-07T12:40:57Z",
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Not recorded yet.
+The quick menu in the header is one short list with the signed-in email on top and a single dark mode switch; the System theme choice is gone.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -77,6 +77,7 @@ No fixes recorded yet.
 - 2026-10-07T17:16:38.4906078+05:00 — User chose to undo the avatar/photo trigger and the link removal: back to the hamburger trigger with Assistant and Organization settings; compact menu kept; ui-review-regressions updated (53 tests pass)
 - 2026-10-07T17:39:43.8576792+05:00 — Handed off for lead review: PR #249 against dev (head df56d40a), CI green (check, validate), merges cleanly. Status stays change_open until the PR merges.
 - 2026-10-07T12:40:57Z — Change request merged.
+- 2026-12-31T23:30:51.6023424+05:00 — Summary edited after the task closed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

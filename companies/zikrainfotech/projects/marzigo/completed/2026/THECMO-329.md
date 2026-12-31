@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/thecmo-329",
   "claimId": "f8858b9c-b50e-4d0c-9500-376c4ddcb848",
   "startedAt": "2026-12-22T21:30:25.9340447+05:00",
-  "updatedAt": "2026-12-23T15:02:08Z",
+  "updatedAt": "2026-12-31T23:31:57.9094664+05:00",
   "completedAt": "2026-12-23T15:02:08Z",
   "fixCount": 6,
   "relatedTaskIds": [],
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-New owners get clearer setup steps for ChatGPT, Gemini and Claude, an approve page that shows the monthly limit, a choice of four first jobs, and a useful next step when they skip the AI. Based on an audit where three AI agents played first-time owners. Committed locally, not pushed.
+New owners get clearer setup steps for ChatGPT, Gemini and Claude, an approve page that shows the monthly limit, a choice of four first jobs, and a useful next step when they skip the AI.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -113,6 +113,7 @@ The setup screens were written by people who already know the product: rules tha
 - 2026-12-23T18:16:10.0142322+05:00 — Connect steps for ChatGPT and Gemini are a short list; the side panel draws the picked step in the app look, from official labels only (no public screenshot found). Lint, web typecheck and accessibility scan passed; unit and e2e tests not run.
 - 2026-12-23T18:26:18.2910030+05:00 — Independent review of the newest commits: no blocker, three important, five minor. Fixed: long app names and addresses can no longer hide where access goes, neutral icon beside the address, outlined Cancel with the warning, truthful access lines, side drawing starts at 1024 px, two outdated unit tests. Lint, web typecheck and accessibility scan passed; unit and e2e tests left to CI.
 - 2026-12-23T15:02:08Z — Change request merged.
+- 2026-12-31T23:31:57.9094664+05:00 — Summary edited after the task closed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

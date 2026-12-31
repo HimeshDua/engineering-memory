@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-poc/.worktrees/sdev-362-system-default-access",
   "claimId": "574b9b84-58c0-412c-9475-8e0dfd910682",
   "startedAt": "2026-10-06T16:25:08.2292468+05:00",
-  "updatedAt": "2026-10-07T10:43:37Z",
+  "updatedAt": "2026-12-31T23:30:12.6054437+05:00",
   "completedAt": "2026-10-07T10:43:37Z",
   "fixCount": 1,
   "relatedTaskIds": [],
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Not recorded yet.
+Admins and super admins can archive or delete the system default forms, consents, intake packets and encounter templates, and anything still in use stays protected.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -75,6 +75,7 @@ Each archive/remove mutation and the UI action policies refused any row with a s
 - 2026-10-06T16:25:08.2292468+05:00 — Task claimed.
 - 2026-10-06T16:43:21.8173388+05:00 — Committed 1661a900 on feature/sdev-362-system-default-access (local only, not pushed). Next: user approval to push and open PR to dev.
 - 2026-10-07T10:43:37Z — Change request merged.
+- 2026-12-31T23:30:12.6054437+05:00 — Summary edited after the task closed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

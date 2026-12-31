@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-poc/.worktrees/jpg-packet-page-names",
   "claimId": "d08fbb3f-d4b1-4c92-8eaf-a89065d9d70b",
   "startedAt": "2026-10-06T19:43:50.2480088+05:00",
-  "updatedAt": "2026-12-29T22:26:59.5435539+05:00",
+  "updatedAt": "2026-12-31T23:29:26.1042735+05:00",
   "completedAt": "2026-10-07T16:27:08.4121263+05:00",
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Not recorded yet.
+Pages in the intake packet image export get the right names: a consent page is no longer called Insurance card, and later consent pages no longer fall back to a page number.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -76,6 +76,7 @@ No fixes recorded yet.
 - 2026-10-07T16:27:05.3663551+05:00 — Handed off for lead review: AnsarUllahAnasZ360 reviewed PR 114.
 - 2026-10-07T16:27:08.4121263+05:00 — Task closed as completed: PR 114 merged after PR 113 on 2026-10-07 after lead review; verified live on GitHub.
 - 2026-12-29T22:26:59.5435539+05:00 — Change request state refreshed: open to merged.
+- 2026-12-31T23:29:26.1042735+05:00 — Summary edited after the task closed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

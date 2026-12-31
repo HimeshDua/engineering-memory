@@ -1,35 +1,33 @@
 <!-- engineering-memory:metadata:start
 {
-    "schemaVersion":  1,
-    "companyId":  "zikrainfotech",
-    "projectId":  "summit-poc",
-    "taskId":  "EXTRACTED-INSURANCE-HEADER",
-    "title":  "Brand gradient for extracted insurance card header",
-    "status":  "completed",
-    "repositoryKey":  "github.com/summit-ehr/summit-poc",
-    "branch":  "fix/extracted-insurance-header",
-    "worktree":  "C:\\Users\\User\\Programming\\zikrainfotech\\summit-poc\\.worktrees\\extracted-insurance-header",
-    "claimId":  "83c2eb2b-2692-40a2-99f9-7ea96613b55b",
-    "startedAt":  "2026-09-25T23:49:35.5270900+05:00",
-    "updatedAt":  "2026-09-25T19:04:00Z",
-    "completedAt":  "2026-09-25T19:04:00Z",
-    "fixCount":  1,
-    "relatedTaskIds":  [
-
-                       ],
-    "overlapDecision":  "Small UI contrast fix on the intake Extracted Data insurance header, requested by the user for a demo; unrelated to the other work.",
-    "changeRequest":  {
-                          "provider":  "github",
-                          "id":  "95",
-                          "url":  "https://github.com/Summit-EHR/summit-poc/pull/95",
-                          "state":  "merged",
-                          "isDraft":  false,
-                          "sourceBranch":  "fix/extracted-insurance-header",
-                          "title":  "fix(intakes): keep the extracted insurance header readable",
-                          "updatedAt":  "2026-09-25T19:04:01Z",
-                          "mergedAt":  "2026-09-25T19:04:00Z",
-                          "closedAt":  "2026-09-25T19:04:00Z"
-                      }
+  "schemaVersion": 1,
+  "companyId": "zikrainfotech",
+  "projectId": "summit-poc",
+  "taskId": "EXTRACTED-INSURANCE-HEADER",
+  "title": "Brand gradient for extracted insurance card header",
+  "status": "completed",
+  "repositoryKey": "github.com/summit-ehr/summit-poc",
+  "branch": "fix/extracted-insurance-header",
+  "worktree": "C:\\Users\\User\\Programming\\zikrainfotech\\summit-poc\\.worktrees\\extracted-insurance-header",
+  "claimId": "83c2eb2b-2692-40a2-99f9-7ea96613b55b",
+  "startedAt": "2026-09-25T23:49:35.5270900+05:00",
+  "updatedAt": "2026-12-31T23:29:23.9301137+05:00",
+  "completedAt": "2026-09-25T19:04:00Z",
+  "fixCount": 1,
+  "relatedTaskIds": [],
+  "overlapDecision": "Small UI contrast fix on the intake Extracted Data insurance header, requested by the user for a demo; unrelated to the other work.",
+  "changeRequest": {
+    "provider": "github",
+    "id": "95",
+    "url": "https://github.com/Summit-EHR/summit-poc/pull/95",
+    "state": "merged",
+    "isDraft": false,
+    "sourceBranch": "fix/extracted-insurance-header",
+    "title": "fix(intakes): keep the extracted insurance header readable",
+    "updatedAt": "2026-09-25T19:04:01Z",
+    "mergedAt": "2026-09-25T19:04:00Z",
+    "closedAt": "2026-09-25T19:04:00Z"
+  }
 }
 engineering-memory:metadata:end -->
 
@@ -37,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Not recorded yet.
+The insurance card title on the intake Extracted Data tab is readable; the old header color hid it. Not checked in a browser.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -74,6 +72,7 @@ Not established yet.
 <!-- engineering-memory:progress:start -->
 - 2026-09-25T23:49:35.5270900+05:00 — Task claimed.
 - 2026-09-25T19:04:00Z — Change request merged.
+- 2026-12-31T23:29:23.9301137+05:00 — Summary edited after the task closed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/marzigo/.claude/worktrees/owner-voice",
   "claimId": "5c54549d-facb-4c31-8afe-26ecc6d199af",
   "startedAt": "2026-12-04T21:21:37.6274291+05:00",
-  "updatedAt": "2026-12-05T00:12:19.8673755+05:00",
+  "updatedAt": "2026-12-31T23:31:14.9505348+05:00",
   "completedAt": "2026-12-05T00:12:19.8673755+05:00",
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Not recorded yet.
+Marzigo now tells the AI to write to owners in plain words: answer first, at most four questions in a message, no tool names or internal tags, and approved health wording and customer quotes stay word for word.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -62,6 +62,7 @@ No fixes recorded yet.
 - 2026-12-04T21:21:37.6274291+05:00 — Task claimed.
 - 2026-12-05T00:12:14.8545214+05:00 — PR 628 (Owner voice: plain writing rules for drafts and replies) merged 2026-12-04 18:34 UTC.
 - 2026-12-05T00:12:19.8673755+05:00 — Task closed as completed: PR 628 merged on 2026-12-04.
+- 2026-12-31T23:31:14.9505348+05:00 — Summary edited after the task closed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

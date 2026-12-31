@@ -11,7 +11,7 @@
   "worktree": "/home/hems/projects/summit-ehr/.worktrees/sdev-361-org-logo",
   "claimId": "a863b0c7-18c3-42e4-a3be-fe9409864670",
   "startedAt": "2026-10-06T19:32:46.1275330+05:00",
-  "updatedAt": "2026-10-07T15:39:45Z",
+  "updatedAt": "2026-12-31T23:30:46.0017854+05:00",
   "completedAt": "2026-10-07T15:39:45Z",
   "fixCount": 5,
   "relatedTaskIds": [],
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Not recorded yet.
+A clinic can upload its own logo in Settings, and the sidebar and the clinic switcher show it instead of initials.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -87,6 +87,7 @@ Not established yet.
 - 2026-10-07T17:02:19.8596212+05:00 — Handed off for lead review: PR #248 against dev, CI green (check, validate), merges cleanly; logo limit 2 MB; /ai shows the clinic logo with Summit fallback.
 - 2026-10-07T17:46:54.2537124+05:00 — Merged origin/dev (20 commits); resolved nav.ts conflict by keeping settingsItems from groups and dev assistantNavigationItem; typecheck and 853 affected tests pass; pushed, PR mergeable.
 - 2026-10-07T15:39:45Z — Change request merged.
+- 2026-12-31T23:30:46.0017854+05:00 — Summary edited after the task closed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
