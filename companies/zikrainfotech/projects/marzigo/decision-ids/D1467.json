@@ -4,8 +4,8 @@
   "title": "Zernio-opened ad accounts: one per network, typed tools only, no daily account charge, no automatic replacement, papers never kept",
   "task": "ZERNIO-AD-ACCOUNTS",
   "branch": "feat/zernio-ad-accounts",
-  "pr": null,
+  "pr": 941,
   "status": "reserved",
   "claimedAt": "2026-12-31T15:37:09+05:00",
-  "updatedAt": "2026-12-31T15:37:09+05:00"
+  "updatedAt": "2026-12-31T17:43:39+05:00"
 }
