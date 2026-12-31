@@ -10,7 +10,17 @@
 - Worktree: `/home/hems/Projects/marzigo/.worktrees/thecmo-387`
 - Change request: Not opened
 - Fixes recorded: 0
-- Updated: 2026-12-31T20:11:33.4330506+05:00
+- Updated: 2026-12-31T20:12:19.4840114+05:00
+
+## THECMO-383: Sticker character skill (suggested by Sami)
+
+- Status: In Progress
+- Related tasks: None
+- Branch: `main`
+- Worktree: `/home/hems/Projects/marzigo`
+- Change request: Not opened
+- Fixes recorded: 0
+- Updated: 2026-12-31T20:12:06.8007990+05:00
 
 ## THECMO-246: Small edits in big website files
 
@@ -41,16 +51,6 @@
 - Change request: github #941 (open): https://github.com/marzigo/marzigo/pull/941
 - Fixes recorded: 7
 - Updated: 2026-12-31T14:47:44Z
-
-## THECMO-383: Sticker character skill (suggested by Sami)
-
-- Status: In Progress
-- Related tasks: None
-- Branch: `main`
-- Worktree: `/home/hems/Projects/marzigo`
-- Change request: Not opened
-- Fixes recorded: 0
-- Updated: 2026-12-31T19:13:09.1517461+05:00
 
 ## MESSAGES-BASE: Comments and DMs: tables, off switches and the one-sender guard
 

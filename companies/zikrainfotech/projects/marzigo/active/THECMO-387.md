@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-387",
   "claimId": "eb3bf5c5-f54f-4210-b86f-068b11894b1b",
   "startedAt": "2026-12-31T20:10:15.3399766+05:00",
-  "updatedAt": "2026-12-31T20:11:33.4330506+05:00",
+  "updatedAt": "2026-12-31T20:12:19.4840114+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -34,7 +34,7 @@ Reported by Talha Zubair Ansari for a clinic client, passed on by Khaja Samiuddi
 
 ## Root cause
 <!-- engineering-memory:root-cause:start -->
-Not established yet.
+A form's confirmation takes only a subject and 1,500 characters of plain text (packages/core/src/forms/confirmation.ts). brandedShell adds the logo, colors and fonts. Connecting Plunk does not change that: only a separate Plunk automation can carry HTML.
 <!-- engineering-memory:root-cause:end -->
 
 ## Decisions
