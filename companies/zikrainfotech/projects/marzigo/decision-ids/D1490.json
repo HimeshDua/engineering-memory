@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "D1490",
+  "title": "Moving a rule to Zernio has no automatic catch-up: comments from the gap are listed for the owner",
+  "task": "MESSAGES-BASE",
+  "branch": "feat/zernio-rules-public",
+  "pr": null,
+  "status": "reserved",
+  "claimedAt": "2026-12-31T18:50:59+05:00",
+  "updatedAt": "2026-12-31T18:50:59+05:00"
+}
