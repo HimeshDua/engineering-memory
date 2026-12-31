@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "D1509",
+  "title": "The video of a template has one player of our own, the same on the website and in the app",
+  "task": "THECMO-383",
+  "branch": "feat/thecmo-383-video-player",
+  "pr": null,
+  "status": "reserved",
+  "claimedAt": "2026-12-31T22:29:41+05:00",
+  "updatedAt": "2026-12-31T22:29:41+05:00"
+}
