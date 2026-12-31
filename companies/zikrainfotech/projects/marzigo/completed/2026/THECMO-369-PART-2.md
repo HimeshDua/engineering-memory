@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-369-PART-2",
   "title": "AI apps: new list design with device and place",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "feat/thecmo-369-device-and-place",
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-369",
   "claimId": "cdbaf7aa-9c77-4878-847d-088de44f72fb",
   "startedAt": "2026-12-30T22:19:11.0685277+05:00",
-  "updatedAt": "2026-12-31T09:26:50Z",
-  "completedAt": null,
+  "updatedAt": "2026-12-31T09:39:59Z",
+  "completedAt": "2026-12-31T09:39:59Z",
   "fixCount": 2,
   "relatedTaskIds": [],
   "overlapDecision": "Second part of THECMO-369, whose first part merged as PR 930.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "935",
     "url": "https://github.com/marzigo/marzigo/pull/935",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "feat/thecmo-369-device-and-place",
     "title": "THECMO-369: Show the device and place of each AI app",
-    "updatedAt": "2026-12-31T09:26:50Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-31T09:40:01Z",
+    "mergedAt": "2026-12-31T09:39:59Z",
+    "closedAt": "2026-12-31T09:39:59Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -80,6 +80,7 @@ Not established yet.
 - 2026-12-30T22:35:36.8716183+05:00 — Draft PR 935 opened; waiting for CI. Owed: Himesh approves the privacy text and the merge, before and after pictures
 - 2026-12-30T22:41:39.0955769+05:00 — Himesh approved the privacy text on 2026-12-30; it is in PR 935 word for word. Owed: green CI, the yes on the merge, before and after pictures, and the email to current users before the release
 - 2026-12-31T14:34:05.4629918+05:00 — Himesh approved the merge: merge 935 when green. Owed after it: the email to current users before the release, and before and after pictures for the weekly demo
+- 2026-12-31T09:39:59Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

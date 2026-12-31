@@ -12,16 +12,6 @@
 - Fixes recorded: 0
 - Updated: 2026-12-31T14:39:19.0724295+05:00
 
-## THECMO-369-PART-2: AI apps: new list design with device and place
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `feat/thecmo-369-device-and-place`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/thecmo-369`
-- Change request: github #935 (open): https://github.com/marzigo/marzigo/pull/935
-- Fixes recorded: 2
-- Updated: 2026-12-31T09:26:50Z
-
 ## MARZIGO-CI-RUNNERS: Move Marzigo CI from Blacksmith to AWS runners
 
 - Status: In Progress
