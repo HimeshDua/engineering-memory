@@ -4,13 +4,13 @@
 
 ## ADS-BUDGET-RACE: Two ad budget changes at the same moment never end in an unapproved raise
 
-- Status: In Progress
+- Status: Change Open
 - Related tasks: None
 - Branch: `fix/ads-budget-race`
 - Worktree: `/home/hems/Projects/marzigo/.worktrees/ads-budget-race`
-- Change request: Not opened
+- Change request: github #949 (draft): https://github.com/marzigo/marzigo/pull/949
 - Fixes recorded: 2
-- Updated: 2026-12-31T21:42:14.0180998+05:00
+- Updated: 2026-12-31T22:00:38.9290028+05:00
 
 ## ANSWER-BUGS: Fix six mistakes in automatic comment answers and DMs
 
@@ -20,7 +20,7 @@
 - Worktree: `/home/hems/Projects/marzigo/.worktrees/answer-bugs`
 - Change request: github #948 (draft): https://github.com/marzigo/marzigo/pull/948
 - Fixes recorded: 1
-- Updated: 2026-12-31T16:36:25Z
+- Updated: 2026-12-31T21:55:10.2187189+05:00
 
 ## THECMO-383: Sticker character skill (suggested by Sami)
 
