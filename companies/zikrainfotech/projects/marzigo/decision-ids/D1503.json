@@ -4,8 +4,8 @@
   "title": "A DM that may be a stop starts no automatic message; only a clear stop is filed",
   "task": "ANSWER-BUGS",
   "branch": "fix/answer-bugs",
-  "pr": null,
+  "pr": 948,
   "status": "reserved",
   "claimedAt": "2026-12-31T20:51:27+05:00",
-  "updatedAt": "2026-12-31T20:51:27+05:00"
+  "updatedAt": "2026-12-31T21:36:28+05:00"
 }
