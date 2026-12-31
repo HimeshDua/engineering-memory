@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-383",
   "claimId": "b8debe7f-e22a-4405-8bc2-c6ca364d7519",
   "startedAt": "2026-12-29T22:42:08.8350564+05:00",
-  "updatedAt": "2026-12-31T14:35:16.1382496+05:00",
+  "updatedAt": "2026-12-31T14:39:19.0724295+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -82,6 +82,7 @@ No fixes recorded yet.
 - 2026-12-30T21:07:46.0771461+05:00 — Version 2 page with the round three videos is public on Marzigo at the request of Himesh; the version 1 page keeps the earlier five videos.
 - 2026-12-31T14:25:49.7658140+05:00 — Two more sample videos about Marzigo made at the request of Himesh, sent for review and not published: a tiny model street at night with a storyteller, and giant moving words that joke about marketing jargon. Pictures, voices and music came from Marzigo tools on staging.
 - 2026-12-31T14:35:16.1382496+05:00 — The moving words video was remade after review because it was too long and its message was weak. The new one is 13 seconds and opens with the question When did you last post. Not published.
+- 2026-12-31T14:39:19.0724295+05:00 — The 94 days video now has two different voices, one for the person who asks and one for the shop owner, after review found both sounded the same. It is 14 seconds. Not published.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
