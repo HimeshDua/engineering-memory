@@ -4,8 +4,8 @@
   "title": "A refused upload is swapped for an empty marker before it is deleted, so one pass can never delete the page the other saved",
   "task": "UPLOAD-REFUSAL-RACE",
   "branch": "fix/upload-refusal-race",
-  "pr": null,
+  "pr": 942,
   "status": "reserved",
   "claimedAt": "2026-12-31T17:42:35+05:00",
-  "updatedAt": "2026-12-31T17:42:35+05:00"
+  "updatedAt": "2026-12-31T17:48:16+05:00"
 }
