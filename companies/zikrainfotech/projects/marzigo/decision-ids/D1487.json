@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "D1487",
+  "title": "The Messages page comes back, off by default, and replaces that part of D151",
+  "task": "MESSAGES-BASE",
+  "branch": "feat/messages-page",
+  "pr": null,
+  "status": "reserved",
+  "claimedAt": "2026-12-31T18:50:41+05:00",
+  "updatedAt": "2026-12-31T18:50:41+05:00"
+}
