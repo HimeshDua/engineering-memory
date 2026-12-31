@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "D1504",
+  "title": "A late event of a moved account never reaches the new business",
+  "task": "ANSWER-BUGS",
+  "branch": "fix/answer-bugs",
+  "pr": null,
+  "status": "reserved",
+  "claimedAt": "2026-12-31T20:51:27+05:00",
+  "updatedAt": "2026-12-31T20:51:27+05:00"
+}
