@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "D1494",
+  "title": "A review request goes only to people on a visit list the owner said yes to, once in 90 days",
+  "task": "MESSAGES-BASE",
+  "branch": "feat/review-requests",
+  "pr": null,
+  "status": "reserved",
+  "claimedAt": "2026-12-31T18:51:33+05:00",
+  "updatedAt": "2026-12-31T18:51:33+05:00"
+}
