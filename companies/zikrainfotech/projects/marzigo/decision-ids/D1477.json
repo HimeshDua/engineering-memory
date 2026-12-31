@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "D1477",
+  "title": "A video template, saved style or example is a starting point: the owner may change every part, and the AI never argues",
+  "task": "THECMO-383",
+  "branch": "feat/thecmo-383-video-starting-points",
+  "pr": null,
+  "status": "reserved",
+  "claimedAt": "2026-12-31T16:59:48+05:00",
+  "updatedAt": "2026-12-31T16:59:48+05:00"
+}
