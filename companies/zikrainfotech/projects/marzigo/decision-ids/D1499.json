@@ -4,8 +4,8 @@
   "title": "Website edits and search read files up to 1 MB; a bigger file is refused with its size, and search says what it did not read",
   "task": "THECMO-246",
   "branch": "fix/thecmo-246-big-file-edits",
-  "pr": null,
+  "pr": 945,
   "status": "reserved",
   "claimedAt": "2026-12-31T19:48:10+05:00",
-  "updatedAt": "2026-12-31T19:48:10+05:00"
+  "updatedAt": "2026-12-31T20:12:35+05:00"
 }
