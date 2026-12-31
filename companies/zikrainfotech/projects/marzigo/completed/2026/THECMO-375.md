@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-375",
   "claimId": "873dd6cf-6197-4cc1-9a47-74531e2a1fe5",
   "startedAt": "2026-12-29T15:27:52.2553960+05:00",
-  "updatedAt": "2026-12-29T11:57:22Z",
+  "updatedAt": "2026-12-31T17:45:26.4626993+05:00",
   "completedAt": "2026-12-29T11:57:22Z",
   "fixCount": 6,
   "relatedTaskIds": [],
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Part 1: when Marzigo cannot make a website change, the AI now finishes the rest and hands over the exact change, and the team sees what was blocked on the staff Feedback page. Part 2 (redirects, a safety check, an undo) follows in its own pull requests and its own record.
+When Marzigo cannot make a website change, the AI now finishes the rest and hands over the exact change, and the team sees what was blocked on the staff Feedback page. Redirects and an undo came in parts 2 and 3. All three are live in v0.2.109 since 2026-12-31. Reported by: Sadia Saleh, in Google Chat on 2026-12-29, when Marzigo refused a redirect on sustainmd.net.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -100,6 +100,7 @@ Missing feature, not a crash. PROTECTED in packages/core/src/site/text.ts puts r
 - 2026-12-29T16:57:00.4581765+05:00 — Part 2 is split in two pull requests: redirects with the safety check (branch feat/thecmo-375-redirects), then the undo with the switched-off owner approval for risky files.
 - 2026-12-29T16:57:01.6452542+05:00 — Owed: one after screenshot of the staff Feedback page with Blocked work picked.
 - 2026-12-29T11:57:22Z — Change request merged.
+- 2026-12-31T17:45:26.4626993+05:00 — Summary edited after the task closed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
