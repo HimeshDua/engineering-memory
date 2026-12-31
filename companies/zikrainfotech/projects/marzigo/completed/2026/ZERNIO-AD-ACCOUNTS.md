@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "ZERNIO-AD-ACCOUNTS",
   "title": "Marzigo opens the ad account (Google, Microsoft, LinkedIn, TikTok)",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "feat/zernio-ad-accounts",
   "worktree": "/home/hems/Projects/marzigo/.worktrees/zernio-ad-accounts",
   "claimId": "3b2736c4-7e7c-4c43-bf00-379ca4141671",
   "startedAt": "2026-12-31T15:36:48.7386684+05:00",
-  "updatedAt": "2026-12-31T16:11:10Z",
-  "completedAt": null,
+  "updatedAt": "2026-12-31T16:11:41Z",
+  "completedAt": "2026-12-31T16:11:41Z",
   "fixCount": 12,
   "relatedTaskIds": [],
   "overlapDecision": "Only keyword matches with finished Zernio, ads and Stripe tasks. None opens ad accounts through Zernio or holds ad money.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "941",
     "url": "https://github.com/marzigo/marzigo/pull/941",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "feat/zernio-ad-accounts",
     "title": "Open an ad account for a business and pay for its ads with ad money",
-    "updatedAt": "2026-12-31T16:11:10Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2026-12-31T16:11:44Z",
+    "mergedAt": "2026-12-31T16:11:41Z",
+    "closedAt": "2026-12-31T16:11:41Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -97,6 +97,7 @@ Not established yet.
 - 2026-12-31T19:47:58.7661811+05:00 — PR 941 marked ready for review on the owner's word. It stays one PR: the owner said no to splitting it.
 - 2026-12-31T21:11:18.2814743+05:00 — The owner asked to run the review, fix what it finds, merge PR 941 when green and update this record.
 - 2026-12-31T21:11:20.3967649+05:00 — Open before it is switched on: the team decides on the shared balance, a lawyer reads the ad money terms, four Stripe events and the new ads events are added to the live webhooks, and one small Google test with our own business.
+- 2026-12-31T16:11:41Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -156,7 +157,6 @@ No release note: nobody can see this yet.
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1801313008&installation_model_id=444514&pr_number=941&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F941&variant=show_it_working&signature=f48a3235e4f3185c585e471b0969ddd522f76084973ff61a60c71606838a83f7"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-light.svg"><img alt="Show it working" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark-3x.png" width="140" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/941?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
