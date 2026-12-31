@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "D1465",
+  "title": "Ad money is separate from credits: own ledger, own Stripe path, fee on its own line, unspent part refundable",
+  "task": "ZERNIO-AD-ACCOUNTS",
+  "branch": "feat/zernio-ad-accounts",
+  "pr": null,
+  "status": "reserved",
+  "claimedAt": "2026-12-31T15:37:09+05:00",
+  "updatedAt": "2026-12-31T15:37:09+05:00"
+}

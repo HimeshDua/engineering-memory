@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "D1466",
+  "title": "A spend guard keeps each business's Zernio-opened ad accounts inside the ad money it paid in",
+  "task": "ZERNIO-AD-ACCOUNTS",
+  "branch": "feat/zernio-ad-accounts",
+  "pr": null,
+  "status": "reserved",
+  "claimedAt": "2026-12-31T15:37:09+05:00",
+  "updatedAt": "2026-12-31T15:37:09+05:00"
+}
