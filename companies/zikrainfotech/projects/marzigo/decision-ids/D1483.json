@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "D1483",
+  "title": "New standing yeses share one table, one signature and one check before each send",
+  "task": "MESSAGES-BASE",
+  "branch": "feat/messages-base",
+  "pr": null,
+  "status": "reserved",
+  "claimedAt": "2026-12-31T18:50:06+05:00",
+  "updatedAt": "2026-12-31T18:50:06+05:00"
+}
