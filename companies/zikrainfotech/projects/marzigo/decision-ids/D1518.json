@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "D1518",
+  "title": "The landing page loads no OpenAI script in a European time zone, the rule Meta's pixel already has",
+  "task": "THECMO-372-OPENAI-SCRIPT",
+  "branch": "fix/thecmo-372-openai-script-europe",
+  "pr": null,
+  "status": "reserved",
+  "claimedAt": "2027-01-01T16:07:07+05:00",
+  "updatedAt": "2027-01-01T16:07:07+05:00"
+}
