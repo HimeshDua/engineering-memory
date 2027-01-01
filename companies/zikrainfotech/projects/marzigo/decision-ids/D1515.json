@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "D1515",
+  "title": "Marzigo asks Zernio every 10 minutes to send the events it missed",
+  "task": "LOST-EVENTS",
+  "branch": "feat/lost-events",
+  "pr": null,
+  "status": "reserved",
+  "claimedAt": "2027-01-01T15:54:12+05:00",
+  "updatedAt": "2027-01-01T15:54:12+05:00"
+}
