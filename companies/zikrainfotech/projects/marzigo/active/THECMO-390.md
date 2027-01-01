@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-390-support",
   "claimId": "7e69163b-b3af-425b-a702-1705a8400fc9",
   "startedAt": "2027-01-01T17:54:53.6952701+05:00",
-  "updatedAt": "2027-01-01T18:34:34.6629827+05:00",
+  "updatedAt": "2027-01-01T19:06:41.3700735+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -20,11 +20,11 @@
     "provider": "github",
     "id": "972",
     "url": "https://github.com/marzigo/marzigo/pull/972",
-    "state": "draft",
-    "isDraft": true,
+    "state": "open",
+    "isDraft": false,
     "sourceBranch": "feat/thecmo-390-support-page",
     "title": "THECMO-390: Support page, live chat and support@marzigo.com",
-    "updatedAt": "2027-01-01T13:33:45Z",
+    "updatedAt": "2027-01-01T13:50:25Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -78,6 +78,7 @@ No fixes recorded yet.
 - 2027-01-01T17:58:20.7189239+05:00 — Project OS ticket THECMO-390 created, In Progress, assigned to Himesh. Page, chat, address change, tests and docs written; independent review running. No local tests or checks by rule: CI runs them.
 - 2027-01-01T18:34:28.4587414+05:00 — PR 972 opened as a draft. Independent review by Claude Sonnet (Codex was out of quota) found 3 real issues, all fixed: chat loaded in nightly browser tests, old date on the terms, page missing from the screen checks.
 - 2027-01-01T18:34:34.6629827+05:00 — Before release: Sami confirms Z360 organization 2773 and the chat address (beta or production), and one test chat is seen to arrive.
+- 2027-01-01T19:06:41.3700735+05:00 — PR 972 is ready for review. CI check, Preview and e2e passed. Owed: a person tries the chat on the Preview with ?chat=1, Sami's answers on the Z360 account, the chat address and the legal text, and an after screenshot.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -110,6 +111,7 @@ New browser test: `tests/landing/support-page.e2e.ts`. `/support` is also in the
 No checks were run locally; CI runs them. One independent review was done and its three findings are fixed.
 
 ## Before the release (a person)
+- Approve the changed legal pages: the new contact address and date in both, and the new line in the privacy policy.
 - Confirm with Sami that Z360 organization 2773 is the Marzigo account.
 - Confirm that the live site may use beta.z360.biz, or get the production address.
 - Send one test chat and see it arrive.
@@ -120,11 +122,4 @@ No checks were run locally; CI runs them. One independent review was done and it
 
 Screenshots: to add from the Preview.
 
-<!-- codesmith:footer -->
----
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1801402425&installation_model_id=444514&pr_number=972&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F972&variant=prove_it_works&signature=c3812f16d5ad2c8ed6a43f403b2934a19791b43cef2590225e3bdf97e4e25915"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-light.svg"><img alt="Prove it works" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark-3x.png" width="129" height="28"></picture></a>
-<sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/972?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
-
-<!-- codesmith:autofix:disabled -->
-<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->
