@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "D1517",
+  "title": "Once a person unmutes one template video, every video plays with sound on hover and on resume; the video last started takes the sound",
+  "task": "THECMO-383",
+  "branch": "fix/thecmo-383-hover-sound",
+  "pr": null,
+  "status": "reserved",
+  "claimedAt": "2027-01-01T16:05:11+05:00",
+  "updatedAt": "2027-01-01T16:05:11+05:00"
+}
