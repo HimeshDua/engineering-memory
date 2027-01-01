@@ -4,8 +4,8 @@
   "title": "A deleted, hidden or edited comment gets no answer for what is no longer there",
   "task": "LOST-EVENTS",
   "branch": "feat/lost-events",
-  "pr": null,
+  "pr": 975,
   "status": "reserved",
   "claimedAt": "2027-01-01T15:54:12+05:00",
-  "updatedAt": "2027-01-01T15:54:12+05:00"
+  "updatedAt": "2027-01-01T18:54:19+05:00"
 }
