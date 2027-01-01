@@ -4,8 +4,8 @@
   "title": "Automatic answers have a queue of their own, and the send limits go up in steps of 120, 300 and 600 an hour",
   "task": "FASTER-ANSWERS",
   "branch": "fix/faster-answers",
-  "pr": null,
+  "pr": 962,
   "status": "reserved",
   "claimedAt": "2027-01-01T15:10:56+05:00",
-  "updatedAt": "2027-01-01T15:10:56+05:00"
+  "updatedAt": "2027-01-01T16:14:07+05:00"
 }
