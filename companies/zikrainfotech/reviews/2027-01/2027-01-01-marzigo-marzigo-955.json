@@ -3,21 +3,25 @@
   "repo": "marzigo/marzigo",
   "number": 955,
   "reviewedOn": "2027-01-01",
-  "rounds": 1,
+  "rounds": 2,
   "title": "Roadmap 15: Skip reconnect asks for old Google file connections (3 of 3)",
   "url": "https://github.com/marzigo/marzigo/pull/955",
   "author": {
     "login": "Maryam14-git",
     "name": ""
   },
-  "verdict": "changes",
-  "findings": 2,
+  "verdict": "approve",
+  "findings": 0,
   "history": [
     {
       "verdict": "changes",
       "findings": 2
+    },
+    {
+      "verdict": "approve",
+      "findings": 0
     }
   ],
   "posted": false,
-  "note": "Release note says Marzigo no longer uses these connections, but Library import does; the retired rule needs one shared list"
+  "note": "Round 2: both points fixed; shared list is identical in 953."
 }
