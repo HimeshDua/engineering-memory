@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "repo": "marzigo/marzigo",
+  "number": 950,
+  "reviewedOn": "2027-01-01",
+  "rounds": 1,
+  "title": "Host email pictures in the business's Plunk project",
+  "url": "https://github.com/marzigo/marzigo/pull/950",
+  "author": {
+    "login": "khaja-samiuddin",
+    "name": ""
+  },
+  "verdict": "changes",
+  "findings": 8,
+  "history": [
+    {
+      "verdict": "changes",
+      "findings": 8
+    }
+  ],
+  "posted": false
+}
