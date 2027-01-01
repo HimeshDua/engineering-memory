@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "repo": "marzigo/marzigo",
+  "number": 976,
+  "reviewedOn": "2027-01-01",
+  "rounds": 1,
+  "title": "Welcome email to new owners through Plunk, off until its key is set",
+  "url": "https://github.com/marzigo/marzigo/pull/976",
+  "author": {
+    "login": "Maryam14-git",
+    "name": ""
+  },
+  "verdict": "changes",
+  "findings": 2,
+  "history": [
+    {
+      "verdict": "changes",
+      "findings": 2
+    }
+  ],
+  "posted": false
+}
