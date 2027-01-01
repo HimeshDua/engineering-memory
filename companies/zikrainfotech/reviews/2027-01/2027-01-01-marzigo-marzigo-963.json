@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "repo": "marzigo/marzigo",
+  "number": 963,
+  "reviewedOn": "2027-01-01",
+  "rounds": 1,
+  "title": "THECMO-315: Meta conversions no longer stop at the pixel check",
+  "url": "https://github.com/marzigo/marzigo/pull/963",
+  "author": {
+    "login": "Maryam14-git",
+    "name": ""
+  },
+  "verdict": "changes",
+  "findings": 3,
+  "history": [
+    {
+      "verdict": "changes",
+      "findings": 3
+    }
+  ],
+  "posted": false
+}
