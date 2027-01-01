@@ -5,7 +5,8 @@
   "task": "MESSAGES-BASE",
   "branch": "feat/busy-account-price",
   "pr": null,
-  "status": "reserved",
+  "status": "released",
   "claimedAt": "2026-12-31T18:52:07+05:00",
-  "updatedAt": "2026-12-31T18:52:07+05:00"
+  "updatedAt": "2027-01-01T15:09:20+05:00",
+  "reason": "The price for busy accounts was dropped: 1,000 DMs cost about $0.10"
 }
