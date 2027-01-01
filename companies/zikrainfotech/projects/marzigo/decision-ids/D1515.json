@@ -4,8 +4,8 @@
   "title": "Marzigo asks Zernio every 10 minutes to send the events it missed",
   "task": "LOST-EVENTS",
   "branch": "feat/lost-events",
-  "pr": null,
+  "pr": 975,
   "status": "reserved",
   "claimedAt": "2027-01-01T15:54:12+05:00",
-  "updatedAt": "2027-01-01T15:54:12+05:00"
+  "updatedAt": "2027-01-01T18:54:15+05:00"
 }
