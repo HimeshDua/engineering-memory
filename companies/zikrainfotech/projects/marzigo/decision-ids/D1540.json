@@ -4,8 +4,8 @@
   "title": "Midjourney is on in production",
   "task": "THECMO-389-PROD",
   "branch": "feat/thecmo-389-midjourney-production",
-  "pr": null,
+  "pr": 982,
   "status": "reserved",
   "claimedAt": "2027-01-01T21:57:57+05:00",
-  "updatedAt": "2027-01-01T21:57:57+05:00"
+  "updatedAt": "2027-01-01T21:59:43+05:00"
 }
