@@ -12,6 +12,16 @@
 - Fixes recorded: 2
 - Updated: 2027-01-01T12:30:06Z
 
+## WHO-WAITS: Email the owner about people who wait for an answer
+
+- Status: Change Open
+- Related tasks: None
+- Branch: `feat/who-waits-email`
+- Worktree: `/home/hems/Projects/marzigo/.worktrees/who-waits`
+- Change request: github #969 (draft): https://github.com/marzigo/marzigo/pull/969
+- Fixes recorded: 1
+- Updated: 2027-01-01T12:29:23Z
+
 ## PR-950-FEEDBACK: Fix review findings on PR 950, email pictures in Plunk
 
 - Status: Change Open
@@ -81,16 +91,6 @@
 - Change request: Not opened
 - Fixes recorded: 0
 - Updated: 2027-01-01T15:52:41.8623255+05:00
-
-## WHO-WAITS: Email the owner about people who wait for an answer
-
-- Status: In Progress
-- Related tasks: None
-- Branch: `feat/who-waits-email`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/who-waits`
-- Change request: Not opened
-- Fixes recorded: 0
-- Updated: 2027-01-01T15:51:54.4035622+05:00
 
 ## THECMO-379-VERCEL-PRODUCTION: Turn on Connect Vercel in production
 
