@@ -4,8 +4,8 @@
   "title": "Terms and Privacy describe only what the next release turns on; features that are off get legal text when they go on",
   "task": "LEGAL-RELEASE-UPDATE",
   "branch": "docs/legal-release-update",
-  "pr": null,
+  "pr": 978,
   "status": "reserved",
   "claimedAt": "2027-01-01T20:18:57+05:00",
-  "updatedAt": "2027-01-01T20:18:57+05:00"
+  "updatedAt": "2027-01-01T20:22:03+05:00"
 }
