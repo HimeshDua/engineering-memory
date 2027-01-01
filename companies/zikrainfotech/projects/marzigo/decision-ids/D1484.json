@@ -4,8 +4,8 @@
   "title": "An automatic answer older than 7 days closes as too late, and the page shows what waited or failed",
   "task": "MESSAGES-BASE",
   "branch": "feat/lost-events",
-  "pr": null,
+  "pr": 975,
   "status": "reserved",
   "claimedAt": "2026-12-31T18:50:15+05:00",
-  "updatedAt": "2027-01-01T16:31:50+05:00"
+  "updatedAt": "2027-01-01T18:54:23+05:00"
 }
