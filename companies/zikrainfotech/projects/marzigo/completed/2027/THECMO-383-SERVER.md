@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-383-SERVER",
   "title": "Draw the 94 days ago template on the Cloudflare render server (staging)",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "feat/thecmo-383-template-server",
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-383-server",
   "claimId": "1af15fb7-2caf-4d14-baa0-c052ef1409a8",
   "startedAt": "2027-01-01T22:02:00.3496181+05:00",
-  "updatedAt": "2027-01-01T22:31:05.0087105+05:00",
-  "completedAt": null,
+  "updatedAt": "2027-01-01T17:50:30Z",
+  "completedAt": "2027-01-01T17:50:30Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Part 2 of the THECMO-383 plan: the merged engine (PR 946) gets a server job beside video.join; no open work touches apps/render",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "983",
     "url": "https://github.com/marzigo/marzigo/pull/983",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "feat/thecmo-383-template-server",
     "title": "THECMO-383: Draw the template \"94 days ago\" on our server, staging only",
-    "updatedAt": "2027-01-01T17:24:38Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2027-01-01T17:50:32Z",
+    "mergedAt": "2027-01-01T17:50:30Z",
+    "closedAt": "2027-01-01T17:50:30Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -75,6 +75,7 @@ No fixes recorded yet.
 - 2027-01-01T22:27:01.9593634+05:00 — PR 983 opened as a draft. In the real container with no internet: 94 days ago gave 16.7 s, 501 frames, -14.1 LUFS, and two draws gave the same bytes; a changed line with no recording was refused; a join still works,Opus high review found one CI gap (render typecheck cache), fixed. Codex was out of quota. No tests, typecheck or lint ran locally,Owed: Workers Containers Write on the staging token before the merge, then one staging run with start time and cost
 - 2027-01-01T22:29:34.3796780+05:00 — CI found one type error in container/talk.ts (browser and Node stream types), fixed in af34d3042,Himesh added Workers Containers Write to the staging token; the first staging deploy after the merge proves it
 - 2027-01-01T22:31:05.0087105+05:00 — Correction: the staging token does not have Workers Containers Write; Himesh has no time for it now. The merge only warns; staging needs a deploy by hand from main, with his yes
+- 2027-01-01T17:50:30Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -94,6 +95,7 @@ No fixes recorded yet.
 | Check | Result |
 |---|---|
 | "94 days ago" with its own words | 16.7 s, 1080 by 1920, 501 of 501 frames, -14.1 LUFS |
+| The same video drawn twice | The same file, byte for byte |
 | A changed business name with a recording in place | Full video, 16.7 s |
 | A changed line with no recording | Refused, no video |
 | A join of two clips after the split | 4.0 s, right size, with sound |
@@ -106,9 +108,9 @@ Typecheck, lint and tests were not run locally. CI runs them.
 
 After the merge, read the "Deploy cmo-render" step: it must end with no "cmo-render did not deploy" warning. Then start one job with `RenderServer.startTemplate` and read the logs (`docs/runbooks/video-templates.md`).
 
-## Before the merge
+## Staging deploy
 
-The staging CI token needs the account permission **Workers Containers Write**. Cloudflare refused it on 2026-12-23. Without it the merge is safe, but staging does not get the template maker.
+The staging CI token does not have the account permission **Workers Containers Write** yet. The merge is safe without it: the "Deploy cmo-render" step only warns, and staging keeps its old server. The template maker then reaches staging by the deploy by hand in `docs/runbooks/marzigo-cloud.md`, step 2.
 
 ## Follow-ups
 
@@ -116,11 +118,4 @@ The staging CI token needs the account permission **Workers Containers Write**. 
 - The tool, its price and buying the voices (part 3).
 - The owner's answer on D865 before customers get it.
 
-<!-- codesmith:footer -->
----
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1801416278&installation_model_id=444514&pr_number=983&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F983&variant=show_it_working&signature=6d80687df22e0b2f3ed7117aeeca2910f25f4cb0d4dd62fea7ef6638351db382"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-light.svg"><img alt="Show it working" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark-3x.png" width="140" height="28"></picture></a>
-<sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/983?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
-
-<!-- codesmith:autofix:disabled -->
-<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->
