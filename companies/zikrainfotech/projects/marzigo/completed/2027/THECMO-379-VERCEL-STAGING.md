@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-379-vercel-staging",
   "claimId": "e558f3f1-9676-4fda-9080-6f6491dc95de",
   "startedAt": "2027-01-01T15:28:04.7042396+05:00",
-  "updatedAt": "2027-01-01T10:51:25Z",
+  "updatedAt": "2027-01-01T18:35:43.5855782+05:00",
   "completedAt": "2027-01-01T10:51:25Z",
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Draft: staging gets its Vercel integration, so an owner there can connect their Vercel account. Nothing has changed for customers.
+Connect Vercel is on in staging, and Himesh connected an account there on 2027-01-01. Still owed: a test that Marzigo can open a private Vercel preview. Nothing has changed for customers.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -74,6 +74,7 @@ No fixes recorded yet.
 - 2027-01-01T15:28:06.2543872+05:00 — Unplanned: not tied to a project goal
 - 2027-01-01T15:29:05.4129785+05:00 — Himesh created the staging Vercel integration and sent its public client id; slug marzigo-staging,Draft PR 957 opened; no local tests, CI runs them,Himesh reports the secret is at the vault root for staging; the /workers/app reference is owed,Owed: the staging check in docs/runbooks/vercel.md, then the production integration
 - 2027-01-01T10:51:25Z — Change request merged.
+- 2027-01-01T18:35:43.5855782+05:00 — Summary edited after the task closed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
