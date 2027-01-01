@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "FASTER-ANSWERS",
   "title": "Faster automatic answers: a line of their own and higher send limits",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "fix/faster-answers",
   "worktree": "/home/hems/Projects/marzigo/.worktrees/faster-answers",
   "claimId": "724fb97d-c65b-4103-9fc3-740a0281160d",
   "startedAt": "2027-01-01T15:10:44.7311071+05:00",
-  "updatedAt": "2027-01-01T17:13:12.7825487+05:00",
-  "completedAt": null,
+  "updatedAt": "2027-01-01T12:41:14Z",
+  "completedAt": "2027-01-01T12:41:14Z",
   "fixCount": 4,
   "relatedTaskIds": [],
   "overlapDecision": "First part of MESSAGES-BASE, cut out so it can ship alone: only the send limits and the line. MESSAGES-BASE keeps the later parts.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "962",
     "url": "https://github.com/marzigo/marzigo/pull/962",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "fix/faster-answers",
     "title": "Send automatic answers faster, and give every shop its turn",
-    "updatedAt": "2027-01-01T12:10:38Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2027-01-01T12:41:17Z",
+    "mergedAt": "2027-01-01T12:41:14Z",
+    "closedAt": "2027-01-01T12:41:14Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -82,6 +82,9 @@ Every waiting answer went round one shared queue and asked again each time. A po
 - 2027-01-01T15:27:33.4979417+05:00 — Built: waiting answers stay in the table with an exact wake time, a minute job hands them out rule by rule, answers have their own queue, limits 120/240/1,000 (D1511, D1512).,Left out the planned counter table: one guarded database write already counts safely.,Independent Astra review started; no test, typecheck or lint run locally (CI runs them).
 - 2027-01-01T16:14:13.1037142+05:00 — Second independent review (Astra xhigh) found no P1, six P2 and two P3. All are fixed but one part: old waits keep the looseness the old version had, 10 minutes at most.,The send rules were proven on an in-memory SQLite with every migration (34 checks, 80,000 old rows). Vitest, typecheck and lint run in GitHub CI on PR 962 (draft).
 - 2027-01-01T17:12:25.5345476+05:00 — PR 962 is green and ready. Before the merge a person creates the staging queues (bash scripts/infra/cloudflare-ops.sh --apply queues); before the release the production ones exist too (the same command makes all four).
+- 2027-01-01T17:41:01.4045101+05:00 — The four answer queues exist since 2027-01-01 (staging and production, each with its dead-letter queue), created with Himesh's yes. PR 962 is merged next.
+- 2027-01-01T17:41:06.7016641+05:00 — Owed after the release: one real comment and one stop message on our own account, by a person. The next limit step (300, 600, 2,500) comes after a week with no warning from a network.
+- 2027-01-01T12:41:14Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -125,7 +128,6 @@ No screenshots: no screen changed. One migration, 0119: new columns and indexes 
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?claim=Prove+that+a+busy+post+doesn%27t+hold+up+other+shops&expires=1801394027&installation_model_id=444514&pr_number=962&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F962&variant=claim&signature=7c701fb736a8a9ca0655d8c08d72518e7a35dc621c7175d499834c1bbf1e893f"><picture><source media="(prefers-color-scheme: dark)" srcset="https://backend.blacksmith.sh/api/proof-footer-claim/WyJQcm92ZSB0aGF0IGEgYnVzeSBwb3N0IGRvZXNuJ3QgaG9sZCB1cCBvdGhlciBzaG9wcyIsbnVsbF0.ef378b8be16c74dd3cd0d0564cf3e5b4/dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://backend.blacksmith.sh/api/proof-footer-claim/WyJQcm92ZSB0aGF0IGEgYnVzeSBwb3N0IGRvZXNuJ3QgaG9sZCB1cCBvdGhlciBzaG9wcyIsbnVsbF0.ef378b8be16c74dd3cd0d0564cf3e5b4/light.svg"><img alt="Prove that a busy post doesn't hold up other shops" src="https://backend.blacksmith.sh/api/proof-footer-claim/WyJQcm92ZSB0aGF0IGEgYnVzeSBwb3N0IGRvZXNuJ3QgaG9sZCB1cCBvdGhlciBzaG9wcyIsbnVsbF0.ef378b8be16c74dd3cd0d0564cf3e5b4/dark.svg" width="360" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/962?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->

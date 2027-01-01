@@ -10,7 +10,17 @@
 - Worktree: `/home/hems/Projects/marzigo/.worktrees/messages-base`
 - Change request: github #964 (open): https://github.com/marzigo/marzigo/pull/964
 - Fixes recorded: 2
-- Updated: 2027-01-01T12:30:06Z
+- Updated: 2027-01-01T12:41:54Z
+
+## THECMO-389: Turn on Midjourney with everything it offers: part 1, better pictures
+
+- Status: In Progress
+- Related tasks: None
+- Branch: `feat/thecmo-389-midjourney-v9`
+- Worktree: `/home/hems/Projects/marzigo/.worktrees/thecmo-389-midjourney-v9`
+- Change request: Not opened
+- Fixes recorded: 0
+- Updated: 2027-01-01T17:39:16.3128383+05:00
 
 ## WHO-WAITS: Email the owner about people who wait for an answer
 
@@ -20,27 +30,7 @@
 - Worktree: `/home/hems/Projects/marzigo/.worktrees/who-waits`
 - Change request: github #969 (draft): https://github.com/marzigo/marzigo/pull/969
 - Fixes recorded: 1
-- Updated: 2027-01-01T12:29:23Z
-
-## PR-950-FEEDBACK: Fix review findings on PR 950, email pictures in Plunk
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `feat/plunk-email-images`
-- Worktree: `/home/hems/Projects/marzigo/.tmp/scratch/review-950`
-- Change request: github #950 (draft): https://github.com/marzigo/marzigo/pull/950
-- Fixes recorded: 0
-- Updated: 2027-01-01T17:29:16.7608992+05:00
-
-## QUIET-CHAT: One follow-up in a quiet chat
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `feat/quiet-chat-follow-up`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/quiet-chat`
-- Change request: github #968 (draft): https://github.com/marzigo/marzigo/pull/968
-- Fixes recorded: 1
-- Updated: 2027-01-01T12:29:15Z
+- Updated: 2027-01-01T12:39:12Z
 
 ## REVIEW-REQUESTS: Ask for a review the day after a visit
 
@@ -50,7 +40,17 @@
 - Worktree: `/home/hems/Projects/marzigo/.worktrees/review-requests`
 - Change request: github #967 (draft): https://github.com/marzigo/marzigo/pull/967
 - Fixes recorded: 1
-- Updated: 2027-01-01T12:29:08Z
+- Updated: 2027-01-01T12:37:01Z
+
+## QUIET-CHAT: One follow-up in a quiet chat
+
+- Status: Change Open
+- Related tasks: None
+- Branch: `feat/quiet-chat-follow-up`
+- Worktree: `/home/hems/Projects/marzigo/.worktrees/quiet-chat`
+- Change request: github #968 (draft): https://github.com/marzigo/marzigo/pull/968
+- Fixes recorded: 1
+- Updated: 2027-01-01T12:36:57Z
 
 ## REPLY-AND-DM: One comment gets a public reply and a DM
 
@@ -60,7 +60,17 @@
 - Worktree: `/home/hems/Projects/marzigo/.worktrees/reply-and-dm`
 - Change request: github #966 (draft): https://github.com/marzigo/marzigo/pull/966
 - Fixes recorded: 2
-- Updated: 2027-01-01T12:29:01Z
+- Updated: 2027-01-01T12:36:52Z
+
+## PR-950-FEEDBACK: Fix review findings on PR 950, email pictures in Plunk
+
+- Status: Change Open
+- Related tasks: None
+- Branch: `feat/plunk-email-images`
+- Worktree: `/home/hems/Projects/marzigo/.tmp/scratch/review-950`
+- Change request: github #950 (draft): https://github.com/marzigo/marzigo/pull/950
+- Fixes recorded: 0
+- Updated: 2027-01-01T12:29:14Z
 
 ## WEEKLY-REPORT: The weekly report sends itself
 
@@ -71,16 +81,6 @@
 - Change request: github #965 (draft): https://github.com/marzigo/marzigo/pull/965
 - Fixes recorded: 2
 - Updated: 2027-01-01T12:28:53Z
-
-## FASTER-ANSWERS: Faster automatic answers: a line of their own and higher send limits
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `fix/faster-answers`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/faster-answers`
-- Change request: github #962 (open): https://github.com/marzigo/marzigo/pull/962
-- Fixes recorded: 4
-- Updated: 2027-01-01T17:13:12.7825487+05:00
 
 ## LOST-EVENTS: Show answers that failed and ask Zernio for lost events
 
