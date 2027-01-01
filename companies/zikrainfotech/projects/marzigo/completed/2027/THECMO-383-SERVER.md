@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-383-server",
   "claimId": "1af15fb7-2caf-4d14-baa0-c052ef1409a8",
   "startedAt": "2027-01-01T22:02:00.3496181+05:00",
-  "updatedAt": "2027-01-01T17:50:30Z",
+  "updatedAt": "2027-01-01T23:40:23.4375600+05:00",
   "completedAt": "2027-01-01T17:50:30Z",
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-The render server can draw a finished video from the template 94 days ago, on staging only, so people on Claude.ai and ChatGPT web can later get a real video.
+The render server can draw a finished video from the template 94 days ago, on staging only, so people on Claude.ai and ChatGPT web can later get a real video. Proven on staging 2027-01-01 (deployed by hand): done within 31 s for at most 0.35 US cents, 94 s for the first one after a deploy; joining clips still works there.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -76,6 +76,7 @@ No fixes recorded yet.
 - 2027-01-01T22:29:34.3796780+05:00 — CI found one type error in container/talk.ts (browser and Node stream types), fixed in af34d3042,Himesh added Workers Containers Write to the staging token; the first staging deploy after the merge proves it
 - 2027-01-01T22:31:05.0087105+05:00 — Correction: the staging token does not have Workers Containers Write; Himesh has no time for it now. The merge only warns; staging needs a deploy by hand from main, with his yes
 - 2027-01-01T17:50:30Z — Change request merged.
+- 2027-01-01T23:40:23.4375600+05:00 — Summary edited after the task closed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
