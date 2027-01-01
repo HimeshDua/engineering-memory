@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "PR-950-FEEDBACK",
   "title": "Fix review findings on PR 950, email pictures in Plunk",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "feat/plunk-email-images",
   "worktree": "/home/hems/Projects/marzigo/.tmp/scratch/review-950",
   "claimId": "6442efeb-b3a2-4421-9752-2f2d9b565daf",
   "startedAt": "2027-01-01T17:26:17.9856302+05:00",
-  "updatedAt": "2027-01-01T12:44:43Z",
-  "completedAt": null,
+  "updatedAt": "2027-01-01T13:31:35Z",
+  "completedAt": "2027-01-01T13:31:35Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Himesh asked on 2027-01-01 to fix the review findings on PR 950 and merge it. The listed tasks are other email or migration work.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "950",
     "url": "https://github.com/marzigo/marzigo/pull/950",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "feat/plunk-email-images",
     "title": "Host email pictures in the business's Plunk project",
-    "updatedAt": "2027-01-01T12:44:43Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2027-01-01T13:31:37Z",
+    "mergedAt": "2027-01-01T13:31:35Z",
+    "closedAt": "2027-01-01T13:31:35Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -75,6 +75,7 @@ No fixes recorded yet.
 - 2027-01-01T17:26:34.0266476+05:00 — Task rebound: Work happens in the review worktree already on this branch
 - 2027-01-01T17:27:31.9518230+05:00 — Himesh asked on 2027-01-01 to fix the review findings on Sami's PR 950 and merge it when green. A review by Claude Opus found them; the Codex review failed on its usage limit.,Fixed: fonts, SVG backgrounds and videos no longer block an email; an email moves only to a time at least 1 minute ahead; attachment reads are refused; read-only checks are logged as reads; share links with an end date count as broken.,Kept as Sami chose in D1508: a draft save copies its pictures to a public address with no yes. Plunk cannot delete a copy, so the data-requests runbook now has the manual step.,Owed before release: one real upload opened in Gmail, and a count of scheduled emails that hold Marzigo pictures.
 - 2027-01-01T17:29:16.7608992+05:00 — A second review (Claude Sonnet) found two real issues in the fix, a slow pattern and unknown picture data going out broken, plus one edge case with a video tag's background. All three are fixed and pushed; CI is running.
+- 2027-01-01T13:31:35Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -115,7 +116,6 @@ Decision: D1508.
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1801329940&installation_model_id=444514&pr_number=950&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F950&variant=prove_it_works&signature=00f95873c22eb38b6d0f340dbd921628021cde4938e84fd5845b5c8230a80dc4"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-light.svg"><img alt="Prove it works" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark-3x.png" width="129" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/950?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
