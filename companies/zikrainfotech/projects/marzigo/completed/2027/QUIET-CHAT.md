@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "QUIET-CHAT",
   "title": "One follow-up in a quiet chat",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "feat/quiet-chat-follow-up",
   "worktree": "/home/hems/Projects/marzigo/.worktrees/quiet-chat",
   "claimId": "1b33a4e1-5446-432e-b559-d5e430afc4e8",
   "startedAt": "2027-01-01T15:53:04.8167134+05:00",
-  "updatedAt": "2027-01-01T12:29:15Z",
-  "completedAt": null,
+  "updatedAt": "2027-01-01T14:47:13Z",
+  "completedAt": "2027-01-01T14:47:13Z",
   "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "One part of the comments and messages plan; each part has its own files and branch",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "968",
     "url": "https://github.com/marzigo/marzigo/pull/968",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "feat/quiet-chat-follow-up",
     "title": "Follow up once when a private chat goes quiet",
-    "updatedAt": "2027-01-01T12:29:15Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2027-01-01T14:47:16Z",
+    "mergedAt": "2027-01-01T14:47:13Z",
+    "closedAt": "2027-01-01T14:47:13Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -75,6 +75,8 @@ Marzigo only answered new comments and first messages. Nothing looked at chats t
 - 2027-01-01T15:53:06.0873089+05:00 — Unplanned: not tied to a project goal
 - 2027-01-01T17:32:46.6735775+05:00 — Before it goes on: Sami's yes for one approval that covers later messages (D822), and one real chat on our own account.
 - 2027-01-01T17:32:47.8365400+05:00 — Watch how often it stays silent for no wish. If often, let a short answer with a day, a time or a number count.
+- 2027-01-01T19:47:05.6002186+05:00 — 2027-01-01: every check of PR 968 is green on 1fe2c6c03 (check, Preview, MCP Inspector, e2e). Merged into main, switched off, not released.
+- 2027-01-01T14:47:13Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -116,7 +118,6 @@ Unit, race, consent and route tests cover each rule above, and an e2e test cover
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1801398555&installation_model_id=444514&pr_number=968&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F968&variant=prove_it_works&signature=91cf215e9eb97f1479c51462ea3909c4258bbf62f14b90baf4d5df5cd3dbc44d"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-light.svg"><img alt="Prove it works" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark-3x.png" width="129" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/968?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
