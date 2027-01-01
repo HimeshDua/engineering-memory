@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "D1545",
+  "title": "A comment rule can wait for a scheduled post, and pauses when that post does not go out",
+  "task": "RULE-PLACES",
+  "branch": "feat/rule-places",
+  "pr": null,
+  "status": "reserved",
+  "claimedAt": "2027-01-01T22:51:21+05:00",
+  "updatedAt": "2027-01-01T22:51:21+05:00"
+}
