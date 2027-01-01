@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "D1520",
+  "title": "A switch can be on for one business, wins over the switch for all, and no family override turns it on",
+  "task": "MESSAGES-BASE",
+  "branch": "feat/messages-base",
+  "pr": null,
+  "status": "reserved",
+  "claimedAt": "2027-01-01T16:22:52+05:00",
+  "updatedAt": "2027-01-01T16:22:52+05:00"
+}
