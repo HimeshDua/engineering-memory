@@ -4,8 +4,8 @@
   "title": "The render server draws video templates in a second container image with Chromium, off for customers until D865 is replaced",
   "task": "THECMO-383-SERVER",
   "branch": "feat/thecmo-383-template-server",
-  "pr": null,
+  "pr": 983,
   "status": "reserved",
   "claimedAt": "2027-01-01T22:02:10+05:00",
-  "updatedAt": "2027-01-01T22:02:10+05:00"
+  "updatedAt": "2027-01-01T22:24:51+05:00"
 }
