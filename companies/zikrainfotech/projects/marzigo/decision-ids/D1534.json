@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "D1534",
+  "title": "Other spellings of a keyword are a list the owner approves",
+  "task": "RULE-WORDS",
+  "branch": "feat/rule-words",
+  "pr": null,
+  "status": "reserved",
+  "claimedAt": "2027-01-01T20:24:46+05:00",
+  "updatedAt": "2027-01-01T20:24:46+05:00"
+}
