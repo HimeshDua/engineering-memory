@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-383-server",
   "claimId": "1af15fb7-2caf-4d14-baa0-c052ef1409a8",
   "startedAt": "2027-01-01T22:02:00.3496181+05:00",
-  "updatedAt": "2027-01-01T22:29:34.3796780+05:00",
+  "updatedAt": "2027-01-01T22:31:05.0087105+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -74,6 +74,7 @@ No fixes recorded yet.
 - 2027-01-01T22:02:01.7479489+05:00 — Unplanned: not tied to a project goal
 - 2027-01-01T22:27:01.9593634+05:00 — PR 983 opened as a draft. In the real container with no internet: 94 days ago gave 16.7 s, 501 frames, -14.1 LUFS, and two draws gave the same bytes; a changed line with no recording was refused; a join still works,Opus high review found one CI gap (render typecheck cache), fixed. Codex was out of quota. No tests, typecheck or lint ran locally,Owed: Workers Containers Write on the staging token before the merge, then one staging run with start time and cost
 - 2027-01-01T22:29:34.3796780+05:00 — CI found one type error in container/talk.ts (browser and Node stream types), fixed in af34d3042,Himesh added Workers Containers Write to the staging token; the first staging deploy after the merge proves it
+- 2027-01-01T22:31:05.0087105+05:00 — Correction: the staging token does not have Workers Containers Write; Himesh has no time for it now. The merge only warns; staging needs a deploy by hand from main, with his yes
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
