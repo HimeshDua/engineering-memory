@@ -4,8 +4,8 @@
   "title": "Midjourney V9 beside V8.2 on media.image: HD, thinking, style, character and layout references, style settings, saved task ids, and a switch in the config (staging on)",
   "task": "THECMO-389",
   "branch": "feat/thecmo-389-midjourney-v9",
-  "pr": null,
+  "pr": 971,
   "status": "reserved",
   "claimedAt": "2027-01-01T17:39:39+05:00",
-  "updatedAt": "2027-01-01T17:39:39+05:00"
+  "updatedAt": "2027-01-01T18:31:52+05:00"
 }
