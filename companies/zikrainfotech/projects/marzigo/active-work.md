@@ -22,6 +22,16 @@
 - Fixes recorded: 0
 - Updated: 2027-01-01T17:29:16.7608992+05:00
 
+## REPLY-AND-DM: One comment gets a public reply and a DM
+
+- Status: Change Open
+- Related tasks: None
+- Branch: `feat/reply-and-dm`
+- Worktree: `/home/hems/Projects/marzigo/.worktrees/reply-and-dm`
+- Change request: github #966 (draft): https://github.com/marzigo/marzigo/pull/966
+- Fixes recorded: 2
+- Updated: 2027-01-01T12:29:01Z
+
 ## WEEKLY-REPORT: The weekly report sends itself
 
 - Status: Change Open
@@ -81,16 +91,6 @@
 - Change request: Not opened
 - Fixes recorded: 0
 - Updated: 2027-01-01T15:51:54.4035622+05:00
-
-## REPLY-AND-DM: One comment gets a public reply and a DM
-
-- Status: In Progress
-- Related tasks: None
-- Branch: `feat/reply-and-dm`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/reply-and-dm`
-- Change request: Not opened
-- Fixes recorded: 0
-- Updated: 2027-01-01T15:51:26.5363464+05:00
 
 ## THECMO-379-VERCEL-PRODUCTION: Turn on Connect Vercel in production
 
