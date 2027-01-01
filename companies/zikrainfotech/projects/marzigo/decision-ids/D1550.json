@@ -4,8 +4,8 @@
   "title": "An AI app can ask for a template video: it records only the changed lines, always asks first, charges the real voice cost, coming soon (staging only)",
   "task": "THECMO-383-TOOL",
   "branch": "feat/thecmo-383-template-tool",
-  "pr": null,
+  "pr": 986,
   "status": "reserved",
   "claimedAt": "2027-01-02T00:03:01+05:00",
-  "updatedAt": "2027-01-02T00:03:01+05:00"
+  "updatedAt": "2027-01-02T00:57:57+05:00"
 }
