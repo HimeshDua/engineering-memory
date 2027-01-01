@@ -4,8 +4,8 @@
   "title": "The new Terms and Privacy text goes live, after the email to users",
   "task": "LEGAL-PUBLISH",
   "branch": "docs/publish-legal-pages",
-  "pr": null,
+  "pr": 990,
   "status": "reserved",
   "claimedAt": "2027-01-02T01:58:19+05:00",
-  "updatedAt": "2027-01-02T01:58:19+05:00"
+  "updatedAt": "2027-01-02T02:03:35+05:00"
 }
