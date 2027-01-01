@@ -9,8 +9,28 @@
 - Branch: `feat/thecmo-318-account-controls`
 - Worktree: `/home/hems/Projects/marzigo/.worktrees/thecmo-318`
 - Change request: github #974 (open): https://github.com/marzigo/marzigo/pull/974
-- Fixes recorded: 0
-- Updated: 2027-01-01T14:20:35Z
+- Fixes recorded: 4
+- Updated: 2027-01-01T14:36:21Z
+
+## WHO-WAITS: Email the owner about people who wait for an answer
+
+- Status: Change Open
+- Related tasks: None
+- Branch: `feat/who-waits-email`
+- Worktree: `/home/hems/Projects/marzigo/.worktrees/who-waits`
+- Change request: github #969 (open): https://github.com/marzigo/marzigo/pull/969
+- Fixes recorded: 1
+- Updated: 2027-01-01T14:25:01Z
+
+## LOST-EVENTS: Show answers that failed and ask Zernio for lost events
+
+- Status: Change Open
+- Related tasks: None
+- Branch: `feat/lost-events`
+- Worktree: `/home/hems/Projects/marzigo/.worktrees/lost-events`
+- Change request: github #975 (draft): https://github.com/marzigo/marzigo/pull/975
+- Fixes recorded: 1
+- Updated: 2027-01-01T14:25:00Z
 
 ## QUIET-CHAT: One follow-up in a quiet chat
 
@@ -21,16 +41,6 @@
 - Change request: github #968 (open): https://github.com/marzigo/marzigo/pull/968
 - Fixes recorded: 1
 - Updated: 2027-01-01T14:12:49Z
-
-## LOST-EVENTS: Show answers that failed and ask Zernio for lost events
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `feat/lost-events`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/lost-events`
-- Change request: github #975 (draft): https://github.com/marzigo/marzigo/pull/975
-- Fixes recorded: 1
-- Updated: 2027-01-01T14:10:01Z
 
 ## THECMO-390: Support page, live chat and support@marzigo.com (asked by Sami)
 
@@ -51,16 +61,6 @@
 - Change request: github #973 (open): https://github.com/marzigo/marzigo/pull/973
 - Fixes recorded: 1
 - Updated: 2027-01-01T14:04:40Z
-
-## WHO-WAITS: Email the owner about people who wait for an answer
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `feat/who-waits-email`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/who-waits`
-- Change request: github #969 (draft): https://github.com/marzigo/marzigo/pull/969
-- Fixes recorded: 1
-- Updated: 2027-01-01T13:49:55Z
 
 ## STORE-ORDERS-PAGE-SIZE: Store reports and order lists fail on every Zernio store
 
