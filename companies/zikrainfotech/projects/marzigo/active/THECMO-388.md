@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-388-ai-sales",
   "claimId": "2cb9f1e0-6db7-4c5f-8bcf-adbfd6450f2a",
   "startedAt": "2027-01-01T17:58:15.7283125+05:00",
-  "updatedAt": "2027-01-01T18:41:20.7411107+05:00",
+  "updatedAt": "2027-01-01T18:59:16.1977536+05:00",
   "completedAt": null,
   "fixCount": 1,
   "relatedTaskIds": [],
@@ -65,7 +65,8 @@ Not established yet.
 
 ## Verification performed
 <!-- engineering-memory:verification:start -->
-- None performed yet.
+- Independent read-only review by Claude Opus (Codex was out of quota) found two real issues. Both are fixed: orders without a visit read as zero; a paid ad could count as a free sale
+- CI check job passed on PR 973 after one rerun; the first run failed on an unrelated timing test in packages/adapters/test/zernio.test.ts (50 ms window)
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
