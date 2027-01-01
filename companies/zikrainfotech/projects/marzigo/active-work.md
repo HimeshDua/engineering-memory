@@ -10,17 +10,7 @@
 - Worktree: `/home/hems/Projects/marzigo/.worktrees/faster-answers`
 - Change request: github #962 (draft): https://github.com/marzigo/marzigo/pull/962
 - Fixes recorded: 0
-- Updated: 2027-01-01T11:31:34Z
-
-## PR-929-FEEDBACK: Fix review feedback and the main conflict on Sami's PR 929
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `www/home-launch-video`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/pr-929`
-- Change request: github #929 (draft): https://github.com/marzigo/marzigo/pull/929
-- Fixes recorded: 0
-- Updated: 2027-01-01T11:25:57Z
+- Updated: 2027-01-01T11:46:19Z
 
 ## REVIEW-REQUESTS: Ask for a review the day after a visit
 

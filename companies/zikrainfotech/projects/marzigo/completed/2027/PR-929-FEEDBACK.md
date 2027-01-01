@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "PR-929-FEEDBACK",
   "title": "Fix review feedback and the main conflict on Sami's PR 929",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "www/home-launch-video",
   "worktree": "/home/hems/Projects/marzigo/.worktrees/pr-929",
   "claimId": "67f33a9b-1730-44bc-bbac-2c8cafc4ae35",
   "startedAt": "2027-01-01T16:19:07.1725379+05:00",
-  "updatedAt": "2027-01-01T11:25:57Z",
-  "completedAt": null,
+  "updatedAt": "2027-01-01T11:46:58Z",
+  "completedAt": "2027-01-01T11:46:58Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Sami's own PR 929; Himesh asked on 2027-01-01 to fix its review feedback and conflict. The listed tasks are other website work.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "929",
     "url": "https://github.com/marzigo/marzigo/pull/929",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "www/home-launch-video",
     "title": "Home page: new launch video, and real photos across the website",
-    "updatedAt": "2027-01-01T11:25:57Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2027-01-01T11:47:00Z",
+    "mergedAt": "2027-01-01T11:46:58Z",
+    "closedAt": "2027-01-01T11:46:58Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -73,6 +73,8 @@ No fixes recorded yet.
 - 2027-01-01T16:19:07.1725379+05:00 — Task claimed.
 - 2027-01-01T16:19:08.3172432+05:00 — Unplanned: not tied to a project goal
 - 2027-01-01T16:26:16.8442058+05:00 — Merged main into PR 929, kept main's D1461 and moved the photo decision to D1519.,Changed example words on 15 pages to match their photo, painted brand names out of two photos, put the real open-house photo in the home page poster and redrew ten sharing pictures.,Checked: site build and lint on the changed files. Typecheck, tests and e2e are left to CI. No second-model review, because this is copy and picture feedback.
+- 2027-01-01T16:46:48.0021646+05:00 — CI on the final commit is green: check job, Preview, MCP Inspector and e2e (148 passed, 1 skipped). Himesh approved the merge.
+- 2027-01-01T11:46:58Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -108,7 +110,6 @@ Open the home page, scroll to the video and press play. Then open `/for` and a f
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1801234598&installation_model_id=444514&pr_number=929&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F929&variant=show_it_working&signature=3a37398c14940803c648d33910a3b8e19e91ddb055591018c1e57f50530547fa"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-light.svg"><img alt="Show it working" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark-3x.png" width="140" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/929?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
