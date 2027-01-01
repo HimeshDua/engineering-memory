@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "D1554",
+  "title": "media.image_change opens for every business: changing a picture Midjourney made",
+  "task": "THECMO-389-CHANGE-ON",
+  "branch": "feat/thecmo-389-change-on",
+  "pr": null,
+  "status": "reserved",
+  "claimedAt": "2027-01-02T01:57:56+05:00",
+  "updatedAt": "2027-01-02T01:57:56+05:00"
+}
