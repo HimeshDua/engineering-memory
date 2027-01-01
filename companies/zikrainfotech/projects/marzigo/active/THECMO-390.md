@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-390-support",
   "claimId": "7e69163b-b3af-425b-a702-1705a8400fc9",
   "startedAt": "2027-01-01T17:54:53.6952701+05:00",
-  "updatedAt": "2027-01-01T14:58:23Z",
+  "updatedAt": "2027-01-01T20:33:19.9389953+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@
     "isDraft": false,
     "sourceBranch": "feat/thecmo-390-support-page",
     "title": "THECMO-390: Support page, live chat and support@marzigo.com",
-    "updatedAt": "2027-01-01T14:58:23Z",
+    "updatedAt": "2027-01-01T15:19:05Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -81,6 +81,7 @@ No fixes recorded yet.
 - 2027-01-01T19:06:41.3700735+05:00 — PR 972 is ready for review. CI check, Preview and e2e passed. Owed: a person tries the chat on the Preview with ?chat=1, Sami's answers on the Z360 account, the chat address and the legal text, and an after screenshot.
 - 2027-01-01T19:58:46.8848902+05:00 — Support page redesigned at Himesh's request in another session (commit de25a8f99): one contact card with a Start a chat button and copy buttons for the email address and phone number.
 - 2027-01-01T19:58:55.0702564+05:00 — The chat stays closed until the visitor opens it, and the white box behind it in dark mode is fixed. D1524, the page test and the PR description were updated. CI for this commit was still running when this was written.
+- 2027-01-01T20:33:19.9389953+05:00 — CI check, Preview and e2e finished with a pass on commit de25a8f99.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -118,14 +119,15 @@ No checks were run locally; CI runs them. One independent review was done and it
 ## Before the release (a person)
 - Approve the changed legal pages: the new contact address and date in both, and the new line in the privacy policy.
 - Confirm with Sami that Z360 organization 2773 is the Marzigo account.
-- Confirm that the live site may use beta.z360.biz, or get the production address.
 - Send one test chat and see it arrive.
 
 ## Good to know
 - Opening the chat from our button uses the widget's own session value, because Z360 has no call for it. If Z360 renames that value, the chat goes back to opening by itself (D1524).
 - The chat panel is always light. Its theme is set in Z360.
+- beta.z360.biz is Z360's one address, for live use too (owner, D843).
 
 Screenshots: to add from the Preview.
+
 
 
 <!-- engineering-memory:change-description:end -->
