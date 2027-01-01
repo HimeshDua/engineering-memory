@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-389-WAIT",
   "title": "Midjourney jobs wait longer for slow pictures",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "fix/thecmo-389-midjourney-wait",
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-389-midjourney-v9",
   "claimId": "0c71af21-eaa2-4ec8-aac0-d5706ce3d2bd",
   "startedAt": "2027-01-01T19:57:08.2738392+05:00",
-  "updatedAt": "2027-01-01T20:21:35.1057227+05:00",
-  "completedAt": null,
+  "updatedAt": "2027-01-01T15:49:54Z",
+  "completedAt": "2027-01-01T15:49:54Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Part 1 (THECMO-389) is merged; THECMO-389-CHANGE builds new actions. This task only changes how long a Midjourney job waits, and that session was asked to leave the wait code alone.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "977",
     "url": "https://github.com/marzigo/marzigo/pull/977",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "fix/thecmo-389-midjourney-wait",
     "title": "Wait longer for slow Midjourney pictures (THECMO-389)",
-    "updatedAt": "2027-01-01T15:06:24Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2027-01-01T15:49:57Z",
+    "mergedAt": "2027-01-01T15:49:54Z",
+    "closedAt": "2027-01-01T15:49:55Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -76,6 +76,8 @@ No fixes recorded yet.
 - 2027-01-01T20:02:46.1594918+05:00 — Root cause: one job step sent the Midjourney request and waited 170 s, and the task id was saved only after the pictures arrived.,Built (D1530): a send step keeps the task id, then wait steps read it in rounds for up to 15 minutes. Other picture models are unchanged, except that an identical call answers same_run for 40 minutes.
 - 2027-01-01T20:06:37.4513514+05:00 — Independent review (Opus high, read-only; Codex had no quota) found one type error and two small gaps: the same_run window was too short for a job that starts late, and a task sent while its job ended was not logged. All fixed before the push. No path charges an owner twice.,Draft PR 977 opened; its checks run on GitHub.
 - 2027-01-01T20:21:35.1057227+05:00 — Draft PR 977: the GitHub check job (typecheck, lint, tests, build) passed on ab42a520d. Preview and e2e not run yet. Waiting for Himesh to approve ready and merge.
+- 2027-01-01T20:50:20.0183626+05:00 — PR 977 merged into main with a merge commit (5a6be4cc42). Main check, Preview, MCP Inspector and e2e were all green. Owed: one paid staging run of 8.2 HD for its real time and bill, then the owner's yes for production.
+- 2027-01-01T15:49:54Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -128,7 +130,6 @@ None: no screen changed.
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1801407984&installation_model_id=444514&pr_number=977&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F977&variant=show_it_working&signature=41fb5a7697b12d96ed31df0ea08e6520cdb512657f61a75bc936d1f6f298f1ec"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-light.svg"><img alt="Show it working" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark-3x.png" width="140" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/977?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
