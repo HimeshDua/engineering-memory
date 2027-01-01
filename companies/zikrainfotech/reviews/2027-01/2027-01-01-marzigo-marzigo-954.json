@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "repo": "marzigo/marzigo",
+  "number": 954,
+  "reviewedOn": "2027-01-01",
+  "rounds": 1,
+  "title": "Roadmap 15: Save to Drive only on a Google or Microsoft account (2 of 3)",
+  "url": "https://github.com/marzigo/marzigo/pull/954",
+  "author": {
+    "login": "Maryam14-git",
+    "name": ""
+  },
+  "verdict": "changes",
+  "findings": 5,
+  "history": [
+    {
+      "verdict": "changes",
+      "findings": 5
+    }
+  ],
+  "posted": false,
+  "note": "Owner is not told why saves stop or what to connect; price list still charges; Recent from Google stops filling"
+}
