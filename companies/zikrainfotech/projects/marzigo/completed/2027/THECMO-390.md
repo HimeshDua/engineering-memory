@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-390",
   "title": "Support page, live chat and support@marzigo.com (asked by Sami)",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "feat/thecmo-390-support-page",
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-390-support",
   "claimId": "7e69163b-b3af-425b-a702-1705a8400fc9",
   "startedAt": "2027-01-01T17:54:53.6952701+05:00",
-  "updatedAt": "2027-01-01T20:33:19.9389953+05:00",
-  "completedAt": null,
+  "updatedAt": "2027-01-01T15:46:16Z",
+  "completedAt": "2027-01-01T15:46:16Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "No open PR or record adds a support page, website chat or changes the contact address; the matches are comments, ads and email work",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "972",
     "url": "https://github.com/marzigo/marzigo/pull/972",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "feat/thecmo-390-support-page",
     "title": "THECMO-390: Support page, live chat and support@marzigo.com",
-    "updatedAt": "2027-01-01T15:19:05Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2027-01-01T15:46:18Z",
+    "mergedAt": "2027-01-01T15:46:16Z",
+    "closedAt": "2027-01-01T15:46:16Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -82,6 +82,8 @@ No fixes recorded yet.
 - 2027-01-01T19:58:46.8848902+05:00 — Support page redesigned at Himesh's request in another session (commit de25a8f99): one contact card with a Start a chat button and copy buttons for the email address and phone number.
 - 2027-01-01T19:58:55.0702564+05:00 — The chat stays closed until the visitor opens it, and the white box behind it in dark mode is fixed. D1524, the page test and the PR description were updated. CI for this commit was still running when this was written.
 - 2027-01-01T20:33:19.9389953+05:00 — CI check, Preview and e2e finished with a pass on commit de25a8f99.
+- 2027-01-01T20:46:02.8616606+05:00 — Himesh asked for the merge of PR 972. Still owed before a production release: a test chat that arrives, and Sami's answers on the Z360 account, the chat address and the legal text. An after screenshot is owed too.
+- 2027-01-01T15:46:16Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
