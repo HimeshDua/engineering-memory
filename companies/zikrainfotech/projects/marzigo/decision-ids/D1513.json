@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "D1513",
+  "title": "One rule can send a DM and a public reply; the public one goes only after the DM has a message id",
+  "task": "REPLY-AND-DM",
+  "branch": "feat/reply-and-dm",
+  "pr": null,
+  "status": "reserved",
+  "claimedAt": "2027-01-01T15:54:03+05:00",
+  "updatedAt": "2027-01-01T15:54:03+05:00"
+}

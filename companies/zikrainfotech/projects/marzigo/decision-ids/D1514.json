@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "D1514",
+  "title": "A rule can hold up to 5 texts of each kind, taken in turn, all under one yes",
+  "task": "REPLY-AND-DM",
+  "branch": "feat/reply-and-dm",
+  "pr": null,
+  "status": "reserved",
+  "claimedAt": "2027-01-01T15:54:03+05:00",
+  "updatedAt": "2027-01-01T15:54:03+05:00"
+}
