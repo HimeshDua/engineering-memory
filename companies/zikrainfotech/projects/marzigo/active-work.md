@@ -10,17 +10,17 @@
 - Worktree: `/home/hems/Projects/marzigo/.worktrees/production-switch-on`
 - Change request: Not opened
 - Fixes recorded: 0
-- Updated: 2027-01-01T21:56:52.7385046+05:00
+- Updated: 2027-01-01T21:59:58.6539950+05:00
 
-## RULE-WORDS: Comment rules: first name, every post and approved spellings
+## THECMO-389-PROD: Turn Midjourney on in production
 
-- Status: Change Open
+- Status: In Progress
 - Related tasks: None
-- Branch: `feat/rule-words`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/rule-words`
-- Change request: github #980 (draft): https://github.com/marzigo/marzigo/pull/980
+- Branch: `feat/thecmo-389-midjourney-production`
+- Worktree: `/home/hems/Projects/marzigo/.worktrees/thecmo-389-midjourney-production`
+- Change request: Not opened
 - Fixes recorded: 0
-- Updated: 2027-01-01T16:51:05Z
+- Updated: 2027-01-01T21:59:55.1588975+05:00
 
 ## DM-BUTTON: Comment rules: a link button in the DM with counted clicks
 
@@ -30,7 +30,17 @@
 - Worktree: `/home/hems/Projects/marzigo/.worktrees/dm-button`
 - Change request: github #981 (draft): https://github.com/marzigo/marzigo/pull/981
 - Fixes recorded: 0
-- Updated: 2027-01-01T16:50:40Z
+- Updated: 2027-01-01T21:59:07.0176992+05:00
+
+## RULE-WORDS: Comment rules: first name, every post and approved spellings
+
+- Status: Change Open
+- Related tasks: None
+- Branch: `feat/rule-words`
+- Worktree: `/home/hems/Projects/marzigo/.worktrees/rule-words`
+- Change request: github #980 (draft): https://github.com/marzigo/marzigo/pull/980
+- Fixes recorded: 0
+- Updated: 2027-01-01T21:58:44.6926553+05:00
 
 ## THECMO-387: Designed emails for every business, without Plunk
 

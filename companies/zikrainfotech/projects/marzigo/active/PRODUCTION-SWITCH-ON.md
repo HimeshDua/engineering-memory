@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/production-switch-on",
   "claimId": "38872287-5fb9-4e7a-a32d-f5ec74cf5bf8",
   "startedAt": "2027-01-01T21:52:30.8624825+05:00",
-  "updatedAt": "2027-01-01T21:56:52.7385046+05:00",
+  "updatedAt": "2027-01-01T21:59:58.6539950+05:00",
   "completedAt": null,
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Customers get the video Templates pages and Midjourney pictures in production with the next release; asked by Himesh.
+Customers get the video Templates pages in production with the next release; asked by Himesh.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -62,6 +62,7 @@ No fixes recorded yet.
 - 2027-01-01T21:52:30.8624825+05:00 — Task claimed.
 - 2027-01-01T21:52:32.1243900+05:00 — Unplanned: not tied to a project goal
 - 2027-01-01T21:56:52.7385046+05:00 — Branch chore/production-switch-on has two local commits (D1538, D1539), not pushed; one independent review done and its four findings fixed; no tests run, CI runs them
+- 2027-01-01T21:59:58.6539950+05:00 — Midjourney left this branch for its own pull request (D1540, task THECMO-389-PROD); D1539 released; the branch now holds only the Templates pages, still not pushed
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
