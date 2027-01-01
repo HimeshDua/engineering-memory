@@ -22,6 +22,16 @@
 - Fixes recorded: 0
 - Updated: 2027-01-01T17:29:16.7608992+05:00
 
+## REVIEW-REQUESTS: Ask for a review the day after a visit
+
+- Status: Change Open
+- Related tasks: None
+- Branch: `feat/review-requests`
+- Worktree: `/home/hems/Projects/marzigo/.worktrees/review-requests`
+- Change request: github #967 (draft): https://github.com/marzigo/marzigo/pull/967
+- Fixes recorded: 1
+- Updated: 2027-01-01T12:29:08Z
+
 ## REPLY-AND-DM: One comment gets a public reply and a DM
 
 - Status: Change Open
@@ -51,16 +61,6 @@
 - Change request: github #962 (open): https://github.com/marzigo/marzigo/pull/962
 - Fixes recorded: 4
 - Updated: 2027-01-01T17:13:12.7825487+05:00
-
-## REVIEW-REQUESTS: Ask for a review the day after a visit
-
-- Status: In Progress
-- Related tasks: None
-- Branch: `feat/review-requests`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/review-requests`
-- Change request: Not opened
-- Fixes recorded: 0
-- Updated: 2027-01-01T15:53:34.3093345+05:00
 
 ## QUIET-CHAT: One follow-up in a quiet chat
 
