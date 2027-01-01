@@ -4,8 +4,8 @@
   "title": "The main account of several stays on, and the account settings show on every screen that lists accounts",
   "task": "THECMO-318",
   "branch": "feat/thecmo-318-account-controls",
-  "pr": null,
+  "pr": 974,
   "status": "reserved",
   "claimedAt": "2027-01-01T18:47:54+05:00",
-  "updatedAt": "2027-01-01T18:47:54+05:00"
+  "updatedAt": "2027-01-01T18:50:59+05:00"
 }
