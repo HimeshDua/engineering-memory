@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-389-CHANGE",
   "title": "THECMO-389 part 2: change a Midjourney picture",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "feat/thecmo-389-midjourney-change",
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/epic-kapitsa-310076",
   "claimId": "23727046-c4f5-4125-b970-f46c6d3cfc52",
   "startedAt": "2027-01-01T19:49:14.3051337+05:00",
-  "updatedAt": "2027-01-01T21:41:28.3322354+05:00",
-  "completedAt": null,
+  "updatedAt": "2027-01-01T16:42:16Z",
+  "completedAt": "2027-01-01T16:42:16Z",
   "fixCount": 3,
   "relatedTaskIds": [],
   "overlapDecision": "THECMO-389 part 1 (PR 971, D1522) is merged and only makes new pictures. This is part 2 of the same ticket: it changes a picture already made, on media.edit and one new tool, starting from the task ids part 1 saves.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "979",
     "url": "https://github.com/marzigo/marzigo/pull/979",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "feat/thecmo-389-midjourney-change",
     "title": "Change a picture Midjourney made (THECMO-389)",
-    "updatedAt": "2027-01-01T15:49:20Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2027-01-01T16:42:18Z",
+    "mergedAt": "2027-01-01T16:42:16Z",
+    "closedAt": "2027-01-01T16:42:16Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -77,6 +77,7 @@ Not established yet.
 - 2027-01-01T19:49:15.6289167+05:00 — Unplanned: not tied to a project goal
 - 2027-01-01T19:49:45.2985706+05:00 — Task rebound: Desktop sessions edit only their own worktree; the planned path was never created
 - 2027-01-01T21:41:28.3322354+05:00 — PR 979 green, Himesh gave the yes to merge. Owed on staging by a person: add the release_flag row media.image_change, one 4K upscale, how old a picture can still be changed, one blend then a 2x copy. Production waits for Sami's yes. Midjourney video is part 3.
+- 2027-01-01T16:42:16Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
