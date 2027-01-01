@@ -10,6 +10,6 @@ Read this before you pick a diagram tool, build an HTML page, or make an image o
 
   Codex cannot see our chat, so write a full prompt. If the file is not in the folder, look in `~/.codex/generated_images/`. Look at the image and make it again if it is wrong. If Codex errors or reports a usage limit, use a diagram or HTML page instead.
 
-- Videos: only when I ask for one. Use Remotion for motion graphics and ElevenLabs for the voice, with the newest, most expressive voice model. Write the script in simple English. Never put API keys in files you commit.
+- Videos, 3D and sound: only when I ask for one. First read `video-and-3d.md` in this folder: it says which tool, model and voice to use. Write the script in simple English. Never put API keys in files you commit.
 
 Make every visual clean and beautiful, with a lot of space and little text.
