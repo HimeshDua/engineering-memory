@@ -4,8 +4,8 @@
   "title": "cmo-app leaves out nine vars that are empty in every environment, which frees nine places under Cloudflare's limit of 128",
   "task": "APP-SETTINGS-ROOM",
   "branch": "fix/app-settings-room",
-  "pr": null,
+  "pr": 991,
   "status": "reserved",
   "claimedAt": "2027-01-02T01:54:52+05:00",
-  "updatedAt": "2027-01-02T01:54:52+05:00"
+  "updatedAt": "2027-01-02T02:03:39+05:00"
 }
