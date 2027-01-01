@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "D1525",
+  "title": "Sales from AI apps are counted from the store's own orders, never with Zernio's tracking",
+  "task": "THECMO-388",
+  "branch": "feat/thecmo-388-ai-sales",
+  "pr": null,
+  "status": "reserved",
+  "claimedAt": "2027-01-01T17:58:58+05:00",
+  "updatedAt": "2027-01-01T17:58:58+05:00"
+}
