@@ -10,7 +10,17 @@
 - Worktree: `/home/hems/Projects/marzigo/.worktrees/dm-button`
 - Change request: github #981 (open): https://github.com/marzigo/marzigo/pull/981
 - Fixes recorded: 0
-- Updated: 2027-01-01T17:21:35Z
+- Updated: 2027-01-01T22:26:17.8091686+05:00
+
+## THECMO-383-SERVER: Draw the 94 days ago template on the Cloudflare render server (staging)
+
+- Status: Change Open
+- Related tasks: None
+- Branch: `feat/thecmo-383-template-server`
+- Worktree: `/home/hems/Projects/marzigo/.worktrees/thecmo-383-server`
+- Change request: github #983 (draft): https://github.com/marzigo/marzigo/pull/983
+- Fixes recorded: 0
+- Updated: 2027-01-01T17:24:38Z
 
 ## THECMO-389-PROD: Turn Midjourney on in production
 
@@ -21,16 +31,6 @@
 - Change request: Not opened
 - Fixes recorded: 0
 - Updated: 2027-01-01T22:17:52.6832287+05:00
-
-## THECMO-383-SERVER: Draw the 94 days ago template on the Cloudflare render server (staging)
-
-- Status: In Progress
-- Related tasks: None
-- Branch: `feat/thecmo-383-template-server`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/thecmo-383-server`
-- Change request: Not opened
-- Fixes recorded: 0
-- Updated: 2027-01-01T22:11:50.6997039+05:00
 
 ## PRODUCTION-SWITCH-ON: Turn on video templates and Midjourney in production
 
