@@ -7,10 +7,10 @@
 - Status: Change Open
 - Related tasks: None
 - Branch: `feat/turn-on-messages`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/turn-on-planned`
+- Worktree: `/home/hems/Projects/marzigo/.worktrees/turn-on`
 - Change request: github #984 (draft): https://github.com/marzigo/marzigo/pull/984
 - Fixes recorded: 0
-- Updated: 2027-01-01T23:39:54.7739320+05:00
+- Updated: 2027-01-01T23:43:15.1650927+05:00
 
 ## EARLIER-COMMENTS: Comment rules: answer earlier comments the owner approved
 
