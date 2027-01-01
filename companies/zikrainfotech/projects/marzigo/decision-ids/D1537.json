@@ -4,8 +4,8 @@
   "title": "The button's clicks are counted with one short link per rule, and the approved address always wins",
   "task": "DM-BUTTON",
   "branch": "feat/dm-button",
-  "pr": null,
+  "pr": 981,
   "status": "reserved",
   "claimedAt": "2027-01-01T20:24:56+05:00",
-  "updatedAt": "2027-01-01T20:24:56+05:00"
+  "updatedAt": "2027-01-01T21:41:18+05:00"
 }
