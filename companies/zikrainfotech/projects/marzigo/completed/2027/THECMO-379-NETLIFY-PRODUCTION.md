@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-379-NETLIFY-PRODUCTION",
   "title": "Turn on Connect Netlify in production",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "chore/thecmo-379-netlify-production",
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-379-netlify-production",
   "claimId": "b0bb13c1-bf3e-44c0-b75b-b42413658dc7",
   "startedAt": "2026-12-31T22:49:36.5405619+05:00",
-  "updatedAt": "2026-12-31T17:59:52Z",
-  "completedAt": null,
+  "updatedAt": "2027-01-01T15:20:36.8117604+05:00",
+  "completedAt": "2027-01-01T10:20:14Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Follows merged PR 943, which did staging only. This sets the public production client id. PR 951 is the template video player and touches none of these files.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "952",
     "url": "https://github.com/marzigo/marzigo/pull/952",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "chore/thecmo-379-netlify-production",
     "title": "THECMO-379: Turn on Connect Netlify in production",
-    "updatedAt": "2026-12-31T17:59:52Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2027-01-01T10:20:17Z",
+    "mergedAt": "2027-01-01T10:20:14Z",
+    "closedAt": "2027-01-01T10:20:14Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Draft: production gets its own Netlify app, so after a staging check and the next release an owner can connect their Netlify account on marzigo.com. Nothing has changed for customers yet.
+Production has its own Netlify app, so after the next release an owner can connect their Netlify account on marzigo.com, once the production secret is in the vault. Not released yet.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -74,6 +74,8 @@ No fixes recorded yet.
 - 2026-12-31T22:49:37.4974706+05:00 — Unplanned: not tied to a project goal
 - 2026-12-31T22:50:54.5503002+05:00 — Himesh registered the production Netlify app and sent its public client id,Draft PR 952 opened,Owed before merge: a person passes the staging check in docs/runbooks/netlify.md, and NETLIFY_OAUTH_CLIENT_SECRET is in the vault for production
 - 2026-12-31T22:59:51.8637564+05:00 — Himesh reports that Connect Netlify works on staging (step 1 of the runbook check),Owed before the release: runbook steps 2 to 6 on staging with a private preview
+- 2027-01-01T10:20:14Z — Change request merged.
+- 2027-01-01T15:20:36.8117604+05:00 — Summary edited after the task closed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -108,7 +110,6 @@ No tests were run locally; CI runs them.
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1801331424&installation_model_id=444514&pr_number=952&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F952&variant=prove_it_works&signature=ccc24441067d4929dda8f0f4b60a2d78743528ce20c7adc81991be4494874f02"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-light.svg"><img alt="Prove it works" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark-3x.png" width="129" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/952?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
