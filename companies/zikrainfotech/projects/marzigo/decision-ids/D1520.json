@@ -5,7 +5,8 @@
   "task": "MESSAGES-BASE",
   "branch": "feat/messages-base",
   "pr": null,
-  "status": "reserved",
+  "status": "released",
   "claimedAt": "2027-01-01T16:22:52+05:00",
-  "updatedAt": "2027-01-01T16:22:52+05:00"
+  "updatedAt": "2027-01-01T16:55:03+05:00",
+  "reason": "Renamed to D1521: pull request 963 uses D1520"
 }
