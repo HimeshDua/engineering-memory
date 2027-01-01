@@ -22,16 +22,6 @@
 - Fixes recorded: 0
 - Updated: 2027-01-01T17:24:38Z
 
-## THECMO-389-PROD: Turn Midjourney on in production
-
-- Status: In Progress
-- Related tasks: None
-- Branch: `feat/thecmo-389-midjourney-production`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/thecmo-389-midjourney-production`
-- Change request: Not opened
-- Fixes recorded: 0
-- Updated: 2027-01-01T22:17:52.6832287+05:00
-
 ## PRODUCTION-SWITCH-ON: Turn on video templates and Midjourney in production
 
 - Status: In Progress
