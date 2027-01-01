@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-363",
   "claimId": "65a9008e-bac3-42d5-ab34-b8656d1676ba",
   "startedAt": "2026-12-28T23:00:35.1238377+05:00",
-  "updatedAt": "2026-12-29T16:13:14Z",
+  "updatedAt": "2027-01-01T21:34:07.4687561+05:00",
   "completedAt": "2026-12-29T16:13:14Z",
   "fixCount": 6,
   "relatedTaskIds": [],
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-A clinic owner is now warned, with the exact words, when a reply may show someone is a patient, and their yes posts the reply as they wrote it.
+A clinic owner is now warned, with the exact words, when a reply may show someone is a patient, and their yes posts the reply as they wrote it. Asked by Sami.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -95,6 +95,7 @@ Card 34 put the clinic check in validateReply, which refuses before the approval
 - 2026-12-29T16:54:27.7659804+05:00 — Decision renumbered to D1437 and its text corrected, in a third local commit. Still not pushed. Before the push: merge main and solve one conflict in apps/app/src/tools/schedule.ts (D1428 changed the same lines).
 - 2026-12-29T17:31:57.9282342+05:00 — Himesh said to share the PR. Main merged in, the schedule.ts conflict fixed by keeping both changes, branch pushed, draft PR 909 open. PR 898 (D1424) is merged, so the words leave a social reply approval after 30 days. CI is the first run of tests, typecheck and lint.
 - 2026-12-29T16:13:14Z — Change request merged.
+- 2027-01-01T21:34:07.4687561+05:00 — Summary edited after the task closed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

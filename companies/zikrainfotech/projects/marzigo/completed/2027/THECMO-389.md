@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-389-midjourney-v9",
   "claimId": "9c47bb3f-cb8d-4e28-8fac-304dd2352f9b",
   "startedAt": "2027-01-01T17:39:13.7600089+05:00",
-  "updatedAt": "2027-01-01T14:10:23Z",
+  "updatedAt": "2027-01-01T21:35:00.7133347+05:00",
   "completedAt": "2027-01-01T14:10:23Z",
   "fixCount": 4,
   "relatedTaskIds": [],
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Owners on staging can now make pictures with Midjourney 9 as well as 8.2, in HD, with a copied style, the same character in several pictures, or anime. Production stays off until the owner says yes.
+Owners on staging can now make pictures with Midjourney 9 as well as 8.2, in HD, with a copied style, the same character in several pictures, or anime. Production stays off until the owner says yes. Asked by Ansar.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -83,6 +83,7 @@ Not established yet.
 - 2027-01-01T17:53:32.6057914+05:00 — Part 1 written: models, prices, settings, refusals, saved task and grid numbers, tests, skill and notes. Nothing pushed yet; parts 2 (change a picture) and 3 (video) follow
 - 2027-01-01T19:10:19.5283956+05:00 — Part 1 merged to main. Owed: a person makes one standard, one HD and one thinking set on staging and checks time and bill; the owner yes before production. Next: part 2, change a picture; part 3, video.
 - 2027-01-01T14:10:23Z — Change request merged.
+- 2027-01-01T21:35:00.7133347+05:00 — Summary edited after the task closed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

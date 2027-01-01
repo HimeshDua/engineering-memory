@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-364",
   "claimId": "2f76c94b-5cfb-4801-b135-64a475276f08",
   "startedAt": "2026-12-29T22:19:13.7803847+05:00",
-  "updatedAt": "2026-12-29T18:11:51Z",
+  "updatedAt": "2027-01-01T21:34:15.1376857+05:00",
   "completedAt": "2026-12-29T18:11:51Z",
   "fixCount": 5,
   "relatedTaskIds": [],
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-An AI app such as Claude or ChatGPT stays connected to Marzigo while it is used; before, everyone had to connect again every 30 days. Disconnect now ends a connection for good.
+An AI app such as Claude or ChatGPT stays connected to Marzigo while it is used; before, everyone had to connect again every 30 days. Disconnect now ends a connection for good. Asked by Sami.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -90,6 +90,7 @@ The OAuth provider got one fixed 30 day refresh token life and no idle life, so 
 - 2026-12-29T22:57:54.7005676+05:00 — Handoff: part 2 (last used date, emails about unused apps) starts after part 1 merges. This record locks at that merge, so part 2 needs its own record. THECMO-369 reuses the last used date.
 - 2026-12-29T23:11:20.6983263+05:00 — Part 1 done in PR 922, merge follows. Next: part 2, the last used date on the AI apps page and the emails about unused AI apps, on its own branch.
 - 2026-12-29T18:11:51Z — Change request merged.
+- 2027-01-01T21:34:15.1376857+05:00 — Summary edited after the task closed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

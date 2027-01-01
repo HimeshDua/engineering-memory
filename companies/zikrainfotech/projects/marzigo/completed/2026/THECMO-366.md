@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-366",
   "claimId": "c0ddf6e6-f8ce-4c9e-9dcd-876c42fea666",
   "startedAt": "2026-12-29T22:11:23.7569864+05:00",
-  "updatedAt": "2026-12-29T17:47:50Z",
+  "updatedAt": "2027-01-01T21:34:35.4010778+05:00",
   "completedAt": "2026-12-29T17:47:50Z",
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-New businesses no longer get an automatic free report; a report is made only when someone asks in their AI app and it uses their credits.
+New businesses no longer get an automatic free report; a report is made only when someone asks in their AI app and it uses their credits. Asked by Sami.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -75,6 +75,7 @@ No fixes recorded yet.
 - 2026-12-29T22:21:04.5053783+05:00 — Part 1 committed locally as 914b9096e: switch off on staging and production, running reports still finish, free report promise removed from the med spa page and the first day help page.,Plan agreed with Himesh: two PRs. Part 2 removes the code after part 1 is live in production, no first_report row is running and the queue is empty.,No tests, typecheck or lint run locally; they run in GitHub CI.
 - 2026-12-29T22:29:55.9936860+05:00 — Draft PR 919 opened. Independent Claude review: no blocking finding; the switch test now checks each Worker in its own suite (fcae72ffd).,Himesh approved the merge of PR 919 once every check is green on the head, Preview and e2e included. Merge PR 919 before PR 921 (THECMO-354) when both are green, since both edit med-spas.ts.,Handoff: part 2 removes the code under a new task record. It waits until part 1 is live in production, no first_report row is running and the first report queue is empty. The first_report table stays. A release, any production change and deleting the four Cloudflare queues each need a new yes from Himesh.,Owed: before and after screenshots of /help/first-day for the weekly demo.
 - 2026-12-29T17:47:50Z — Change request merged.
+- 2027-01-01T21:34:35.4010778+05:00 — Summary edited after the task closed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

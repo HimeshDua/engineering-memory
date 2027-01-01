@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-360-367",
   "claimId": "2e65873a-2d57-48a3-8170-c52ba69ee6f1",
   "startedAt": "2026-12-30T20:04:08.0054102+05:00",
-  "updatedAt": "2026-12-30T21:13:25.5537296+05:00",
+  "updatedAt": "2027-01-01T21:33:48.1685697+05:00",
   "completedAt": "2026-12-30T16:12:45Z",
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-When credits run out, each owner and manager gets one email with the paused accounts and the scheduled posts that will not go out, and the Automations page lists those posts.
+When credits run out, each owner and manager gets one email with the paused accounts and the scheduled posts that will not go out, and the Automations page lists those posts. Asked by Sami.
 <!-- engineering-memory:summary:end -->
 
 ## Problem

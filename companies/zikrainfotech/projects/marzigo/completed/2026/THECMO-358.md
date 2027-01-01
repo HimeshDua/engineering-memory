@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.claude/worktrees/modest-wescoff-c35155",
   "claimId": "7f8a82b6-b10d-403a-8cee-aac5bc8d1c3b",
   "startedAt": "2026-12-29T18:44:37.1697360+05:00",
-  "updatedAt": "2026-12-29T15:01:05Z",
+  "updatedAt": "2027-01-01T21:33:42.6348161+05:00",
   "completedAt": "2026-12-29T15:01:05Z",
   "fixCount": 1,
   "relatedTaskIds": [],
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-A LinkedIn ad launched from Marzigo now really runs, and Marzigo says Launched only when the campaign, ad set and ad are all on.
+A LinkedIn ad launched from Marzigo now really runs, and Marzigo says Launched only when the campaign, ad set and ad are all on. Reported by: Sami.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -77,6 +77,7 @@ LinkedIn holds every part of a paused create or boost (campaign PAUSED, ad set a
 - 2026-12-29T18:44:49.4059759+05:00 — Task rebound: The session works in its own worktree
 - 2026-12-29T19:46:48.4380565+05:00 — PR 915 ready and green, not merged. Owed: one real LinkedIn launch before the release, the owner answer on the error shape (Spec questions), and the read-only production list of launched LinkedIn campaigns (needs a yes from Himesh)
 - 2026-12-29T15:01:05Z — Change request merged.
+- 2027-01-01T21:33:42.6348161+05:00 — Summary edited after the task closed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

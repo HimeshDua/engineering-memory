@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-361",
   "claimId": "d895dad3-14e7-40a1-870b-eb619ff27278",
   "startedAt": "2026-12-30T18:40:26.2843160+05:00",
-  "updatedAt": "2026-12-30T15:40:19Z",
+  "updatedAt": "2027-01-01T21:33:53.9627012+05:00",
   "completedAt": "2026-12-30T15:40:19Z",
   "fixCount": 11,
   "relatedTaskIds": [],
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-A business no longer pays the daily charge for an account whose login broke, once Zernio lists it as disconnected; the charge starts again when the account is connected.
+A business no longer pays the daily charge for an account whose login broke, once Zernio lists it as disconnected; the charge starts again when the account is connected. Asked by Sami.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -96,6 +96,7 @@ The daily charge looked only at accounts being removed or unpaid. Nothing kept h
 - 2026-12-30T19:56:35.5809696+05:00 — Follow-up without a ticket: listAccounts ignores the more-pages flag of Zernio, so a list cut short would read as removed accounts and the clean-up could remove them at Zernio. Older than this change.
 - 2026-12-30T20:39:01.5932445+05:00 — Ready to merge at d1523be2a; Himesh asked for the merge once green. Not released. Owed before a release: the answer of Sami on the ticket. Owed after: one before and one after screenshot of an account page, and a look at the first production run after the release.
 - 2026-12-30T15:40:19Z — Change request merged.
+- 2027-01-01T21:33:53.9627012+05:00 — Summary edited after the task closed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

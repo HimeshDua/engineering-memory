@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-364-part-2",
   "claimId": "dfad44dd-5b11-4319-af7a-aff14bfc9866",
   "startedAt": "2026-12-29T23:14:42.0909822+05:00",
-  "updatedAt": "2026-12-30T11:30:45Z",
+  "updatedAt": "2027-01-01T21:34:21.5747796+05:00",
   "completedAt": "2026-12-30T11:30:45Z",
   "fixCount": 2,
   "relatedTaskIds": [],
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-People see when each AI app last used Marzigo, and get one email when an app was not used for 60 days and one 14 days before an unused connection ends.
+People see when each AI app last used Marzigo, and get one email when an app was not used for 60 days and one 14 days before an unused connection ends. Asked by Sami.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -79,6 +79,7 @@ Marzigo kept no last used date per connection: the usage log names the app but n
 - 2026-12-29T23:14:43.4534301+05:00 — Unplanned: not tied to a project goal
 - 2026-12-30T16:30:13.0786977+05:00 — Part 2 done in PR 924, merge follows; not released. Real emails start with the release, which needs a yes from Himesh. Owed: a before and an after screenshot of Connect your AI, and one check on staging that a real call shows Last used.
 - 2026-12-30T11:30:45Z — Change request merged.
+- 2027-01-01T21:34:21.5747796+05:00 — Summary edited after the task closed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-365",
   "claimId": "e85884a0-5e2b-4f1f-a908-c231cc3dbdd3",
   "startedAt": "2026-12-30T17:14:30.7910723+05:00",
-  "updatedAt": "2026-12-30T13:26:30Z",
+  "updatedAt": "2027-01-01T21:34:28.1796022+05:00",
   "completedAt": "2026-12-30T13:26:30Z",
   "fixCount": 1,
   "relatedTaskIds": [],
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-People can now sign a lost or stolen laptop out of the Marzigo website from another device, with one button in Your profile.
+People can now sign a lost or stolen laptop out of the Marzigo website from another device, with one button in Your profile. Asked by Sami.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -78,6 +78,7 @@ Not established yet.
 - 2026-12-30T17:36:12.3364704+05:00 — PR 925 is open as a draft. Himesh asked, through the parent session, to make it merge ready. It merges before THECMO-362. Nobody has said yes to the merge yet.,Owed: the before screenshot and one after screenshot of Settings, Your profile.
 - 2026-12-30T17:54:03.1295293+05:00 — PR 925 is merge ready at 0203ea8d4. It waits for the merge yes from Himesh, and merges before THECMO-362.
 - 2026-12-30T13:26:30Z — Change request merged.
+- 2027-01-01T21:34:28.1796022+05:00 — Summary edited after the task closed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

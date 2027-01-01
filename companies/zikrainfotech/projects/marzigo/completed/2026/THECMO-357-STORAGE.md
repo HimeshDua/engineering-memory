@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-357-storage",
   "claimId": "f8d6bbeb-2f60-4451-96f0-5c2e104e5e9a",
   "startedAt": "2026-12-28T21:45:06.8738499+05:00",
-  "updatedAt": "2026-12-28T18:49:44Z",
+  "updatedAt": "2027-01-01T21:33:30.7593093+05:00",
   "completedAt": "2026-12-28T18:49:44Z",
   "fixCount": 3,
   "relatedTaskIds": [],
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Every business now pays for storage from the first byte at $0.015 per GB a month, and a business with no credit can still save files up to 5 GB.
+Every business now pays for storage from the first byte at $0.015 per GB a month, and a business with no credit can still save files up to 5 GB. Asked by Sami.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -90,6 +90,7 @@ One constant, BUSINESS_USAGE_ALLOWANCES library.storage, held two facts: where c
 - 2026-12-28T22:55:22.3867649+05:00 — Himesh approved the draft: rebased on main, pushed, draft pull request 895 opened. CI runs the tests for the first time.
 - 2026-12-28T23:48:19.8175782+05:00 — Himesh approved the merge when green. Before the next release: email customers that storage is no longer free, and get the answer from Sami on the up-front month for cloud copies over 100 MB. Before and after screenshots are still owed.
 - 2026-12-28T18:49:44Z — Change request merged.
+- 2027-01-01T21:33:30.7593093+05:00 — Summary edited after the task closed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

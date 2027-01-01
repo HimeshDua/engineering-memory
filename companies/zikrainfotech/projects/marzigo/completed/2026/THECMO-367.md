@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-367",
   "claimId": "aeb6f91b-7ee2-4408-b287-75b61755b741",
   "startedAt": "2026-12-30T20:14:56.4114114+05:00",
-  "updatedAt": "2026-12-30T21:13:52.8565948+05:00",
+  "updatedAt": "2027-01-01T21:34:42.8068505+05:00",
   "completedAt": "2026-12-30T21:13:52.8565948+05:00",
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -24,7 +24,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Low balance emails now say how many days the credits last and what stops then, with a second warning below 2 dollars.
+Low balance emails now say how many days the credits last and what stops then, with a second warning below 2 dollars. Asked by Sami.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -65,6 +65,7 @@ No fixes recorded yet.
 - 2026-12-30T20:34:06.9627264+05:00 — Built with THECMO-360 on branch feat/thecmo-360-367-credits-emails: the low balance email says days left and what stops, with a second warning below 2 dollars that never starts a top-up (D1460). Tests written, none run.
 - 2026-12-30T21:12:40.5184526+05:00 — Shipped in PR 932 together with THECMO-360; all checks green on dab62b837.
 - 2026-12-30T21:13:52.8565948+05:00 — Task closed as completed: Shipped with THECMO-360 in PR 932, merged 2026-12-30
+- 2027-01-01T21:34:42.8068505+05:00 — Summary edited after the task closed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

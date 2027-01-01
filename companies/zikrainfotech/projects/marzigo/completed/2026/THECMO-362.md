@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-362",
   "claimId": "43de86e3-4647-47da-9f4b-f99a85c50b94",
   "startedAt": "2026-12-30T17:07:58.7601829+05:00",
-  "updatedAt": "2026-12-30T14:28:24Z",
+  "updatedAt": "2027-01-01T21:34:00.9708082+05:00",
   "completedAt": "2026-12-30T14:28:24Z",
   "fixCount": 3,
   "relatedTaskIds": [],
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-When an owner removes a person from a business, a pop-up lists the accounts that person connected with their monthly cost, and the owner keeps or removes each one, so the business stops paying for accounts nobody chose to keep.
+When an owner removes a person from a business, a pop-up lists the accounts that person connected with their monthly cost, and the owner keeps or removes each one, so the business stops paying for accounts nobody chose to keep. Asked by Sami.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -87,6 +87,7 @@ Removing a person only ended their membership, API keys and AI apps. Nothing loo
 - 2026-12-30T18:28:59.2717688+05:00 — Second and third reviews done: work continues after the page closes, failed clean-up runs once more, logs strip query values, role read again,CI: draft check, Preview and MCP Inspector passed; first full e2e run failed only on two new tests that lacked the Preview test token, fixed,THECMO-365 (PR 925) merged first; main merged into this branch without conflicts
 - 2026-12-30T19:27:33.6821094+05:00 — Himesh approved the merge once reviewed, fixed and green. Three independent reviews done and all findings fixed; the last small move of a role read into core was not reviewed again. Before and after screenshots still owed.
 - 2026-12-30T14:28:24Z — Change request merged.
+- 2027-01-01T21:34:00.9708082+05:00 — Summary edited after the task closed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description

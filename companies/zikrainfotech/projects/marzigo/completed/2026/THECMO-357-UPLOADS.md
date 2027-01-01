@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-357-uploads",
   "claimId": "a75108be-dd11-43d6-8391-f2ad9fbccf83",
   "startedAt": "2026-12-28T21:45:24.3313329+05:00",
-  "updatedAt": "2026-12-28T18:57:48Z",
+  "updatedAt": "2027-01-01T21:33:36.7354546+05:00",
   "completedAt": "2026-12-28T18:57:48Z",
   "fixCount": 8,
   "relatedTaskIds": [],
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-People can attach photos, PDF, drawings and ZIP files to a form, also from a business website that posts to Marzigo, and each form has its own size limits.
+People can attach photos, PDF, drawings and ZIP files to a form, also from a business website that posts to Marzigo, and each form has its own size limits. Asked by Sami.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -99,6 +99,7 @@ Not established yet.
 - 2026-12-28T23:11:28.4667093+05:00 — Himesh approved the draft: pushed, draft pull request 896 opened. A fresh review of the whole change is running.
 - 2026-12-28T23:50:14.8394484+05:00 — Himesh approved the merge when green. Before the next release a person tries several 30 MB leads at once on staging. Screenshots are still owed.
 - 2026-12-28T18:57:48Z — Change request merged.
+- 2027-01-01T21:33:36.7354546+05:00 — Summary edited after the task closed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
