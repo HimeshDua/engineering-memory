@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/store-orders-page-size",
   "claimId": "fadfc363-2d21-4dde-9766-1321df8b433e",
   "startedAt": "2027-01-01T17:57:12.5661069+05:00",
-  "updatedAt": "2027-01-01T18:40:28.5041310+05:00",
+  "updatedAt": "2027-01-01T18:59:11.9689478+05:00",
   "completedAt": null,
   "fixCount": 1,
   "relatedTaskIds": [],
@@ -67,6 +67,7 @@ Zernio API v2 takes at most 25 orders a page and answers 400 above that; Marzigo
 <!-- engineering-memory:verification:start -->
 - CI check job (typecheck, lint, tests, build) passed on the draft pull request
 - Independent read-only review (Claude Opus, since Codex was out of quota) found no defect
+- PR 970 is green on all checks with the Preview and browser tests
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
