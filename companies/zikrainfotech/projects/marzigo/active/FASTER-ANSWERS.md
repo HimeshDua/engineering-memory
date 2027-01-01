@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/faster-answers",
   "claimId": "724fb97d-c65b-4103-9fc3-740a0281160d",
   "startedAt": "2027-01-01T15:10:44.7311071+05:00",
-  "updatedAt": "2027-01-01T12:10:38Z",
+  "updatedAt": "2027-01-01T17:13:12.7825487+05:00",
   "completedAt": null,
   "fixCount": 4,
   "relatedTaskIds": [],
@@ -52,6 +52,7 @@ Every waiting answer went round one shared queue and asked again each time. A po
 <!-- engineering-memory:decisions:start -->
 - D1511: waiting answers stay in the database and a job each minute hands them out rule by rule, the one that waited longest first.
 - D1512: 120 private answers an hour for one account, 240 for one business, 1,000 for all; later steps are 300 and 600.
+- Correction to the limits above: the 1,000 is a day for one rule, and all businesses together send at most 200 answers a minute.
 <!-- engineering-memory:decisions:end -->
 
 ## Fixes delivered
