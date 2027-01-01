@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "D1521",
+  "title": "A switch can be on for one business, a 0 for all always wins, and one broken feature never stops another (was D1520, which pull request 963 also uses)",
+  "task": "MESSAGES-BASE",
+  "branch": "feat/messages-base",
+  "pr": null,
+  "status": "reserved",
+  "claimedAt": "2027-01-01T16:54:53+05:00",
+  "updatedAt": "2027-01-01T16:54:53+05:00"
+}
