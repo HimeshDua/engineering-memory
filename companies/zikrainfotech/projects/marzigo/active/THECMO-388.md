@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-388-ai-sales",
   "claimId": "2cb9f1e0-6db7-4c5f-8bcf-adbfd6450f2a",
   "startedAt": "2027-01-01T17:58:15.7283125+05:00",
-  "updatedAt": "2027-01-01T18:59:16.1977536+05:00",
+  "updatedAt": "2027-01-01T15:18:18Z",
   "completedAt": null,
   "fixCount": 1,
   "relatedTaskIds": [],
@@ -20,11 +20,11 @@
     "provider": "github",
     "id": "973",
     "url": "https://github.com/marzigo/marzigo/pull/973",
-    "state": "draft",
-    "isDraft": true,
+    "state": "open",
+    "isDraft": false,
     "sourceBranch": "feat/thecmo-388-ai-sales",
     "title": "THECMO-388: Show which sales came from AI apps",
-    "updatedAt": "2027-01-01T13:39:39Z",
+    "updatedAt": "2027-01-01T15:18:18Z",
     "mergedAt": null,
     "closedAt": null
   }
@@ -74,6 +74,7 @@ Not established yet.
 - 2027-01-01T17:58:15.7283125+05:00 — Task claimed.
 - 2027-01-01T17:58:18.0695350+05:00 — Unplanned: not tied to a project goal
 - 2027-01-01T18:41:20.7411107+05:00 — PR 973 is a draft and holds the fix from PR 970 too; merge 970 first. Still owed: one real or test AI order as proof, and the real channel name Shopify saves
+- 2027-01-01T20:18:39.8138882+05:00 — PR 970 merged by Himesh on 2027-01-01. Main was merged into PR 973 to clear a conflict in packages/adapters/test/zernio-commerce.test.ts
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -97,10 +98,6 @@ Example: Tidewell Candle Co. asks for last week's sales. The reply has the usual
 - The store digest and the weekly report show the number. The AI visibility skill keeps paid AI ads apart in Google Analytics.
 
 It reads orders Marzigo already reads. Nothing new is stored, and nothing is sent to an ad platform, so the Europe consent rule stays as it is. Nothing moves from Composio to Zernio. Decision: D1525.
-
-## Merge order
-
-Merge pull request 970 first. This branch contains that fix, so its files show here until 970 is merged.
 
 ## How to test
 
@@ -126,4 +123,5 @@ New tests cover each app, paid ads, orders without a source and the sums. No tes
 
 <!-- codesmith:autofix:disabled -->
 <!-- /codesmith:footer -->
+
 <!-- engineering-memory:change-description:end -->
