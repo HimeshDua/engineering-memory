@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "D1511",
+  "title": "An automatic answer over a send limit waits in the table, and a minute job hands answers out account by account",
+  "task": "FASTER-ANSWERS",
+  "branch": "fix/faster-answers",
+  "pr": null,
+  "status": "reserved",
+  "claimedAt": "2027-01-01T15:10:56+05:00",
+  "updatedAt": "2027-01-01T15:10:56+05:00"
+}

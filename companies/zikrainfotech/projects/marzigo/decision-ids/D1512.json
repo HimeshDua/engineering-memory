@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "D1512",
+  "title": "Automatic answers have a queue of their own, and the send limits go up in steps of 120, 300 and 600 an hour",
+  "task": "FASTER-ANSWERS",
+  "branch": "fix/faster-answers",
+  "pr": null,
+  "status": "reserved",
+  "claimedAt": "2027-01-01T15:10:56+05:00",
+  "updatedAt": "2027-01-01T15:10:56+05:00"
+}
