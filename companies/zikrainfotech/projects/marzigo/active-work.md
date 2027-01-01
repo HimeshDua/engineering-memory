@@ -22,6 +22,16 @@
 - Fixes recorded: 0
 - Updated: 2027-01-01T17:29:16.7608992+05:00
 
+## QUIET-CHAT: One follow-up in a quiet chat
+
+- Status: Change Open
+- Related tasks: None
+- Branch: `feat/quiet-chat-follow-up`
+- Worktree: `/home/hems/Projects/marzigo/.worktrees/quiet-chat`
+- Change request: github #968 (draft): https://github.com/marzigo/marzigo/pull/968
+- Fixes recorded: 1
+- Updated: 2027-01-01T12:29:15Z
+
 ## REVIEW-REQUESTS: Ask for a review the day after a visit
 
 - Status: Change Open
@@ -61,16 +71,6 @@
 - Change request: github #962 (open): https://github.com/marzigo/marzigo/pull/962
 - Fixes recorded: 4
 - Updated: 2027-01-01T17:13:12.7825487+05:00
-
-## QUIET-CHAT: One follow-up in a quiet chat
-
-- Status: In Progress
-- Related tasks: None
-- Branch: `feat/quiet-chat-follow-up`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/quiet-chat`
-- Change request: Not opened
-- Fixes recorded: 0
-- Updated: 2027-01-01T15:53:06.0873089+05:00
 
 ## LOST-EVENTS: Show answers that failed and ask Zernio for lost events
 
