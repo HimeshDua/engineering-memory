@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "D1543",
+  "title": "Who speaks first in a chat, and how often a keyword in a private message is answered",
+  "task": "CHAT-WORDS",
+  "branch": "feat/chat-words",
+  "pr": null,
+  "status": "reserved",
+  "claimedAt": "2027-01-01T22:51:04+05:00",
+  "updatedAt": "2027-01-01T22:51:04+05:00"
+}
