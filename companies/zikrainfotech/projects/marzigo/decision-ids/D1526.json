@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "D1526",
+  "title": "Second Slack, Google, Cloudflare and GitHub accounts are open in production by code, not by a release flag row",
+  "task": "THECMO-318",
+  "branch": "feat/thecmo-318-account-controls",
+  "pr": null,
+  "status": "reserved",
+  "claimedAt": "2027-01-01T18:47:54+05:00",
+  "updatedAt": "2027-01-01T18:47:54+05:00"
+}
