@@ -22,6 +22,16 @@
 - Fixes recorded: 0
 - Updated: 2027-01-01T17:29:16.7608992+05:00
 
+## WEEKLY-REPORT: The weekly report sends itself
+
+- Status: Change Open
+- Related tasks: None
+- Branch: `feat/weekly-report`
+- Worktree: `/home/hems/Projects/marzigo/.worktrees/weekly-report`
+- Change request: github #965 (draft): https://github.com/marzigo/marzigo/pull/965
+- Fixes recorded: 2
+- Updated: 2027-01-01T12:28:53Z
+
 ## FASTER-ANSWERS: Faster automatic answers: a line of their own and higher send limits
 
 - Status: Change Open
@@ -61,16 +71,6 @@
 - Change request: Not opened
 - Fixes recorded: 0
 - Updated: 2027-01-01T15:52:41.8623255+05:00
-
-## WEEKLY-REPORT: The weekly report sends itself
-
-- Status: In Progress
-- Related tasks: None
-- Branch: `feat/weekly-report`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/weekly-report`
-- Change request: Not opened
-- Fixes recorded: 0
-- Updated: 2027-01-01T15:52:18.2123996+05:00
 
 ## WHO-WAITS: Email the owner about people who wait for an answer
 
