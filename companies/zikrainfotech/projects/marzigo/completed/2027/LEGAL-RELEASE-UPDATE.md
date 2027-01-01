@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "LEGAL-RELEASE-UPDATE",
   "title": "Terms and Privacy match the next release",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "docs/legal-release-update",
   "worktree": "/home/hems/Projects/marzigo/.worktrees/legal-release-update",
   "claimId": "c22c6865-c1dd-45ce-9996-d62bf586ff10",
   "startedAt": "2027-01-01T20:17:39.6714763+05:00",
-  "updatedAt": "2027-01-01T15:21:47Z",
-  "completedAt": null,
+  "updatedAt": "2027-01-01T16:42:26Z",
+  "completedAt": "2027-01-01T16:42:26Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "PR 972 changes only the contact address, the chat line and the date in the legal pages. This task changes other sentences, so that they match what the next release does. The older records are finished.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "978",
     "url": "https://github.com/marzigo/marzigo/pull/978",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "docs/legal-release-update",
     "title": "Terms and Privacy match the next release",
-    "updatedAt": "2027-01-01T15:21:47Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2027-01-01T16:42:29Z",
+    "mergedAt": "2027-01-01T16:42:26Z",
+    "closedAt": "2027-01-01T16:42:26Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -73,6 +73,9 @@ No fixes recorded yet.
 - 2027-01-01T20:17:39.6714763+05:00 — Task claimed.
 - 2027-01-01T20:17:40.7259653+05:00 — Unplanned: not tied to a project goal
 - 2027-01-01T20:22:14.1942672+05:00 — Draft PR 978 opened. Codex had no quota, so a Claude Sonnet reviewer checked each sentence against the code: six findings, all fixed.,Owed: a person approves the text, then the user email and its linked page take this version before they go out. No local tests ran.
+- 2027-01-01T21:35:37.4997548+05:00 — Merged main after PR 972; one comment conflict in the sign-in test. The draft check passed and the PR is ready. Himesh approved the merge once every check is green.,The user email and its linked page have the same text as the PR. Sending, sharing and the production release still wait for Himesh.
+- 2027-01-01T21:42:10.9167093+05:00 — All checks passed on the final commit: main check, Preview, MCP Inspector, e2e (151 passed, 1 skipped).
+- 2027-01-01T16:42:26Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -95,7 +98,7 @@ Himesh asked for this. The Terms and the Privacy policy now match what the next 
 - Emails about your account and alerts are now two lines. Alerts are on until you turn them off.
 - GitHub and website hosting are named as accounts you can connect.
 
-Both pages have the date 1 January 2027.
+Both pages have the date 1 January 2027. The support address and the chat line from https://github.com/marzigo/marzigo/pull/972 are merged in here and kept.
 
 **Runbook:** the business delete list was missing the new table `ai_app_use`, so "last used" dates would have stayed after a delete. It is on the list now.
 
@@ -109,20 +112,19 @@ One independent review compared each new sentence with the code. Its six finding
 
 ## Before the release (a person)
 - [ ] Approve the new text.
-- [ ] Update the email to users and the page it links to. They still have the older text, and the email gives 7 January as the start date.
+- [ ] Send the email to users, and share the page it links to first. Both now have this text. The email gives 7 January as the start date, so the release waits for it.
 
 ## Follow-ups
 - Disconnecting email deletes our list of copied pictures, so we can no longer find those copies. The text asks people to contact us first. A code fix would keep the list.
-- https://github.com/marzigo/marzigo/pull/972 changes the contact address and adds a chat line on the same pages. It sets the same date. Whichever merges second needs a quick check.
 
 ## Spec questions
 None.
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1801408906&installation_model_id=444514&pr_number=978&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F978&variant=prove_it_works&signature=6698837956da354cdaaef52ab92fcd1d7fd7dae1eb451f86eb92c0aa78bdb8e8"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-light.svg"><img alt="Prove it works" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark-3x.png" width="129" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/978?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
 <!-- /codesmith:footer -->
+
 <!-- engineering-memory:change-description:end -->
