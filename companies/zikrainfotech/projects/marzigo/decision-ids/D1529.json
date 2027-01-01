@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "D1529",
+  "title": "Changing a Midjourney picture: word edits on media.edit, and one tool for upscale, variations, zoom, pan, remix, repaint, blend and describe",
+  "task": "THECMO-389-CHANGE",
+  "branch": "feat/thecmo-389-midjourney-change",
+  "pr": null,
+  "status": "reserved",
+  "claimedAt": "2027-01-01T19:49:52+05:00",
+  "updatedAt": "2027-01-01T19:49:52+05:00"
+}
