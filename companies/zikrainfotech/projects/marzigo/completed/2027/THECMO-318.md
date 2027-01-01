@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-318",
   "title": "Several accounts: rename, main, on or off, and turn it on in production",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "feat/thecmo-318-account-controls",
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-318",
   "claimId": "7108f0f8-814a-45e6-bd4a-fdc6162eb77c",
   "startedAt": "2027-01-01T18:41:40.9096893+05:00",
-  "updatedAt": "2027-01-01T14:36:21Z",
-  "completedAt": null,
+  "updatedAt": "2027-01-01T14:45:27Z",
+  "completedAt": "2027-01-01T14:45:27Z",
   "fixCount": 4,
   "relatedTaskIds": [],
   "overlapDecision": "THECMO-320 built the engine and is closed; this adds the account controls and the production switch. Himesh took it from Maryam on 2027-01-01.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "974",
     "url": "https://github.com/marzigo/marzigo/pull/974",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "feat/thecmo-318-account-controls",
     "title": "THECMO-318: Name each account, pick the main one, and turn several accounts on",
-    "updatedAt": "2027-01-01T14:36:21Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2027-01-01T14:45:29Z",
+    "mergedAt": "2027-01-01T14:45:27Z",
+    "closedAt": "2027-01-01T14:45:27Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -81,6 +81,7 @@ Not established yet.
 - 2027-01-01T18:51:30.6834640+05:00 — Himesh asked for this PR on 2027-01-01. Maryam is assigned the ticket in Projects OS, with no branch or PR found.
 - 2027-01-01T18:51:31.8341634+05:00 — PR 974 opened as a draft. Codex review failed (usage limit), so a Claude Opus reviewer runs in its place.
 - 2027-01-01T19:37:05.7195008+05:00 — PR 974 is ready for review and green. Waiting for the merge decision, and a before and after screenshot.
+- 2027-01-01T14:45:27Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -125,7 +126,6 @@ No Worker may be rolled back past v0.2.105: older code ends the second account.
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?claim=Prove+that+rapid+account+changes+land+in+click+order&expires=1801403456&installation_model_id=444514&pr_number=974&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F974&variant=claim&signature=c0700d0ef014fafeab9a8b94eaf29cb3da7c65c481d7507fb0f68692eb60669d"><picture><source media="(prefers-color-scheme: dark)" srcset="https://backend.blacksmith.sh/api/proof-footer-claim/WyJQcm92ZSB0aGF0IHJhcGlkIGFjY291bnQgY2hhbmdlcyBsYW5kIGluIGNsaWNrIG9yZGVyIixudWxsXQ.6288c0237c2d11d934fd67e73d210039/dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://backend.blacksmith.sh/api/proof-footer-claim/WyJQcm92ZSB0aGF0IHJhcGlkIGFjY291bnQgY2hhbmdlcyBsYW5kIGluIGNsaWNrIG9yZGVyIixudWxsXQ.6288c0237c2d11d934fd67e73d210039/light.svg"><img alt="Prove that rapid account changes land in click order" src="https://backend.blacksmith.sh/api/proof-footer-claim/WyJQcm92ZSB0aGF0IHJhcGlkIGFjY291bnQgY2hhbmdlcyBsYW5kIGluIGNsaWNrIG9yZGVyIixudWxsXQ.6288c0237c2d11d934fd67e73d210039/dark.svg" width="367" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/974?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
