@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-383",
   "title": "Sticker character skill (suggested by Sami)",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "main",
   "worktree": "/home/hems/Projects/marzigo",
   "claimId": "b8debe7f-e22a-4405-8bc2-c6ca364d7519",
   "startedAt": "2026-12-29T22:42:08.8350564+05:00",
-  "updatedAt": "2026-12-31T17:57:31Z",
-  "completedAt": null,
+  "updatedAt": "2027-01-01T16:09:21.0000838+05:00",
+  "completedAt": "2027-01-01T11:04:31Z",
   "fixCount": 4,
   "relatedTaskIds": [],
   "overlapDecision": "Matches are general words only (image, skill, character). No record, branch, worktree or open PR is about sticker characters: PR 919 is the first report, 921 the med spa page, 922 AI app sign-ins.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "951",
     "url": "https://github.com/marzigo/marzigo/pull/951",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "feat/thecmo-383-video-player",
     "title": "THECMO-383: One bar for the big template video: pause, slider, sound",
-    "updatedAt": "2026-12-31T17:57:31Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2027-01-01T11:04:33Z",
+    "mergedAt": "2027-01-01T11:04:31Z",
+    "closedAt": "2027-01-01T11:04:31Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-In progress, idea by Khaja Samiuddin (Sami): people pick a finished video style by name and their AI fills in their own business. Merged, not released: the video skill knows the templates and can start from an example video (PR 944), eight templates (PR 946), and the public and in-app Templates pages with a sound button on every video (PR 947). Open: the big video gets one bar with pause, a slider and the sound (PR 951). Customers cannot make a template yet, so production hides the pages.
+Idea by Khaja Samiuddin (Sami): people pick a finished video style by name and their AI fills in their own business. Merged, not released: the video skill knows the templates and can start from an example video (PR 944), eight templates (PR 946), the public and in-app Templates pages (PR 947), and one slim bar for the big video with pause, slider and sound (PR 951). Production hides the pages until customers can make a template. The sound follow-up is THECMO-383-SOUND (PR 959).
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -86,6 +86,8 @@ Not established yet.
 - PR 947, sound button and menu link: four extra-high Codex reviews, all points fixed. 58 cases of the real clip player pass in a headless browser (mouse, keyboard, touch, refused sound, films, screen edges). On the Preview, by eye at 1280, 1024 and 375 px in light: the menu link, the speaker, sound kept on the next clip. Not checked by ear.
 - PR 951: two extra-high Codex reviews were planned; the first found four real points (video menu of the browser, a held slider, the phone menu over a playing video, two type errors in a test), all fixed.
 - PR 951: 100 cases of the real player pass in headless Chromium (mouse, drag, keyboard, touch, less motion, refused sound). No unit, type or lint check ran on the laptop; CI runs them.
+- PR 951: three extra-high Codex reviews ran (not two, as an earlier line planned). All points are fixed but one: a pause from the browser menu is forgotten when the mouse leaves within the same few milliseconds. 115 cases of the real player passed.
+- PR 951 on its Preview, looked at by eye: 1280 px dark (rest, hover, sound, drag to second 10.9, pause kept), 375 px light, 2340 px light at rest. Five template pages in a phone-sized browser: starts silent, pauses, plays with sound after a tap, stops behind the menu. Not checked: the page in the app by eye, sound by ear, a real phone.
 <!-- engineering-memory:verification:end -->
 
 ## Progress and handoff
@@ -131,6 +133,8 @@ Not established yet.
 - 2026-12-31T22:29:35.0097440+05:00 — Himesh asked to merge PR 947 as soon as it is green, then to improve the video player in a new PR on top of it.
 - 2026-12-31T22:40:04.0773648+05:00 — PR 947 merged at 22:39 with every check green, end-to-end tests included. Not released; production hides the pages.
 - 2026-12-31T22:41:27.9328434+05:00 — Change-request branch mismatch accepted: One task with several pull requests: 944, 946 and 947 are merged, 951 is the video player on its own branch
+- 2027-01-01T11:04:31Z — Change request merged.
+- 2027-01-01T16:09:21.0000838+05:00 — Summary edited after the task closed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
