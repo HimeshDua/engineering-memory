@@ -4,8 +4,8 @@
   "title": "A rule names what it needs in its signature, so older code never sends half of it",
   "task": "RULE-WORDS",
   "branch": "feat/rule-words",
-  "pr": null,
+  "pr": 980,
   "status": "reserved",
   "claimedAt": "2027-01-01T20:24:46+05:00",
-  "updatedAt": "2027-01-01T20:24:46+05:00"
+  "updatedAt": "2027-01-01T21:40:49+05:00"
 }
