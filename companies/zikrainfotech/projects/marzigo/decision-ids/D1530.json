@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "D1530",
+  "title": "A Midjourney job saves its task at once and waits up to 15 minutes in rounds",
+  "task": "THECMO-389-WAIT",
+  "branch": "fix/thecmo-389-midjourney-wait",
+  "pr": null,
+  "status": "reserved",
+  "claimedAt": "2027-01-01T19:57:34+05:00",
+  "updatedAt": "2027-01-01T19:57:34+05:00"
+}
