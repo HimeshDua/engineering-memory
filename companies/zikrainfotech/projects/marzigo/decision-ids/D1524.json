@@ -4,8 +4,8 @@
   "title": "The website loads the Z360 live chat from its bundle, on marzigo.com and staging only",
   "task": "THECMO-390",
   "branch": "feat/thecmo-390-support-page",
-  "pr": null,
+  "pr": 972,
   "status": "reserved",
   "claimedAt": "2027-01-01T17:53:32+05:00",
-  "updatedAt": "2027-01-01T17:53:32+05:00"
+  "updatedAt": "2027-01-01T18:34:08+05:00"
 }
