@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "STORE-ORDERS-PAGE-SIZE",
   "title": "Store reports and order lists fail on every Zernio store",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "fix/store-orders-page-size",
   "worktree": "/home/hems/Projects/marzigo/.worktrees/store-orders-page-size",
   "claimId": "fadfc363-2d21-4dde-9766-1321df8b433e",
   "startedAt": "2027-01-01T17:57:12.5661069+05:00",
-  "updatedAt": "2027-01-01T18:59:11.9689478+05:00",
-  "completedAt": null,
+  "updatedAt": "2027-01-01T14:57:49Z",
+  "completedAt": "2027-01-01T14:57:49Z",
   "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "No open pull request or active task touches packages/core/src/store/orders.ts or the Zernio order adapter; this only lowers the order page size to the documented 25.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "970",
     "url": "https://github.com/marzigo/marzigo/pull/970",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "fix/store-orders-page-size",
     "title": "Fix store reports: ask for 25 orders a page, the most Zernio takes",
-    "updatedAt": "2027-01-01T13:39:36Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2027-01-01T14:57:52Z",
+    "mergedAt": "2027-01-01T14:57:49Z",
+    "closedAt": "2027-01-01T14:57:50Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -74,6 +74,7 @@ Zernio API v2 takes at most 25 orders a page and answers 400 above that; Marzigo
 <!-- engineering-memory:progress:start -->
 - 2027-01-01T17:57:12.5661069+05:00 — Task claimed.
 - 2027-01-01T17:57:14.9304757+05:00 — Unplanned: not tied to a project goal
+- 2027-01-01T14:57:49Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -102,7 +103,6 @@ New tests read 60 orders through the report, the counts, a search and the plain 
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1801400325&installation_model_id=444514&pr_number=970&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F970&variant=prove_it_works&signature=f1348f29c43bbf42f473457191c7ab0ef8cfcc4b278f4c8756a499253d09b2c4"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-light.svg"><img alt="Prove it works" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark-3x.png" width="129" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/970?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->

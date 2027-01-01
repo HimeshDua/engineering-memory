@@ -10,7 +10,27 @@
 - Worktree: `/home/hems/Projects/marzigo/.worktrees/thecmo-388-ai-sales`
 - Change request: github #973 (open): https://github.com/marzigo/marzigo/pull/973
 - Fixes recorded: 1
-- Updated: 2027-01-01T14:59:09Z
+- Updated: 2027-01-01T15:18:18Z
+
+## LEGAL-RELEASE-UPDATE: Terms and Privacy match the next release
+
+- Status: In Progress
+- Related tasks: None
+- Branch: `docs/legal-release-update`
+- Worktree: `/home/hems/Projects/marzigo/.worktrees/legal-release-update`
+- Change request: Not opened
+- Fixes recorded: 0
+- Updated: 2027-01-01T20:17:40.7259653+05:00
+
+## THECMO-389-WAIT: Midjourney jobs wait longer for slow pictures
+
+- Status: Change Open
+- Related tasks: None
+- Branch: `fix/thecmo-389-midjourney-wait`
+- Worktree: `/home/hems/Projects/marzigo/.worktrees/thecmo-389-midjourney-v9`
+- Change request: github #977 (draft): https://github.com/marzigo/marzigo/pull/977
+- Fixes recorded: 0
+- Updated: 2027-01-01T15:06:24Z
 
 ## THECMO-390: Support page, live chat and support@marzigo.com (asked by Sami)
 
@@ -21,16 +41,6 @@
 - Change request: github #972 (open): https://github.com/marzigo/marzigo/pull/972
 - Fixes recorded: 0
 - Updated: 2027-01-01T14:58:23Z
-
-## THECMO-389-WAIT: Midjourney jobs wait longer for slow pictures
-
-- Status: In Progress
-- Related tasks: None
-- Branch: `fix/thecmo-389-midjourney-wait`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/thecmo-389-midjourney-v9`
-- Change request: Not opened
-- Fixes recorded: 0
-- Updated: 2027-01-01T19:57:27.0210562+05:00
 
 ## THECMO-389-CHANGE: THECMO-389 part 2: change a Midjourney picture
 
