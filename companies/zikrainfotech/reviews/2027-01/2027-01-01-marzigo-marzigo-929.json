@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "repo": "marzigo/marzigo",
+  "number": 929,
+  "reviewedOn": "2027-01-01",
+  "rounds": 1,
+  "title": "Home page: new launch video, and real photos across the website",
+  "url": "https://github.com/marzigo/marzigo/pull/929",
+  "author": {
+    "login": "khaja-samiuddin",
+    "name": ""
+  },
+  "verdict": "changes",
+  "findings": 4,
+  "history": [
+    {
+      "verdict": "changes",
+      "findings": 4
+    }
+  ],
+  "posted": false,
+  "note": "D1461 is taken on main and conflicts; some example words no longer match their new photo; real brand names show in two photos; poster photo looks generated"
+}
