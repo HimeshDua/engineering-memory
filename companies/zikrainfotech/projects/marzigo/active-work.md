@@ -22,16 +22,6 @@
 - Fixes recorded: 0
 - Updated: 2027-01-01T11:25:57Z
 
-## THECMO-383-SOUND: One unmute gives every template video its sound
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `fix/thecmo-383-hover-sound`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/thecmo-383-pages`
-- Change request: github #959 (draft): https://github.com/marzigo/marzigo/pull/959
-- Fixes recorded: 0
-- Updated: 2027-01-01T11:21:32Z
-
 ## REVIEW-REQUESTS: Ask for a review the day after a visit
 
 - Status: In Progress
