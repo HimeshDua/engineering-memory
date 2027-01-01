@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "repo": "marzigo/marzigo",
+  "number": 956,
+  "reviewedOn": "2027-01-01",
+  "rounds": 1,
+  "title": "THECMO-305: Warn when a reel may show twice on Facebook",
+  "url": "https://github.com/marzigo/marzigo/pull/956",
+  "author": {
+    "login": "Maryam14-git",
+    "name": ""
+  },
+  "verdict": "approve",
+  "findings": 3,
+  "history": [
+    {
+      "verdict": "approve",
+      "findings": 3
+    }
+  ],
+  "posted": false,
+  "note": "Three small points: the draft preview shows the warning, the menu path skips one tap, a long bulk prompt can cut the warning off"
+}
