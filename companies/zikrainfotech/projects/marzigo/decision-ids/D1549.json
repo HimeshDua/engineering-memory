@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "D1549",
+  "title": "The new Terms and Privacy text waits, the live text stays until the email is sent",
+  "task": "TURN-ON-MESSAGES",
+  "branch": "feat/turn-on-messages",
+  "pr": null,
+  "status": "reserved",
+  "claimedAt": "2027-01-01T23:27:19+05:00",
+  "updatedAt": "2027-01-01T23:27:19+05:00"
+}

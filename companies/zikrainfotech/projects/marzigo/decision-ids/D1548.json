@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "D1548",
+  "title": "Every comment and message feature is turned on for all businesses by a migration",
+  "task": "TURN-ON-MESSAGES",
+  "branch": "feat/turn-on-messages",
+  "pr": null,
+  "status": "reserved",
+  "claimedAt": "2027-01-01T23:27:19+05:00",
+  "updatedAt": "2027-01-01T23:27:19+05:00"
+}
