@@ -5,7 +5,8 @@
   "task": "PRODUCTION-SWITCH-ON",
   "branch": "chore/production-switch-on",
   "pr": null,
-  "status": "reserved",
+  "status": "released",
   "claimedAt": "2027-01-01T21:52:40+05:00",
-  "updatedAt": "2027-01-01T21:52:40+05:00"
+  "updatedAt": "2027-01-01T21:59:30+05:00",
+  "reason": "Midjourney in production moved to D1540 (THECMO-389-PROD)"
 }
