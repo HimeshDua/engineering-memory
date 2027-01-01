@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "REPLY-AND-DM",
   "title": "One comment gets a public reply and a DM",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "feat/reply-and-dm",
   "worktree": "/home/hems/Projects/marzigo/.worktrees/reply-and-dm",
   "claimId": "0ab3b5f8-9398-4d90-84fa-475b73fb61be",
   "startedAt": "2027-01-01T15:51:25.6597021+05:00",
-  "updatedAt": "2027-01-01T12:29:01Z",
-  "completedAt": null,
+  "updatedAt": "2027-01-01T14:21:07Z",
+  "completedAt": "2027-01-01T14:21:07Z",
   "fixCount": 2,
   "relatedTaskIds": [],
   "overlapDecision": "One part of the comments and messages plan; each part has its own files and branch",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "966",
     "url": "https://github.com/marzigo/marzigo/pull/966",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "feat/reply-and-dm",
     "title": "Let one comment rule send a private message and then reply in public",
-    "updatedAt": "2027-01-01T12:29:01Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2027-01-01T14:21:09Z",
+    "mergedAt": "2027-01-01T14:21:07Z",
+    "closedAt": "2027-01-01T14:21:07Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -77,6 +77,8 @@ The rule tool refused two kinds of answer on one rule, and a comment had one sen
 - 2027-01-01T15:51:26.5363464+05:00 — Unplanned: not tied to a project goal
 - 2027-01-01T17:32:01.7477044+05:00 — Before it goes on for a customer: one real comment on Instagram and one on Facebook, on our own business.
 - 2027-01-01T17:32:02.9985889+05:00 — A timed rule with a preview over 2,000 characters is refused now.
+- 2027-01-01T19:21:00.2660974+05:00 — 2027-01-01: every check of PR 966 is green on fdd45fa9b (check, Preview, MCP Inspector, e2e). Merged into main, switched off, not released.
+- 2027-01-01T14:21:07Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -119,7 +121,6 @@ Write one real comment on Instagram and one on Facebook, on our own business.
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?claim=Prove+that+a+rule+with+5+texts+sends+them+in+turn&expires=1801398541&installation_model_id=444514&pr_number=966&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F966&variant=claim&signature=de2eeeef1bffa32af7a37f2e930175ee8c67c9f3884315f2d7da0c78a67086fb"><picture><source media="(prefers-color-scheme: dark)" srcset="https://backend.blacksmith.sh/api/proof-footer-claim/WyJQcm92ZSB0aGF0IGEgcnVsZSB3aXRoIDUgdGV4dHMgc2VuZHMgdGhlbSBpbiB0dXJuIiwiNSB0ZXh0cyBzZW5kcyB0aGVtIGluIHR1cm4iXQ.dadd2f83f71ddbd76d0c33c0f8ccde74/dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://backend.blacksmith.sh/api/proof-footer-claim/WyJQcm92ZSB0aGF0IGEgcnVsZSB3aXRoIDUgdGV4dHMgc2VuZHMgdGhlbSBpbiB0dXJuIiwiNSB0ZXh0cyBzZW5kcyB0aGVtIGluIHR1cm4iXQ.dadd2f83f71ddbd76d0c33c0f8ccde74/light.svg"><img alt="Prove that a rule with 5 texts sends them in turn" src="https://backend.blacksmith.sh/api/proof-footer-claim/WyJQcm92ZSB0aGF0IGEgcnVsZSB3aXRoIDUgdGV4dHMgc2VuZHMgdGhlbSBpbiB0dXJuIiwiNSB0ZXh0cyBzZW5kcyB0aGVtIGluIHR1cm4iXQ.dadd2f83f71ddbd76d0c33c0f8ccde74/dark.svg" width="343" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/966?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
