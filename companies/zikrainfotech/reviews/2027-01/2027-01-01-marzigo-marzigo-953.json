@@ -3,21 +3,25 @@
   "repo": "marzigo/marzigo",
   "number": 953,
   "reviewedOn": "2027-01-01",
-  "rounds": 1,
+  "rounds": 2,
   "title": "Roadmap 15: Hide old Google Drive, Docs, Sheets and Slides tiles (1 of 3)",
   "url": "https://github.com/marzigo/marzigo/pull/953",
   "author": {
     "login": "Maryam14-git",
     "name": ""
   },
-  "verdict": "changes",
-  "findings": 5,
+  "verdict": "approve",
+  "findings": 1,
   "history": [
     {
       "verdict": "changes",
       "findings": 5
+    },
+    {
+      "verdict": "approve",
+      "findings": 1
     }
   ],
   "posted": false,
-  "note": "Hides the tile while Library import still reads the old Drive; search never shows Drive save as connected; merge after 954"
+  "note": "Round 2: all five points fixed. One small leftover: the old Google page still offers Connect again, which the server refuses."
 }
