@@ -10,7 +10,37 @@
 - Worktree: `/home/hems/Projects/marzigo/.worktrees/legal-release-update`
 - Change request: github #978 (draft): https://github.com/marzigo/marzigo/pull/978
 - Fixes recorded: 0
-- Updated: 2027-01-01T15:21:47Z
+- Updated: 2027-01-01T15:28:50Z
+
+## DM-BUTTON: Comment rules: a link button in the DM with counted clicks
+
+- Status: In Progress
+- Related tasks: None
+- Branch: `feat/dm-button`
+- Worktree: `/home/hems/Projects/marzigo/.worktrees/dm-button`
+- Change request: Not opened
+- Fixes recorded: 0
+- Updated: 2027-01-01T20:24:39.3702087+05:00
+
+## RULE-WORDS: Comment rules: first name, every post and approved spellings
+
+- Status: In Progress
+- Related tasks: None
+- Branch: `feat/rule-words`
+- Worktree: `/home/hems/Projects/marzigo/.worktrees/rule-words`
+- Change request: Not opened
+- Fixes recorded: 0
+- Updated: 2027-01-01T20:24:10.3514484+05:00
+
+## THECMO-389-CHANGE: THECMO-389 part 2: change a Midjourney picture
+
+- Status: In Progress
+- Related tasks: None
+- Branch: `feat/thecmo-389-midjourney-change`
+- Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/epic-kapitsa-310076`
+- Change request: Not opened
+- Fixes recorded: 1
+- Updated: 2027-01-01T20:24:01.0677143+05:00
 
 ## THECMO-389-WAIT: Midjourney jobs wait longer for slow pictures
 
@@ -31,26 +61,6 @@
 - Change request: github #972 (open): https://github.com/marzigo/marzigo/pull/972
 - Fixes recorded: 0
 - Updated: 2027-01-01T15:19:05Z
-
-## THECMO-388: Show which sales came from AI assistants
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `feat/thecmo-388-ai-sales`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/thecmo-388-ai-sales`
-- Change request: github #973 (open): https://github.com/marzigo/marzigo/pull/973
-- Fixes recorded: 1
-- Updated: 2027-01-01T15:18:18Z
-
-## THECMO-389-CHANGE: THECMO-389 part 2: change a Midjourney picture
-
-- Status: In Progress
-- Related tasks: None
-- Branch: `feat/thecmo-389-midjourney-change`
-- Worktree: `/home/hems/Projects/marzigo/.claude/worktrees/epic-kapitsa-310076`
-- Change request: Not opened
-- Fixes recorded: 0
-- Updated: 2027-01-01T19:49:45.2985706+05:00
 
 ## THECMO-387: Designed emails for every business, without Plunk
 

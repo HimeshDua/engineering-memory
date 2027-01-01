@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-388",
   "title": "Show which sales came from AI assistants",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "feat/thecmo-388-ai-sales",
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-388-ai-sales",
   "claimId": "2cb9f1e0-6db7-4c5f-8bcf-adbfd6450f2a",
   "startedAt": "2027-01-01T17:58:15.7283125+05:00",
-  "updatedAt": "2027-01-01T15:18:18Z",
-  "completedAt": null,
+  "updatedAt": "2027-01-01T15:28:52Z",
+  "completedAt": "2027-01-01T15:28:52Z",
   "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "No open pull request or active task splits store sales by AI assistant; the page size fix is its own task and pull request.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "973",
     "url": "https://github.com/marzigo/marzigo/pull/973",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "feat/thecmo-388-ai-sales",
     "title": "THECMO-388: Show which sales came from AI apps",
-    "updatedAt": "2027-01-01T15:18:18Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2027-01-01T15:28:54Z",
+    "mergedAt": "2027-01-01T15:28:52Z",
+    "closedAt": "2027-01-01T15:28:52Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -75,6 +75,8 @@ Not established yet.
 - 2027-01-01T17:58:18.0695350+05:00 — Unplanned: not tied to a project goal
 - 2027-01-01T18:41:20.7411107+05:00 — PR 973 is a draft and holds the fix from PR 970 too; merge 970 first. Still owed: one real or test AI order as proof, and the real channel name Shopify saves
 - 2027-01-01T20:18:39.8138882+05:00 — PR 970 merged by Himesh on 2027-01-01. Main was merged into PR 973 to clear a conflict in packages/adapters/test/zernio-commerce.test.ts
+- 2027-01-01T20:29:31.0760021+05:00 — PR 973 merged on 2027-01-01 with every check green. Not released. Owed after the release: one real or test AI order as proof
+- 2027-01-01T15:28:52Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -118,7 +120,6 @@ New tests cover each app, paid ads, orders without a source and the sums. No tes
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?claim=Prove+that+a+store+with+60+orders+still+reports+all+of+them&expires=1801402779&installation_model_id=444514&pr_number=973&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F973&variant=claim&signature=0a782814b66b4da4c5fe14d649c1b240525362d657497c6c6b6255e33646be95"><picture><source media="(prefers-color-scheme: dark)" srcset="https://backend.blacksmith.sh/api/proof-footer-claim/WyJQcm92ZSB0aGF0IGEgc3RvcmUgd2l0aCA2MCBvcmRlcnMgc3RpbGwgcmVwb3J0cyBhbGwgb2YgdGhlbSIsIjYwIG9yZGVycyJd.083b8f4d70d1fb541a49db62b4a91d94/dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://backend.blacksmith.sh/api/proof-footer-claim/WyJQcm92ZSB0aGF0IGEgc3RvcmUgd2l0aCA2MCBvcmRlcnMgc3RpbGwgcmVwb3J0cyBhbGwgb2YgdGhlbSIsIjYwIG9yZGVycyJd.083b8f4d70d1fb541a49db62b4a91d94/light.svg"><img alt="Prove that a store with 60 orders still reports all of them" src="https://backend.blacksmith.sh/api/proof-footer-claim/WyJQcm92ZSB0aGF0IGEgc3RvcmUgd2l0aCA2MCBvcmRlcnMgc3RpbGwgcmVwb3J0cyBhbGwgb2YgdGhlbSIsIjYwIG9yZGVycyJd.083b8f4d70d1fb541a49db62b4a91d94/dark.svg" width="390" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/973?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
