@@ -8,19 +8,9 @@
 - Related tasks: None
 - Branch: `feat/thecmo-388-ai-sales`
 - Worktree: `/home/hems/Projects/marzigo/.worktrees/thecmo-388-ai-sales`
-- Change request: github #973 (draft): https://github.com/marzigo/marzigo/pull/973
+- Change request: github #973 (open): https://github.com/marzigo/marzigo/pull/973
 - Fixes recorded: 1
-- Updated: 2027-01-01T18:59:16.1977536+05:00
-
-## STORE-ORDERS-PAGE-SIZE: Store reports and order lists fail on every Zernio store
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `fix/store-orders-page-size`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/store-orders-page-size`
-- Change request: github #970 (open): https://github.com/marzigo/marzigo/pull/970
-- Fixes recorded: 1
-- Updated: 2027-01-01T18:59:11.9689478+05:00
+- Updated: 2027-01-01T13:59:10Z
 
 ## LOST-EVENTS: Show answers that failed and ask Zernio for lost events
 
@@ -30,7 +20,27 @@
 - Worktree: `/home/hems/Projects/marzigo/.worktrees/lost-events`
 - Change request: github #975 (draft): https://github.com/marzigo/marzigo/pull/975
 - Fixes recorded: 1
-- Updated: 2027-01-01T18:57:25.5686591+05:00
+- Updated: 2027-01-01T13:58:43Z
+
+## REVIEW-REQUESTS: Ask for a review the day after a visit
+
+- Status: Change Open
+- Related tasks: None
+- Branch: `feat/review-requests`
+- Worktree: `/home/hems/Projects/marzigo/.worktrees/review-requests`
+- Change request: github #967 (open): https://github.com/marzigo/marzigo/pull/967
+- Fixes recorded: 1
+- Updated: 2027-01-01T13:53:41Z
+
+## QUIET-CHAT: One follow-up in a quiet chat
+
+- Status: Change Open
+- Related tasks: None
+- Branch: `feat/quiet-chat-follow-up`
+- Worktree: `/home/hems/Projects/marzigo/.worktrees/quiet-chat`
+- Change request: github #968 (draft): https://github.com/marzigo/marzigo/pull/968
+- Fixes recorded: 1
+- Updated: 2027-01-01T13:53:01Z
 
 ## THECMO-318: Several accounts: rename, main, on or off, and turn it on in production
 
@@ -48,19 +58,39 @@
 - Related tasks: None
 - Branch: `feat/thecmo-390-support-page`
 - Worktree: `/home/hems/Projects/marzigo/.worktrees/thecmo-390-support`
-- Change request: github #972 (draft): https://github.com/marzigo/marzigo/pull/972
+- Change request: github #972 (open): https://github.com/marzigo/marzigo/pull/972
 - Fixes recorded: 0
-- Updated: 2027-01-01T13:36:43Z
+- Updated: 2027-01-01T13:50:25Z
 
-## QUIET-CHAT: One follow-up in a quiet chat
+## WHO-WAITS: Email the owner about people who wait for an answer
 
 - Status: Change Open
 - Related tasks: None
-- Branch: `feat/quiet-chat-follow-up`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/quiet-chat`
-- Change request: github #968 (draft): https://github.com/marzigo/marzigo/pull/968
+- Branch: `feat/who-waits-email`
+- Worktree: `/home/hems/Projects/marzigo/.worktrees/who-waits`
+- Change request: github #969 (draft): https://github.com/marzigo/marzigo/pull/969
 - Fixes recorded: 1
-- Updated: 2027-01-01T13:35:12Z
+- Updated: 2027-01-01T13:49:55Z
+
+## THECMO-389: Turn on Midjourney with everything it offers: part 1, better pictures
+
+- Status: Change Open
+- Related tasks: None
+- Branch: `feat/thecmo-389-midjourney-v9`
+- Worktree: `/home/hems/Projects/marzigo/.worktrees/thecmo-389-midjourney-v9`
+- Change request: github #971 (draft): https://github.com/marzigo/marzigo/pull/971
+- Fixes recorded: 3
+- Updated: 2027-01-01T13:49:11Z
+
+## STORE-ORDERS-PAGE-SIZE: Store reports and order lists fail on every Zernio store
+
+- Status: Change Open
+- Related tasks: None
+- Branch: `fix/store-orders-page-size`
+- Worktree: `/home/hems/Projects/marzigo/.worktrees/store-orders-page-size`
+- Change request: github #970 (open): https://github.com/marzigo/marzigo/pull/970
+- Fixes recorded: 1
+- Updated: 2027-01-01T13:43:42Z
 
 ## REPLY-AND-DM: One comment gets a public reply and a DM
 
@@ -71,46 +101,6 @@
 - Change request: github #966 (draft): https://github.com/marzigo/marzigo/pull/966
 - Fixes recorded: 2
 - Updated: 2027-01-01T13:35:12Z
-
-## WHO-WAITS: Email the owner about people who wait for an answer
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `feat/who-waits-email`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/who-waits`
-- Change request: github #969 (draft): https://github.com/marzigo/marzigo/pull/969
-- Fixes recorded: 1
-- Updated: 2027-01-01T13:35:12Z
-
-## REVIEW-REQUESTS: Ask for a review the day after a visit
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `feat/review-requests`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/review-requests`
-- Change request: github #967 (draft): https://github.com/marzigo/marzigo/pull/967
-- Fixes recorded: 1
-- Updated: 2027-01-01T13:35:11Z
-
-## WEEKLY-REPORT: The weekly report sends itself
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `feat/weekly-report`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/weekly-report`
-- Change request: github #965 (open): https://github.com/marzigo/marzigo/pull/965
-- Fixes recorded: 2
-- Updated: 2027-01-01T13:34:00Z
-
-## THECMO-389: Turn on Midjourney with everything it offers: part 1, better pictures
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `feat/thecmo-389-midjourney-v9`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/thecmo-389-midjourney-v9`
-- Change request: github #971 (draft): https://github.com/marzigo/marzigo/pull/971
-- Fixes recorded: 3
-- Updated: 2027-01-01T13:31:45Z
 
 ## THECMO-387: Designed emails for every business, without Plunk
 

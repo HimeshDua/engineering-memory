@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "WEEKLY-REPORT",
   "title": "The weekly report sends itself",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "feat/weekly-report",
   "worktree": "/home/hems/Projects/marzigo/.worktrees/weekly-report",
   "claimId": "6b3d7c39-c169-47a0-8ef3-523bce34f67e",
   "startedAt": "2027-01-01T15:52:16.7388620+05:00",
-  "updatedAt": "2027-01-01T12:28:53Z",
-  "completedAt": null,
+  "updatedAt": "2027-01-01T13:59:50Z",
+  "completedAt": "2027-01-01T13:59:50Z",
   "fixCount": 2,
   "relatedTaskIds": [],
   "overlapDecision": "One part of the comments and messages plan; each part has its own files and branch",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "965",
     "url": "https://github.com/marzigo/marzigo/pull/965",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "feat/weekly-report",
     "title": "Send owners a short report every Monday",
-    "updatedAt": "2027-01-01T12:28:53Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2027-01-01T13:59:52Z",
+    "mergedAt": "2027-01-01T13:59:50Z",
+    "closedAt": "2027-01-01T13:59:50Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -75,6 +75,8 @@ A weekly report existed only when the owner asked their AI for it.
 - 2027-01-01T15:52:16.7388620+05:00 — Task claimed.
 - 2027-01-01T15:52:18.2123996+05:00 — Unplanned: not tied to a project goal
 - 2027-01-01T17:31:37.7751305+05:00 — Before it goes on: our own business first, two Mondays read by a person.
+- 2027-01-01T18:59:44.1292630+05:00 — 2027-01-01: every check of PR 965 is green on b6af53ea8 (check, Preview, MCP Inspector, e2e). Merged into main, switched off, not released.
+- 2027-01-01T13:59:50Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -119,7 +121,6 @@ Turn it on for our own business first, and read two Mondays.
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?claim=Prove+that+a+Monday+report+still+goes+out+after+a+clock+change&expires=1801398533&installation_model_id=444514&pr_number=965&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F965&variant=claim&signature=7338a7a4d7b8993c077355c30300a641508d92786aa222b42925cc068d9b4f1c"><picture><source media="(prefers-color-scheme: dark)" srcset="https://backend.blacksmith.sh/api/proof-footer-claim/WyJQcm92ZSB0aGF0IGEgTW9uZGF5IHJlcG9ydCBzdGlsbCBnb2VzIG91dCBhZnRlciBhIGNsb2NrIGNoYW5nZSIsImFmdGVyIGEgY2xvY2sgY2hhbmdlIl0.996a32da4e34b5adeb660a036bb8af45/dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://backend.blacksmith.sh/api/proof-footer-claim/WyJQcm92ZSB0aGF0IGEgTW9uZGF5IHJlcG9ydCBzdGlsbCBnb2VzIG91dCBhZnRlciBhIGNsb2NrIGNoYW5nZSIsImFmdGVyIGEgY2xvY2sgY2hhbmdlIl0.996a32da4e34b5adeb660a036bb8af45/light.svg"><img alt="Prove that a Monday report still goes out after a clock change" src="https://backend.blacksmith.sh/api/proof-footer-claim/WyJQcm92ZSB0aGF0IGEgTW9uZGF5IHJlcG9ydCBzdGlsbCBnb2VzIG91dCBhZnRlciBhIGNsb2NrIGNoYW5nZSIsImFmdGVyIGEgY2xvY2sgY2hhbmdlIl0.996a32da4e34b5adeb660a036bb8af45/dark.svg" width="428" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/965?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
