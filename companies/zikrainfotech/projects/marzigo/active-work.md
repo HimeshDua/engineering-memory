@@ -10,7 +10,7 @@
 - Worktree: `/home/hems/Projects/marzigo/.worktrees/messages-base`
 - Change request: github #964 (open): https://github.com/marzigo/marzigo/pull/964
 - Fixes recorded: 2
-- Updated: 2027-01-01T12:41:54Z
+- Updated: 2027-01-01T18:31:46.0080546+05:00
 
 ## THECMO-389: Turn on Midjourney with everything it offers: part 1, better pictures
 
@@ -19,8 +19,38 @@
 - Branch: `feat/thecmo-389-midjourney-v9`
 - Worktree: `/home/hems/Projects/marzigo/.worktrees/thecmo-389-midjourney-v9`
 - Change request: Not opened
+- Fixes recorded: 3
+- Updated: 2027-01-01T18:00:08.6844194+05:00
+
+## THECMO-390: Support page, live chat and support@marzigo.com (asked by Sami)
+
+- Status: In Progress
+- Related tasks: None
+- Branch: `feat/thecmo-390-support-page`
+- Worktree: `/home/hems/Projects/marzigo/.worktrees/thecmo-390-support`
+- Change request: Not opened
 - Fixes recorded: 0
-- Updated: 2027-01-01T17:39:16.3128383+05:00
+- Updated: 2027-01-01T17:58:52.0908803+05:00
+
+## THECMO-388: Show which sales came from AI assistants
+
+- Status: In Progress
+- Related tasks: None
+- Branch: `feat/thecmo-388-ai-sales`
+- Worktree: `/home/hems/Projects/marzigo/.worktrees/thecmo-388-ai-sales`
+- Change request: Not opened
+- Fixes recorded: 0
+- Updated: 2027-01-01T17:58:18.0695350+05:00
+
+## STORE-ORDERS-PAGE-SIZE: Store reports and order lists fail on every Zernio store
+
+- Status: In Progress
+- Related tasks: None
+- Branch: `fix/store-orders-page-size`
+- Worktree: `/home/hems/Projects/marzigo/.worktrees/store-orders-page-size`
+- Change request: Not opened
+- Fixes recorded: 0
+- Updated: 2027-01-01T17:57:14.9304757+05:00
 
 ## WHO-WAITS: Email the owner about people who wait for an answer
 
@@ -30,17 +60,7 @@
 - Worktree: `/home/hems/Projects/marzigo/.worktrees/who-waits`
 - Change request: github #969 (draft): https://github.com/marzigo/marzigo/pull/969
 - Fixes recorded: 1
-- Updated: 2027-01-01T12:39:12Z
-
-## REVIEW-REQUESTS: Ask for a review the day after a visit
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `feat/review-requests`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/review-requests`
-- Change request: github #967 (draft): https://github.com/marzigo/marzigo/pull/967
-- Fixes recorded: 1
-- Updated: 2027-01-01T12:37:01Z
+- Updated: 2027-01-01T12:55:59Z
 
 ## QUIET-CHAT: One follow-up in a quiet chat
 
@@ -50,7 +70,7 @@
 - Worktree: `/home/hems/Projects/marzigo/.worktrees/quiet-chat`
 - Change request: github #968 (draft): https://github.com/marzigo/marzigo/pull/968
 - Fixes recorded: 1
-- Updated: 2027-01-01T12:36:57Z
+- Updated: 2027-01-01T12:53:04Z
 
 ## REPLY-AND-DM: One comment gets a public reply and a DM
 
@@ -60,7 +80,17 @@
 - Worktree: `/home/hems/Projects/marzigo/.worktrees/reply-and-dm`
 - Change request: github #966 (draft): https://github.com/marzigo/marzigo/pull/966
 - Fixes recorded: 2
-- Updated: 2027-01-01T12:36:52Z
+- Updated: 2027-01-01T12:51:29Z
+
+## REVIEW-REQUESTS: Ask for a review the day after a visit
+
+- Status: Change Open
+- Related tasks: None
+- Branch: `feat/review-requests`
+- Worktree: `/home/hems/Projects/marzigo/.worktrees/review-requests`
+- Change request: github #967 (draft): https://github.com/marzigo/marzigo/pull/967
+- Fixes recorded: 1
+- Updated: 2027-01-01T12:50:48Z
 
 ## PR-950-FEEDBACK: Fix review findings on PR 950, email pictures in Plunk
 
@@ -70,7 +100,7 @@
 - Worktree: `/home/hems/Projects/marzigo/.tmp/scratch/review-950`
 - Change request: github #950 (draft): https://github.com/marzigo/marzigo/pull/950
 - Fixes recorded: 0
-- Updated: 2027-01-01T12:29:14Z
+- Updated: 2027-01-01T12:44:43Z
 
 ## WEEKLY-REPORT: The weekly report sends itself
 
@@ -80,7 +110,17 @@
 - Worktree: `/home/hems/Projects/marzigo/.worktrees/weekly-report`
 - Change request: github #965 (draft): https://github.com/marzigo/marzigo/pull/965
 - Fixes recorded: 2
-- Updated: 2027-01-01T12:28:53Z
+- Updated: 2027-01-01T12:44:42Z
+
+## THECMO-379-VERCEL-PRODUCTION: Turn on Connect Vercel in production
+
+- Status: Change Open
+- Related tasks: None
+- Branch: `chore/thecmo-379-vercel-production`
+- Worktree: `/home/hems/Projects/marzigo/.worktrees/thecmo-379-vercel-production`
+- Change request: github #958 (open): https://github.com/marzigo/marzigo/pull/958
+- Fixes recorded: 0
+- Updated: 2027-01-01T12:44:08Z
 
 ## LOST-EVENTS: Show answers that failed and ask Zernio for lost events
 
@@ -91,16 +131,6 @@
 - Change request: Not opened
 - Fixes recorded: 0
 - Updated: 2027-01-01T15:52:41.8623255+05:00
-
-## THECMO-379-VERCEL-PRODUCTION: Turn on Connect Vercel in production
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `chore/thecmo-379-vercel-production`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/thecmo-379-vercel-production`
-- Change request: github #958 (draft): https://github.com/marzigo/marzigo/pull/958
-- Fixes recorded: 0
-- Updated: 2027-01-01T10:35:14Z
 
 ## THECMO-387: Designed emails for every business, without Plunk
 
