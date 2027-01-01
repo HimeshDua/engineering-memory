@@ -4,8 +4,8 @@
   "title": "A review request goes only to people on a visit list the owner said yes to, once in 90 days",
   "task": "MESSAGES-BASE",
   "branch": "feat/review-requests",
-  "pr": null,
+  "pr": 967,
   "status": "reserved",
   "claimedAt": "2026-12-31T18:51:33+05:00",
-  "updatedAt": "2026-12-31T18:51:33+05:00"
+  "updatedAt": "2027-01-01T17:29:52+05:00"
 }
