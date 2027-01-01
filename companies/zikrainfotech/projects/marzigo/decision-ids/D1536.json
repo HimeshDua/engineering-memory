@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "D1536",
+  "title": "A DM's link button goes only where the network surely takes it, else the link goes in the text",
+  "task": "DM-BUTTON",
+  "branch": "feat/dm-button",
+  "pr": null,
+  "status": "reserved",
+  "claimedAt": "2027-01-01T20:24:56+05:00",
+  "updatedAt": "2027-01-01T20:24:56+05:00"
+}

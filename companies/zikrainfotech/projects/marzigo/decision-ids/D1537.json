@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "D1537",
+  "title": "The button's clicks are counted with one short link per rule, and the approved address always wins",
+  "task": "DM-BUTTON",
+  "branch": "feat/dm-button",
+  "pr": null,
+  "status": "reserved",
+  "claimedAt": "2027-01-01T20:24:56+05:00",
+  "updatedAt": "2027-01-01T20:24:56+05:00"
+}
