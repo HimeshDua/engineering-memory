@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "D1553",
+  "title": "The confirm page checks the paying business's balance before it takes the tap, and a low balance leaves the link open",
+  "task": "APPROVAL-LOW-BALANCE",
+  "branch": "fix/approval-low-balance",
+  "pr": null,
+  "status": "reserved",
+  "claimedAt": "2027-01-02T01:57:09+05:00",
+  "updatedAt": "2027-01-02T01:57:09+05:00"
+}
