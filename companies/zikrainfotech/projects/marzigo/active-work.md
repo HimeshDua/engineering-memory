@@ -8,9 +8,9 @@
 - Related tasks: None
 - Branch: `fix/faster-answers`
 - Worktree: `/home/hems/Projects/marzigo/.worktrees/faster-answers`
-- Change request: github #962 (draft): https://github.com/marzigo/marzigo/pull/962
-- Fixes recorded: 0
-- Updated: 2027-01-01T11:46:19Z
+- Change request: github #962 (open): https://github.com/marzigo/marzigo/pull/962
+- Fixes recorded: 4
+- Updated: 2027-01-01T12:10:38Z
 
 ## REVIEW-REQUESTS: Ask for a review the day after a visit
 
