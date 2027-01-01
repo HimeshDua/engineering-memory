@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "DM-BUTTON",
   "title": "Comment rules: a link button in the DM with counted clicks",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "feat/dm-button",
   "worktree": "/home/hems/Projects/marzigo/.worktrees/dm-button",
   "claimId": "0072f16c-ac71-490a-91a6-e895f2b012cc",
   "startedAt": "2027-01-01T20:24:38.1466053+05:00",
-  "updatedAt": "2027-01-01T22:26:17.8091686+05:00",
-  "completedAt": null,
+  "updatedAt": "2027-01-01T17:48:10Z",
+  "completedAt": "2027-01-01T17:48:10Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Next part of the comments plan, stacked on feat/rule-words. It builds the button only.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "981",
     "url": "https://github.com/marzigo/marzigo/pull/981",
-    "state": "open",
+    "state": "merged",
     "isDraft": false,
     "sourceBranch": "feat/dm-button",
     "title": "Let a comment rule end its message with a button, and count the clicks",
-    "updatedAt": "2027-01-01T17:21:35Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2027-01-01T17:48:13Z",
+    "mergedAt": "2027-01-01T17:48:10Z",
+    "closedAt": "2027-01-01T17:48:11Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -78,11 +78,12 @@ No fixes recorded yet.
 - 2027-01-01T21:43:11.1009035+05:00 — Part 1 with its review fixes is merged in. Draft PR 981 opened on top of PR 980. A second review by GPT of the joined code is running.
 - 2027-01-01T21:57:58.2863227+05:00 — The second review found a name placeholder that went out with its braces in a button label or address, and a label of characters that cannot be seen. Both are refused now, with tests.,First CI run: 2 tests of this part failed, both by what the tests expected. Corrected and pushed.
 - 2027-01-01T22:26:17.8091686+05:00 — PR 980 merged as f6cf6584e. This branch now has main in it (1a4c835cf) and its base is main. Himesh said to merge PR 981 when every check is green. The switch social.dm_button stays off. Next: one real comment as a follower and one as a non-follower on our own business after a release.
+- 2027-01-01T17:48:10Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
 <!-- engineering-memory:change-description:start -->
-A comment rule can now end its private message with one button that opens a link, such as "See the menu". The owner sees how many people clicked. It sits on top of #980.
+A comment rule can now end its private message with one button that opens a link, such as "See the menu". The owner sees how many people clicked. It builds on #980, which is merged.
 
 **It is off.** Nothing changes for a business until a person turns on `social.dm_button` for it.
 
@@ -109,11 +110,4 @@ On our own business, in production: comment on Instagram as a follower and as a 
 ## Not known yet
 Whether Instagram really fills in the follower answer on comments. If it never does, everyone on Instagram gets the link in the text.
 
-<!-- codesmith:footer -->
----
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?claim=Prove+that+a+non-follower+gets+the+link+below+the+text&expires=1801413639&installation_model_id=444514&pr_number=981&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F981&variant=claim&signature=ddd59f4852f801405dde7a6223d78cf172108a0b244beb56d5bea6ef2ff3380f"><picture><source media="(prefers-color-scheme: dark)" srcset="https://backend.blacksmith.sh/api/proof-footer-claim/WyJQcm92ZSB0aGF0IGEgbm9uLWZvbGxvd2VyIGdldHMgdGhlIGxpbmsgYmVsb3cgdGhlIHRleHQiLCJhIG5vbi1mb2xsb3dlciJd.abca305694ad47d0dd4de31f6a252700/dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://backend.blacksmith.sh/api/proof-footer-claim/WyJQcm92ZSB0aGF0IGEgbm9uLWZvbGxvd2VyIGdldHMgdGhlIGxpbmsgYmVsb3cgdGhlIHRleHQiLCJhIG5vbi1mb2xsb3dlciJd.abca305694ad47d0dd4de31f6a252700/light.svg"><img alt="Prove that a non-follower gets the link below the text" src="https://backend.blacksmith.sh/api/proof-footer-claim/WyJQcm92ZSB0aGF0IGEgbm9uLWZvbGxvd2VyIGdldHMgdGhlIGxpbmsgYmVsb3cgdGhlIHRleHQiLCJhIG5vbi1mb2xsb3dlciJd.abca305694ad47d0dd4de31f6a252700/dark.svg" width="374" height="28"></picture></a>
-<sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/981?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
-
-<!-- codesmith:autofix:disabled -->
-<!-- /codesmith:footer -->
 <!-- engineering-memory:change-description:end -->

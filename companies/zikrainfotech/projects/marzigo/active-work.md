@@ -8,19 +8,9 @@
 - Related tasks: None
 - Branch: `feat/thecmo-383-template-server`
 - Worktree: `/home/hems/Projects/marzigo/.worktrees/thecmo-383-server`
-- Change request: github #983 (draft): https://github.com/marzigo/marzigo/pull/983
+- Change request: github #983 (open): https://github.com/marzigo/marzigo/pull/983
 - Fixes recorded: 0
-- Updated: 2027-01-01T22:31:05.0087105+05:00
-
-## DM-BUTTON: Comment rules: a link button in the DM with counted clicks
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `feat/dm-button`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/dm-button`
-- Change request: github #981 (open): https://github.com/marzigo/marzigo/pull/981
-- Fixes recorded: 0
-- Updated: 2027-01-01T22:26:17.8091686+05:00
+- Updated: 2027-01-01T17:42:43Z
 
 ## PRODUCTION-SWITCH-ON: Turn on video templates and Midjourney in production
 
