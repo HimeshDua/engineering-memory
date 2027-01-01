@@ -42,16 +42,6 @@
 - Fixes recorded: 0
 - Updated: 2027-01-01T19:49:45.2985706+05:00
 
-## LOST-EVENTS: Show answers that failed and ask Zernio for lost events
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `feat/lost-events`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/lost-events`
-- Change request: github #975 (open): https://github.com/marzigo/marzigo/pull/975
-- Fixes recorded: 1
-- Updated: 2027-01-01T14:39:59Z
-
 ## THECMO-387: Designed emails for every business, without Plunk
 
 - Status: In Progress
