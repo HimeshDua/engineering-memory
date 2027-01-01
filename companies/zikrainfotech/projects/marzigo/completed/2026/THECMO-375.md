@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-375",
   "claimId": "873dd6cf-6197-4cc1-9a47-74531e2a1fe5",
   "startedAt": "2026-12-29T15:27:52.2553960+05:00",
-  "updatedAt": "2026-12-31T17:45:26.4626993+05:00",
+  "updatedAt": "2027-01-01T21:36:23.8407142+05:00",
   "completedAt": "2026-12-29T11:57:22Z",
   "fixCount": 6,
   "relatedTaskIds": [],
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-When Marzigo cannot make a website change, the AI now finishes the rest and hands over the exact change, and the team sees what was blocked on the staff Feedback page. Redirects and an undo came in parts 2 and 3. All three are live in v0.2.109 since 2026-12-31. Reported by: Sadia Saleh, in Google Chat on 2026-12-29, when Marzigo refused a redirect on sustainmd.net.
+When Marzigo cannot make a website change, the AI finishes the rest and hands over the exact change, and staff see what was blocked. Redirects and an undo came in parts 2 and 3. All live in v0.2.109 since 2026-12-31. Reported by: Sadia Saleh, in Google Chat on 2026-12-29.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
