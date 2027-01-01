@@ -4,8 +4,8 @@
   "title": "A Midjourney job saves its task at once and waits up to 15 minutes in rounds",
   "task": "THECMO-389-WAIT",
   "branch": "fix/thecmo-389-midjourney-wait",
-  "pr": null,
+  "pr": 977,
   "status": "reserved",
   "claimedAt": "2027-01-01T19:57:34+05:00",
-  "updatedAt": "2027-01-01T19:57:34+05:00"
+  "updatedAt": "2027-01-01T20:06:32+05:00"
 }
