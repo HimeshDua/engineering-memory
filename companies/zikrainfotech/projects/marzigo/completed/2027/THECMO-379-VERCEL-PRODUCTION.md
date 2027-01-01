@@ -11,7 +11,7 @@
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-379-vercel-production",
   "claimId": "07b55ebd-c9e3-469c-bb0f-19e1a6721bf2",
   "startedAt": "2027-01-01T15:34:52.1126320+05:00",
-  "updatedAt": "2027-01-01T13:32:39Z",
+  "updatedAt": "2027-01-01T18:36:36.0200740+05:00",
   "completedAt": "2027-01-01T13:32:39Z",
   "fixCount": 0,
   "relatedTaskIds": [],
@@ -35,7 +35,7 @@ engineering-memory:metadata:end -->
 
 ## Summary
 <!-- engineering-memory:summary:start -->
-Draft: production gets its own Vercel integration, so after a staging check and the next release an owner can connect their Vercel account on marzigo.com. Nothing has changed for customers yet.
+Production has its own Vercel integration, so after the next release an owner can connect their Vercel account on marzigo.com. Merged, not released: the private-preview test on staging must pass first.
 <!-- engineering-memory:summary:end -->
 
 ## Problem
@@ -75,6 +75,7 @@ No fixes recorded yet.
 - 2027-01-01T15:35:27.6892638+05:00 — Himesh created the production Vercel integration (slug marzigo) and sent its public client id,Draft PR 958 opened on top of PR 957; no local tests, CI runs them,Owed before merge: PR 957 merged, the staging check passes, and the production secret is in the vault
 - 2027-01-01T18:32:29.3013445+05:00 — PR 958 full run green: checks, Preview, MCP Inspector, browser tests,Himesh asked to merge before the staging private-preview test; that test is still owed and must pass before the production release
 - 2027-01-01T13:32:39Z — Change request merged.
+- 2027-01-01T18:36:36.0200740+05:00 — Summary edited after the task closed.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
