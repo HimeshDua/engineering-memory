@@ -3,9 +3,9 @@
   "id": "D1484",
   "title": "An automatic answer older than 7 days closes as too late, and the page shows what waited or failed",
   "task": "MESSAGES-BASE",
-  "branch": "fix/answers-line",
+  "branch": "feat/lost-events",
   "pr": null,
   "status": "reserved",
   "claimedAt": "2026-12-31T18:50:15+05:00",
-  "updatedAt": "2026-12-31T18:50:15+05:00"
+  "updatedAt": "2027-01-01T16:31:50+05:00"
 }
