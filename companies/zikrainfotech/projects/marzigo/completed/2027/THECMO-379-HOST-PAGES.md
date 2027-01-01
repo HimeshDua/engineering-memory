@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "THECMO-379-HOST-PAGES",
   "title": "Vercel and Netlify pages show what they do",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "fix/thecmo-379-host-pages",
   "worktree": "/home/hems/Projects/marzigo/.worktrees/thecmo-379-host-pages",
   "claimId": "0541ef94-41bc-44ab-bfb7-0a91e111c065",
   "startedAt": "2027-01-01T16:05:08.8716423+05:00",
-  "updatedAt": "2027-01-01T11:08:29Z",
-  "completedAt": null,
+  "updatedAt": "2027-01-01T11:34:22Z",
+  "completedAt": "2027-01-01T11:34:22Z",
   "fixCount": 0,
   "relatedTaskIds": [],
   "overlapDecision": "Fixes only the two app pages in Connections: empty actions list and wrong example drawing. PRs 957 and 958 only set ids.",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "960",
     "url": "https://github.com/marzigo/marzigo/pull/960",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "fix/thecmo-379-host-pages",
     "title": "THECMO-379: Vercel and Netlify pages say what they do",
-    "updatedAt": "2027-01-01T11:08:29Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2027-01-01T11:34:24Z",
+    "mergedAt": "2027-01-01T11:34:22Z",
+    "closedAt": "2027-01-01T11:34:22Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -73,6 +73,8 @@ No fixes recorded yet.
 - 2027-01-01T16:05:08.8716423+05:00 — Task claimed.
 - 2027-01-01T16:05:10.1068050+05:00 — Unplanned: not tied to a project goal
 - 2027-01-01T16:08:33.5994790+05:00 — Himesh reported the empty Vercel page while testing staging on 2027-01-01; Vercel connects there,Cause: the two accounts have no tools of their own and the unit test skipped them,Draft PR 960 opened; one independent review with no findings; no local tests, CI runs them,Owed: look at the full pages on the Preview, and an after screenshot
+- 2027-01-01T16:34:13.4917782+05:00 — PR 960 full run green: 144 browser tests, Preview and MCP Inspector,Looked at the PR's built pages with sample data: Vercel and Netlify at 1440 and 375 wide in light, Vercel at 1440 in dark; all right,Himesh approved the merge when green; release together with PR 958
+- 2027-01-01T11:34:22Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -107,7 +109,6 @@ None.
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1801393708&installation_model_id=444514&pr_number=960&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F960&variant=prove_it_works&signature=793f54b5dfb34bbbf517815d17d74ae10da25a1cdbd85803a451261fb4d9a2d1"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-light.svg"><img alt="Prove it works" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-prove-it-works-v2-dark-3x.png" width="129" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/960?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
