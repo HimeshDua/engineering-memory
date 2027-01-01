@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "REVIEW-REQUESTS",
   "title": "Ask for a review the day after a visit",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "feat/review-requests",
   "worktree": "/home/hems/Projects/marzigo/.worktrees/review-requests",
   "claimId": "e0a7db4e-3857-4097-82bc-bf90df6367e8",
   "startedAt": "2027-01-01T15:53:32.8151960+05:00",
-  "updatedAt": "2027-01-01T12:29:08Z",
-  "completedAt": null,
+  "updatedAt": "2027-01-01T14:12:22Z",
+  "completedAt": "2027-01-01T14:12:22Z",
   "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "One part of the comments and messages plan; each part has its own files and branch",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "967",
     "url": "https://github.com/marzigo/marzigo/pull/967",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "feat/review-requests",
     "title": "Ask yesterday's customers for a Google review",
-    "updatedAt": "2027-01-01T12:29:08Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2027-01-01T14:12:24Z",
+    "mergedAt": "2027-01-01T14:12:22Z",
+    "closedAt": "2027-01-01T14:12:22Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -74,6 +74,8 @@ Marzigo had no tool that asks for reviews by email with one yes.
 - 2027-01-01T15:53:32.8151960+05:00 — Task claimed.
 - 2027-01-01T15:53:34.3093345+05:00 — Unplanned: not tied to a project goal
 - 2027-01-01T17:32:25.0052214+05:00 — Before it goes on: the lawyer's answers and one real run on our own business. The six questions are in the PR.
+- 2027-01-01T19:12:16.1011585+05:00 — 2027-01-01: every check of PR 967 is green on d691b7559 (check, Preview, MCP Inspector, e2e). Merged into main, switched off, not released.
+- 2027-01-01T14:12:22Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -118,7 +120,6 @@ Shared code that other tools use was compared before and after: 1,140 permission
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1801398547&installation_model_id=444514&pr_number=967&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F967&variant=show_it_working&signature=ae373cfeb3de067645c17cef38d09520b9f892db9fae31a5ae57316947465388"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-light.svg"><img alt="Show it working" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark-3x.png" width="140" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/967?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->

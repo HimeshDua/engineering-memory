@@ -52,16 +52,6 @@
 - Fixes recorded: 2
 - Updated: 2027-01-01T14:00:42Z
 
-## REVIEW-REQUESTS: Ask for a review the day after a visit
-
-- Status: Change Open
-- Related tasks: None
-- Branch: `feat/review-requests`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/review-requests`
-- Change request: github #967 (open): https://github.com/marzigo/marzigo/pull/967
-- Fixes recorded: 1
-- Updated: 2027-01-01T13:53:41Z
-
 ## QUIET-CHAT: One follow-up in a quiet chat
 
 - Status: Change Open
