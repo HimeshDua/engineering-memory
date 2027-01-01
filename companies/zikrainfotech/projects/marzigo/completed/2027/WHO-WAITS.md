@@ -5,14 +5,14 @@
   "projectId": "marzigo",
   "taskId": "WHO-WAITS",
   "title": "Email the owner about people who wait for an answer",
-  "status": "change_open",
+  "status": "completed",
   "repositoryKey": "github.com/marzigo/marzigo",
   "branch": "feat/who-waits-email",
   "worktree": "/home/hems/Projects/marzigo/.worktrees/who-waits",
   "claimId": "e978c94c-e233-4a8b-b9c2-d343a53f5de0",
   "startedAt": "2027-01-01T15:51:53.2882642+05:00",
-  "updatedAt": "2027-01-01T12:29:23Z",
-  "completedAt": null,
+  "updatedAt": "2027-01-01T14:58:43Z",
+  "completedAt": "2027-01-01T14:58:43Z",
   "fixCount": 1,
   "relatedTaskIds": [],
   "overlapDecision": "One part of the comments and messages plan; each part has its own files and branch",
@@ -20,13 +20,13 @@
     "provider": "github",
     "id": "969",
     "url": "https://github.com/marzigo/marzigo/pull/969",
-    "state": "draft",
-    "isDraft": true,
+    "state": "merged",
+    "isDraft": false,
     "sourceBranch": "feat/who-waits-email",
     "title": "Email the owner when someone waits for an answer",
-    "updatedAt": "2027-01-01T12:29:23Z",
-    "mergedAt": null,
-    "closedAt": null
+    "updatedAt": "2027-01-01T14:58:46Z",
+    "mergedAt": "2027-01-01T14:58:43Z",
+    "closedAt": "2027-01-01T14:58:43Z"
   }
 }
 engineering-memory:metadata:end -->
@@ -75,6 +75,8 @@ Marzigo saw each comment and message and told nobody when they stayed without an
 - 2027-01-01T15:51:54.4035622+05:00 — Unplanned: not tied to a project goal
 - 2027-01-01T17:33:12.1482819+05:00 — Before it goes on: a person clicks each app link once and reads one real email on a phone.
 - 2027-01-01T17:33:13.2611562+05:00 — At the release that turns it on for everyone: take EVENTS_SHOWN out of packages/catalog/src/tools/alerts.ts and add the release note.
+- 2027-01-01T19:58:36.5576540+05:00 — 2027-01-01: every check of PR 969 is green on c8dc8f22f (check, Preview, MCP Inspector, e2e). Merged into main, switched off, not released. Its migration is 0123.
+- 2027-01-01T14:58:43Z — Change request merged.
 <!-- engineering-memory:progress:end -->
 
 ## Change-request description
@@ -120,7 +122,6 @@ Unit and race tests cover the wait, the read, the words, health businesses, time
 
 <!-- codesmith:footer -->
 ---
-<a href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1801398563&installation_model_id=444514&pr_number=969&ref=codesmith_pr_footer&repository=marzigo%2Fmarzigo&return_to=https%3A%2F%2Fgithub.com%2Fmarzigo%2Fmarzigo%2Fpull%2F969&variant=show_it_working&signature=070f8e91f3e71e332deb09b7542d761d67dd61e96824d18eb9b9ca3b50da7146"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-light.svg"><img alt="Show it working" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark-3x.png" width="140" height="28"></picture></a>
 <sup><a href="https://app.blacksmith.sh/marzigo/codesmith/marzigo/pr/969?autoLogin=true&ref=codesmith_pr_footer">Open in [code]smith</a> · Need help on this PR? Tag <code>@codesmith</code> with what you need.</sup>
 
 <!-- codesmith:autofix:disabled -->
