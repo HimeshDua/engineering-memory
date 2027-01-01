@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "D1547",
+  "title": "An earlier comment is read fresh before its answer goes, and waits behind new ones",
+  "task": "EARLIER-COMMENTS",
+  "branch": "feat/earlier-comments",
+  "pr": null,
+  "status": "reserved",
+  "claimedAt": "2027-01-01T22:51:30+05:00",
+  "updatedAt": "2027-01-01T22:51:30+05:00"
+}
