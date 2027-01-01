@@ -4,8 +4,8 @@
   "title": "cmo-app drops GOOGLE_PROJECT_ID, because Cloudflare allows 128 vars and secrets per Worker",
   "task": "APP-BINDING-LIMIT",
   "branch": "fix/app-binding-limit",
-  "pr": null,
+  "pr": 985,
   "status": "reserved",
   "claimedAt": "2027-01-02T00:45:01+05:00",
-  "updatedAt": "2027-01-02T00:45:01+05:00"
+  "updatedAt": "2027-01-02T00:46:59+05:00"
 }
