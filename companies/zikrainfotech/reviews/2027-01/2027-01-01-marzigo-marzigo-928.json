@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "repo": "marzigo/marzigo",
+  "number": 928,
+  "reviewedOn": "2027-01-01",
+  "rounds": 1,
+  "title": "Share marzigo.com with the headline picture",
+  "url": "https://github.com/marzigo/marzigo/pull/928",
+  "author": {
+    "login": "khaja-samiuddin",
+    "name": ""
+  },
+  "verdict": "approve",
+  "findings": 0,
+  "history": [
+    {
+      "verdict": "approve",
+      "findings": 0
+    }
+  ],
+  "posted": false,
+  "note": "New share picture; no conflicts; still a draft, so Preview and e2e have not run"
+}
