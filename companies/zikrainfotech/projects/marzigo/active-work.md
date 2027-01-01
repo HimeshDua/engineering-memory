@@ -8,9 +8,29 @@
 - Related tasks: None
 - Branch: `fix/thecmo-372-openai-script-europe`
 - Worktree: `/home/hems/Projects/marzigo/.worktrees/thecmo-372-openai-europe`
-- Change request: github #961 (draft): https://github.com/marzigo/marzigo/pull/961
+- Change request: github #961 (open): https://github.com/marzigo/marzigo/pull/961
 - Fixes recorded: 0
-- Updated: 2027-01-01T11:09:48Z
+- Updated: 2027-01-01T11:26:13Z
+
+## PR-929-FEEDBACK: Fix review feedback and the main conflict on Sami's PR 929
+
+- Status: Change Open
+- Related tasks: None
+- Branch: `www/home-launch-video`
+- Worktree: `/home/hems/Projects/marzigo/.worktrees/pr-929`
+- Change request: github #929 (draft): https://github.com/marzigo/marzigo/pull/929
+- Fixes recorded: 0
+- Updated: 2027-01-01T11:25:57Z
+
+## FASTER-ANSWERS: Faster automatic answers: a line of their own and higher send limits
+
+- Status: Change Open
+- Related tasks: None
+- Branch: `fix/faster-answers`
+- Worktree: `/home/hems/Projects/marzigo/.worktrees/faster-answers`
+- Change request: github #962 (draft): https://github.com/marzigo/marzigo/pull/962
+- Fixes recorded: 0
+- Updated: 2027-01-01T11:24:37Z
 
 ## THECMO-379-HOST-PAGES: Vercel and Netlify pages show what they do
 
@@ -18,9 +38,19 @@
 - Related tasks: None
 - Branch: `fix/thecmo-379-host-pages`
 - Worktree: `/home/hems/Projects/marzigo/.worktrees/thecmo-379-host-pages`
-- Change request: github #960 (draft): https://github.com/marzigo/marzigo/pull/960
+- Change request: github #960 (open): https://github.com/marzigo/marzigo/pull/960
 - Fixes recorded: 0
-- Updated: 2027-01-01T11:08:29Z
+- Updated: 2027-01-01T11:22:42Z
+
+## THECMO-383-SOUND: One unmute gives every template video its sound
+
+- Status: Change Open
+- Related tasks: None
+- Branch: `fix/thecmo-383-hover-sound`
+- Worktree: `/home/hems/Projects/marzigo/.worktrees/thecmo-383-pages`
+- Change request: github #959 (draft): https://github.com/marzigo/marzigo/pull/959
+- Fixes recorded: 0
+- Updated: 2027-01-01T11:21:32Z
 
 ## REVIEW-REQUESTS: Ask for a review the day after a visit
 
@@ -91,16 +121,6 @@
 - Change request: github #958 (draft): https://github.com/marzigo/marzigo/pull/958
 - Fixes recorded: 0
 - Updated: 2027-01-01T10:35:14Z
-
-## FASTER-ANSWERS: Faster automatic answers: a line of their own and higher send limits
-
-- Status: In Progress
-- Related tasks: None
-- Branch: `fix/faster-answers`
-- Worktree: `/home/hems/Projects/marzigo/.worktrees/faster-answers`
-- Change request: Not opened
-- Fixes recorded: 0
-- Updated: 2027-01-01T15:27:33.4979417+05:00
 
 ## MESSAGES-BASE: Comments and DMs: tables, off switches and the one-sender guard
 
