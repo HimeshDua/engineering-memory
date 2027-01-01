@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "D1552",
+  "title": "cmo-app leaves out nine vars that are empty in every environment, which frees nine places under Cloudflare's limit of 128",
+  "task": "APP-SETTINGS-ROOM",
+  "branch": "fix/app-settings-room",
+  "pr": null,
+  "status": "reserved",
+  "claimedAt": "2027-01-02T01:54:52+05:00",
+  "updatedAt": "2027-01-02T01:54:52+05:00"
+}
