@@ -4,13 +4,13 @@
 
 ## THECMO-383-TOOL: Video template tool on staging
 
-- Status: In Progress
+- Status: Change Open
 - Related tasks: None
 - Branch: `feat/thecmo-383-template-tool`
 - Worktree: `/home/hems/Projects/marzigo/.worktrees/thecmo-383-tool`
-- Change request: Not opened
+- Change request: github #986 (draft): https://github.com/marzigo/marzigo/pull/986
 - Fixes recorded: 0
-- Updated: 2027-01-02T00:00:27.0919528+05:00
+- Updated: 2027-01-01T20:00:43Z
 
 ## EARLIER-COMMENTS: Comment rules: answer earlier comments the owner approved
 
