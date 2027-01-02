@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "D1557",
+  "title": "A call that answers an approval goes through the approval gate even when its price no longer asks for one",
+  "task": "APPROVAL-PRICE-DROP",
+  "branch": "fix/approval-price-drop",
+  "pr": null,
+  "status": "reserved",
+  "claimedAt": "2027-01-02T10:08:34+05:00",
+  "updatedAt": "2027-01-02T10:08:34+05:00"
+}
