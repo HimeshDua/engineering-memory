@@ -4,8 +4,8 @@
   "title": "A call that answers an approval goes through the approval gate even when its price no longer asks for one",
   "task": "APPROVAL-PRICE-DROP",
   "branch": "fix/approval-price-drop",
-  "pr": null,
+  "pr": 993,
   "status": "reserved",
   "claimedAt": "2027-01-02T10:08:34+05:00",
-  "updatedAt": "2027-01-02T10:08:34+05:00"
+  "updatedAt": "2027-01-02T10:15:19+05:00"
 }
